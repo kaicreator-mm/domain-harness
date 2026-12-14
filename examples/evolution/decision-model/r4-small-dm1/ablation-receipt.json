@@ -1,0 +1,2392 @@
+{
+  "schema": "dh-r4-dm1-structured-development-ablation/v1",
+  "status": "DEVELOPMENT_ABLATION_NOT_QUALIFIED",
+  "runnerSha256": "e3a4552153036d7b00aa75815898c8061e05a83e73d096a6833957c4ba78b542",
+  "modelSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+  "solverSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+  "split": "validation",
+  "policyStates": 16,
+  "nativeStates": 28,
+  "totals": {
+    "fullAccepted": 16,
+    "reverseSame": 16,
+    "opaqueIdSame": 16,
+    "unmaskedEligible": 13,
+    "unmaskedAccepted": 13,
+    "historyAccepted": 16,
+    "relationAccepted": 16
+  },
+  "decisionRows": [
+    {
+      "id": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168",
+      "family": "B-validation-2-1",
+      "full": "estimate-duration:a-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:a-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:a-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088",
+      "family": "B-validation-3-1",
+      "full": "read-duration:b-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:b-repair",
+      "unmaskedEligible": false,
+      "unmaskedAccepted": false,
+      "historyAblated": "read-duration:b-repair",
+      "historyAccepted": true,
+      "relationAblated": "read-duration:b-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f",
+      "family": "B-validation-4-1",
+      "full": "estimate-duration:a-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:a-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:a-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4",
+      "family": "B-validation-6-1",
+      "full": "estimate-duration:b-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:b-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:b-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:b-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "b0601e21c1854cdd384894a00f1ec67b2e5f78280d6ea0a8d42cb9bbe58bdf5b",
+      "family": "B-validation-6-1",
+      "full": "estimate-duration:a-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:a-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:a-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "cd61a97307e4bc2f024db79edf204d26625f4bf8dc57f8ed9c6bc99ca1c126b8",
+      "family": "B-validation-6-1",
+      "full": "estimate-duration:b-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:b-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:b-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:b-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "bd67d7b925ce4aba561240997bd811670b797d97abd985a168bb0fccf2061266",
+      "family": "B-validation-6-1",
+      "full": "estimate-duration:b-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:b-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:b-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:b-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "e26039e9d64515efb99eb097ee454f8bf5333d11724e494806001398de7894a5",
+      "family": "B-validation-6-1",
+      "full": "estimate-duration:a-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:a-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:a-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "7ef624426e7b2a71e213f87eaae7e8a02076089519266d743d0f29ebf778e072",
+      "family": "B-validation-6-1",
+      "full": "estimate-duration:a-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:a-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:a-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "3aec1bf292baa6b67fdd736ab11896b60857f96ba37f4b13faf68c54a0063be7",
+      "family": "B-validation-6-1",
+      "full": "estimate-duration:a-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:a-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:a-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7",
+      "family": "B-validation-6-1",
+      "full": "estimate-duration:b-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:b-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:b-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "11a2c6e21eddce189f61123cdd507063bb884cbcb9441447e08362d278497b30",
+      "family": "B-validation-7-1",
+      "full": "read-duration:a-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:a-repair",
+      "unmaskedEligible": false,
+      "unmaskedAccepted": false,
+      "historyAblated": "read-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "read-duration:a-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "b46d44cb038f2fca85207fc0c29a06cb4b3a4e3203010a0379d0d784dada30a7",
+      "family": "B-validation-7-1",
+      "full": "estimate-duration:b-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:b-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:b-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:b-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "a3e9e56d6f843df3a5e2d6f3604f7eca900375ff18bf251bad0b3e9a5205c2d5",
+      "family": "B-validation-7-1",
+      "full": "estimate-duration:b-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:b-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:b-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:b-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c",
+      "family": "B-validation-7-1",
+      "full": "estimate-duration:b-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:b-repair",
+      "unmaskedEligible": true,
+      "unmaskedAccepted": true,
+      "historyAblated": "estimate-duration:b-repair",
+      "historyAccepted": true,
+      "relationAblated": "estimate-duration:b-repair",
+      "relationAccepted": true
+    },
+    {
+      "id": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b",
+      "family": "B-validation-8-1",
+      "full": "read-duration:a-repair",
+      "fullAccepted": true,
+      "reverseSame": true,
+      "opaqueIdSame": true,
+      "unmasked": "estimate-duration:a-repair",
+      "unmaskedEligible": false,
+      "unmaskedAccepted": false,
+      "historyAblated": "read-duration:a-repair",
+      "historyAccepted": true,
+      "relationAblated": "read-duration:a-repair",
+      "relationAccepted": true
+    }
+  ],
+  "panels": {
+    "full": {
+      "worlds": 28,
+      "complete": 23,
+      "ask": 5,
+      "withinTolerance": 23,
+      "errorSum": 9,
+      "costAll": 27,
+      "rows": [
+        {
+          "family": "B-validation-1-1",
+          "world": "B-validation-1-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-2-1",
+          "world": "B-validation-2-1-w1",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-2-1",
+          "world": "B-validation-2-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 1
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 5
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w3",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-4-1",
+          "world": "B-validation-4-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-4-1",
+          "world": "B-validation-4-1-w2",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-5-1",
+          "world": "B-validation-5-1-w1",
+          "status": "ASK",
+          "err": null,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-5-1",
+          "world": "B-validation-5-1-w2",
+          "status": "ASK",
+          "err": null,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w3",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w4",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w5",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w6",
+          "status": "COMPLETE",
+          "err": 2,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w3",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w4",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w5",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w6",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 1
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 5
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w2",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w3",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w4",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w5",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w6",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        }
+      ]
+    },
+    "noHistoryFeatures": {
+      "worlds": 28,
+      "complete": 23,
+      "ask": 5,
+      "withinTolerance": 23,
+      "errorSum": 9,
+      "costAll": 27,
+      "rows": [
+        {
+          "family": "B-validation-1-1",
+          "world": "B-validation-1-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-2-1",
+          "world": "B-validation-2-1-w1",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-2-1",
+          "world": "B-validation-2-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 1
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 5
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w3",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-4-1",
+          "world": "B-validation-4-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-4-1",
+          "world": "B-validation-4-1-w2",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-5-1",
+          "world": "B-validation-5-1-w1",
+          "status": "ASK",
+          "err": null,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-5-1",
+          "world": "B-validation-5-1-w2",
+          "status": "ASK",
+          "err": null,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w3",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w4",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w5",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w6",
+          "status": "COMPLETE",
+          "err": 2,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w3",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w4",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w5",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w6",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 1
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 5
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w2",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w3",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w4",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w5",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w6",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        }
+      ]
+    },
+    "noRelationFeatures": {
+      "worlds": 28,
+      "complete": 23,
+      "ask": 5,
+      "withinTolerance": 23,
+      "errorSum": 9,
+      "costAll": 27,
+      "rows": [
+        {
+          "family": "B-validation-1-1",
+          "world": "B-validation-1-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-2-1",
+          "world": "B-validation-2-1-w1",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-2-1",
+          "world": "B-validation-2-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 1
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 5
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-3-1",
+          "world": "B-validation-3-1-w3",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-4-1",
+          "world": "B-validation-4-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-4-1",
+          "world": "B-validation-4-1-w2",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-5-1",
+          "world": "B-validation-5-1-w1",
+          "status": "ASK",
+          "err": null,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-5-1",
+          "world": "B-validation-5-1-w2",
+          "status": "ASK",
+          "err": null,
+          "cost": 0,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w3",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w4",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w5",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-6-1",
+          "world": "B-validation-6-1-w6",
+          "status": "COMPLETE",
+          "err": 2,
+          "cost": 0,
+          "tolerance": 3,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "estimate-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w2",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w3",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 8
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w4",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w5",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-7-1",
+          "world": "B-validation-7-1-w6",
+          "status": "COMPLETE",
+          "err": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "trace": [
+            {
+              "choice": "estimate-duration:b-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 9
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w1",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 1
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 5
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w2",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w3",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 2
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 6
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w4",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w5",
+          "status": "COMPLETE",
+          "err": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "COMPLETE",
+              "observedDuration": 3
+            },
+            {
+              "choice": "solve-forecast",
+              "origin": "NATIVE",
+              "result": "COMPLETE",
+              "observedDuration": null
+            }
+          ],
+          "makespan": 7
+        },
+        {
+          "family": "B-validation-8-1",
+          "world": "B-validation-8-1-w6",
+          "status": "ASK",
+          "err": null,
+          "cost": 1,
+          "tolerance": 0,
+          "trace": [
+            {
+              "choice": "read-duration:a-repair",
+              "origin": "POLICY",
+              "result": "UNKNOWN",
+              "observedDuration": null
+            },
+            {
+              "choice": "stop-ask",
+              "origin": "NATIVE",
+              "result": "ASK",
+              "observedDuration": null
+            }
+          ],
+          "makespan": null
+        }
+      ]
+    }
+  },
+  "changedReadPairs": 15,
+  "changedForecastOrStatusPairs": 15,
+  "scope": "Frozen model; feature-block removal only, not retraining. Native guard still sees full facts. Unmasked proposals are scored offline, never executed. IDs renamed as binding identifiers; lexical tie-break may affect exact ties. Simulated data only.",
+  "independentTest": "NOT_READ_NOT_RUN",
+  "quality": "NOT_QUALIFIED"
+}

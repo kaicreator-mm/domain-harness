@@ -1,0 +1,50 @@
+{
+  "schema": "dh-r4-lp-causal-control/v1",
+  "status": "ACTUAL_MECHANISM_PASS_NOT_QUALIFIED",
+  "base": "allenai/olmicro-275m-base",
+  "revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+  "basePins": {
+    "config.json": "1900e8c4d0650adc1a522f3f1267f33dc3bab0c1dd3bd35e8d8e967861593b45",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "bb77306893c698ce69e17d66c6eb855da8766147bf6ecff74f2b5afdbe31ff9d",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "runnerSha256": "8cfc86a846d1fc0ef4b6b0ffcdf2675d784439e6bd7e136714ab88accacf8904",
+  "parameters": 275493760,
+  "trainableParameters": 640,
+  "actualUpdates": 1,
+  "promptTokens": 9,
+  "targetTokens": 5,
+  "lossBefore": 5.085811614990234,
+  "lossAfter": 5.079893589019775,
+  "reloadedLoss": 5.079893589019775,
+  "generationTokensBefore": [
+    16,
+    13,
+    15,
+    13,
+    15,
+    13
+  ],
+  "generationTokensAfter": [
+    16,
+    13,
+    15,
+    13,
+    15,
+    13
+  ],
+  "reloadMaxAbs": 0.0,
+  "generationReloadParity": true,
+  "peakBytes": {
+    "allocated": 1141144064,
+    "reserved": 1205862400
+  },
+  "seconds": 5.50512678999803,
+  "torch": "2.5.1+cu121",
+  "gpu": "Tesla V100-SXM2-16GB",
+  "scope": "Author technical literal only; not actual domain training, independent test or Few-B representative admission.",
+  "quality": "NOT_QUALIFIED"
+}

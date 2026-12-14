@@ -1,0 +1,134 @@
+{
+  "schema": "dm1-p07-feedback-precontract/v1",
+  "status": "PREPARED_NOT_ADMITTED_NOT_SEALED",
+  "dependsOn": "D1-07",
+  "patterns": [
+    "DP01",
+    "DP08"
+  ],
+  "trainingModes": [
+    "TM06",
+    "TM09"
+  ],
+  "scopeId": "tabular-risk",
+  "originalScopeId": "r5.1.dm1.tabular-risk/v1",
+  "prior": {
+    "calFeasible": true,
+    "candidate": {
+      "blob": "3199f53f2ad9997e6334b144eb8b61838f20283b",
+      "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+      "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-01-48.json",
+      "sha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c"
+    },
+    "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+    "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+    "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+    "coverageRowDigest": "2c56713e39ebce7dffaa58d255b11fc831c8dd0812c8fe83d6caae2e10b7a0e1",
+    "devCoverage": {
+      "covered": 66,
+      "n": 66,
+      "rate": 1
+    },
+    "devExpectedLoss": 1.7675347673244484,
+    "developmentGain": {
+      "absolute": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "families": 16,
+      "losses": 0,
+      "relative": 0,
+      "ties": 16,
+      "wins": 0
+    },
+    "families": 48,
+    "kind": "candidate",
+    "name": "tabular-risk-01",
+    "objective": "binary-outcome",
+    "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+    "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+    "reportSha256": "3387240968a9e4e7a2fe1dbde821d6b2f08ba4a82731c1cb08ae91d34ef22f18",
+    "route": "linear",
+    "rows": 224,
+    "runtime": [
+      {
+        "blob": "10fa2b8680c8b6b23f40f9042fe21f52859d8d28",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/tabular_runtime.mjs",
+        "sha256": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+      },
+      {
+        "blob": "7433d6f423a55f31cac6d4a3e244a5450ed046a3",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/tabular_workflow.mjs",
+        "sha256": "8fc8a61c7faab223cbf822705b7bd4b81dc9872cf67f148d90b72b326c3e8238"
+      }
+    ],
+    "scope": "tabular-risk",
+    "selectedOffset": 0,
+    "strongDM0": {
+      "expectedLoss": 1.7675347673244484,
+      "families": 48,
+      "name": "interaction-logistic"
+    },
+    "trainingReceipt": {
+      "blob": "ba9f15351a97cd152d3940384c9d1bbf107e0af7",
+      "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+      "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/receipt.json",
+      "sha256": "5fd059ccfa8b62850ac2224f8ed558fb5f53625dca90b7b945b43ea2f16c8332"
+    },
+    "referenceManifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+    "thresholdPolicyDigest": "d7c2af2643ea2042053f1fc3f38c7c25802d640c41ab9d35a348399b476b7770"
+  },
+  "source": {
+    "authority": "INDEPENDENT_REFERENCE_CONTROLLER_AUTHORIZED_SOURCE_PENDING",
+    "mode": "SIMULATED_LOGGED_SELECTED_ACTION_OUTCOME",
+    "visible": [
+      "temperature",
+      "vibration",
+      "load",
+      "age",
+      "unsafe",
+      "inspectAvailable"
+    ],
+    "eligible": "Only actual MONITOR native result loss 0 or 8 yields observed binary label; INSPECT/ASK no adverse-outcome observation, exclude. No counterfactual labels or hidden oracle probabilities.",
+    "candidatePolicy": "exact prior model and offset, no exploration overrides or guard changes",
+    "requiredBindings": [
+      "source episode ID",
+      "family",
+      "data version",
+      "prior candidate digest",
+      "workflow run ID and scope ID",
+      "actual chosen action",
+      "native returned result digest",
+      "projected visible state",
+      "label observation eligibility"
+    ],
+    "isolation": "feedback families disjoint from old train/cal/dev/research and new retention/shift evaluation; no evaluation rows in training",
+    "preseal": "independent author declares scenario families, fixed collection budget and informative observation floor BEFORE collection; validate outcome availability, both labels, family diversity, authorized source and selected action; if insufficient, stop as not estimable; never manipulate action/guard to obtain labels"
+  },
+  "updateProposal": {
+    "route": "warm-start fixed-step logistic BCE from exact prior coefficient/bias",
+    "steps": 40,
+    "learningRate": 0.08,
+    "feedbackWeight": 0.5,
+    "replayWeight": 0.5,
+    "controls": [
+      "unchanged exact prior asset",
+      "same 40 steps old-data-only replay starting from prior",
+      "original frozen strong DM0 for contextual interpretation"
+    ],
+    "oldTrainOnly": "224 rows, prior consumed digest exact",
+    "selection": "one fixed update; no test-driven tuning; independent freeze of recipe and thresholds before actual formal fit",
+    "retention": "independent fresh original-law families, no hidden old test reuse",
+    "newResearch": "independent fresh changed-mechanism families; pair by family, coverage and legal/effects, expected and realized business cost, calibration, compare both unchanged and matched replay; negative allowed",
+    "threshold": "independent authority approves original frozen gate and bounded retention noninferiority before exposure; not set by implementer after results"
+  },
+  "limits": [
+    "D1-07 dependencies and independent source/recipe/retention reference gate remain open",
+    "technical collector not proof of feedback learning",
+    "no prior research test rows, no original product Q",
+    "no production self-learning or automatic adoption"
+  ]
+}

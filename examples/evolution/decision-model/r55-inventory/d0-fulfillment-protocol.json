@@ -1,0 +1,16 @@
+{
+  "schema": "dh-r55-inventory-d0-technical/v1",
+  "sourceHead": "523fb3425c533f7c9ee8837e6b0f6af4c866bac9",
+  "pins": {
+    "./d0-fulfillment.mjs": "515ec2b879bfcaf15890cfbde20eac8857ae7e0a94e43e595ba4a996aca76171",
+    "./d0-fulfillment.test.mjs": "b7c0b7965a4424380bc5779c20b4a67335587bde44bc48fe4fd8b810ad52d680",
+    "./pilot-03-inputs.json": "b6013c940b5e595262b70349a26929c146315a45166e50a69f71807cec1219d0",
+    "./pilot-03-native-check.json": "5cc245a896c9d89a4cecdf56eb85485124aa6d85f7f84111024178da0536a3f5",
+    "./pilot-03-host-worlds.json": "482dfc0e338171f18b27c65f6a7da9c2a0ad84f0c62fcf3e56b4af0e762048d5",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa"
+  },
+  "scope": "TRAIN_CANDIDATE_FULFILLMENT_REPORT_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

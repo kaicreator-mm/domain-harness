@@ -1,0 +1,15 @@
+{
+  "status": "ACTUAL_SOURCE_CANDIDATE_STRUCTURAL_CHECK_PASS",
+  "candidateSHA256": "0d9b9153cc53c118cbca91384de5b2e7548fd6dfdba4f3e4350a6c8c0095d042",
+  "families": 120,
+  "claims": 240,
+  "caseIds": 240,
+  "knownEvidenceAggregates": {
+    "SUPPORTED": 104,
+    "UNRESOLVED": 104,
+    "CONFLICT": 32
+  },
+  "fullSemanticLabels": false,
+  "fitAuthorized": false,
+  "admitted": 0
+}

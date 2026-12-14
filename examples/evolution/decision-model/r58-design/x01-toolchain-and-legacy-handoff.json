@@ -1,0 +1,364 @@
+{
+  "schema": "dh-r58-x01-toolchain-and-legacy-handoff/v1",
+  "status": "BUILDER_ARTIFACT_CANDIDATE_NOT_REVIEWED",
+  "sourceHead": "eca5e9ea663265286c31be351803e9f899e042a0",
+  "manifestDigest": "1a176d30541983202093719271a21c6fb458f6568bbaa51a73a2627be1b5577e",
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json",
+      "head": "eca5e9ea663265286c31be351803e9f899e042a0",
+      "blob": "4d7f278464c31abb87920778cbc0788551808000"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/l01-recipe-and-production-handoff.json",
+      "head": "eca5e9ea663265286c31be351803e9f899e042a0",
+      "blob": "5f5e19ea792c6d72eb30ee3f11e326d09127296c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e05-candidate-manifest-and-portfolio.json",
+      "head": "eca5e9ea663265286c31be351803e9f899e042a0",
+      "blob": "16064a55708dabca4f8bb59c612afa5bd5a2bb4b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02_controller.py",
+      "head": "eca5e9ea663265286c31be351803e9f899e042a0",
+      "blob": "10229cc42042742cd879dfb674a3871b6f91afd8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02_admission.py",
+      "head": "eca5e9ea663265286c31be351803e9f899e042a0",
+      "blob": "af70e8db04349f5817267339093279f891a3d925"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json",
+      "head": "eca5e9ea663265286c31be351803e9f899e042a0",
+      "blob": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json",
+      "head": "eca5e9ea663265286c31be351803e9f899e042a0",
+      "blob": "d142417603629de437be730c7b244021238df4a0"
+    },
+    {
+      "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+      "head": "eca5e9ea663265286c31be351803e9f899e042a0",
+      "blob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6"
+    }
+  ],
+  "interface": {
+    "request": {
+      "required": [
+        "role",
+        "scopeId",
+        "contractDigest",
+        "stage",
+        "purpose",
+        "sourcePins",
+        "inputIdentity",
+        "outputIdentity",
+        "authorityReceiptOrExplicitNoUse"
+      ],
+      "stageEnum": [
+        "prepare",
+        "admission",
+        "train",
+        "calibrate",
+        "evaluate",
+        "export",
+        "receipt"
+      ],
+      "rule": "Metadata interface only: bind exact role/contract/purpose, implementation and authority per stage; no inferred execution."
+    },
+    "response": {
+      "required": [
+        "stage",
+        "scopeId",
+        "contractDigest",
+        "disposition",
+        "evidencePins",
+        "limitations",
+        "remainingObligations"
+      ],
+      "states": [
+        "HISTORICAL_ACTUAL",
+        "HISTORICAL_TECHNICAL",
+        "ARTIFACT",
+        "NO_USE",
+        "BLOCKED",
+        "AUTHORIZED_ACTUAL"
+      ]
+    }
+  },
+  "routes": [
+    {
+      "role": "COMMON",
+      "stages": {
+        "prepare": "A01 source index",
+        "admission": "a02_controller.py decide; a02_admission.py authorize; reviewed exact purpose policy",
+        "receipt": "Manifest, immutable leaf, unit acceptance and ledger readback"
+      },
+      "currentAuthority": "Only A02 exact tabular-risk train-only verification; fitAuthorized=false."
+    },
+    {
+      "role": "DM1",
+      "stages": {
+        "prepare": "domain_plan.mjs / registered_entry.py plan/verify",
+        "admission": "common purpose-specific check",
+        "train": "registered_entry.py train historical batch",
+        "calibrate": "historical frozen selected ASK offset",
+        "evaluate": "registered_workflow.mjs runRegistered; native guard and result callback",
+        "export": "registered_entry.py candidate bytes, consumption and reload verification",
+        "receipt": "B01 and historical reproduction"
+      },
+      "commands": {
+        "query": "node r5_1-boundary-catalog/r52-lookup.mjs --gaps",
+        "plan": "python r5_1-generation-core/registered_entry.py plan --root . --data <exact-authorized-reference-metadata>",
+        "verify": "python r5_1-generation-core/registered_entry.py verify --root . --data <exact-authorized-reference-metadata>",
+        "workflow": "runRegistered({root,registrationPath,request:{mode:'RESEARCH_ONLY',scopeId,recipe,families,candidateDigest},visible,executeNative})",
+        "workflowEntry": "r5_1-generation-core/registered_workflow.mjs",
+        "workflowGuard": "Pinned catalog, registration, asset, receipt, native visible/mask, frozen ASK offset; zero effects; no user-supplied model path or offset. Only authorized applicable input; no protected reference reads."
+      },
+      "entryPins": [
+        {
+          "path": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py",
+          "blob": "c52a6d252c1d27d33b449e08bba9f04c3f64bce4",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r5_1-generation-core/registered_workflow.mjs",
+          "blob": "4c4b62755f574eac9b6b852778acfaf626b79b2c",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r5_1-generation-core/domain_plan.mjs",
+          "blob": "7a6ec166c05d8c6793f33dfe5ff9ad4c6064e274",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r5_1-generation-core/README.md",
+          "blob": "eff25b9d4c85eae7af68c1f11c7ab913062ba11a",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r4-small-dm1/forecast-workflow.mjs",
+          "blob": "b3608524ce2aaf1d5ea1595c2ba17827dcf1fc23",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r4-small-dm1/linear.json",
+          "blob": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r5-dm1-portfolio-workflow.mjs",
+          "blob": "1f1c2ca1a90d292f19551ef58dfd714bf061099a",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+          "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r5-dm1-br04a-train.mjs",
+          "blob": "2829a5283b1e1f694314e723f629be23c2b4e1c7",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r5-dm1-br04b-train.mjs",
+          "blob": "94c1997aa01af85d786568bd1c449561f3175515",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        {
+          "path": "examples/evolution/decision-model/r5-br03-simulator.mjs",
+          "blob": "a7065dc1f17921f6acc9418f8d291f9ee95be8cc",
+          "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        }
+      ],
+      "currentAuthority": "No new execution inferred; 32 historical exact fits across 4 contracts, 128 separate technical calls; no product selection."
+    },
+    {
+      "role": "DM2",
+      "stages": {
+        "prepare": "Exact pinned historical base, package, head and input contract",
+        "admission": "No admitted DM2 data",
+        "train": "Historical recipe-specific entrypoints",
+        "calibrate": "Historical task-specific gates/margins",
+        "evaluate": "Historical matched dev and reload; no new Q",
+        "export": "Historical packed encoder and shared-base bundle",
+        "receipt": "L01 exact recipe and negative evidence"
+      },
+      "recipes": [
+        {
+          "id": "typed-goal",
+          "receiptPin": {
+            "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+            "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+            "blob": "bb999a1446dee8006f6f5a19bb449a0d68ed912e"
+          },
+          "entryDirs": [
+            "education-typed-route",
+            "education-standalone-multicap"
+          ],
+          "historicalEntry": "run.sh -> experiment.py <out>; standalone bundle experiment.py <out> for replay; historical scripts create unique output and perform training/export; do not invoke now.",
+          "authorization": "NOT_PRESENTLY_EXECUTION_ADMITTED; source/asset pins describe historical evidence only. New data/fit/replay requires matching scope/purpose/split authorization; no protected payload, consumed dev as fresh test, or historical restricted branch execution."
+        },
+        {
+          "id": "factorized-evidence",
+          "receiptPin": {
+            "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+            "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+            "blob": "8530e6e009d8f02d725e938cd45d77db2d45eeed"
+          },
+          "entryDirs": [
+            "education-evidence-paired",
+            "education-evidence-reload"
+          ],
+          "historicalEntry": "run.sh -> experiment.py <out>; education-evidence-reload run.sh -> experiment.py <out> (historical replay).",
+          "authorization": "NOT_PRESENTLY_EXECUTION_ADMITTED; source/asset pins describe historical evidence only. New data/fit/replay requires matching scope/purpose/split authorization; no protected payload, consumed dev as fresh test, or historical restricted branch execution."
+        },
+        {
+          "id": "packed-encoder",
+          "receiptPin": {
+            "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+            "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+            "blob": "75c15c771a558ba38ce25547b97b826930d47d46"
+          },
+          "entryDirs": [
+            "encoder-weight-quant",
+            "encoder-quant-export"
+          ],
+          "historicalEntry": "encoder-weight-quant run.sh -> experiment.py <out>; encoder-quant-export run.sh -> experiment.py <out> export then separate reload process.",
+          "authorization": "NOT_PRESENTLY_EXECUTION_ADMITTED; source/asset pins describe historical evidence only. New data/fit/replay requires matching scope/purpose/split authorization; no protected payload, consumed dev as fresh test, or historical restricted branch execution."
+        },
+        {
+          "id": "shared-base",
+          "receiptPin": {
+            "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-concept-grounding/RECEIPT.md",
+            "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+            "blob": "d798d290b14a202c052b3c9e635525653f1b0abb"
+          },
+          "entryDirs": [
+            "education-standalone-multicap",
+            "education-shared-adapter"
+          ],
+          "historicalEntry": "standalone multicap run.sh -> experiment.py <out> bundles existing assets; joint shared-adapter run.sh -> experiment.py <out> is separate historical comparator, not recommended bundle.",
+          "authorization": "NOT_PRESENTLY_EXECUTION_ADMITTED; source/asset pins describe historical evidence only. New data/fit/replay requires matching scope/purpose/split authorization; no protected payload, consumed dev as fresh test, or historical restricted branch execution."
+        }
+      ],
+      "currentAuthority": "NOT_PRESENTLY_EXECUTION_ADMITTED"
+    },
+    {
+      "role": "DM3",
+      "stages": {
+        "prepare": "E01/E02 purpose contracts/custody; E05 portfolio",
+        "admission": "No DM3 data/provider/student release",
+        "train": "No current executable fit; historical E03 only",
+        "calibrate": "No qualified selection",
+        "evaluate": "Historical E04 negative/no-use",
+        "export": "No deployable service",
+        "receipt": "E05 exact portfolio and consumption limits"
+      },
+      "purposes": [
+        {
+          "purpose": "TEACHER",
+          "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+          "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+          "acceptedItemReceiptDigest": "8540da38187d6afa8fe3496f4855df17dead17f78103cf65667efde1636db2cc",
+          "need": "OPTIONAL",
+          "substitution": "Native candidate templates only; no student consumption",
+          "capabilityVerdict": "NOT_QUALIFIED"
+        },
+        {
+          "purpose": "DIAGNOSIS",
+          "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1",
+          "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+          "acceptedItemReceiptDigest": "ce6bd7071642a5db81a32cc9f3269734d1949eada3150acc129375d6fd9847d6",
+          "need": "OPTIONAL",
+          "substitution": "Deterministic matched intervention assertions; UNKNOWN for ambiguous cases",
+          "capabilityVerdict": "NOT_QUALIFIED"
+        },
+        {
+          "purpose": "GRAY",
+          "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+          "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+          "acceptedItemReceiptDigest": "6a363fc0a30d5066e9d58972c4eaa49c26048c676815e848b9b78d0ddf7c61a7",
+          "need": "OPTIONAL",
+          "substitution": "Native fact guard and ASK; historical rules/fits research candidates only, not selected",
+          "capabilityVerdict": "NOT_QUALIFIED"
+        },
+        {
+          "purpose": "FALLBACK",
+          "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1",
+          "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+          "acceptedItemReceiptDigest": "cd548e67e96ce60788cc73dc10f896dfe137af7bf9e99935bc808160a1ac1b59",
+          "need": "NOT_APPLICABLE",
+          "substitution": "Native ASK/no action for missing facts",
+          "capabilityVerdict": "NOT_QUALIFIED"
+        }
+      ],
+      "currentAuthority": "NO_CURRENT_EXECUTION_ADMISSION"
+    }
+  ],
+  "legacyHandoff": [
+    {
+      "id": "M04-C",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "deliverable": "按真实混合输入需求的适配与评价或不适用",
+      "exitEvidence": "仅实际需要时同信息 typed/serialized/mixed 对照；无需求给 scoped NOT_APPLICABLE 依据，不强制混合模型；单独语言/结构化能力不冒充混合资格；按 scopeId 产出适用性/必要性、选定 projection/schema/adapter digest、精确 candidate/model+tokenizer/encoder digest 与开发证据，或明确 scoped NOT_APPLICABLE；影响已选/已采用资产时回到受影响角色 M05→M04-Q→M06，重新固定候选并独立核定变化范围，不扩大其他角色的硬依赖。未决不得启用该 mixed scope",
+      "researchStatus": "NOT_CLOSED_BY_X01"
+    },
+    {
+      "id": "M04-X",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "deliverable": "多角色分流与 DM3 条件协同的真实 shadow 路径",
+      "exitEvidence": "确定性优先/DM1结构化/DM2动态，合法必要时 DM3；记录外部调用率/成本、实际结果、外部失败时安全停止/降级（故障注入只证明路径）；教师/灰度可在数据准备期经允许使用，独立参考；不强制调用，不证明未实际调用的 provider 能力；按 scopeId、candidate identity、projection/schema/adapter、route manifest（含 eligible tools/guard/authority/fallback）及实际结果绑定 shadow 证据；仅开启已独立合格并授权路由；新增/改变跨角色路由、工具契约或 fallback 导致资格范围变化时按 affected-role M05/Q/M06 loop 核定后启用，原已合格且未变化 scope 继续运行；DM3专项研究由E流程独立建设，M04-X仅核定实际组合scope；需要DM3时必须匹配对应服务/版本/投影/guard/用途/授权证据；无必要或无授权的外部调用不可宣称合格。",
+      "researchStatus": "NOT_CLOSED_BY_X01"
+    },
+    {
+      "id": "M04-T",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "deliverable": "可执行模型建设方法、模板、跨领域迁移见证",
+      "exitEvidence": "从实际两类训练抽取通用/专业差异；复用配置、编译、训练、评价、资产接口；原两个真实业务模型 train/eval/deploy/consume 仍由最终链兑现；第三不同契约配置可执行且不改通用编译器（不强制第三 GPU 训练）；以独立任务参考测量复用，不把配置测试冒充业务采用；准备阶段以当前可执行模板和适用 adapter 做第三不同契约配置扩展（不改通用编译器）；旧 fixture 仅在契约不变且适用时复用，不能代替新方法验证；待各角色采用后以实际部署/反馈/rollback 收据在 M07 完成方法收束",
+      "researchStatus": "NOT_CLOSED_BY_X01"
+    },
+    {
+      "id": "M07",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M06-B",
+        "M06-L",
+        "M04-X",
+        "M04-C",
+        "M04-T",
+        "BR05",
+        "LR05",
+        "ER06V",
+        "D1-12"
+      ],
+      "deliverable": "真实后续业务消费、反馈及版本方法交付验收",
+      "exitEvidence": "实际合格资产在两真实业务见证中的后续任务消费（各角色授权后可独立采集，累计验收时完整）；实际路由/反馈/rollback、跨契约模板与语言建设方法复用、受影响累计回归、exact Woodpecker CI、独立最终验收。角色独立失败/拒绝不能释放采用成功依赖；未完成明确阻塞，Owner 决定范围调整而非伪造完成；不发布；逐实际业务 witness 校验 contract/reference/candidate/representation/projection/route/qualification/adoption/consumed result 全链 crosswalk（原 Catalog/Workshop、十项 shadow/96条测试适用性或经 Owner 明确批准的后继范围）；核实 DM2 独立工具 witness 及实际合格消费；C/X 所需范围与实际采用资产和结果严格匹配，不能以两个不同资产的证据拼接，未覆盖的变化需重新核定。汇总本角色采用后即采集的 future-task、feedback/rollback 实际收据并更新可执行模板和经验/限制/下一次复用步骤，不能只引用采用前 M04-T。；累计提交三角色方案资产与实际差异化实验、适用边界、方法模板及负证据；E条件性未调用须有明确理由且不宣称provider质量；实际必需DM3范围未核定/未授权阻塞该scope与必需交付，Owner决定变化。新增被选用scope必须有精确资格和真实消费，不要求每研究候选合格。；E 依赖以实际任务处置收据为准，未授权可选范围的 DONE_DISPOSITION_SCOPED 不等同 provider QUALIFIED/ADOPTED；版本必需范围缺精确实际资格/消费不放行。；按scopedReadiness保留所有aggregate静态依赖及原必需witness，逐scope核对实际收据；按teacherBenefitClosure对账全部已消费教师资产，必需收益缺失阻塞或Owner明确调整范围，未测/负结果不得当正证据。；R5.1另核定D1-12 DM1模型系列、训练模式、边界目录和可重复新领域研究交付；不得替代原独立资格、采用或业务witness。",
+      "researchStatus": "NOT_CLOSED_BY_X01"
+    }
+  ],
+  "experience": {
+    "id": "R58-X01-TOOLCHAIN-27",
+    "lesson": "Unify stage identity, authority, input/output and receipt interfaces rather than heterogeneous trainers; preserve unavailable stages."
+  },
+  "limits": [
+    "Interface/index only; no runtime dispatch or qualification.",
+    "Original M04-T third contract/business transfer gate not closed by research-only historical config evidence."
+  ]
+}

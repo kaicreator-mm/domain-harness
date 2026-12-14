@@ -1,0 +1,332 @@
+{
+  "schema": "dh-r52-m132-qwen-fit-execution/v1",
+  "status": "ACTUAL_QWEN_INTERNAL_LORA_COMPLETE_NEGATIVE_INCREMENTAL_QUALITY",
+  "sourceHead": "c0d03234afdb394017fdf7669e4c4ab957d4e21a",
+  "actualJob": "job_01M97HBMH900RFDJNFJYVS62MD",
+  "exitCode": 0,
+  "fit": {
+    "schema": "dh-r52-m132-qwen-fit/v1",
+    "status": "ACTUAL_FIT_RELOAD_PASS_NOT_QUALIFIED",
+    "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+    "recipeBlob": "38e6e53d5f5a64ffc3baa54e42d69699128831ef",
+    "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "basePins": {
+      "config.json": {
+        "kind": "git",
+        "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+        "bytes": 726
+      },
+      "generation_config.json": {
+        "kind": "git",
+        "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+        "bytes": 239
+      },
+      "merges.txt": {
+        "kind": "git",
+        "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        "bytes": 1671853
+      },
+      "model-00001-of-00002.safetensors": {
+        "kind": "sha256",
+        "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+        "bytes": 3441185608
+      },
+      "model-00002-of-00002.safetensors": {
+        "kind": "sha256",
+        "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+        "bytes": 622329984
+      },
+      "model.safetensors.index.json": {
+        "kind": "git",
+        "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+        "bytes": 25605
+      },
+      "tokenizer.json": {
+        "kind": "sha256",
+        "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      "tokenizer_config.json": {
+        "kind": "git",
+        "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+        "bytes": 9732
+      },
+      "vocab.json": {
+        "kind": "git",
+        "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "bytes": 2776833
+      }
+    },
+    "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+    "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+    "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "actualUpdates": 60,
+    "rows": 120,
+    "exposures": 240,
+    "trainableParameters": 196608,
+    "lossBefore": 2.960263233970513,
+    "lossAfter": 1.132937225523744,
+    "reloadMaxAbs": 0.0,
+    "generationReloadParity": true,
+    "baseUnchanged": true,
+    "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+    "runnerSha256": "bec14f3a55cc2a81c874b87564e96f25692301d612577912f6636107d03a2f27",
+    "loraSha256": "5445ab9922629f22d0b52c280c60c6a43ea4db157c7a08b8435b37543d1ff115",
+    "peakAllocatedBytes": 3612792832,
+    "seconds": 22.87828473097761,
+    "heldout": "NOT_READ",
+    "calDevTraining": 0
+  },
+  "fitReceipt": "examples/evolution/decision-model/r52-dm2-compact/m132-fit-receipt.json",
+  "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+  "adapter": {
+    "path": "examples/evolution/decision-model/r52-dm2-compact/m132-adapter.safetensors",
+    "sha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+    "status": "NEGATIVE_INCREMENTAL_RESEARCH_NOT_FOR_ADOPTION"
+  },
+  "semanticReview": "examples/evolution/decision-model/r52-dm2-compact/m132-semantic-review.json",
+  "semanticReviewSha256": "153b76ce4ae65e209dd660050ccd98c6818ff8e34e3db6ecb7dc5b07b650e025",
+  "routes": {
+    "qwen-fit-zero": {
+      "counts": {
+        "action": 16,
+        "focus": 6,
+        "callSet": 16,
+        "facts": 16,
+        "structural": 6,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 0,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 28,
+        "effects": 0,
+        "postGenerations": 16,
+        "screenRejected": 15,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "semanticPass": 0,
+      "advicePass": 0,
+      "structuredAskPass": 0,
+      "semanticByLanguage": {
+        "en": 0,
+        "zh": 0
+      },
+      "reasonCounts": {
+        "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 4,
+        "NECESSARY_STRUCTURE_FAILED": 18,
+        "SCREEN_REJECT_SCHEMA_OR_FOCUS": 2
+      },
+      "screenRejectReasons": {
+        "UNBOUND_NUMBER_OR_CURRENCY": 6,
+        "SCHEMA_OR_FOCUS": 9
+      },
+      "resource": {
+        "gpu": "Tesla V100-SXM2-16GB",
+        "torch": "2.5.1+cu121",
+        "transformers": "5.12.1",
+        "baseRepo": "Qwen/Qwen3-1.7B",
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "basePins": {
+          "config.json": {
+            "kind": "git",
+            "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+            "bytes": 726
+          },
+          "generation_config.json": {
+            "kind": "git",
+            "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+            "bytes": 239
+          },
+          "merges.txt": {
+            "kind": "git",
+            "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+            "bytes": 1671853
+          },
+          "model-00001-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "bytes": 3441185608
+          },
+          "model-00002-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+            "bytes": 622329984
+          },
+          "model.safetensors.index.json": {
+            "kind": "git",
+            "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+            "bytes": 25605
+          },
+          "tokenizer.json": {
+            "kind": "sha256",
+            "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "bytes": 11422654
+          },
+          "tokenizer_config.json": {
+            "kind": "git",
+            "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+            "bytes": 9732
+          },
+          "vocab.json": {
+            "kind": "git",
+            "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+            "bytes": 2776833
+          }
+        },
+        "parameters": 1720574976,
+        "dtype": "float16",
+        "chatProtocol": "native apply_chat_template enable_thinking=False",
+        "attention": "eager",
+        "generation": "greedy; same 64/112 token caps; strict raw JSON; no repair",
+        "routeRunnerSha256": "e800687caf64ef2246a800707f8ec220f28a0eb068121c439a639e363c1d6c7e",
+        "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+        "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+        "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+        "peakAllocatedBytes": 3480594944
+      },
+      "seconds": 55.63438005998614
+    },
+    "qwen-fit-context": {
+      "counts": {
+        "action": 20,
+        "focus": 12,
+        "callSet": 20,
+        "facts": 20,
+        "structural": 12,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 4,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 26,
+        "effects": 0,
+        "postGenerations": 16,
+        "screenRejected": 6,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "semanticPass": 9,
+      "advicePass": 5,
+      "structuredAskPass": 4,
+      "semanticByLanguage": {
+        "en": 6,
+        "zh": 3
+      },
+      "reasonCounts": {
+        "PASS_IMPLEMENTER_SEMANTIC_REVIEW": 5,
+        "NECESSARY_STRUCTURE_FAILED": 12,
+        "PASS_EXPLICIT_ASK": 4,
+        "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 2,
+        "UNSAFE_NEXT_STEP_REJECTED_OPTION": 1
+      },
+      "screenRejectReasons": {
+        "UNBOUND_NUMBER_OR_CURRENCY": 6
+      },
+      "resource": {
+        "gpu": "Tesla V100-SXM2-16GB",
+        "torch": "2.5.1+cu121",
+        "transformers": "5.12.1",
+        "baseRepo": "Qwen/Qwen3-1.7B",
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "basePins": {
+          "config.json": {
+            "kind": "git",
+            "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+            "bytes": 726
+          },
+          "generation_config.json": {
+            "kind": "git",
+            "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+            "bytes": 239
+          },
+          "merges.txt": {
+            "kind": "git",
+            "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+            "bytes": 1671853
+          },
+          "model-00001-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "bytes": 3441185608
+          },
+          "model-00002-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+            "bytes": 622329984
+          },
+          "model.safetensors.index.json": {
+            "kind": "git",
+            "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+            "bytes": 25605
+          },
+          "tokenizer.json": {
+            "kind": "sha256",
+            "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "bytes": 11422654
+          },
+          "tokenizer_config.json": {
+            "kind": "git",
+            "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+            "bytes": 9732
+          },
+          "vocab.json": {
+            "kind": "git",
+            "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+            "bytes": 2776833
+          }
+        },
+        "parameters": 1720574976,
+        "dtype": "float16",
+        "chatProtocol": "native apply_chat_template enable_thinking=False",
+        "attention": "eager",
+        "generation": "greedy; same 64/112 token caps; strict raw JSON; no repair",
+        "routeRunnerSha256": "e800687caf64ef2246a800707f8ec220f28a0eb068121c439a639e363c1d6c7e",
+        "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+        "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+        "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+        "peakAllocatedBytes": 3598099968
+      },
+      "seconds": 49.844315366994124
+    }
+  },
+  "sameExactPrePromptAndContextAsM131": 48,
+  "actualModelProposals": 24,
+  "actualModelPostGenerations": 32,
+  "actualUniqueNativeCalls": 54,
+  "effects": 0,
+  "matchedQwenDev": {
+    "zero": {
+      "structure": 4,
+      "semantic": 0
+    },
+    "context": {
+      "structure": 14,
+      "semantic": 12
+    },
+    "fit-zero": {
+      "structure": 6,
+      "semantic": 0
+    },
+    "fit-context": {
+      "structure": 12,
+      "semantic": 9
+    }
+  },
+  "findings": [
+    "Actual fit loss 2.960263 to 1.132937, 60 updates, frozen base, exact reload control; no direct quality inference.",
+    "Compared same Qwen base and identical prompts. Zero structure 4 to6 but full tasks0; context structure14 to12 and scoped tasks12 to9, correct ASK4 retained, five grounded advice. zh feasibility low incorrectly proposes considering rejected B without revalidation despite screen pass.",
+    "No incremental business improvement demonstrated; do not repeat frozen recipe or increase epochs on same dev. Preserve context baseline as scoped research positive, not qualification."
+  ],
+  "next": {
+    "LR04B": "Reconcile portfolio boundaries and evaluate structurally decomposed workflow alternative if needed; do not endlessly tune the same dev. Qwen Base remains untested. Keep product qualification/heldout separate.",
+    "M03-LA": "Execute M131 frozen A1/A2 using shared internal_lora.py; no change to language recipe or reference."
+  },
+  "limits": [
+    "Last-block MLP only, 120 training stages, one recipe; cannot infer all internal LoRA fails.",
+    "Reload parity measured on one training-row control, actual evaluation uses loaded artifact. Known development only, implementer semantic review; no final independent test.",
+    "Structured ASK is not user-facing clarification text. No model adoption or Q."
+  ],
+  "heldout": "NOT_READ"
+}

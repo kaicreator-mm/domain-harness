@@ -1,0 +1,622 @@
+{
+  "schema": "dh-r5-1-dm1-preparation/v1",
+  "status": "PRE_ADMISSION_PREPARATION_NOT_ACTIVE_COMPLETION",
+  "sourceHead": "b3db3990940cadd6e76d31b12da1171d153fa672",
+  "sourceBlobs": {
+    "scopeRegister": "2621fcb3f0daa9062ca22fa3c1cdf71a9bf9bacb",
+    "portfolio": "d2dcb66e90c4da90899729ad62cf4c9a21c3ad3c",
+    "modelImplementation": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+    "options": "706da452b4593422d1ec19b389a211613fd6d8e3"
+  },
+  "scopeRegister": [
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+      "source": "BR02",
+      "environment": "SYNTHETIC_RESEARCH_ONLY"
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "contractDigest": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+      "source": "BR02",
+      "environment": "SYNTHETIC_RESEARCH_ONLY"
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "source": "BR02",
+      "environment": "SYNTHETIC_RESEARCH_ONLY"
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "contractDigest": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f",
+      "source": "BR02",
+      "environment": "SYNTHETIC_RESEARCH_ONLY"
+    },
+    {
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "source": "M01-B0",
+      "environment": "ORIGINAL_SIMULATOR_NOT_BUSINESS_WITNESS"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "DP01",
+      "name": "classification/state",
+      "source": "device-risk",
+      "coverage": "partial: binary risk and action cost; nonlinear interaction not isolated"
+    },
+    {
+      "id": "DP02",
+      "name": "numeric prediction",
+      "source": "inventory-quantity; workshop.forecast-evidence-policy/v1",
+      "coverage": "partial: demand+optimizer and forecast; no broad forecasting claim"
+    },
+    {
+      "id": "DP03",
+      "name": "ranking/choice",
+      "source": "relation-candidate; inventory-quantity",
+      "coverage": "partial: variable candidate ranking, local attributes"
+    },
+    {
+      "id": "DP04",
+      "name": "resource allocation",
+      "source": "inventory-quantity",
+      "coverage": "partial: single quantity; coupled resource constraints untested"
+    },
+    {
+      "id": "DP05",
+      "name": "temporal",
+      "source": "inventory-quantity; workshop.forecast-evidence-policy/v1",
+      "coverage": "gap: recent/trend and evidence are not actual history-dependent sequence"
+    },
+    {
+      "id": "DP06",
+      "name": "graph relationships",
+      "source": "relation-candidate",
+      "coverage": "gap: local attributes are not graph topology or multi-hop"
+    },
+    {
+      "id": "DP07",
+      "name": "multistep",
+      "source": "evidence-choice; workshop.forecast-evidence-policy/v1",
+      "coverage": "partial: actual reads/feedback, finite steps; no general long-horizon claim"
+    },
+    {
+      "id": "DP08",
+      "name": "uncertainty",
+      "source": "device-risk; inventory-quantity; evidence-choice",
+      "coverage": "partial: expected loss/ASK/belief; independent distribution shift missing"
+    },
+    {
+      "id": "DP09",
+      "name": "evidence acquisition",
+      "source": "evidence-choice; workshop.forecast-evidence-policy/v1",
+      "coverage": "partial: read costs/returns; native DP sufficient in tested scope"
+    },
+    {
+      "id": "DP10",
+      "name": "combinatorial optimization",
+      "source": "workshop.forecast-evidence-policy/v1; inventory-quantity",
+      "coverage": "partial: native solver/optimizer; no generalized combinatorial learning"
+    }
+  ],
+  "routes": [
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "cost-linear",
+      "digest": "472c0e224f1dea408a7c6630632af259fe495368012031acd810c3e4945a8fd6",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F01",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "cost-boost",
+      "digest": "6e280732cd2753cb4d65e5fcf6a78981004580e814ab9d65c97d1ee03067357e",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F04",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "cost-mlp",
+      "digest": "0324e0ed106d68a80a4f5c93147f1334fa78a4803299e02a0675bc790964e7f4",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F05",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "logistic-risk",
+      "digest": "5cefed3cfc6bb6fefdd0390049e40e3d4c4596c03f4e950a8c5f0b589640f777",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F01",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "train-frequency-risk-native-cost",
+      "digest": "c953f65db28cdf03b49c5993eb6c63a2afdccb088828172638e82e4ed8837f86",
+      "oldStatus": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "DM0_CONTROL",
+      "reuseLevel": "ACTUAL_MATCHED_CONTROL_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "original-native",
+      "digest": "af07417803dcd97701f5933d944c8cce13546cc8e4977b6af62d7a7fde24d105",
+      "oldStatus": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "DM0_CONTROL",
+      "reuseLevel": "ACTUAL_MATCHED_CONTROL_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-linear",
+      "digest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F01",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-boost",
+      "digest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F04",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-mlp",
+      "digest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F05",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-linear-native-optimizer",
+      "digest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F01",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-boost-native-optimizer",
+      "digest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "D1-F04",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "train-category-residual-native-optimizer",
+      "digest": "f811f6afb4753868032dab23eb071705f76658dc155cf2180b4f0916285f86d6",
+      "oldStatus": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "DM0_CONTROL",
+      "reuseLevel": "ACTUAL_MATCHED_CONTROL_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "original-native",
+      "digest": "e5ad08985e3d817ef024bae3d4bfd87530d7c63c1fbade7f26041f99ca0b9e46",
+      "oldStatus": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED",
+      "oldReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "sourceExperiment": "BR04A",
+      "classification": "DM0_CONTROL",
+      "reuseLevel": "ACTUAL_MATCHED_CONTROL_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-linear",
+      "digest": "7cabd8da015683bd63a398ca858cb2902734804fc45c4333affec584b50a6cd9",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "D1-F01",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-boost",
+      "digest": "8753b5eff0c3d47b5d652e6d949c04b6c86ea887a758f7f4df896e2633f91cb0",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "D1-F04",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-mlp",
+      "digest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+      "oldStatus": "DEVELOPMENT_POSITIVE_NOT_QUALIFIED",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "D1-F05",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-mlp-pooled",
+      "digest": "058674202ee0c4ed0a578c4485b6d00de41a27b6d3aa3b0be0ff9b2e781745d5",
+      "oldStatus": "DEVELOPMENT_POSITIVE_NOT_QUALIFIED",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "D1-F06",
+      "reuseLevel": "FIXED_POOLING_PARTIAL_NOT_FULL_DEEP_SETS",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "train-relation-frequency-native-cost",
+      "digest": "723709d9e343782e93a250392ae3e1fe0023625b8a6c5ac72524d7b60710814b",
+      "oldStatus": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "DM0_CONTROL",
+      "reuseLevel": "ACTUAL_MATCHED_CONTROL_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "original-native",
+      "digest": "9c74d4945bbe1423785dde4591c0dcdb14537f6cdef4e6a544ff20bbfa6769c5",
+      "oldStatus": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "DM0_CONTROL",
+      "reuseLevel": "ACTUAL_MATCHED_CONTROL_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-linear",
+      "digest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "D1-F01",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-boost",
+      "digest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "D1-F04",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-mlp",
+      "digest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+      "oldStatus": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "D1-F05",
+      "reuseLevel": "ACTUAL_TRAIN_AND_MEDIATED_DEV_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "train-joint-belief-native-dp",
+      "digest": "a9b991865a1a5c5e49a2e7c486b29d6c93a06426465f5c2816fb61d1a4fb9ea9",
+      "oldStatus": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "DM0_CONTROL",
+      "reuseLevel": "ACTUAL_MATCHED_CONTROL_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "original-native",
+      "digest": "30a374a9132724eeaca38ecf795d06f0373bee8cd866d4f103fb35d58f84d5da",
+      "oldStatus": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED",
+      "oldReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "sourceExperiment": "BR04B",
+      "classification": "DM0_CONTROL",
+      "reuseLevel": "ACTUAL_MATCHED_CONTROL_SCOPE_ONLY",
+      "independentResearchTest": "NOT_RUN_OR_REUSED",
+      "productQualification": "NOT_QUALIFIED"
+    }
+  ],
+  "families": [
+    {
+      "node": "D1-F01",
+      "route": "Linear/Logistic",
+      "coverage": "PARTIAL",
+      "implementation": "repo fitLinear/fitRisk; R4 28-param",
+      "recipe": "observed outcome or expected-cost regression",
+      "gap": "matched Workflow, independent research test and resource/curve",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "node": "D1-F02",
+      "route": "Decision Tree",
+      "coverage": "IMPLEMENTATION_COMPONENT_ONLY",
+      "implementation": "repo treeFit internal to boost; sklearn DecisionTree candidate",
+      "recipe": "standalone supervised or cost regression",
+      "gap": "standalone fit, nonlinear interactions, interpretability, reload",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "node": "D1-F03",
+      "route": "Random Forest",
+      "coverage": "NOT_VALIDATED",
+      "implementation": "sklearn RandomForest candidate",
+      "recipe": "bootstrap/random feature ensemble, supervised or weighted cost",
+      "gap": "actual forest fit, noise/interaction, matched tree control",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "node": "D1-F04",
+      "route": "GBDT",
+      "coverage": "PARTIAL",
+      "implementation": "repo fitBoost residual-tree regression; sklearn HistGradientBoosting/CatBoost conditional",
+      "recipe": "residual cost/observed outcome, ranking conditional",
+      "gap": "not automatically same as library GBDT; matched resource/shift",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "node": "D1-F05",
+      "route": "MLP",
+      "coverage": "PARTIAL",
+      "implementation": "repo fitMLP tanh and R4 961-param",
+      "recipe": "cost or prediction; imitation when warranted",
+      "gap": "independent shift, actual ordinary adapter; no sampled gain claim",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "node": "D1-F06",
+      "route": "Deep Sets",
+      "coverage": "PARTIAL_FIXED_POOLING_ONLY",
+      "implementation": "old mean/max/count features and MLP; learned phi/invariant pool/rho new",
+      "recipe": "set cost, ranking",
+      "gap": "actual trainable encoder; context-sensitive target and set-size/order variation",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "node": "D1-F07",
+      "route": "GRU",
+      "coverage": "NOT_VALIDATED",
+      "implementation": "torch.nn.GRU",
+      "recipe": "causal supervised sequence prediction/cost",
+      "gap": "history-dependent task, no future observation, sliding-window control",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "node": "D1-F07",
+      "route": "TCN",
+      "coverage": "NOT_VALIDATED",
+      "implementation": "torch.nn.Conv1d with causal padding",
+      "recipe": "causal sequence prediction/cost",
+      "gap": "separate train/eval receipt; causality, same sequence family",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "node": "D1-F08",
+      "route": "GNN",
+      "coverage": "NOT_VALIDATED",
+      "implementation": "minimal PyTorch message passing",
+      "recipe": "node/edge/candidate supervision or ranking",
+      "gap": "multi-hop/topology, explicit graph aggregation comparator",
+      "formalTraining": "NOT_RUN_THIS_BATCH",
+      "qualification": "NOT_QUALIFIED"
+    }
+  ],
+  "limitations": [
+    "Four additive scopes synthetic; original Workshop simulator not real business witness.",
+    "24 profiles are 16 learned and 8 controls, not distinct architectures.",
+    "Mediated cal/dev not independent research test or product Q.",
+    "Fixed pooling not full Deep Sets; internal treeFit not standalone tree.",
+    "No new formal training or independent data access."
+  ],
+  "sources": [
+    [
+      "https://scikit-learn.org/stable/modules/tree.html",
+      "standalone tree"
+    ],
+    [
+      "https://scikit-learn.org/stable/modules/ensemble.html",
+      "random forest vs GBDT"
+    ],
+    [
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html",
+      "GRU"
+    ],
+    [
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html",
+      "TCN building block; explicit causality needed"
+    ],
+    [
+      "https://tkipf.github.io/graph-convolutional-networks/",
+      "message passing"
+    ],
+    [
+      "https://proceedings.neurips.cc/paper_files/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html",
+      "prior Deep Sets source"
+    ]
+  ],
+  "historicalPins": {
+    "sklearn": "1.8.0",
+    "torch": "2.10.0+cpu",
+    "catboost": "1.2.8",
+    "note": "prior BR01 observed versions; current docs not package version pins; lock before new formal training."
+  }
+}

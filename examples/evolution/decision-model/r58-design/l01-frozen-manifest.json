@@ -1,0 +1,78 @@
+{
+  "commonContract": {
+    "dependencyReceiptDigests": [
+      "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+      "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480"
+    ],
+    "limits": [
+      "Only historical actual evidence inherited after independent review; no new execution/admission.",
+      "R55 plan blobs and R56 experiment contract summaries are not promoted to canonical registered scopes.",
+      "Historical proposal/generation evidence is retained as historical only; current DM2 semantic encoding/classification; DM0 binding and DM3 generation remain separate.",
+      "M04-L2 restricted branch metadata only; no execution or integration."
+    ],
+    "required": "Exact reusable model construction recipes, original full-loop and current role boundary, gaps and qualification handoff.",
+    "role": "DM2",
+    "scopeId": "r58.l01.dm2-recipe-and-handoff/v1",
+    "sourceHead": "23ff6b1d181c299ac4664b278c34450f535065eb"
+  },
+  "commonContractDigest": "baf1c7e33348351a4b0181cda61920093b61dd342956501190511031ec285e34",
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+        "evidenceClass": "ACTUAL",
+        "itemId": "fit-reload-comparison",
+        "required": true,
+        "scopeId": "catalog.grounded-budget-advisory/v1"
+      },
+      {
+        "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "full-loop-boundary",
+        "required": true,
+        "scopeId": "catalog.grounded-budget-advisory/v1"
+      },
+      {
+        "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+        "evidenceClass": "ACTUAL",
+        "itemId": "fit-reload-comparison",
+        "required": true,
+        "scopeId": "r5.2.dm2.catalog-compact-advisory/v1"
+      },
+      {
+        "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "full-loop-boundary",
+        "required": true,
+        "scopeId": "r5.2.dm2.catalog-compact-advisory/v1"
+      },
+      {
+        "contractDigest": "baf1c7e33348351a4b0181cda61920093b61dd342956501190511031ec285e34",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "recipe-and-handoff",
+        "required": true,
+        "scopeId": "r58.l01.dm2-recipe-and-handoff/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "d989ebb4d6d55f0c5be5afed54fe2e548d7df99f0ee77b5314853b5d3c64cf1f",
+    "sourceHead": "23ff6b1d181c299ac4664b278c34450f535065eb",
+    "unitId": "L01"
+  },
+  "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+  "reviewReceipt": {
+    "comment": 7677460584,
+    "exactHead": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "APPROVE_EXACT_MANIFEST"
+  },
+  "schema": "dh-r58-frozen-manifest/v1",
+  "sourcePin": {
+    "blob": "05d904e99d96850603eec7d48914f3fd329eac3f",
+    "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+    "path": "examples/evolution/decision-model/r58-design/l01-candidate-manifest-and-handoff.json"
+  },
+  "status": "FROZEN_APPROVED_EXACT"
+}

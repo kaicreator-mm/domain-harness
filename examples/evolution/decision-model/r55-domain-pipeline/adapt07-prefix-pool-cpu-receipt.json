@@ -1,0 +1,53 @@
+{
+  "schema": "dh-r55-adapt07-prefix-pool-cpu-receipt/v1",
+  "status": "PREFIX_POOL_CPU_TECH_PASS_FRESH_GPU_EVALUATION_RESOURCE_BLOCKED",
+  "sourceHead": "2fa56f49b48543bfe41eba3edc9a361fcd1d1166",
+  "codeHead": "781693ae3c4cbbbb43f76d098b9861e8d0d806e8",
+  "assessmentFixHead": "c7c886fe570cbbe2c9d472ceef431ea34bf8fb07",
+  "jobs": {
+    "resourceCheck": "job_01M9DPQ58T007TC6WZCQSFG497",
+    "actual": "job_01M9DPVKMR00210TMYPCDRQR5J",
+    "assessment": "job_01M9DPX6E30073VVZP3ZR84AKS"
+  },
+  "modelSHA256": "937255a2d9c452e6afcf5865016dd704a1036ae42ec0669b24bf3df98f28bd95",
+  "runtimeSHA256": "618425e7619c33d12e6f6f694000e50c5f5b6187fde8d0d202208d592e8305ca",
+  "binarySHA256": "e572ddd8eef3ddfa4d1bb05e7b441c04c89d9fce22cbcfea096850f67d1d1c35",
+  "headSHA256": "19acbc803f603755d76bc08c37a1ca31d5e6b10d7be24db471c28cc5cd2cd1cc",
+  "result": {
+    "status": "PREFIX_POOL_CPU_TECH_PASS",
+    "rows": 8,
+    "block29ByteExact": true,
+    "normalizedLastByteExact": true,
+    "block29RelativeRMS": 0.0,
+    "frozenHeadPredictionMatch": 8,
+    "vocabOutputCallbackNodes": 0,
+    "nativeLogitsBufferNullEveryRow": true,
+    "full42WallSeconds": 31.82,
+    "prefix30WallSeconds": 24.39,
+    "prefix30PoolWallSeconds": 19.89,
+    "full42RSSKiB": 2071908,
+    "prefix30RSSKiB": 1721024,
+    "prefix30PoolRSSKiB": 1434260,
+    "qualification": "NOT_QUALIFIED",
+    "limits": "Same CPU backend, historical8, separate single measurements; original vocabulary weight still stored/loaded, projection omitted in execution, static prefix not adaptive early exit; no prospective or GPU result."
+  },
+  "assessmentRecovery": "Original native execution finished all8 rows. Timing parser regex malformed; pipeline tee masked assessor failure. Fixed parser, reran assessment only with pipefail, no new inference.",
+  "files": {
+    "adapt07-prefix-pool-actual/features.bin": "ac47fc46d64f2645e167898e58da2a25891737cab9069f8b99f4fe853236dd62",
+    "adapt07-prefix-pool-actual/manifest.txt": "cf1053f0d2c53bc98ece688c6071df0dfb50073e6fbd96cb022ace4db107218e",
+    "adapt07-prefix-pool-actual/result.json": "aa8fa22bc77344cda567f3d448dbb5c6619c22a114648a96c005e76eda8382fc",
+    "adapt07-prefix-pool-actual/rows.tsv": "bd0f95ab63c43824512520fbb67abf7eea09dfbfb5d5c6d77c02bffd48f7077a",
+    "adapt07-prefix-pool-actual/time.txt": "2da988cc85d6b5889bafa64b9f5c1d5d275335a24ef77dcbc4231b750507ca1a"
+  },
+  "archive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt07-prefix-pool-cpu-01/native.log",
+    "sha256": "b460ce1ecc788d3b80834f27f57ff608be5a5173230ffd32122c0ca3b8fc22a5",
+    "readbackVerified": true
+  },
+  "actualOtherGpuProcessMiB": 11896,
+  "freshGpuCalls": 0,
+  "freshCpuCalls": 0,
+  "modelFitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "next": "Original 64-row context evaluation remains unchanged. Verify full-graph GPU head quality before GPU prefix pooled parity/performance and deployment; original vocab weight remains stored and loaded, only projection omitted. Use matched repeated performance measurements. No adaptive early exit claim."
+}

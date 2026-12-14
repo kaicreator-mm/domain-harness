@@ -1,0 +1,217 @@
+{
+  "schema": "dh-r59-experience-raw-status-overlay/v1",
+  "sourceHead": "4337d84e12dca64d0993ec062046acb8d90c0474",
+  "sourcePins": {
+    "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-01.json": "dae8e46c621c3afacfe3fe892ed675188c41f70a",
+    "examples/evolution/decision-model/r58-design/experience-recovery-raw-verification-01.json": "15e78da698e03483ae28c38204069a4af537095d",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-02.json": "a81980655009e889b9b648aa70239c62b2e80066"
+  },
+  "knownContext": 1202,
+  "priorDirectStatusOrContext": 84,
+  "newDirectStatusOnly": 6,
+  "totalDirectStatusOrContext": 90,
+  "remainingSourceOnly": 1112,
+  "records": [
+    {
+      "jobId": "job_01M9BXYMSH009TN0HFB23SPFMZ",
+      "lookup": "NOT_FOUND",
+      "detail": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='not_found: The job was not found.', annotations=None, meta=None)]",
+      "source": [
+        1857,
+        7534028535
+      ],
+      "sourceReportedObservation": "42051967a22ec836b3225fa2fd8758e31655a;19/19 remote exact blob readbacks job_01M9BY6W990095VRR5NKSA73Q7 EXIT0. New A09 protocol 6f08960/#7533909564. Actual V100 job_01M9BXYMSH009TN0HFB23SPFMZ EXIT0: 4/4 real template/token parity, 43/43 layers GPU,128/128 D1/D2 generation calls,126 valid JSON but all proposal schema invalid,2 syntax failures; D1/D2 0/64 full artifact, D0 52/64,0 native ca",
+      "sourceReportedLesson": "Bind exact artifact, representation and process to replay; technical parity does not establish new semantic qualification.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "lesson": "Preserve source evidence without inference or rerun; look for durable artifacts only as necessary."
+    },
+    {
+      "jobId": "job_01M9BYJJ5G00J7A7B3543ARHGN",
+      "lookup": "NOT_FOUND",
+      "detail": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='not_found: The job was not found.', annotations=None, meta=None)]",
+      "source": [
+        1857,
+        7534300440
+      ],
+      "sourceReportedObservation": "7 TREE=68f42efcc519b2493a8326a9097db8d6d1bec7eb;17/17 exact remote blob readbacks job_01M9BYWT4600FGKAMNY96Z45YE EXIT0. Frozen f5ed7d8/#7534161683, actual V100 job_01M9BYJJ5G00J7A7B3543ARHGN EXIT0: 16 neutral exposures,22 model calls,7 native previews, prompt-only0/8 valid proposals and0/8 full matches; grammar8/8 valid proposals/artifacts,3/8 correct proposal,2/8 full matches. Zero obse",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "lesson": "Preserve source evidence without inference or rerun; look for durable artifacts only as necessary."
+    },
+    {
+      "jobId": "job_01M9BZ68DK00CYDWRY9QSJJ2VS",
+      "lookup": "NOT_FOUND",
+      "detail": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='not_found: The job was not found.', annotations=None, meta=None)]",
+      "source": [
+        1857,
+        7534502136
+      ],
+      "sourceReportedObservation": "a20890 TREE=b97f596a2bea312cbd07939a32894e1a7a90db54;17/17 exact remote readbacks job_01M9BZDR1J00WP8AGHWM2CQA75 EXIT0. Freeze 87a1475/#7534403751; actual V100 job_01M9BZ68DK00CYDWRY9QSJJ2VS EXIT0,64 exposures/80 model calls/64 valid proposals, joint forward2/16 full selection match reverse7/16; factor forward2/16 reverse3/16; both forward14 false ASK, reversal changes joint14/16 and fac",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "lesson": "Preserve source evidence without inference or rerun; look for durable artifacts only as necessary."
+    },
+    {
+      "jobId": "job_01M9C7XC1Q00X67ENDBQ4YAY0K",
+      "lookup": "NOT_FOUND",
+      "detail": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='not_found: The job was not found.', annotations=None, meta=None)]",
+      "source": [
+        1857,
+        7537554079
+      ],
+      "sourceReportedObservation": "907 actual V100 job_01M9C7TQ8600F22F61QGRHXD0N EXIT0:45 valid proposals,44.379s/8003MiB peak/0MiB release, same visible info/candidate order, actual assessment job_01M9C7XC1Q00X67ENDBQ4YAY0K EXIT0:33/45 vs direct35/45,1 gain3 losses,prior clearance0/5 both. Retain direct JSON. Ordinary witness freeze af611ad/#7537522666 actual",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "lesson": "Preserve source evidence without inference or rerun; look for durable artifacts only as necessary."
+    },
+    {
+      "jobId": "job_01M9C819K400VF1QNFEN1SPYW4",
+      "lookup": "NOT_FOUND",
+      "detail": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='not_found: The job was not found.', annotations=None, meta=None)]",
+      "source": [
+        1857,
+        7537554079
+      ],
+      "sourceReportedObservation": "7XC1Q00X67ENDBQ4YAY0K EXIT0:33/45 vs direct35/45,1 gain3 losses,prior clearance0/5 both. Retain direct JSON. Ordinary witness freeze af611ad/#7537522666 actual job_01M9C819K400VF1QNFEN1SPYW4 EXIT0:25 accepted train families/50 paired cases per arm,150 attempts,116 native previews/106 host runs including ASK, D0 6/50 (44 abstain,0 previews),direct46/50 (56 previews),codebook46/50 (60 prev",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "lesson": "Preserve source evidence without inference or rerun; look for durable artifacts only as necessary."
+    },
+    {
+      "jobId": "job_01M9CXYS8800FD6377NN4SKYDF",
+      "lookup": "NOT_FOUND",
+      "detail": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='not_found: The job was not found.', annotations=None, meta=None)]",
+      "source": [
+        1857,
+        7544889373
+      ],
+      "sourceReportedObservation": "99c477c527c94a92b48fb5a63a2448948bd33f084c88f1d475adf2; 13/13 historic requests reproduced exactly,34 formerly NOT_RUN only, stopped row preserved. Actual V100 job_01M9CXYS8800FD6377NN4SKYDF EXIT0:34/34 valid,136 endpoints/19616 prompt/5440 reserved completion,35.251s/8005MiB peak/0MiB release,49/49 GPU layers,base unchanged, no new technical stop. Local Python/loopback avoids forwarded HTTP; original root cause unpr",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "lesson": "Preserve source evidence without inference or rerun; look for durable artifacts only as necessary."
+    },
+    {
+      "jobId": "job_01M9MPA9WJ00QT2WJSCW7CNRW1",
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 400,
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "source": [
+        1847,
+        7648389338
+      ],
+      "sourceReportedObservation": "bdc6 PID3435715, wait2200s for successful shared terminal without GPU claim, runtime2600s, eval180s, no retries/threshold optimization/promotion. Latest actual job_01M9MPA9WJ00QT2WJSCW7CNRW1 EXIT0 at16:36:10+08 shared FIT_SHARED643 successful updates (inventory322 repair321)176.0307561555528s skip0 scale256 checkpoint439, GPU5441MiB/35%; residual WAIT_SHARED. No active worker changes, no",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "lesson": "Direct job exit independently retrieved; not model quality or terminal training service proof."
+    },
+    {
+      "jobId": "job_01M9MR9XKJ00T84043FZDFVYYN",
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 118,
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "source": [
+        1847,
+        7648925657
+      ],
+      "sourceReportedObservation": "tes each, separate train/dev files, same frozen representation contrast, no threshold tuning. Wait1200s runtime1800s capture300s CPU90s no retry. Latest actual job_01M9MR9XKJ00T84043FZDFVYYN EXIT0 17:10:55+08 WAIT_GPU_IDLE active, other GPU981MiB/33%, no capture yet. No new data, no blocked air retry, no ADAPT10/E67 or original locked refs. All exposed development evidence, no promotion.",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "lesson": "Direct job exit independently retrieved; not model quality or terminal training service proof."
+    },
+    {
+      "jobId": "job_01M9MVXM5Z006X1JSQ677HRXS2",
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 118,
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "source": [
+        1847,
+        7649762283
+      ],
+      "sourceReportedObservation": "ture/head hashes, no new fitting or threshold tuning; GPU released before CPU score. Bounded wait600s capture180s CPU90s runtime1000s no retries. Latest actual job_01M9MVXM5Z006X1JSQ677HRXS2 EXIT0 at18:14:08+08 WAIT_GPU_IDLE active, other process655MiB/37%, no capture results yet. No ADAPT10/E67 or locked reference activity. All evidence exposed author developmental; no independent quali",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "lesson": "Direct job exit independently retrieved; not model quality or terminal training service proof."
+    },
+    {
+      "jobId": "job_01M9MXCC4B0046CVEEDZSQ2VTD",
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 700,
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "source": [
+        1847,
+        7650100496
+      ],
+      "sourceReportedObservation": "pad explicit mask/position, last valid token and exact user span, 384 scored examples planned, bounded waits600/eval180/runtime2500, no retries. Latest actual job_01M9MXCC4B0046CVEEDZSQ2VTD EXIT0 18:39:39+08 EVAL_4 active, batch1 actual inventory48/64 2.636353s repair45/64 2.610452s; GPU0MiB between arms, no batch4/8 result yet. No new GPU gradient fit; no blocked/held task retry, ADAPT",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "lesson": "Direct job exit independently retrieved; not model quality or terminal training service proof."
+    },
+    {
+      "jobId": "job_01M9N00FKR009GQBY5NWAD0GPE",
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 2488,
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "source": [
+        1847,
+        7650730008
+      ],
+      "sourceReportedObservation": ", 6.922103s peak4390MiB 815111 params, adapterSHA237b2e094e3c5f6e732444dfa7336becfcf21fdc9ccd200c0c6f9ba78f4ed978. CPU control actual129 head updates. Terminal job_01M9N00FKR009GQBY5NWAD0GPE EXIT0 19:25:35+08 inactive success GPU0MiB. Same native batch4 diagnostic, frozen/head-only/joint 46/41/40 of64 F1 .885714/.804233/.806283, multi22/13/13 of32, ask7/8/8 of8, falseAsk1 each, missing11",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "lesson": "Direct job exit independently retrieved; not model quality or terminal training service proof."
+    },
+    {
+      "jobId": "job_01M9N1JKP800Z4GGTA87HVNDCG",
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1246,
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "source": [
+        1847,
+        7651102457
+      ],
+      "sourceReportedObservation": "eflight identity score512, no retrain. Service dh-r56-inventory-objective-eval01 invocation b0e5d27b6c4c4e378337b0d14b6e8795 PID3490310. Actual NLL held result job_01M9N1JKP800Z4GGTA87HVNDCG EXIT0: frozen ridge489/512 F1.988334 multi330/336 missing3 extra22, head-only NLL320/512 F1.866699 multi161/336 missing168 extra107, joint NLL330/512 F1.880039 multi178/336 missing156 extra91; all as",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "sourceReportedExitCode": 0,
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "lesson": "Direct job exit independently retrieved; not model quality or terminal training service proof."
+    }
+  ],
+  "currentAttempt": {
+    "id": "R59-EXPERIENCE-03",
+    "result": "6_DIRECT_STATUS_6_NOT_FOUND",
+    "job": "job_01M9SJ3KRT00AZ8XWEREX9X0EE",
+    "lesson": "Exact disjoint source pair verification; no raw semantic or model artifact audit. No historical rerun."
+  },
+  "limitations": [
+    "Unknown unreferenced/local/expired logs outside denominator. Source-reported semantics remain source-reported."
+  ]
+}

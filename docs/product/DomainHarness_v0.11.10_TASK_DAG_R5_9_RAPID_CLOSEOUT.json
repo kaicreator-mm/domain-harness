@@ -1,0 +1,361 @@
+{
+  "schema": "dh-v01110-r59-rapid-closeout/v1",
+  "status": "OWNER_DIRECTED_ACTIVE_SCOPE_REDUCTION",
+  "ownerDirection": "调整快速完成 0.11.10 ，在这个版本耗费的时间太久了",
+  "scope": "Research engineering delivery of the existing Harness evolution assets; not qualified or adopted model capability and not production deployment. No new R5.x research iteration.",
+  "sourceHead": "bbd9b973d1595b325b5581fe253e949f58a4d6d1",
+  "sourcePins": {
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_FINAL_CONVERGENCE_REVIEW.json": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "9b56d1f2ccc01330a42243f6e21b5727542f32e4",
+    "examples/evolution/decision-model/r58-design/research-ledger.json": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516"
+  },
+  "successor": {
+    "issue": 1876,
+    "url": "https://github.com/kaicreator-mm/domain-harness/issues/1876",
+    "target": "proposed 0.11.11 or later",
+    "obligations": [
+      {
+        "id": "M04-L2",
+        "role": "DM2",
+        "priorStatus": "IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP",
+        "depends": [
+          "M03-L2"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M03-LA",
+        "role": "DM2",
+        "priorStatus": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE",
+        "depends": [
+          "M02-LA",
+          "M03-L2"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "PRESERVE_OPTIONAL_NEGATIVE_TERMINAL_NOT_QUALIFIED",
+        "disposition": "RETAINED_OPTIONAL_NEGATIVE_TERMINAL"
+      },
+      {
+        "id": "M04-C",
+        "role": "INTEGRATION",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-B2",
+          "M04-L2"
+        ],
+        "ownerUnit": "B01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M04-X",
+        "role": "INTEGRATION",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-B2",
+          "M04-L2"
+        ],
+        "ownerUnit": "B01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M04-T",
+        "role": "INTEGRATION",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-B2",
+          "M04-L2"
+        ],
+        "ownerUnit": "C01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M05-B",
+        "role": "DM1",
+        "priorStatus": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_EXACT_CAL_DEV_BRIDGE_PASS_PRODUCT_Q_PENDING",
+        "depends": [
+          "M04-B2"
+        ],
+        "ownerUnit": "A01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M05-L",
+        "role": "DM2",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-L2"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M04-QB",
+        "role": "DM1",
+        "priorStatus": "IN_PROGRESS_ORIGINAL_SIMULATOR_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED",
+        "depends": [
+          "M05-B"
+        ],
+        "ownerUnit": "A01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M04-QL",
+        "role": "DM2",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M05-L"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M06-B",
+        "role": "DM1",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-QB"
+        ],
+        "ownerUnit": "A01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M06-L",
+        "role": "DM2",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-QL"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "M07",
+        "role": "INTEGRATION",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M06-B",
+          "M06-L",
+          "M04-X",
+          "M04-C",
+          "M04-T",
+          "BR05",
+          "LR05",
+          "ER06V",
+          "D1-12"
+        ],
+        "ownerUnit": "Z01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER02",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER01"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER03D",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER02"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER03I",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER02"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER04T",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER03D",
+          "ER03I"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER04D",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER03D",
+          "ER03I"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER04F",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER03D",
+          "ER03I"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER05",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER04T",
+          "ER04D",
+          "ER04F"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER06Q",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER05"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      },
+      {
+        "id": "ER06V",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER06Q"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE",
+        "disposition": "TRANSFERRED_OPEN_TO_1876_NOT_COMPLETE"
+      }
+    ],
+    "unchangedThresholds": true
+  },
+  "deliverables": [
+    "Existing SDK/Ext and Workflow integration; native guards/default deterministic path, candidate model research and reproducible build/deployment recipes, versioned simulation inventory and experiment evidence, negative results, feedback/rollback development examples, experience assets and limitations.",
+    "Research artifacts remain optional; no unqualified models enabled by default, no new model provider dependency in normal SDK start or tests.",
+    "Final release notes distinguish actual engineering evidence from experimental examples and unqualified model capability."
+  ],
+  "stop": [
+    "All new model training, new provider requests, new domain/reference generation, repeated research and historical evidence recovery for this version unless a concrete retained engineering defect requires repair.",
+    "No per-node review/custodian wait or new qualification process for excluded capabilities; no waiver of their original thresholds."
+  ],
+  "tasks": [
+    {
+      "id": "E00",
+      "name": "Freeze scoped deliverables and transfer research obligations",
+      "depends": [],
+      "status": "COMPLETE_SCOPED",
+      "evidence": "#1876, exact 20 open obligation transfer and one retained negative disposition; R58 11/11 inherited."
+    },
+    {
+      "id": "E01",
+      "name": "Integrate existing engineering package and prepare release version",
+      "depends": [
+        "E00"
+      ],
+      "status": "PENDING",
+      "exit": "Check retained entrypoints and packaging, version consistency (root currently 0.11.9), no default unqualified route, scope-accurate release notes; fix only concrete build/runtime defects. Run existing npm verify and Woodpecker exact-head CI once; no model research or separate reviewer loops."
+    },
+    {
+      "id": "E02",
+      "name": "Close scoped engineering delivery",
+      "depends": [
+        "E01"
+      ],
+      "status": "PENDING",
+      "exit": "Verify actual passing retained engineering checks at final head, record precise package/commit and exclusions, close scoped engineering delivery; separate publication authorization and normal release process. No production or model qualification claim."
+    }
+  ],
+  "accounting": {
+    "rapidCloseout": {
+      "complete": 1,
+      "total": 3
+    },
+    "historicalR59": {
+      "complete": 1,
+      "total": 8,
+      "frozen": true
+    },
+    "legacy": {
+      "complete": 47,
+      "terminal": 48,
+      "total": 68,
+      "transferredOpen": 20
+    },
+    "r58": {
+      "complete": 11,
+      "total": 11
+    },
+    "qualification": false,
+    "adoption": false,
+    "production": false,
+    "release": false
+  },
+  "experience": [
+    {
+      "id": "R59-CLOSE-01",
+      "lesson": "Timebox research by release scope rather than accumulating preparation; transfer 20 outstanding obligations to one durable successor issue without counting them as passed."
+    },
+    {
+      "id": "R59-CLOSE-02",
+      "lesson": "Root package remains 0.11.9 and baseline combined CI reports zero status records; engineering package and exact CI remain real closure work, not administrative closure."
+    }
+  ]
+}

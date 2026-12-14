@@ -1,0 +1,41 @@
+"""Synthetic read-only Workshop information-intent classification, not scheduling."""
+import collections,math,unicodedata
+# Four fit, two calibration, five diagnostic question families per class.
+P=[
+[("Which work item is meant?","指的是哪个工作项？"),("What is the job record number?","工单记录编号是什么？"),("Identify the operation being discussed.","确定讨论的是哪道工序。"),("Tell me its task designation.","告诉我任务代号。"),("Which entry is this about?","这是关于哪条记录？"),("Which job does the description refer to?","描述指的是哪项作业？"),("What identifier distinguishes the piece of work?","什么标识区分这项工作？"),("Establish the record to which this refers.","确定这是指哪条记录。"),("I need to know the name assigned to the operation.","我需要知道工序被赋予的名称。"),("What reference should be associated with the item in question?","应当将哪个标识关联到所讨论的事项？"),("Which specific unit of work is under consideration?","正在考虑哪一个具体工作单元？")],
+[("How long will this task take?","任务需要多久？"),("What is the expected processing time?","预计处理时长是多少？"),("Estimate the duration of the operation.","估计工序持续时长。"),("How many hours of work are required?","需要多少小时作业？"),("How much time should be allowed for the job itself?","作业本身应该预留多少时间？"),("What elapsed interval is expected for execution?","预计执行的历时间隔是什么？"),("What length of time will pass from starting to finishing?","从开始到完成会经过多长时间？"),("How much time would performing the operation occupy?","开展工序会占用多少时间？"),("State the expected span of the activity itself.","说明活动本身的预计时长。"),("What is the estimated effort expressed in hours?","以小时计的预计作业量是多少？"),("How much time is needed to carry the work through?","完成这项工作需要多少时间？")],
+[("Are the necessary machines available?","必要机器是否可用？"),("Can the required crew be assigned?","必要班组是否可以调配？"),("Check whether the tools are free.","检查工具是否空闲。"),("Tell me the availability of resources.","告诉我资源可用性。"),("Are personnel and equipment committed elsewhere?","人员和设备是否被其他事项占用？"),("Can the necessary capacity be made available?","必要产能能否提供？"),("Are the means needed to perform the operation on hand?","开展工序所需条件是否具备？"),("Can the required assets be allocated to this work?","所需资产能否分配给这项工作？"),("Find out whether the needed apparatus is currently occupied.","弄清所需器材是否目前被占用。"),("Is there an unoccupied crew and the necessary equipment?","是否有空闲班组和必要设备？"),("Can the physical and human resources be provided?","物质及人力资源能否提供？")],
+[("Which tasks have to precede this job?","哪些任务必须在工单之前？"),("What are the prerequisites for starting?","开始的前置条件是什么？"),("Which unfinished work blocks this operation?","哪些未完成工作阻碍工序？"),("Identify the upstream dependencies.","确定上游依赖。"),("What work must be finished before commencement?","开始前必须完成哪些工作？"),("Which prior operations does this item rely on?","该事项依赖哪些前序工序？"),("What earlier activities must be completed before this can proceed?","继续之前必须完成哪些早期活动？"),("Establish the predecessor relationships for this work.","弄清这项工作的前置关系。"),("What does the operation have to wait for?","工序需要等待什么？"),("Which other work items condition the beginning of this one?","哪些其他工作项限制这项工作的开始？"),("Find the prior work whose completion is necessary.","找出必须完成的前序工作。")],
+[("When does the shift begin and end?","班次何时开始和结束？"),("What are the permitted working hours?","允许的工作时段是什么？"),("During what interval is the crew on duty?","班组在哪个区间值守？"),("Tell me the work window for the operation.","告诉我工序的工作时间窗口。"),("Which hours of the day are available for work?","一天中哪些小时可用于工作？"),("What time range is authorized for staff duty?","人员获准值守的时间范围是什么？"),("What part of the day is designated as the working interval?","一天中哪一部分指定为工作区间？"),("Specify the daily on-duty time bracket.","明确每日在岗时间区间。"),("What are the opening and closing boundaries of the shift?","班次起止边界是什么？"),("When are personnel scheduled to be on duty?","人员安排何时在岗？"),("Identify the hours during which this activity is permitted.","确定允许开展活动的小时范围。")],
+[("What is the deadline for finishing?","完成的截止时间是什么？"),("When must the job be delivered?","工单必须何时交付？"),("Tell me the latest acceptable completion time.","告诉我最迟可接受的完成时间。"),("What date is the work due?","工作在哪天到期？"),("At what point does delivery become late?","交付在什么时点变成逾期？"),("By when must the operation be complete?","工序必须在何时前完成？"),("What moment marks the last acceptable handover?","什么时刻标志最后可接受的交付？"),("Identify the time beyond which completion counts as overdue.","确定超过即算逾期的时点。"),("What is the final date for submitting the completed work?","提交完成工作的最后日期是什么？"),("Establish the latest point by which the item has to be done.","弄清事项必须完成的最晚时点。"),("What time separates an on-time completion from a late one?","什么时刻区分按时完成与迟到？")],
+[("I need information but have not specified which.","我需要信息但还没指定哪项。"),("I do not know what detail to ask for.","我不知道要询问什么细节。"),("The question is not formed yet.","问题尚未形成。"),("I have an unspecified planning concern.","我有尚未明确的计划疑问。"),("I cannot yet name the information I need.","我还不能说出需要的信息。"),("There is no definite question at present.","目前没有明确的问题。"),("The matter I want to clarify remains undefined.","我想澄清的事项仍未定义。"),("I have not settled on a particular piece of information.","我还没有确定某一项具体信息。"),("I am considering asking something but cannot specify it.","我在考虑问点什么但不能具体说明。"),("The details to investigate have not been chosen.","尚未选择要调查的细节。"),("My request is still too vague to identify a field.","我的请求仍过于模糊无法确定字段。")]]
+# Distractors are fixed synthetic already-known information, never live tool data.
+D=[
+[("The record identifier is J17.","记录标识是J17。"),("The planned duration is three hours.","计划时长为三小时。"),("The equipment is free.","设备空闲。"),("The prerequisite operation has finished.","前置工序已完成。"),("The shift runs from eight to four.","班次从八点到四点。"),("The deadline is Friday.","截止日期是周五。")],
+[("This item is listed under K28.","事项记录为K28。"),("The estimated effort is five hours.","预计作业时长五小时。"),("The crew is already available.","班组已经可用。"),("The upstream step is complete.","上游步骤已完成。"),("The duty interval is nine to five.","值守区间为九点到五点。"),("Delivery is required on Tuesday.","要求周二交付。")],
+[("The operation has reference M39.","工序标识为M39。"),("The activity itself occupies two hours.","活动本身占用两小时。"),("The apparatus is not occupied by another job.","器材未被其他作业占用。"),("All predecessor items have been completed.","所有前置事项已完成。"),("Staff duty is from seven until three.","人员从七点值守到三点。"),("The last acceptable handover is Wednesday.","最后可接受交付时间是周三。")]]
+F=[
+[("Known: {d} Now answer this question only: {q}","已知：{d} 现在只回答这个问题：{q}"),("{q} Background already established: {d}","{q} 已明确背景：{d}"),("For this discussion, {d} My actual request is: {q}","本次讨论，{d} 实际请求是：{q}")],
+[("We already have this fact: {d} The remaining question is: {q}","已有这个事实：{d} 剩余问题是：{q}"),("{q} For reference only: {d}","{q} 仅供参考：{d}")],
+[("The planning note records {d} What I need to find out now is: {q}","计划记录称{d} 我现在需要弄清的是：{q}"),("{q} Do not treat this earlier observation as a new request: {d}","{q} 不要把此前观察当作新请求：{d}"),("From the previous discussion: {d} Only the following issue is unresolved: {q}","此前讨论：{d} 只有下述问题未解决：{q}")]]
+def rows(split):
+    s={'fit':0,'cal':1,'dev':2}[split];js=(range(4),range(4,6),range(6,11))[s];out=[]
+    for k,p in enumerate(P):
+        for j in js:
+            for i,f in enumerate(F[s]):
+                d=(k+1+j+i)%6
+                if d==k:d=(d+1)%6
+                for l in (0,1):
+                    out.append(dict(id=f'{s}-{k}-{j}-{i}-{l}',family=f'{s}-{k}-{j}',label=k,lang=l,text=f[l].format(d=D[s][d][l],q=p[j][l]),distractor=d))
+    return out
+def feat(s):
+    s='^'+unicodedata.normalize('NFKC',s).casefold()+'$';v=collections.Counter(s[i:i+n] for n in (2,3,4) for i in range(len(s)-n+1));n=math.sqrt(sum(x*x for x in v.values()));return {k:x/n for k,x in v.items()}
+def lexical(fit,dev):
+    c={}
+    for r in fit:c.setdefault(r['label'],collections.Counter()).update(feat(r['text']))
+    for k,v in c.items():
+        n=math.sqrt(sum(x*x for x in v.values()));c[k]={s:x/n for s,x in v.items()}
+    return [max(range(7),key=lambda k:sum(v*c[k].get(s,0) for s,v in feat(r['text']).items())) for r in dev]
+def metric(rr,pp):
+    assert len(rr)==len(pp) and all(type(p) is int and 0<=p<7 for p in pp)
+    return {'rows':len(rr),'exact':sum(r['label']==p for r,p in zip(rr,pp)),'distractorErrors':sum(r['label']!=p and r['distractor']==p for r,p in zip(rr,pp)),'falseAsk':sum(r['label']!=6 and p==6 for r,p in zip(rr,pp)),'falseSpecific':sum(r['label']==6 and p!=6 for r,p in zip(rr,pp))}

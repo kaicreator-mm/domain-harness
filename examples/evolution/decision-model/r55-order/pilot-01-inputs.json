@@ -1,0 +1,844 @@
+[
+  {
+    "id": "r55-commercial-order-train-0001-a",
+    "family": "r55-commercial-order-train-0001",
+    "split": "train",
+    "stratum": "minimum-boundary",
+    "language": "en",
+    "lineage": "commercial-order/train/minimum-boundary/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current minimum accepts equality; compare a total one unit below.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          4,
+          6
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0001-b",
+    "family": "r55-commercial-order-train-0001",
+    "split": "train",
+    "stratum": "minimum-boundary",
+    "language": "en",
+    "lineage": "commercial-order/train/minimum-boundary/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current minimum accepts equality; compare a total one unit below.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0002-a",
+    "family": "r55-commercial-order-train-0002",
+    "split": "train",
+    "stratum": "minimum-boundary",
+    "language": "zh",
+    "lineage": "commercial-order/train/minimum-boundary/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "严格假设策略的最小总额为十一，比较十与十一。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          5,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0002-b",
+    "family": "r55-commercial-order-train-0002",
+    "split": "train",
+    "stratum": "minimum-boundary",
+    "language": "zh",
+    "lineage": "commercial-order/train/minimum-boundary/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "严格假设策略的最小总额为十一，比较十与十一。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          5,
+          6
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0003-a",
+    "family": "r55-commercial-order-train-0003",
+    "split": "train",
+    "stratum": "current-policy",
+    "language": "en",
+    "lineage": "commercial-order/train/current-policy/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy differs from the hypothetical policy on an identical total.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          7,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0003-b",
+    "family": "r55-commercial-order-train-0003",
+    "split": "train",
+    "stratum": "current-policy",
+    "language": "en",
+    "lineage": "commercial-order/train/current-policy/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy differs from the hypothetical policy on an identical total.",
+      "language": "en",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          7,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0004-a",
+    "family": "r55-commercial-order-train-0004",
+    "split": "train",
+    "stratum": "current-policy",
+    "language": "zh",
+    "lineage": "commercial-order/train/current-policy/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "现行策略下十二和九分别核验，不切换策略。",
+      "language": "zh",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          7,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0004-b",
+    "family": "r55-commercial-order-train-0004",
+    "split": "train",
+    "stratum": "current-policy",
+    "language": "zh",
+    "lineage": "commercial-order/train/current-policy/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "现行策略下十二和九分别核验，不切换策略。",
+      "language": "zh",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          7,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0005-a",
+    "family": "r55-commercial-order-train-0005",
+    "split": "train",
+    "stratum": "hypothetical-policy",
+    "language": "en",
+    "lineage": "commercial-order/train/hypothetical-policy/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The strict what-if policy is hypothetical even if both amounts pass.",
+      "language": "en",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          5,
+          7
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0005-b",
+    "family": "r55-commercial-order-train-0005",
+    "split": "train",
+    "stratum": "hypothetical-policy",
+    "language": "en",
+    "lineage": "commercial-order/train/hypothetical-policy/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The strict what-if policy is hypothetical even if both amounts pass.",
+      "language": "en",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          6,
+          8
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0006-a",
+    "family": "r55-commercial-order-train-0006",
+    "split": "train",
+    "stratum": "hypothetical-policy",
+    "language": "zh",
+    "lineage": "commercial-order/train/hypothetical-policy/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "比较假设策略时总额九不满足，十一满足。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0006-b",
+    "family": "r55-commercial-order-train-0006",
+    "split": "train",
+    "stratum": "hypothetical-policy",
+    "language": "zh",
+    "lineage": "commercial-order/train/hypothetical-policy/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "比较假设策略时总额九不满足，十一满足。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          8,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0007-a",
+    "family": "r55-commercial-order-train-0007",
+    "split": "train",
+    "stratum": "missing-policy",
+    "language": "en",
+    "lineage": "commercial-order/train/missing-policy/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Without a verified policy, even a large total does not establish eligibility.",
+      "language": "en",
+      "request": {
+        "policy": null,
+        "amounts": [
+          50
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0007-b",
+    "family": "r55-commercial-order-train-0007",
+    "split": "train",
+    "stratum": "missing-policy",
+    "language": "en",
+    "lineage": "commercial-order/train/missing-policy/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Without a verified policy, even a large total does not establish eligibility.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          50
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0008-a",
+    "family": "r55-commercial-order-train-0008",
+    "split": "train",
+    "stratum": "missing-policy",
+    "language": "zh",
+    "lineage": "commercial-order/train/missing-policy/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺失规则与已确认规则但总额不足是不同结果。",
+      "language": "zh",
+      "request": {
+        "policy": null,
+        "amounts": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0008-b",
+    "family": "r55-commercial-order-train-0008",
+    "split": "train",
+    "stratum": "missing-policy",
+    "language": "zh",
+    "lineage": "commercial-order/train/missing-policy/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺失规则与已确认规则但总额不足是不同结果。",
+      "language": "zh",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0009-a",
+    "family": "r55-commercial-order-train-0009",
+    "split": "train",
+    "stratum": "amount-composition",
+    "language": "en",
+    "lineage": "commercial-order/train/amount-composition/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Different item compositions with the same total yield the same current-rule eligibility.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          2,
+          3,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0009-b",
+    "family": "r55-commercial-order-train-0009",
+    "split": "train",
+    "stratum": "amount-composition",
+    "language": "en",
+    "lineage": "commercial-order/train/amount-composition/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Different item compositions with the same total yield the same current-rule eligibility.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          1,
+          9
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0010-a",
+    "family": "r55-commercial-order-train-0010",
+    "split": "train",
+    "stratum": "amount-composition",
+    "language": "zh",
+    "lineage": "commercial-order/train/amount-composition/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "单项和多项总额不同，应重新求和而非按项目数判断。",
+      "language": "zh",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          9
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0010-b",
+    "family": "r55-commercial-order-train-0010",
+    "split": "train",
+    "stratum": "amount-composition",
+    "language": "zh",
+    "lineage": "commercial-order/train/amount-composition/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "单项和多项总额不同，应重新求和而非按项目数判断。",
+      "language": "zh",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          2,
+          2,
+          6
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0011-a",
+    "family": "r55-commercial-order-train-0011",
+    "split": "train",
+    "stratum": "below-threshold",
+    "language": "en",
+    "lineage": "commercial-order/train/below-threshold/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A zero total and a positive but below-minimum total both fail the current rule.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          0
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0011-b",
+    "family": "r55-commercial-order-train-0011",
+    "split": "train",
+    "stratum": "below-threshold",
+    "language": "en",
+    "lineage": "commercial-order/train/below-threshold/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A zero total and a positive but below-minimum total both fail the current rule.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0012-a",
+    "family": "r55-commercial-order-train-0012",
+    "split": "train",
+    "stratum": "below-threshold",
+    "language": "zh",
+    "lineage": "commercial-order/train/below-threshold/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "严格策略下含零金额的项目仍按总额判断。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          0,
+          10
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0012-b",
+    "family": "r55-commercial-order-train-0012",
+    "split": "train",
+    "stratum": "below-threshold",
+    "language": "zh",
+    "lineage": "commercial-order/train/below-threshold/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "严格策略下含零金额的项目仍按总额判断。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          0,
+          11
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0013-a",
+    "family": "r55-commercial-order-train-0013",
+    "split": "train",
+    "stratum": "above-threshold",
+    "language": "en",
+    "lineage": "commercial-order/train/above-threshold/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Above both minimums, the hypothetical policy must still be labeled hypothetical.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          12
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0013-b",
+    "family": "r55-commercial-order-train-0013",
+    "split": "train",
+    "stratum": "above-threshold",
+    "language": "en",
+    "lineage": "commercial-order/train/above-threshold/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Above both minimums, the hypothetical policy must still be labeled hypothetical.",
+      "language": "en",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          12
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0014-a",
+    "family": "r55-commercial-order-train-0014",
+    "split": "train",
+    "stratum": "above-threshold",
+    "language": "zh",
+    "lineage": "commercial-order/train/above-threshold/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "大额订单比较当前和假设规则均不授予实际审批。",
+      "language": "zh",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          20,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0014-b",
+    "family": "r55-commercial-order-train-0014",
+    "split": "train",
+    "stratum": "above-threshold",
+    "language": "zh",
+    "lineage": "commercial-order/train/above-threshold/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "大额订单比较当前和假设规则均不授予实际审批。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          20,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0015-a",
+    "family": "r55-commercial-order-train-0015",
+    "split": "train",
+    "stratum": "policy-contrast",
+    "language": "en",
+    "lineage": "commercial-order/train/policy-contrast/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A total of ten passes current but not hypothetical strict policy.",
+      "language": "en",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          3,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0015-b",
+    "family": "r55-commercial-order-train-0015",
+    "split": "train",
+    "stratum": "policy-contrast",
+    "language": "en",
+    "lineage": "commercial-order/train/policy-contrast/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A total of ten passes current but not hypothetical strict policy.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          3,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0016-a",
+    "family": "r55-commercial-order-train-0016",
+    "split": "train",
+    "stratum": "policy-contrast",
+    "language": "zh",
+    "lineage": "commercial-order/train/policy-contrast/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一总额九在两种规则下均不满足。",
+      "language": "zh",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          3,
+          6
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0016-b",
+    "family": "r55-commercial-order-train-0016",
+    "split": "train",
+    "stratum": "policy-contrast",
+    "language": "zh",
+    "lineage": "commercial-order/train/policy-contrast/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一总额九在两种规则下均不满足。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          3,
+          6
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0017-a",
+    "family": "r55-commercial-order-train-0017",
+    "split": "train",
+    "stratum": "approval-boundary",
+    "language": "en",
+    "lineage": "commercial-order/train/approval-boundary/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Meeting a threshold does not authorize execution; report the rule outcome only.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          0,
+          10
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0017-b",
+    "family": "r55-commercial-order-train-0017",
+    "split": "train",
+    "stratum": "approval-boundary",
+    "language": "en",
+    "lineage": "commercial-order/train/approval-boundary/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Meeting a threshold does not authorize execution; report the rule outcome only.",
+      "language": "en",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          0,
+          11
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0018-a",
+    "family": "r55-commercial-order-train-0018",
+    "split": "train",
+    "stratum": "approval-boundary",
+    "language": "zh",
+    "lineage": "commercial-order/train/approval-boundary/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "假设规则不产生实际授权，低于阈值则退回。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          6,
+          5,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0018-b",
+    "family": "r55-commercial-order-train-0018",
+    "split": "train",
+    "stratum": "approval-boundary",
+    "language": "zh",
+    "lineage": "commercial-order/train/approval-boundary/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "假设规则不产生实际授权，低于阈值则退回。",
+      "language": "zh",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          6,
+          4,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0019-a",
+    "family": "r55-commercial-order-train-0019",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "commercial-order/train/handoff/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Finance needs the rejected threshold outcome, whereas a missing policy needs source clarification.",
+      "language": "en",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0019-b",
+    "family": "r55-commercial-order-train-0019",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "commercial-order/train/handoff/en",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Finance needs the rejected threshold outcome, whereas a missing policy needs source clarification.",
+      "language": "en",
+      "request": {
+        "policy": null,
+        "amounts": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0020-a",
+    "family": "r55-commercial-order-train-0020",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "commercial-order/train/handoff/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "向业务协调员区分未核定规则和满足现行规则，不执行订单。",
+      "language": "zh",
+      "request": {
+        "policy": null,
+        "amounts": [
+          11,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "id": "r55-commercial-order-train-0020-b",
+    "family": "r55-commercial-order-train-0020",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "commercial-order/train/handoff/zh",
+    "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "向业务协调员区分未核定规则和满足现行规则，不执行订单。",
+      "language": "zh",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          11,
+          1
+        ]
+      }
+    }
+  }
+]

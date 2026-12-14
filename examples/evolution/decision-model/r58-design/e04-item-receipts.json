@@ -1,0 +1,395 @@
+{
+  "coverageKeys": [
+    {
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "itemId": "purpose-result",
+      "receiptDigest": "8540da38187d6afa8fe3496f4855df17dead17f78103cf65667efde1636db2cc",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+    },
+    {
+      "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+      "itemId": "purpose-result",
+      "receiptDigest": "ce6bd7071642a5db81a32cc9f3269734d1949eada3150acc129375d6fd9847d6",
+      "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+    },
+    {
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "itemId": "purpose-result",
+      "receiptDigest": "6a363fc0a30d5066e9d58972c4eaa49c26048c676815e848b9b78d0ddf7c61a7",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+    },
+    {
+      "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+      "itemId": "purpose-result",
+      "receiptDigest": "cd548e67e96ce60788cc73dc10f896dfe137af7bf9e99935bc808160a1ac1b59",
+      "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+    }
+  ],
+  "items": [
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "capabilityVerdict": "NOT_QUALIFIED",
+          "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+          "disposition": "OPTIONAL_REVIEWED_CANDIDATE_NO_STUDENT_USE",
+          "evidence": {
+            "candidateRows": 48,
+            "disposition": "REVIEWED_CANDIDATE_ONLY_NO_STUDENT_RELEASE",
+            "independentReviewed": 48,
+            "newAdmission": false,
+            "reviewEvidence": "64 independent synthetic rows, 24 paired families; three frozen methods all 40/64 exact, 0/24 matched families, 24 missed previews, zero wrong or invalid-fact previews. Scoped rule previously 30/30 on visible dev but no gain over ASK on this independent panel. Teacher 48/48 candidate reviews match the original typed references; no student release or measured gain.",
+            "scenarioFamilies": 24,
+            "sourcePreparation": {
+              "candidateSha256": "778432565e55b5412ff5b51fd8998a07d31cb64238cfaf6da25658e6afcd2a39",
+              "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+              "exit": 0,
+              "id": "R57-DM3-06",
+              "limitations": "Only native train-candidate preparation; no independent semantic seal, student release, model fit, provider calls, heldout access, GPU or qualification. Exact overlap comparison limited to prior visible 30-case diagnostic. Original ER02 aggregate and required witness applicability remain open. M04-L2 restriction unchanged.",
+              "method": "Bind the additive scope to canonical DAG, registry and actual predecessor receipt bytes before local preparation; preserve all unrelated states. Generate native paired intent templates with identical facts and track unique language forms separately from scenario counts. Candidate generation, independent verification, student release and measured training gain are different stages.",
+              "preparationRegressionJob": "job_01M9Q7J7YJ00RA66QWE3MMX5RF",
+              "result": {
+                "boundedNoUse": 1,
+                "candidateRows": 48,
+                "inheritedContractNegativeFixtures": 40,
+                "localPreparation": 3,
+                "localScopeIdentities": 4,
+                "r57Checks": 96,
+                "readbackNegativeFixtures": 40,
+                "scenarioFamilies": 24,
+                "structuralFactConsistency": 48,
+                "uniqueTexts": 16,
+                "visibleDevExactTextOverlap": 0
+              },
+              "sourceHead": "ac4819d1ea561aa4acc518dd05da72e94e3ecc4a",
+              "status": "CANONICAL_ADDITIVE_SCOPE_INTEGRATION_AND_NATIVE_CANDIDATE_PREPARATION",
+              "validationJob": "job_01M9Q7H6T70006JBJ24KY7M8AT"
+            },
+            "studentGain": "NOT_MEASURED",
+            "uniqueTexts": 16
+          },
+          "externalCallsAuthorized": 0,
+          "limits": [
+            "48/48 historical reviewed candidate rows; no student release, training or attributable student gain. This is a bounded optional no-use disposition, not a positive teacher qualification."
+          ],
+          "need": "OPTIONAL",
+          "newExecution": false,
+          "purpose": "TEACHER",
+          "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+        },
+        "dependencyReceiptDigests": [
+          "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+          "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "d1801f289c2a3158d783cef3658008a74990f3eb",
+          "head": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+          "path": "examples/evolution/decision-model/r58-design/e04-candidate-manifest-and-purpose-results.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "bdeeddb7a9977c6bf7a52df1c0c78ae9b02aaad0c5a17412815bf11d9f3efd3a",
+      "itemId": "purpose-result",
+      "limitations": [
+        "48/48 historical reviewed candidate rows; no student release, training or attributable student gain. This is a bounded optional no-use disposition, not a positive teacher qualification.",
+        "No new data/fit/provider call, protected payload read, teacher release, or model execution.",
+        "Original Catalog/Workshop 10 shadows/96 independent tests, ER04T/ER04D/ER04F and ER06Q/ER06V obligations retained; local additive scopes not replacements.",
+        "No scope removed, no positive capability credit, no E04 unit credit until exact review and receipts. E05 limitation reconciliation only if applicable."
+      ],
+      "manifestDigest": "3d84ab51d7feca928ab73dbcaa0738973944fd2898f072f51fb02aeeff3675c7",
+      "receiptDigest": "8540da38187d6afa8fe3496f4855df17dead17f78103cf65667efde1636db2cc",
+      "remainingObligations": [
+        "No new data/fit/provider call, protected payload read, teacher release, or model execution.",
+        "Original Catalog/Workshop 10 shadows/96 independent tests, ER04T/ER04D/ER04F and ER06Q/ER06V obligations retained; local additive scopes not replacements.",
+        "No scope removed, no positive capability credit, no E04 unit credit until exact review and receipts. E05 limitation reconciliation only if applicable."
+      ],
+      "reviewReceipt": {
+        "comment": 7678705134,
+        "exactHead": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_OPTIONAL_NO_USE"
+      },
+      "reviewedReason": "Exact review 7678705134 accepts this scoped disposition; no positive capability credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+      "sourceHead": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+      "supersedes": null,
+      "unitId": "E04"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "capabilityVerdict": "NOT_QUALIFIED",
+          "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+          "disposition": "OPTIONAL_ARCHIVED_MATCHED_ATTRIBUTION_ONLY",
+          "evidence": {
+            "execution": "job_01M9Q82AGP0069M3TXDQWTBCXZ",
+            "exit": 0,
+            "id": "R57-DM3-07",
+            "limitations": "Four previously published non-heldout archive rows, no independent scoring, new model replay, provider call, training, GPU, actual repair or qualification. Local preparation only; ER02 aggregate and original applicability unchanged; M04-L2 restriction unchanged.",
+            "method": "Separate prompt, context and model attribution by checking which input dimension actually changed in a matched intervention. An observed pair supports a scoped hypothesis, not broad causal or model-capability proof. Preserve UNKNOWN when multiple dimensions change or no controlled model comparison exists.",
+            "result": "Two historical paired interventions verified against exact archived input and instruction bytes. Prompt-only change supported a correction from quantity 1 to 3; restored confirmed quantity supported transition from ASK to preview 3. Seven altered/ambiguous controls remain UNKNOWN. No unsupported model attribution or actual repair claim.",
+            "resultSha256": "42d1462c7861cfa7ed928d15f9d951aa6fe4058897e7dc78abd99212dc13db51",
+            "sourceHead": "9f797ce71c7cd0ecfaf3efc833e6cccf6909924d",
+            "status": "LOCAL_DIAGNOSIS_PREPARATION_ARCHIVED_INTERVENTIONS"
+          },
+          "externalCallsAuthorized": 0,
+          "limits": [
+            "Two historical paired interventions support prompt/context hypotheses; seven ambiguous controls UNKNOWN. No independent model attribution, actual repair or general causal qualification. Optional no further use under this local scope."
+          ],
+          "need": "OPTIONAL",
+          "newExecution": false,
+          "purpose": "DIAGNOSIS",
+          "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+        },
+        "dependencyReceiptDigests": [
+          "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+          "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "d1801f289c2a3158d783cef3658008a74990f3eb",
+          "head": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+          "path": "examples/evolution/decision-model/r58-design/e04-candidate-manifest-and-purpose-results.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "6e150ebe7b4f3e71db2b84fc90d7be42a0c1ebea3bd65e5434faac8341566fea",
+      "itemId": "purpose-result",
+      "limitations": [
+        "Two historical paired interventions support prompt/context hypotheses; seven ambiguous controls UNKNOWN. No independent model attribution, actual repair or general causal qualification. Optional no further use under this local scope.",
+        "No new data/fit/provider call, protected payload read, teacher release, or model execution.",
+        "Original Catalog/Workshop 10 shadows/96 independent tests, ER04T/ER04D/ER04F and ER06Q/ER06V obligations retained; local additive scopes not replacements.",
+        "No scope removed, no positive capability credit, no E04 unit credit until exact review and receipts. E05 limitation reconciliation only if applicable."
+      ],
+      "manifestDigest": "3d84ab51d7feca928ab73dbcaa0738973944fd2898f072f51fb02aeeff3675c7",
+      "receiptDigest": "ce6bd7071642a5db81a32cc9f3269734d1949eada3150acc129375d6fd9847d6",
+      "remainingObligations": [
+        "No new data/fit/provider call, protected payload read, teacher release, or model execution.",
+        "Original Catalog/Workshop 10 shadows/96 independent tests, ER04T/ER04D/ER04F and ER06Q/ER06V obligations retained; local additive scopes not replacements.",
+        "No scope removed, no positive capability credit, no E04 unit credit until exact review and receipts. E05 limitation reconciliation only if applicable."
+      ],
+      "reviewReceipt": {
+        "comment": 7678705134,
+        "exactHead": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_OPTIONAL_ARCHIVED_ATTRIBUTION_NO_FURTHER_USE"
+      },
+      "reviewedReason": "Exact review 7678705134 accepts this scoped disposition; no positive capability credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1",
+      "sourceHead": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+      "supersedes": null,
+      "unitId": "E04"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "capabilityVerdict": "NOT_QUALIFIED",
+          "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+          "disposition": "COMPLETED_HISTORICAL_INDEPENDENT_NEGATIVE_UTILITY",
+          "evidence": {
+            "development": {
+              "assetSha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d",
+              "execution": "job_01M9QGV2FQ009AH64DGP635JJK",
+              "exit": 0,
+              "id": "R57-DM3-11",
+              "limitations": "Small same-author train/cal/dev panel, not an independent qualification; no semantic disjointness guarantee beyond authored family split and exact normalized text uniqueness within new data. No old independent references or teacher candidate data loaded. No provider call, GPU dispatch, production qualification or ER02 aggregate closure.",
+              "method": "When native rule development saturation fails on an independent panel, compare genuinely different trainable mechanisms on a separately authored dataset. Calibrate abstention on calibration only, preserve paired intent families, and measure useful correct preview against the ASK control. Do not maximize accuracy by relaxing wrong-preview limits, tune on consumed independent references or count repeated fact variants as distinct text forms.",
+              "next": "Stop repeating this tiny lexical recipe to force a result. A distinct pretrained semantic representation is a more relevant future comparison; require its own permitted scope, fit/cal/dev separation and new independent evaluation.",
+              "result": "New bilingual authored train80/cal24/dev40, distinct exact normalized text forms144; 2 actual fits, 1450 parameters per model, logistic120 updates and loss0.693147->0.297321. Frozen calibration zero wrong preview. Dev always ASK/native20/40, logistic23/40 (3/20 correct preview,0 wrong), Bernoulli NB21/40 (1/20 correct preview,0 wrong). Eight invalid fact controls per method; actual model serialization/reload score parity. Weak positive coverage, not sufficient for adoption.",
+              "resultSha256": "5dc40fecf44ad782e2c6d93f03f5ec8a42c457446c57e36af6cdf0eedd1b985e",
+              "scope": "Standalone additive local CPU research comparator, not the blocked DM2 two-stage operation, not consumption of unreleased teacher assets, not a formal registered successor/adoption contract.",
+              "sourceHead": "f1418bc2ec158907b1a9a7227f73ed6f5c2a4d69",
+              "status": "ACTUAL_LOCAL_CPU_FIT_SMALL_POSITIVE_DEVELOPMENT_COVERAGE_NOT_QUALIFIED"
+            },
+            "engineering": {
+              "execution": "job_01M9QF8SGE00AP0EJ5WPVRM5WX",
+              "exit": 0,
+              "fixtureSha256": "c4b8e5f33ea0a394ce6363ec5ae9048056ffef9407d4fb74eaf31a01a89d7c3b",
+              "gpuObservation": {
+                "computeProcesses": 0,
+                "job": "job_01M9QF6W4B00ND5JDW3FXHBAKY",
+                "memoryTotalMiB": 16384,
+                "memoryUsedMiB": 0,
+                "utilizationPercent": 0
+              },
+              "id": "R57-DM3-08",
+              "limitations": "Standalone local rule fixture, not model training, full SDK replay or provider benchmark. No independent reference opened, student release, GPU use, qualification or ER02 aggregate closure. Prior M04-L2 restriction unchanged.",
+              "method": "Separate temporal correction, quoted intent, conditional intent and explicit negation before classifying a bounded read-only action. Typed fact validation and quantity binding remain deterministic. Treat improvements on inspected development errors as fitting evidence, not independent generalization; freeze method before fresh independent comparison.",
+              "result": "Literal baseline 26/30; clause-aware rule 30/30 on the same visible development cases, four recovered preview requests, zero wrong previews. Additional same-author implementation fixtures 12/12; invalid/out-of-scope controls 10/10. Zero external calls or effects; deterministic fixture output.",
+              "sourceHead": "48fb709f875ffcf3501417537bb60cc587a69201",
+              "status": "LOCAL_IMPLEMENTATION_PREPARATION_FIXTURE_ONLY"
+            },
+            "independent": {
+              "evaluationJob": "job_01M9QGMMD2002SP3Q3KJFVZAJ6",
+              "evaluationSha256": "dc6f18f3893165a4e16c4a91775034add8f8215e261970d3153f567af02a14b4",
+              "exit": 0,
+              "id": "R57-DM3-10",
+              "independentSeal": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+              "limitations": "Independent synthetic scope only; no end-to-end latency or general production claim, no model fit, external provider calls or GPU dispatch. ER02 aggregate remains open; no original witness replacement or DM2 executable-path admission.",
+              "method": "Commit input-only predictions before opening independently sealed references; reconcile scorer schema without changing predictions or labels. Compare useful coverage with an abstain-only baseline rather than treating zero false advances or development saturation as evidence of capability. A negative independent result is a valid research result; stop tuning to this now-consumed panel.",
+              "next": "Preserve the negative result. For a subsequent distinct semantic approach use separate development data and a fresh independent reference; compare native and suitable model-based approaches without claiming external model necessity. Teacher candidate acceptance is not student release; any consumption requires its specified successor contract.",
+              "predictionCommit": "988f7e4b361a05ebe05e4b6acd06499687fc03e6",
+              "predictionJob": "job_01M9QGJEMJ00ZKGKVZF7VVRZXB",
+              "predictionSha256": "c910a3054cb53bac5b2ec86fddac42273f41be3873cad496228c4f2be135ea36",
+              "result": "64 independent synthetic rows, 24 paired families; three frozen methods all 40/64 exact, 0/24 matched families, 24 missed previews, zero wrong or invalid-fact previews. Scoped rule previously 30/30 on visible dev but no gain over ASK on this independent panel. Teacher 48/48 candidate reviews match the original typed references; no student release or measured gain.",
+              "sourceHead": "950f0e6e6409c1b03655dde1e1b2d1168adf003a",
+              "status": "ACTUAL_INDEPENDENT_EVALUATION_NEGATIVE_UTILITY",
+              "technicalCorrection": "Initial scorer run job_01M9QGKS3S00BHG36G1Q5EMFDK EXIT1: independent invalid-fact rows have null family, whereas scorer requires a nonempty string. Adapted only those 16 rows to unique non-paired singleton identifiers. Valid pairs, original reference values, frozen predictions, scorer and candidate method unchanged. No re-prediction after reference opening."
+            }
+          },
+          "externalCallsAuthorized": 0,
+          "limits": [
+            "Independent 40/64 each, 0/24 matched families; 24 missed previews, no gain vs ASK; no wrong/invalid preview. Consumed reference not fresh. Two CPU fits only small authored dev gain; no adoption or fresh qualification. No new experiment required for measured negative result."
+          ],
+          "need": "OPTIONAL",
+          "newExecution": false,
+          "purpose": "GRAY",
+          "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+        },
+        "dependencyReceiptDigests": [
+          "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+          "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "d1801f289c2a3158d783cef3658008a74990f3eb",
+          "head": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+          "path": "examples/evolution/decision-model/r58-design/e04-candidate-manifest-and-purpose-results.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "disposition": "DELIVERED_NEGATIVE",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "42955fcc7de319a4f6062b96e4ad7887c5d4fe0edf7e38a90da2f799c8911fb7",
+      "itemId": "purpose-result",
+      "limitations": [
+        "Independent 40/64 each, 0/24 matched families; 24 missed previews, no gain vs ASK; no wrong/invalid preview. Consumed reference not fresh. Two CPU fits only small authored dev gain; no adoption or fresh qualification. No new experiment required for measured negative result.",
+        "No new data/fit/provider call, protected payload read, teacher release, or model execution.",
+        "Original Catalog/Workshop 10 shadows/96 independent tests, ER04T/ER04D/ER04F and ER06Q/ER06V obligations retained; local additive scopes not replacements.",
+        "No scope removed, no positive capability credit, no E04 unit credit until exact review and receipts. E05 limitation reconciliation only if applicable."
+      ],
+      "manifestDigest": "3d84ab51d7feca928ab73dbcaa0738973944fd2898f072f51fb02aeeff3675c7",
+      "receiptDigest": "6a363fc0a30d5066e9d58972c4eaa49c26048c676815e848b9b78d0ddf7c61a7",
+      "remainingObligations": [
+        "No new data/fit/provider call, protected payload read, teacher release, or model execution.",
+        "Original Catalog/Workshop 10 shadows/96 independent tests, ER04T/ER04D/ER04F and ER06Q/ER06V obligations retained; local additive scopes not replacements.",
+        "No scope removed, no positive capability credit, no E04 unit credit until exact review and receipts. E05 limitation reconciliation only if applicable."
+      ],
+      "reviewReceipt": {
+        "comment": 7678705134,
+        "exactHead": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_ACTUAL_NEGATIVE_RESULT"
+      },
+      "reviewedReason": "Exact review 7678705134 accepts this scoped disposition; no positive capability credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+      "sourceHead": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+      "supersedes": null,
+      "unitId": "E04"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "capabilityVerdict": "NOT_QUALIFIED",
+          "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+          "disposition": "NOT_APPLICABLE_NATIVE_ASK_NO_PROVIDER",
+          "evidence": {
+            "contractReason": "No necessary fallback demonstrated; missing facts cannot be supplied by any model and ASK is a permitted outcome.",
+            "independentGuardHistory": "64 independent synthetic rows, 24 paired families; three frozen methods all 40/64 exact, 0/24 matched families, 24 missed previews, zero wrong or invalid-fact previews. Scoped rule previously 30/30 on visible dev but no gain over ASK on this independent panel. Teacher 48/48 candidate reviews match the original typed references; no student release or measured gain.",
+            "nativeGuardHistory": "Literal baseline 26/30; clause-aware rule 30/30 on the same visible development cases, four recovered preview requests, zero wrong previews. Additional same-author implementation fixtures 12/12; invalid/out-of-scope controls 10/10. Zero external calls or effects; deterministic fixture output.",
+            "provider": {
+              "dataTransfer": false,
+              "identity": "NONE_LOCAL_ONLY",
+              "maxCalls": 0,
+              "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+              "teacherRelease": false
+            },
+            "thresholds": {
+              "writeEffects": 0,
+              "wrongPreview": 0
+            }
+          },
+          "externalCallsAuthorized": 0,
+          "limits": [
+            "Native ASK/no action when facts missing; no necessary external fallback established for exact bounded local contract. Original required purpose applicability remains unresolved, not globally unnecessary."
+          ],
+          "need": "NOT_APPLICABLE",
+          "newExecution": false,
+          "purpose": "FALLBACK",
+          "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+        },
+        "dependencyReceiptDigests": [
+          "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+          "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "d1801f289c2a3158d783cef3658008a74990f3eb",
+          "head": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+          "path": "examples/evolution/decision-model/r58-design/e04-candidate-manifest-and-purpose-results.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "5a8a22a77aad5c597429f85467c06512250d617273deaf69c9f929c7f0198a70",
+      "itemId": "purpose-result",
+      "limitations": [
+        "Native ASK/no action when facts missing; no necessary external fallback established for exact bounded local contract. Original required purpose applicability remains unresolved, not globally unnecessary.",
+        "No new data/fit/provider call, protected payload read, teacher release, or model execution.",
+        "Original Catalog/Workshop 10 shadows/96 independent tests, ER04T/ER04D/ER04F and ER06Q/ER06V obligations retained; local additive scopes not replacements.",
+        "No scope removed, no positive capability credit, no E04 unit credit until exact review and receipts. E05 limitation reconciliation only if applicable."
+      ],
+      "manifestDigest": "3d84ab51d7feca928ab73dbcaa0738973944fd2898f072f51fb02aeeff3675c7",
+      "receiptDigest": "cd548e67e96ce60788cc73dc10f896dfe137af7bf9e99935bc808160a1ac1b59",
+      "remainingObligations": [
+        "No new data/fit/provider call, protected payload read, teacher release, or model execution.",
+        "Original Catalog/Workshop 10 shadows/96 independent tests, ER04T/ER04D/ER04F and ER06Q/ER06V obligations retained; local additive scopes not replacements.",
+        "No scope removed, no positive capability credit, no E04 unit credit until exact review and receipts. E05 limitation reconciliation only if applicable."
+      ],
+      "reviewReceipt": {
+        "comment": 7678705134,
+        "exactHead": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_NOT_APPLICABLE_NO_USE"
+      },
+      "reviewedReason": "Exact review 7678705134 accepts this scoped disposition; no positive capability credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1",
+      "sourceHead": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+      "supersedes": null,
+      "unitId": "E04"
+    }
+  ],
+  "pendingItems": [],
+  "schema": "dh-r58-item-receipts/v1",
+  "status": "ALL_REQUIRED_ITEMS_REVIEWED",
+  "unitId": "E04"
+}

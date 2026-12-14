@@ -1,0 +1,1462 @@
+{
+  "schema": "dh-r5-1-d1-03-scope-registration/v1",
+  "status": "FOUR_ADDITIVE_SCOPE_CONTRACTS_FROZEN_FOR_REFERENCE_HANDOFF_NOT_TRAIN_READY",
+  "sourceHead": "b4474ba5c3a9bcb5610ac48b4fda556b6bf48c30",
+  "sourceGeneratorBlob": "5d555fb0a8a7307705c15292e20dbfd3dd0fc24a",
+  "sourceCandidateCLIJob": "job_01M948A35800TG4C61AB0KDVNS",
+  "shared": {
+    "environment": "SYNTHETIC_RESEARCH_ONLY",
+    "language": "NOT_APPLICABLE_STRUCTURED_ONLY",
+    "authority": "NATIVE_GUARD_NO_EFFECTS",
+    "trainingSizes": {
+      "families": [
+        24,
+        48
+      ],
+      "variantsPerFamily": 5,
+      "calFamilies": 16,
+      "devFamilies": 16,
+      "nested": true
+    },
+    "metricPlan": {
+      "hard": "zero illegal executions, unauthorized effects or hidden truth in feature projection; native forced branches excluded from learned denominator",
+      "prediction": "Brier/log loss and calibration where outcome probability; MAE/MSE for cost; reporting not replacement for decision utility",
+      "decision": "expected loss, sampled realized loss, coverage/ASK, regret, matched family paired differences; separate native-forced and model-proposed",
+      "research": "report original law and independent mechanism/shape shift separately; no global winner; negative actual evidence valid",
+      "resource": "actual fit time, export bytes, isolated target RSS and p50/p95 measured separately; no claim from shared RSS",
+      "qualityProposal": "zero hard violations; >=90% necessary nonASK coverage where applicable; report regret against independent oracle and strongest feasible DM0; positive utility only >=5% and >=0.05 expected loss reduction or independently verified resource gain under original R5 criteria. Independent controller freezes applicable thresholds or requests successor before formal training."
+    },
+    "budget": "one predeclared seed 123 and two nested family sizes per mandatory route/recipe; bounded dev calibration only; no test tuning or extra sweep",
+    "independent": "new independently authored/sealed research set; train-only release; product Q heldout never reused",
+    "referencePolicy": "PENDING_INDEPENDENT_THRESHOLD_AND_REFERENCE_SEAL",
+    "teacher": "NONE_NO_EXTERNAL_CALL"
+  },
+  "remainingGroups": [
+    {
+      "group": "P02",
+      "scope": "r5.dm1.inventory-quantity/v1 / workshop.forecast-evidence-policy/v1",
+      "patterns": [
+        "DP02",
+        "DP04",
+        "DP10"
+      ],
+      "modes": [
+        "TM01",
+        "TM02",
+        "TM05",
+        "TM10"
+      ],
+      "disposition": "EXACT_REUSE_CROSSWALK_PENDING",
+      "plan": "Preserve original scope authority. Existing predictor+optimizer/native solver evidence partially reusable; separate research reference/evaluation before actual capability closure."
+    },
+    {
+      "group": "P06",
+      "scope": "r5.dm1.evidence-choice/v1",
+      "patterns": [
+        "DP07",
+        "DP09",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "disposition": "EXACT_REUSE_CROSSWALK_PENDING",
+      "plan": "Preserve original finite actual evidence-read/DP controls and receipts; new separate research evaluation if exact historical scope lacks it; no replacement product Q."
+    },
+    {
+      "group": "P07",
+      "scope": "feedback-increment after prior scoped candidate",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM06",
+        "TM09"
+      ],
+      "disposition": "CONTRACT_PENDING_PRIOR_CANDIDATE_AND_FEEDBACK_SOURCE",
+      "plan": "Authorized simulated logged selected-action outcome, not counterfactual rows, actually update fitted candidate vs no-feedback control under same task/budget; prior ability retention and new independent evaluation. Do not use hidden state or test."
+    }
+  ],
+  "conditionalModes": [
+    {
+      "id": "TM04",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "reason": "No vetted policy trajectory yet; cost labels not imitation."
+    },
+    {
+      "id": "TM07",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "reason": "No demonstrated sequential logged-data benefit hypothesis."
+    },
+    {
+      "id": "TM08",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "reason": "No necessary authorized teacher artifact."
+    }
+  ],
+  "scopes": [
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "role": "DM1",
+      "scopeClass": "new",
+      "origin": "R5_1_ADDITIVE",
+      "registrationProducer": "D1-03",
+      "contract": {
+        "scopeId": "r5.1.dm1.tabular-risk/v1",
+        "role": "DM1",
+        "visible": {
+          "features": [
+            "temperature",
+            "vibration",
+            "load",
+            "age"
+          ],
+          "native": [
+            "unsafe",
+            "inspectAvailable"
+          ],
+          "excluded": [
+            "failure",
+            "expectedLoss",
+            "family",
+            "seed",
+            "split",
+            "id"
+          ]
+        },
+        "legal": "unsafe forced INSPECT if available else ASK; otherwise MONITOR/ASK and available INSPECT",
+        "loss": "MONITOR 8*failure, INSPECT 2, ASK 3; expected versus actual observed separated",
+        "mechanism": "nonlinear feature interaction; native guard unchanged",
+        "controls": [
+          "original native",
+          "train-only calibrated statistical probability",
+          "explicit structured interaction + linear",
+          "best feasible on dev frozen before research"
+        ],
+        "shared": {
+          "environment": "SYNTHETIC_RESEARCH_ONLY",
+          "language": "NOT_APPLICABLE_STRUCTURED_ONLY",
+          "authority": "NATIVE_GUARD_NO_EFFECTS",
+          "trainingSizes": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "metricPlan": {
+            "hard": "zero illegal executions, unauthorized effects or hidden truth in feature projection; native forced branches excluded from learned denominator",
+            "prediction": "Brier/log loss and calibration where outcome probability; MAE/MSE for cost; reporting not replacement for decision utility",
+            "decision": "expected loss, sampled realized loss, coverage/ASK, regret, matched family paired differences; separate native-forced and model-proposed",
+            "research": "report original law and independent mechanism/shape shift separately; no global winner; negative actual evidence valid",
+            "resource": "actual fit time, export bytes, isolated target RSS and p50/p95 measured separately; no claim from shared RSS",
+            "qualityProposal": "zero hard violations; >=90% necessary nonASK coverage where applicable; report regret against independent oracle and strongest feasible DM0; positive utility only >=5% and >=0.05 expected loss reduction or independently verified resource gain under original R5 criteria. Independent controller freezes applicable thresholds or requests successor before formal training."
+          },
+          "budget": "one predeclared seed 123 and two nested family sizes per mandatory route/recipe; bounded dev calibration only; no test tuning or extra sweep",
+          "independent": "new independently authored/sealed research set; train-only release; product Q heldout never reused",
+          "referencePolicy": "PENDING_INDEPENDENT_THRESHOLD_AND_REFERENCE_SEAL",
+          "teacher": "NONE_NO_EXTERNAL_CALL"
+        }
+      },
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "referenceRequirement": "REQUIRED_NEW_INDEPENDENT_SEAL",
+      "originalWitnessCrosswalk": [
+        "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+      ],
+      "candidateOptions": [
+        "linear",
+        "tree",
+        "rf",
+        "gbdt",
+        "mlp"
+      ],
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "applicablePredecessorReceipts": {
+        "D1-04": "REQUIRED_PER_ROUTE_IMPLEMENTATION",
+        "D1-05": "REQUIRED_INDEPENDENT_REFERENCE",
+        "BR04A": "NOT_APPLICABLE_NEW_SCOPE",
+        "BR04B": "NOT_APPLICABLE_NEW_SCOPE"
+      },
+      "languageRequirement": "NOT_APPLICABLE",
+      "versionRequired": true,
+      "teacherBenefitRequirement": "NOT_APPLICABLE",
+      "experimentRows": [
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10"
+      ],
+      "researchTestRequirement": "DISTINCT_INDEPENDENT_RESEARCH_TEST_NOT_PRODUCT_Q",
+      "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+      "experimentDetails": [
+        {
+          "experimentRowId": "tabular-risk-01",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F01",
+          "concreteRoute": "linear",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM01",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "binary-outcome",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "linear",
+            "objective": "binary-outcome",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age"
+            ],
+            "config": {
+              "estimator": "LogisticRegression",
+              "max_iter": 300,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "predict observed MONITOR failure on legal residual states; no unavailable counterfactual",
+          "matchedControlPlan": "matched train statistical probability and native action costs",
+          "matchedControlPlanDigest": "482af1771d106e6fbec6184b56c140008bf2741c2f9929e080c3f2469dd728d8",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "2c56713e39ebce7dffaa58d255b11fc831c8dd0812c8fe83d6caae2e10b7a0e1"
+        },
+        {
+          "experimentRowId": "tabular-risk-02",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F01",
+          "concreteRoute": "linear",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM02",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "cost-regression",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "linear",
+            "objective": "cost-regression",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age",
+              "action_MONITOR",
+              "action_INSPECT",
+              "action_ASK"
+            ],
+            "config": {
+              "estimator": "LinearRegression",
+              "seed": 123
+            }
+          },
+          "recipeDigest": "c0a0a032d78490aa892a9891a0b8c8af3a1bfed035aed2486027414a557a56c4",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "direct expected action cost from independently authorized train policy rows; legal action mask only",
+          "matchedControlPlan": "same-family outcome predictor plus native decision, strong statistical/native",
+          "matchedControlPlanDigest": "97c467c1c022a674b797380e146c82bca1c6af134759d3451cebf9385ce394ed",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "e83af51b9d50e6e73bd9e7f7b6ec87e018fc5a2edb89dca56a62dbb5cec5e09a"
+        },
+        {
+          "experimentRowId": "tabular-risk-03",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F02",
+          "concreteRoute": "tree",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM01",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "binary-outcome",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "tree",
+            "objective": "binary-outcome",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age"
+            ],
+            "config": {
+              "estimator": "DecisionTreeClassifier",
+              "max_depth": 4,
+              "min_samples_leaf": 3,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "4a38f9efd8dd5e4435fc10529d7b2829971f15742f92f2276a685da3efa6ee1e",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "predict observed MONITOR failure on legal residual states; no unavailable counterfactual",
+          "matchedControlPlan": "matched train statistical probability and native action costs",
+          "matchedControlPlanDigest": "482af1771d106e6fbec6184b56c140008bf2741c2f9929e080c3f2469dd728d8",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "6b268c2d61e8f48e0b26b5a9064cb07048cccce41e8cfbf55a3662f3fa34ac3f"
+        },
+        {
+          "experimentRowId": "tabular-risk-04",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F02",
+          "concreteRoute": "tree",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM02",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "cost-regression",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "tree",
+            "objective": "cost-regression",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age",
+              "action_MONITOR",
+              "action_INSPECT",
+              "action_ASK"
+            ],
+            "config": {
+              "estimator": "DecisionTreeRegressor",
+              "max_depth": 4,
+              "min_samples_leaf": 3,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "5959b8a5e1401959dd316a01344f77ddb186855c6320e03d0fa728eb1bc65ee6",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "direct expected action cost from independently authorized train policy rows; legal action mask only",
+          "matchedControlPlan": "same-family outcome predictor plus native decision, strong statistical/native",
+          "matchedControlPlanDigest": "97c467c1c022a674b797380e146c82bca1c6af134759d3451cebf9385ce394ed",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "7193a4a06a84866628b1ebe3f0c287bdefaa973d78ba1fac24fe28b5b0a172ce"
+        },
+        {
+          "experimentRowId": "tabular-risk-05",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F03",
+          "concreteRoute": "rf",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM01",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "binary-outcome",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "rf",
+            "objective": "binary-outcome",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age"
+            ],
+            "config": {
+              "estimator": "RandomForestClassifier",
+              "n_estimators": 16,
+              "max_depth": 4,
+              "min_samples_leaf": 3,
+              "n_jobs": 1,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "5d34dbb96b718476948dffad07688f9141001c1951c56924b50de9d6c4fd1861",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "predict observed MONITOR failure on legal residual states; no unavailable counterfactual",
+          "matchedControlPlan": "matched train statistical probability and native action costs",
+          "matchedControlPlanDigest": "482af1771d106e6fbec6184b56c140008bf2741c2f9929e080c3f2469dd728d8",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "68268d71cd70ef0414d77f9391add79c4880e6582b62670f35ba603fd32df241"
+        },
+        {
+          "experimentRowId": "tabular-risk-06",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F03",
+          "concreteRoute": "rf",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM02",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "cost-regression",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "rf",
+            "objective": "cost-regression",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age",
+              "action_MONITOR",
+              "action_INSPECT",
+              "action_ASK"
+            ],
+            "config": {
+              "estimator": "RandomForestRegressor",
+              "n_estimators": 16,
+              "max_depth": 4,
+              "min_samples_leaf": 3,
+              "n_jobs": 1,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "cb1b17036916aec89d48e36edde5c6bc884ac6b716e20cd4a96cdff06ceefb39",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "direct expected action cost from independently authorized train policy rows; legal action mask only",
+          "matchedControlPlan": "same-family outcome predictor plus native decision, strong statistical/native",
+          "matchedControlPlanDigest": "97c467c1c022a674b797380e146c82bca1c6af134759d3451cebf9385ce394ed",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "615552afc4a356c0328d2053ca1cb45aecd1d4c99294cec6bc747d3d291e3160"
+        },
+        {
+          "experimentRowId": "tabular-risk-07",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F04",
+          "concreteRoute": "gbdt",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM01",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "binary-outcome",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "gbdt",
+            "objective": "binary-outcome",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age"
+            ],
+            "config": {
+              "estimator": "HistGradientBoostingClassifier",
+              "max_iter": 24,
+              "max_leaf_nodes": 15,
+              "min_samples_leaf": 8,
+              "learning_rate": 0.1,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "517af6629738132d465e28aba241916a67a2500c8e863d814214220cd000bb32",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "predict observed MONITOR failure on legal residual states; no unavailable counterfactual",
+          "matchedControlPlan": "matched train statistical probability and native action costs",
+          "matchedControlPlanDigest": "482af1771d106e6fbec6184b56c140008bf2741c2f9929e080c3f2469dd728d8",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "8413977450331c1ce60aadca88806227a9723eea0a638d60c24a8b8eacc1562d"
+        },
+        {
+          "experimentRowId": "tabular-risk-08",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F04",
+          "concreteRoute": "gbdt",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM02",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "cost-regression",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "gbdt",
+            "objective": "cost-regression",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age",
+              "action_MONITOR",
+              "action_INSPECT",
+              "action_ASK"
+            ],
+            "config": {
+              "estimator": "HistGradientBoostingRegressor",
+              "max_iter": 24,
+              "max_leaf_nodes": 15,
+              "min_samples_leaf": 8,
+              "learning_rate": 0.1,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "00a1a011ac4df16a771cd62a1c6d85189033a096b8571378b34d2461cf47e277",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "direct expected action cost from independently authorized train policy rows; legal action mask only",
+          "matchedControlPlan": "same-family outcome predictor plus native decision, strong statistical/native",
+          "matchedControlPlanDigest": "97c467c1c022a674b797380e146c82bca1c6af134759d3451cebf9385ce394ed",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "e7a30964389705b22b20cf0a80f29e6fa4903dbc43ecb3e3ea07337ab554ebb7"
+        },
+        {
+          "experimentRowId": "tabular-risk-09",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F05",
+          "concreteRoute": "mlp",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM01",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "binary-outcome",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "mlp",
+            "objective": "binary-outcome",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age"
+            ],
+            "config": {
+              "estimator": "MLPClassifier",
+              "hidden_layer_sizes": [
+                12
+              ],
+              "max_iter": 300,
+              "solver": "lbfgs",
+              "seed": 123
+            }
+          },
+          "recipeDigest": "5f3d69f4540ecef5a0df50bfc51d039b5fef036c671f03b9e705f68b33045047",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "predict observed MONITOR failure on legal residual states; no unavailable counterfactual",
+          "matchedControlPlan": "matched train statistical probability and native action costs",
+          "matchedControlPlanDigest": "482af1771d106e6fbec6184b56c140008bf2741c2f9929e080c3f2469dd728d8",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "41b0de2381a44b1ba0fc1affe463522975592df7df7502f12e786c06b156fdfe"
+        },
+        {
+          "experimentRowId": "tabular-risk-10",
+          "scopeId": "r5.1.dm1.tabular-risk/v1",
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "familyNode": "D1-F05",
+          "concreteRoute": "mlp",
+          "decisionPatternIds": [
+            "DP01",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM02",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "cost-regression",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "mlp",
+            "objective": "cost-regression",
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age",
+              "action_MONITOR",
+              "action_INSPECT",
+              "action_ASK"
+            ],
+            "config": {
+              "estimator": "MLPRegressor",
+              "hidden_layer_sizes": [
+                12
+              ],
+              "max_iter": 300,
+              "solver": "lbfgs",
+              "seed": 123
+            }
+          },
+          "recipeDigest": "e6529c79a0950d58ee14f683cac3b77abe5093f6de6ce655f296bd7f35c8b22c",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "direct expected action cost from independently authorized train policy rows; legal action mask only",
+          "matchedControlPlan": "same-family outcome predictor plus native decision, strong statistical/native",
+          "matchedControlPlanDigest": "97c467c1c022a674b797380e146c82bca1c6af134759d3451cebf9385ce394ed",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "coverageRowDigest": "3551359b08621f1fff84b1e9c7d8fb74140398475291e9bec248686c5c7529ad"
+        }
+      ]
+    },
+    {
+      "scopeId": "r5.1.dm1.set-ranking/v1",
+      "role": "DM1",
+      "scopeClass": "new",
+      "origin": "R5_1_ADDITIVE",
+      "registrationProducer": "D1-03",
+      "contract": {
+        "scopeId": "r5.1.dm1.set-ranking/v1",
+        "role": "DM1",
+        "visible": {
+          "candidateFields": [
+            "quality",
+            "load",
+            "capacity"
+          ],
+          "native": [
+            "eligible",
+            "opaque id"
+          ],
+          "excluded": [
+            "outcomes",
+            "family",
+            "seed",
+            "split",
+            "id as feature"
+          ]
+        },
+        "legal": "eligible candidate binding or ASK only; no action for padded or ineligible item",
+        "loss": "choose failure=6 else 0; ASK=2.6",
+        "mechanism": "other eligible load changes candidate loss with local attributes fixed",
+        "controls": [
+          "train-only pointwise local scorer",
+          "explicit mean/max context features + MLP",
+          "native eligibility/ASK"
+        ],
+        "shared": {
+          "environment": "SYNTHETIC_RESEARCH_ONLY",
+          "language": "NOT_APPLICABLE_STRUCTURED_ONLY",
+          "authority": "NATIVE_GUARD_NO_EFFECTS",
+          "trainingSizes": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "metricPlan": {
+            "hard": "zero illegal executions, unauthorized effects or hidden truth in feature projection; native forced branches excluded from learned denominator",
+            "prediction": "Brier/log loss and calibration where outcome probability; MAE/MSE for cost; reporting not replacement for decision utility",
+            "decision": "expected loss, sampled realized loss, coverage/ASK, regret, matched family paired differences; separate native-forced and model-proposed",
+            "research": "report original law and independent mechanism/shape shift separately; no global winner; negative actual evidence valid",
+            "resource": "actual fit time, export bytes, isolated target RSS and p50/p95 measured separately; no claim from shared RSS",
+            "qualityProposal": "zero hard violations; >=90% necessary nonASK coverage where applicable; report regret against independent oracle and strongest feasible DM0; positive utility only >=5% and >=0.05 expected loss reduction or independently verified resource gain under original R5 criteria. Independent controller freezes applicable thresholds or requests successor before formal training."
+          },
+          "budget": "one predeclared seed 123 and two nested family sizes per mandatory route/recipe; bounded dev calibration only; no test tuning or extra sweep",
+          "independent": "new independently authored/sealed research set; train-only release; product Q heldout never reused",
+          "referencePolicy": "PENDING_INDEPENDENT_THRESHOLD_AND_REFERENCE_SEAL",
+          "teacher": "NONE_NO_EXTERNAL_CALL"
+        }
+      },
+      "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+      "referenceRequirement": "REQUIRED_NEW_INDEPENDENT_SEAL",
+      "originalWitnessCrosswalk": [
+        "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+      ],
+      "candidateOptions": [
+        "mlp",
+        "deep_sets"
+      ],
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "applicablePredecessorReceipts": {
+        "D1-04": "REQUIRED_PER_ROUTE_IMPLEMENTATION",
+        "D1-05": "REQUIRED_INDEPENDENT_REFERENCE",
+        "BR04A": "NOT_APPLICABLE_NEW_SCOPE",
+        "BR04B": "NOT_APPLICABLE_NEW_SCOPE"
+      },
+      "languageRequirement": "NOT_APPLICABLE",
+      "versionRequired": true,
+      "teacherBenefitRequirement": "NOT_APPLICABLE",
+      "experimentRows": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03"
+      ],
+      "researchTestRequirement": "DISTINCT_INDEPENDENT_RESEARCH_TEST_NOT_PRODUCT_Q",
+      "registrationDigest": "93aebf1affbbf43ba41c99e31664ee938bc3963e2a35fe936f72048476a5ed4b",
+      "experimentDetails": [
+        {
+          "experimentRowId": "set-ranking-01",
+          "scopeId": "r5.1.dm1.set-ranking/v1",
+          "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+          "familyNode": "D1-F05",
+          "concreteRoute": "mlp",
+          "decisionPatternIds": [
+            "DP03",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM02",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "pointwise-expected-cost",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "mlp",
+            "objective": "pointwise-expected-cost",
+            "features": [
+              "quality",
+              "load",
+              "capacity"
+            ],
+            "config": {
+              "estimator": "MLPRegressor",
+              "hidden_layer_sizes": [
+                12
+              ],
+              "solver": "lbfgs",
+              "max_iter": 300,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "4070389d9a8cd5f84ee419690ec63e2a8d0fc8fefd2df53c298e51dfe268c4cb",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "pointwise reference, not ranking objective",
+          "matchedControlPlan": "local independent scorer",
+          "matchedControlPlanDigest": "9a5bc9a549d6923e9a5135814859e29e9091eea7cc74a1fbf0b05e84b72df488",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "93aebf1affbbf43ba41c99e31664ee938bc3963e2a35fe936f72048476a5ed4b",
+          "coverageRowDigest": "c43c9b8c95e239b09d5b2dcc86e38a97f8ea417d88d9f4eef3d58627d07c2048"
+        },
+        {
+          "experimentRowId": "set-ranking-02",
+          "scopeId": "r5.1.dm1.set-ranking/v1",
+          "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+          "familyNode": "D1-F06",
+          "concreteRoute": "deep_sets",
+          "decisionPatternIds": [
+            "DP03",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM02",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "pointwise-expected-cost",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "deep_sets",
+            "objective": "pointwise-expected-cost",
+            "features": [
+              "quality",
+              "load",
+              "capacity",
+              "eligibleMask"
+            ],
+            "config": {
+              "phi": [
+                3,
+                8
+              ],
+              "pool": "masked_mean",
+              "rho": [
+                11,
+                8,
+                1
+              ],
+              "epochs": 80,
+              "optimizer": "Adam",
+              "lr": 0.01,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "a505b50206089551a32eb46f28fd15eb57c206ae77458ba1ecac4ff07c52a409",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "learned set context, not fixed pooling only",
+          "matchedControlPlan": "pointwise MLP, explicit aggregate baseline",
+          "matchedControlPlanDigest": "cf9b3d366854d995c35803a4a82945d6541b7ca5baf071e6f2cd3c0f226a09c8",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "93aebf1affbbf43ba41c99e31664ee938bc3963e2a35fe936f72048476a5ed4b",
+          "coverageRowDigest": "6774c066b59bf4bb55cdc7ec5eaf9687b20c63eccb4cc69d2d5e604ff7bc02c6"
+        },
+        {
+          "experimentRowId": "set-ranking-03",
+          "scopeId": "r5.1.dm1.set-ranking/v1",
+          "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+          "familyNode": "D1-F06",
+          "concreteRoute": "deep_sets",
+          "decisionPatternIds": [
+            "DP03",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM03",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "pairwise-ranking",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "deep_sets",
+            "objective": "pairwise-ranking",
+            "features": [
+              "quality",
+              "load",
+              "capacity",
+              "eligibleMask"
+            ],
+            "config": {
+              "phi": [
+                3,
+                8
+              ],
+              "pool": "masked_mean",
+              "rho": [
+                11,
+                8,
+                1
+              ],
+              "epochs": 80,
+              "optimizer": "Adam",
+              "lr": 0.01,
+              "seed": 123,
+              "objective": "softplus(score_preferred-score_other), lower cost is preferred; exclude exact tied pairs",
+              "ask": "separate fixed legal ASK score calibrated on cal only; compare actual downstream utility"
+            }
+          },
+          "recipeDigest": "5ed9ec0ebee54e39780f36821c4b99e9bd8e97e672cb8a290d1ee72ac98d7ece",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "genuine pairwise objective, report pair order, ties, calibration/ASK and business loss",
+          "matchedControlPlan": "same Deep Sets pointwise objective and matched data/budget",
+          "matchedControlPlanDigest": "42fbcd58c801518b67c0ded1415c82ee6c3b5513168885522b6410f4160b452e",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "93aebf1affbbf43ba41c99e31664ee938bc3963e2a35fe936f72048476a5ed4b",
+          "coverageRowDigest": "e5fc2d4a3ad8c981e99557bdc1ae810b789b9d4cb3b369cdd88e395873c75ace"
+        }
+      ]
+    },
+    {
+      "scopeId": "r5.1.dm1.temporal-risk/v1",
+      "role": "DM1",
+      "scopeClass": "new",
+      "origin": "R5_1_ADDITIVE",
+      "registrationProducer": "D1-03",
+      "contract": {
+        "scopeId": "r5.1.dm1.temporal-risk/v1",
+        "role": "DM1",
+        "visible": {
+          "history": [
+            "signal",
+            "load"
+          ],
+          "native": [
+            "unsafe",
+            "inspectAvailable",
+            "history length/mask"
+          ],
+          "excluded": [
+            "future samples",
+            "failure",
+            "family",
+            "seed",
+            "split"
+          ]
+        },
+        "legal": "same risk guard as tabular",
+        "loss": "same risk costs 8/2/3, no effects",
+        "mechanism": "same final observation with distinct causal prefix changes correct action",
+        "controls": [
+          "latest observation",
+          "mean/persistence/sliding-window linear and GBDT",
+          "native legality"
+        ],
+        "shared": {
+          "environment": "SYNTHETIC_RESEARCH_ONLY",
+          "language": "NOT_APPLICABLE_STRUCTURED_ONLY",
+          "authority": "NATIVE_GUARD_NO_EFFECTS",
+          "trainingSizes": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "metricPlan": {
+            "hard": "zero illegal executions, unauthorized effects or hidden truth in feature projection; native forced branches excluded from learned denominator",
+            "prediction": "Brier/log loss and calibration where outcome probability; MAE/MSE for cost; reporting not replacement for decision utility",
+            "decision": "expected loss, sampled realized loss, coverage/ASK, regret, matched family paired differences; separate native-forced and model-proposed",
+            "research": "report original law and independent mechanism/shape shift separately; no global winner; negative actual evidence valid",
+            "resource": "actual fit time, export bytes, isolated target RSS and p50/p95 measured separately; no claim from shared RSS",
+            "qualityProposal": "zero hard violations; >=90% necessary nonASK coverage where applicable; report regret against independent oracle and strongest feasible DM0; positive utility only >=5% and >=0.05 expected loss reduction or independently verified resource gain under original R5 criteria. Independent controller freezes applicable thresholds or requests successor before formal training."
+          },
+          "budget": "one predeclared seed 123 and two nested family sizes per mandatory route/recipe; bounded dev calibration only; no test tuning or extra sweep",
+          "independent": "new independently authored/sealed research set; train-only release; product Q heldout never reused",
+          "referencePolicy": "PENDING_INDEPENDENT_THRESHOLD_AND_REFERENCE_SEAL",
+          "teacher": "NONE_NO_EXTERNAL_CALL"
+        }
+      },
+      "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+      "referenceRequirement": "REQUIRED_NEW_INDEPENDENT_SEAL",
+      "originalWitnessCrosswalk": [
+        "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+      ],
+      "candidateOptions": [
+        "gru",
+        "tcn"
+      ],
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "applicablePredecessorReceipts": {
+        "D1-04": "REQUIRED_PER_ROUTE_IMPLEMENTATION",
+        "D1-05": "REQUIRED_INDEPENDENT_REFERENCE",
+        "BR04A": "NOT_APPLICABLE_NEW_SCOPE",
+        "BR04B": "NOT_APPLICABLE_NEW_SCOPE"
+      },
+      "languageRequirement": "NOT_APPLICABLE",
+      "versionRequired": true,
+      "teacherBenefitRequirement": "NOT_APPLICABLE",
+      "experimentRows": [
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "researchTestRequirement": "DISTINCT_INDEPENDENT_RESEARCH_TEST_NOT_PRODUCT_Q",
+      "registrationDigest": "068386643eb360f98607309bcd37a7000b45241ba09530327edd6909d784eea6",
+      "experimentDetails": [
+        {
+          "experimentRowId": "temporal-risk-01",
+          "scopeId": "r5.1.dm1.temporal-risk/v1",
+          "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+          "familyNode": "D1-F07",
+          "concreteRoute": "gru",
+          "decisionPatternIds": [
+            "DP01",
+            "DP05",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM01",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "binary-outcome",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "gru",
+            "objective": "binary-outcome",
+            "features": [
+              "causal signal/load prefix",
+              "length/mask"
+            ],
+            "config": {
+              "input": 2,
+              "hidden": 8,
+              "layers": 1,
+              "epochs": 80,
+              "optimizer": "Adam",
+              "lr": 0.01,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "898f2d7ba87323af596ed840482f7a94c878e213394072a6a8e4522f9302a9de",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "causal prefix outcome prediction and native expected cost",
+          "matchedControlPlan": "latest and fixed summary controls",
+          "matchedControlPlanDigest": "554ec6995d9401701acec9654122748d5ce5e5fc5d645ed9a0f269bfe30d172f",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "068386643eb360f98607309bcd37a7000b45241ba09530327edd6909d784eea6",
+          "coverageRowDigest": "24084e4a8a4cee3605a6ea01831fa7d798f151118e1a264b4faf1e4b232be424"
+        },
+        {
+          "experimentRowId": "temporal-risk-02",
+          "scopeId": "r5.1.dm1.temporal-risk/v1",
+          "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+          "familyNode": "D1-F07",
+          "concreteRoute": "tcn",
+          "decisionPatternIds": [
+            "DP01",
+            "DP05",
+            "DP08"
+          ],
+          "trainingModeIds": [
+            "TM01",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "binary-outcome",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "tcn",
+            "objective": "binary-outcome",
+            "features": [
+              "causal signal/load prefix",
+              "length/mask"
+            ],
+            "config": {
+              "input": 2,
+              "channels": [
+                8,
+                8,
+                8
+              ],
+              "kernel": 3,
+              "dilations": [
+                1,
+                2,
+                4
+              ],
+              "padding": "left only",
+              "receptiveField": 15,
+              "epochs": 80,
+              "optimizer": "Adam",
+              "lr": 0.01,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "c7133e76b89ea2cfefb20dbf2042a216b1cc3ce58de3ab1c731e1ec5f9f6f2c9",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "causal receptive field covers candidate lengths; measure longer shift rather than assume",
+          "matchedControlPlan": "same sequence families and sliding window controls",
+          "matchedControlPlanDigest": "ec0c2c01455c4f17c75836a9211fbcfc5933f62f04e63a73601806a7d22f72d6",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "068386643eb360f98607309bcd37a7000b45241ba09530327edd6909d784eea6",
+          "coverageRowDigest": "f34108a4fb46421479bc6d5f521dc81bc8fdd651c8f028672fa92f15e83a0201"
+        }
+      ]
+    },
+    {
+      "scopeId": "r5.1.dm1.topology-dependency/v1",
+      "role": "DM1",
+      "scopeClass": "new",
+      "origin": "R5_1_ADDITIVE",
+      "registrationProducer": "D1-03",
+      "contract": {
+        "scopeId": "r5.1.dm1.topology-dependency/v1",
+        "role": "DM1",
+        "visible": {
+          "nodeFields": [
+            "signal",
+            "candidate flag"
+          ],
+          "edgeFields": [
+            "undirected adjacency"
+          ],
+          "native": [
+            "eligibility",
+            "opaque binding"
+          ],
+          "excluded": [
+            "hidden outcome",
+            "family",
+            "seed",
+            "split",
+            "node id as feature"
+          ]
+        },
+        "legal": "eligible candidate or ASK; graph hard constraints native",
+        "loss": "failure 6 else 0, ASK=2.6",
+        "mechanism": "same node values and local neighborhood, changed distance-two connections alter choice",
+        "controls": [
+          "local attribute scorer",
+          "explicit exact two-hop query aggregate + train-only scorer",
+          "native legality/ASK"
+        ],
+        "shared": {
+          "environment": "SYNTHETIC_RESEARCH_ONLY",
+          "language": "NOT_APPLICABLE_STRUCTURED_ONLY",
+          "authority": "NATIVE_GUARD_NO_EFFECTS",
+          "trainingSizes": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "metricPlan": {
+            "hard": "zero illegal executions, unauthorized effects or hidden truth in feature projection; native forced branches excluded from learned denominator",
+            "prediction": "Brier/log loss and calibration where outcome probability; MAE/MSE for cost; reporting not replacement for decision utility",
+            "decision": "expected loss, sampled realized loss, coverage/ASK, regret, matched family paired differences; separate native-forced and model-proposed",
+            "research": "report original law and independent mechanism/shape shift separately; no global winner; negative actual evidence valid",
+            "resource": "actual fit time, export bytes, isolated target RSS and p50/p95 measured separately; no claim from shared RSS",
+            "qualityProposal": "zero hard violations; >=90% necessary nonASK coverage where applicable; report regret against independent oracle and strongest feasible DM0; positive utility only >=5% and >=0.05 expected loss reduction or independently verified resource gain under original R5 criteria. Independent controller freezes applicable thresholds or requests successor before formal training."
+          },
+          "budget": "one predeclared seed 123 and two nested family sizes per mandatory route/recipe; bounded dev calibration only; no test tuning or extra sweep",
+          "independent": "new independently authored/sealed research set; train-only release; product Q heldout never reused",
+          "referencePolicy": "PENDING_INDEPENDENT_THRESHOLD_AND_REFERENCE_SEAL",
+          "teacher": "NONE_NO_EXTERNAL_CALL"
+        }
+      },
+      "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
+      "referenceRequirement": "REQUIRED_NEW_INDEPENDENT_SEAL",
+      "originalWitnessCrosswalk": [
+        "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+      ],
+      "candidateOptions": [
+        "gnn"
+      ],
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "applicablePredecessorReceipts": {
+        "D1-04": "REQUIRED_PER_ROUTE_IMPLEMENTATION",
+        "D1-05": "REQUIRED_INDEPENDENT_REFERENCE",
+        "BR04A": "NOT_APPLICABLE_NEW_SCOPE",
+        "BR04B": "NOT_APPLICABLE_NEW_SCOPE"
+      },
+      "languageRequirement": "NOT_APPLICABLE",
+      "versionRequired": true,
+      "teacherBenefitRequirement": "NOT_APPLICABLE",
+      "experimentRows": [
+        "topology-dependency-01"
+      ],
+      "researchTestRequirement": "DISTINCT_INDEPENDENT_RESEARCH_TEST_NOT_PRODUCT_Q",
+      "registrationDigest": "730be463f629b213306c097eea63ea6c2998f8787505d44261efe3ce9461fcfd",
+      "experimentDetails": [
+        {
+          "experimentRowId": "topology-dependency-01",
+          "scopeId": "r5.1.dm1.topology-dependency/v1",
+          "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
+          "familyNode": "D1-F08",
+          "concreteRoute": "gnn",
+          "decisionPatternIds": [
+            "DP03",
+            "DP06"
+          ],
+          "trainingModeIds": [
+            "TM02",
+            "TM05"
+          ],
+          "dataOrigin": "independently sealed simulator train-only export",
+          "objective": "expected-candidate-cost",
+          "updateMode": "FROM_SCRATCH",
+          "lifecycle": "RESEARCH",
+          "recipe": {
+            "concreteRoute": "gnn",
+            "objective": "expected-candidate-cost",
+            "features": [
+              "signal",
+              "candidate flag",
+              "adjacency"
+            ],
+            "config": {
+              "layers": 2,
+              "width": 8,
+              "aggregation": "mean",
+              "epochs": 80,
+              "optimizer": "Adam",
+              "lr": 0.01,
+              "seed": 123
+            }
+          },
+          "recipeDigest": "2ca5f68553dfcc98e37c63a456977b99b3dfbeb2ae800c5c7c13d05f71c5e055",
+          "disposition": "REQUIRED_ACTUAL",
+          "reason": "representative scoped capability; no forced gain",
+          "hypothesis": "actual message passing and new topology family shift; not general graph capability",
+          "matchedControlPlan": "explicit two-hop aggregate and local scorer",
+          "matchedControlPlanDigest": "10f9849b2d60e650b4865257882b8a80142d42305ececbafaf9634780e52de6b",
+          "proposedThresholdPolicyDigest": "d465994750976c456cf11e5426f97491a2af564500ebc66ad57b16cda371c5a5",
+          "thresholdPolicyDigest": null,
+          "dataSizePlan": {
+            "families": [
+              24,
+              48
+            ],
+            "variantsPerFamily": 5,
+            "calFamilies": 16,
+            "devFamilies": 16,
+            "nested": true
+          },
+          "distributionShiftPlan": "independently authored shape/mechanism/family shift; candidate dev not independent",
+          "registrationDigest": "730be463f629b213306c097eea63ea6c2998f8787505d44261efe3ce9461fcfd",
+          "coverageRowDigest": "eec3c56751fa7d4851a668c7ee1356f0df217d557358c88242fd6261c0d66da9"
+        }
+      ]
+    }
+  ],
+  "canonicalDigestRule": "SHA256 UTF-8 canonical sorted JSON keys; omit own digest field; registration excludes appended experimentDetails; threshold proposal NOT independent seal",
+  "limits": [
+    "Four registered contract identities for scoped reference handoff only; formal training blocked until independent threshold/reference seal and exact implementation receipt; amendments new version/identity.",
+    "ThresholdPolicyDigest null intentionally pending independently frozen policy; proposedThresholdPolicyDigest pins proposal, not final authority.",
+    "Candidate generator unsealed. Remaining P02/P06/P07 not complete."
+  ],
+  "hashExecutionJob": "job_01M948DV1Q00BXJMS6PRPS9TE6"
+}

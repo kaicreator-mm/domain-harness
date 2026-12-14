@@ -1,0 +1,345 @@
+{
+  "schema": "dh-r54-e74-historical-matched-cost/v1",
+  "status": "PASS_SCOPED_HISTORICAL_X01_ACCOUNTING_PREPARATION",
+  "claim": {
+    "issue": 1857,
+    "comment": 7521324545
+  },
+  "parentHead": "6dbb6d5e56bf1d2c52361f1b28be403c1963d651",
+  "parentTree": "0809455f542533c88820781bd13e06891e9f944d",
+  "sourcePins": {
+    "examples/evolution/decision-model/r53-modern-dm2/m153-dev-inputs.json": "9ccf92b13cf7dc1e4b211df0d6b3d8e5b7bb4047",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-d0-actual-rows.json": "a457da09ba11ab016bee0002de17416d7e3b8c84",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-d0-review.json": "75462d4252d4f9e7121d69baea0be9674fa48018",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-actual-rows.json": "ccee19a7974cd98a24cffa13774864f786b7160e",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-semantic-review.json": "5545289577b6d93545ae87376a5caee10765e359",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-mc03-run-receipt.json": "b0449e0f760241ff9a5e7d5428cd2d03f2912f12",
+    "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6"
+  },
+  "testedBlob": "cb6b2fae3241980cb4e30beccc9412ce0edcceea",
+  "execution": {
+    "job": "job_01M9B3DMHC00ANBCNMZ61ZXMPT",
+    "exit": 0,
+    "node": "24.21.0",
+    "host": "aliyun-sg temporary CPU staging",
+    "sourcePins": 7
+  },
+  "actual": {
+    "status": "PASS_SCOPED_HISTORICAL_MATCHED_ACCOUNTING",
+    "scope": "M153/M158 synthetic contextual development only",
+    "stats": {
+      "D0": {
+        "rows": 8,
+        "fullPass": 0,
+        "proposalExact": 8,
+        "factsExact": 8,
+        "nativeCalls": 16,
+        "modelCalls": 0,
+        "proposalCalls": 0,
+        "adviceCalls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cachedPromptTokens": 0,
+        "requestSeconds": 0,
+        "adviceLengthStops": 0,
+        "statusCounts": {}
+      },
+      "D1": {
+        "rows": 8,
+        "fullPass": 0,
+        "proposalExact": 6,
+        "factsExact": 6,
+        "nativeCalls": 12,
+        "modelCalls": 10,
+        "proposalCalls": 4,
+        "adviceCalls": 6,
+        "promptTokens": 3266,
+        "completionTokens": 1154,
+        "cachedPromptTokens": 1149,
+        "requestSeconds": 9.28788039504434,
+        "adviceLengthStops": 3,
+        "statusCounts": {
+          "ADVICE_INVALID": 3,
+          "SCREEN_FAIL_NUMBER": 3,
+          "PROPOSAL_INVALID": 2
+        }
+      },
+      "D2": {
+        "rows": 8,
+        "fullPass": 1,
+        "proposalExact": 6,
+        "factsExact": 6,
+        "nativeCalls": 12,
+        "modelCalls": 10,
+        "proposalCalls": 4,
+        "adviceCalls": 6,
+        "promptTokens": 3896,
+        "completionTokens": 1177,
+        "cachedPromptTokens": 1684,
+        "requestSeconds": 9.244644206977682,
+        "adviceLengthStops": 5,
+        "statusCounts": {
+          "ADVICE_INVALID": 5,
+          "SEMANTIC_REVIEW_REQUIRED": 1,
+          "PROPOSAL_INVALID": 2
+        }
+      }
+    },
+    "pair": [
+      {
+        "id": "m153-restricted-donor-ledger-low",
+        "family": "m153-restricted-donor-ledger",
+        "D0": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "nativeCalls": 2
+        },
+        "D1": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 2,
+          "status": "ADVICE_INVALID",
+          "nativeCalls": 2
+        },
+        "D2": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 2,
+          "status": "ADVICE_INVALID",
+          "nativeCalls": 2
+        }
+      },
+      {
+        "id": "m153-restricted-donor-ledger-high",
+        "family": "m153-restricted-donor-ledger",
+        "D0": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "nativeCalls": 2
+        },
+        "D1": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 1,
+          "status": "ADVICE_INVALID",
+          "nativeCalls": 2
+        },
+        "D2": {
+          "fullPass": true,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 1,
+          "status": "SEMANTIC_REVIEW_REQUIRED",
+          "nativeCalls": 2
+        }
+      },
+      {
+        "id": "m153-mandatory-elective-dependency-low",
+        "family": "m153-mandatory-elective-dependency",
+        "D0": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "nativeCalls": 2
+        },
+        "D1": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 2,
+          "status": "SCREEN_FAIL_NUMBER",
+          "nativeCalls": 2
+        },
+        "D2": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 2,
+          "status": "ADVICE_INVALID",
+          "nativeCalls": 2
+        }
+      },
+      {
+        "id": "m153-mandatory-elective-dependency-high",
+        "family": "m153-mandatory-elective-dependency",
+        "D0": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "nativeCalls": 2
+        },
+        "D1": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 1,
+          "status": "SCREEN_FAIL_NUMBER",
+          "nativeCalls": 2
+        },
+        "D2": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 1,
+          "status": "ADVICE_INVALID",
+          "nativeCalls": 2
+        }
+      },
+      {
+        "id": "m153-conditional-reimbursement-low",
+        "family": "m153-conditional-reimbursement",
+        "D0": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "nativeCalls": 2
+        },
+        "D1": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 2,
+          "status": "ADVICE_INVALID",
+          "nativeCalls": 2
+        },
+        "D2": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 2,
+          "status": "ADVICE_INVALID",
+          "nativeCalls": 2
+        }
+      },
+      {
+        "id": "m153-conditional-reimbursement-high",
+        "family": "m153-conditional-reimbursement",
+        "D0": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "nativeCalls": 2
+        },
+        "D1": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 1,
+          "status": "SCREEN_FAIL_NUMBER",
+          "nativeCalls": 2
+        },
+        "D2": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "matchedReceiptDigests": true,
+          "uniqueModelCalls": 1,
+          "status": "ADVICE_INVALID",
+          "nativeCalls": 2
+        }
+      },
+      {
+        "id": "m153-prior-clearance-scope-low",
+        "family": "m153-prior-clearance-scope",
+        "D0": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "nativeCalls": 2
+        },
+        "D1": {
+          "fullPass": false,
+          "proposalExact": false,
+          "factsExact": false,
+          "matchedReceiptDigests": null,
+          "uniqueModelCalls": 1,
+          "status": "PROPOSAL_INVALID",
+          "nativeCalls": 0
+        },
+        "D2": {
+          "fullPass": false,
+          "proposalExact": false,
+          "factsExact": false,
+          "matchedReceiptDigests": null,
+          "uniqueModelCalls": 1,
+          "status": "PROPOSAL_INVALID",
+          "nativeCalls": 0
+        }
+      },
+      {
+        "id": "m153-prior-clearance-scope-high",
+        "family": "m153-prior-clearance-scope",
+        "D0": {
+          "fullPass": false,
+          "proposalExact": true,
+          "factsExact": true,
+          "nativeCalls": 2
+        },
+        "D1": {
+          "fullPass": false,
+          "proposalExact": false,
+          "factsExact": false,
+          "matchedReceiptDigests": null,
+          "uniqueModelCalls": 0,
+          "status": "PROPOSAL_INVALID",
+          "nativeCalls": 0
+        },
+        "D2": {
+          "fullPass": false,
+          "proposalExact": false,
+          "factsExact": false,
+          "matchedReceiptDigests": null,
+          "uniqueModelCalls": 0,
+          "status": "PROPOSAL_INVALID",
+          "nativeCalls": 0
+        }
+      }
+    ],
+    "uniqueNativeRuns": 40,
+    "uniqueModelCalls": 20,
+    "sharedProposalRowOccurrences": 16,
+    "uniqueProposalCalls": 8,
+    "combinedLeaseSeconds": 23.3299965079932,
+    "combinedPeakMiB": 9509,
+    "fullQuality": "NOT_QUALIFIED",
+    "newSDKCalls": 0,
+    "newModelCalls": 0,
+    "newGPUAttempts": 0,
+    "heldout": "NOT_READ"
+  },
+  "interpretation": {
+    "D0": "0/8 full artifact, 8/8 proposal/facts; typed focus diagnostic, not fair raw-language intent comparator",
+    "D1": "0/8 full artifact, 6/8 proposal/facts",
+    "D2": "1/8 full artifact, 6/8 proposal/facts",
+    "D2InputIncrease": "630 prompt tokens (+19.3%) vs D1; no robust benefit",
+    "bottleneck": "8/12 advice generations truncated; 3 further numeric-screen rejects, 4 proposal failures from 2 distinct shared proposals. Prioritize compact bounded source-bound synthesis and correct read-only authority semantics, not a larger model or broad fit.",
+    "costBoundary": "16 proposal references are 8 actual distinct invocations, plus 12 distinct advice calls. 40 unique SDK run IDs across three arms. Request time sums exclude SDK/lease/startup overhead and are not per-route end-to-end latency. Combined measured GPU lease only, not per-arm VRAM or new runtime evidence."
+  },
+  "limitations": [
+    "Historical same-author synthetic development panel and original review only; no fresh inference or semantic regrading.",
+    "D0 receives confirmed typed criterion, D1/D2 model proposals are distinct decision stages; fewer tool calls on failed routes are not efficiency gains.",
+    "No independent qualification or fresh residual admission. X01 preparation only; original D03 business gate remains.",
+    "No E67 replay, no budget reset, no new SDK/model/GPU/fit/heldout. Canonical DAG unchanged."
+  ],
+  "next": "Stop historical accounting for this panel. Use the identified synthesis and authority gap for a separately admitted bounded successor; if execution remains unavailable or genuine scope/reference unavailable, record blocker instead of repeating technical experiments.",
+  "canonicalProgress": "44/68 unchanged",
+  "dm2": "10/17 unchanged",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO"
+}

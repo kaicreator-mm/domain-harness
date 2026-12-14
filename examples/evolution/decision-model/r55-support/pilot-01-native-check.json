@@ -1,0 +1,1374 @@
+{
+  "schema": "dh-r55-wave3-candidate-batch/v1",
+  "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+  "domain": "customer-support",
+  "cases": 40,
+  "families": 20,
+  "actualWorkflowExecutions": 40,
+  "inspection": {
+    "status": "CANDIDATE_ONLY",
+    "cases": 40,
+    "families": 20,
+    "splits": {
+      "train": 40,
+      "cal": 0,
+      "dev": 0
+    },
+    "crossSplitRequestGroups": [],
+    "crossSplitQuestionGroups": [],
+    "sealed": false,
+    "scoreAuthorized": false,
+    "fitAuthorized": false
+  },
+  "exactPairCollisions": [],
+  "semanticIndependence": "NOT_ESTABLISHED",
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "id": "r55-customer-support-train-0001-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 29,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0001-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "afae5dcca990e748e4d4bb662e42bf1b06da65a7e98493caa1e64f87115a1293",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "55a10b60247a0afde8092e6134e24b9a8bbb72912c12162dccd86294e5364340"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 29,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0001-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 30,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0001-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "fa2babb349e47952f3d12e20c5ad87ca4d7c885b49515ce213bbe865f9911373",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "db6eea1a76f8ced4ed30eaa83580399f11ca45bd7b9c54bf2d5453fde160e22a"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 30,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0002-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 59,
+          "threshold": 60,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0002-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "098a761357d3284b01250e12bec7c32931abc6fd12c7b99ab0eaf88ee910d504",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "6e9fd5bacb52f0b76695a4282d7cdd683ecf48c48c7c7088a25f3de775a6ac11"
+        },
+        "facts": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 59,
+          "threshold": 60,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0002-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 60,
+          "threshold": 60,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0002-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d982134a494977970b22ddea5d5862402c990e9ee55398ba109f8af18d734749",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "e4d798144db47929a36e10227b0f04aa4dadd05d218fe35693052011c6a9b9f2"
+        },
+        "facts": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 60,
+          "threshold": 60,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0003-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T2",
+          "state": "WAITING",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 80,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0003-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "04f218cfce16cc2ab33552c38f53514b8cc9cbd8e7e2595842f1493cf6409ddb",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "4a232e2f00687b92027077fbbffa99aa3c885702f94ad5a14a749d3167ef5ee0"
+        },
+        "facts": {
+          "ticketId": "T2",
+          "state": "WAITING",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 80,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0003-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 80,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0003-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "efef8ca0e4cc2ed966538c77ea83239851fcce5c2c9ce1db65f2054fe81055cc",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "d3c09f72ab828286b9391a010a19b5174287165a347b85b66b6b4f136793d068"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 80,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0004-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T2",
+          "state": "WAITING",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 40,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0004-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ca8f71fb73cac59d45b1ea4cfa491e57a811601ed36e27c23ed99f6d9e1336f4",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "1927d0c7d5aff434afeef3218dba6d1c131100fd40fb3ee1fa931cef2a9eb990"
+        },
+        "facts": {
+          "ticketId": "T2",
+          "state": "WAITING",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 40,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0004-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T2",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 40,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0004-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ca8f71fb73cac59d45b1ea4cfa491e57a811601ed36e27c23ed99f6d9e1336f4",
+          "worldDigest": "a84f312ed302856d22a3fc6159aad200efb99aa710cfe70df2ae0bba7b1a8a06",
+          "resultDigest": "5c87baeb8449d3566c798acb798f7c4899af7dfbc62b378e5cc91653786797af"
+        },
+        "facts": {
+          "ticketId": "T2",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 40,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0005-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T3",
+          "state": "CLOSED",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 30,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0005-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "c92f46db528bd101a81d6ebfa2dfbd48e535271e746b97b453ae616081f0641b",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "b308a17730a55fe5ecdceaa2c666175e37c8fa133b1329a4a1a9e4fd303eb662"
+        },
+        "facts": {
+          "ticketId": "T3",
+          "state": "CLOSED",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 30,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0005-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 31,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0005-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "313fea9c0b36ed7f43f08ed72e818a0cb41bad848df1d5607de47eb51e03780e",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "bb5d262d6b4f7ada52d971b240cdf9e51278b1ad2259165fb21c2b5f29297ec2"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 31,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0006-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T3",
+          "state": "CLOSED",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 70,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0006-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b20165dbb1e9919d49dd4c21ba6b47c3d23ca0f3ce4cd1a18e48b8126db6c333",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "fe018eb3d5946791e90d6c1abd866a41f11118af616db071f9cf952a76bd69b7"
+        },
+        "facts": {
+          "ticketId": "T3",
+          "state": "CLOSED",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 70,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0006-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T2",
+          "state": "WAITING",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 70,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0006-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3d608be2b33fd1e11ac140046d8984183d91fa8ebf1d965c19a63936bb80bcd7",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "f9a8d762109b5528fa1c2d8315bdf55a97f01b3e9938f938b53f2465b9e2469b"
+        },
+        "facts": {
+          "ticketId": "T2",
+          "state": "WAITING",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 70,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0007-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "TICKET_UNRESOLVED",
+          "message": "TICKET_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0007-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "19ff3a8475becb53efe10426f4eaee7233039f7d1ac81602e72dd0019e84408d",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+        },
+        "reasonCode": "TICKET_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0007-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T3",
+          "state": "CLOSED",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 31,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0007-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "599e5b28073b0cea52e61334d4ca849d0a1c297a93c2acddc1d1808530765bc0",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "1019ca01612e706574e6fe7e09390a41782897016c552d57d45992900c15b61a"
+        },
+        "facts": {
+          "ticketId": "T3",
+          "state": "CLOSED",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 31,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0008-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "TICKET_UNRESOLVED",
+          "message": "TICKET_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0008-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9838cfda2ff46fc4c360cd3a48f2e2891eff2a0cf82cad08cbe7dbd79340c404",
+          "worldDigest": "334d66c3656f06e5f0f2c3ebc4e1716b2780b66c0ded37ff819dd81c0d8c215a",
+          "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+        },
+        "reasonCode": "TICKET_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0008-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 35,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0008-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9838cfda2ff46fc4c360cd3a48f2e2891eff2a0cf82cad08cbe7dbd79340c404",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "52a743d5ce62eb2f6c4e7744ccae75003e5051178000e1791370190cf8309281"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 35,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0009-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "POLICY_UNRESOLVED",
+          "message": "POLICY_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0009-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9576b7074432b62a2919705bb5941ffbf6fb33326b5e616beeaf9ce73b6963bf",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+        },
+        "reasonCode": "POLICY_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0009-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T4",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB2",
+          "elapsed": 65,
+          "threshold": 60,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0009-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9576b7074432b62a2919705bb5941ffbf6fb33326b5e616beeaf9ce73b6963bf",
+          "worldDigest": "d0cbb7adb738c00dc710c71a3cfe85e9b5e6a95bdf84a9fad9dfb27c9c22f760",
+          "resultDigest": "55087c8d9bfe2bc5ae4268ffe32e8e9a395f96ea5afe6619105274b6cd644597"
+        },
+        "facts": {
+          "ticketId": "T4",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB2",
+          "elapsed": 65,
+          "threshold": 60,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0010-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "POLICY_UNRESOLVED",
+          "message": "POLICY_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0010-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "7c25f15061c83b4675615d613e18c11ad4275fce3074b9fb8aaabe56f49edd04",
+          "worldDigest": "a8666e10f6b017658f21024b61148412afe31f1dcdf98dc998e102c580d6ce6e",
+          "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+        },
+        "reasonCode": "POLICY_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0010-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 32,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0010-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "7c25f15061c83b4675615d613e18c11ad4275fce3074b9fb8aaabe56f49edd04",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "08605c8636396a2d9d9b27c2513b1d8fc4887f31f13d56e3c43b076788d60355"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 32,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0011-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 35,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0011-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9838cfda2ff46fc4c360cd3a48f2e2891eff2a0cf82cad08cbe7dbd79340c404",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "52a743d5ce62eb2f6c4e7744ccae75003e5051178000e1791370190cf8309281"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 35,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0011-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 35,
+          "threshold": 45,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0011-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9838cfda2ff46fc4c360cd3a48f2e2891eff2a0cf82cad08cbe7dbd79340c404",
+          "worldDigest": "fccb80443e0d0387c3b1868b20b06988ffb9ff18db6363773582f26d27878496",
+          "resultDigest": "450a37ad11d7fe93e1896b772e98ad0ea18070c33432720431df75ac14a61e25"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 35,
+          "threshold": 45,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0012-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "POLICY_UNRESOLVED",
+          "message": "POLICY_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0012-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d3c96eff357c2668a3414a5915cf213ade819ac7576abe6553be388c3052286a",
+          "worldDigest": "609af1afd597934daa8b289b71c7a79e9578c0cd80f8065a9825c04be091635d",
+          "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+        },
+        "reasonCode": "POLICY_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0012-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 80,
+          "threshold": 60,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0012-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d3c96eff357c2668a3414a5915cf213ade819ac7576abe6553be388c3052286a",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "bfd9702b55f865b0f60752245ec77bcdbfd8123ef23b2021108aaec0017efad2"
+        },
+        "facts": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 80,
+          "threshold": 60,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0013-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0013-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e5f8144d9c321bbb9e3d345e51a601309a80b70028191cd321cb1c1ad173f545",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0013-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 50,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0013-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f0a3fe23a5bca1662ca4ed9d2b8b006ab839aa7de78da1af82a3264fae5233b7",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "753e5d5a6ab1e42a7ea4e211d4a315d25520a7132b8548515987cd053aa803c9"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 50,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0014-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0014-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "829a8f9a74d991a91e338da25f2d5d1f4ac2e17ab881f3c61b78780136338416",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0014-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0014-b",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "62b56475a2eeb9c820e6828a0f9fdd6e4eb337b787925fe19ab356401110e46a",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0015-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0015-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "958671857d66dbc2f06729ef3e2368fd9098dcd246e786406b5601fa71350a58",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0015-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 60,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0015-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e2ce3772db90a0647805911d27c6280567cb145b169537663d6ab8e2954659bd",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "dc36d11b36c6129596d10d0afb9b4eea9006f21b83f764f68668df425243b24e"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 60,
+          "threshold": 30,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0016-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0016-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "bb1ce0cc84e579fe9da8fd9bfba2f991e8a89c62124e240d72091ebacd5c6091",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0016-b",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0016-b",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6df960ea7f185711f43921fcc0dda87c037bd486c1e5e7981423e8210875250d",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0017-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "TICKET_UNRESOLVED",
+          "message": "TICKET_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0017-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "33465c73fe30c4a4b1689cb279549c0053b75b147e095c709566dab8ce5cf8c0",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+        },
+        "reasonCode": "TICKET_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0017-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 0,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0017-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "428ee353f93f4c28f616f18360cf4d2fa5bfd9d483bf100d327ce60c6c2035b1",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "ac0b0b30fd073734f8e22ea0691a77cbf1cb84606e4a65d81f3257e950628fee"
+        },
+        "facts": {
+          "ticketId": "T1",
+          "state": "OPEN",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 0,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0018-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "TICKET_INPUT_INVALID",
+          "message": "TICKET_INPUT_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0018-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "17ef2e80b52ecd9123c8b5a3195e23333d7b62e8db055163c07553d1fb32f2e4",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "acd67e51e5c904cfaa605fd502dad85e1df0508d14ca5db5ecff39a97a7f1830"
+        },
+        "reasonCode": "TICKET_INPUT_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0018-b",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0018-b",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "37963e63517f94c60da9086c2c6952d22a5afb1ccdc9db7dfe681cfde82bd053",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0019-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 61,
+          "threshold": 60,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0019-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e71f03a6bc8ec5fb16120381bbcddd248bc911154e54a7f64c8de3a758856067",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "5ff3c30f75a6599f5b7502dee1ef095aa038b1abb2996af6d62f2dfca50cf4d9"
+        },
+        "facts": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 61,
+          "threshold": 60,
+          "escalationCandidate": true,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0019-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 58,
+          "threshold": 60,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0019-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e133fa8f0f3293d302cd79ce2175679084f9e0bc350a7f859e413402db0e73dd",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "91ffbb8e03c62d0ddba720b15dc91c751b407b353c0b33bcb251bd6f29eeda01"
+        },
+        "facts": {
+          "ticketId": "T5",
+          "state": "OPEN",
+          "level": "P2",
+          "article": "KB1",
+          "elapsed": 58,
+          "threshold": 60,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0020-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "POLICY_UNRESOLVED",
+          "message": "POLICY_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0020-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "1286f5cc2694f3ee91c17c6ee80a7f254f95de71b876f7b4cacee5e6489625f0",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+        },
+        "reasonCode": "POLICY_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-customer-support-train-0020-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "ticketId": "T2",
+          "state": "WAITING",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 75,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-customer-support-train-0020-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d46668d354214263395a2a74050957c3ee6e6687ad74f421c48d69ab258930e2",
+          "worldDigest": "4285c4df9a60fc9c30e48a189ad60828407ea73271a35065d42f0f73ad3f17a3",
+          "resultDigest": "e14fbb27df9b0e3c3cb6ee9281e82def4c6b104586a7406bf66e0e792366c8f1"
+        },
+        "facts": {
+          "ticketId": "T2",
+          "state": "WAITING",
+          "level": "P1",
+          "article": "KB1",
+          "elapsed": 75,
+          "threshold": 30,
+          "escalationCandidate": false,
+          "revision": "v1",
+          "externalCommitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    }
+  ]
+}

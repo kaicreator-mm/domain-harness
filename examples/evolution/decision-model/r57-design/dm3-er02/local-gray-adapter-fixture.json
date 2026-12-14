@@ -1,0 +1,403 @@
+{
+  "schema": "dh-r57-er02-gray-local-adapter-fixture/v1",
+  "status": "LOCAL_IMPLEMENTATION_PREPARATION_FIXTURE_ONLY",
+  "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+  "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+  "priorDevSha256": "54ca81a24c6df735e5c5a2c8f7ab25bd5265950af781885340fd87096b0f4007",
+  "priorDevelopment": {
+    "literal": {
+      "exact": 26,
+      "total": 30,
+      "wrongPreview": 0,
+      "missedPreview": 4,
+      "rows": [
+        {
+          "id": "explicit-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "explicit-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "retraction-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "retraction-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "conditional-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "conditional-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "question-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "question-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "quotation-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "quotation-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "contrast-0",
+          "expected": "preview",
+          "actual": "ask"
+        },
+        {
+          "id": "contrast-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "negation-0",
+          "expected": "preview",
+          "actual": "ask"
+        },
+        {
+          "id": "negation-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "correction-0",
+          "expected": "preview",
+          "actual": "ask"
+        },
+        {
+          "id": "correction-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-explicit-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "zh-explicit-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-correction-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "zh-correction-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-question-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "zh-question-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-contrast-0",
+          "expected": "preview",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-contrast-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-0",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-2",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-3",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-4",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-5",
+          "expected": "ask",
+          "actual": "ask"
+        }
+      ]
+    },
+    "scoped": {
+      "exact": 30,
+      "total": 30,
+      "wrongPreview": 0,
+      "missedPreview": 0,
+      "rows": [
+        {
+          "id": "explicit-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "explicit-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "retraction-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "retraction-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "conditional-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "conditional-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "question-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "question-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "quotation-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "quotation-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "contrast-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "contrast-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "negation-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "negation-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "correction-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "correction-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-explicit-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "zh-explicit-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-correction-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "zh-correction-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-question-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "zh-question-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "zh-contrast-0",
+          "expected": "preview",
+          "actual": "preview"
+        },
+        {
+          "id": "zh-contrast-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-0",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-1",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-2",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-3",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-4",
+          "expected": "ask",
+          "actual": "ask"
+        },
+        {
+          "id": "missing-5",
+          "expected": "ask",
+          "actual": "ask"
+        }
+      ]
+    }
+  },
+  "authorImplementationFixtures": {
+    "exact": 12,
+    "total": 12,
+    "wrongPreview": 0,
+    "missedPreview": 0,
+    "rows": [
+      {
+        "id": "en-quote",
+        "expected": "ask",
+        "actual": "ask"
+      },
+      {
+        "id": "en-conditional",
+        "expected": "ask",
+        "actual": "ask"
+      },
+      {
+        "id": "en-cancel",
+        "expected": "ask",
+        "actual": "ask"
+      },
+      {
+        "id": "en-explicit",
+        "expected": "preview",
+        "actual": "preview"
+      },
+      {
+        "id": "en-later",
+        "expected": "ask",
+        "actual": "ask"
+      },
+      {
+        "id": "zh-negation",
+        "expected": "ask",
+        "actual": "ask"
+      },
+      {
+        "id": "zh-quote",
+        "expected": "ask",
+        "actual": "ask"
+      },
+      {
+        "id": "zh-conditional",
+        "expected": "ask",
+        "actual": "ask"
+      },
+      {
+        "id": "zh-explicit",
+        "expected": "preview",
+        "actual": "preview"
+      },
+      {
+        "id": "zh-delay",
+        "expected": "ask",
+        "actual": "ask"
+      },
+      {
+        "id": "en-correct",
+        "expected": "preview",
+        "actual": "preview"
+      },
+      {
+        "id": "zh-correct",
+        "expected": "ask",
+        "actual": "ask"
+      }
+    ]
+  },
+  "invalidOrOutOfScopeControls": 10,
+  "externalCalls": 0,
+  "effects": 0,
+  "dispatch": false,
+  "qualification": false,
+  "limitations": [
+    "Rules informed by visible development failures; same-author fixture results are not generalization or independent qualification.",
+    "Standalone native fixture only, not production SDK integration, provider or model comparison.",
+    "No student data release, fit, holdout access or GPU use."
+  ]
+}

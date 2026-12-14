@@ -1,0 +1,47 @@
+{
+  "schema": "dh-r52-m117-lr03i-routes-execution/v1",
+  "status": "ACTUAL_NATIVE_BASELINE_CONTEXT_SCREEN_TRAIN_ENTRY_TECHNICAL_PASS_FORMAL_BLOCKED",
+  "sourceHead": "fdfef84abd3152d9163158f6d871c4e72f4b438f",
+  "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+  "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+  "actualJob": "job_01M978XXYM00FB81DSSBMHWRW8",
+  "exitCode": 0,
+  "sourceBlobs": {
+    "routes": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+    "routesTest": "ce510f2a8066932d4fba74bb4e83ee61b57edacc",
+    "trainEntry": "0e41388fdd8cc4e196802d7fbc3fb71d907bffba",
+    "trainTest": "86c6b039c9ea9bac2a3eb2229656f1911c9d0b5d",
+    "technicalTrain": "6517d03d5613ff94a93f0e0ddff3d1ddf69e426b"
+  },
+  "routesReceipt": "examples/evolution/decision-model/r52-dm2-compact/m117-routes.json",
+  "routesSha256": "0fa3ba85f53187da6f96863c48b074293aa44e283a8170d2df167ee19dda7ac7",
+  "trainReceipt": "examples/evolution/decision-model/r52-dm2-compact/m117-training.json",
+  "trainSha256": "60c1dce648c11160cff84eb0b7c3e2efe80b505677584267152cb0ca8984d8d8",
+  "archive": "examples/evolution/decision-model/r52-dm2-compact/m117-technical.tar.gz",
+  "archiveSha256": "997f5616f370dd4fba9d8a54ecef9d335f7d4227a30d07fee82da4045e53f2db",
+  "summary": {
+    "checks": 28,
+    "balancedSelections": 3,
+    "examplesPerProposal": 6,
+    "actualCases": 6,
+    "nativeRuleMatches": 2,
+    "nativeAbstentions": 1,
+    "actualNativeCalls": 6,
+    "uniqueRunIds": 6,
+    "effects": 0,
+    "historicalPostScreenReviewRequired": 56,
+    "technicalTokenizedRows": 120,
+    "promptTokens": 9739,
+    "targetTokens": 3645,
+    "maxSequence": 173,
+    "formalFit": 0,
+    "newPretrainedInference": 0
+  },
+  "limits": [
+    "Technical synthetic cases only; nearest neighbor rule examples closely paraphrase training questions. No generalization or model comparison claim. Abstention distinct from correct ASK.",
+    "Balanced retrieval uses only pinned M113 technical source, not yet independently admitted formal train. No model generated from new balanced context in this run.",
+    "Conservative numeric screen requires exact native clauses for numeric-bearing text; number words and arbitrary semantic claims are not proved. All passing explanations remain untrusted pending semantic review. Native facts separate.",
+    "Training entry implements causal masking, batching, loss and blocked formal release; not a full authorized fitting runner or candidate recipe. Tiny synthetic logits backward is not Few-B training.",
+    "LR03D remains pending; LR03I requires integration of routes with actual model inference and formal recipe runner once justified. LR04A blocked. No independent data, product Q, adoption or release."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "dh-r59-c01-reference-projection-policy/v1",
+  "scope": "maintenance.route",
+  "purpose": "C01 configuration and label-free adapter reuse, not model qualification",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "sourceHead": "45c85992ec7e622449a0e58b840cc52f0494e528",
+  "sourcePins": {
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-profile.json": "48e170869910a6a9af67af14bb5af91f4d9b4404",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-profile-handoff.json": "c41c9a553bd951902c3370e43d7e6f45c1c3938a",
+    "examples/evolution/decision-model/prepare-prediction.mjs": "b0f30015ba4bc32e9fef19a220a74d7e3e862e4f",
+    "examples/evolution/decision-model/compile-domain.mjs": "e2d4111a0149b3cb713294ffa0fa2f2d0c895be5",
+    "examples/evolution/decision-model/r53-domain-first/m143-maintenance-pilot-terminal.json": "713292e07a4e4c32a4b2d18e97a15c69323c0146",
+    "examples/evolution/decision-model/r55-repair/scope.json": "b1ec87cba0b852a36ba59da74b64c3dbcd9ac180"
+  },
+  "referenceCoverage": {
+    "minimumPerCaseClass": 2,
+    "classes": [
+      "inspect",
+      "repair",
+      "replace",
+      "ambiguous",
+      "unavailable"
+    ],
+    "minimumFamilies": 10,
+    "why": "Finite C01 configuration-level witness, two different asset situations per class. No preexisting numeric third-contract minimum found; this is an additional engineering measurement, not a replacement for any original quality gate."
+  },
+  "eligibility": {
+    "knownExactHistoricalDevFamilies": 6,
+    "eligibleFromThose": 0,
+    "otherHistoricalSources": [
+      {
+        "scope": "r5.3.dm2.maintenance-change-brief/v1",
+        "reason": "5 used dev families; procurement/scheduling narrative, not advisory route"
+      },
+      {
+        "scope": "repair-quote.context-handoff/v1:synthetic-r55",
+        "reason": "quote triage distinct; no established exact independent reference"
+      }
+    ],
+    "knownEligibleExactCount": 0,
+    "globalEligibleCount": "UNKNOWN",
+    "localGap": 10,
+    "localGapMeaning": "Among three located sources no verified eligible exact family; gap-only new synthetic config reference covers ten selected distinct families; not assertion no undiscovered assets."
+  },
+  "checks": [
+    "exact manifest and input hash",
+    "only allowlisted context and candidate IDs",
+    "normal/reversed choice ID sets equal and reversed order exact",
+    "request-only ablation explicitly registered",
+    "expected route belongs to current eligible choices or abstain",
+    "same IDs across reference and predictions",
+    "no train or model inference",
+    "separate generated inputs and oracle facts; no labels in prediction requests"
+  ],
+  "limits": "Executor-authored deterministic reference, not person-blind or externally independent; freeze generator and policy before execution. No quality claim for model. No actual operation, deployment, or C01 closure until original dependent evidence."
+}

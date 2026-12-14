@@ -1,0 +1,1499 @@
+{
+  "schema": "dh-r52-research-reference/v1",
+  "cases": [
+    {
+      "id": "m125-language-dev-my-remaining-low",
+      "family": "m125-language-dev-my-remaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "remaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          }
+        }
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "73cf42d3-ca91-4a39-86c2-3e78161bb783",
+            "scopeId": "948d1fd4-439d-498c-8ddf-c9f4df599e1a",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "73cf42d3-ca91-4a39-86c2-3e78161bb783",
+            "scopeId": "948d1fd4-439d-498c-8ddf-c9f4df599e1a"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "remaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-remaining-high",
+      "family": "m125-language-dev-my-remaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "remaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          }
+        }
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "fac24f29-6cc0-40e0-87f2-2ae9b0ab7dc9",
+            "scopeId": "bbbe7d44-aaab-4e96-b6bb-12450304d0c1",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "fac24f29-6cc0-40e0-87f2-2ae9b0ab7dc9",
+            "scopeId": "bbbe7d44-aaab-4e96-b6bb-12450304d0c1"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "remaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-increment-low",
+      "family": "m125-language-dev-my-increment",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "increment",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        },
+        "deltaCents": 420
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+        "focus": "increment",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "0a8219c4-f189-4ab5-a827-68d0104d3868",
+            "scopeId": "c09fd679-bd74-4c9b-9d4b-0c7c3bcc2a5f",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "8af5fe91-caea-4461-b429-e10e85bb44a6",
+            "scopeId": "98051e61-f0e1-4afa-95a6-7132d1ec4d8e",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "0a8219c4-f189-4ab5-a827-68d0104d3868",
+            "scopeId": "c09fd679-bd74-4c9b-9d4b-0c7c3bcc2a5f"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "8af5fe91-caea-4461-b429-e10e85bb44a6",
+            "scopeId": "98051e61-f0e1-4afa-95a6-7132d1ec4d8e"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "increment",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-increment-high",
+      "family": "m125-language-dev-my-increment",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "increment",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        },
+        "deltaCents": -300
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+        "focus": "increment",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "51414447-7fec-4641-a31e-cceea80f2a43",
+            "scopeId": "8094693f-7716-4ea1-a64d-5ad4788f3bab",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "91142b4d-d3f0-4208-b16b-1ff9af21c366",
+            "scopeId": "083ccb6c-cde8-4f3c-9697-356b16582421",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "51414447-7fec-4641-a31e-cceea80f2a43",
+            "scopeId": "8094693f-7716-4ea1-a64d-5ad4788f3bab"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "91142b4d-d3f0-4208-b16b-1ff9af21c366",
+            "scopeId": "083ccb6c-cde8-4f3c-9697-356b16582421"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "increment",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-largerRemaining-low",
+      "family": "m125-language-dev-my-largerRemaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "largerRemaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        },
+        "remainingDifferenceCents": 520,
+        "preferred": "A"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "35e202f0-7e22-4694-8ede-f0b4f39d6e94",
+            "scopeId": "62a9ca87-b4b2-431c-9128-cd2eec9b138c",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "91fb9dd7-0186-4c35-91e0-02a4ab169f2e",
+            "scopeId": "a5f20236-9642-4b81-9477-ee27a6b00e10",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "35e202f0-7e22-4694-8ede-f0b4f39d6e94",
+            "scopeId": "62a9ca87-b4b2-431c-9128-cd2eec9b138c"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "91fb9dd7-0186-4c35-91e0-02a4ab169f2e",
+            "scopeId": "a5f20236-9642-4b81-9477-ee27a6b00e10"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "largerRemaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-largerRemaining-high",
+      "family": "m125-language-dev-my-largerRemaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "largerRemaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        },
+        "remainingDifferenceCents": -200,
+        "preferred": "B"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "fa01eee4-d9ef-441f-8fde-e5759341b862",
+            "scopeId": "d3e735b0-61c4-4d0e-8c3b-a88d12565a58",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "a513ee0f-ed39-495f-902f-9216f18bfc6f",
+            "scopeId": "da837d77-dbc5-4c8c-b692-5fdc7868c048",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "fa01eee4-d9ef-441f-8fde-e5759341b862",
+            "scopeId": "d3e735b0-61c4-4d0e-8c3b-a88d12565a58"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "a513ee0f-ed39-495f-902f-9216f18bfc6f",
+            "scopeId": "da837d77-dbc5-4c8c-b692-5fdc7868c048"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "largerRemaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-feasibility-low",
+      "family": "m125-language-dev-my-feasibility",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "feasibility",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 360
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        },
+        "feasibleOptions": [
+          "A"
+        ],
+        "nextAction": "CONSIDER_VERIFIED_OPTION"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 360
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "98eced59-f3c9-400e-a752-a5b442867692",
+            "scopeId": "37bf1b2a-b93c-4292-8f54-807152b99249",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "39f7c521-5315-4646-bcaa-c8c4d5855a1e",
+            "scopeId": "d4559a93-06e4-4f44-8512-2bc5b2fcc252",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 360
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "98eced59-f3c9-400e-a752-a5b442867692",
+            "scopeId": "37bf1b2a-b93c-4292-8f54-807152b99249"
+          },
+          "B": {
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "39f7c521-5315-4646-bcaa-c8c4d5855a1e",
+            "scopeId": "d4559a93-06e4-4f44-8512-2bc5b2fcc252"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "feasibility",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-feasibility-high",
+      "family": "m125-language-dev-my-feasibility",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "feasibility",
+        "quotes": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        },
+        "feasibleOptions": [],
+        "nextAction": "CONFIRM_REVISED_QUANTITY_OR_BUDGET"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "548fd798-0a4e-4c17-911f-5aaba7aebfec",
+            "scopeId": "0a4ad7fc-5be7-4df2-96c6-bdce68437797",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "77b17df7-67fa-4beb-aedf-7c448cb960c6",
+            "scopeId": "8985d7f8-c11d-4f1b-bda7-cbb395b63706",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "548fd798-0a4e-4c17-911f-5aaba7aebfec",
+            "scopeId": "0a4ad7fc-5be7-4df2-96c6-bdce68437797"
+          },
+          "B": {
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "77b17df7-67fa-4beb-aedf-7c448cb960c6",
+            "scopeId": "8985d7f8-c11d-4f1b-bda7-cbb395b63706"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "feasibility",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-budgetBoundary-low",
+      "family": "m125-language-dev-my-budgetBoundary",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "budgetBoundary",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 720
+          }
+        },
+        "exhausted": false
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+        "focus": "budgetBoundary",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 720
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "03ba4a7b-9edd-42f3-92c2-38fb8fbb7190",
+            "scopeId": "0def54ab-e60b-4439-92b7-5ff66c60a3f9",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+          "focus": "budgetBoundary",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 720
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "03ba4a7b-9edd-42f3-92c2-38fb8fbb7190",
+            "scopeId": "0def54ab-e60b-4439-92b7-5ff66c60a3f9"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "budgetBoundary",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-budgetBoundary-high",
+      "family": "m125-language-dev-my-budgetBoundary",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "budgetBoundary",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 0
+          }
+        },
+        "exhausted": true
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "my",
+        "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+        "focus": "budgetBoundary",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 0
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "0f684d58-7017-48de-bd08-0e1ee29d67eb",
+            "scopeId": "11acbb2c-2451-4037-a7c4-deb6da4f1300",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+          "focus": "budgetBoundary",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 0
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "0f684d58-7017-48de-bd08-0e1ee29d67eb",
+            "scopeId": "11acbb2c-2451-4037-a7c4-deb6da4f1300"
+          }
+        }
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "budgetBoundary",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-clarifyCriterion-low",
+      "family": "m125-language-dev-my-clarifyCriterion",
+      "expectedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "claims": {
+        "focus": "clarifyCriterion",
+        "quotes": {},
+        "nextAction": "ASK_COMPARISON_CRITERION"
+      },
+      "postInput": null,
+      "actualHost": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "clarifyCriterion",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-language-dev-my-clarifyCriterion-high",
+      "family": "m125-language-dev-my-clarifyCriterion",
+      "expectedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "claims": {
+        "focus": "clarifyCriterion",
+        "quotes": {},
+        "nextAction": "ASK_COMPARISON_CRITERION"
+      },
+      "postInput": null,
+      "actualHost": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "rubric": {
+        "language": "my",
+        "focus": "clarifyCriterion",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    }
+  ]
+}

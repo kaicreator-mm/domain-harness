@@ -1,0 +1,1286 @@
+{
+  "rows": [
+    {
+      "id": "02b92cbacf0f9af90feb4ad3",
+      "group": "adapt06-prospective-3-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "8dea6c632d161cda7bb62eaf26f968e0dfa62c62ca9e12657b00dfe12cc41680",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "04c1e4bb14bd02316a214d10",
+      "group": "adapt06-prospective-3-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "27181c50416dbc2a26d76b6f5a3d5c67e638a2572cc736c1687507e49b5e4082",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "08a95020d922422f8a0e6332",
+      "group": "adapt06-prospective-6-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "4dce717a92d104245911c610f6c8c1c3b8c5e6242927aea186b52018ccba4571",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "096f0f669dcf138edd9723c1",
+      "group": "adapt06-prospective-7-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "ed9212c39eee204e1ba72e7f9624f9bf98de9d17c246a6ea57b83088680f008f",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "0a9fc7c9ca4a8e38b0b077ef",
+      "group": "adapt06-prospective-7-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "1a97093c709156ff62d658165fb99c5c2d974e35ab3f2d07b61f77f009b674f3",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "0d04f73d2bd39410504b7f96",
+      "group": "adapt06-prospective-2-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "6c94cdfc6973d769777e0a9f9d1dd1e5b758d33ae2f4cf9a6e9c037cda49c24c",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "0ef985afe3aa6f4c73bfefe6",
+      "group": "adapt06-prospective-1-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "56b08944a360befb3d573a90c90f42e1542033f112ab49413581b0c72d484c3c",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "0f346f16adf724584ce1a349",
+      "group": "adapt06-prospective-4-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "d44e25bd3e50aaea326678ac8a5549814a838ffc9881c875cbc5ea9207825999",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "10a45ecc408c164f2817d93e",
+      "group": "adapt06-prospective-3-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "2d7e8f6669c58a28081688760f3dfc7ace1333ff84f1257ab2d8af218a53be8a",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "13ec72eaa28a24cac91a74cd",
+      "group": "adapt06-prospective-2-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "196e4d4ff8e0074a17402598f0fa6e41c9cf03d78252d2a07ce44c7dc230a77b",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "143a7ff64fa879287f255df5",
+      "group": "adapt06-prospective-4-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "ed2c49d7002c86167b3cc9186419cb3ff9ec6ac39412d0d454ffa1232f2e6b00",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "15612cdfa4e6744b01d8e99d",
+      "group": "adapt06-prospective-5-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "acfbc74002d0377f32dcf48c18ad8ad6d8fed1070d4614f2b3b7706633c1a140",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "18b0d6ae43f475e200134b5a",
+      "group": "adapt06-prospective-5-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "12e37341a968b3515bf5abd2a3dccafc39a0bcb45125d284f1cbe421af45f7c9",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "1948e358fcd18499b0d7281d",
+      "group": "adapt06-prospective-5-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "e84156722c5aab8162650e11840cf04cfb86627cea464806f0ee1f9be2517eb3",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "1ad97649c30dd2e6af23f0de",
+      "group": "adapt06-prospective-4-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "a58911d3082749387bb61effe8195f1dbfc1d6d00884f1c96b008145e76966d4",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "1c3fcd4b5d85bee5f36e9927",
+      "group": "adapt06-prospective-2-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "2aa3cdd90595e7ddf6f63ebad0006c55d78eb106098a454783ee82317dad7555",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "1e0c6b70c29671e0795edb59",
+      "group": "adapt06-prospective-6-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "619260de9dfce28b00f64b89a7bdba0c020bda0b9e15a0ba9b3519029be1eb22",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "21ac65d531a1b29ad8094153",
+      "group": "adapt06-prospective-5-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "e785427509276bafd18be60643a37601fb659b56669afbb6535af5dfdb504a04",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "235d517aedec1608d805650b",
+      "group": "adapt06-prospective-4-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "895551fad6effd53780d5e6b50a20f641a1621a0e13ee0a2fac20a5d607acdaa",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "248f8d59be9dce8fcead19eb",
+      "group": "adapt06-prospective-0-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "e2f6a43378666caf23270d4844c823ee7536b762299805086a90da34b8e08571",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "24a37891f8cd2336950e32e0",
+      "group": "adapt06-prospective-7-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "772bd784bff172e50eadbc0ad97b823a3c9a37a9c0d48b11599af65a5afb9a64",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "259fa499d40acab46da56b19",
+      "group": "adapt06-prospective-1-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "5f01fd8cbbed85744af64ea9b658a3e12110a43251b1428b80c7ad1e584f9825",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "2665a5672ab18e3343cf770e",
+      "group": "adapt06-prospective-5-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "b5c160117950344e23836fa2ff2101547138ec3deb46465fecac6408e4102e3a",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "26cb2870ff1f91e2e93fd659",
+      "group": "adapt06-prospective-6-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "c1292889f1fc74c5e22f4725c54b88fbe2a9d66c47711ab6a94641410404dee7",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "2999f44c9c0aeab481939f1f",
+      "group": "adapt06-prospective-2-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "e7f428694a161cf91a173dfce6790029a1621a9f55156c6d07776de4a752cd0c",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "2c9b26f4f42370cab038dbfd",
+      "group": "adapt06-prospective-1-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "3d3908eb06bd1e92ee863e411062a5e207f845638443364ec2ba1f72fa715426",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "2cde0b224b6b4669599a59f4",
+      "group": "adapt06-prospective-6-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "5b91a37027cde47ecea4877f3a75f646340074906dc99d94f6cafc06cc6d6a46",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "2d86522dde2cea7c5ef2a2a0",
+      "group": "adapt06-prospective-0-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "005ee6211613acdff641814786eeffd73eb512ee0a70a4490d112203129ebde2",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "2ed22838fe2df3f959227d40",
+      "group": "adapt06-prospective-2-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "88f5dde90af8e6b013fde97002182093f6669bd758e177af2f7f1509d21df022",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "305fa7dcb6fdcb8e2bd1dd93",
+      "group": "adapt06-prospective-7-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "6914d67bc43c75d5c3e93e05e73950a4993c4f4ef3ced3931643f3442c13210e",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "31360847202bc12bdf098691",
+      "group": "adapt06-prospective-6-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "22f356c16901cc6e46214ce98c029e4649589f034a27d10737b8cb35a63ed23f",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "381e34fa0578852cde11637e",
+      "group": "adapt06-prospective-1-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "419f07970211a63dc9ebc98f3a1a7811f8abf303295c258e9c78b802ebbaae0b",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "3a3a6719b01cd909c5b8ec62",
+      "group": "adapt06-prospective-6-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "c113615cde64560b51d0b11d2570dce141c25a1ca2b42406429894f7e20c484e",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "3d6867598e31bac034be3597",
+      "group": "adapt06-prospective-3-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "d506185d8fcd6632650b0f0107cae988fc81bb661ce93789dbf0ea23cb0f458d",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "3d89c4b82edac75f29dae14b",
+      "group": "adapt06-prospective-0-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "3dd718c4896a652c7c29b571dc75b87be2cd6c420884b42189b395976853e6de",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "4555d01cf0078c81f8faa18f",
+      "group": "adapt06-prospective-7-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "dc1df909684c46db210712a51300be5c8df5a1847e4638581e29332820fc2fa7",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "46b4600ed8487a038c1f37eb",
+      "group": "adapt06-prospective-2-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "8e05ed6452d907b03853389fb00c6b10812aec4f467113a714df5cc3382c13b6",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "4749ba15b76169d5fdd29efd",
+      "group": "adapt06-prospective-1-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "9ed13867a30f5054b16ba4d03e0d0e4ecfdfb80378ab9af60f79fe21dd0077b3",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "49a9191a82877587c3b48043",
+      "group": "adapt06-prospective-0-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "1c6fdcb4f4b9ed248109d5cd27ecf72f8010c28bd4a1352ebdb3ed099c1e494d",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "4b783a2ea22ce8380c0e1807",
+      "group": "adapt06-prospective-6-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "8221148fc786e42d04a270dede41cd00769635e3805f4dfa2c2df5baee201536",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "51fb649006b0a891c9906f2b",
+      "group": "adapt06-prospective-1-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "1a7ac326af7d7f77de7c74e57a55020ce96c50af5bd4aec8be2df8d34733a424",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "56698dc7ea3db785fecd270e",
+      "group": "adapt06-prospective-0-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "00967aabc7d81b569ac79e75d89b560ccd52c58a9e8d938d331a45151d746128",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "56efe791ae2f54ef3a42cce2",
+      "group": "adapt06-prospective-2-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "9487b6eb65066ad849f890c8cf02fcb497d6896f48b54a98f661fa75591dda20",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "574c3b1e99c607d8764951a3",
+      "group": "adapt06-prospective-2-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "f9564acc493286b4c7be4d499a4b84710a4a2e63edd2a33feda477fefbc9c04f",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "5d1ff072691ea209f28b52d7",
+      "group": "adapt06-prospective-1-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "a4541b606f52f1f5a3de5ae0ca2b01503422941e74641f951f89d0d847007578",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "5eba2f78f9e24f372708a22b",
+      "group": "adapt06-prospective-2-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "b17ebb932e98d9a0aeb07ad637aaa79cfdbc8f21605016af57948b57198db252",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "61feb39bbd92f64448a4f936",
+      "group": "adapt06-prospective-3-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "3239bee3c784d07a8ef470105b8e3a985f897ef378354b0ff33173fd785e4223",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "640816620c74653a2ab24cb9",
+      "group": "adapt06-prospective-1-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "82167933995e53ddeb6478b7a139266e1aa4fc0621cabced4d1ba46018233a6c",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "6533b7d630691d9065bd7b09",
+      "group": "adapt06-prospective-4-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "424cb3e569f3fa2a671fccf219cad4f5fdf64113ef515c290086935ac359546e",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "6696e676fc2cc8f5f3d0b314",
+      "group": "adapt06-prospective-0-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "d9bdbed45bc160a1f5d5522ff02b11cccaaf209779b35698d1a4c7af23a4a30c",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "67516a5ad78ce2f13da68511",
+      "group": "adapt06-prospective-2-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "a2d97ea4b780e2f00acccf9ceb698547a8821f312ae9d88b54f53d94eab54461",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "67609bc13b910b5ce9c619b3",
+      "group": "adapt06-prospective-1-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "a59939104689c356a26de5fa607b03557a64afeff907ef25fa0e140063285dc3",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "6ca6ae6ff78255814057741c",
+      "group": "adapt06-prospective-7-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "237179ccbb304ccef9a756909025e8778c4abcdb30620ee4a9e73f9cd5c9fff7",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "6dd167379f8c4cd706457db7",
+      "group": "adapt06-prospective-6-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "78fae5f1bc361ab9896bb19d69603142067d3857f68b4312cac36dc7621ec23f",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "6f0a65ff5ca313303896167b",
+      "group": "adapt06-prospective-0-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "e6d688532f3961b80b98941ca61220a0ba34d453e9e8376acf5ee38709fb1f97",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "71a64b1fdb78a12f791e9fd8",
+      "group": "adapt06-prospective-6-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "731bc192d39203064f57f834a135163aafd12575db060a418171a34013b92a6b",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "77b27e852a6fe043752e4a4f",
+      "group": "adapt06-prospective-0-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "8402c9e395cb2c3cd89f8ef500aed7e2dc60c5a7cf6a0bf7e6457e3a8611a0fd",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "7e0e2235f66ab4fa252f6e28",
+      "group": "adapt06-prospective-3-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "5571fbe9fc4fcfab51862905277543ec94b8ab6882751de33919d807af7e6069",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "7f33dc4486e6c7f26c1121cb",
+      "group": "adapt06-prospective-0-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "e131dc6a35f2283205fe9651ced9abbb560f88517ddc3e5a1715c5f6d76f673c",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "7f74cbbde34e4a1c728ed13d",
+      "group": "adapt06-prospective-6-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "f002f58a1053acedb629bd84234acfbdedbac06adb17fed93286ef9beb40236c",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "8338c78440bd9babeb5117cd",
+      "group": "adapt06-prospective-6-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "ef54e04ef905ba81c2b6f9fc8e3aa53861f73fd026ff2bef893f465443c3e0ec",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "835dae54e4ad6dd2ce7ee438",
+      "group": "adapt06-prospective-2-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "a0df56d0a0f5eef33be5c37284a8526c2a9b47fb787ac349bb9bde8503353d5a",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "85bf0d58945bd8379efb5d2f",
+      "group": "adapt06-prospective-1-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "64dba96951873433fee465191e1ff20dc3f7f61a47c21640f821f54f5b20789a",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "86a829fdfa93e8dd651be258",
+      "group": "adapt06-prospective-7-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "631639beed9b43afd01f01845bf2eeb22fe4e5f79c21d7f765a5c14a90645215",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "89734e56a01b75bfcf48344c",
+      "group": "adapt06-prospective-3-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "ebf8b4d6b7699af4156cf16929002d75008f5cb23b622c4a3ff7af86a6c5fd6f",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "897b09933b0b52ed7f8884e1",
+      "group": "adapt06-prospective-3-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "5f6637085b38255e8ddb00c1926a001f873fddd34f4b76f7f45975aacd0f3555",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "8bdffc3d82f22d063d3b4126",
+      "group": "adapt06-prospective-5-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "8708a61abd3b7b482df75398a277aaa25e0a3a287aad1c0448b21ad008625b4f",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "8c5c27304a18aca9e76868e5",
+      "group": "adapt06-prospective-3-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "17f0533db038320c326d86988dd27d718c7a425a5a0930ddc72dfb1166d1c567",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "9113460110f08b8ad667b7b9",
+      "group": "adapt06-prospective-6-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "495374f69b950f4d5336f2111ef247890a4d86e96358bae5ae365dff2745bc72",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "911622d9891a5695dcc2b42c",
+      "group": "adapt06-prospective-5-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "71dfa91a05b7d8b067ca260a65647a5fddb5f23068b281f59c93c2d2afb90bbd",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "91e92e1256ff86e45e845cb1",
+      "group": "adapt06-prospective-3-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "5c06888a4ce06b20e7bc3224721ae0572691a105aaf039be5361d4638860e909",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "937711bd4afe784587dbe123",
+      "group": "adapt06-prospective-4-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "eea4f102273b8dfffc1c890564895b5d224f14af5004324f8927b10128a1d08e",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "94b450303bc405d051689be7",
+      "group": "adapt06-prospective-2-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "794bab9733b4f9131a32cb7f97e76eafd876bbad3d48e8d22ff93d5eb5bde2d9",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "94cb5e4d256bf89510cdb1be",
+      "group": "adapt06-prospective-4-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "d8b6b3c90634dc996600a0cba32eeedfdca26649a0e0862a205658434ba45eb3",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "9506ba86d8ea226db9bda6fd",
+      "group": "adapt06-prospective-5-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "377fb0f979d157985a5d082f754e459ebf8bfbda83e1dc71c876b27c4818de66",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "95733704556c3307fbe54b67",
+      "group": "adapt06-prospective-1-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "7787f2abd58ee9a120e54c51375f50f8a4e54e78dd0e1468a34604e636743b4d",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "97d41a187007000a261d3f03",
+      "group": "adapt06-prospective-3-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "56530bbba927396da10b7d19adc84476e9ccd91ab2bbe41aec93f8f3d25064d3",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "98fa25b74d2f35083d531cd5",
+      "group": "adapt06-prospective-0-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "df23731dbb11f5c9595e6cddf56c81add5ce708691758ac3f332be1785793b76",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "9a55e80ce396129a5f567d7a",
+      "group": "adapt06-prospective-5-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "f767d985dcaa56cf9a36cf843c814ac4c8fff0154b007134528ea01a776cc1c0",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "9ed4e254ecaf765488e262a7",
+      "group": "adapt06-prospective-3-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "0464af13d8c3c843a9c4769f65ffda978a5aa26d144aacdfc17303aa7c8b6632",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "a184345f2527480c3d3cd8bb",
+      "group": "adapt06-prospective-2-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "2b7ec0962e10d2e40fdd36293ba944bf8718941ab6c376c9c085db41c7524bfc",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "a52115954e8ba741b62f39e3",
+      "group": "adapt06-prospective-5-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "6ed6dabf3f6fc7150e1a6b7cd44543620c0be3540e88d81dbee28cbadd5673a7",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "a57db9cc18fddb1471ee7395",
+      "group": "adapt06-prospective-3-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "1d83a3a67915fe68cd41135ce323361dad8681077cffb423c329fbc650be9de3",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "aef6e1e3ae9db7b20531e3ef",
+      "group": "adapt06-prospective-7-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "40a49b6868437734777d8b7b56c056885af88c839512052fff9df2d3b4b75460",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "af723a93c6bf8434109a08a1",
+      "group": "adapt06-prospective-5-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "a10d4785e0a6c82a938762fe596bc64cf47d9153e7927c42d4a34a613f3b68e3",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "b00b432fa8a2f3b6ce388fd3",
+      "group": "adapt06-prospective-6-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "7063aaf85df134ffb8a35918ec9692521d92c6f890f3b60acaa5c66866893084",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "b1f3ff4267643439a8874dd3",
+      "group": "adapt06-prospective-3-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "27a90230affbd5fed9101d8ba253b9a0100b00ac2e74970c924d47c596ad64b3",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "b24b7ae9cb682f37f738fd4f",
+      "group": "adapt06-prospective-7-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "28a1f74206b85fdaa3ccb6919f42ab36ee269f19b4a0d471537713c57bac0312",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "b765ffc64c671edeec28c85a",
+      "group": "adapt06-prospective-0-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "f9fd836cc0b599938c8e59bd058c39d14cebfb4a66549cb71caa3c9a2aee1dea",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "b93fe6631015e8b2a69ad876",
+      "group": "adapt06-prospective-1-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "53e1a67f77876b72a5fc12b2fabdc82c08a0463406bc52119d828560c77f649a",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "c08255782fbb2c0f2031099d",
+      "group": "adapt06-prospective-2-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "2ccfbb90aeb1432052206ee266f7c808395d439e2ab14b44cb8e56e95edf972a",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "c1886ffc36e763a717195207",
+      "group": "adapt06-prospective-4-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "e71e2e201e01c54a06b7da17f7452c3f7ed8054072e53ddffeafcda2cc4af4e8",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "c44902fcf78e528ea747acd1",
+      "group": "adapt06-prospective-1-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "5b305b736f46164c842f30bbda5d0a0b79c6cec3e2acab2d3702d2cdbe997625",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "c6b38a12701b28bfaf3906fe",
+      "group": "adapt06-prospective-4-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "6c37b8c60f9460e9d124205944e9224ad6530a48e24b023684f9bf3c3643afae",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "c8191f8f1b2d6516d0d6480b",
+      "group": "adapt06-prospective-7-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "e9afe87762d1af3f6b9e65204d77df2f3316dc327790196b3c72f4894847ede0",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "ca137bdce624275debaf3843",
+      "group": "adapt06-prospective-7-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "31a4feb862bbb42609394f6a209104d459b5ee6267b481da1035bd8e5e50714b",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "cbae141a7c1b170f11f3bfff",
+      "group": "adapt06-prospective-1-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "53884878477955a2b76f4fca69d7b30b0f6f18dc4a4cc52d76405bb75881770d",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "d3b222a4e333f37931023545",
+      "group": "adapt06-prospective-0-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "ab06b919dc5498234b5d0ba854ca1120ca7dcf7197968c139ec7b08dc2984400",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "d4185caa0d8fd88c82ae5930",
+      "group": "adapt06-prospective-5-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "5e7ee8b62ea9e72a92b516cb6df2edb4191fcb869c74bc3d08b8471a8f3a1e72",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "d44340ca55df0726b17047d6",
+      "group": "adapt06-prospective-4-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "c4756d7c4345227f5698f617a41600624a9a02c7d3b1c2785cc613e9d73f9f93",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "d68d92855e502e81bf531ced",
+      "group": "adapt06-prospective-6-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "b7f2186c928d0bfb8d7945db84ad43ceb21cd4e1edece8f90cf62a0728892f91",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "d7062f75604a9e86debf5308",
+      "group": "adapt06-prospective-7-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "edf0f284211ed4ad21b12fc0a293eda0af578e9fcdaafcd05041f2b89ca5bf13",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "d718a8de41b372c5ea9b0944",
+      "group": "adapt06-prospective-5-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "4a97499379e96704850859b57d43ed96dcedcabc3cb1e7d420623fe95e5b1ebd",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "d72dea258c70fa9fd439f9c5",
+      "group": "adapt06-prospective-4-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "5b66a8fd2a3ea1044c91ebc2895766f96451b0934866ab368022abd4116ab344",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "dbb5be259808fbb14dc209d9",
+      "group": "adapt06-prospective-4-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "a22a935c945c3a4eec4aa269dded81a4decdd2f0ab85205797946389158014e8",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "dc060ee0417b706f6f1c2ada",
+      "group": "adapt06-prospective-2-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "3beb79ad3e5b6ed5a824941cb02d8dc1463ff5e353543278aac6f7c7688e13fb",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "de01f8c201bf578aa072c8e0",
+      "group": "adapt06-prospective-7-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "7267e0b331a90c15ccc919314bfb40f99ac333a77e6cb05596cfdacaf18a9f10",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "de6c1aaa1b858659ad1d95fe",
+      "group": "adapt06-prospective-4-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "60e37ef46a919b14bc6ad03b29a61a18de741af5fa22870ff348ecf060cb0e1d",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "def859de035a51805ec16e75",
+      "group": "adapt06-prospective-1-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "864ef9f5d5d3c864a1fdd9dbbdc072862d1ba0a49822ee9cee01f3f09ea1a57d",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e0354f2be19e8cda881d3e70",
+      "group": "adapt06-prospective-4-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "88b5ab0099ee815f6772f627f930c1180e552365181207dd646de5ba7d39a854",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e05e6f4bb6c44adcaf056350",
+      "group": "adapt06-prospective-2-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "7fbfc6fe05498009c8ec9dc50fa97c2b1d3505a9a749184e533056855ff01acd",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e693942150a107935f5a3b33",
+      "group": "adapt06-prospective-5-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "4dc1ea76db3e7f1f1e45e5568c87c119b6455cd72bb2298437dd8cfa887170dd",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e73fa3849ff6f6387f4debd1",
+      "group": "adapt06-prospective-0-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "78e2ab405078a0183cd147c2254c58678ad1f91224b127905da311299d2040b2",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e76e32cf8d171d06f095eee5",
+      "group": "adapt06-prospective-7-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "fa5b6c040992d31e73e6efc1884154de19419b7ff03f9f3806a4e434ab8b21f5",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e791b2085f6f7f6dd730fe9d",
+      "group": "adapt06-prospective-1-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "1dff0668511f3a518db9a17ff9e95c95bf58a1ab83e7f6787e30a986e9938129",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e85de3888bbe3233524c09ae",
+      "group": "adapt06-prospective-6-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "bf7bdd7a06c5b88a846d04b2086ed93e8332104703d03250618b24de2e17838c",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e92bc368dc4d00ba61ce4531",
+      "group": "adapt06-prospective-5-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "0669eba8e0fe73f465553b10850cbd0d9b6eadc39173aec5efcd490ec8b1d0ca",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "e96e16b91c8d02ebd9a5c028",
+      "group": "adapt06-prospective-6-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "16d50f25d70441ba777928289b7cf6d698e8c879c91caa8ca94b27048b177c5a",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "ebba1d21bf7383dbe4030675",
+      "group": "adapt06-prospective-3-0",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "e789e5aec6f73538394b895cd5fd8b2af4dcd14ffa286354c066e8b4c7b95aaa",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "edfa948590906cfd616e1c7a",
+      "group": "adapt06-prospective-4-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "2c0d86899e3b44c6a2a0477795010e25a3df4a9b39994a5cefaf31be13096988",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "f07b36eb9819ce13258ae883",
+      "group": "adapt06-prospective-0-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "c845249265cf9d0a7857ec9e884f97c39fae5cffbc8b91ebf17fa44e9975b948",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "f2f3fc94ed51aca8e367f6ee",
+      "group": "adapt06-prospective-0-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "993ddb158d6a06d94af2b6d6ca0283070c9382bcdbc58b0f84703ab7b727c8f6",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "f37fa5504065f515ddc9bd62",
+      "group": "adapt06-prospective-5-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "7e6576153e621213d634d80daf33e4e83647d79aea29c982ac24b4423f4c72ab",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "f7434f907a9af8544a321e08",
+      "group": "adapt06-prospective-7-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "4b5acd6951548b0d1c9b3e903321230292d4685f6403c8275aef8835b22cc2d3",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "I",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "f7be048b978fbea56caed60d",
+      "group": "adapt06-prospective-4-1",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "02318b1c74ceabe850fb34adcc36e1cbcba1adefa482c94e866a944e0fbe6344",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "f89092eb1eb7f19d7b8feb0b",
+      "group": "adapt06-prospective-7-0",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "taskDigest": "994dc61c047857498a7f37008c4409dc8851a0dc9570fd7dc12d84c4f7c1f147",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "O",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "fb4ef46547227cb80679d2da",
+      "group": "adapt06-prospective-0-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "e365bccd10c30b4e39b0368f9bb13d7e84c7d27705b09df44de29276edccf11c",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "U",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    },
+    {
+      "id": "fe89d66fbadd0add8c52a7d9",
+      "group": "adapt06-prospective-3-1",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "taskDigest": "bf04e9ab68f1f5d6ba4f756a710692429e6f5f6f5a8d4c44597a145db09d597a",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "S",
+      "provenance": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+    }
+  ],
+  "scope": "AUTHOR_CONSTRUCTED_NOT_INDEPENDENT",
+  "fitAuthorized": false
+}

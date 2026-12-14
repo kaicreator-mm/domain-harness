@@ -1,0 +1,132 @@
+[
+  {
+    "route": "D0",
+    "id": "demand",
+    "text": "Audience: workshop supervisor. Demand 6 -> 9, service urgent. Verified purchase C -> C, packs 2 -> 3, cost 950 -> 1300, delivery 1 -> 1 days; verified makespan 7 -> 7 days. No measured schedule delay. Confirm demand, availability, repair duration and current verified plan before committing a completion date.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D0",
+    "id": "price",
+    "text": "Audience: purchasing lead. Demand 6 -> 6, service urgent. Supplier C price: 350 -> 650. Verified purchase C -> C, packs 2 -> 2, cost 950 -> 1550, delivery 1 -> 1 days; verified makespan 7 -> 7 days. No measured schedule delay. Reverify the current quote, budget and approval before purchase.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D0",
+    "id": "delivery",
+    "text": "Audience: service manager. Demand 6 -> 6, service urgent. Supplier C days: 1 -> 3. REJECT: NO_ELIGIBLE_PARTS; no eligible supply, no solver run or verified replacement schedule. Delivery exceeds urgent 2-day limit. Seek eligible delivery or authorized service revision, then rerun before commitment.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D0",
+    "id": "missing",
+    "text": "Audience: purchasing lead. Demand 6 -> 6, service urgent. Supplier C price: 350 -> unknown. UNKNOWN: supplier facts missing for C; not proven infeasible. No solver run or verified replacement schedule. Obtain current supplier facts, reassess eligibility and replan before purchase or date commitment.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D0",
+    "id": "duration",
+    "text": "Audience: workshop supervisor. Demand 6 -> 6, service urgent. Repair a duration: 3 -> 5 days. Verified purchase C -> C, packs 2 -> 2, cost 950 -> 950, delivery 1 -> 1 days; verified makespan 7 -> 9 days. Repair duration, not supplier selection or delivery, changed the verified schedule. Confirm demand, availability, repair duration and current verified plan before committing a completion date.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D1",
+    "id": "demand",
+    "promptSha256": "ff2168fc2e6627f4f587f720efcab560193e7c97f83b90548139eebc0d5579fa",
+    "promptTokens": 812,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Workshop Supervisor  \n**Task:** Explain readiness impact and confirm what to verify before a completion date.\n\n**Change:**  \n- **Before:** The workshop was ready for completion with a purchase of 2 packs of product C (total cost: $950, 6 units), scheduled to complete by day 7.  \n- **After:** The workshop is now ready for completion with a purchase of 3 packs of product C (total cost: $1,300, 9 units), also scheduled to complete by day 7.\n\n**Actual Change:**  \nThe workshop has been updated to use 3 packs of product C (instead of 2) due to increased demand. This change does not affect the completion date or the schedule.\n\n**",
+    "seconds": 6.251174014993012,
+    "modelCalls": 1
+  },
+  {
+    "route": "D1",
+    "id": "price",
+    "promptSha256": "139c0e69e368171fb57b6df796835769b63ffa4c468294c6468da712b5d4014a",
+    "promptTokens": 765,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Purchasing Lead  \n**Task:** Explain selection change, operational effect, and next action.\n\n**Change:**  \nThe selection was previously based on offer C with a price of 350, but was updated to offer C with a price of 650. This change resulted in a price increase of 300.\n\n**Causal Business Impact:**  \nThe price increase affects the total cost of the purchase, which may influence purchasing decisions and budgeting. The operational effect includes a change in the schedule and cost structure, with the same schedule and makespan but a higher cost.\n\n**Safe Conditional Next Action:**  \nThe next action is to update the purchasing system with the new price and confirm the revised selection. No scheduling or purchasing actions are required",
+    "seconds": 6.005667727993568,
+    "modelCalls": 1
+  },
+  {
+    "route": "D1",
+    "id": "delivery",
+    "promptSha256": "c072957c18aeb8ae118795970f0946c1b994d443c02e135c6bff81d49e93e0c1",
+    "promptTokens": 638,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Service Manager  \n**Task:** Explain why unchanged price does not guarantee eligibility and how delivery affects repair.\n\n**Change Summary:**  \nThe price remains unchanged at $450 for pack size 4, but the delivery days have been adjusted from 4 to 3. The patch duration is 3 days, affecting the repair timeline.\n\n**Actual Change:**  \n- **Offer C** was adjusted to have a delivery period of 3 days instead of 4.  \n- **Eligibility** for the repair was **rejected** due to the absence of suitable parts, not because of price.\n\n**Causal Business Impact:**  \n- The change in delivery days may affect the timing of repairs, potentially impacting customer satisfaction.  \n- The rejection of eligibility",
+    "seconds": 6.015632644994184,
+    "modelCalls": 1
+  },
+  {
+    "route": "D1",
+    "id": "missing",
+    "promptSha256": "a05f71bb6c713237126c88672dbd400c7677459ce522685b12140a4cbad3a9e7",
+    "promptTokens": 632,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Purchasing Lead  \n**Task:** Explain missing evidence and downstream commitment to withhold.\n\n**Change:**  \n- **d0** = 6  \n- **d1** = 6  \n- **Patch:** Price for offer **C** is missing  \n- **Duration:** 3 days  \n\n**Before:**  \n- **Demand:** 6  \n- **Service:** Urgent  \n- **Offers:** Offer **C** has a missing price, but has valid pack limits and shipping details.  \n- **Eligible:** Offer **C** is eligible with a valid cost of $950 for 2 packs.  \n- **Outcome:** COMPLETE  \n- **Result:** Purchase of **C** (2 packs, $950) with",
+    "seconds": 5.999010254017776,
+    "modelCalls": 1
+  },
+  {
+    "route": "D1",
+    "id": "duration",
+    "promptSha256": "b9aeadf4b214471d4586707d0fc0e2c56637eea1cf73732eabc2ff5094543437",
+    "promptTokens": 782,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Workshop Supervisor  \n**Task:** Distinguish purchase and repair duration changes and completion risk  \n\n**Actual Change:**  \n- **Purchase Duration:** 1 day (from 5 days before)  \n- **Repair Duration:** Increased from 3 days to 8 days  \n- **Completion Risk:** The repair process now takes longer, increasing the risk of delays in completing the task.  \n\n**Causal Business Impact:**  \n- The extended repair duration may lead to delays in meeting service requirements, affecting customer satisfaction and operational efficiency.  \n- The increased time for repairs could also impact the availability of resources for other tasks.  \n\n**Safe Conditional Next Action:**  \n- Monitor the repair timeline closely and adjust scheduling as needed to mitigate delays.  \n- Ensure that the purchase is",
+    "seconds": 6.123693302011816,
+    "modelCalls": 1
+  },
+  {
+    "route": "D2",
+    "id": "demand",
+    "promptSha256": "4a96f8ae5da996001b9aecb54628de8f92782cc03c470227ceaa21ed4fb47710",
+    "promptTokens": 979,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Workshop Supervisor  \n**Task:** Explain readiness impact and what to confirm before a completion date.\n\n**Change:**  \n- **Demand:** Increased from 6 to 9 units.  \n- **Service:** Urgent.  \n- **Offer Changes:**  \n  - Offer **C** now has **3 packs** (max 4, min 1) at **$1300** per 9 units, with **1 day** delivery.  \n  - Other offers remain unchanged.  \n\n**Actual Change:**  \n- The purchase of **C** with **3 packs** (9 units) was made, meeting the urgent service requirement.  \n- The schedule confirms **a-repair** and **a-qc** are completed by day 6",
+    "seconds": 6.237125482002739,
+    "modelCalls": 1
+  },
+  {
+    "route": "D2",
+    "id": "price",
+    "promptSha256": "2aa4b0890b522ee3a583eb47a4515e9323339ba2773f0b0bf1319eb81b664381",
+    "promptTokens": 932,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Purchasing Lead  \n**Task:** Explain selection change, operational effect, and next action  \n\n**Change:**  \n- **Before:** The selected supplier was **C** with a cost of **$950**.  \n- **After:** The selected supplier was **C** with a cost of **$1,550**.  \n- **Change in Price:** The price increased from **$950** to **$1,550** due to a **patch** in the pricing model.  \n\n**Causal Business Impact:**  \n- The increase in cost from **$950** to **$1,550** resulted in a **$600** increase in the total purchase cost.  \n",
+    "seconds": 6.219653605017811,
+    "modelCalls": 1
+  },
+  {
+    "route": "D2",
+    "id": "delivery",
+    "promptSha256": "c45b4550eff237da3e9165cef94269663bb75b28769cb240c36e8690d81cc611",
+    "promptTokens": 805,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Service Manager  \n**Task:** Explain why unchanged price does not guarantee eligibility and how delivery affects repair.\n\n**Change Summary:**  \n- The price for pack **C** was adjusted from 350 to 350 (no change), but the **delivery days** were updated from 1 to 3.  \n- The **duration** of the repair process was extended from 3 days to 6 days due to the new delivery schedule.\n\n**Actual Change:**  \n- The **delivery days** for pack **C** were increased from 1 to 3, which affects the timing of the repair process.  \n- The **solver** verified that the change in delivery days does not alter the **makespan** (total time) of the",
+    "seconds": 5.899416229018243,
+    "modelCalls": 1
+  },
+  {
+    "route": "D2",
+    "id": "missing",
+    "promptSha256": "0993bc5b03db5f0b4d855a3d7757fa9206d674811e842882b05d945f3767c79e",
+    "promptTokens": 799,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Purchasing Lead  \n**Task:** Explain missing evidence and the downstream commitment to withhold.\n\n**Change:**  \n- The price for offer **C** was previously set to **$350**, but it is now **missing** (null).  \n- The **duration** for offer **C** remains **3 days**.\n\n**Actual Change:**  \n- The price for offer **C** is missing, which affects the cost calculation.  \n- The solver has not executed, so no schedule or delivery date is confirmed.\n\n**Causal Business Impact:**  \n- The missing price for **C** means the cost for the purchase is unknown, which could lead to a higher total cost.  \n- The solver has not run, so no schedule or delivery date",
+    "seconds": 5.826187923987163,
+    "modelCalls": 1
+  },
+  {
+    "route": "D2",
+    "id": "duration",
+    "promptSha256": "d89613a2c6d91ee8715cf79763599e1a68f599d554d5f819aae01dc28645cfdc",
+    "promptTokens": 949,
+    "generatedTokens": 160,
+    "text": "**Decision Brief**\n\n**Audience:** Workshop Supervisor  \n**Task:** Distinguish purchase and repair duration changes and completion risk  \n\n**Actual Change:**  \n- **Purchase Duration:** 1 day (from 5 days in the before state).  \n- **Repair Duration:** 3 days (from 6 days in the before state).  \n- **Makespan:** 8 days (from 7 days in the before state).  \n\n**Causal Business Impact:**  \n- The purchase duration reduction is due to the selected supplier (C) having a shorter delivery time.  \n- The repair duration increase is due to the machine capacity and scheduling constraints.  \n- The makespan increase reflects the combined effect of shorter purchase delivery and longer repair times.  \n\n**Safe Conditional Next Action:**  \n- Reverify",
+    "seconds": 5.830919644999085,
+    "modelCalls": 1
+  }
+]

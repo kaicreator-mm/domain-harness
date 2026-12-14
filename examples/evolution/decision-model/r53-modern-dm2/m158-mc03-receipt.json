@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL_DEV_COMPLETE_PENDING_SEMANTIC_REVIEW",
+  "rowsSha256": "322af151f0dd68daa267e39a5f0b638f3e064193aa40fc7c76d0b73988741f09",
+  "inputSha256": "99fdb6dd95f59f112b16630b8ba2f04a1d12f5fc678d0e89a6d7e2568fb1a80b",
+  "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "cases": 16,
+  "modelCalls": 20,
+  "actualNativeCalls": 24,
+  "effects": 0,
+  "statusCounts": {
+    "ADVICE_INVALID": 8,
+    "SCREEN_FAIL_NUMBER": 3,
+    "PROPOSAL_INVALID": 4,
+    "SEMANTIC_REVIEW_REQUIRED": 1
+  },
+  "heldout": "NOT_READ",
+  "qualification": "NOT_EVALUATED"
+}

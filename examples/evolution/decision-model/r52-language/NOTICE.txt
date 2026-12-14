@@ -1,0 +1,1 @@
+Source: Wikimedia Wikipedia 20231101.my; original contributors and article URLs in provenance.json. Dataset card declares CC BY-SA 3.0 and GFDL. Extracted/trimmed/NFC paragraphs; see receipt.json for URLs and license. Train candidate only; no native language review or formal release. Preserve applicable source attribution and license notices on redistribution.

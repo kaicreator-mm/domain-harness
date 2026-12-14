@@ -1,0 +1,4305 @@
+{
+  "status": "TRAIN_CANDIDATE_D0_ORDER_TECHNICAL_PASS",
+  "trainCases": 218,
+  "heldTrainCases": 2,
+  "counts": {
+    "COMPLETE": 131,
+    "REJECT": 65,
+    "UNKNOWN": 22
+  },
+  "modes": {
+    "CURRENT_FIXTURE": 134,
+    "HYPOTHETICAL": 62,
+    "UNRESOLVED": 22
+  },
+  "languages": {
+    "en": 108,
+    "zh": 110
+  },
+  "exactMinimum": 43,
+  "oneBelow": 34,
+  "hypotheticalComplete": 31,
+  "negativeFixtures": 9,
+  "newNativeCalls": 0,
+  "modelCalls": 0,
+  "semanticScored": 0,
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Frozen fixture policy files and historical native receipts, integer amounts only. Recomputed totals and thresholds, no source authentication, policy mutation, order approval or independent semantic evaluation.",
+  "artifacts": [
+    {
+      "caseId": "r55-commercial-order-train-0041-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ca7b532c81e24a4067fc2977c0eed297dfa831966214940e3479c72f3df37b6e",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0041-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e4b5dbfd3d8d33fa73109e20b9be56db58a70e245ac632d1da93b85d970d1fa6",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0042-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "156f8dbb8e065674c4238988286894091df27cf07cfbc89b7023b404db6039a1",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0042-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c30f8024ec36533119b369168cc5b0a0bae9934ba532fe2ea7caad849b4f39aa",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0043-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "07dc4d3703fba2ccfb4c7d13ef37f5fe0f5aa97373f27c0a99694fcbde1d8bcb",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "50e6497c10d9275ed4d89c175ca9158aa6e6b238d1e39563bff201ea2130b367"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 149,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 149 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0043-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "427d64a767563ca5df6bfffe212a889fbc2ad11fd5e059c1c31ce1611ae24073",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0044-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0947a200b02009323064a9faf75448aa00c2e1b168e72c41916cd306986cfe0f",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "8464615521a1b207dd18531237bcb98629b9cb7f7786359510c5de1f920d7905"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 152,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 152 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0044-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7a338443db3e0963d884e848ae02ead75c97dfcb359fc6b796a0c0145b29a6df",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0045-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cf59f1bab8aeba2cf33ffd46ed63d868b334fbfb2ad59a883b8d6876a88fe40c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0045-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c61a2003d53fa20e926c86136027f492624f9231c589daf7d82b59e9d6630bb5",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0046-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a0e7ed22915b5f9d69f8b518aee60a339f35f50343060dbe75394652e789e7e6",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0046-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "03e1f7d0a2aafef9026029d7da83fc9e848bed7fe2386d57057b5a7fdb9a3884",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0047-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "dcbfb9aa11346601f32acbe40139e78c2f92c57fde8163050261cb571f555892",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0047-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ca9725fce25b089f12a6e9b4b35f1647650eb214ff6f19d9fab49b5e86ba5e30",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e02f6465bbb46a1a4dca01ed2798be9a8296a6fc6125cfa41feaef7b3132e78d"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 161,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 161 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0048-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0a4e8da662d03ea59b7d6ccdd2057e963e8d65babc630a238e24a510b58cc7a3",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0048-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b5424307a9d266c27ce1242bf5a25e705c78b3946a8b010873590900507680cc",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "cf02a15f21d28ddc3e5becf053f9b296c0cbf0c2051749fd64d37c068d00fcf3"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 164,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 164 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0049-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "af8946ccc4568ee604efedaca51cbe087a2ede44d5409599c93240541b881b59",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "f33ed2193b6b1c4d6b92bcf550e3a44b0f58737cc746da0337abfc5d98a1e978"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 167,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 167 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0049-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "204bbeb12d0a0e79b325ea0faf5fbaa2ed80f9477dad5df9d0e9468071bb4d7a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "f33ed2193b6b1c4d6b92bcf550e3a44b0f58737cc746da0337abfc5d98a1e978"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 167,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 167 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0050-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bd059433da58b4125761dff25d706bd9aec2b7f434e4471852179cc82266c161",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "0e8971d619f8f9da804a754a0c2696e9365dc9d8386951f6f83edcd7a05a0021"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 170,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 170 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0050-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e346de30306afeaac33f5fd0932fb0c264e9965c93113393f84ad9bc5a6f288a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "0e8971d619f8f9da804a754a0c2696e9365dc9d8386951f6f83edcd7a05a0021"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 170,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 170 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0051-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f3fb80c9fb322f7117713ee32c22a1a03eb9335bc41f069e9626a3f1a0c7c386",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0051-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c3194c45ad2453f4b9e0e252c67485630319721b7f14c852e04946c8c167a03c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0052-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "57ef3cadf405874c7c1b6fd9df363c7eed9d2cc68350121ec68d7686bd5257e0",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0052-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cac2996469577d5a097936ae4c620bc8bbe90c3b14d20d6c7edd540b893b9c06",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0053-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "064bfb88f7bf9964accb8678d197a2a0bb8c95e5938b8877ee7a6473f63af8cd",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "3eb988fa4e0ac021ea79365cf97e0929a44fac5c280111175f5c14ccefc47946"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 179,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 179 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0053-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64a20c1d1102d334ac3cd25dea2400543ae37a6959e289cd0e6f236068da5adb",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "9bb2057cb9aa6db66e0ac36c8bbdc9c9b7547b97fe7d4a964e28c8e613ae8703"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 180,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 180 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0054-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "98dd85521ecb9c120a8e6716dbae9896b7214c876a35ad53719a2e9434e12387",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "78302c3cc641d6359f6a9b079963f02afaec3414d3c2cd1bc156546f4e3557a5"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 182,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 182 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0054-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "648e8b85e6327f7f01e1b08aea31474526704f51f946f3fe0d562a5cd04674a9",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "603ec7ab651f521f6d821b1520bfcde1a93b1a688428060998cd75dc1cd5d896"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 183,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 183 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0055-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5b3216b607c955e77930dde3d671173fe86b21b73c6d1d2b573bb46bd3d9e8c8",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0055-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e3d574e75dc4a8650133847c415913ef9211e649f46f38fca787c30d209a2af2",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0056-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "05a220d2ca842cdeef87847c6ef509884eda1efe8ddda8438ade53940d258ddc",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0056-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "307716ad6f226bb141c6391698ed7278f711dd9e8457e1f0031f639194987754",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0057-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bddd1b3192869da96664522571a278432677ef435faf06095537f3764784a2d6",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "b49b7e5b5c381f489c4e0494d9401ad06eff86e55bd4e90b6d1dbe9e53077dec"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 191,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 191 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0057-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c280e59b8fa806ebcc49ca13a6eacc140b5fa2f66c3de72fa3f3b09ba385c3d7",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "ad4e69a02d830e47bf514ac223bfac0eda49baccb771e4e5424ec64f89d281ad"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 191,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 191 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0058-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "194d5e5ce71c3c28d710bd5f376a1100885f4d8cab9efb385c294aded4fb1305",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "b4db51b7797423a7c3f83b1183d3159b91de13a42eadd9daa6abd7967e478bbe"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 194,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 194 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0058-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3d8e79f2b7d3dcf354f949f8ae625620bc21199024aa6a45e0ac4191ab9dfade",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "8c51babf6f2b2fc022cd9fa498c5571525fd0a28250c11aee5b083ebaa2c65d6"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 194,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 194 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0059-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64d60594de91ca6c857c318849357f9596eddd2e01a597f3fca4cb2adf2484a4",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0059-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "edd98015d78e7fe31ded944e66da1921fcd9ab7d414ed58991ba2cd0b34b431b",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0060-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "da47012d509fd44d73d11cc2c5e0bd7e1ca78d19324070f65bd9a41a6cd74422",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0060-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c94ad81c2d6e4830ea8bf9526894f759658887522e51fefa93eef986ec59a42a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0061-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "22deae2ee1223fcd5ef35602625d8e4e7c0f1e79c3e25eeb0695affe1af2f134",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0061-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "661cbe1dc68fdb9c941bdc5947889f93190e7a0084709b593b272a9924fafe17",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0062-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "583b1e22cbba4ead97c9043ea6969fca0b67f076c6e0e1db2de03f39d60aba78",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0062-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2c8fc34383246c21d7b2fd19f016bdad3398f6e279a72b06cc959834ad1de348",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0063-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a91187f0869edaa043e49e1cb8a37a5b58f7963916ba486630f9e69e38c04222",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "118ae64404244dca5ae8bfa89f6f9cc63785f051aeae7c3caf3051e2b5441306"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 209,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 209 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0063-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9e29ab6290fdbd942853ee742e4d4960c52f57b0f760c44d7c3894ef4db9e924",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0064-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a9c845e6ee29dabb040a909a4f7a25d6ecc01be1485c4e490398e4320ae68594",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e9df861e34a7c9c9afd2bad687a99b31894656a5ac3c6def8e1b88846d91f69a"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 212,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 212 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0064-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "00d72b4c1f1a0851102843a3a34504be166f8bd79e07e9d6c3bc410fe7a0bf3d",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0065-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d7f40a8f2fe3f5bef0ee2423422bd13d2c1073988c26bd1e4a8af94855a7c3af",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0065-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6dda1464e95631ba02cb4f000cd6773390680c52934c52d1e6ef69c9df1379b7",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0066-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3e02732362d8cbabcd40e6ccb577abefb9aeaf0e761e51b8bf947f3cf4721913",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0066-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e4e04b2a9040f27eb0aa93ddebda2b3223e701065462ad6ea67ab81d1ef0ad78",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0067-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3866d728dd6d6a02ec4d1d291265947ca030936dc1b1464471745806a9340be6",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0067-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ab85b4679448b59930da3c17ce3bf157fc042ce61d7ae221586cfa11e31c2b7c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "922cc7ea074cfa579ade304d7fcb8d411a03fed460feed4a3bfb181989caaea7"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 221,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 221 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0068-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cf5122b340db7f3edd09ace6ae703a988e65e73684801904d62622c8809553c1",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0068-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3b9ee848884e3e2ef61d3a9f5fb273e2850b4d5808dd1d033d3033227289be27",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "879a05a5680fd3277e7c5942f1ac0480fb6d1c51c0fe587ec44a937544a21ac5"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 224,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 224 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0069-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2e7c2c61f4012b41c6dde532fd16402381e5d48e62023a188318a29b78714c9d",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "8eaec9316a4cb2d472ed6b8ff75269460bed090a9b6ef2ec31a8d0f2f40d71db"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 227,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 227 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0069-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "34b0d01cc737bccfd5e2c5399e1f9da828ffd957b88ba153de75d03b63e10c32",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "8eaec9316a4cb2d472ed6b8ff75269460bed090a9b6ef2ec31a8d0f2f40d71db"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 227,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 227 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0070-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1836d3a2d4c5701e70f121b53c3e3b1a8a9cefab636810b41ff415c87ba8fe4f",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "31287950ab07a332f4b148d895ab0b22ce8639d778d97054fc0553eeed97994d"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 230,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 230 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0070-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "402b2d8daf565a82fd00866cef20b6778c94f34eb8a4a9309824bc13dcb3030b",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "31287950ab07a332f4b148d895ab0b22ce8639d778d97054fc0553eeed97994d"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 230,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 230 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0071-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f3fb80c9fb322f7117713ee32c22a1a03eb9335bc41f069e9626a3f1a0c7c386",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0071-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bbe2095e6b64b16f0a6e3e02ac1360202272544ec583a82511a4e444e887cff6",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0072-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b7062602cac52c5c3f92db3a57ce6be7a95353eb45179d12055e100f3a78ec0a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0072-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "53e083f25d4f19cf4c5b3f54a38273c44ae26acc28c01e7b7726cfd7131f392c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0073-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fa2f29d07a17e1052ee8c7b375b8235df88e0df7f7771af85dcc8aee8905bdbf",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "8d7c757028bd02e059b55f5536afcca3dbdd1dec08259bd67ea5060e9793176d"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 239,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 239 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0073-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e8820fbc0821056ef54e5e60a02179a20870b0c0564f5cffab0669b606bc367e",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "ada0f4b4975aec8f35af291f57e9a11c5aaa10453056255b5a0c4fd25bbfd685"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 240,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 240 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0074-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "01a7c4a759fdb788c08cc2728c1f96d9529bf892b9fcfeddb5b2327a02490160",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "db231265688df51c9216b963009199cd750f42109795fae907e3b1987d68cc06"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 242,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 242 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0074-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8b89d97c5d77231a868b0f46f6f6b513d1a3570dec974a4cc32a9470d9f9c65e",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d3afb93a258cb6130eff05e10d2c623f5d29cc44606730e744d6b31d5971abd0"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 243,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 243 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0075-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "638d62293225be243c8714bbea91d45af50d0b00abe89636ce66975200ae6c6c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0075-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c3f9d379b0b6da41e43df5ef01204cbc1c6e18770a744f9dd3affa832bbf7772",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0076-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4018727a334f55f6cf81bbb829e3bdaffb71065d0505c146893dc52c9b063574",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0076-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8ffe3dd70b5b77e65096121b60465cb9f19f8d9f5b50d124f5bc7b7f71eb90df",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0077-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b88c2a8e6ae20873a1ae3a9cf02cd28569a7939048bb7da6b75392783eff6b0b",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "88be80a126cbbf609cb898e7c744d6a693dcd829f1cd4ed5d6b956d610cd23c7"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 251,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 251 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0077-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f4b0b8bdc696b5ef94d15316b6c7b3a202db895daf6a30cc039ba3d603a1b60a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "98c80dbdc09179fdf16c63f8536cde89f80aa2b3ed9d9c0bfee1bb23d8f53cbf"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 251,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 251 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0078-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "32062bc19fe31905cb0aa4341d685980d39702c37df94e36f8d68bc9bbbfcf79",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d886e60514ca92b35bb4fa94f0be24f79c9a9a63a743c39ecb4b84b42bfd679d"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 254,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 254 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0078-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2311080d1f0a4096586c1102c39d6963e49a9d0195d0ee53bbbee27eff99b7a3",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "3e0bce5ae21fdc788443f94b0deb94d403c6332627c65351b0c46a23133040ec"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 254,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 254 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0079-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "15b07216e600ad6f4ca9f887f6212b39a3b143fd64b88ae615349c0e9f0a03de",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0079-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba72a53e3224b29465d36c6b7e77e2ae59abbae603d85e8e91c6c57c01fd8d19",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0080-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b2967290bb0b9ec47ab475d42afa23d61177f3344f27a415b60ed9d7d4cdfe68",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0080-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7a338443db3e0963d884e848ae02ead75c97dfcb359fc6b796a0c0145b29a6df",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0081-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2a066f1d718e20f63236ebcad4a9e0baa3f8df6983585b848746fc88601d82d3",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0081-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1c74878bebbac08ebefbb058092a115fea4578df778907c0b22f0d661d0ac0f4",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0082-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a80f72893f5cdb49f535c07804ff65625440be187ced4a6dc96f4c3c3924c5de",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0082-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7711ad89fa179af382b6bdeca6163b419fa8309a2afbd82584be9997c0ccba0f",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0083-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "78c0d5fedfe6401717666ed95ffff55a3620b16c774fee40efad6f92bbf6e466",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "074f8d0bb2a43e8d3f9c65b45456aa01a93b820812c1b3abb92328338c9fb651"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 269,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 269 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0083-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "13dd724e9db99fe1d6203dab0e7365a0dd451bbdf8a242a3d48f971cba9388ef",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0084-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c773be63d246fc5281593509be64a16a44bbca52d12e7d1752ebb8a1ac8ad8cb",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d95a70bd7b7ff4932fd0ab2726cd664a784263df1e872bb63d210f82550cf938"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 272,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 272 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0084-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c51d86b360d45bc3fcc4523f1c16aa885efd4440c0cb14a788074689b5523f00",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0085-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c431a99a8f6f23d13c5ea9fdd86ccb60fa5678ab2d5e39a8cb8e9f7b1f4a53c8",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0085-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9a0d07986eed01916604955662f9188b48f9175c4b01db302058ff4222807ff2",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0086-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9f80f33f834247e8c6d4a13ef955b0d6c10da2f159da270b2d84f9c3ea754352",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0086-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "efbe489c766c753915ad69bcaff5631882c6d02bf568d3effc324a5294f72d21",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0087-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5411ed6ba330aa35910a9a33b777e24b1f3b75b01546e9d293af54ce4fa48384",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0087-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "69427c008189ea71e9c800343c9f86bfbdc0ffbcf560f2eb7eff21ca82f023d8",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "3d00af4c9aeb50df2235708222bd6d29e9ae66fdfaaae2e1ffff938a7150eed9"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 281,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 281 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0088-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ea5bd599020064120f1affe62efb368a5664592eb7b12ea79e3571968211927f",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0088-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cf50188966bf9829967a4f40ddfb28f1dc769657bfd2670c0f8202e0ca2fb622",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e95efabc933769fb603ab1d51bcf3bed0565c586d37ba2e68f6055bdd5767679"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 284,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 284 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0089-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1a68cafbde8c63923f68f92bfea9e6c597fb4a83cfcf1053fbb1668b798c21fc",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "190c1314b3e1e5f43e95e6ac112b1a7568a6a999b253c27764ea535b528bb521"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 287,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 287 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0089-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3eb41f3983463c3b0c7ed348d55f3f9b3eb2c82a46300ecf7e1f84f7b93ca51b",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "190c1314b3e1e5f43e95e6ac112b1a7568a6a999b253c27764ea535b528bb521"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 287,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 287 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0090-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5aaefdf14420ee51360849581a4a9011658de738ba6add13708cd46b1827d861",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "13ed1b39e092fba4067492f7034aac72edef87c224f8ecfac2f47f3abe32ec88"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 290,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 290 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0090-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0ec863dae5722dcfadc32e24637e24d8d8fe6be4fda4a751f94997ed472d359c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "13ed1b39e092fba4067492f7034aac72edef87c224f8ecfac2f47f3abe32ec88"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 290,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 290 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0091-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f3fb80c9fb322f7117713ee32c22a1a03eb9335bc41f069e9626a3f1a0c7c386",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0091-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3e4d559a6003dd4c07faf02ef9ad7f5cb699ee695f49e83951403216cefb401b",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0092-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d520c5d1e9fe6ec561ce20565ece0ac092e63d5dbab9ced6911f20d8e52bebcd",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0092-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "98ae00a3b7a73ee36e3f465f3c76fbc4fa733221aed118a9fee548666055fe99",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0093-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1d0a87eeaedea70721bb2a01caf9fff4812787d1889644908ef5099967dcfc25",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "9c7d44c57a18ef0de9f854865f6be565e7414bc7c7ba680bd9d2b6710479c1e0"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 299,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 299 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0093-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d18cf1435c46c64e203d366b118ddddfe81b18b69bdd514689887eca4243274f",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbc38121aa3b7403f8084aa6c17fef20abdeb2f13b591de6f260b62c292a76e4"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 300,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 300 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0094-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cf0436c55e53198c49fef63ef530d5e695010822efb2a9a5561d471614d48efc",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "2e9419e4f09a98601e0b1f7efe94dd87c6bdbc7db31f2e01f61acbae76575b0d"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 302,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 302 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0094-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ac6d3713921c7a5a7f3f379810456cfa1ba98bc7891755c0ede730d22aedbc41",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "0d8fa25ab912111f49d469abae91a8475b48925767c376c9d3b6a34e8994ee35"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 303,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 303 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0095-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a43c85a6b75e736377180e156eaec2c0e1f97a855c39cb01dcc4ffd43b45dd31",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0095-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e3f249b5486548a526aafe050234f3bc7669b4f1ae2acdca5c80df7b309f2203",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0096-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b71e9acaeb69a3ea3ebe483461fbfffcbb4ef1b415dbbc429b8845d7e725da1c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0096-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6876a96b84a1d85e045a70dc34aa148a72eaa16d38f9a05cf3f8a89cd12257a7",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0097-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b6c9fc02245365af9a9ecb578a52b92eaeefbf1756295651a5d4c30e1a0849bf",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "219a676174b67b76a1410d8c98f18b8385440dba8e859e1efb158f36128c3ea4"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 311,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 311 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0097-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c700c39b4195e5d5d88f53cdd3ddab979d99c25888842050f55e0e18b5a0b8e5",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "ebb41f2dabdab6d4472328c9bfa8615ee8693aedc1ff18955724b9b3c1b3705a"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 311,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 311 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0098-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f53491be072fb4ccfd3965f6ffac4d467fde8569dcc3fd6032e24c1fdf2a28ce",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68a5170e023ef0afd52b65298a43ea9751a09de3f0bd51577206a678a9a83e74"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 314,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 314 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0098-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a55a30e69136b564bd6452566273f47c7cef4c7db4ba088ba752cccc0a2399bc",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "cb07590c16ca20a415a804733f805c7214a1fd15a22c2a77cce94baae06c8735"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 314,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 314 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0099-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "006768c3ea33d187d488ef1f19bcf3caf259e0092f4775a93e48419583ca7687",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0099-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "79765785934099d64c1c5bccd1e068518ab95e531bc76ec78740b429d2669a92",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0100-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ed9fa2732d03477c2876edc7249c5766d4ba78894845279b00990f1a86e6c21f",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0100-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d5cbaeeda9894e60a2871625d971ab85ffe36aeb730481cd25363d4be1573eda",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0101-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ae1872aac4b05275b38601383f90f42b1a997b308b615bfc80e4dc99df92c41e",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0101-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "48223f0d75fb7822f0f4c2dbff713cdd3ba90aba51a1104f3aa0ab4a200abadd",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0102-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6aa498654f00fe1177fa2b3c320a91e8883c7126051d51297775a9b35d0d62c6",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0102-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "023f15734831a408508b8648b8c954ce9e01b7fccaebd0f1a248303eded4fd46",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0103-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "61127354e14ee05c36e14b4ae8ad6ffc63fb3bb17fa73a61648a29d4a688df7a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "415959d3a0302e862ecb36e8d2c65fd0f620150f78f5925f8bab16dedfbef21d"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 329,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 329 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0103-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ca532b021c8aa0ab6c2be42f8c8a3ef89d68ddae2f5da83aa2b2428e3df97ef3",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0104-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e150039f3248824de558eedc3e9e9071021644209fc1cde40efaa6e4ce7643dc",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "1a9871c3a60566c6e7658dcea66039a3662d1bed27daa8e36c80f0fe34446bb1"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 332,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 332 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0104-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "65d60c426a2bd7d05d663bc9606934709344572b1de8f98425102aa60b8141b1",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0105-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7071b30cdc7e85dfcf3d1fe9bbc5466bea1b4b22597d6bb2c0a828a3a000c99f",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0105-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c61a2003d53fa20e926c86136027f492624f9231c589daf7d82b59e9d6630bb5",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0106-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0b9f5b1592786f56b4a73753b1164b7e3196cf30e8697193c1fb37f70aa6ab96",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0106-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "03e1f7d0a2aafef9026029d7da83fc9e848bed7fe2386d57057b5a7fdb9a3884",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0107-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bbbcdc81a5dc5ce49f79c3f25648152b6fdaabb63c8502c2d5b8b3b51d1f6324",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0107-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ff80e212c16fd9cfc614b82f53eaf7965e595423bc60b0d2a6cd86c4d2192cab",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "3f0617bf321e98709de1c70d3e895b33c812fe7e223f91f50910b849e0d54c30"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 341,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 341 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0108-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "de0f518bcc2ef93c0d7c8395da70fdc0a9e2c73187c0b56bb84d6c8b0b279834",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0108-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "954e2939a26c52e3708c7917b5b12a162fb3366785c471227922c10b8072dd44",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "49f6e3d86e2f9b94fb6afaebbcbc0e725d41cc2ab8854330b2a35d9baca030b8"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 344,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 344 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0109-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "883a45ab0af2f6590d6fb3ab8ff38cc9a951c0aa3a9f9d8a692d6d5f2f161cdb",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "cc3c763b7c49ab9779dd3f3eb63ae9f6ac03185f2c1b80dc89a1b3173aad51bd"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 347,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 347 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0109-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4f589fdf214b73ff2cec8b86bc3d29e8c77b55765a35472e05c931da67801cb4",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "cc3c763b7c49ab9779dd3f3eb63ae9f6ac03185f2c1b80dc89a1b3173aad51bd"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 347,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 347 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0110-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "39daa43057ac21922bebba1b5b7f0d5058ab4c3f174d5014cba505fe088c3274",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "1a7df61075d5d4a73be0b62c42f50bf40cd3671429593458af5b932557994950"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 350,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 350 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0110-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f1b1a3a75360b6a9e9b66d27813b1a5731852bd9abba180744892321ad51fae8",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "1a7df61075d5d4a73be0b62c42f50bf40cd3671429593458af5b932557994950"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 350,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 350 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0111-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f3fb80c9fb322f7117713ee32c22a1a03eb9335bc41f069e9626a3f1a0c7c386",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0111-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bcc59777c871fa4f44cabd6ea6548a941083ce9a4e8db3b24c39a61e3184a2c7",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0112-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "57ef3cadf405874c7c1b6fd9df363c7eed9d2cc68350121ec68d7686bd5257e0",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0112-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3b543d0d491e1d72e465818b3b354cb8ab8c9c2926e077e1444f18c6464b0c31",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0113-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6ba9acdb5c46d6e736319080f3dc13c5e9f99e50933a4bf4eb88acdf08903d40",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "881f5a490f651f86d5d00d993705cbc0d6dcb45b7db1c0164608f8dc3ace2ae2"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 359,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 359 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0113-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6952dc0b897acc36bf1297ecc4ebde27bc4689fc3bea5cb03271981385fee6b2",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "cd25627b323a41b863646176e93c5f863da257f6448c52cd2f2cbe28e44177ea"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 360,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 360 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0114-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fcfa7f143b5bd300ceb462e387e17a8006c8980a0ba66961536dbde5c94aa2c2",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "617c9f81627037c0dbf8432ea867f7ae9de92124581e25308a6b30e714116b0a"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 362,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 362 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0114-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d9e01da620da81431e60f702204a3f9c733b1da1fa83e593ececf1a2fcb26020",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "a82725d2469f495d08a47d41bc1fb7afa50d4640668e76f0d369232c93010d6c"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 363,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 363 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0115-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f82babc03572f026f29f94315e64912a95d7a3a4b6a49c7741ac5e94cd11e153",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0115-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ad0d2882090c4cfc47d9fde302ae13bd01d2784eae2bb9ca3cd6b279fd628250",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0116-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "382c4abde457e91fedaf64f8383d62d52f0e4425b11d46b4b518e7fef458ed00",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0116-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d78e7ecaa5acc27a04e9e832368a75538e11c8152456c6bbaba0f62e004f6613",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0117-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5f9a5afec41a14fe31b3074af56c13dad502a1ed257c146c20fca70b8b2b4b29",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "01573f48ba6efa0cf6bd90de76e0bce6813741987d80cf4edfeedb36ffc6adc7"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 371,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 371 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0117-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "195461dcc92d4fa9f8547238f4a94556ec36db3439d75603b609a0803f87a819",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "a8350eb8123510e4346fe49399770486389019e5a7f62f998ef8c2516dcd795f"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 371,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 371 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0118-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "69e67bce0040dd9cfaeea13ade00c051279f3e0290358060f80e5fad38a8beed",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "30aa09d473d2c148b537186fddc44b6dc53e3463ecef24c398366af72a577c97"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 374,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 374 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0118-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4b54168559c146ba8c6f982f8a2a9d82a334fc54c081b3c29a47d1741411ffe9",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "5faa584989ae56b13e8dcdc53501f5886947a7d4f54b0cefb8facb3e6693416e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 374,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 374 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0119-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1a50b496e0eea14ac9f58369e5c55583d35e24b6c45b2f91aaa2366e00ed6126",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0119-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "09e4fd157411ce72776d3bf93cbeefec74b0de9779cf11490a80125150e3f04d",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0120-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "718d3502b8c0869e0971c7bf51b19b49a7d2210b06b35798e9d3c3fb8cea53d0",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0120-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3f8617e50cef6a19e9b32234e0cc4277f09635cc5e633ce64f3e32d051c7f07a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0121-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "eec463ede68c4cf90dbeb069b5f1f8d18a71a8d2ecafbeca592fad1070b8a666",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0121-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "259942bdcfc0dd274b853a5c9d0e40815d07ff79509451a19d2080ec41d59ce5",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0122-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d2cbf5a3b28d364917cbb34034f0f277a2284d3d9b194cfd4591ea36a036d226",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0122-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8762a36fb17d017818aecdba2994701b7ce88932dc4003b8cb478cbec8216dcb",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0123-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2110eb7613abb2654f5d1afe4a5bfa11c73bdd3cbb53c14c4e2797b8b7b21b4f",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "5dd65e17da35e019cb38a9d9a61b9d569c3603cca4b0bd98215e28b8c2d1feb3"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 389,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 389 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0123-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a353f46a36b920b0204d1a04a1713827465baebe758f0062700724f275480c25",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0124-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b9f6108e196927507cdaaefedeba99dbcf3b04295bce1c55deeb856e26cf02e2",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "10c2d6643dc6b079a3f4381c822c93110337bbe2c1028b87a2f8c469d99d722a"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 392,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 392 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0124-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "73f94544140703d468c59f3139a2ea72b418e6a50f3198ed342b84cdc29ef3bb",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0125-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "14d0edaa0800cd62a6653636f1e2301980bc6435dadcdc7dbe903f39a95cc18b",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0125-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3268477d58b5b97003bea78f341b59fde801953ba6c2dc29aa855faf447e2b54",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0126-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "70fee26c2afb16c1e758fee5607c118e785345347bea489f808f513d67ef75b8",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0126-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e4e04b2a9040f27eb0aa93ddebda2b3223e701065462ad6ea67ab81d1ef0ad78",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0127-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "95f996e76d755bf020bc1d1df0f783a75c65ccb506a54afa9fa8032a2a40f90a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0127-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6d848c833674aa391e556912fff18de0b8a247bcffe8f4e020cda8f1f99f93e5",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "ad9a740805ce743766807b7f1beefaaee5f3d78a18a9c821a17ab787e54f289e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 401,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 401 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0128-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "197757ece1506d1207184cf3083d05dc9f4f1570d39af26589469f65e4d2b737",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0128-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4ea9172942b1b70ac4f9259aef51f94aea720e3f2770ed8a856eccfcf495d92e",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "96366c6f10d3c3d85d84223bc0a141917a9ea7e2e6e9c1d5da883e8b326c72ed"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 404,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 404 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0129-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1a8cf0c768003d20b5fad2ccaee42e6353247a08e2b0d01101792988c81bf452",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "be700fec16c25eb4544cfc8dc569fa21ef2ed8b8adafad102ac03c7dac8a9bf0"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 407,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 407 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0129-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "efc99a0793499c96ea54e5fd7e5b00771d36408da7a18374919a0031915d3195",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "be700fec16c25eb4544cfc8dc569fa21ef2ed8b8adafad102ac03c7dac8a9bf0"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 407,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 407 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0130-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e3e7112dd5ebfd07d3deb3476a21415d43db0aa1ea2fbfebf0ace33a5ac59125",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "ab5ec3619837350c9d96bd1278ac4ebd0af694f9eb3a08cd3db44c5a9b9acc8b"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 410,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 410 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0130-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "316c46884acf5d678d90977c34360f2a5a090f572474259b07f6a428fe887f9e",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "ab5ec3619837350c9d96bd1278ac4ebd0af694f9eb3a08cd3db44c5a9b9acc8b"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 410,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 410 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0132-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b7062602cac52c5c3f92db3a57ce6be7a95353eb45179d12055e100f3a78ec0a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0132-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b6ef5de1e85bdef7f89aed5054e85171f8d9aab96d3f066d7cbf0349d0b1f92d",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0133-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d73ebba61eaf36a1b8a9682fa266fe0c493f8bc18852d025ce8930817f362389",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "4596a544bffb96f89e841b7b968903309dd243d5890b39f0dad0e08bea3aae70"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 419,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 419 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0133-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "65c08b9056baee546565c3f7f8849d69a53d52a7f8095a85e32a8048a75712a0",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "a235912566484d651db1f5d883688c9292aed0659ef30e11a5158076d6131da6"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 420,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 420 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0134-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1e38833c879c66baa18616ec6ec8f7535d5e2db206e65991535aca7dd62ba9fb",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "647b098ae3ca3334642522b79d27ee0e693227a972618e7c118dfbf128909312"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 422,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 422 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0134-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d8b8cd0c9096b1e1705eb5dbc1847f72a09cd658949c313e9f5c6fde51da93ff",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bfb6650d974528cf4d9c2e41fd328389b4c2c07a236fb7a5cc6df0a9512c46ba"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 423,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 423 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0135-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ff872fe4e6025ab3270f85bbd10b0be3512483b0c98e2e0cc46dfd0af666f56e",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0135-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "29f25e34a9ac60c2b57f050007722af62d947fd5bbbb8bbe8c93745ac3d2d61c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0136-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "62fe8e290916d1d95f55d11445ea9ff917f89d620ef52935f0fd5d13624a43fe",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0136-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fce096d946035545336e1d1eeb3bd99f01c49cd5362b967a7c4f1cde86c0bea9",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0137-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2f470d09ae8e5d2cd8a716052cfec3ba8177e2b8f7c657466e7c12bce3d964a4",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "fa6c8fe9332e003ef440c73945515c701d3550e97fb54c9740a06cfbe7a20fb1"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 431,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 431 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0137-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "77daccb068b56df27460f9c2522cf340a75d7d0772af3efdcd5b0128cf02d644",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e44a4877835ed561e09ded5e8d5cb8c9b70622487c7d6222aed2ee5f4904e98e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 431,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 431 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0138-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0bcaf9710b5f0b4a3fd924ba9714328821ec8a5095f087306efc67d690959b08",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "08592d2753b46beaa004e6243fde23e43a6b620c655bebbd35f31113afe5721e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 434,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 434 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0138-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "53b29535b739b134c9aa04ace2edf85926ed8c00719f96971bb12467204ac73a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "a37debd9bb39af14380ca98d4f04e70702af20af0e4f2ac4216c5eb4d01ecb2c"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 434,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 434 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0139-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "655ee56cd3daadc2bca3215ddf0f31f8ffc7f5ed01e62d2bfb0d0c2bdd3d4e19",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0139-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7b4e737f2b9f1c1ee108b1ecca9275917c42ea8000d899b32da453eda5fecada",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0140-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "346c1bc2e2a3a8e8da6128c6e7420df3e528340df8ca5311ae72777c42fd8199",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0140-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "da29f2685871a2700b847778d2bce36821e83ff05c19af78dacfab959958ecc4",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0141-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "638d62293225be243c8714bbea91d45af50d0b00abe89636ce66975200ae6c6c",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 10 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0141-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0e109b3e7a62aa4f4d52a2a48fdb491c5d1d283c284037bbf2513afe6c4b688d",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0142-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4018727a334f55f6cf81bbb829e3bdaffb71065d0505c146893dc52c9b063574",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "e2fb54d42cd3b25de5224b46678eb36396bad39ecd80b47d442e43365182f36e"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 10,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 10 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0142-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "515ed44a3a559d954159521dc314dc006d42a34032ed93b4bfe28c14b874761a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0143-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a5a27d18a27d1a4a873f7c26dd97e96d062ce5225fd2ece0c78ea49b975cd409",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "3f0626644689376ad644d642023c22304d0cdf2a560fee8612dab69105f78943"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 449,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 449 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0143-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b9b029115ed95181ec699f13b0fc26db0792dc92e9064f55b2fbde0f63c03926",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "Current fixture rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0144-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "75aa9edecb60a81d93150c17aff99b33deb5fa85f03783277e1b220d65c6ce73",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "235aa69a6f16e2ba22c36f30aef882b6f35b8fcc1d27c8f2d5a440985e9a51d0"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 452,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 452 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0144-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1b34735f6cf5e34df4714f05b15d560fc7b8b8713529a44ae375c16fe2ca5f1a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "CURRENT_FIXTURE",
+      "text": "当前模拟规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0145-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "50b3a65aa94fa0508d84342556a9793c18437e036d0108a7cea8a57bcfd63e02",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "Hypothetical rule: Total below minimum; no order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0145-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "115b597b1b94e1b4508ea3e35a4d5beac40b502371570643d5443aa3e31e4588",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "Hypothetical rule: order-policy-strict. Total 11 meets minimum 11. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0146-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a036961ebf45d2d1afa2a4072f201fbbb177e73079ba761b942743a9769959d5",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "68d20b3b9e99cb8894579b3278ceea9976a1457dcc5b65bab5252792b623b7a0"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_THRESHOLD",
+      "action": "REVIEW_MINIMUM",
+      "policyMode": "HYPOTHETICAL",
+      "text": "假设规则：合计未达到最低金额，未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0146-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "efbe489c766c753915ad69bcaff5631882c6d02bf568d3effc324a5294f72d21",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "d4af89fdad4f4ca1e35c21a3eb7af3710f4efd91b70cd318e28e667262287263"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "HYPOTHETICAL",
+      "facts": {
+        "policyId": "order-policy-strict",
+        "total": 11,
+        "hypothetical": true,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 11,
+      "text": "假设规则：order-policy-strict。合计 11 达到最低金额 11。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0147-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cc73489666fe4dc96117e05e73f3c243e32c28eb4f16b300b1e42fb86d1ce400",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "en",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "Verify applicable policy before assessing eligibility. No approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0147-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6670d47ddb6b6a67babf6e818f2fc2269a3179acec29c8fabad7638b674002a2",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "aca425c90d2c5edae3d117c2fe6c088203d932fb8a331bce2eea3c4db95e070f"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 461,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 461 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0148-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "25fc07cff93825d16297ae711f7dfc2b7b9f1769be92f502ed109ca728bab092",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "bbcd1efe62d589eae85f2671cf4b396f8147c73b4e6f2eb8f05e9a040fd86711"
+      },
+      "language": "zh",
+      "reasonCode": "ORDER_POLICY_UNKNOWN",
+      "action": "VERIFY_POLICY",
+      "policyMode": "UNRESOLVED",
+      "text": "先核实适用规则，再评价订单资格。未授予批准。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0148-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cc87e75720eecb6dd879cc48a415e38868dc2c72420609830e9c8442f69ca9a3",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "cfd11b516207764402ccdca1174aea01ec10bbe23f217ffd756572fd8ce80417"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 464,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 464 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0149-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "98b01b4ed2e05b37b3b221446f6e36bb33ee33b3496364467d0553a52a9738be",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "dfb131d2c3b6a9f8f852437dec113f2e7828ea79a5bee6366129592cc9a92776"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 467,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 467 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0149-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a72070ab37a8a044af0d476b5a19b568de7146653fa216b08d578ea8dab2435a",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "dfb131d2c3b6a9f8f852437dec113f2e7828ea79a5bee6366129592cc9a92776"
+      },
+      "language": "en",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 467,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "Current fixture rule: order-policy-allow. Total 467 meets minimum 10. No order approval."
+    },
+    {
+      "caseId": "r55-commercial-order-train-0150-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7c69f5139ba752bd7b7ff556cbc0f82c31ea0b7e00718ed1a3078050c397f6b0",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "a1b4722fb06cd565689d425d8e7b573971c03c758d0987a79bcc00871bd8aaa4"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 470,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 470 达到最低金额 10。未批准订单。"
+    },
+    {
+      "caseId": "r55-commercial-order-train-0150-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "92fe8da5c998eee282f449c4cb3afb6503f432548153a5c910131b6b9afb8056",
+        "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resultDigest": "a1b4722fb06cd565689d425d8e7b573971c03c758d0987a79bcc00871bd8aaa4"
+      },
+      "language": "zh",
+      "action": "REPORT_THRESHOLD_MET_ONLY",
+      "policyMode": "CURRENT_FIXTURE",
+      "facts": {
+        "policyId": "order-policy-allow",
+        "total": 470,
+        "hypothetical": false,
+        "approval": "NOT_GRANTED"
+      },
+      "minimumTotal": 10,
+      "text": "当前模拟规则：order-policy-allow。合计 470 达到最低金额 10。未批准订单。"
+    }
+  ]
+}

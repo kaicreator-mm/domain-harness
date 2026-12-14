@@ -1,0 +1,344 @@
+[
+  {
+    "id": "r55-workshop-planning-train-0021-a",
+    "family": "r55-workshop-planning-train-0021",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "inspection duration",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 8
+  },
+  {
+    "id": "r55-workshop-planning-train-0021-b",
+    "family": "r55-workshop-planning-train-0021",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "inspection duration",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0022-a",
+    "family": "r55-workshop-planning-train-0022",
+    "expectedStatus": "REJECT",
+    "mechanism": "fractional duration",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0022-b",
+    "family": "r55-workshop-planning-train-0022",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "fractional duration",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 8
+  },
+  {
+    "id": "r55-workshop-planning-train-0023-a",
+    "family": "r55-workshop-planning-train-0023",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "cross-order precedence",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0023-b",
+    "family": "r55-workshop-planning-train-0023",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "cross-order precedence",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0024-a",
+    "family": "r55-workshop-planning-train-0024",
+    "expectedStatus": "REJECT",
+    "mechanism": "required predecessor",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0024-b",
+    "family": "r55-workshop-planning-train-0024",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "required predecessor",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 9
+  },
+  {
+    "id": "r55-workshop-planning-train-0025-a",
+    "family": "r55-workshop-planning-train-0025",
+    "expectedStatus": "ASK",
+    "mechanism": "one order vs two",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0025-b",
+    "family": "r55-workshop-planning-train-0025",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "one order vs two",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 8
+  },
+  {
+    "id": "r55-workshop-planning-train-0026-a",
+    "family": "r55-workshop-planning-train-0026",
+    "expectedStatus": "ASK",
+    "mechanism": "missing duration",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0026-b",
+    "family": "r55-workshop-planning-train-0026",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "missing duration",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 9
+  },
+  {
+    "id": "r55-workshop-planning-train-0027-a",
+    "family": "r55-workshop-planning-train-0027",
+    "expectedStatus": "REJECT",
+    "mechanism": "excess task count",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0027-b",
+    "family": "r55-workshop-planning-train-0027",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "excess task count",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 9
+  },
+  {
+    "id": "r55-workshop-planning-train-0028-a",
+    "family": "r55-workshop-planning-train-0028",
+    "expectedStatus": "REJECT",
+    "mechanism": "duplicate qc",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0028-b",
+    "family": "r55-workshop-planning-train-0028",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "duplicate qc",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0029-a",
+    "family": "r55-workshop-planning-train-0029",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "unknown stage",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0029-b",
+    "family": "r55-workshop-planning-train-0029",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "unknown stage",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0030-a",
+    "family": "r55-workshop-planning-train-0030",
+    "expectedStatus": "REJECT",
+    "mechanism": "second order machine",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0030-b",
+    "family": "r55-workshop-planning-train-0030",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "second order machine",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0031-a",
+    "family": "r55-workshop-planning-train-0031",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "inspection downtime",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 9
+  },
+  {
+    "id": "r55-workshop-planning-train-0031-b",
+    "family": "r55-workshop-planning-train-0031",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "inspection downtime",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 8
+  },
+  {
+    "id": "r55-workshop-planning-train-0032-a",
+    "family": "r55-workshop-planning-train-0032",
+    "expectedStatus": "REJECT",
+    "mechanism": "qc calendar",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0032-b",
+    "family": "r55-workshop-planning-train-0032",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "qc calendar",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0033-a",
+    "family": "r55-workshop-planning-train-0033",
+    "expectedStatus": "REJECT",
+    "mechanism": "upper horizon",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0033-b",
+    "family": "r55-workshop-planning-train-0033",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "upper horizon",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0034-a",
+    "family": "r55-workshop-planning-train-0034",
+    "expectedStatus": "REJECT",
+    "mechanism": "fractional horizon",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0034-b",
+    "family": "r55-workshop-planning-train-0034",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "fractional horizon",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0035-a",
+    "family": "r55-workshop-planning-train-0035",
+    "expectedStatus": "REJECT",
+    "mechanism": "inspection infeasible",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0035-b",
+    "family": "r55-workshop-planning-train-0035",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "inspection infeasible",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0036-a",
+    "family": "r55-workshop-planning-train-0036",
+    "expectedStatus": "REJECT",
+    "mechanism": "qc infeasible",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0036-b",
+    "family": "r55-workshop-planning-train-0036",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "qc infeasible",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0037-a",
+    "family": "r55-workshop-planning-train-0037",
+    "expectedStatus": "FAILED",
+    "mechanism": "step budget",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0037-b",
+    "family": "r55-workshop-planning-train-0037",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "step budget",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0038-a",
+    "family": "r55-workshop-planning-train-0038",
+    "expectedStatus": "FAILED",
+    "mechanism": "zero call budget",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0038-b",
+    "family": "r55-workshop-planning-train-0038",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "zero call budget",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  },
+  {
+    "id": "r55-workshop-planning-train-0039-a",
+    "family": "r55-workshop-planning-train-0039",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "source handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0039-b",
+    "family": "r55-workshop-planning-train-0039",
+    "expectedStatus": "REJECT",
+    "mechanism": "source handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0040-a",
+    "family": "r55-workshop-planning-train-0040",
+    "expectedStatus": "REJECT",
+    "mechanism": "cross order cycle",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-workshop-planning-train-0040-b",
+    "family": "r55-workshop-planning-train-0040",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "cross order cycle",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedMakespan": 7
+  }
+]

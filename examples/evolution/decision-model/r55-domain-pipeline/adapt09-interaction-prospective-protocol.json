@@ -1,0 +1,16 @@
+{
+  "schema": "dh-r55-adapt09-interaction-prospective/v1",
+  "headFreeze": "a377a8fc1a393fe9c0556ae1f8ea3c8cd9623938",
+  "pins": {
+    "adapt09-interaction-frozen.py": "3852375edf8f154a4fbe92795e4a48d64eb05f5e204f36007adf6500d647f68c",
+    "adapt09-interaction-heads.json": "7b0dee3ff49e05bd508db7f99269d823a801a6c451215ce00f99fdea4de1740a",
+    "adapt09-interaction-panel.py": "85533001650b4fc86de09b133dc1234b014baed58f4d79953e4b3da18b2a088f",
+    "adapt09-interaction-visible.json": "5fe80059baa81f49b80a1283b592466b14d3ae0c071da8e587485e9fc39366dc",
+    "adapt09-interaction-reference.json": "e34d8ce6b2145d375ec178ff73a623211904412886acb21cf7856d06b4cec1ef",
+    "adapt09-interaction-assess.py": "6a0f022cd29883da484e1fd572fa2701c16aeb2edd15b6c451e58fcaa406ffa9"
+  },
+  "rows": 120,
+  "groups": 15,
+  "fitAuthorized": false,
+  "scope": "AUTHOR_PROSPECTIVE_NOT_INDEPENDENT"
+}

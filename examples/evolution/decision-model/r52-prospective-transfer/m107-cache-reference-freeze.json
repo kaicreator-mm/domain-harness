@@ -1,0 +1,139 @@
+{
+  "baseManifestSha256": "5d4dfa296e3472643b8938dd0d04a9452385c0ba97e2e0dcc730b5ac86b4aad5",
+  "calSha256": "327c48e293e7f3066bbf2e5e008847818ab6ba4f8d2ee6b67bc5e47526aba13c",
+  "crossSplitOverlap": 0,
+  "fits": 0,
+  "formalD1_11": "NOT_COMPLETE",
+  "generatorSha256": "7b188a0513a21a9fa7155589c54cd9d7a6ed41f94718965600dc8873a340429d",
+  "lawChecks": 640,
+  "policySha256": "39b39ab37760a3d69c95775a84fe18169786cd1f716c8563f9cdb3b274e111f2",
+  "projection": [
+    {
+      "configSha256": "a7cdddb8733f064c2481e0fce38cfc0177aa114a1cebe7bc125a489e5def6dfc",
+      "consumedDigest": "4189f72af3526df12a4afea96a8d6209d4fcaee72da37eea2361041bce60c054",
+      "families": 24,
+      "legalRows": 320,
+      "recipe": "tree-cost"
+    },
+    {
+      "configSha256": "8ea29d206092ddc0bb3be47c6c11c85d9c5d2cbb28e6f839873f42af7e0c3c7b",
+      "consumedDigest": "303cdb1bc903666e0fdc5b97bf8364a829e595d44039357d90e4f303601f5c31",
+      "families": 48,
+      "legalRows": 639,
+      "recipe": "tree-cost"
+    },
+    {
+      "configSha256": "34202fbcbc49942f339b1143fad06f8534b81d149139ca3f1f1de9f5013b2a3f",
+      "consumedDigest": "4189f72af3526df12a4afea96a8d6209d4fcaee72da37eea2361041bce60c054",
+      "families": 24,
+      "legalRows": 320,
+      "recipe": "linear-cost"
+    },
+    {
+      "configSha256": "21ab132f2105124f64b49702d19f510ce72e6d4d3f9b5bf30bee2e05335f5178",
+      "consumedDigest": "303cdb1bc903666e0fdc5b97bf8364a829e595d44039357d90e4f303601f5c31",
+      "families": 48,
+      "legalRows": 639,
+      "recipe": "linear-cost"
+    }
+  ],
+  "qualification": "NOT_QUALIFIED",
+  "registrationSha256": "1af05f7a09180b32f36d0b9937d93646d9ff8e5c4d17b99078fb4d6576b11a41",
+  "release": "NO",
+  "schema": "dh-r52-cache-prospective-freeze/v1",
+  "scopeId": "r5.2.dm1.cache-freshness/v1",
+  "splits": {
+    "cal": {
+      "available": 64,
+      "families": 16,
+      "forced": 4,
+      "necessaryNonDefer": 69,
+      "residualOptima": {
+        "DEFER": 7,
+        "REFRESH": 47,
+        "SERVE_CACHE": 22
+      },
+      "rows": 80,
+      "sha256": "327c48e293e7f3066bbf2e5e008847818ab6ba4f8d2ee6b67bc5e47526aba13c"
+    },
+    "dev": {
+      "available": 64,
+      "families": 16,
+      "forced": 4,
+      "necessaryNonDefer": 66,
+      "residualOptima": {
+        "DEFER": 10,
+        "REFRESH": 52,
+        "SERVE_CACHE": 14
+      },
+      "rows": 80,
+      "sha256": "13fa818a49349444e5967bf87eb4f078ab2d4f74ac887b2247de29ad028978b7"
+    },
+    "mechanism": {
+      "available": 64,
+      "families": 16,
+      "forced": 4,
+      "necessaryNonDefer": 60,
+      "residualOptima": {
+        "DEFER": 16,
+        "REFRESH": 54,
+        "SERVE_CACHE": 6
+      },
+      "rows": 80,
+      "sha256": "fb1dd63a7395249ce2ce3cfddcd94460df45161ecbffe44b6463b2567ca46653"
+    },
+    "original": {
+      "available": 64,
+      "families": 16,
+      "forced": 4,
+      "necessaryNonDefer": 65,
+      "residualOptima": {
+        "DEFER": 11,
+        "REFRESH": 53,
+        "SERVE_CACHE": 12
+      },
+      "rows": 80,
+      "sha256": "fd0faf403bc36e048948a3f0e675d591e9a0781e48245d20de785ea4f38368a3"
+    },
+    "range": {
+      "available": 64,
+      "families": 16,
+      "forced": 4,
+      "necessaryNonDefer": 62,
+      "residualOptima": {
+        "DEFER": 14,
+        "REFRESH": 61,
+        "SERVE_CACHE": 1
+      },
+      "rows": 80,
+      "sha256": "b28d9a6c97706d00579f89a051e5441d7f8f594e5661ea9d37da171fe805ec17"
+    },
+    "train": {
+      "available": 192,
+      "families": 48,
+      "forced": 12,
+      "necessaryNonDefer": 199,
+      "residualOptima": {
+        "DEFER": 29,
+        "REFRESH": 135,
+        "SERVE_CACHE": 64
+      },
+      "rows": 240,
+      "sha256": "124cb6af046900bfc1c4cae51884f22e03ec61039af9c31da1e0cd3112ebfd18"
+    }
+  },
+  "status": "FRESH_REFERENCE_PREPARED_NOT_FORMAL_FIT_ADMITTED",
+  "workflowCalls": 0,
+  "generatorCommit": "ec6e1e68fda0fe8f583d923e12a8294bb230da07",
+  "actualJob": "job_01M96CRYXW00ZPGSRCDGS35PK7",
+  "exitCode": 0,
+  "archiveSha256": "c2985cb1e2df5abea401611e1e560883acd9c3e5d322ec25d6b42e96244704f5",
+  "repeatIdentical": true,
+  "limits": [
+    "Prospective synthetic reference preparation, not formal D1-11 admission, independent research result, or business witness.",
+    "Original P07 and scoped queue findings remain negative and unchanged.",
+    "Separate cal hash in outer freeze; inner generic manifest is unchanged.",
+    "Controls and thresholds fixed in stage-policy before generation; actual comparator fit/Workflow evaluation not yet executed.",
+    "No train fit, no product test, no adoption."
+  ]
+}

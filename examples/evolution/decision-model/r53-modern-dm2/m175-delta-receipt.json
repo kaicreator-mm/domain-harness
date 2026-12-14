@@ -1,0 +1,318 @@
+{
+  "schema": "dh-m175-quantization-aware-delta/v1",
+  "repeat": [
+    {
+      "sequence": 0,
+      "logits": {
+        "max": 0.0,
+        "rms": 0.0
+      },
+      "ffn": {
+        "max": 0.0,
+        "rms": 0.0
+      },
+      "norm": {
+        "max": 0.0,
+        "rms": 0.0
+      },
+      "routeExact": true
+    },
+    {
+      "sequence": 1,
+      "logits": {
+        "max": 0.0,
+        "rms": 0.0
+      },
+      "ffn": {
+        "max": 0.0,
+        "rms": 0.0
+      },
+      "norm": {
+        "max": 0.0,
+        "rms": 0.0
+      },
+      "routeExact": true
+    }
+  ],
+  "repeatPass": true,
+  "rows": [
+    {
+      "mode": "fp32",
+      "probe": "plus",
+      "sequence": 0,
+      "logitDelta": {
+        "nativeRMS": 0.03368266299366951,
+        "relativeError": 0.8856271458403311,
+        "cosine": 0.4749801754951477
+      },
+      "ffnDelta": {
+        "nativeRMS": 0.012113340198993683,
+        "relativeError": 0.885406255285778,
+        "cosine": 0.4649362564086914
+      },
+      "normDelta": {
+        "nativeRMS": 0.05410762131214142,
+        "relativeError": 0.7864603600946379,
+        "cosine": 0.6180703043937683
+      },
+      "isolatedNativeInputFFNDelta": {
+        "nativeRMS": 0.012113340198993683,
+        "relativeError": 0.8854094844156044,
+        "cosine": 0.46493029594421387
+      },
+      "isolatedNativeNormHeadDelta": {
+        "nativeRMS": 0.03368266299366951,
+        "relativeError": 0.7312408914286498,
+        "cosine": 0.6821592450141907
+      },
+      "nativeCEDelta": 0.26096153259277344,
+      "predictedCEDelta": 0.22161006927490234,
+      "routingSetExact": true,
+      "pass": false
+    },
+    {
+      "mode": "q8_ste",
+      "probe": "plus",
+      "sequence": 0,
+      "logitDelta": {
+        "nativeRMS": 0.03368266299366951,
+        "relativeError": 3.608992252243127e-05,
+        "cosine": 1.0000057220458984
+      },
+      "ffnDelta": {
+        "nativeRMS": 0.012113340198993683,
+        "relativeError": 0.0001674222501100403,
+        "cosine": 0.9999998807907104
+      },
+      "normDelta": {
+        "nativeRMS": 0.05410762131214142,
+        "relativeError": 0.00012298096498324906,
+        "cosine": 1.0
+      },
+      "isolatedNativeInputFFNDelta": {
+        "nativeRMS": 0.012113340198993683,
+        "relativeError": 0.0001673960652368317,
+        "cosine": 0.9999998807907104
+      },
+      "isolatedNativeNormHeadDelta": {
+        "nativeRMS": 0.03368266299366951,
+        "relativeError": 3.608992252243127e-05,
+        "cosine": 1.0000057220458984
+      },
+      "nativeCEDelta": 0.26096153259277344,
+      "predictedCEDelta": 0.2609586715698242,
+      "routingSetExact": true,
+      "pass": true
+    },
+    {
+      "mode": "fp32",
+      "probe": "plus",
+      "sequence": 1,
+      "logitDelta": {
+        "nativeRMS": 0.033878762274980545,
+        "relativeError": 0.8864524561149059,
+        "cosine": 0.5633399486541748
+      },
+      "ffnDelta": {
+        "nativeRMS": 0.012151534669101238,
+        "relativeError": 0.9404812881070719,
+        "cosine": 0.34005969762802124
+      },
+      "normDelta": {
+        "nativeRMS": 0.047483980655670166,
+        "relativeError": 0.9180758244848107,
+        "cosine": 0.39641278982162476
+      },
+      "isolatedNativeInputFFNDelta": {
+        "nativeRMS": 0.012151534669101238,
+        "relativeError": 0.940479601974645,
+        "cosine": 0.3400643765926361
+      },
+      "isolatedNativeNormHeadDelta": {
+        "nativeRMS": 0.033878762274980545,
+        "relativeError": 0.6516896205200181,
+        "cosine": 0.7723466157913208
+      },
+      "nativeCEDelta": -0.03739500045776367,
+      "predictedCEDelta": 0.014174461364746094,
+      "routingSetExact": true,
+      "pass": false
+    },
+    {
+      "mode": "q8_ste",
+      "probe": "plus",
+      "sequence": 1,
+      "logitDelta": {
+        "nativeRMS": 0.033878762274980545,
+        "relativeError": 0.013659606144743371,
+        "cosine": 0.9999077320098877
+      },
+      "ffnDelta": {
+        "nativeRMS": 0.012151534669101238,
+        "relativeError": 0.0007928986093459944,
+        "cosine": 0.9999997615814209
+      },
+      "normDelta": {
+        "nativeRMS": 0.047483980655670166,
+        "relativeError": 0.0006689706689559957,
+        "cosine": 0.9999997615814209
+      },
+      "isolatedNativeInputFFNDelta": {
+        "nativeRMS": 0.012151534669101238,
+        "relativeError": 0.0007926585031303814,
+        "cosine": 0.9999999403953552
+      },
+      "isolatedNativeNormHeadDelta": {
+        "nativeRMS": 0.033878762274980545,
+        "relativeError": 3.952615629138255e-05,
+        "cosine": 1.0000008344650269
+      },
+      "nativeCEDelta": -0.03739500045776367,
+      "predictedCEDelta": -0.03805971145629883,
+      "routingSetExact": true,
+      "pass": true
+    },
+    {
+      "mode": "fp32",
+      "probe": "minus",
+      "sequence": 0,
+      "logitDelta": {
+        "nativeRMS": 0.034202586859464645,
+        "relativeError": 0.8627797800001241,
+        "cosine": 0.5309855937957764
+      },
+      "ffnDelta": {
+        "nativeRMS": 0.013196359388530254,
+        "relativeError": 0.9017895007178456,
+        "cosine": 0.43220674991607666
+      },
+      "normDelta": {
+        "nativeRMS": 0.05618460103869438,
+        "relativeError": 0.8189138677725722,
+        "cosine": 0.5739262104034424
+      },
+      "isolatedNativeInputFFNDelta": {
+        "nativeRMS": 0.013196359388530254,
+        "relativeError": 0.9017928177054872,
+        "cosine": 0.43220004439353943
+      },
+      "isolatedNativeNormHeadDelta": {
+        "nativeRMS": 0.034202586859464645,
+        "relativeError": 0.9543606943198085,
+        "cosine": 0.4804028868675232
+      },
+      "nativeCEDelta": -0.2187967300415039,
+      "predictedCEDelta": -0.21969318389892578,
+      "routingSetExact": true,
+      "pass": false
+    },
+    {
+      "mode": "q8_ste",
+      "probe": "minus",
+      "sequence": 0,
+      "logitDelta": {
+        "nativeRMS": 0.034202586859464645,
+        "relativeError": 3.5733537934181335e-05,
+        "cosine": 1.0000051259994507
+      },
+      "ffnDelta": {
+        "nativeRMS": 0.013196359388530254,
+        "relativeError": 2.0902994932677238e-05,
+        "cosine": 1.000000238418579
+      },
+      "normDelta": {
+        "nativeRMS": 0.05618460103869438,
+        "relativeError": 2.5432724438415004e-05,
+        "cosine": 1.0
+      },
+      "isolatedNativeInputFFNDelta": {
+        "nativeRMS": 0.013196359388530254,
+        "relativeError": 2.0873895564828257e-05,
+        "cosine": 1.0
+      },
+      "isolatedNativeNormHeadDelta": {
+        "nativeRMS": 0.034202586859464645,
+        "relativeError": 3.5733537934181335e-05,
+        "cosine": 1.0000051259994507
+      },
+      "nativeCEDelta": -0.2187967300415039,
+      "predictedCEDelta": -0.2187952995300293,
+      "routingSetExact": true,
+      "pass": true
+    },
+    {
+      "mode": "fp32",
+      "probe": "minus",
+      "sequence": 1,
+      "logitDelta": {
+        "nativeRMS": 0.027174580842256546,
+        "relativeError": 0.97600039810156,
+        "cosine": 0.22965802252292633
+      },
+      "ffnDelta": {
+        "nativeRMS": 0.0116131491959095,
+        "relativeError": 0.9285259004273139,
+        "cosine": 0.3723776936531067
+      },
+      "normDelta": {
+        "nativeRMS": 0.044121239334344864,
+        "relativeError": 0.8906283971105325,
+        "cosine": 0.45550382137298584
+      },
+      "isolatedNativeInputFFNDelta": {
+        "nativeRMS": 0.0116131491959095,
+        "relativeError": 0.9285263816004524,
+        "cosine": 0.37237629294395447
+      },
+      "isolatedNativeNormHeadDelta": {
+        "nativeRMS": 0.027174580842256546,
+        "relativeError": 1.101569773124608,
+        "cosine": 0.3545939028263092
+      },
+      "nativeCEDelta": -0.028711795806884766,
+      "predictedCEDelta": -0.013864517211914062,
+      "routingSetExact": true,
+      "pass": false
+    },
+    {
+      "mode": "q8_ste",
+      "probe": "minus",
+      "sequence": 1,
+      "logitDelta": {
+        "nativeRMS": 0.027174580842256546,
+        "relativeError": 0.01702940384085753,
+        "cosine": 0.9998575448989868
+      },
+      "ffnDelta": {
+        "nativeRMS": 0.0116131491959095,
+        "relativeError": 0.0008296159513085663,
+        "cosine": 0.9999995231628418
+      },
+      "normDelta": {
+        "nativeRMS": 0.044121239334344864,
+        "relativeError": 0.0007203229875068655,
+        "cosine": 0.9999998807907104
+      },
+      "isolatedNativeInputFFNDelta": {
+        "nativeRMS": 0.0116131491959095,
+        "relativeError": 0.0008296669349858503,
+        "cosine": 0.9999995827674866
+      },
+      "isolatedNativeNormHeadDelta": {
+        "nativeRMS": 0.027174580842256546,
+        "relativeError": 4.850625931519009e-05,
+        "cosine": 1.000002384185791
+      },
+      "nativeCEDelta": -0.028711795806884766,
+      "predictedCEDelta": -0.0293731689453125,
+      "routingSetExact": true,
+      "pass": true
+    }
+  ],
+  "passed": {
+    "fp32": 0,
+    "q8_ste": 4
+  },
+  "peakRSSMiB": 3803.15234375,
+  "limits": "Fresh neutral technical sequences only; seq0 sets probe direction, seq1 different sequence. No optimizer or business fit. CPU STE approximation, not native derivative; boundary substitution diagnostic only."
+}

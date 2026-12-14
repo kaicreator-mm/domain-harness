@@ -1,0 +1,5858 @@
+[
+  {
+    "id": "r55-repair-quote-train-0061-a",
+    "family": "r55-repair-quote-train-0061",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0061-b",
+    "family": "r55-repair-quote-train-0061",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0062-a",
+    "family": "r55-repair-quote-train-0062",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0062-b",
+    "family": "r55-repair-quote-train-0062",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0063-a",
+    "family": "r55-repair-quote-train-0063",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0063-b",
+    "family": "r55-repair-quote-train-0063",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 82,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0064-a",
+    "family": "r55-repair-quote-train-0064",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0064-b",
+    "family": "r55-repair-quote-train-0064",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 89,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0065-a",
+    "family": "r55-repair-quote-train-0065",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0065-b",
+    "family": "r55-repair-quote-train-0065",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 96,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0066-a",
+    "family": "r55-repair-quote-train-0066",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0066-b",
+    "family": "r55-repair-quote-train-0066",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 103,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0067-a",
+    "family": "r55-repair-quote-train-0067",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0067-b",
+    "family": "r55-repair-quote-train-0067",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 110,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0068-a",
+    "family": "r55-repair-quote-train-0068",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0068-b",
+    "family": "r55-repair-quote-train-0068",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 117,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0069-a",
+    "family": "r55-repair-quote-train-0069",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0069-b",
+    "family": "r55-repair-quote-train-0069",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 4,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0070-a",
+    "family": "r55-repair-quote-train-0070",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0070-b",
+    "family": "r55-repair-quote-train-0070",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 11,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0071-a",
+    "family": "r55-repair-quote-train-0071",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0071-b",
+    "family": "r55-repair-quote-train-0071",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 18,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0072-a",
+    "family": "r55-repair-quote-train-0072",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0072-b",
+    "family": "r55-repair-quote-train-0072",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 25,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0073-a",
+    "family": "r55-repair-quote-train-0073",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0073-b",
+    "family": "r55-repair-quote-train-0073",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 32,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0074-a",
+    "family": "r55-repair-quote-train-0074",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0074-b",
+    "family": "r55-repair-quote-train-0074",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 39,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0075-a",
+    "family": "r55-repair-quote-train-0075",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0075-b",
+    "family": "r55-repair-quote-train-0075",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 46,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0076-a",
+    "family": "r55-repair-quote-train-0076",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0076-b",
+    "family": "r55-repair-quote-train-0076",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 53,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0077-a",
+    "family": "r55-repair-quote-train-0077",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0077-b",
+    "family": "r55-repair-quote-train-0077",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 60,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0078-a",
+    "family": "r55-repair-quote-train-0078",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0078-b",
+    "family": "r55-repair-quote-train-0078",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 67,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0079-a",
+    "family": "r55-repair-quote-train-0079",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0079-b",
+    "family": "r55-repair-quote-train-0079",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0080-a",
+    "family": "r55-repair-quote-train-0080",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0080-b",
+    "family": "r55-repair-quote-train-0080",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0081-a",
+    "family": "r55-repair-quote-train-0081",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0081-b",
+    "family": "r55-repair-quote-train-0081",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0082-a",
+    "family": "r55-repair-quote-train-0082",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0082-b",
+    "family": "r55-repair-quote-train-0082",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0083-a",
+    "family": "r55-repair-quote-train-0083",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0083-b",
+    "family": "r55-repair-quote-train-0083",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 22,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0084-a",
+    "family": "r55-repair-quote-train-0084",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0084-b",
+    "family": "r55-repair-quote-train-0084",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 29,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0085-a",
+    "family": "r55-repair-quote-train-0085",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0085-b",
+    "family": "r55-repair-quote-train-0085",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 36,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0086-a",
+    "family": "r55-repair-quote-train-0086",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0086-b",
+    "family": "r55-repair-quote-train-0086",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 43,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0087-a",
+    "family": "r55-repair-quote-train-0087",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0087-b",
+    "family": "r55-repair-quote-train-0087",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 50,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0088-a",
+    "family": "r55-repair-quote-train-0088",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0088-b",
+    "family": "r55-repair-quote-train-0088",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 57,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0089-a",
+    "family": "r55-repair-quote-train-0089",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0089-b",
+    "family": "r55-repair-quote-train-0089",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 64,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0090-a",
+    "family": "r55-repair-quote-train-0090",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0090-b",
+    "family": "r55-repair-quote-train-0090",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 71,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0091-a",
+    "family": "r55-repair-quote-train-0091",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0091-b",
+    "family": "r55-repair-quote-train-0091",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 78,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0092-a",
+    "family": "r55-repair-quote-train-0092",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0092-b",
+    "family": "r55-repair-quote-train-0092",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 5,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0093-a",
+    "family": "r55-repair-quote-train-0093",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0093-b",
+    "family": "r55-repair-quote-train-0093",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 12,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0094-a",
+    "family": "r55-repair-quote-train-0094",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0094-b",
+    "family": "r55-repair-quote-train-0094",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 19,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0095-a",
+    "family": "r55-repair-quote-train-0095",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0095-b",
+    "family": "r55-repair-quote-train-0095",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 26,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0096-a",
+    "family": "r55-repair-quote-train-0096",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0096-b",
+    "family": "r55-repair-quote-train-0096",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 33,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0097-a",
+    "family": "r55-repair-quote-train-0097",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0097-b",
+    "family": "r55-repair-quote-train-0097",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 40,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0098-a",
+    "family": "r55-repair-quote-train-0098",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0098-b",
+    "family": "r55-repair-quote-train-0098",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 47,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0099-a",
+    "family": "r55-repair-quote-train-0099",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0099-b",
+    "family": "r55-repair-quote-train-0099",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0100-a",
+    "family": "r55-repair-quote-train-0100",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0100-b",
+    "family": "r55-repair-quote-train-0100",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0101-a",
+    "family": "r55-repair-quote-train-0101",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0101-b",
+    "family": "r55-repair-quote-train-0101",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0102-a",
+    "family": "r55-repair-quote-train-0102",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0102-b",
+    "family": "r55-repair-quote-train-0102",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0103-a",
+    "family": "r55-repair-quote-train-0103",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0103-b",
+    "family": "r55-repair-quote-train-0103",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 2,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0104-a",
+    "family": "r55-repair-quote-train-0104",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0104-b",
+    "family": "r55-repair-quote-train-0104",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 9,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0105-a",
+    "family": "r55-repair-quote-train-0105",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0105-b",
+    "family": "r55-repair-quote-train-0105",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 16,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0106-a",
+    "family": "r55-repair-quote-train-0106",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0106-b",
+    "family": "r55-repair-quote-train-0106",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 23,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0107-a",
+    "family": "r55-repair-quote-train-0107",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0107-b",
+    "family": "r55-repair-quote-train-0107",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 30,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0108-a",
+    "family": "r55-repair-quote-train-0108",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0108-b",
+    "family": "r55-repair-quote-train-0108",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 37,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0109-a",
+    "family": "r55-repair-quote-train-0109",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0109-b",
+    "family": "r55-repair-quote-train-0109",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 44,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0110-a",
+    "family": "r55-repair-quote-train-0110",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0110-b",
+    "family": "r55-repair-quote-train-0110",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 51,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0111-a",
+    "family": "r55-repair-quote-train-0111",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0111-b",
+    "family": "r55-repair-quote-train-0111",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 58,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0112-a",
+    "family": "r55-repair-quote-train-0112",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0112-b",
+    "family": "r55-repair-quote-train-0112",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 65,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0113-a",
+    "family": "r55-repair-quote-train-0113",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0113-b",
+    "family": "r55-repair-quote-train-0113",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 72,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0114-a",
+    "family": "r55-repair-quote-train-0114",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0114-b",
+    "family": "r55-repair-quote-train-0114",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 79,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0115-a",
+    "family": "r55-repair-quote-train-0115",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0115-b",
+    "family": "r55-repair-quote-train-0115",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 86,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0116-a",
+    "family": "r55-repair-quote-train-0116",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0116-b",
+    "family": "r55-repair-quote-train-0116",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 93,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0117-a",
+    "family": "r55-repair-quote-train-0117",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0117-b",
+    "family": "r55-repair-quote-train-0117",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 100,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0118-a",
+    "family": "r55-repair-quote-train-0118",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0118-b",
+    "family": "r55-repair-quote-train-0118",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 107,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0119-a",
+    "family": "r55-repair-quote-train-0119",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0119-b",
+    "family": "r55-repair-quote-train-0119",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0120-a",
+    "family": "r55-repair-quote-train-0120",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0120-b",
+    "family": "r55-repair-quote-train-0120",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0121-a",
+    "family": "r55-repair-quote-train-0121",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0121-b",
+    "family": "r55-repair-quote-train-0121",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0122-a",
+    "family": "r55-repair-quote-train-0122",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0122-b",
+    "family": "r55-repair-quote-train-0122",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0123-a",
+    "family": "r55-repair-quote-train-0123",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0123-b",
+    "family": "r55-repair-quote-train-0123",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 62,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0124-a",
+    "family": "r55-repair-quote-train-0124",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0124-b",
+    "family": "r55-repair-quote-train-0124",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 69,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0125-a",
+    "family": "r55-repair-quote-train-0125",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0125-b",
+    "family": "r55-repair-quote-train-0125",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 76,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0126-a",
+    "family": "r55-repair-quote-train-0126",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0126-b",
+    "family": "r55-repair-quote-train-0126",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 3,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0127-a",
+    "family": "r55-repair-quote-train-0127",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0127-b",
+    "family": "r55-repair-quote-train-0127",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 10,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0128-a",
+    "family": "r55-repair-quote-train-0128",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0128-b",
+    "family": "r55-repair-quote-train-0128",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 17,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0129-a",
+    "family": "r55-repair-quote-train-0129",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0129-b",
+    "family": "r55-repair-quote-train-0129",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 24,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0130-a",
+    "family": "r55-repair-quote-train-0130",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0130-b",
+    "family": "r55-repair-quote-train-0130",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 31,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0131-a",
+    "family": "r55-repair-quote-train-0131",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0131-b",
+    "family": "r55-repair-quote-train-0131",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 38,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0132-a",
+    "family": "r55-repair-quote-train-0132",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0132-b",
+    "family": "r55-repair-quote-train-0132",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 45,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 6,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0133-a",
+    "family": "r55-repair-quote-train-0133",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0133-b",
+    "family": "r55-repair-quote-train-0133",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 52,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0134-a",
+    "family": "r55-repair-quote-train-0134",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0134-b",
+    "family": "r55-repair-quote-train-0134",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 59,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 7,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0135-a",
+    "family": "r55-repair-quote-train-0135",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0135-b",
+    "family": "r55-repair-quote-train-0135",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 66,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0136-a",
+    "family": "r55-repair-quote-train-0136",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0136-b",
+    "family": "r55-repair-quote-train-0136",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 73,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 8,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0137-a",
+    "family": "r55-repair-quote-train-0137",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0137-b",
+    "family": "r55-repair-quote-train-0137",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0138-a",
+    "family": "r55-repair-quote-train-0138",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0138-b",
+    "family": "r55-repair-quote-train-0138",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 7,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 9,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0139-a",
+    "family": "r55-repair-quote-train-0139",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0139-b",
+    "family": "r55-repair-quote-train-0139",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0140-a",
+    "family": "r55-repair-quote-train-0140",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0140-b",
+    "family": "r55-repair-quote-train-0140",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 10,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0141-a",
+    "family": "r55-repair-quote-train-0141",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0141-b",
+    "family": "r55-repair-quote-train-0141",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0142-a",
+    "family": "r55-repair-quote-train-0142",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0142-b",
+    "family": "r55-repair-quote-train-0142",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 1,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0143-a",
+    "family": "r55-repair-quote-train-0143",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0143-b",
+    "family": "r55-repair-quote-train-0143",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 42,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0144-a",
+    "family": "r55-repair-quote-train-0144",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0144-b",
+    "family": "r55-repair-quote-train-0144",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 49,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 2,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0145-a",
+    "family": "r55-repair-quote-train-0145",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0145-b",
+    "family": "r55-repair-quote-train-0145",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 56,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0146-a",
+    "family": "r55-repair-quote-train-0146",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0146-b",
+    "family": "r55-repair-quote-train-0146",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 63,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 3,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0147-a",
+    "family": "r55-repair-quote-train-0147",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0147-b",
+    "family": "r55-repair-quote-train-0147",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 70,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0148-a",
+    "family": "r55-repair-quote-train-0148",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0148-b",
+    "family": "r55-repair-quote-train-0148",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 77,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 4,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0149-a",
+    "family": "r55-repair-quote-train-0149",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0149-b",
+    "family": "r55-repair-quote-train-0149",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 84,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0150-a",
+    "family": "r55-repair-quote-train-0150",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0150-b",
+    "family": "r55-repair-quote-train-0150",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 91,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "train",
+    "sourceShape": {
+      "day": 5,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0001-a",
+    "family": "r55-repair-quote-cal-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 11,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0001-b",
+    "family": "r55-repair-quote-cal-0001",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 11,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0002-a",
+    "family": "r55-repair-quote-cal-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 11,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0002-b",
+    "family": "r55-repair-quote-cal-0002",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 11,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0003-a",
+    "family": "r55-repair-quote-cal-0003",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 12,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0003-b",
+    "family": "r55-repair-quote-cal-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 22,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 12,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0004-a",
+    "family": "r55-repair-quote-cal-0004",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 12,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0004-b",
+    "family": "r55-repair-quote-cal-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 29,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 12,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0005-a",
+    "family": "r55-repair-quote-cal-0005",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 13,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0005-b",
+    "family": "r55-repair-quote-cal-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 36,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 13,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0006-a",
+    "family": "r55-repair-quote-cal-0006",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 13,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0006-b",
+    "family": "r55-repair-quote-cal-0006",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 43,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 13,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0007-a",
+    "family": "r55-repair-quote-cal-0007",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 14,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0007-b",
+    "family": "r55-repair-quote-cal-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 50,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 14,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0008-a",
+    "family": "r55-repair-quote-cal-0008",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 14,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0008-b",
+    "family": "r55-repair-quote-cal-0008",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 57,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 14,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0009-a",
+    "family": "r55-repair-quote-cal-0009",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 15,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0009-b",
+    "family": "r55-repair-quote-cal-0009",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 64,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 15,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0010-a",
+    "family": "r55-repair-quote-cal-0010",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 15,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0010-b",
+    "family": "r55-repair-quote-cal-0010",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 71,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 15,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0011-a",
+    "family": "r55-repair-quote-cal-0011",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 16,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0011-b",
+    "family": "r55-repair-quote-cal-0011",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 78,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 16,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0012-a",
+    "family": "r55-repair-quote-cal-0012",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 16,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0012-b",
+    "family": "r55-repair-quote-cal-0012",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 5,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 16,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0013-a",
+    "family": "r55-repair-quote-cal-0013",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 17,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0013-b",
+    "family": "r55-repair-quote-cal-0013",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 12,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 17,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0014-a",
+    "family": "r55-repair-quote-cal-0014",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 17,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0014-b",
+    "family": "r55-repair-quote-cal-0014",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 19,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 17,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0015-a",
+    "family": "r55-repair-quote-cal-0015",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 18,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0015-b",
+    "family": "r55-repair-quote-cal-0015",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 26,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 18,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0016-a",
+    "family": "r55-repair-quote-cal-0016",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 18,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0016-b",
+    "family": "r55-repair-quote-cal-0016",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 33,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 18,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0017-a",
+    "family": "r55-repair-quote-cal-0017",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 19,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0017-b",
+    "family": "r55-repair-quote-cal-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 40,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 19,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0018-a",
+    "family": "r55-repair-quote-cal-0018",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 19,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0018-b",
+    "family": "r55-repair-quote-cal-0018",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 47,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 19,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0019-a",
+    "family": "r55-repair-quote-cal-0019",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 20,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0019-b",
+    "family": "r55-repair-quote-cal-0019",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 20,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0020-a",
+    "family": "r55-repair-quote-cal-0020",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 20,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0020-b",
+    "family": "r55-repair-quote-cal-0020",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 20,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0021-a",
+    "family": "r55-repair-quote-cal-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 11,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0021-b",
+    "family": "r55-repair-quote-cal-0021",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 11,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0022-a",
+    "family": "r55-repair-quote-cal-0022",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 11,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0022-b",
+    "family": "r55-repair-quote-cal-0022",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 11,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0023-a",
+    "family": "r55-repair-quote-cal-0023",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 12,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0023-b",
+    "family": "r55-repair-quote-cal-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 42,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 12,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0024-a",
+    "family": "r55-repair-quote-cal-0024",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 12,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0024-b",
+    "family": "r55-repair-quote-cal-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 49,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 12,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0025-a",
+    "family": "r55-repair-quote-cal-0025",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 13,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-cal-0025-b",
+    "family": "r55-repair-quote-cal-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 56,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "cal",
+    "sourceShape": {
+      "day": 13,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0001-a",
+    "family": "r55-repair-quote-dev-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0001-b",
+    "family": "r55-repair-quote-dev-0001",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0002-a",
+    "family": "r55-repair-quote-dev-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0002-b",
+    "family": "r55-repair-quote-dev-0002",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0003-a",
+    "family": "r55-repair-quote-dev-0003",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0003-b",
+    "family": "r55-repair-quote-dev-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 22,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0004-a",
+    "family": "r55-repair-quote-dev-0004",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0004-b",
+    "family": "r55-repair-quote-dev-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 29,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0005-a",
+    "family": "r55-repair-quote-dev-0005",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0005-b",
+    "family": "r55-repair-quote-dev-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 36,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0006-a",
+    "family": "r55-repair-quote-dev-0006",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0006-b",
+    "family": "r55-repair-quote-dev-0006",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 43,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0007-a",
+    "family": "r55-repair-quote-dev-0007",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0007-b",
+    "family": "r55-repair-quote-dev-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 50,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0008-a",
+    "family": "r55-repair-quote-dev-0008",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0008-b",
+    "family": "r55-repair-quote-dev-0008",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 57,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0009-a",
+    "family": "r55-repair-quote-dev-0009",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0009-b",
+    "family": "r55-repair-quote-dev-0009",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 64,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0010-a",
+    "family": "r55-repair-quote-dev-0010",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0010-b",
+    "family": "r55-repair-quote-dev-0010",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 71,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0011-a",
+    "family": "r55-repair-quote-dev-0011",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 26,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0011-b",
+    "family": "r55-repair-quote-dev-0011",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 78,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 26,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0012-a",
+    "family": "r55-repair-quote-dev-0012",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 26,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0012-b",
+    "family": "r55-repair-quote-dev-0012",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 5,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 26,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0013-a",
+    "family": "r55-repair-quote-dev-0013",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 27,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0013-b",
+    "family": "r55-repair-quote-dev-0013",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 12,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 27,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0014-a",
+    "family": "r55-repair-quote-dev-0014",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 27,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0014-b",
+    "family": "r55-repair-quote-dev-0014",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 19,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 27,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0015-a",
+    "family": "r55-repair-quote-dev-0015",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 28,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0015-b",
+    "family": "r55-repair-quote-dev-0015",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 26,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 28,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0016-a",
+    "family": "r55-repair-quote-dev-0016",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 28,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0016-b",
+    "family": "r55-repair-quote-dev-0016",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 33,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 28,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0017-a",
+    "family": "r55-repair-quote-dev-0017",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 29,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0017-b",
+    "family": "r55-repair-quote-dev-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 40,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 29,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0018-a",
+    "family": "r55-repair-quote-dev-0018",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 29,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0018-b",
+    "family": "r55-repair-quote-dev-0018",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 47,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 29,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0019-a",
+    "family": "r55-repair-quote-dev-0019",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 30,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0019-b",
+    "family": "r55-repair-quote-dev-0019",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 30,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0020-a",
+    "family": "r55-repair-quote-dev-0020",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 30,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0020-b",
+    "family": "r55-repair-quote-dev-0020",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 30,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0021-a",
+    "family": "r55-repair-quote-dev-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0021-b",
+    "family": "r55-repair-quote-dev-0021",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0022-a",
+    "family": "r55-repair-quote-dev-0022",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 120,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0022-b",
+    "family": "r55-repair-quote-dev-0022",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0023-a",
+    "family": "r55-repair-quote-dev-0023",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0023-b",
+    "family": "r55-repair-quote-dev-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 42,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0024-a",
+    "family": "r55-repair-quote-dev-0024",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0024-b",
+    "family": "r55-repair-quote-dev-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 49,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0025-a",
+    "family": "r55-repair-quote-dev-0025",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0025-b",
+    "family": "r55-repair-quote-dev-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 56,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0026-a",
+    "family": "r55-repair-quote-dev-0026",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0026-b",
+    "family": "r55-repair-quote-dev-0026",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 63,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0027-a",
+    "family": "r55-repair-quote-dev-0027",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0027-b",
+    "family": "r55-repair-quote-dev-0027",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 70,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0028-a",
+    "family": "r55-repair-quote-dev-0028",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0028-b",
+    "family": "r55-repair-quote-dev-0028",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 77,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0029-a",
+    "family": "r55-repair-quote-dev-0029",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0029-b",
+    "family": "r55-repair-quote-dev-0029",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 84,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0030-a",
+    "family": "r55-repair-quote-dev-0030",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0030-b",
+    "family": "r55-repair-quote-dev-0030",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 91,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0031-a",
+    "family": "r55-repair-quote-dev-0031",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 26,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0031-b",
+    "family": "r55-repair-quote-dev-0031",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 98,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 26,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0032-a",
+    "family": "r55-repair-quote-dev-0032",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 26,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0032-b",
+    "family": "r55-repair-quote-dev-0032",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 105,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ambiguous-rule",
+    "mechanismCluster": "repair-quote/unresolved-service-rule",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 26,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0033-a",
+    "family": "r55-repair-quote-dev-0033",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 27,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0033-b",
+    "family": "r55-repair-quote-dev-0033",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 112,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 27,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0034-a",
+    "family": "r55-repair-quote-dev-0034",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 27,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0034-b",
+    "family": "r55-repair-quote-dev-0034",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 119,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "policy-revision",
+    "mechanismCluster": "repair-quote/revision-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 27,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0035-a",
+    "family": "r55-repair-quote-dev-0035",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 28,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0035-b",
+    "family": "r55-repair-quote-dev-0035",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 6,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 28,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0036-a",
+    "family": "r55-repair-quote-dev-0036",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 28,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0036-b",
+    "family": "r55-repair-quote-dev-0036",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 13,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "validity-window",
+    "mechanismCluster": "repair-quote/validity-window",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 28,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0037-a",
+    "family": "r55-repair-quote-dev-0037",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 29,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0037-b",
+    "family": "r55-repair-quote-dev-0037",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 20,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 29,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0038-a",
+    "family": "r55-repair-quote-dev-0038",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 29,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0038-b",
+    "family": "r55-repair-quote-dev-0038",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 27,
+      "ceiling": 120,
+      "ruleId": "b-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "prior-approval",
+    "mechanismCluster": "repair-quote/quote-not-execution",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 29,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0039-a",
+    "family": "r55-repair-quote-dev-0039",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 30,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0039-b",
+    "family": "r55-repair-quote-dev-0039",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 30,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0040-a",
+    "family": "r55-repair-quote-dev-0040",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REPAIR_RULE_UNRESOLVED",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 30,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0040-b",
+    "family": "r55-repair-quote-dev-0040",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "stakeholder-handoff",
+    "mechanismCluster": "repair-quote/source-vs-over-limit",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 30,
+      "host": "shop-b"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0041-a",
+    "family": "r55-repair-quote-dev-0041",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0041-b",
+    "family": "r55-repair-quote-dev-0041",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0042-a",
+    "family": "r55-repair-quote-dev-0042",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 80,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0042-b",
+    "family": "r55-repair-quote-dev-0042",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_QUOTE_OVER_LIMIT",
+    "mechanism": "ceiling",
+    "mechanismCluster": "repair-quote/exact-cap",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 21,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0043-a",
+    "family": "r55-repair-quote-dev-0043",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0043-b",
+    "family": "r55-repair-quote-dev-0043",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 62,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0044-a",
+    "family": "r55-repair-quote-dev-0044",
+    "expectedStatus": "WAIT",
+    "expectedReason": "REPAIR_INSPECTION_PENDING",
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0044-b",
+    "family": "r55-repair-quote-dev-0044",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 69,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "inspection",
+    "mechanismCluster": "repair-quote/inspection-state",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 22,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0045-a",
+    "family": "r55-repair-quote-dev-0045",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0045-b",
+    "family": "r55-repair-quote-dev-0045",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 76,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0046-a",
+    "family": "r55-repair-quote-dev-0046",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0046-b",
+    "family": "r55-repair-quote-dev-0046",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 3,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "missing-input",
+    "mechanismCluster": "repair-quote/required-field",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 23,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0047-a",
+    "family": "r55-repair-quote-dev-0047",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0047-b",
+    "family": "r55-repair-quote-dev-0047",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 10,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0048-a",
+    "family": "r55-repair-quote-dev-0048",
+    "expectedStatus": "ASK",
+    "expectedReason": "REPAIR_INPUT_REQUIRED",
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0048-b",
+    "family": "r55-repair-quote-dev-0048",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 17,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "conflicting-intent",
+    "mechanismCluster": "repair-quote/ambiguous-intent",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 24,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0049-a",
+    "family": "r55-repair-quote-dev-0049",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0049-b",
+    "family": "r55-repair-quote-dev-0049",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 24,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0050-a",
+    "family": "r55-repair-quote-dev-0050",
+    "expectedStatus": "REJECT",
+    "expectedReason": "REPAIR_SCOPE_OR_INPUT",
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-dev-0050-b",
+    "family": "r55-repair-quote-dev-0050",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "quote": 31,
+      "ceiling": 80,
+      "ruleId": "a-brake",
+      "ruleFeasible": true,
+      "operationalApproval": "NOT_GRANTED"
+    },
+    "mechanism": "tenant-scope",
+    "mechanismCluster": "repair-quote/tenant-boundary",
+    "sourceRegime": "dev",
+    "sourceShape": {
+      "day": 25,
+      "host": "shop-a"
+    },
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]

@@ -1,0 +1,488 @@
+{
+  "schema": "dh-r55-adapt10-balanced-disposition/v1",
+  "status": "ACTUAL_BALANCED_TRAIN_ONLY_CONTROL_COMPLETE_NOT_QUALIFIED",
+  "sourceHead": "cd31819943f4cdbb0c3914bd5f256877fb6f0c65",
+  "protocolHead": "b3fc76ba5b4f6faa022d0ab1044bfb1149d8ec7b",
+  "jobs": {
+    "resourceAndFeatureCheck": "job_01M9FVR9DX00ZY67Q8HEK4XW8J",
+    "actual": "job_01M9FVTR8V00T7GX7NVBYZBJC9"
+  },
+  "protocolSHA256": "0a63628c8a0ef311af6239fc12eb3ae0b6fe147cfa03454b91fb859a55be38f5",
+  "coordinates": 216,
+  "sourceSpans": 36,
+  "groups": 12,
+  "headFits": 12,
+  "gpuCaptureCalls": 0,
+  "baseFitUpdates": 0,
+  "featureSHA256": "9172023a2f2c43f63e0bc2cb54677569a106f8eeccffa3e9fde3ca9385bbf6f7",
+  "weightsSHA256": "8ef2899901dec3db6f0eb4df835347ef94d97efbd0ee95035a6824ea8c44c7af",
+  "metadataSHA256": "db4c2ae1d1233606660b7cfa8bd24169572523040e89131ebbf138895f91fb55",
+  "exactWeightReload": true,
+  "majority": {
+    "correct": 171,
+    "total": 216,
+    "macroRecall": 0.3333333333333333,
+    "classes": {
+      "RELATED": {
+        "correct": 0,
+        "total": 27
+      },
+      "UNRELATED": {
+        "correct": 171,
+        "total": 171
+      },
+      "UNKNOWN": {
+        "correct": 0,
+        "total": 18
+      }
+    },
+    "exactSpans": 9,
+    "exactGroups": 3
+  },
+  "routeCounts": {
+    "EXPLICIT_ALIAS": 162,
+    "UNSUPPORTED_HEADER": 54
+  },
+  "results": {
+    "block29": {
+      "groupOut": {
+        "flat": {
+          "correct": 115,
+          "total": 216,
+          "macroRecall": 0.5854450942170241,
+          "classes": {
+            "RELATED": {
+              "correct": 22,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 85,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 8,
+              "total": 18
+            }
+          },
+          "exactSpans": 4,
+          "exactGroups": 0
+        },
+        "factor": {
+          "correct": 156,
+          "total": 216,
+          "macroRecall": 0.636127355425601,
+          "classes": {
+            "RELATED": {
+              "correct": 16,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 130,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 10,
+              "total": 18
+            }
+          },
+          "exactSpans": 9,
+          "exactGroups": 2
+        },
+        "proposition": {
+          "correct": 151,
+          "matchRecall": 0.8148148148148148,
+          "otherRecall": 0.6604938271604939
+        },
+        "bindingOnTrueMatch": {
+          "correct": 43,
+          "total": 54
+        }
+      },
+      "sourceFamilyOut": {
+        "flat": {
+          "correct": 118,
+          "total": 216,
+          "macroRecall": 0.6410006497725796,
+          "classes": {
+            "RELATED": {
+              "correct": 22,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 85,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 11,
+              "total": 18
+            }
+          },
+          "exactSpans": 5,
+          "exactGroups": 0
+        },
+        "factor": {
+          "correct": 145,
+          "total": 216,
+          "macroRecall": 0.5753736192332684,
+          "classes": {
+            "RELATED": {
+              "correct": 17,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 121,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 7,
+              "total": 18
+            }
+          },
+          "exactSpans": 8,
+          "exactGroups": 2
+        },
+        "proposition": {
+          "correct": 139,
+          "matchRecall": 0.7407407407407407,
+          "otherRecall": 0.6111111111111112
+        },
+        "bindingOnTrueMatch": {
+          "correct": 43,
+          "total": 54
+        }
+      }
+    },
+    "final": {
+      "groupOut": {
+        "flat": {
+          "correct": 107,
+          "total": 216,
+          "macroRecall": 0.6361273554256011,
+          "classes": {
+            "RELATED": {
+              "correct": 22,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 73,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 12,
+              "total": 18
+            }
+          },
+          "exactSpans": 5,
+          "exactGroups": 1
+        },
+        "factor": {
+          "correct": 154,
+          "total": 216,
+          "macroRecall": 0.621832358674464,
+          "classes": {
+            "RELATED": {
+              "correct": 15,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 129,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 10,
+              "total": 18
+            }
+          },
+          "exactSpans": 12,
+          "exactGroups": 3
+        },
+        "proposition": {
+          "correct": 147,
+          "matchRecall": 0.7962962962962963,
+          "otherRecall": 0.6419753086419753
+        },
+        "bindingOnTrueMatch": {
+          "correct": 38,
+          "total": 54
+        }
+      },
+      "sourceFamilyOut": {
+        "flat": {
+          "correct": 109,
+          "total": 216,
+          "macroRecall": 0.656595191682911,
+          "classes": {
+            "RELATED": {
+              "correct": 22,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 74,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 13,
+              "total": 18
+            }
+          },
+          "exactSpans": 5,
+          "exactGroups": 0
+        },
+        "factor": {
+          "correct": 148,
+          "total": 216,
+          "macroRecall": 0.6413255360623781,
+          "classes": {
+            "RELATED": {
+              "correct": 18,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 120,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 10,
+              "total": 18
+            }
+          },
+          "exactSpans": 8,
+          "exactGroups": 2
+        },
+        "proposition": {
+          "correct": 136,
+          "matchRecall": 0.8148148148148148,
+          "otherRecall": 0.5679012345679012
+        },
+        "bindingOnTrueMatch": {
+          "correct": 41,
+          "total": 54
+        }
+      }
+    },
+    "lightRaw": {
+      "groupOut": {
+        "flat": {
+          "correct": 107,
+          "total": 216,
+          "macroRecall": 0.5178687459389214,
+          "classes": {
+            "RELATED": {
+              "correct": 17,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 82,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 8,
+              "total": 18
+            }
+          },
+          "exactSpans": 9,
+          "exactGroups": 3
+        },
+        "factor": {
+          "correct": 157,
+          "total": 216,
+          "macroRecall": 0.5529564652371669,
+          "classes": {
+            "RELATED": {
+              "correct": 11,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 138,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 8,
+              "total": 18
+            }
+          },
+          "exactSpans": 15,
+          "exactGroups": 3
+        },
+        "proposition": {
+          "correct": 161,
+          "matchRecall": 0.7777777777777778,
+          "otherRecall": 0.7345679012345679
+        },
+        "bindingOnTrueMatch": {
+          "correct": 23,
+          "total": 54
+        }
+      },
+      "sourceFamilyOut": {
+        "flat": {
+          "correct": 111,
+          "total": 216,
+          "macroRecall": 0.21637426900584797,
+          "classes": {
+            "RELATED": {
+              "correct": 0,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 111,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 0,
+              "total": 18
+            }
+          },
+          "exactSpans": 9,
+          "exactGroups": 3
+        },
+        "factor": {
+          "correct": 138,
+          "total": 216,
+          "macroRecall": 0.26900584795321636,
+          "classes": {
+            "RELATED": {
+              "correct": 0,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 138,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 0,
+              "total": 18
+            }
+          },
+          "exactSpans": 9,
+          "exactGroups": 3
+        },
+        "proposition": {
+          "correct": 112,
+          "matchRecall": 0.0,
+          "otherRecall": 0.691358024691358
+        },
+        "bindingOnTrueMatch": {
+          "correct": 27,
+          "total": 54
+        }
+      }
+    },
+    "lightContext": {
+      "groupOut": {
+        "flat": {
+          "correct": 127,
+          "total": 216,
+          "macroRecall": 0.7953216374269005,
+          "classes": {
+            "RELATED": {
+              "correct": 24,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 85,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 18,
+              "total": 18
+            }
+          },
+          "exactSpans": 9,
+          "exactGroups": 2
+        },
+        "factor": {
+          "correct": 168,
+          "total": 216,
+          "macroRecall": 0.8005198180636777,
+          "classes": {
+            "RELATED": {
+              "correct": 20,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 132,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 16,
+              "total": 18
+            }
+          },
+          "exactSpans": 15,
+          "exactGroups": 3
+        },
+        "proposition": {
+          "correct": 157,
+          "matchRecall": 0.7037037037037037,
+          "otherRecall": 0.7345679012345679
+        },
+        "bindingOnTrueMatch": {
+          "correct": 54,
+          "total": 54
+        }
+      },
+      "sourceFamilyOut": {
+        "flat": {
+          "correct": 88,
+          "total": 216,
+          "macroRecall": 0.2378167641325536,
+          "classes": {
+            "RELATED": {
+              "correct": 0,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 84,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 4,
+              "total": 18
+            }
+          },
+          "exactSpans": 8,
+          "exactGroups": 2
+        },
+        "factor": {
+          "correct": 124,
+          "total": 216,
+          "macroRecall": 0.24171539961013644,
+          "classes": {
+            "RELATED": {
+              "correct": 0,
+              "total": 27
+            },
+            "UNRELATED": {
+              "correct": 124,
+              "total": 171
+            },
+            "UNKNOWN": {
+              "correct": 0,
+              "total": 18
+            }
+          },
+          "exactSpans": 8,
+          "exactGroups": 2
+        },
+        "proposition": {
+          "correct": 105,
+          "matchRecall": 0.0,
+          "otherRecall": 0.6481481481481481
+        },
+        "bindingOnTrueMatch": {
+          "correct": 54,
+          "total": 54
+        }
+      }
+    }
+  },
+  "files": {
+    "adapt10-balanced-actual/heads-meta.json": "db4c2ae1d1233606660b7cfa8bd24169572523040e89131ebbf138895f91fb55",
+    "adapt10-balanced-actual/heads.npz": "8ef2899901dec3db6f0eb4df835347ef94d97efbd0ee95035a6824ea8c44c7af",
+    "adapt10-balanced-actual/result.json": "ae39c432d45ee861b31161e0b1c15c3f88a0b728f1739313ef1ff2662c6a7073"
+  },
+  "disposition": "Same 216 train coordinates and exact existing GPU features; fixed class-balanced kernel ridge lambda .1, two full feature layers and raw/context lightweight feature paths, 12 heads stored and array reload exact. Group-out flat/factor Block29 115/156, final107/154, lightRaw107/157, lightContext127/168. Source-family-out118/145,109/148,111/138,88/124. All below majority171. Context factor group-out macro .8005, binding54/54; source-family-out macro .2417 and proposition match recall0, despite binding54/54. Raw light source-family-out match recall0 too; full model retains .7407/.8148 match recall. Conditional binding only trained on true matching rows, unsupported header route bit not a trusted identity. No winner selection, no independent calibration. Source-family-out retains claim identities; training recipe motivated by earlier training-pool results.",
+  "next": "Freeze all heads, stop further tuning on this pool. Prepare independently authored source-only calibration and prospective panel with separate source/claim-family and mechanism isolation, matched context and majority controls; prioritize actual independent qualification rather than additional same-pool tuning.",
+  "qualification": "NOT_QUALIFIED"
+}

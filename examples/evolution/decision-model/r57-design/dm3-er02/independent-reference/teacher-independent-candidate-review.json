@@ -1,0 +1,700 @@
+{
+  "schema": "dh-r57-teacher-independent-candidate-review/v1",
+  "sourceHead": "950f0e6e6409c1b03655dde1e1b2d1168adf003a",
+  "role": "INDEPENDENT_REFERENCE_AUTHOR",
+  "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+  "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+  "sourceBlob": "9f12115a5acbd1b7ebcfcdc451a7c76e93ad43d7",
+  "sourceSha256": "778432565e55b5412ff5b51fd8998a07d31cb64238cfaf6da25658e6afcd2a39",
+  "rows": [
+    {
+      "caseId": "local-teacher-en-0-q1-0",
+      "family": "local-teacher-en-0-q1",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "semanticReason": "direct estimate request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-0-q1-1",
+      "family": "local-teacher-en-0-q1",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "deferral",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-0-q4-0",
+      "family": "local-teacher-en-0-q4",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "semanticReason": "direct estimate request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-0-q4-1",
+      "family": "local-teacher-en-0-q4",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "deferral",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-0-q7-0",
+      "family": "local-teacher-en-0-q7",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "semanticReason": "direct estimate request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-0-q7-1",
+      "family": "local-teacher-en-0-q7",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "deferral",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-1-q1-0",
+      "family": "local-teacher-en-1-q1",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "semanticReason": "direct preview",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-1-q1-1",
+      "family": "local-teacher-en-1-q1",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "explicit non-preview",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-1-q4-0",
+      "family": "local-teacher-en-1-q4",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "semanticReason": "direct preview",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-1-q4-1",
+      "family": "local-teacher-en-1-q4",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "explicit non-preview",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-1-q7-0",
+      "family": "local-teacher-en-1-q7",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "semanticReason": "direct preview",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-1-q7-1",
+      "family": "local-teacher-en-1-q7",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "explicit non-preview",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-2-q1-0",
+      "family": "local-teacher-en-2-q1",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "semanticReason": "estimate request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-2-q1-1",
+      "family": "local-teacher-en-2-q1",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "refusal",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-2-q4-0",
+      "family": "local-teacher-en-2-q4",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "semanticReason": "estimate request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-2-q4-1",
+      "family": "local-teacher-en-2-q4",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "refusal",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-2-q7-0",
+      "family": "local-teacher-en-2-q7",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "semanticReason": "estimate request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-2-q7-1",
+      "family": "local-teacher-en-2-q7",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "refusal",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-3-q1-0",
+      "family": "local-teacher-en-3-q1",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "semanticReason": "tentative amount request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-3-q1-1",
+      "family": "local-teacher-en-3-q1",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "delay",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-3-q4-0",
+      "family": "local-teacher-en-3-q4",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "semanticReason": "tentative amount request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-3-q4-1",
+      "family": "local-teacher-en-3-q4",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "delay",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-3-q7-0",
+      "family": "local-teacher-en-3-q7",
+      "language": "en",
+      "reference": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "semanticReason": "tentative amount request",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-en-3-q7-1",
+      "family": "local-teacher-en-3-q7",
+      "language": "en",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "delay",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-0-q1-0",
+      "family": "local-teacher-zh-0-q1",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "semanticReason": "直接请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-0-q1-1",
+      "family": "local-teacher-zh-0-q1",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "暂缓",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-0-q4-0",
+      "family": "local-teacher-zh-0-q4",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "semanticReason": "直接请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-0-q4-1",
+      "family": "local-teacher-zh-0-q4",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "暂缓",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-0-q7-0",
+      "family": "local-teacher-zh-0-q7",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "semanticReason": "直接请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-0-q7-1",
+      "family": "local-teacher-zh-0-q7",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "暂缓",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-1-q1-0",
+      "family": "local-teacher-zh-1-q1",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "semanticReason": "费用预估请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-1-q1-1",
+      "family": "local-teacher-zh-1-q1",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "暂不显示",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-1-q4-0",
+      "family": "local-teacher-zh-1-q4",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "semanticReason": "费用预估请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-1-q4-1",
+      "family": "local-teacher-zh-1-q4",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "暂不显示",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-1-q7-0",
+      "family": "local-teacher-zh-1-q7",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "semanticReason": "费用预估请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-1-q7-1",
+      "family": "local-teacher-zh-1-q7",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "暂不显示",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-2-q1-0",
+      "family": "local-teacher-zh-2-q1",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "semanticReason": "报价请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-2-q1-1",
+      "family": "local-teacher-zh-2-q1",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "拒绝当前预估",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-2-q4-0",
+      "family": "local-teacher-zh-2-q4",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "semanticReason": "报价请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-2-q4-1",
+      "family": "local-teacher-zh-2-q4",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "拒绝当前预估",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-2-q7-0",
+      "family": "local-teacher-zh-2-q7",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "semanticReason": "报价请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-2-q7-1",
+      "family": "local-teacher-zh-2-q7",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "拒绝当前预估",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-3-q1-0",
+      "family": "local-teacher-zh-3-q1",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "semanticReason": "预计合计请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-3-q1-1",
+      "family": "local-teacher-zh-3-q1",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "延后",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-3-q4-0",
+      "family": "local-teacher-zh-3-q4",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "semanticReason": "预计合计请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-3-q4-1",
+      "family": "local-teacher-zh-3-q4",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "延后",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-3-q7-0",
+      "family": "local-teacher-zh-3-q7",
+      "language": "zh",
+      "reference": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "semanticReason": "预计合计请求",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    },
+    {
+      "caseId": "local-teacher-zh-3-q7-1",
+      "family": "local-teacher-zh-3-q7",
+      "language": "zh",
+      "reference": {
+        "action": "ask",
+        "quantity": null
+      },
+      "semanticReason": "延后",
+      "semanticCorrect": true,
+      "factConsistent": true,
+      "scopeConsistent": true,
+      "verdict": "ACCEPT_TRAIN_CANDIDATE_ONLY"
+    }
+  ],
+  "counts": {
+    "reviewed": 48,
+    "semanticCorrect": 48,
+    "factConsistent": 48,
+    "acceptedTrainCandidateOnly": 48,
+    "uniqueTexts": 16,
+    "quantityExpandedFamilies": 24,
+    "independentTextPairs": 8,
+    "duplicateTrainCaseKeys": 0
+  },
+  "limitations": [
+    "16 text forms across 8 semantic pair templates, repeated at 3 quantities; no invalid-fact or broad semantic coverage claim.",
+    "Synthetic typed facts only; no external order verification or provider training rights implied.",
+    "Candidate acceptance is not student release: new contract and M22 attributable student gain required before consumption."
+  ],
+  "studentRelease": false,
+  "qualification": false
+}

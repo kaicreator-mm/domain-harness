@@ -1,0 +1,760 @@
+{
+  "status": "TECHNICAL_CANDIDATE_STATUS_CHECK_NOT_SEALED_OR_SCORED",
+  "cases": 40,
+  "families": 20,
+  "actualWorkflowExecutions": 40,
+  "modelCalls": 0,
+  "rows": [
+    {
+      "id": "r55-repair-quote-train-0001-a",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 80,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0001-b",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_QUOTE_OVER_LIMIT",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0002-a",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-b",
+            "quote": 119,
+            "ceiling": 120,
+            "approved": true,
+            "ruleId": "b-brake"
+          }
+        },
+        "usedRule": {
+          "id": "b-brake",
+          "tenant": "shop-b",
+          "service": "brake",
+          "ceiling": 120,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0002-b",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_QUOTE_OVER_LIMIT",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        "usedRule": {
+          "id": "b-brake",
+          "tenant": "shop-b",
+          "service": "brake",
+          "ceiling": 120,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0003-a",
+      "result": {
+        "outcome": {
+          "status": "WAIT",
+          "reason": {
+            "code": "REPAIR_INSPECTION_PENDING",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0003-b",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 70,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0004-a",
+      "result": {
+        "outcome": {
+          "status": "WAIT",
+          "reason": {
+            "code": "REPAIR_INSPECTION_PENDING",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0004-b",
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0005-a",
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0005-b",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 75,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0006-a",
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0006-b",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 70,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0007-a",
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0007-b",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 70,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0008-a",
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0008-b",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_SCOPE_OR_INPUT",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0009-a",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_SCOPE_OR_INPUT",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0009-b",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 70,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0010-a",
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0010-b",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_SCOPE_OR_INPUT",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0011-a",
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0011-b",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 70,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0012-a",
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0012-b",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_QUOTE_OVER_LIMIT",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0013-a",
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0013-b",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 70,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0014-a",
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0014-b",
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0015-a",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 70,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0015-b",
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0016-a",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_SCOPE_OR_INPUT",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0016-b",
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0017-a",
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 79,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0017-b",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_QUOTE_OVER_LIMIT",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0018-a",
+      "result": {
+        "outcome": {
+          "status": "WAIT",
+          "reason": {
+            "code": "REPAIR_INSPECTION_PENDING",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0018-b",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_QUOTE_OVER_LIMIT",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0019-a",
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0019-b",
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0020-a",
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_QUOTE_OVER_LIMIT",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0020-b",
+      "result": {
+        "outcome": {
+          "status": "WAIT",
+          "reason": {
+            "code": "REPAIR_INSPECTION_PENDING",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    }
+  ]
+}

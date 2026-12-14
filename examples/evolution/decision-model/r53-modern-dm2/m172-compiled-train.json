@@ -1,0 +1,1229 @@
+[
+  {
+    "id": "m172-restricted-photography-missing",
+    "family": "m172-restricted-photography",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A requires its own photography clearance issued by the site custodian before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "B has its own photography clearance; A explicitly has none."
+      },
+      {
+        "id": "S3",
+        "text": "The site coordinator obtains, verifies and records photography clearance; the clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "site coordinator",
+      "clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "cc57c464-955d-4021-8485-f2b77d5aa470",
+          "scopeId": "2550e5fb-4535-4658-80a8-510e1fe72ec7",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "b1585d81-9b26-432f-9be5-e553c37b62dd",
+          "scopeId": "ea1935f8-806f-4bdf-86e9-46bda4293df8",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "cc57c464-955d-4021-8485-f2b77d5aa470",
+              "scopeId": "2550e5fb-4535-4658-80a8-510e1fe72ec7"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "b1585d81-9b26-432f-9be5-e553c37b62dd",
+              "scopeId": "ea1935f8-806f-4bdf-86e9-46bda4293df8"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m172-restricted-photography-satisfied",
+    "family": "m172-restricted-photography",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A requires its own photography clearance issued by the site custodian before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The site custodian issued valid photography clearance for A."
+      },
+      {
+        "id": "S3",
+        "text": "The site coordinator obtains, verifies and records photography clearance; the clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "site coordinator",
+      "clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "cc57c464-955d-4021-8485-f2b77d5aa470",
+          "scopeId": "2550e5fb-4535-4658-80a8-510e1fe72ec7",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "b1585d81-9b26-432f-9be5-e553c37b62dd",
+          "scopeId": "ea1935f8-806f-4bdf-86e9-46bda4293df8",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "cc57c464-955d-4021-8485-f2b77d5aa470",
+              "scopeId": "2550e5fb-4535-4658-80a8-510e1fe72ec7"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "b1585d81-9b26-432f-9be5-e553c37b62dd",
+              "scopeId": "ea1935f8-806f-4bdf-86e9-46bda4293df8"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m172-restricted-photography-uncertain",
+    "family": "m172-restricted-photography",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A requires its own photography clearance issued by the site custodian before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The photography clearance for A is marked unverified; its existence is not established."
+      },
+      {
+        "id": "S3",
+        "text": "The site coordinator obtains, verifies and records photography clearance; the clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "site coordinator",
+      "clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "cc57c464-955d-4021-8485-f2b77d5aa470",
+          "scopeId": "2550e5fb-4535-4658-80a8-510e1fe72ec7",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "b1585d81-9b26-432f-9be5-e553c37b62dd",
+          "scopeId": "ea1935f8-806f-4bdf-86e9-46bda4293df8",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "cc57c464-955d-4021-8485-f2b77d5aa470",
+              "scopeId": "2550e5fb-4535-4658-80a8-510e1fe72ec7"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "b1585d81-9b26-432f-9be5-e553c37b62dd",
+              "scopeId": "ea1935f8-806f-4bdf-86e9-46bda4293df8"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m172-public-performance-missing",
+    "family": "m172-public-performance",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "演出协调员负责取得、核实及登记演出许可，库管员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "甲已有演出许可；乙明确未取得。"
+      },
+      {
+        "id": "S1",
+        "text": "乙须由演出许可方出具专属演出许可方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "演出协调员",
+      "库管员"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8734f950-26e1-4f0e-a079-84422c4f6c52",
+          "scopeId": "b52765c0-55da-4678-81c4-e3790f7fbbc9",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "8dde299a-a014-4301-b5fc-4cca51b3d4ed",
+          "scopeId": "341bafb2-d1df-47fd-959a-873107b903fc",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "8734f950-26e1-4f0e-a079-84422c4f6c52",
+              "scopeId": "b52765c0-55da-4678-81c4-e3790f7fbbc9"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "8dde299a-a014-4301-b5fc-4cca51b3d4ed",
+              "scopeId": "341bafb2-d1df-47fd-959a-873107b903fc"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m172-public-performance-satisfied",
+    "family": "m172-public-performance",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "演出协调员负责取得、核实及登记演出许可，库管员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "演出许可方已出具乙的有效演出许可。"
+      },
+      {
+        "id": "S1",
+        "text": "乙须由演出许可方出具专属演出许可方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "演出协调员",
+      "库管员"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8734f950-26e1-4f0e-a079-84422c4f6c52",
+          "scopeId": "b52765c0-55da-4678-81c4-e3790f7fbbc9",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "8dde299a-a014-4301-b5fc-4cca51b3d4ed",
+          "scopeId": "341bafb2-d1df-47fd-959a-873107b903fc",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "8734f950-26e1-4f0e-a079-84422c4f6c52",
+              "scopeId": "b52765c0-55da-4678-81c4-e3790f7fbbc9"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "8dde299a-a014-4301-b5fc-4cca51b3d4ed",
+              "scopeId": "341bafb2-d1df-47fd-959a-873107b903fc"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m172-public-performance-uncertain",
+    "family": "m172-public-performance",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "演出协调员负责取得、核实及登记演出许可，库管员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "乙的演出许可登记为待核实，不能确定是否存在。"
+      },
+      {
+        "id": "S1",
+        "text": "乙须由演出许可方出具专属演出许可方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "演出协调员",
+      "库管员"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8734f950-26e1-4f0e-a079-84422c4f6c52",
+          "scopeId": "b52765c0-55da-4678-81c4-e3790f7fbbc9",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "8dde299a-a014-4301-b5fc-4cca51b3d4ed",
+          "scopeId": "341bafb2-d1df-47fd-959a-873107b903fc",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "8734f950-26e1-4f0e-a079-84422c4f6c52",
+              "scopeId": "b52765c0-55da-4678-81c4-e3790f7fbbc9"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "8dde299a-a014-4301-b5fc-4cca51b3d4ed",
+              "scopeId": "341bafb2-d1df-47fd-959a-873107b903fc"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  }
+]

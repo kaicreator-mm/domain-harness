@@ -1,0 +1,146 @@
+{
+  "schema": "dh-m171-fit-run/v1",
+  "status": "DOMAIN_FIT_TECH_PASS",
+  "attempt": 1,
+  "wallSeconds": 28.520158633007668,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 10657,
+  "headroomMiB": 5488,
+  "gpuSamples": 284,
+  "cleanUnload": true,
+  "error": null,
+  "artifactSha256": {
+    "reload.bin": "3001e0882f3de451da9a595c44724526455729706023a162d27d297e4a4f1eca",
+    "base.log": "ca9467c29a4e461a59e517a04af0737450b5746d1d2549b663a4e53742683844",
+    "fit.json": "81fcd7cf24c26b1017878f282fb8317a1dfb6fd676fced4b990e108e624e2084",
+    "start.json": "d3cdde53f897bd3d5cf343e90ce0cef7f90d270ea9e87fe068f6a9cea1b47942",
+    "reload.tsv": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c",
+    "gpu.csv": "eb4fb77559dbef302e03dcf7fc128f26060a706c534d175b260c97aa84595ea5",
+    "base.bin": "a2b08843b96c608c889f761f29395d8cee9d8a76ae9b78a48e6ae03f44feda17",
+    "weights.npz": "0961b81922a8d8c65a8ccf0f795cb531286da2d61350c40525847fbe438fa7f2",
+    "fit.log": "c79b33d22ef1c5582174a1b9a2e6728f73dcd4d9ea1d390bb20117ce8731af31",
+    "reload.log": "1b2644db2432ab7a94c33058b976fec59fcbf6fb345c04afcddc207c53369413",
+    "adapter.gguf": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7",
+    "base.tsv": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c",
+    "check.log": "a8d6485c89876b71be9ffd35fd0de11e54feb84a842d57d840fab3f4296ed27f",
+    "reload.json": "9583aa4c3cb7bf64b497696101a7fe188c9e3ae88a13224ac6cf16551af6b18e"
+  },
+  "baseResidency": {
+    "offloadedLayers": [
+      [
+        "29",
+        "29"
+      ]
+    ],
+    "modelBuffersMiB": [
+      [
+        "CUDA0",
+        8688.67
+      ]
+    ],
+    "kvBuffersMiB": [
+      [
+        "CUDA0",
+        28.0
+      ]
+    ],
+    "gpuModelMiB": 8688.67,
+    "fullGpuWeights": true
+  },
+  "reloadResidency": {
+    "offloadedLayers": [
+      [
+        "29",
+        "29"
+      ]
+    ],
+    "modelBuffersMiB": [
+      [
+        "CUDA0",
+        8688.67
+      ]
+    ],
+    "kvBuffersMiB": [
+      [
+        "CUDA0",
+        28.0
+      ]
+    ],
+    "gpuModelMiB": 8688.67,
+    "fullGpuWeights": true
+  },
+  "fit": {
+    "schema": "dh-m171-fit/v1",
+    "status": "ACTUAL_DOMAIN_HEAD_FIT",
+    "rank": 4,
+    "params": 530432,
+    "updates": 192,
+    "batch": 16,
+    "trainRows": 24,
+    "calRows": 12,
+    "trainTokens": 1214,
+    "calTokens": 596,
+    "promptSupervisedTokens": 0,
+    "trainBaseCE": 1.8493159457525665,
+    "trainAdaptedCE": 0.1629818173300297,
+    "calBaseCE": 1.8270729628185298,
+    "calAdaptedCE": 0.24527919222444497,
+    "curve": [
+      {
+        "step": 24,
+        "trainCE": 0.9392761706913126
+      },
+      {
+        "step": 48,
+        "trainCE": 0.5466738573998163
+      },
+      {
+        "step": 72,
+        "trainCE": 0.4277133290614485
+      },
+      {
+        "step": 96,
+        "trainCE": 0.3231082762387478
+      },
+      {
+        "step": 120,
+        "trainCE": 0.27108802184879877
+      },
+      {
+        "step": 144,
+        "trainCE": 0.219771863355668
+      },
+      {
+        "step": 168,
+        "trainCE": 0.21771630277792745
+      },
+      {
+        "step": 192,
+        "trainCE": 0.1629818173300297
+      }
+    ],
+    "deltaANorm": 0.250456839799881,
+    "deltaBNorm": 2.6085822582244873,
+    "adapterSHA256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7",
+    "captureSha256": "a2b08843b96c608c889f761f29395d8cee9d8a76ae9b78a48e6ae03f44feda17",
+    "metaSha256": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c",
+    "calSelection": false,
+    "devRead": false
+  },
+  "reload": {
+    "status": "ACTUAL_DOMAIN_ADAPTER_RELOAD_PASS",
+    "hiddenMaxAbs": 0.0,
+    "actualLogitDeltaMaxAbs": 20.180362701416016,
+    "expectedLogitDeltaMaxAbs": 20.180362701416016,
+    "maxAbsPredictedVsReloaded": 3.814697265625e-06,
+    "trainReloadCE": 0.16298181113144122,
+    "calReloadCE": 0.24527919987504115,
+    "adapterSHA256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7",
+    "quality": "NOT_EVALUATED"
+  }
+}

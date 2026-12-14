@@ -1,0 +1,40 @@
+{
+  "schema": "dh-r58-a02-admission-control-delta/v1",
+  "sourceHead": "60029ce1dd45973e9d4c402eab275cff1d2b4fc3",
+  "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+  "actualVerificationBlob": "148b9d5980fd7f181e4a9fe394ed79b1b287f096",
+  "job": "job_01M9QX3MNQ00PSBHWVWY9AZMPA",
+  "exit": 0,
+  "checks": [
+    "real registry denies without trusted policy",
+    "synthetic exact grant",
+    "wrong assetId",
+    "wrong version",
+    "wrong scopeId",
+    "wrong purpose",
+    "wrong split",
+    "wrong sha256",
+    "wrong contractDigest",
+    "wrong sourceCommitOrDriveId",
+    "wrong authority digest",
+    "forged policy",
+    "custody violation",
+    "ambiguous registry",
+    "self review denied",
+    "wrong verification receipt",
+    "fixture authority not real asset"
+  ],
+  "registryDigest": "83c9c0e05cd2d6aec89a67a8c3e71cb30a30ee6c6664d95defca920c1f60e9b2",
+  "realAdmission": false,
+  "actualAssetRead": false,
+  "authorityBoundary": "trusted controller must authenticate independent exact policy digest outside request input; no actual policy issued or real admission; not an ACL sandbox",
+  "remaining": [
+    "independent reviewer accept actual alternate verification and control delta, issue exact scoped policy or HOLD",
+    "controller integration with trusted policy pin; no caller-provided trust",
+    "four item receipts and final unit acceptance"
+  ],
+  "experience": {
+    "id": "R58-A02-ADMISSION-05",
+    "lesson": "Separate verified bytes/semantics from admission; bind exact source version, scope, purpose, split and evidence to independently reviewed policy through controller-owned digest, reject unknown or mismatched requests, keep actual registry denied until real grant."
+  }
+}

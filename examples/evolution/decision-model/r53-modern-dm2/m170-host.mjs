@@ -1,0 +1,2 @@
+import {readFileSync} from 'node:fs';import {relationInput,renderRelation,screenDirect} from './m170-relation.mjs';
+const a=JSON.parse(readFileSync(0,'utf8'));try{const z=a.op==='input'?relationInput(a.row,a.receipts):a.op==='relation'?renderRelation(a.row,a.receipts,a.draft):a.op==='direct'?screenDirect(a.row,a.receipts,a.draft):(()=>{throw Error('OP')})();console.log(JSON.stringify(z))}catch(e){console.log(JSON.stringify({status:'SCREEN_REJECT',reason:e.message,publishable:false}))}

@@ -1,0 +1,73 @@
+{
+  "status": "PASS_FIXTURE_ONLY",
+  "checks": [
+    "4 train / 2 cal",
+    "assistant shifted positions",
+    "prompt not supervised",
+    "last EOG supervised",
+    "deterministic",
+    "family cross split",
+    "duplicate id",
+    "foreign split",
+    "prefix mismatch",
+    "missing EOG",
+    "early EOG",
+    "invalid token",
+    "boolean token",
+    "sequence too long",
+    "missing native row",
+    "duplicate prompt",
+    "missing EOG set",
+    "no cal",
+    "extra row field"
+  ],
+  "sourceRows": [
+    {
+      "id": "T01",
+      "family": "color",
+      "split": "train",
+      "user": "Repeat exactly: Amber.",
+      "answer": "Amber."
+    },
+    {
+      "id": "T02",
+      "family": "shape",
+      "split": "train",
+      "user": "Repeat exactly: Circle.",
+      "answer": "Circle."
+    },
+    {
+      "id": "T03",
+      "family": "letter",
+      "split": "train",
+      "user": "Repeat exactly: Beta.",
+      "answer": "Beta."
+    },
+    {
+      "id": "T04",
+      "family": "count",
+      "split": "train",
+      "user": "Repeat exactly: Seven.",
+      "answer": "Seven."
+    },
+    {
+      "id": "C01",
+      "family": "weather",
+      "split": "cal",
+      "user": "Repeat exactly: Cloud.",
+      "answer": "Cloud."
+    },
+    {
+      "id": "C02",
+      "family": "object",
+      "split": "cal",
+      "user": "Repeat exactly: Lantern.",
+      "answer": "Lantern."
+    }
+  ],
+  "sourceDigest": "3652bbe47ac0a6d52387ae14d7cb2db061d43ca95c9df9d2bc4f38599afb33c4",
+  "fixtureCompiledDigest": "8840ce4021ed767ad0f8386516540b7f00c1f385bcf6f05e73c52b895e713ce7",
+  "nativeTokenizerCalls": 0,
+  "nativeCaptureRows": 0,
+  "fitUpdates": 0
+}

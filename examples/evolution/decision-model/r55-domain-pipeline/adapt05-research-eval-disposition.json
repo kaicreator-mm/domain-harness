@@ -1,0 +1,337 @@
+{
+  "schema": "dh-r55-adapt05-nonstrict-research-evaluation-disposition/v1",
+  "status": "ACTUAL_NONSTRICT_BLIND_RESEARCH_COMPLETE_BOTH_ADAPTERS_NOT_QUALIFIED",
+  "sourceHead": "fa44c92af4b959ece4043077e928ed6726b8ef3e",
+  "protocolHead": "fac4d5191287aee7d8042f7a234de569dcf21822",
+  "outputSealHead": "644ebd42efd7045fa0aac6fc67fb366457fdd423",
+  "protocolSHA256": "80b6eb5a79d2619b969c09b50802b099fd314d718fe7993c9e26766b9ce9d29c",
+  "outputSealSHA256": "19d6a20e5e500d170400d885679aa09d22855ae3aeafef4b7429fa1bee26d1ab",
+  "authorization": "User approved nonstrict limited research only; original strict HOLD preserved. No fit or admission.",
+  "jobs": {
+    "initialHostKeyStop": "job_01M9DG264W0082P96BX5KHY5D4",
+    "strictKnownHostRecovery": "job_01M9DG2PRS00WBM26HDDA7YV60",
+    "stagingAndLockStop": "job_01M9DG3C56005DPZNCFTS8JPQE",
+    "physicalResourceCheck": "job_01M9DG4ARC00HGPM2CT7CB4X4N",
+    "actual": "job_01M9DG4V5X00VYPK7DQ77HSA7W",
+    "referenceMetadata": "job_01M9DG76P800NMWNG86SZR8YWS",
+    "outputSeal": "job_01M9DGKGFQ00P8MDE4Y9WCB560",
+    "score": "job_01M9DGMKF8003TJB2V82PCHKA8"
+  },
+  "scope": {
+    "groups": 12,
+    "expressions": 48,
+    "claims": 480,
+    "positionsPerArm": 1850,
+    "labelCounts": {
+      "S": 38,
+      "O": 78,
+      "I": 1712,
+      "U": 22
+    },
+    "allIrrelevantBaselineCorrect": 1712,
+    "referenceAggregateConflicts": 0
+  },
+  "referenceSHA256": "1913a4ccd2fdc1dbea965d0776acceed0a74af049ad82a5e4765e4601a7d8ec1",
+  "referenceOriginalDisposition": "HOLD",
+  "referenceAccess": "AFTER_ALL_OUTPUTS_SEALED_AND_REMOTE_VERIFIED",
+  "metrics": {
+    "base": {
+      "correct": 1036,
+      "total": 1850,
+      "substantiveCorrect": 40,
+      "substantiveTotal": 138,
+      "classes": {
+        "S": {
+          "correct": 37,
+          "total": 38
+        },
+        "O": {
+          "correct": 0,
+          "total": 78
+        },
+        "I": {
+          "correct": 996,
+          "total": 1712
+        },
+        "U": {
+          "correct": 3,
+          "total": 22
+        }
+      },
+      "macroRecall": 0.4229558869561329,
+      "conditionalCE": 1.161597907811274,
+      "confusion": {
+        "I->I": 996,
+        "I->S": 538,
+        "I->U": 160,
+        "O->S": 64,
+        "S->S": 37,
+        "O->U": 9,
+        "O->I": 5,
+        "I->O": 18,
+        "S->I": 1,
+        "U->I": 16,
+        "U->U": 3,
+        "U->S": 3
+      },
+      "vectors": 81,
+      "aggregates": 128,
+      "conflicts": 0,
+      "conflictsRetained": 0,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "families": {
+        "role_reversal_mandatory_vs_optional": {
+          "total": 620,
+          "correct": 320,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 16
+        },
+        "explicit_none_with_generic_caution_vs_real_obligation": {
+          "total": 640,
+          "correct": 307,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 15
+        },
+        "uncertain_or_conflicting_source_boundary": {
+          "total": 590,
+          "correct": 409,
+          "substantiveTotal": 42,
+          "substantiveCorrect": 9
+        }
+      }
+    },
+    "unweighted": {
+      "correct": 1718,
+      "total": 1850,
+      "substantiveCorrect": 14,
+      "substantiveTotal": 138,
+      "classes": {
+        "S": {
+          "correct": 14,
+          "total": 38
+        },
+        "O": {
+          "correct": 0,
+          "total": 78
+        },
+        "I": {
+          "correct": 1704,
+          "total": 1712
+        },
+        "U": {
+          "correct": 0,
+          "total": 22
+        }
+      },
+      "macroRecall": 0.3409370388588293,
+      "conditionalCE": 0.38840038860230625,
+      "confusion": {
+        "I->I": 1704,
+        "O->I": 78,
+        "S->S": 14,
+        "I->S": 6,
+        "S->I": 24,
+        "I->O": 2,
+        "U->I": 22
+      },
+      "vectors": 357,
+      "aggregates": 362,
+      "conflicts": 0,
+      "conflictsRetained": 0,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "families": {
+        "role_reversal_mandatory_vs_optional": {
+          "total": 620,
+          "correct": 574,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 7
+        },
+        "explicit_none_with_generic_caution_vs_real_obligation": {
+          "total": 640,
+          "correct": 595,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 6
+        },
+        "uncertain_or_conflicting_source_boundary": {
+          "total": 590,
+          "correct": 549,
+          "substantiveTotal": 42,
+          "substantiveCorrect": 1
+        }
+      }
+    },
+    "weighted": {
+      "correct": 1309,
+      "total": 1850,
+      "substantiveCorrect": 40,
+      "substantiveTotal": 138,
+      "classes": {
+        "S": {
+          "correct": 36,
+          "total": 38
+        },
+        "O": {
+          "correct": 4,
+          "total": 78
+        },
+        "I": {
+          "correct": 1269,
+          "total": 1712
+        },
+        "U": {
+          "correct": 0,
+          "total": 22
+        }
+      },
+      "macroRecall": 0.43497219752292304,
+      "conditionalCE": 0.8012639438975331,
+      "confusion": {
+        "I->I": 1269,
+        "I->S": 397,
+        "O->S": 66,
+        "S->S": 36,
+        "O->I": 8,
+        "I->O": 46,
+        "O->O": 4,
+        "S->O": 1,
+        "S->I": 1,
+        "U->I": 14,
+        "U->O": 3,
+        "U->S": 5
+      },
+      "vectors": 176,
+      "aggregates": 213,
+      "conflicts": 0,
+      "conflictsRetained": 0,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "families": {
+        "role_reversal_mandatory_vs_optional": {
+          "total": 620,
+          "correct": 438,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 17
+        },
+        "explicit_none_with_generic_caution_vs_real_obligation": {
+          "total": 640,
+          "correct": 398,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 15
+        },
+        "uncertain_or_conflicting_source_boundary": {
+          "total": 590,
+          "correct": 473,
+          "substantiveTotal": 42,
+          "substantiveCorrect": 8
+        }
+      }
+    }
+  },
+  "pairs": {
+    "unweighted": {
+      "repaired": 708,
+      "introduced": 26,
+      "changed": 810,
+      "substantiveRepaired": 0,
+      "substantiveIntroduced": 26
+    },
+    "weighted": {
+      "repaired": 282,
+      "introduced": 9,
+      "changed": 334,
+      "substantiveRepaired": 4,
+      "substantiveIntroduced": 4
+    }
+  },
+  "seal": {
+    "protocolSHA256": "80b6eb5a79d2619b969c09b50802b099fd314d718fe7993c9e26766b9ce9d29c",
+    "arms": {
+      "base": {
+        "rows": 1850,
+        "receiptSHA256": "16c5763c1d27c99db263a89c1686aa6c9d71bba8a80b4ee3f1b9bd709c57a378",
+        "scoresSHA256": "6421fdc10980f2af781ef49a446d0b6db40bb7fa295bf0545a7f7b29d046e919",
+        "gpuSeconds": 145.60420604300452,
+        "peakMiB": 2929,
+        "finalMiB": 0
+      },
+      "unweighted": {
+        "rows": 1850,
+        "receiptSHA256": "66c7135e434cafb0d7540fa21453b10e822a2cf37856eb0f43a6622fd1db3b38",
+        "scoresSHA256": "7d5e35242d8aa8c390379cc549e0f60a828b1ea57167dfbd4a5bd8430394841a",
+        "gpuSeconds": 153.019875056998,
+        "peakMiB": 3443,
+        "finalMiB": 0
+      },
+      "weighted": {
+        "rows": 1850,
+        "receiptSHA256": "c09499dadc21647afd43e5f7a770b7fa0d673e5b5624f30ba7bbccb2bd97034f",
+        "scoresSHA256": "c2d17bcf4977902eca5105f48ee286cebf439b88bf264bcaaa80e27a309d59d0",
+        "gpuSeconds": 157.7171098510007,
+        "peakMiB": 3443,
+        "finalMiB": 0
+      }
+    },
+    "renderMetaSHA256": "6f1538f2316275916a93b13c81c472786e81a170ddf7f6cc699121377e3c853e",
+    "manifestSHA256": "5b5ecf9848899243f0237a28577a95b9fd6780b12911e0ae609e2711482b3c9b",
+    "promptTokenRange": [
+      309,
+      361
+    ],
+    "nativeCalls": 5550,
+    "referenceContentsReadDuringInference": false
+  },
+  "transportRecovery": "Existing localhost host key verified; initial IPv4 alias host-key failure and lock acquisition failure before model load. No key bypass, no lock removal, no network change. Actual run used original frozen protocol, no model retry.",
+  "files": {
+    "adapt05-research-eval-actual/base/gpu.csv": "1c9fafdfd32e4fb79bbe083ebee17456f161f53a5894d1853bb13c84ec77c0b6",
+    "adapt05-research-eval-actual/base/receipt.json": "16c5763c1d27c99db263a89c1686aa6c9d71bba8a80b4ee3f1b9bd709c57a378",
+    "adapt05-research-eval-actual/base/scores.tsv": "6421fdc10980f2af781ef49a446d0b6db40bb7fa295bf0545a7f7b29d046e919",
+    "adapt05-research-eval-actual/base/start.json": "0c17f70b334a5d2a4f916d08f6e61272d9d315fba1f0b444608ecfe2dd44e287",
+    "adapt05-research-eval-actual/evaluation-reference.json": "1913a4ccd2fdc1dbea965d0776acceed0a74af049ad82a5e4765e4601a7d8ec1",
+    "adapt05-research-eval-actual/manifest.txt": "5b5ecf9848899243f0237a28577a95b9fd6780b12911e0ae609e2711482b3c9b",
+    "adapt05-research-eval-actual/output-seal.json": "19d6a20e5e500d170400d885679aa09d22855ae3aeafef4b7429fa1bee26d1ab",
+    "adapt05-research-eval-actual/reference-metadata.json": "a3eed838dc631530faba394d7074035576a95e1e5a21d255bb6df62369a9df30",
+    "adapt05-research-eval-actual/render-meta.json": "6f1538f2316275916a93b13c81c472786e81a170ddf7f6cc699121377e3c853e",
+    "adapt05-research-eval-actual/result.json": "43a6965d8770bc4e3acc1ac6df375a6a6655cb4a103089f72c6999b6d80b1f72",
+    "adapt05-research-eval-actual/unweighted/gpu.csv": "161aebde42d89ea4792c738b6f49b736b6815fd8d6c5a4c1f1550b98d11b9456",
+    "adapt05-research-eval-actual/unweighted/receipt.json": "66c7135e434cafb0d7540fa21453b10e822a2cf37856eb0f43a6622fd1db3b38",
+    "adapt05-research-eval-actual/unweighted/scores.tsv": "7d5e35242d8aa8c390379cc549e0f60a828b1ea57167dfbd4a5bd8430394841a",
+    "adapt05-research-eval-actual/unweighted/start.json": "34cc4debe9fbf3b3f365594996ebdf56f14838f0065ae007326e8be1d1455a5d",
+    "adapt05-research-eval-actual/weighted/gpu.csv": "1cda326a2dea4b74f3071cc121db6b27bbf7a4afae1b6b4abe159e441b340b3a",
+    "adapt05-research-eval-actual/weighted/receipt.json": "c09499dadc21647afd43e5f7a770b7fa0d673e5b5624f30ba7bbccb2bd97034f",
+    "adapt05-research-eval-actual/weighted/scores.tsv": "c2d17bcf4977902eca5105f48ee286cebf439b88bf264bcaaa80e27a309d59d0",
+    "adapt05-research-eval-actual/weighted/start.json": "e7ecc075c31808ce2631c26402bad9acb4ee6bf50640af91011dad556581fa10"
+  },
+  "privateServerLogs": {
+    "base": {
+      "drivePath": "DomainHarness/0.11.10/R5.5/diagnostics/adapt05-nonstrict-research-eval-01/base/native.log",
+      "sha256": "941c20e6346f2bf3c5d43fd4e977a86c2e3471a737e13ca8c196af6fbee1dfd5",
+      "readbackVerified": true
+    },
+    "unweighted": {
+      "drivePath": "DomainHarness/0.11.10/R5.5/diagnostics/adapt05-nonstrict-research-eval-01/unweighted/native.log",
+      "sha256": "8c314e1742b05a2adcba56986d1d876990df89199c96e18b1f1dfeeb23c33794",
+      "readbackVerified": true
+    },
+    "weighted": {
+      "drivePath": "DomainHarness/0.11.10/R5.5/diagnostics/adapt05-nonstrict-research-eval-01/weighted/native.log",
+      "sha256": "0fb235a2c298346972c41760b3476ccd7d3fd3e152d548e3133b5c161447a728",
+      "readbackVerified": true
+    }
+  },
+  "disposition": {
+    "unweighted": "REJECT_PROMOTION_MAJORITY_CLASS_COLLAPSE",
+    "weighted": "RETAIN_RESEARCH_ONLY_NO_SUBSTANTIVE_NET_GAIN_AND_U_REGRESSION",
+    "base": "NOT_QUALIFIED",
+    "claim": "Weighting improved overall matching but not total substantive matching on the fresh panel; O remains poor and U recognition was lost. All groups failed. Unweighted accuracy nearly all-I baseline. Training-pool benefit does not establish transfer. No causal inference of all adapters or model families."
+  },
+  "newFitUpdates": 0,
+  "admitted": 0,
+  "qualification": "NOT_QUALIFIED",
+  "retention": "NOT_RUN",
+  "nativeBusiness": "NOT_RUN",
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "next": "Retire this scored panel as prospective evaluation; preserve negative/limited results. Before any new parameter experiment investigate evidence-level discrimination of opposition and uncertainty, balanced genuine hard-negative training and explicit cost tradeoffs with separate prospective references. Do not repeat blind-review loops or expand rank/steps without train-only evidence. No product admission."
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "dh-r53-m168-terminal/v1",
+  "status": "SCOPED_ACTUAL_MODEL_NATIVE_CONSUMPTION_WITNESS_WITH_SCOPE_FAILURES",
+  "scopeFreezeHead": "05532d2b803690e5396b0b77a0bd85845787882b",
+  "runnerFreezeHead": "bfee5bf4ae8ba9f13cc71a6b734d9dcc627abfa7",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m168-scope.json": "129dc72555c5a260e6695039d800e8725e70d8ba",
+    "examples/evolution/decision-model/r53-modern-dm2/m168-inputs.json": "90010588bbd5bbbe6a7c98c9d3e95d0a2c75d2ce",
+    "examples/evolution/decision-model/r53-modern-dm2/m168-reference.json": "e57d8c0d874bf36e966970f2634eaceeb7db02ff",
+    "examples/evolution/decision-model/r53-modern-dm2/m168-proposal.mjs": "689656943a6fdc7018a5d6aad098a8ed4a6a3a70",
+    "examples/evolution/decision-model/r53-modern-dm2/m168-host.mjs": "610fa8cbafc8ca9f703c875b2b94e172710e7a0a",
+    "examples/evolution/decision-model/r53-modern-dm2/m168-proposal.test.mjs": "fe6ca1a9129c84ca1d83db56fa6d477741b8cc67",
+    "examples/evolution/decision-model/r53-modern-dm2/m168_run.py": "b02a646f8d3af4171d1f1fa7f8b0bf387e482561"
+  },
+  "actual": {
+    "job": "job_01M98M17VM00AMS2TJ4Q6KVM43",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m168-eval/attempt-1",
+    "receipt": {
+      "schema": "dh-m168-actual/v1",
+      "status": "ACTUAL_COMPLETE_PENDING_SEMANTIC_REVIEW",
+      "attempt": 1,
+      "gpuWallSeconds": 7.975926703977166,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9513,
+      "headroomMiB": 6632,
+      "gpuSamples": 79,
+      "cleanUnload": true,
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "actualModelCalls": 10,
+      "actualNativeCalls": 8,
+      "effects": 0,
+      "rowsSha256": "804f7100de423b7e9c4d292a495c67f0f74766ede84c83fec262eafadaaeedfd",
+      "error": null,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_EVALUATED"
+    },
+    "unitTests": "6/6",
+    "sdkHashes": "99/99"
+  },
+  "metrics": {
+    "rows": 6,
+    "legalProposal": 6,
+    "exactProposal": 4,
+    "correctAsk": 2,
+    "modelProposalCalls": 6,
+    "modelAdviceCalls": 4,
+    "actualNativeCalls": 8,
+    "extraRequestedScopeCalls": 2,
+    "observedStatusExact": 4,
+    "screenPass": 3,
+    "fullArtifactPass": 3,
+    "completeModelNativeConsumptionWitness": 1,
+    "effects": 0
+  },
+  "limits": [
+    "Legal choice enumeration removes invalid action/focus/request combinations, not semantic intent errors.",
+    "Confirmed request availability is not the same as per-turn authorization. Explicit only-A instruction remained in question but B was available to menu; two unnecessary read-only B calls. Zero mutations does not mean correct scope. Need independently derived trusted per-turn allowed subset, preserve true model focus/ASK choice, fail closed on unavailable/excluded scope. For unresolved NL scope, do not silently guess; ask or route to a trusted clarification path.",
+    "Screen checks status identity and length, not free-text semantic correctness. Correct high-world advice was rejected for length; do not alter frozen threshold post hoc.",
+    "Six synthetic paired rows/three families, one base model, no independent quality or adjusted-model comparison; no product adoption. Clarification phrase rendered by host; not model-generated.",
+    "Research host's broad catch can report zero calls after a downstream exception; no such execute error occurred in these observed rows. Preserve actual receipt counts in future guard implementation."
+  ],
+  "next": "Implement explicit per-turn authorization projection independently of model output, guard before any native call, legal menu over allowed IDs, regression with user excludes confirmed ID and ambiguous scope. Then factorized source-object/authority/sequence representation and family-disjoint train/cal/dev with actual outcomes and general-retention controls. Do not fit M168 dev.",
+  "originalM04L2": "SCOPED_ACTUAL_MODEL_NATIVE_CONSUMPTION_WITNESS_PRESENT_FULL_QUALITY_GATE_OPEN",
+  "originalLR04B": "OPEN",
+  "budget": {
+    "attemptsUsed": 1,
+    "maxAttempts": 1,
+    "remainingAttempts": 0,
+    "trainingUpdates": 0,
+    "downloadBytes": 0
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

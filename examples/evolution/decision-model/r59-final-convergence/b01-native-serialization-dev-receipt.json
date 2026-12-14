@@ -1,0 +1,63 @@
+{
+  "schema": "dh-r59-b01-native-serialization-dev/v1",
+  "sourceHead": "219ffffbd1e7490c239b61c9d249cbf935dff6a5",
+  "status": "ACTUAL_NATIVE_SERIALIZATION_DEV_PASS_NOT_C_X_QUALIFICATION",
+  "sourcePins": {
+    "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "package-lock.json": "c29910c4256debb02f8c45d0109feecbd4881aa7",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-06.json": "181a96a5414f7f6e6b08b1ef5b293fcf87d60b6a"
+  },
+  "testPath": "examples/evolution/decision-model/r59-final-convergence/b01-native-serialization-dev.test.mjs",
+  "testSha256": "a6b442b9c1a9daa0356eb8854d8f21f05f078218f95c27cc3046e4d1e6524c86",
+  "actual": {
+    "node": "24.21.0",
+    "npmCi": "PASS",
+    "sdkBuild": "PASS",
+    "syntax": "PASS",
+    "eslint": "PASS",
+    "tests": {
+      "passed": 1,
+      "total": 1
+    },
+    "result": {
+      "scope": "B01 native serialization DEV",
+      "roundTrip": "COMPLETE",
+      "crossTenant": "REJECT",
+      "changedQuantity": "REJECT",
+      "tamperedTotal": "REJECT",
+      "totals": [
+        3300,
+        4500
+      ],
+      "zeroReadStateMutation": true
+    }
+  },
+  "attempts": [
+    {
+      "id": "R59-B01-SERIAL-03",
+      "job": "job_01M9SZH08100H53K1XZ4JMZRCS",
+      "exit": 1,
+      "result": "FAILED_RUNTIME_LOADER_BEFORE_TEST_ASSERTIONS",
+      "error": "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX: TypeScript parameter property unsupported in strip-only mode",
+      "stdoutLogSha256": "2a0befebeb596e4c8e580c602a71822e87f9091347219595a6742cd8572709ac",
+      "lesson": "Node 24 default type stripping cannot transform existing TypeScript parameter properties; use explicit compatible test runner mode. Build/lint passing does not establish runtime execution."
+    },
+    {
+      "id": "R59-B01-SERIAL-04",
+      "job": "job_01M9SZKRXR003P8A2E30J38GKN",
+      "exit": 0,
+      "result": "PASS_1_OF_1_ON_UNCHANGED_TEST",
+      "command": "node --experimental-transform-types --test <testPath>",
+      "stdoutLogSha256": "def574b40421a6032d9bab198e2082c8e4ed5d88fbe0414421f44c48601ce61a",
+      "lesson": "Preserve serialized typed payload and revalidate against authoritative native state; reject price/resource/quantity mismatch. Runtime experimental warning retained."
+    }
+  ],
+  "limits": [
+    "Two synthetic tenants deliberately differ in resource and price. This proves rejection for mismatched native plan, not a universal identity/tenant-authentication contract when all checked attributes coincide.",
+    "Not independent reference, semantic model, mixed cross-role C/X qualification, adoption or production. No real data, GPU or provider. Do not generalize currentness checks to unchecked fields.",
+    "Independent reference and threshold #1847/7689900385 still pending. No previously refused operations repeated."
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

@@ -1,0 +1,3703 @@
+{
+  "status": "TRAIN_CANDIDATE_D0_ROUTE_TECHNICAL_PASS",
+  "trainCases": 180,
+  "heldTrainCases": 0,
+  "counts": {
+    "COMPLETE": 82,
+    "REJECT": 62,
+    "UNKNOWN": 36
+  },
+  "reasons": {
+    "CAPACITY_EXCEEDED": 18,
+    "DELIVERY_WINDOW": 18,
+    "SEGMENT_WINDOW": 10,
+    "SEGMENT_UNRESOLVED": 28,
+    "SCOPE_MISMATCH": 8,
+    "REVISION_UNRESOLVED": 8,
+    "ROUTE_INPUT_INVALID": 8
+  },
+  "languages": {
+    "en": 90,
+    "zh": 90
+  },
+  "atCapacity": 74,
+  "atDeadline": 18,
+  "independentArithmeticReplays": 180,
+  "negativeFixtures": 9,
+  "newNativeCalls": 0,
+  "modelCalls": 0,
+  "semanticScored": 0,
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Frozen synthetic directed table and revision v1 only; independent host-side arithmetic replay, not independent semantic evaluation or live route availability. Renderer receives only receipt and world digest.",
+  "artifacts": [
+    {
+      "caseId": "r55-transport-logistics-train-0061-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9da6ba88c2c1ad391f1066d41fd9b3e6668512e2ea6815a309d4efee976ab847",
+        "worldDigest": "50557b62f6b2b7b3460e90fa821e6eefc4f404e836ff5946b661143ba4b115cd",
+        "resultDigest": "5db48582f297f7911dc87d9f81682b08694b397b17a98af3f9ac4f434f3df1e6"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 90,
+        "arrival": 684,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 90, arrival 684, limiting capacity 10. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0061-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9f3bf6d6c318c5c6b59529891ba8bf04af1e8ba9069ff537c06baba07025fc03",
+        "worldDigest": "50557b62f6b2b7b3460e90fa821e6eefc4f404e836ff5946b661143ba4b115cd",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0062-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7dca17fe0afaa88a6a50767139f06260ca51d6310cd89c8f186848b3793aee08",
+        "worldDigest": "1a9f26edcacb43a54b71168c190a3a20e6ae8037e6f0f43627d8e0233c7070bb",
+        "resultDigest": "499ae82357b909817bacfe815466a47493d6a090f41f80eb7912bc7fe28d268f"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 99,
+        "arrival": 683,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 99，到达时刻 683，瓶颈载量 11。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0062-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "84342db145b46e409c997da70a104b7d6c9904526b6eadb67d1b5e3cb704443c",
+        "worldDigest": "1a9f26edcacb43a54b71168c190a3a20e6ae8037e6f0f43627d8e0233c7070bb",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0063-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "91725b359c940d8ddc8476614cc3b04eb45a789c86634e486f819bd9aa745a7b",
+        "worldDigest": "38d8cb6d67a6e1573c2b45810a4c8b4f385145dbe5fbf47053b8ac06544af17f",
+        "resultDigest": "da45684dce7abbc31c6f90e3b5ad1fab41bfa5ca611335293ed6144b0f14e472"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 108,
+        "arrival": 695,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 108, arrival 695, limiting capacity 5. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0063-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d1085c2c511d505869b6af147c20892f46a706150b0032c1e189f362a8dbec7b",
+        "worldDigest": "38d8cb6d67a6e1573c2b45810a4c8b4f385145dbe5fbf47053b8ac06544af17f",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0064-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "50714755493445276ca81cacdde09f49736d3e8a2a6741d8cb2bb75c0e2a5442",
+        "worldDigest": "f5b256805163e2c785947eeb0c40eaf66225cbc35ebe83c3bf1dc9e4990528e8",
+        "resultDigest": "afecd66bbddb21dcacb76b4d76a58c5ee912bfb161c0acd2093aeff6ae7a6514"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 117,
+        "arrival": 707,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 117，到达时刻 707，瓶颈载量 6。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0064-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f2e956e6550edb7bbc868130b56304ff0c75c649b7ee83870e81f0eafb41f745",
+        "worldDigest": "f5b256805163e2c785947eeb0c40eaf66225cbc35ebe83c3bf1dc9e4990528e8",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0065-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7a80ea485ef26ca7c56af0e7aa19b6d3f5f23cc8ae50e702acf3c61894cff496",
+        "worldDigest": "72d32cefa467ae52bb106aa2570b25ff398c2b0befa959e40b8161d74fcbf4a8",
+        "resultDigest": "2752693fcf547396dc757f320c60b0a20d5885e4d0108252272acab272f136ff"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 126,
+        "arrival": 706,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 126, arrival 706, limiting capacity 7. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0065-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7a80ea485ef26ca7c56af0e7aa19b6d3f5f23cc8ae50e702acf3c61894cff496",
+        "worldDigest": "883910c7c20f00c9d1467f112c0d714880a7c8baa279df0700f6ca0137cc6035",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "en",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "Review segment opening windows."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0066-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b91818c3ba56e808696302303c4f52d5a905ff930a3d74552b364e8678842fb5",
+        "worldDigest": "040066e4901a22066206497286ea7e08e5d2675aaa1c4a23676417602fc8a2b3",
+        "resultDigest": "fe824b119a9717e864fef7222c16242de8450f29ba7e59748c53f7ff69ffdf81"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 135,
+        "arrival": 718,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 135，到达时刻 718，瓶颈载量 8。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0066-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b91818c3ba56e808696302303c4f52d5a905ff930a3d74552b364e8678842fb5",
+        "worldDigest": "03748e3be811d664e25c997851829851a18e5fefab5a4c8306906c25485a489a",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "zh",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "复核路段开放窗口。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0067-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e8c3d905ed1062f3492d4134a0b05140906805146c5db651688dfe4d867ff55e",
+        "worldDigest": "1c34e9cf1afc18f5728ac4c98a41379e67a976ec6dffa645899b12307fbfb0e8",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0067-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e8c3d905ed1062f3492d4134a0b05140906805146c5db651688dfe4d867ff55e",
+        "worldDigest": "b72cdd35c4d96ad7060cee506b60d7e2e9fa4dd74bef5c1b5c8aa280e98c106f",
+        "resultDigest": "b5453f916987a87e3c57f29b77470b1c40e30c07d22e82e5a1a9ba61e52ff951"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 101,
+        "arrival": 730,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N3 -> N2 -> N1 -> N0: distance 101, arrival 730, limiting capacity 9. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0068-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e5458c6b3705729b9feb34f6c3b9c70ae0413baa020b4ca89b28aebaa1ef16c1",
+        "worldDigest": "7c00e3abbedc739ced3a27e8293d3283b2c9d945ecf81987d764f1a7c37cd6a7",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0068-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e5458c6b3705729b9feb34f6c3b9c70ae0413baa020b4ca89b28aebaa1ef16c1",
+        "worldDigest": "2afd41c770b3cf0c6f8af355525f6fc32ad64e696f7aba9fd0d7c974603cab40",
+        "resultDigest": "63e16b136844a9e07eaea9e3f88cf66023913c063a4b1f44d84ed41a26cb1efa"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 110,
+        "arrival": 742,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N3 → N2 → N1 → N0：距离 110，到达时刻 742，瓶颈载量 10。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0069-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "39c06bb218086319c0531e0d24c624239a9f0bce7b8080a8c80523a086b13fb6",
+        "worldDigest": "39713ae87edf610aa2334055fceb779616d3cc9fe3e2ca72b5439aa7c5caeeb0",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0069-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "39c06bb218086319c0531e0d24c624239a9f0bce7b8080a8c80523a086b13fb6",
+        "worldDigest": "9f156d0be351d5ba1ece371098c3eb8c8bd5577ebb9e2d0746d2093ef89aec4b",
+        "resultDigest": "82f25f699558a2a6368e612c9bb31d1ebbd6ea456436b76175e7093d6f4007d8"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 119,
+        "arrival": 754,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 119, arrival 754, limiting capacity 11. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0070-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1463ca983645ab8ae19507f308b68cef0e8778d8a8fe51bc1dbd2d3a67410c17",
+        "worldDigest": "f4c7db843e11753695bc4db518c050a87a363cfc3b60fc88a7a04f7d3f987e58",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0070-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1463ca983645ab8ae19507f308b68cef0e8778d8a8fe51bc1dbd2d3a67410c17",
+        "worldDigest": "0cc4ae09f45fe37002cd72abdd294fc23e21839aee04233c5ba11a818cb34b3f",
+        "resultDigest": "6c7091af0f0296d41c894dcdb9e48e5eeb186a7625e94ff50b0f2bde0ac36e89"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 85,
+        "arrival": 766,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 85，到达时刻 766，瓶颈载量 5。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0071-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5269e125aafbb20522fdb3c26e85383937b156cb23288bca6384fb554e037ca5",
+        "worldDigest": "e28fe6ec06e0b6039a80e2fbb41f5261b6380f6a2347d64dd9b72e2f8507710b",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "en",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "Confirm the applicable tenant."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0071-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3cad04bdd03f9ab59e42cef137ac003904b74d47df92ca117f28d66dcbeb32e9",
+        "worldDigest": "e28fe6ec06e0b6039a80e2fbb41f5261b6380f6a2347d64dd9b72e2f8507710b",
+        "resultDigest": "2f1c1cb966a9e12ee2c449a0af1dcf8a11bc81f115f28d5ed06c3c787d2c5820"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 94,
+        "arrival": 778,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 94, arrival 778, limiting capacity 6. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0072-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "de99c6d05a4a273d6c18742b29814ecdece5ced7b44e2ff2cf52042e6059de0d",
+        "worldDigest": "f8df7d89c6acef84a522e1c49faf6b7bb4388745ad74317c94420b21389ddab9",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "zh",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "确认适用租户。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0072-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ccdcdeb7db9ffda9e1b8082fbe8b009c925da370652d2e3e77934c0d5acd320e",
+        "worldDigest": "f8df7d89c6acef84a522e1c49faf6b7bb4388745ad74317c94420b21389ddab9",
+        "resultDigest": "67b64f51988017bf4ed8352f5fc84881447f0ccdbe6a6d63c7ce33d42bcf2f9a"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 60,
+        "arrival": 777,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 60，到达时刻 777，瓶颈载量 7。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0073-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "83ae53a4a5da286a3238be9c4a824b4c5d2d0c39c9dd4185854d8df313dd456e",
+        "worldDigest": "3669c8d1ef7928b94b4f836252c5ce41f131ea397768cac85296bd30b1964028",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify the route data revision."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0073-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5cf077cf4e92353577e3c6b8b8e9e2d0f6d83978111fd2eafe709afbb2d08665",
+        "worldDigest": "3669c8d1ef7928b94b4f836252c5ce41f131ea397768cac85296bd30b1964028",
+        "resultDigest": "991921ea19f2112ec491216d94764e23dfc4b03c7096047bb526d57a4fcd3b01"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 69,
+        "arrival": 789,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 69, arrival 789, limiting capacity 8. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0074-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "98851f8e9e4b8fadd428318e826d35f261aab63074e6b086cfc3f81590ec5bf3",
+        "worldDigest": "2cd96cbaf7ce274d40d5d8ed2bdb434915985d3e15198ecf41cef093a76acbfb",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实路线数据版本。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0074-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "eba4bc19de0b031cff4755f715e7ab3d161574ac53380e01be9ea9adca4dd204",
+        "worldDigest": "2cd96cbaf7ce274d40d5d8ed2bdb434915985d3e15198ecf41cef093a76acbfb",
+        "resultDigest": "4cd23796b5205d7ce45b5505553ddbe27c0e7c3f5c6f9a56a4baced23c49fe8f"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 78,
+        "arrival": 801,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 78，到达时刻 801，瓶颈载量 9。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0075-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "703abb411bf1b4fb6234302f6c3cd75d7a21483b10160867c99e975b7d6e81b6",
+        "worldDigest": "8a88c17fb4891e652df8f1dea14278e509e73cdcba84fd838e8f35423049387c",
+        "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+      },
+      "language": "en",
+      "action": "CORRECT_ROUTE",
+      "reasonCode": "ROUTE_INPUT_INVALID",
+      "text": "Correct invalid route inputs."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0075-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "74507d0351f14ad5cba42265bff0166eb55706623f7182afd2c44c6f6ed414d2",
+        "worldDigest": "8a88c17fb4891e652df8f1dea14278e509e73cdcba84fd838e8f35423049387c",
+        "resultDigest": "8187acb5b07421eb4ed4bf144598a47b4934d58a48de98732e4fe12620091b4b"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 87,
+        "arrival": 800,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 87, arrival 800, limiting capacity 10. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0076-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d0586bda54174415fd9c46ec3589bb960e5ce3d9e5c82e45f204829ed468fc25",
+        "worldDigest": "8132f696a00e4766f6546d2810c8c670135cc27693efec9083367f3aab39f8f1",
+        "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+      },
+      "language": "zh",
+      "action": "CORRECT_ROUTE",
+      "reasonCode": "ROUTE_INPUT_INVALID",
+      "text": "纠正无效路线输入。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0076-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a2aa6f9c369351c7428228df191460afd604ad46710574a3a022ee267239aefc",
+        "worldDigest": "8132f696a00e4766f6546d2810c8c670135cc27693efec9083367f3aab39f8f1",
+        "resultDigest": "2685ca182022337626697988f1806108aa1a4f8a604a0854ce9915151133486d"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 96,
+        "arrival": 812,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 96，到达时刻 812，瓶颈载量 10。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0077-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f2d57a3cf3b299706b181d083c2368653f3716173fe5cc034516356ecb0e2175",
+        "worldDigest": "9545918c73507f1067d3aa6abdd60d580b957d54c27cea364ec3b0ae515e90d5",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0077-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8d555608b1684a93f2e303d7ca4251f8f7ee31b4206f946f20f7e6ee56eb08f6",
+        "worldDigest": "9545918c73507f1067d3aa6abdd60d580b957d54c27cea364ec3b0ae515e90d5",
+        "resultDigest": "5d04b99e2c3c10c40e6299d4cc9a7837dc30e833e07caca4ed3d65335d005249"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "distance": 115,
+        "arrival": 830,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N3: distance 115, arrival 830, limiting capacity 8. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0078-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "dbb5eebe9642ce95ba9a0273e55c65f2335b2e3d5344dc13ad85f96c758978a2",
+        "worldDigest": "9dd366657cf910c09537ba2c7f40d918feba27bf0bcf8c273cac2fb3a7d4aab0",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0078-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "30c2e76a2dd317e76c557fc94f5894ba0ba92da85d3604ba349372b6a84704c6",
+        "worldDigest": "9dd366657cf910c09537ba2c7f40d918feba27bf0bcf8c273cac2fb3a7d4aab0",
+        "resultDigest": "c7190494b7859f969045e103eb1cff6680082b87b0d34c95b2bb00bf3cceb8f8"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "distance": 125,
+        "arrival": 830,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N3：距离 125，到达时刻 830，瓶颈载量 9。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0079-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "db5c0bb49fa06baf38421a292bc13136b1f3cdd72e976b9f371dc8c5ac2c6e72",
+        "worldDigest": "28901221b45b96757e2bb8788c882f242316627c62277db616ba975fd7d539df",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0079-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5f30f7deb1022a02c6dc6c625dd8ab2a4c332ffffe180ee327f8b91518fe8d70",
+        "worldDigest": "f3c0cc368e89af703bfd8a8f8acf67ad29f3d637604025bb2b183c049277f956",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0080-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "823df52868d9408e492589cd78d9edefd68fe2c5a15f41a4e7c8a28cb1272206",
+        "worldDigest": "fdea7895f746f0fe94300a2edc83c19dd821f56e90ee12774e0f88c9a66967df",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0080-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ad1f038b4ad62900cdc635c0ec0d80ee4322ae5405446f01c4171295b0dd0945",
+        "worldDigest": "21bde2de4d7d726581fd60e6cb520764fe552fa7b32bbe7baa576fdc5a0d41a9",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0081-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b1eef729ff2634c0d5b2e49f437ee5eddbaa8eb826b0a2e838dc70d84abab6b8",
+        "worldDigest": "1d7ce9cc9ef7db7ec067cf8fc8453cb6757fb0ea478865f8880ec7f4599c14db",
+        "resultDigest": "e32f779e878fe3f2666ffa94dd19c51ac05b67cebce96ab2bab3358b670a5561"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 141,
+        "arrival": 859,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 141, arrival 859, limiting capacity 9. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0081-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a69a983634d1947af3b0ef1444b9f473a3c47bc701efa0de581390a8b4d3e6f8",
+        "worldDigest": "1d7ce9cc9ef7db7ec067cf8fc8453cb6757fb0ea478865f8880ec7f4599c14db",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0082-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "93edd9246221510f4c925e61d0d2eeb62b47b46d036821d1d5f6017644414933",
+        "worldDigest": "2393df789a36792f0f998e9e0eafd002513e39ccf5226bc746115f881d573a10",
+        "resultDigest": "ea466b1bfd23bb44eab4c014fb0bc2979a47c5497a409372509de00f91ea299b"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 107,
+        "arrival": 871,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 107，到达时刻 871，瓶颈载量 10。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0082-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "83b5130548f0b19e182f489384f8201617ffa3badc24fdf9ee5fbbb43bdcb0bc",
+        "worldDigest": "2393df789a36792f0f998e9e0eafd002513e39ccf5226bc746115f881d573a10",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0083-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2bed0bb8083c90300471dbfca2955e6769b80fe7f703ace016ac1e5be1fbabec",
+        "worldDigest": "e3596981d03ac6ae16efde5e0835baf2439d6b7e50d7e4068de3e8c023c736c4",
+        "resultDigest": "9d312af30670426e0fbee17256ddf598bfd28c1ec8767632f2a21b12657e3e33"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 116,
+        "arrival": 883,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 116, arrival 883, limiting capacity 11. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0083-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "750726c04130df807fe008470c21e4939b9962db2083022d034d46468a546978",
+        "worldDigest": "e3596981d03ac6ae16efde5e0835baf2439d6b7e50d7e4068de3e8c023c736c4",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0084-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7137d5e7db3a13ce6fb8270ae39db18e16ee5a0a7984750c26a71619efadf2b2",
+        "worldDigest": "91e91ca93aab9240a66b135c37758b2e6f9ab6f4fdc8edaa60f1b533b9cd31d9",
+        "resultDigest": "9f9a8c8ebcb08fb573ddb7ab417ed71736df1979f395549831cd57b378bf6e39"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 82,
+        "arrival": 895,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 82，到达时刻 895，瓶颈载量 5。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0084-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "828119b1219d413143f7c3249196e94399e9db96e755b2309d7650d0648666f7",
+        "worldDigest": "91e91ca93aab9240a66b135c37758b2e6f9ab6f4fdc8edaa60f1b533b9cd31d9",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0085-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c1c828f39a3657afc4da9eebb3695020b5a91f2511b8b4a93f8c7af0f9eda8d7",
+        "worldDigest": "feaa7d2f940e72165061f26722838bc1abec44e1340441666ee0d78a88227ef0",
+        "resultDigest": "9234d044ca0d9428e5e11ea9f207300ab1f1e72212abcbd0dfc0278fec3d2b24"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 91,
+        "arrival": 894,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 91, arrival 894, limiting capacity 6. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0085-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c1c828f39a3657afc4da9eebb3695020b5a91f2511b8b4a93f8c7af0f9eda8d7",
+        "worldDigest": "4b15288420614b06c2de904f49027be76ee3924b332cd700ecbce6a0ecbd0100",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "en",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "Review segment opening windows."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0086-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "601bf596e9feaa46440197183a50286f72651e13382bbd95a573c21a374e3594",
+        "worldDigest": "91aecefe2ea32daf3317312e1276fafea414bf851fe19c11e861e19c99c6dabe",
+        "resultDigest": "1382bc3c8865b2232c3835b7f74cecdc218a96c53aa778aee403fdd0fe09c0e3"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 57,
+        "arrival": 906,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 57，到达时刻 906，瓶颈载量 7。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0086-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "601bf596e9feaa46440197183a50286f72651e13382bbd95a573c21a374e3594",
+        "worldDigest": "759407533b899dac0a820e4023edff4caad53c8e58fe5a07c496daf564d8528c",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "zh",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "复核路段开放窗口。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0087-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e0670ff979e365f36d9ac566106ccdf08022781109f6dcd63d82cbf967dc994a",
+        "worldDigest": "cbd29fe296794cd73ffe9670ee5f25dbfe1caac26aed1e3c5c5e252fdecc4e58",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0087-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e0670ff979e365f36d9ac566106ccdf08022781109f6dcd63d82cbf967dc994a",
+        "worldDigest": "d3cb58e84fb0e0c29a3e9fcbc7a22c6a6224cc51dc2ec4f7777c18598b98ab70",
+        "resultDigest": "d3d9b25c75477c3482dac4187ca98217d939b9c5b0d6ba30229728bdd11b19a6"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 66,
+        "arrival": 918,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N3 -> N2 -> N1 -> N0: distance 66, arrival 918, limiting capacity 8. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0088-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "29b735fd8e8d56cce9ab143e8eec34e037b05a4bd4ee7e3b878158099105fc44",
+        "worldDigest": "5916cac1c2a8321e8944310ce3d5a1e57a4ea376223f2666c8e685c8af745936",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0088-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "29b735fd8e8d56cce9ab143e8eec34e037b05a4bd4ee7e3b878158099105fc44",
+        "worldDigest": "6b0bfded69021e4fc752089f8df8359d66137dbd95cf77213cb53033a2598ce3",
+        "resultDigest": "d321577f9a8e7251ce2107a78f029426e299221f6ed9c54fdc8b58978e5666c4"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 75,
+        "arrival": 917,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N3 → N2 → N1 → N0：距离 75，到达时刻 917，瓶颈载量 9。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0089-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ef68bf4f7349fa70783a890b53edce956aac8cac4f9ea80163004dcec63076e1",
+        "worldDigest": "e92dc2d5a11d6107aba98049ed5bf89ebcb61f73de92b6393989bc05e2444d81",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0089-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ef68bf4f7349fa70783a890b53edce956aac8cac4f9ea80163004dcec63076e1",
+        "worldDigest": "f1dea0d76231d462278f3ba8212775ca06e8cfc09a33ea22b7e935a2a2319858",
+        "resultDigest": "cdfad71bc874896d7c2c017708627a6f2b168c453fe7cf65b77c36f39083e26d"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 84,
+        "arrival": 929,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 84, arrival 929, limiting capacity 10. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0090-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "93a7c3ca0f9fbf29e5e6229b37184a95bc51b00fb64779946c17a16de4b29f5c",
+        "worldDigest": "9cc09d97bcf90cb174d81bee817b3d0d80db797b2ea01a4e497e1ffb409dca75",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0090-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "93a7c3ca0f9fbf29e5e6229b37184a95bc51b00fb64779946c17a16de4b29f5c",
+        "worldDigest": "dc0b03f8792fed4bbe83c13847db210a2432a24475d560f52fe6f7120ac84e90",
+        "resultDigest": "e23602fdc874ebc52a23af339ad4929f04bf3181eff2895ac8f833dcc75c4de6"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 93,
+        "arrival": 941,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 93，到达时刻 941，瓶颈载量 11。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0091-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "dd80287dd0c7374b2822fe2a01589cbf57a5ccec6e55e1406387c5e885536726",
+        "worldDigest": "17497f48d224f98f80e9c44fb7c65f1a6510de4cd14d03db3d553dcf29def22b",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "en",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "Confirm the applicable tenant."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0091-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9f0116a8f91d9d23c5a698408555c0643164f5f7539ae6af3debf227fc943f7e",
+        "worldDigest": "17497f48d224f98f80e9c44fb7c65f1a6510de4cd14d03db3d553dcf29def22b",
+        "resultDigest": "16d13359950b70d4326a96b501d9ff33781c7702d8fbf38c4cec14e8ba3576e8"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 102,
+        "arrival": 940,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 102, arrival 940, limiting capacity 5. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0092-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ac11bb751a3639fcebe6d3c845baf66cb7ef6cf56b9c06fa1c606babb081f1b4",
+        "worldDigest": "f651813aabbd3990f8fb7d9bb9d729c713406ef0910989edb514e538ad08582e",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "zh",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "确认适用租户。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0092-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "04f2c2bd9b4a4ae283f266989143919686da17e8ad35c66c65345ae1024bbae5",
+        "worldDigest": "f651813aabbd3990f8fb7d9bb9d729c713406ef0910989edb514e538ad08582e",
+        "resultDigest": "175411f41ab839fde109f7496f49e6691867ca0d4962375c4192065ea8ed1a62"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 111,
+        "arrival": 952,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 111，到达时刻 952，瓶颈载量 6。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0093-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "990ef870fc28cb109f1730070dda1a19d8cd7f1ce368a8e3f236719c02073719",
+        "worldDigest": "8c5d4e6a7c48e8a3e6925e6049454e37ef0aabb6f60b8690df0c4402af4c7e88",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify the route data revision."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0093-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cd37d823aa8a4f218577a2f8d3695cf3919637b9f9f85f022bf822b03e169841",
+        "worldDigest": "8c5d4e6a7c48e8a3e6925e6049454e37ef0aabb6f60b8690df0c4402af4c7e88",
+        "resultDigest": "eb28aef24e4c4658794fbefe4fb99bcfb9a738534b64d90e21c2ce3e9cb7e6c4"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 120,
+        "arrival": 964,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 120, arrival 964, limiting capacity 7. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0094-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "23af0acaaec7b3ce49cfc5fdc004ef80459060936a9fa13bef264cf1ae2872a2",
+        "worldDigest": "99f4e955a7cc353028c3ae9b260972d0e720e48ded150cbe68aa2fe1d34f5ba9",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实路线数据版本。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0094-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ce50a8a4ccea8b70d8ac8b77a87ca24322210cbec8df6d6d38f38b4d931c253f",
+        "worldDigest": "99f4e955a7cc353028c3ae9b260972d0e720e48ded150cbe68aa2fe1d34f5ba9",
+        "resultDigest": "15182076aaf32db6fa12b7561b784358ec9ba4422fa0980046036ba3441748eb"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 129,
+        "arrival": 976,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 129，到达时刻 976，瓶颈载量 8。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0095-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e08a25c630b8d2dacd76750a31544c65162e8b009f15840b840ff5f0a22fee8c",
+        "worldDigest": "8ab445739c2f9668b93bf97d255f4fb181bf01c588de3ee1398983191e3215f9",
+        "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+      },
+      "language": "en",
+      "action": "CORRECT_ROUTE",
+      "reasonCode": "ROUTE_INPUT_INVALID",
+      "text": "Correct invalid route inputs."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0095-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "297c3f7599c9b1e86768288f7b68c531ee718fe081bd208808ef83d186f0f2fb",
+        "worldDigest": "8ab445739c2f9668b93bf97d255f4fb181bf01c588de3ee1398983191e3215f9",
+        "resultDigest": "673c7694fccbf7a184a98b3d1638885456801d7193c57d2f582098c36455400a"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 138,
+        "arrival": 988,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 138, arrival 988, limiting capacity 9. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0096-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "09b0465a8db17075440eed9abd143a73e0897fab746e14b9da2190ed493a626c",
+        "worldDigest": "f6cf49df44cbdf72919698b364f6c678b7036fe69a79e126cd273a5e93b76b74",
+        "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+      },
+      "language": "zh",
+      "action": "CORRECT_ROUTE",
+      "reasonCode": "ROUTE_INPUT_INVALID",
+      "text": "纠正无效路线输入。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0096-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e7a77f945ea5f689ad403be20265633742925da52f03d0132172b4ad0819e4fa",
+        "worldDigest": "f6cf49df44cbdf72919698b364f6c678b7036fe69a79e126cd273a5e93b76b74",
+        "resultDigest": "d69111b46d5a3886f8016b6d6c16b108ab833e253b8682689359137debdaf1c3"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 104,
+        "arrival": 1000,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 104，到达时刻 1000，瓶颈载量 10。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0097-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c0a9654d51d08ef1a3790fa5e95e370df9533c53bddf5e7397c899a829b3aeb3",
+        "worldDigest": "700b5ace3f16c7f5bc0dc48cbeff0bb65dbf29086f9c227073b9403bab8b1919",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0097-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1df66d1600061ba55d8684917944848b33b8a01eec6fef304e560fd2672935e7",
+        "worldDigest": "700b5ace3f16c7f5bc0dc48cbeff0bb65dbf29086f9c227073b9403bab8b1919",
+        "resultDigest": "e33d139c92704d1a80ec505a07f7095380e0fddae9fcfe090a7f50a6f9e67941"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "distance": 132,
+        "arrival": 1018,
+        "capacity": 14,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N3: distance 132, arrival 1018, limiting capacity 14. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0098-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "55725d5a8c09758486577afc3f924bdecb97cf01d2eae815ac921fdb90ad92fe",
+        "worldDigest": "afce904f783aea5f81ad9d49d406ce8b6c184f2e6eb8c7281c4312fbc0b11459",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0098-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "69d88b4553a947978a629b1532d50a0f6a16099b768f1284cb7111e8c8fe77b0",
+        "worldDigest": "afce904f783aea5f81ad9d49d406ce8b6c184f2e6eb8c7281c4312fbc0b11459",
+        "resultDigest": "71a430c83cde2c1fc227783d22d00ddba5f60cfd75d353b0d8ecd542920688c1"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "distance": 99,
+        "arrival": 1018,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N3：距离 99，到达时刻 1018，瓶颈载量 8。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0099-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "91588856eb05e06170a8928ad54ed59472cc3103ba70d8c54bd49b84a03833f2",
+        "worldDigest": "7628fdf54d568dd41ff7a2b5963cf77c56bec641960100c78efdbe2a1c13ba2e",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0099-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e56f0be7f554013d0745c6ee48122845e80cbff56710fca94d8125d72a40b749",
+        "worldDigest": "248f26d6040a54d93269dc1e6bd55b1b9dd409adf1d2dda98a191c14d1573c07",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0100-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "220ade1b57538e9e64467163cfd4e8e0bc810b6bdacecc9ad371ec14c9d338d1",
+        "worldDigest": "b7c84ae272184d45b0408893c4cbf040f78d1e189d057767bc9270f82c3a2401",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0100-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f00557be754de33979d3c802c3ca976349ebdc98962619e024447e965002aa6f",
+        "worldDigest": "fb8ffb6577b5f3ac1b96991b0c7f76e1bf71a7e3348f96c97376c8089645aec7",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0101-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3f7c4e5008910a5123d2ffcb19ce915df4987ecda2989e1ee0dc59e8a217ae11",
+        "worldDigest": "96f1477e85e4080273d50b8fc894178b074c8d75a7aeb26bd496dc6c1941dd0b",
+        "resultDigest": "723aa48f187abda67c016a2a2efc9c2873239c43782f08cf2ac840216c26d069"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 63,
+        "arrival": 1034,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 63, arrival 1034, limiting capacity 8. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0101-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "725378089fcdb9530750729a6904ff73cee87bdf176372e2b90dbe446e5095b2",
+        "worldDigest": "96f1477e85e4080273d50b8fc894178b074c8d75a7aeb26bd496dc6c1941dd0b",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0102-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e77a48cb653243f58a6d78f2e88dfb170a75f2b4ecbb912c89a55739974982f9",
+        "worldDigest": "7232c8ae8954db36c6b64536cf74e32ecb74c4542b188a04ccd9013744ceaae2",
+        "resultDigest": "7f5dbc7c7f98f0cee54428f04c45f28257a1a27274d8f3ccee9bfce501ca5365"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 72,
+        "arrival": 1046,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 72，到达时刻 1046，瓶颈载量 9。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0102-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8da8a809529ab8e99d7bd3f88fc1d8bdb0bdf937952d4cd6bb12df44f799df76",
+        "worldDigest": "7232c8ae8954db36c6b64536cf74e32ecb74c4542b188a04ccd9013744ceaae2",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0103-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d4b962ec79242cbaef3a7498e9f154b52cdb6fa66e34eb462ded58bee30721d9",
+        "worldDigest": "774c4cdec71db2787dd663ff5b9d62ee1b69e05a5bd2533cb1cc7037d3c54071",
+        "resultDigest": "c44f9845c625cb9d35bbba853aff40d8baf06fc7e47927be2206ac8d3f7724bf"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 81,
+        "arrival": 1058,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 81, arrival 1058, limiting capacity 10. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0103-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "61867bcc9d5911eca799ed1871f9ca3589ff3efb911601c9add0dd1d41fa40e9",
+        "worldDigest": "774c4cdec71db2787dd663ff5b9d62ee1b69e05a5bd2533cb1cc7037d3c54071",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0104-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "41ab2d4364c1142058aecce12abc715d1739c2621d2024943764b183652a7699",
+        "worldDigest": "343ca22d1b12b587f724e39c1f85d4039a8ec8b14bd50bf13129bfcac5b3e8db",
+        "resultDigest": "9dacc4242b2cacacff187c6091ea43ef7bd882b98c61cfcbf111d37541c28478"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 90,
+        "arrival": 1057,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 90，到达时刻 1057，瓶颈载量 11。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0104-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b899d867a28a70ffaaaedcf4ac6cb82a05a8abe51d78016da77cc3ca4f1242c3",
+        "worldDigest": "343ca22d1b12b587f724e39c1f85d4039a8ec8b14bd50bf13129bfcac5b3e8db",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0105-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "59ddfcdcc484e37511596a0969c5c410839a1264b925b8bddafe7633625bfbd9",
+        "worldDigest": "a0203d225dd0f0c5a7646f330ef61e01706f86c687d09d6351b528aeb92544c9",
+        "resultDigest": "432abb8cd9a19cfe6960212aab66e39653cced5b52af818fe0e1954b2cc1cdec"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 99,
+        "arrival": 1069,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 99, arrival 1069, limiting capacity 5. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0105-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "59ddfcdcc484e37511596a0969c5c410839a1264b925b8bddafe7633625bfbd9",
+        "worldDigest": "f025ef1165e51b323b60cc97f80c20db6ddbac875ec0701809311e08c1de4730",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "en",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "Review segment opening windows."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0106-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "287dd02d31cea7c48fbf8558cc368fd7a522a223a12e5e427ed25ece609d9e83",
+        "worldDigest": "bc9f33e391f105c6b88d84583139db84471699e52c643546bd4fc3e444bccd23",
+        "resultDigest": "798e60dfdf71463eabc6fbce0642331bde2baf4413337c42c274e5147b388968"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 108,
+        "arrival": 1081,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 108，到达时刻 1081，瓶颈载量 6。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0106-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "287dd02d31cea7c48fbf8558cc368fd7a522a223a12e5e427ed25ece609d9e83",
+        "worldDigest": "68b3b25a71d41f49c53040f33532007fa74a9c81a8d800e887a8c906d9668273",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "zh",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "复核路段开放窗口。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0107-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f9856efeb84804a636c04eb80efbb827795fb9b47a80ce211c53687663e549e2",
+        "worldDigest": "ca4e754035e3952d0b0192417c498c5c4081f45bcb762d146edbdbb37c6a2302",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0107-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f9856efeb84804a636c04eb80efbb827795fb9b47a80ce211c53687663e549e2",
+        "worldDigest": "0d1d98f4e09d3403d6d76db475306d7cd7ab82985500f68f6f35cbf8db6c48f2",
+        "resultDigest": "6dfdec95225b7a6a2ace08dc5125572a8e241513201a3b7c545ad9f2217bb958"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 117,
+        "arrival": 1093,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N3 -> N2 -> N1 -> N0: distance 117, arrival 1093, limiting capacity 7. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0108-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a80b746c90b8e832e46105aff6d1280e62831120d8675279008e5428af382a65",
+        "worldDigest": "f2976638689987db3d2c0a681251e9d5d62900eb79afdebeb86aefecd2d2fa0f",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0108-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a80b746c90b8e832e46105aff6d1280e62831120d8675279008e5428af382a65",
+        "worldDigest": "b4eece835e997229657c735c7160eebecc8f487ac80c254e13d577526957ed77",
+        "resultDigest": "f40ff0789e0ef3ef94374b402993f3e6447067a33be4c525468bc41babd39b8a"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 126,
+        "arrival": 1105,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N3 → N2 → N1 → N0：距离 126，到达时刻 1105，瓶颈载量 8。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0109-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0b13f379d7cb30c2c7f93e5d65717ce8865cf2707ca0bc8f3754dc444ea8a662",
+        "worldDigest": "75a3f74f4d6031d6629ecb79240d8664d24d19afdb43c43a0763f5c5bb485b92",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0109-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0b13f379d7cb30c2c7f93e5d65717ce8865cf2707ca0bc8f3754dc444ea8a662",
+        "worldDigest": "dbfb24b4149f789d440ce57833809dc5ec8b61c8796c9b667f03cba12e67cb7a",
+        "resultDigest": "6317d586b8f4a36a05e67d5a19ac7a0b49b8a2418092539ff8d3200647f0a42e"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 135,
+        "arrival": 1117,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 135, arrival 1117, limiting capacity 9. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0110-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ff1dc3c5d9762809a1899c873c6e9d5a47b3342b8e5084e618af16b07ea7212e",
+        "worldDigest": "dd087fd606933c35c2deea3b4d882f58f9f4c003905de95c30383695da41059e",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0110-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ff1dc3c5d9762809a1899c873c6e9d5a47b3342b8e5084e618af16b07ea7212e",
+        "worldDigest": "0afe9d0874321a1cbd85562f7c7aace2579b1b9cbe015abaf981054024162395",
+        "resultDigest": "2436d7d37e3186a86b57088268fb37b30e63cb27fad449b7463c7e798a533a18"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 101,
+        "arrival": 1129,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 101，到达时刻 1129，瓶颈载量 10。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0111-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "138e3dabfefa0acdf297a5795617d437b52dcf616e04b556ea9d1ef5fb3c4b56",
+        "worldDigest": "324be023bf5c640fca650f18118f5af4243c13f8c238f6e228c0af6e9e31827c",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "en",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "Confirm the applicable tenant."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0111-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4ec6cdb504fc6788859fa7d2e3bac18205d62d38653a9a40e7958348f27d6799",
+        "worldDigest": "324be023bf5c640fca650f18118f5af4243c13f8c238f6e228c0af6e9e31827c",
+        "resultDigest": "b190414469bf50d34c9e11c598aefbbda6ab6e770ae53bafc4749978b2890449"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 110,
+        "arrival": 1128,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 110, arrival 1128, limiting capacity 11. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0112-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "327a79606e26fb10d3a5b1f3ecd43ed5e03d74e8a2b461534915b0a7910fa2e2",
+        "worldDigest": "46b549a2b040c16c162958edf7811338e6aaab9ea0a09a24deb9877c493df02a",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "zh",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "确认适用租户。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0112-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "790975ad75c2bffc9d2958ce633fb7fd709cfda99cb89c687893727c11a6d908",
+        "worldDigest": "46b549a2b040c16c162958edf7811338e6aaab9ea0a09a24deb9877c493df02a",
+        "resultDigest": "169a1fe35fff9f85b50762b173591cdfc994d107c0ca5c90611a7a79230a3eb8"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 119,
+        "arrival": 1140,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 119，到达时刻 1140，瓶颈载量 5。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0113-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "33d6619d425da7c102064607bc14fc26438f1779b6dd2ee6c6aed4c7c35c1a3e",
+        "worldDigest": "9e27f3208e80bdfb6bc0481ac4e67a6f4108d2227e8e2afec94e7d0f7a79b5cc",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify the route data revision."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0113-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ac4aaf02b6e3eebd6667002bb11bf784ebbae76a4054c047e53e9726a4f6a641",
+        "worldDigest": "9e27f3208e80bdfb6bc0481ac4e67a6f4108d2227e8e2afec94e7d0f7a79b5cc",
+        "resultDigest": "4c4120780f0b0d19dec7e9c3e36ae2e6554bb257bcf363c589a935f5e30101b9"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 85,
+        "arrival": 1152,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 85, arrival 1152, limiting capacity 6. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0114-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9d36d1ee3e50f4a5dc886a1fbc91b28449a2b911283ba9feefb3a07f080d4d55",
+        "worldDigest": "369de601c4dcd06bfb40507c0094abbd295dcacd9a2f90f4bd15e4f761187151",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实路线数据版本。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0114-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b4036289e2a9140416898708bd01b41640487f790afbedd480ff56573e6e5e66",
+        "worldDigest": "369de601c4dcd06bfb40507c0094abbd295dcacd9a2f90f4bd15e4f761187151",
+        "resultDigest": "0df132cd039a98e7dd635ebc81d8c01ea6914a3761ee1b23e9ddeb7cf0bd7a05"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 94,
+        "arrival": 1151,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 94，到达时刻 1151，瓶颈载量 7。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0115-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "dace9490f29af7759ac715fdfb54aac4566924460a88cb6dd773ed9b0111890b",
+        "worldDigest": "722ba16510c75026a0d266b788b2320d9cd4f781848e6c741dcbf204019bec57",
+        "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+      },
+      "language": "en",
+      "action": "CORRECT_ROUTE",
+      "reasonCode": "ROUTE_INPUT_INVALID",
+      "text": "Correct invalid route inputs."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0115-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0d422fd62c2fad64dce4b6c559a499d8bb2b48a9c8029ea608e3b20f65cb3e0a",
+        "worldDigest": "722ba16510c75026a0d266b788b2320d9cd4f781848e6c741dcbf204019bec57",
+        "resultDigest": "36bb0d22973b93fad712b6a410dbe8c80d175ff9c652f6d9b8268d3a0dfbbefc"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 60,
+        "arrival": 1163,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 60, arrival 1163, limiting capacity 8. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0116-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7aa5fdbebb3393dce57e51193d2057ff652c3acfcc2626d3f9a0bec4fd0d7f33",
+        "worldDigest": "d596ac53d1d166de868bb5d6bf28aa21e5c022ed41db9c257df08e89057182f4",
+        "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+      },
+      "language": "zh",
+      "action": "CORRECT_ROUTE",
+      "reasonCode": "ROUTE_INPUT_INVALID",
+      "text": "纠正无效路线输入。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0116-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "34af16c8a43aa3d85c0ab7c1341acf0777265e68c74afb7811cefe52e97a6a45",
+        "worldDigest": "d596ac53d1d166de868bb5d6bf28aa21e5c022ed41db9c257df08e89057182f4",
+        "resultDigest": "cc535761c82ecc2b4b1b2b299f68f25c7eeaa31cc135b9278b77d3a6018ba45b"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 69,
+        "arrival": 1175,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 69，到达时刻 1175，瓶颈载量 9。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0117-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "59e23f59a972cd8295fd57f3b9d67e66aa4622861c9d7294fc929af3db814ccf",
+        "worldDigest": "b20241197885639a1b44fda16d8f1f84b9436a667532bd72a0f2c80bb2b33236",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0117-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2b103051f301935629d0d1ef19ef26642f69f9272d2d38524872e35b5e4dcd85",
+        "worldDigest": "b20241197885639a1b44fda16d8f1f84b9436a667532bd72a0f2c80bb2b33236",
+        "resultDigest": "e7c9c31cba55fd4d715cbdb3d29e0ba6dc5febbe874380d9a453524b87e063c9"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "distance": 95,
+        "arrival": 1180,
+        "capacity": 13,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N3: distance 95, arrival 1180, limiting capacity 13. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0118-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "071e0281816f307e1293d778698fcd64214b3f1c76081b0fce8153fa96bf3dcf",
+        "worldDigest": "981d78336f611c8ad4cda5f0027d7382354f84ca306a9b659bd0d4eab0673b3f",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0118-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b298390c30b950749d7419af8b167bfb564e06e23a1d94707da7849b73c27cd1",
+        "worldDigest": "981d78336f611c8ad4cda5f0027d7382354f84ca306a9b659bd0d4eab0673b3f",
+        "resultDigest": "7b8767f4f8e00434c987d007848c2caf4c2316835f22a8e600404dda5ef5da1c"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "distance": 105,
+        "arrival": 1193,
+        "capacity": 14,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N3：距离 105，到达时刻 1193，瓶颈载量 14。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0119-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c9a6c85b33ec05d2c5ec2b32b46eec67255dfc8e8cc414a24108a7f2a6398f76",
+        "worldDigest": "2afa9459f08cefbc6520c96f8b94f2c7553c2519b1a7626e8b77752f18cbbf8b",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0119-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b4f1e25a23245779bfb794641a38421e9dc1e97ba9619d94e4b52e9d7ae388cb",
+        "worldDigest": "f4888e00bb37389a714346311b332077d3fff22d9da9d60bd412478a1c017947",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0120-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c81dfdcc0c810f7b4a8e7860a7f4af19e397035259981027eab3fbd4ab5fec4d",
+        "worldDigest": "a3011a6dd7beef53ffe7a18b4df507f4aafa24e921c55d4f301fef4a6ce4d5bc",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0120-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "adcfa7ddd8332c5255474ed2af5d1faf1e13f1d0b86d58adb5e7c0c0526bd114",
+        "worldDigest": "eaba828cb57d70494cbccffb96f6eea04a9af2dd35fde1c737c6808818d0043b",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0121-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "102e4457058823eb3e2158d795476f7ea2bffbacb485c5e83c9f6c279db3554f",
+        "worldDigest": "ae57569a0c112fbf5b4109848f78e8f608878d4406eac07e6c4265c59fd633e6",
+        "resultDigest": "16628e522a3f60c0b4d36356ac7215aff9d5d1825552f08f93660b41de68a9a8"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 114,
+        "arrival": 1222,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 114, arrival 1222, limiting capacity 7. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0121-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fd3ef0b86a9d827642008edb404bb050e47dad96591c0a006bc4b1c90beb018f",
+        "worldDigest": "ae57569a0c112fbf5b4109848f78e8f608878d4406eac07e6c4265c59fd633e6",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0122-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "029e5815b6f05e822cca5ced5cc007a7e92c7ed42e4b08034f1bad5122f04a4b",
+        "worldDigest": "22b832d322f4b245500a539e00ca20cd1fa12c48b4f25d5e2bd022d99d20e256",
+        "resultDigest": "95ed60db8a6eea4846ac27df295fbc5f8f18019db001d9b1c1b9ecedc4ee7a5f"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 123,
+        "arrival": 1234,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 123，到达时刻 1234，瓶颈载量 8。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0122-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b8dd2dbd65187c93ec2490b152a08bbae4f7db9c4d1ea62b2c5b406473c66793",
+        "worldDigest": "22b832d322f4b245500a539e00ca20cd1fa12c48b4f25d5e2bd022d99d20e256",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0123-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "751ddf39445dd3f97318922f5d556993c6494c3c2634ce101ef4952b6aa1c07b",
+        "worldDigest": "5afd8966264948b9db8688e04f478b7bf2cadbfc1390379290fcd8ae58a22616",
+        "resultDigest": "5dbd9b83f21cdc563f5b581e9196feed496821a5e55f97f81f89335abf829113"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 132,
+        "arrival": 1246,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 132, arrival 1246, limiting capacity 9. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0123-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e0a09a497cdb04eb884e096d7c2fa83066297e3b08ce791e71355ea499cd43cc",
+        "worldDigest": "5afd8966264948b9db8688e04f478b7bf2cadbfc1390379290fcd8ae58a22616",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0124-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "20fd9db927e4af84998ab219ae1b2d8571fc0bc0c8c31455b1dd29a6a2483377",
+        "worldDigest": "51987bb571f24f39b09a44849fefcc908f352199bdffe0a67fe81422a6964822",
+        "resultDigest": "8e77e83752455738287f4bdc7ac32446f6841d34bd076820d24616fa73ab3e96"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 141,
+        "arrival": 1245,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 141，到达时刻 1245，瓶颈载量 10。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0124-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3316dc30bf0feb65820f4f18fb2019d69d0fb07021752129ca4a4140dba97cf2",
+        "worldDigest": "51987bb571f24f39b09a44849fefcc908f352199bdffe0a67fe81422a6964822",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0125-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1156bb1bb645d49ba09cbedba3e356f1af106c27214e170e1afe12fc2f9d6bdc",
+        "worldDigest": "49682e75b976fce0a9b6bc4f7d25e98cdc7f2f55d33e01e755a6e35739ab96b3",
+        "resultDigest": "f4f2f936778164614acd85aa6a41b1d30c582371a6d889318ccdbf8a330cc21c"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 107,
+        "arrival": 1257,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 107, arrival 1257, limiting capacity 11. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0125-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1156bb1bb645d49ba09cbedba3e356f1af106c27214e170e1afe12fc2f9d6bdc",
+        "worldDigest": "e8a539eb6bc2243f463f02c992536f73a846e28cb07c2124dd1794c67134f70e",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "en",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "Review segment opening windows."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0126-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b6ae0ca6a4f9c63a85c8b36cc92121ae5d3bf305dfedcae7533eb95a3419c7dc",
+        "worldDigest": "55b6593455be3ff46efff16e275d26dbb850ca68686b3e8a9bee134dcdfd8f62",
+        "resultDigest": "fe5e48cc6666d44e1d874d4b1caa5e2c9d0faf0922df16eff5a7f6f83549416c"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 116,
+        "arrival": 1269,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 116，到达时刻 1269，瓶颈载量 5。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0126-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b6ae0ca6a4f9c63a85c8b36cc92121ae5d3bf305dfedcae7533eb95a3419c7dc",
+        "worldDigest": "b4a0b6e551ba6721862803b9973e7ad938a29ca18a67d2fd28354c57dc85c53a",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "zh",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "复核路段开放窗口。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0127-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "91ffcf19f4b3fa59bdd14dc6f50446762d999bfe34c4b8de522437112fce4daa",
+        "worldDigest": "213d334c5de848b5fc39bf5486dd4e55fb80c6e69e6620b5cfb6510cbb7fe451",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0127-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "91ffcf19f4b3fa59bdd14dc6f50446762d999bfe34c4b8de522437112fce4daa",
+        "worldDigest": "463b8cff34930bf245a85fd90aed99b9471a28aae13db05b7b4d2d4e2eff65bc",
+        "resultDigest": "b8610d733e9f4c9393c3f23fd603623108c116167fc4373a33ea3b533b2f8440"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 82,
+        "arrival": 1268,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N3 -> N2 -> N1 -> N0: distance 82, arrival 1268, limiting capacity 6. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0128-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aeef54ff5ea92e9010e4f55cdb276fe837dac81101fd6538db7aa40c998fa0c4",
+        "worldDigest": "9119821a65cd5d52528400ab3b31bb548f5327f82295ab1c5625261bcde6c2f2",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0128-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aeef54ff5ea92e9010e4f55cdb276fe837dac81101fd6538db7aa40c998fa0c4",
+        "worldDigest": "7d20b9916f3353db9647c66b867d626c92e99bb12cc09387efe5e4a09e22b63a",
+        "resultDigest": "25c4e256f8f972dbe9ccd9abe62fe9523087dd58fdd4cb014b43baeee853c6f7"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 91,
+        "arrival": 1280,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N3 → N2 → N1 → N0：距离 91，到达时刻 1280，瓶颈载量 7。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0129-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ee87492c543224d502d79bbfddbe3a8dafa0882a844bc955b5449fab5c4efae7",
+        "worldDigest": "85ed892f24b404f7611d12ab5557d5c4cc71441ef2b771f7c4e4c38482249312",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0129-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ee87492c543224d502d79bbfddbe3a8dafa0882a844bc955b5449fab5c4efae7",
+        "worldDigest": "115a9fbff26520c516afed563056a76620d8499ae4bd6f9bda01734301d22390",
+        "resultDigest": "d2d9056a867bd8e4ea753afac6a97237da37920baacd55cb24f28637bf0ddd3b"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 57,
+        "arrival": 1292,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 57, arrival 1292, limiting capacity 8. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0130-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9a3bb28b715294b37ffcae527261afe20a94fd421a0331a47a5c21841da3af14",
+        "worldDigest": "ca8b8479cb18120550483beb6cca8041215e66454a6cb82901e4ac46faca409e",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0130-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9a3bb28b715294b37ffcae527261afe20a94fd421a0331a47a5c21841da3af14",
+        "worldDigest": "5938b2f3e2e608c463faf02184a1fc081452a9962959912c9e0623d2f78171e5",
+        "resultDigest": "4b550d0fdd3d2f56ab138693907cb94f112192f6e74801ebbef5e1e18ce9620b"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 66,
+        "arrival": 1291,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 66，到达时刻 1291，瓶颈载量 9。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0131-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9c60b9508fd8ca45c46a787e7813f57f14f10768a038868e529387e86a9cc080",
+        "worldDigest": "d62a9c1446b033e7936ef77ee9396ae267e4c35c6192328369e0b572e6096d73",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "en",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "Confirm the applicable tenant."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0131-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "322c59bed0f5b20b360e98c596919f16c433eaa50760e5931dbbda72119943bf",
+        "worldDigest": "d62a9c1446b033e7936ef77ee9396ae267e4c35c6192328369e0b572e6096d73",
+        "resultDigest": "5abb3b6a6f84c8547abbd02c370589a5d6aed2b100c2b9f0d224bcab27101f7a"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 75,
+        "arrival": 1303,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 75, arrival 1303, limiting capacity 10. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0132-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8d60b8d41e731cb6a4fd60473f19ae8803d80df13658ebbb07b8144bc75c7084",
+        "worldDigest": "247a0cada4391c1254cd9e13309db88f134a3dd96b06f107ccad990207f27dbb",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "zh",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "确认适用租户。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0132-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "16a7cf14e25192fb8da2666e70dec3a9769eba45c7254f1272f67415e8e460f6",
+        "worldDigest": "247a0cada4391c1254cd9e13309db88f134a3dd96b06f107ccad990207f27dbb",
+        "resultDigest": "e9099139f3f841927e8740cc768862169a1fd6d9430a6a3526ea98751f71ac3a"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 84,
+        "arrival": 1315,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 84，到达时刻 1315，瓶颈载量 11。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0133-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "92584ea9f74038eff3e1a3500291dd427679977533d8856595b04fa74bef3808",
+        "worldDigest": "d8e49923ab21f54be0854ccc852f94fa43b9a71e888b6a6c6c3b371c98f55851",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify the route data revision."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0133-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "737b87142094f55b33a39ad70b459beb3d82d94768df946bf702e5fa317a2696",
+        "worldDigest": "d8e49923ab21f54be0854ccc852f94fa43b9a71e888b6a6c6c3b371c98f55851",
+        "resultDigest": "15f15af4c2010731e2d9b89f83cf474a183f4d1ca80017ac6fe456c9728eb9dd"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 93,
+        "arrival": 1327,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 93, arrival 1327, limiting capacity 5. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0134-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "920822a8d17c497145ab4b518c468692abc3ca3214e5c186dd0bed4560831289",
+        "worldDigest": "0b871611512c2351643be77c54833b3cf49415dc119d6e3e8e4cda7cd1a5992f",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实路线数据版本。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0134-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e7fa412b307589fa2e56d8db38ece4fe0f82f7b826199192e0d03e12138221da",
+        "worldDigest": "0b871611512c2351643be77c54833b3cf49415dc119d6e3e8e4cda7cd1a5992f",
+        "resultDigest": "c676dbf17b431444a01feb0ae2c0f34cffd0f0c983c3d40b07e870eda0dc22ce"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 102,
+        "arrival": 1339,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 102，到达时刻 1339，瓶颈载量 6。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0135-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "97fc6f112f1695d10eb6fd4ec8ec4f20972c35906f5a3618bb5e7ff853836496",
+        "worldDigest": "21f11382ecc75235829d95487ac66f4309ce2b1a5242bfe4377559153f13918a",
+        "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+      },
+      "language": "en",
+      "action": "CORRECT_ROUTE",
+      "reasonCode": "ROUTE_INPUT_INVALID",
+      "text": "Correct invalid route inputs."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0135-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c45d1003eef2712e657b95cde581395dd9634b9b6548d24449d5c812867e819b",
+        "worldDigest": "21f11382ecc75235829d95487ac66f4309ce2b1a5242bfe4377559153f13918a",
+        "resultDigest": "bdf77ac140ad9e89946aa8fd277659a72f2483c47d38ded6ea51dfffaea2d015"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 111,
+        "arrival": 1351,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 111, arrival 1351, limiting capacity 7. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0136-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b729fc6371bd6bb0131aed4008f7871dd1ef7c66a94b822666939610c03f69dc",
+        "worldDigest": "a558c3ed7c4c304e912bd24389ecc80dcd59a565a783c3ed8b0a1c5580dacdcd",
+        "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+      },
+      "language": "zh",
+      "action": "CORRECT_ROUTE",
+      "reasonCode": "ROUTE_INPUT_INVALID",
+      "text": "纠正无效路线输入。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0136-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d3fe698fbe3d4d284ba105f4d87d5f09e07fc3ace1c14954629b60f4ca455521",
+        "worldDigest": "a558c3ed7c4c304e912bd24389ecc80dcd59a565a783c3ed8b0a1c5580dacdcd",
+        "resultDigest": "031ac6a457b54dfd2c188ce19d9a6b265f25c56ada53d876cfc818575e8afdb4"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 120,
+        "arrival": 1363,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 120，到达时刻 1363，瓶颈载量 8。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0137-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "306ebee624cb8ce5fe1e62fb308b542228c220354015826f6e5006fe8448e62e",
+        "worldDigest": "2d7fc007062f703d18bb3f297c5492be6ff98fad407c912911411b274314052e",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0137-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "001704bc4c9c17c43e971d736000bdc86f06b16e412473703a2e09534ada46e8",
+        "worldDigest": "2d7fc007062f703d18bb3f297c5492be6ff98fad407c912911411b274314052e",
+        "resultDigest": "ef8fee06c3c8192478ec030bf04bdedaa818c4e61e4103dd28364d94d2da9b26"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "distance": 144,
+        "arrival": 1368,
+        "capacity": 12,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N3: distance 144, arrival 1368, limiting capacity 12. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0138-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b9ae2683f57dbcbfa85a55d17aea676bb6cbcef757c93385c8f5ebe6dfa32106",
+        "worldDigest": "ac0af3c1db1a7f3da0967466fb4d28c126d066c97eab42437c8175a22f0e83fc",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0138-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d581f9f31fcd0536609d25cda7f8b73f8874508f85eb85b36ca00798e7248cdf",
+        "worldDigest": "ac0af3c1db1a7f3da0967466fb4d28c126d066c97eab42437c8175a22f0e83fc",
+        "resultDigest": "627ad8e42ef937f21d534291cfc06b70749d7433521edf91e8da06cec18b700b"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "distance": 154,
+        "arrival": 1381,
+        "capacity": 13,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N3：距离 154，到达时刻 1381，瓶颈载量 13。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0139-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b1c9e205f771daa57e1b9deb2a9e106cbf866032d832d8df30e78b70e264be55",
+        "worldDigest": "eb055b178ee011cad0b7e864a1493bff80a4d6fb076af0da832619a3926871f2",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0139-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "961319fbaf841debc26996332ec7b00acfe25ad18fd19cf8d318b2d4099c9deb",
+        "worldDigest": "0f65da5c0d0eb6b8cae7487b2ef9b0bef6ab89ec93f41772981c5c1fc680ee20",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0140-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "27aca463dede91536665882f4cbe1887a0a02286bc5dcac779ed68173d86938f",
+        "worldDigest": "be7adcf6441013406afa8bc08005b6ab00b876223cd49639e5d3c7ae361a0905",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0140-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "026525f59f2853b28238efbba76a9cffe9f2a4e54eec15c4e325785caa65d535",
+        "worldDigest": "f7700efc6c379d292f450f4c45535b1ec11e9c502b279779f2c721d3c9fca34b",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0141-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f63c5aa158811e5263dfaf663b04ea9c4cfeced104611ba599df55d6e643057f",
+        "worldDigest": "011dfbb84bb228fa19e20cd5f29b6dc7529757d580f6eef8ada7a8a4d97fb2a5",
+        "resultDigest": "7702a106e7be8dd881f12f1e44a3438bb8e5c22123df4e7384a32d79f44ca0da"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 79,
+        "arrival": 1397,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 79, arrival 1397, limiting capacity 6. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0141-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "021b5efbfc6824f0551e7252b03d30ff2f3ed67f69ed3c53965ff8e5f62b1915",
+        "worldDigest": "011dfbb84bb228fa19e20cd5f29b6dc7529757d580f6eef8ada7a8a4d97fb2a5",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "en",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "Review load against segment capacity."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0142-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "93f8b532039629fe5595e8f940414c07502af68d24c29e6a09fb275c32e54aa8",
+        "worldDigest": "3f93669a5ba4f20bac3582295ba5f6305781d3e6bce772231010e48281870538",
+        "resultDigest": "c3f2b4cdd3f16c5aa44ef5b34d98fad0d50c4fe9e8c5a0a0cfad3f23d45ca68c"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 88,
+        "arrival": 1409,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 88，到达时刻 1409，瓶颈载量 7。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0142-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7273ad8af9a10b7fc348bf573530c60158490d50605dabd8d068b37eb0f12d2f",
+        "worldDigest": "3f93669a5ba4f20bac3582295ba5f6305781d3e6bce772231010e48281870538",
+        "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+      },
+      "language": "zh",
+      "action": "REVIEW_LOAD",
+      "reasonCode": "CAPACITY_EXCEEDED",
+      "text": "按路段载量复核需求。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0143-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "10a5e2f4a9b7e2521e6c6c2f787c003147270be603b0bd2f9b6a19377202b67b",
+        "worldDigest": "a498aff821524b79b8e41790f8894d261a7ed9b8d9caea5d913c80ba2d1dfc76",
+        "resultDigest": "70b984999deb969b61347e8951e029a729fc2cb1ced71d882c26f5a314df91fb"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 97,
+        "arrival": 1408,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 97, arrival 1408, limiting capacity 8. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0143-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "da906c042b580f20bcb65f83d24cc4d624208730a990fb8db2b6f034426195b0",
+        "worldDigest": "a498aff821524b79b8e41790f8894d261a7ed9b8d9caea5d913c80ba2d1dfc76",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "en",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "Review the delivery deadline."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0144-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9e9a803dcaff6bea4dc4ad85ec5dec7ed17a0204fc0896a0d28f76a5f25ca358",
+        "worldDigest": "8cd3d6aec0c11172f240ad8ea93b67504352428816fb6a232c8cc1004753ce95",
+        "resultDigest": "02cfd15966710881cc922baff3570f050f94275aa211c094b996e4998133f435"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 63,
+        "arrival": 1420,
+        "capacity": 9,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 63，到达时刻 1420，瓶颈载量 9。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0144-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3e3cf281ab845b0f679f525ae60b6d182d00e69ab3e181ca2527facd2d316d34",
+        "worldDigest": "8cd3d6aec0c11172f240ad8ea93b67504352428816fb6a232c8cc1004753ce95",
+        "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+      },
+      "language": "zh",
+      "action": "REVIEW_DEADLINE",
+      "reasonCode": "DELIVERY_WINDOW",
+      "text": "复核交付截止时间。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0145-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f327f22ce5c44767eaea1b3839ca431d34180adc94a00f5745061b2868fed7e4",
+        "worldDigest": "37295f54ddef3c76b6c385f896dcd9be1d89ea0deac8bfd967c17daaefc71549",
+        "resultDigest": "e405414cd6b0547ac7d2755cdb39d272584f83fd19bb685e6c99ca35e001bcac"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 72,
+        "arrival": 1432,
+        "capacity": 10,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 72, arrival 1432, limiting capacity 10. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0145-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f327f22ce5c44767eaea1b3839ca431d34180adc94a00f5745061b2868fed7e4",
+        "worldDigest": "809d9a1d94fb46f863ede3da89568838738af82676425f338d471aed2a718989",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "en",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "Review segment opening windows."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0146-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5603b879dd5d1f7bb72f4dedf93b36461ed5bed960373fc7b50817d856c88df9",
+        "worldDigest": "2d52d10dc37456265abf0594d993511c9c17a1dca7d90409572357b9d73e9634",
+        "resultDigest": "818c3bdc24a3cbeab362ee34697344d937a225321708ad4800324f48a045f397"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 81,
+        "arrival": 1444,
+        "capacity": 11,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 81，到达时刻 1444，瓶颈载量 11。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0146-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5603b879dd5d1f7bb72f4dedf93b36461ed5bed960373fc7b50817d856c88df9",
+        "worldDigest": "4cbe7429e1b280b187c5ff4b64275cd4a28222964f37363e3221446ae84e1cc3",
+        "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+      },
+      "language": "zh",
+      "action": "REVIEW_SEGMENT_WINDOW",
+      "reasonCode": "SEGMENT_WINDOW",
+      "text": "复核路段开放窗口。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0147-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3797082e6fdf6397ab85bb7ef11c53540b376994c52cf2d2a5e922a49923974c",
+        "worldDigest": "8a33c7e93c4b5b3d0663a006071b61b110d7feab7846793ea0de9c32c3bf2335",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0147-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3797082e6fdf6397ab85bb7ef11c53540b376994c52cf2d2a5e922a49923974c",
+        "worldDigest": "54ebc83d33b5cabd5d409ad530dd1d595b9d87b270e156e1685f9ebccd258faa",
+        "resultDigest": "125814dc387ebadd029a6a46af15553b6958d1c7f144de2741ab61c52be437a2"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 90,
+        "arrival": 1456,
+        "capacity": 5,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N3 -> N2 -> N1 -> N0: distance 90, arrival 1456, limiting capacity 5. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0148-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e619b690ab5dbb1d29dc0b710cf9a525b007ddb781120bd60de40c3d8a530567",
+        "worldDigest": "89b9bf04f19b842e85d567b92204f1f4da51ba17255bbc1f0b14cc91607fcde7",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0148-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e619b690ab5dbb1d29dc0b710cf9a525b007ddb781120bd60de40c3d8a530567",
+        "worldDigest": "959d7cfc4502740b0e62e42f48552d4facc63a858f40aa012e41e5cec540673b",
+        "resultDigest": "ec18a1f7d671ca142e8e62eb4201c84b9781b55513b7ed78ffbf2f8d23c5e3e2"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N3",
+          "N2",
+          "N1",
+          "N0"
+        ],
+        "distance": 99,
+        "arrival": 1468,
+        "capacity": 6,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N3 → N2 → N1 → N0：距离 99，到达时刻 1468，瓶颈载量 6。未承诺运输。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0149-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "85590728ccbb9e4ac56e70cb9656f80b43f3a1768a19cee1ea11497c0cb94c81",
+        "worldDigest": "81b977d6e72685d22e77544f963db0740981d031a7445fe6b0472ec9a5e99913",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "en",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "Verify each directed segment and its constraints."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0149-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "85590728ccbb9e4ac56e70cb9656f80b43f3a1768a19cee1ea11497c0cb94c81",
+        "worldDigest": "38df94f57f245eba4cc6b653c335e341acc00a7b04a68beb7bb0836eb31edc11",
+        "resultDigest": "4362f5da56bcbfa964757052d672f6f76cb6bd0600f7dafc83440fd7bfbbd86b"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 108,
+        "arrival": 1480,
+        "capacity": 7,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "Synthetic route N0 -> N1 -> N2 -> N3: distance 108, arrival 1480, limiting capacity 7. No transport commitment."
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0150-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "65b097675405563cf1628aa99603651c2103e17aae0b6b3e7009c8795bab3edb",
+        "worldDigest": "eb2bae8c2f31ad91f0d5e3a64cb48536017cfea6f184c1ace621e027031895f7",
+        "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+      },
+      "language": "zh",
+      "action": "VERIFY_SEGMENT",
+      "reasonCode": "SEGMENT_UNRESOLVED",
+      "text": "核实各有向路段及约束。"
+    },
+    {
+      "caseId": "r55-transport-logistics-train-0150-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "65b097675405563cf1628aa99603651c2103e17aae0b6b3e7009c8795bab3edb",
+        "worldDigest": "b1f58c78461b915ec33089c07cc39712ba7dc5684e5cba9475fc74b339d747e4",
+        "resultDigest": "a6d71ba0424cb041176dd78a1d70ee6db6893dfa722e10fdde479695c296155b"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBLE_DRAFT_ONLY",
+      "facts": {
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "distance": 117,
+        "arrival": 1479,
+        "capacity": 8,
+        "revision": "v1",
+        "commitment": "NONE"
+      },
+      "text": "模拟路线 N0 → N1 → N2 → N3：距离 117，到达时刻 1479，瓶颈载量 8。未承诺运输。"
+    }
+  ]
+}

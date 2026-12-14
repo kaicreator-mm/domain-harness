@@ -1,0 +1,137 @@
+{
+  "schema": "D1_IMPLEMENTATION/v1",
+  "status": "D1_IMPLEMENTATION_SCOPED_TABULAR_SIX_RECIPES",
+  "producer": "D1-04",
+  "scopeId": "r5.1.dm1.tabular-risk/v1",
+  "role": "DM1",
+  "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+  "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+  "scopeRegisterBlob": "81663a8986e597ec36aa9d762a9cd673d73b68f5",
+  "sourceHead": "c106f465c2c3770187b350749b3a1a4f3c1792ef",
+  "sources": {
+    "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+    "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+    "tabular_workflow.mjs": "8fc8a61c7faab223cbf822705b7bd4b81dc9872cf67f148d90b72b326c3e8238",
+    "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+    "make_fixture.py": "96dc38aa6dd4bbed07cb0c6c5cd8a84656a41b23779314355c58c35c6ff6736f",
+    "workflow_fixture.mjs": "01323bdd58da51ce3e2c5f4aee76816a643e4ce75be775a6c08842d79b24fee1"
+  },
+  "recipeDigests": [
+    "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+    "c0a0a032d78490aa892a9891a0b8c8af3a1bfed035aed2486027414a557a56c4",
+    "4a38f9efd8dd5e4435fc10529d7b2829971f15742f92f2276a685da3efa6ee1e",
+    "5959b8a5e1401959dd316a01344f77ddb186855c6320e03d0fa728eb1bc65ee6",
+    "5d34dbb96b718476948dffad07688f9141001c1951c56924b50de9d6c4fd1861",
+    "cb1b17036916aec89d48e36edde5c6bc884ac6b716e20cd4a96cdff06ceefb39"
+  ],
+  "routeReceipts": [
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "role": "DM1",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+      "concreteRoute": "linear",
+      "experimentRowId": "tabular-risk-01",
+      "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+      "implementationDigest": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+      "projectionSchemaAdapterDigest": "8fc8a61c7faab223cbf822705b7bd4b81dc9872cf67f148d90b72b326c3e8238",
+      "runtimeRepresentationDigest": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+    },
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "role": "DM1",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+      "concreteRoute": "linear",
+      "experimentRowId": "tabular-risk-02",
+      "recipeDigest": "c0a0a032d78490aa892a9891a0b8c8af3a1bfed035aed2486027414a557a56c4",
+      "implementationDigest": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+      "projectionSchemaAdapterDigest": "8fc8a61c7faab223cbf822705b7bd4b81dc9872cf67f148d90b72b326c3e8238",
+      "runtimeRepresentationDigest": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+    },
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "role": "DM1",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+      "concreteRoute": "tree",
+      "experimentRowId": "tabular-risk-03",
+      "recipeDigest": "4a38f9efd8dd5e4435fc10529d7b2829971f15742f92f2276a685da3efa6ee1e",
+      "implementationDigest": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+      "projectionSchemaAdapterDigest": "8fc8a61c7faab223cbf822705b7bd4b81dc9872cf67f148d90b72b326c3e8238",
+      "runtimeRepresentationDigest": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+    },
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "role": "DM1",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+      "concreteRoute": "tree",
+      "experimentRowId": "tabular-risk-04",
+      "recipeDigest": "5959b8a5e1401959dd316a01344f77ddb186855c6320e03d0fa728eb1bc65ee6",
+      "implementationDigest": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+      "projectionSchemaAdapterDigest": "8fc8a61c7faab223cbf822705b7bd4b81dc9872cf67f148d90b72b326c3e8238",
+      "runtimeRepresentationDigest": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+    },
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "role": "DM1",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+      "concreteRoute": "rf",
+      "experimentRowId": "tabular-risk-05",
+      "recipeDigest": "5d34dbb96b718476948dffad07688f9141001c1951c56924b50de9d6c4fd1861",
+      "implementationDigest": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+      "projectionSchemaAdapterDigest": "8fc8a61c7faab223cbf822705b7bd4b81dc9872cf67f148d90b72b326c3e8238",
+      "runtimeRepresentationDigest": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+    },
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "role": "DM1",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+      "concreteRoute": "rf",
+      "experimentRowId": "tabular-risk-06",
+      "recipeDigest": "cb1b17036916aec89d48e36edde5c6bc884ac6b716e20cd4a96cdff06ceefb39",
+      "implementationDigest": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+      "projectionSchemaAdapterDigest": "8fc8a61c7faab223cbf822705b7bd4b81dc9872cf67f148d90b72b326c3e8238",
+      "runtimeRepresentationDigest": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+    }
+  ],
+  "actualWorkflowFixture": {
+    "pass": true,
+    "job": "job_01M949Q1M40007MC0SK075KX84",
+    "node": "v22.12.0",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "actualRuns": 24,
+    "nativeForced": 12,
+    "rejections": 18,
+    "syntax": "PASS",
+    "fixture": "arbitrary nonreference data and simulated native result, not cal/dev evidence"
+  },
+  "reference": {
+    "issueComment": 7447778092,
+    "head": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+    "manifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+    "thresholdPolicyDigest": "d7c2af2643ea2042053f1fc3f38c7c25802d640c41ab9d35a348399b476b7770"
+  },
+  "limitations": [
+    "Scope implementation release for six tabular recipes only; not aggregate D1-04 completion, dev or independent research evaluation, qualification or adoption.",
+    "Python fixture generated arbitrary labels, SDK native callback returned simulated loss. Formal train uses sealed sampled outcome/cost labels as reference author specified; expected utility evaluated by controller.",
+    "Virtualenv path warning in fixture job from ../ path; package versions matched. Use absolute path for formal training.",
+    "No claim isolated resource gain; benchmark separately. No teacher or external provider."
+  ],
+  "launcherSuccessor": {
+    "head": "31b8062b7e23d8b8497bb80eb01cde5cf45fe046",
+    "failedJob": "job_01M949RQ0F00JQ6PRSZGSNV07G",
+    "actualValidationJob": "job_01M949TJV500RNCZYEY9X51YME",
+    "reason": "Threshold policy digest is canonical sorted compact JSON, not file bytes including final newline. Fail closed before fit; fix only launcher identity semantics. Exact manifest and train export byte SHA checks retained.",
+    "rawThresholdFileSha256": "2f2623336223358fe75958baa8efc9576aef3dcc0b4f30a78b90a2114d66eafb",
+    "canonicalThresholdDigest": "d7c2af2643ea2042053f1fc3f38c7c25802d640c41ab9d35a348399b476b7770",
+    "load": "PASS 6 recipes 224 binary rows 648 cost rows",
+    "syntax": "PASS",
+    "workflowUnchanged": true
+  }
+}

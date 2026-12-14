@@ -1,0 +1,59 @@
+{
+  "schema": "dh-r56-inventory-source-only-operation-proposal/v1",
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "sourceHead": "410cc2cfc7917d6222b7eef0052dcde710183887",
+  "activeDagBlob": "4c7fd0b9ff85d3c67fc6b9879b51e76aa1ef3b1f",
+  "focus": "catalog",
+  "domain": "inventory-fulfillment",
+  "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+  "mode": "SOURCE_ONLY",
+  "operation": "READ_ONLY_SOURCE_LINEAGE",
+  "files": [
+    {
+      "path": "examples/evolution/decision-model/r55-inventory/scope.json",
+      "gitBlob": "635d8195800c9a3673f056322ef3e30bd01d4bad"
+    },
+    {
+      "path": "examples/evolution/decision-model/r55-inventory/family-plan.json",
+      "gitBlob": "6cba92410a27c65d3704c7f43203ac4a4f47231d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r55-inventory/d0-fulfillment-protocol.json",
+      "gitBlob": "03b91b6255c6a8a90b06f7cbb21d2c4a6967cbc5"
+    },
+    {
+      "path": "examples/evolution/decision-model/r55-inventory/d0-fulfillment-result.json",
+      "gitBlob": "61e32dfe17f45dc19c311761c8c9aafc039e66d6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r55-inventory/EXPERIENCE.md",
+      "gitBlob": "2122bf2de7d6a10041975539f26d476cf7575649"
+    },
+    {
+      "path": "examples/native-domain-app/packages/inventory.mjs",
+      "gitBlob": "8258c4fe55ada4e0ba1ff706f844705394689a28"
+    }
+  ],
+  "projection": [
+    "source identity and synthetic scope",
+    "family plan and split policy metadata",
+    "historical D0 receipt aggregate counts and limitations",
+    "source/lineage/rights/isolation gaps only"
+  ],
+  "excluded": [
+    "raw candidate inputs and host-world records",
+    "all reference files and independent test",
+    "ADAPT10/E67 material or operation",
+    "model scoring/fit/native/tool invocation",
+    "mutation, external transfers or generation"
+  ],
+  "proposedCaps": {
+    "cpuMillis": 10000,
+    "peakRssMiB": 256,
+    "failedAttempts": 1
+  },
+  "priorCosts": "AUTHENTICATED_LEDGER_REQUIRED_NO_RESET",
+  "authorization": "PENDING_EXACT_SCOPE_AND_CONTROLLER_ACCEPTANCE",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

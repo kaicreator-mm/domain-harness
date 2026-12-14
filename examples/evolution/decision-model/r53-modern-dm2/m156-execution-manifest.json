@@ -1,0 +1,96 @@
+{
+  "sourceHead": "57b7310fa35c36a6460ec26be7dd6df9be5c9a15",
+  "role": "execution",
+  "files": [
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m155_run_mc01.py",
+      "gitBlob": "7928cc86bdb585e284843c4db4fe81dab3f72f1f",
+      "sha256": "0d561736cefa948f0b5a5e41631869ab217566e795cb1890abd8f6323aa535dc",
+      "bytes": 1085
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m155_run_mc03.py",
+      "gitBlob": "76a97d8aeb5f566d7615f57931dd2b241c75924c",
+      "sha256": "d97f3fc09e23683a5cf3ca5cea24ef1e29d579f369190c65f6702f38da13cbf2",
+      "bytes": 4748
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py",
+      "gitBlob": "e24fea6f8c656eae62629185e1459883aae3e1cf",
+      "sha256": "b20f6334f5f6a6b307ed2e6ebbdd927e89c525ff84cb39b627d3ec66ab252d06",
+      "bytes": 10203
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py",
+      "gitBlob": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+      "sha256": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f",
+      "bytes": 9169
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m154-host.mjs",
+      "gitBlob": "e27eda1502bffc3e2f05fcc4de3528ebb79523bc",
+      "sha256": "b14abf68d8f9b3f94984b7b190577af757c4dfdd12a7286d5572296e263b9f7a",
+      "bytes": 1702
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m153-dev-inputs.json",
+      "gitBlob": "9ccf92b13cf7dc1e4b211df0d6b3d8e5b7bb4047",
+      "sha256": "99fdb6dd95f59f112b16630b8ba2f04a1d12f5fc678d0e89a6d7e2568fb1a80b",
+      "bytes": 13129
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m154-mc03-policy.json",
+      "gitBlob": "66dcc1a67719352c4eea063b6ea396e9a3f55dbe",
+      "sha256": "026106a22e7bf0bcb4d59b7fb7199fd3db85ebd7ee543504c45c9f9bacc0c78a",
+      "bytes": 1818
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m153-terminal.json",
+      "gitBlob": "ecf64de6d1a7fc47644caca2e83ca996954dfb42",
+      "sha256": "1212f99e4bf2d7e4ddda18933a98dc767bace0bd1478cfa6981dd81791a10c05",
+      "bytes": 4506
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m155-terminal.json",
+      "gitBlob": "c411805a7c939ffe6a3f63ac4d12309fd74297c3",
+      "sha256": "c85d7fb58b322793fa08f59f58c3799557f0c033b53b45f9f0f15e9405ff5d4f",
+      "bytes": 3871
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m155-build-01.json",
+      "gitBlob": "0ed3f2d85a9c9a38feb59f721c67df70ab54845c",
+      "sha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "bytes": 724
+    },
+    {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m155-linkage-01.json",
+      "gitBlob": "be0fffc5c75c7fad8415f46909bebc755950ed14",
+      "sha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "bytes": 3819
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-dm2-compact/compact.mjs",
+      "gitBlob": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "sha256": "0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7",
+      "bytes": 5534
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs",
+      "gitBlob": "c75bc9bd604241512130af62213a993261f11fc1",
+      "sha256": "20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e",
+      "bytes": 2829
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-dm2-compact/research_routes.mjs",
+      "gitBlob": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+      "sha256": "bc272441490483099f82d2542064940a952c2d9f6d8cbda25b562d99bf21d141",
+      "bytes": 7168
+    },
+    {
+      "path": "examples/native-domain-app/combined/book-catalog.ts",
+      "gitBlob": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "sha256": "3ba50c19cb6e0e8bf200f3951525a2c5960653512044fe17f5e07f33d3517865",
+      "bytes": 6946
+    }
+  ]
+}

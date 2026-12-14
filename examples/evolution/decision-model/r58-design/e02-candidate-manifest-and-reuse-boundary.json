@@ -1,0 +1,273 @@
+{
+  "schema": "dh-r58-e02-candidate-and-reuse-boundary/v1",
+  "status": "CANDIDATE_PENDING_INDEPENDENT_FREEZE_AND_INHERITANCE_REVIEW",
+  "sourceHead": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+  "checks": {
+    "admittedDM3Assets": 0,
+    "dependencyReceipts": 2,
+    "e01ScopeContracts": 2,
+    "historicalReferenceRows": 64,
+    "localRows": 144,
+    "newPayloadReads": 0,
+    "teacherCandidateRows": 48,
+    "teacherFamilyCount": 24,
+    "teacherUniqueTexts": 16
+  },
+  "commonContractDigest": "bf321b14cc8d9d95f348498e036b97054e49a95d9ec9b00011febe14d8deb751",
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "teacher-review-reuse",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "reference-history",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "bf321b14cc8d9d95f348498e036b97054e49a95d9ec9b00011febe14d8deb751",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "admission-and-gaps",
+        "required": true,
+        "scopeId": "r58.e02.dm3-admission-and-gaps/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "74e0a03f62e27e502155371bf02ca996eac1e879464a819cfab29abd37de0ab9",
+    "sourceHead": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+    "unitId": "E02"
+  },
+  "manifestDigest": "4feeda8f306309911ee7ad26385793892a8c32386410add43eaa9e62a1823d53",
+  "scopePairs": [
+    {
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+    },
+    {
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+    },
+    {
+      "contractDigest": "bf321b14cc8d9d95f348498e036b97054e49a95d9ec9b00011febe14d8deb751",
+      "scopeId": "r58.e02.dm3-admission-and-gaps/v1"
+    }
+  ],
+  "commonContract": {
+    "scopeId": "r58.e02.dm3-admission-and-gaps/v1",
+    "role": "DM3",
+    "sourceHead": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+    "dependencyReceiptDigests": [
+      "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+      "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+    ],
+    "sourceScopePairs": [
+      {
+        "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+        "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+      },
+      {
+        "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+        "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+      }
+    ],
+    "required": "Reconcile teacher candidate and consumed reference provenance, scope-specific rights, gaps and reuse restrictions. No teacher release or fresh independence inferred.",
+    "limits": [
+      "A02 exact grant is DM1 train-only verification; no DM3 asset admission.",
+      "No raw reference or candidate payload read, new fit, new data generation, teacher release, provider call or production qualification."
+    ]
+  },
+  "dependencyReceiptDigests": [
+    "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+    "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+  ],
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "651ecef5b7811461b7fef148f734989451644fd6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02-unit-acceptance.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "87e6fe362d2abbaea36026524d1e51a5a4ab1b2b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02-item-receipts.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "4f7588968c09fb74e22e94bcd53c80e30ffdeb9a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e01-unit-acceptance.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "ebe3389b0ea1d783b8c3c860918453ad29e490a6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e01-frozen-manifest.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "9a6ac0111292aff86834a3aa5d7f945a649724b1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-scope-register.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r57-design/dm3-er02/gray-independent-evaluation-experience.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "efeafc22e78033cbfffa2c65145f9ba3bdc93f3a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-preparation-experience.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "437b35399247da2fb3aae8265e94740981e8bade"
+    },
+    {
+      "path": "examples/evolution/decision-model/r57-design/dm3-er02/semantic-baseline/experience.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "b647e22cc1e2f0fc89a328e3ebc15bab59edebfe"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a01-successor-metadata-handoff.json",
+      "head": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "blob": "3993e959ccfbefb561c453af103caaed06dc7990"
+    }
+  ],
+  "teacherDisposition": {
+    "candidateRows": 48,
+    "scenarioFamilies": 24,
+    "uniqueTexts": 16,
+    "independentReviewed": 48,
+    "sourcePreparation": {
+      "id": "R57-DM3-06",
+      "status": "CANONICAL_ADDITIVE_SCOPE_INTEGRATION_AND_NATIVE_CANDIDATE_PREPARATION",
+      "sourceHead": "ac4819d1ea561aa4acc518dd05da72e94e3ecc4a",
+      "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+      "validationJob": "job_01M9Q7H6T70006JBJ24KY7M8AT",
+      "preparationRegressionJob": "job_01M9Q7J7YJ00RA66QWE3MMX5RF",
+      "exit": 0,
+      "result": {
+        "localScopeIdentities": 4,
+        "localPreparation": 3,
+        "boundedNoUse": 1,
+        "readbackNegativeFixtures": 40,
+        "inheritedContractNegativeFixtures": 40,
+        "r57Checks": 96,
+        "candidateRows": 48,
+        "scenarioFamilies": 24,
+        "uniqueTexts": 16,
+        "structuralFactConsistency": 48,
+        "visibleDevExactTextOverlap": 0
+      },
+      "candidateSha256": "778432565e55b5412ff5b51fd8998a07d31cb64238cfaf6da25658e6afcd2a39",
+      "method": "Bind the additive scope to canonical DAG, registry and actual predecessor receipt bytes before local preparation; preserve all unrelated states. Generate native paired intent templates with identical facts and track unique language forms separately from scenario counts. Candidate generation, independent verification, student release and measured training gain are different stages.",
+      "limitations": "Only native train-candidate preparation; no independent semantic seal, student release, model fit, provider calls, heldout access, GPU or qualification. Exact overlap comparison limited to prior visible 30-case diagnostic. Original ER02 aggregate and required witness applicability remain open. M04-L2 restriction unchanged."
+    },
+    "reviewEvidence": "64 independent synthetic rows, 24 paired families; three frozen methods all 40/64 exact, 0/24 matched families, 24 missed previews, zero wrong or invalid-fact previews. Scoped rule previously 30/30 on visible dev but no gain over ASK on this independent panel. Teacher 48/48 candidate reviews match the original typed references; no student release or measured gain.",
+    "disposition": "REVIEWED_CANDIDATE_ONLY_NO_STUDENT_RELEASE",
+    "studentGain": "NOT_MEASURED",
+    "newAdmission": false
+  },
+  "referenceHistory": {
+    "independent": {
+      "rows": 64,
+      "pairedFamilies": 24,
+      "usedFor": "frozen three-method historical evaluation",
+      "outcome": "40/64 exact each; 0/24 matched families; 24 missed previews; zero wrong or invalid-fact previews",
+      "custody": "prior independent reference remains custodian-only; no new reads",
+      "sealCommit": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+      "predictionCommit": "988f7e4b361a05ebe05e4b6acd06499687fc03e6",
+      "predictionSha256": "c910a3054cb53bac5b2ec86fddac42273f41be3873cad496228c4f2be135ea36",
+      "evaluationSha256": "dc6f18f3893165a4e16c4a91775034add8f8215e261970d3153f567af02a14b4",
+      "evaluationJob": "job_01M9QGMMD2002SP3Q3KJFVZAJ6",
+      "status": "CONSUMED_NOT_FRESH_INDEPENDENT"
+    },
+    "local": {
+      "rows": 144,
+      "train": 80,
+      "cal": 24,
+      "dev": 40,
+      "status": "PREVIOUSLY_CONSUMED_AUTHOR_LOCAL_DATA_NOT_INDEPENDENT",
+      "experience": {
+        "id": "R57-DM3-11",
+        "status": "ACTUAL_LOCAL_CPU_FIT_SMALL_POSITIVE_DEVELOPMENT_COVERAGE_NOT_QUALIFIED",
+        "sourceHead": "f1418bc2ec158907b1a9a7227f73ed6f5c2a4d69",
+        "execution": "job_01M9QGV2FQ009AH64DGP635JJK",
+        "exit": 0,
+        "resultSha256": "5dc40fecf44ad782e2c6d93f03f5ec8a42c457446c57e36af6cdf0eedd1b985e",
+        "assetSha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d",
+        "result": "New bilingual authored train80/cal24/dev40, distinct exact normalized text forms144; 2 actual fits, 1450 parameters per model, logistic120 updates and loss0.693147->0.297321. Frozen calibration zero wrong preview. Dev always ASK/native20/40, logistic23/40 (3/20 correct preview,0 wrong), Bernoulli NB21/40 (1/20 correct preview,0 wrong). Eight invalid fact controls per method; actual model serialization/reload score parity. Weak positive coverage, not sufficient for adoption.",
+        "method": "When native rule development saturation fails on an independent panel, compare genuinely different trainable mechanisms on a separately authored dataset. Calibrate abstention on calibration only, preserve paired intent families, and measure useful correct preview against the ASK control. Do not maximize accuracy by relaxing wrong-preview limits, tune on consumed independent references or count repeated fact variants as distinct text forms.",
+        "scope": "Standalone additive local CPU research comparator, not the blocked DM2 two-stage operation, not consumption of unreleased teacher assets, not a formal registered successor/adoption contract.",
+        "limitations": "Small same-author train/cal/dev panel, not an independent qualification; no semantic disjointness guarantee beyond authored family split and exact normalized text uniqueness within new data. No old independent references or teacher candidate data loaded. No provider call, GPU dispatch, production qualification or ER02 aggregate closure.",
+        "next": "Stop repeating this tiny lexical recipe to force a result. A distinct pretrained semantic representation is a more relevant future comparison; require its own permitted scope, fit/cal/dev separation and new independent evaluation."
+      }
+    }
+  },
+  "admissionAndGaps": {
+    "a02AdmissionReceiptDigest": "e906e6a9f31c8c77e03213bcfda0e86df508e0e4249f0b5fe3049bedbb3d2b74",
+    "actualDM3Admitted": 0,
+    "grant": "A02 exact DM1 train-only verification only; no DM3 grant",
+    "gaps": [
+      "Teacher release and attributable student benefit not established",
+      "Fresh independent intent/fact panel needed only for distinct future justified approach; consumed panels not reused as fresh",
+      "Original Catalog/Workshop witnesses and original data authority retained",
+      "External data rights and provider authorization not established"
+    ],
+    "newDataRequested": false,
+    "inventory": {
+      "data": {
+        "candidates": 37800,
+        "externalAdmittedRecorded": 0,
+        "independent64": "consumed prior rules",
+        "local144": "train80/cal24/dev40 consumed",
+        "source": "R5.7 verified historical metadata, not admission",
+        "teacher48": "reviewed train candidates only",
+        "trainFamilies": 18000,
+        "trainFingerprinted": 36000
+      },
+      "sideBranches": [
+        {
+          "head": "267122693a00ea64d62a2a08175bca512b302b69",
+          "limits": "restricted DM2 report, no execution/integration",
+          "state": "REPORTED_METADATA_ONLY",
+          "tree": "7b2ee3f02bb56d3bc8b62c37d6a51f48a2b05084"
+        },
+        {
+          "head": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+          "limits": "independent reference custodian only",
+          "state": "REPORTED_METADATA_ONLY",
+          "tree": "bce3b15293ac26723b4699265931efc49c8e41c1"
+        },
+        {
+          "head": "4218856999d5eecef88f0a61954004e272156d59",
+          "limits": "E5 local engineering evidence; no qualification",
+          "state": "REPORTED_METADATA_ONLY",
+          "tree": "e70dd9d8cded9e227253cda7a61cd4012c12ed1f"
+        }
+      ]
+    }
+  },
+  "actualPreparation": {
+    "job": "job_01M9R6ZHFT00V75KM5RH7KQN8X",
+    "exit": 0,
+    "kind": "metadata identity, dependency and evidence summary checks; no new data payload"
+  },
+  "experience": {
+    "id": "R58-E02-DATA-BOUNDARY-14",
+    "lesson": "Keep reviewed teacher candidates, released student training data, already-consumed independent reference and authored development data as different asset states. Reconcile historical evidence from exact receipts, not raw custody payloads; data registry approval never implies cross-role admission."
+  }
+}

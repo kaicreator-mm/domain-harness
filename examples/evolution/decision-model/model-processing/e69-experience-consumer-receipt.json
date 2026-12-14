@@ -1,0 +1,442 @@
+{
+  "schema": "dh-r54-e69-experience-consumer-receipt/v1",
+  "status": "PASS_SCOPED_C03_L03_DEFAULT_RESEARCH_CONSUMER",
+  "claim": {
+    "issue": 1857,
+    "comment": 7520020898
+  },
+  "parentHead": "bfc3d07d8aaf8acc029f51724c044954dc71a7fe",
+  "parentTree": "3b9d5877cc1c237918d355118877c07cd85349f3",
+  "sourcePins": {
+    "examples/evolution/decision-model/model-processing/model-profiles.json": "d2c96267583ddd45c24092f1c8a88cab3aafbe17",
+    "examples/evolution/decision-model/model-processing/model-profile-registry.mjs": "fb8c0430865dc969b27c63413cc093d291bea730",
+    "examples/evolution/decision-model/model-processing/historical-receipt-adapters.mjs": "b346ff2220865bd87775212a57edfbe0ec22f20d",
+    "examples/evolution/decision-model/model-processing/model-profile-registry.test.mjs": "4f6d6ed6246b638bba52dc9b892db453368e9e87",
+    "examples/evolution/decision-model/model-processing/experience-registry.json": "67582ed195291bdbbb5a376156027ab90d61248e",
+    "examples/evolution/decision-model/model-processing/experience-registry.test.mjs": "3f0a6c5eb2a9d627832918143a55c1a4912d66fa",
+    "examples/evolution/decision-model/model-processing/experience-registry.mjs": "0eab7cab52938bd3ba22d4a231cb868c90b2221e",
+    "examples/evolution/decision-model/model-processing/experience-contract.mjs": "f30705e347f530f9a1dd3ec7500bd53d6e11e5ef",
+    "examples/evolution/decision-model/model-processing/experience-registry-e68.json": "5d875d4a30dd4e83d5ed19caa847313eb56749cb",
+    "examples/evolution/decision-model/model-processing/experience-registry-e68.test.mjs": "3517b406e2f551b37d1692cb5174e0e9043e02f0",
+    "examples/evolution/decision-model/model-processing/experience-registry-loader.mjs": "e398bef16dfe9377ebc61bad16e8950f8e1f425c",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2a926f25f2064c4c8bf52573758dfbcd0ddebe77"
+  },
+  "testedBlobs": {
+    "examples/evolution/decision-model/model-processing/experience-consumer.mjs": "0bf47a67c84e49934b380285a033b13f04726d8f",
+    "examples/evolution/decision-model/model-processing/model-profile-registry.test.mjs": "0109a12add74d990ef1b7bd3ec1239363eeef042"
+  },
+  "execution": {
+    "initialJob": "job_01M9B0SF9Q00ZD0EPDD6338PRD",
+    "initialExit": 1,
+    "initialError": "CPM15-VOCAB-001:device CPU_V100_HOST versus SM70",
+    "job": "job_01M9B0TWV300MAN7AWE62WS3GT",
+    "exit": 0,
+    "node": "24.21.0",
+    "host": "aliyun-sg temporary CPU staging",
+    "registryTests": 23,
+    "profileChecks": 39,
+    "sourceMetrics": 19,
+    "historicalAdapterChecks": 15,
+    "sourceRefs": 57,
+    "staged": 12,
+    "resultsRawSHA256": "c6b5bc411b4ef2785a399c400afcd733617ba38491cc89c63c03d62240014336",
+    "stdout": "CODE examples/evolution/decision-model/model-processing/experience-consumer.mjs 0bf47a67c84e49934b380285a033b13f04726d8f\nCODE examples/evolution/decision-model/model-processing/model-profile-registry.test.mjs 0109a12add74d990ef1b7bd3ec1239363eeef042\nEXACT_SOURCE_REFS=57 STAGED=12\nv24.21.0\n✔ 19 records, exact inherited prefix and distinct IDs (8.307624ms)\n✔ E61 negative and E62 positive both searchable (1.874423ms)\n✔ native transport acceptance retains Gemma fenced output limitation (0.493207ms)\n✔ fixture CPU results never native tech or SDK (2.200097ms)\n✔ changed implementation invalidates only affected entry (3.917502ms)\n✔ no record authorizes business (1.153905ms)\n✔ base byte drift fails even with equivalent JSON (3.451493ms)\n✔ duplicate across extension and base rejects (4.932267ms)\n✔ E61 failure and recovery have separate source pins (1.678843ms)\n✔ accepted base contract regression (9.67144ms)\n✔ actual source registry structure (4.762187ms)\n✔ positive and negative coexist under same query (2.264173ms)\n✔ different architectures remain isolated (1.627151ms)\n✔ missing query dimension fails closed (1.657123ms)\n✔ foreign model query cannot match (1.150319ms)\n✔ unknown query key rejected (1.114858ms)\n✔ duplicate ID rejected (2.955947ms)\n✔ malformed source ref rejected (1.700775ms)\n✔ lookup dependency mismatch rejected (1.6521ms)\n✔ migration isolates changed runtime (2.013025ms)\n✔ missing migration target blocks only affected (2.182506ms)\n✔ unknown migration ID rejected (1.080869ms)\n✔ malformed implementation ref rejected (2.173933ms)\nℹ tests 23\nℹ suites 0\nℹ pass 23\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 431.457061\n{\"status\":\"PASS_SCOPED_PROFILE_AND_MIGRATION_REHEARSAL\",\"realHistoricalAdapters\":[{\"id\":\"minicpm5-2b\",\"status\":\"PASS_HISTORICAL_RECEIPT_REGRESSION\",\"checks\":[\"runtime\",\"native-compiler\",\"head-zero-reload\",\"down-zero-reload\",\"negative-preserved\"],\"qualification\":\"NOT_QUALIFIED\",\"dispatch\":false},{\"id\":\"gemma-4-12b\",\"status\":\"PASS_HISTORICAL_RECEIPT_REGRESSION\",\"checks\":[\"runtime\",\"native-compiler\",\"neutral-fit\",\"zero-reload\",\"negative-preserved\"],\"qualification\":\"NOT_QUALIFIED\",\"dispatch\":false},{\"id\":\"minicpm5-15b-a2.5b\",\"status\":\"PASS_HISTORICAL_RECEIPT_REGRESSION\",\"checks\":[\"runtime\",\"native-http-compiler\",\"head-fit-zero-reload\",\"quantized-forward-negative-and-positive\",\"historical-internal-and-negative-reproduction\"],\"qualification\":\"NOT_QUALIFIED\",\"dispatch\":false}],\"checks\":[\"source metrics:CPM2-HEAD-001\",\"source metrics:CPM2-DOWN-NEG-001\",\"source metrics:CPM2-DOWN-001\",\"source metrics:G12-DOWN-NEG-001\",\"source metrics:G12-DOWN-001\",\"source metrics:CPM15-HEAD-001\",\"source metrics:CPM15-Q8-NEG-001\",\"source metrics:CPM15-Q8-001\",\"source metrics:CPM15-VOCAB-001\",\"source metrics:CPM15-SUBSPACE-NEG-001\",\"source metrics:CPM15-INTERNAL-001\",\"unknown model/stage/backend fail closed\",\"fourth backend addition and all three old adapters\",\"fixture promotion rejected\",\"backend architecture mismatch rejected\",\"one model replacement invalidates only that model\",\"runtime change isolates downstream stages\",\"compiler evidence change propagates\",\"shared architecture source change invalidates dependent stages\",\"experience invalidation matches model replacement\",\"shared protocol implementation change is isolated\",\"removed model records block instead of reusing stale pins\",\"identity override cannot bypass profile migration\",\"unknown override record rejected\",\"shared record cannot pretend native evidence\",\"CPU compiler device not rewritten as GPU\",\"default consumer finds E62 and E61\",\"source metrics:E62-minicpm5-2b-NATIVE\",\"source metrics:E62-gemma-4-12b-NATIVE\",\"source metrics:E62-minicpm5-15b-a2.5b-NATIVE\",\"source metrics:E61-CPM2-BOS-NEG\",\"source metrics:E63-SHARED\",\"source metrics:E64-SHARED\",\"source metrics:E65-SHARED\",\"source metrics:E66-SHARED\",\"MoE/2B identical neutral token artifact but distinct base\",\"E59 corrupted zero capture rejected\",\"M172 negative cannot be promoted\",\"M180 internal replay must pass\"],\"addition\":[{\"id\":\"minicpm5-2b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"gemma-4-12b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"minicpm5-15b-a2.5b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"fixture-fourth\",\"status\":\"ADDED\",\"affected\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"unchanged\":[],\"changedPins\":[]}],\"replacement\":[{\"id\":\"minicpm5-2b\",\"status\":\"REVALIDATE_AFFECTED\",\"affected\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"unchanged\":[],\"changedPins\":[\"revision\",\"modelSHA256\"]},{\"id\":\"gemma-4-12b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"minicpm5-15b-a2.5b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]}],\"runtimeChange\":[{\"id\":\"minicpm5-2b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"gemma-4-12b\",\"status\":\"REVALIDATE_AFFECTED\",\"affected\":[\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"unchanged\":[\"acquisition\",\"inventory\"],\"changedPins\":[\"runtimeCommit\"]},{\"id\":\"minicpm5-15b-a2.5b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]}],\"experienceMigration\":[{\"experienceId\":\"CPM2-HEAD-001\",\"decision\":\"REVALIDATE_AFFECTED\",\"changed\":[\"modelSHA256\",\"revision\"]},{\"experienceId\":\"CPM2-DOWN-NEG-001\",\"decision\":\"REVALIDATE_AFFECTED\",\"changed\":[\"modelSHA256\",\"revision\"]},{\"experienceId\":\"CPM2-DOWN-001\",\"decision\":\"REVALIDATE_AFFECTED\",\"changed\":[\"modelSHA256\",\"revision\"]},{\"experienceId\":\"G12-DOWN-NEG-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"NEGATIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"G12-DOWN-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-HEAD-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-Q8-NEG-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"NEGATIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-Q8-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-VOCAB-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-SUBSPACE-NEG-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"NEGATIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-INTERNAL-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"E62-minicpm5-2b-NATIVE\",\"decision\":\"REVALIDATE_AFFECTED\",\"changed\":[\"modelSHA256\",\"revision\"]},{\"experienceId\":\"E62-gemma-4-12b-NATIVE\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"E62-minicpm5-15b-a2.5b-NATIVE\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"E61-CPM2-BOS-NEG\",\"decision\":\"REVALIDATE_AFFECTED\",\"changed\":[\"modelSHA256\",\"revision\"]},{\"experienceId\":\"E63-SHARED\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"FIXTURE_TEST\"},{\"experienceId\":\"E64-SHARED\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"FIXTURE_TEST\"},{\"experienceId\":\"E65-SHARED\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"FIXTURE_TEST\"},{\"experienceId\":\"E66-SHARED\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"FIXTURE_TEST\"}],\"actualModelsExecuted\":0,\"gpu\":\"NOT_RUN\",\"fit\":\"NOT_RUN\",\"qualification\":\"NOT_QUALIFIED\",\"heldout\":\"NOT_READ\"}\nc6b5bc411b4ef2785a399c400afcd733617ba38491cc89c63c03d62240014336  /tmp/dh-e69.jXiWgB/results.json\n"
+  },
+  "actual": {
+    "status": "PASS_SCOPED_PROFILE_AND_MIGRATION_REHEARSAL",
+    "realHistoricalAdapters": [
+      {
+        "id": "minicpm5-2b",
+        "status": "PASS_HISTORICAL_RECEIPT_REGRESSION",
+        "checks": [
+          "runtime",
+          "native-compiler",
+          "head-zero-reload",
+          "down-zero-reload",
+          "negative-preserved"
+        ],
+        "qualification": "NOT_QUALIFIED",
+        "dispatch": false
+      },
+      {
+        "id": "gemma-4-12b",
+        "status": "PASS_HISTORICAL_RECEIPT_REGRESSION",
+        "checks": [
+          "runtime",
+          "native-compiler",
+          "neutral-fit",
+          "zero-reload",
+          "negative-preserved"
+        ],
+        "qualification": "NOT_QUALIFIED",
+        "dispatch": false
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "status": "PASS_HISTORICAL_RECEIPT_REGRESSION",
+        "checks": [
+          "runtime",
+          "native-http-compiler",
+          "head-fit-zero-reload",
+          "quantized-forward-negative-and-positive",
+          "historical-internal-and-negative-reproduction"
+        ],
+        "qualification": "NOT_QUALIFIED",
+        "dispatch": false
+      }
+    ],
+    "checks": [
+      "source metrics:CPM2-HEAD-001",
+      "source metrics:CPM2-DOWN-NEG-001",
+      "source metrics:CPM2-DOWN-001",
+      "source metrics:G12-DOWN-NEG-001",
+      "source metrics:G12-DOWN-001",
+      "source metrics:CPM15-HEAD-001",
+      "source metrics:CPM15-Q8-NEG-001",
+      "source metrics:CPM15-Q8-001",
+      "source metrics:CPM15-VOCAB-001",
+      "source metrics:CPM15-SUBSPACE-NEG-001",
+      "source metrics:CPM15-INTERNAL-001",
+      "unknown model/stage/backend fail closed",
+      "fourth backend addition and all three old adapters",
+      "fixture promotion rejected",
+      "backend architecture mismatch rejected",
+      "one model replacement invalidates only that model",
+      "runtime change isolates downstream stages",
+      "compiler evidence change propagates",
+      "shared architecture source change invalidates dependent stages",
+      "experience invalidation matches model replacement",
+      "shared protocol implementation change is isolated",
+      "removed model records block instead of reusing stale pins",
+      "identity override cannot bypass profile migration",
+      "unknown override record rejected",
+      "shared record cannot pretend native evidence",
+      "CPU compiler device not rewritten as GPU",
+      "default consumer finds E62 and E61",
+      "source metrics:E62-minicpm5-2b-NATIVE",
+      "source metrics:E62-gemma-4-12b-NATIVE",
+      "source metrics:E62-minicpm5-15b-a2.5b-NATIVE",
+      "source metrics:E61-CPM2-BOS-NEG",
+      "source metrics:E63-SHARED",
+      "source metrics:E64-SHARED",
+      "source metrics:E65-SHARED",
+      "source metrics:E66-SHARED",
+      "MoE/2B identical neutral token artifact but distinct base",
+      "E59 corrupted zero capture rejected",
+      "M172 negative cannot be promoted",
+      "M180 internal replay must pass"
+    ],
+    "addition": [
+      {
+        "id": "minicpm5-2b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "gemma-4-12b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "fixture-fourth",
+        "status": "ADDED",
+        "affected": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "unchanged": [],
+        "changedPins": []
+      }
+    ],
+    "replacement": [
+      {
+        "id": "minicpm5-2b",
+        "status": "REVALIDATE_AFFECTED",
+        "affected": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "unchanged": [],
+        "changedPins": [
+          "revision",
+          "modelSHA256"
+        ]
+      },
+      {
+        "id": "gemma-4-12b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      }
+    ],
+    "runtimeChange": [
+      {
+        "id": "minicpm5-2b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "gemma-4-12b",
+        "status": "REVALIDATE_AFFECTED",
+        "affected": [
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "unchanged": [
+          "acquisition",
+          "inventory"
+        ],
+        "changedPins": [
+          "runtimeCommit"
+        ]
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      }
+    ],
+    "experienceMigration": [
+      {
+        "experienceId": "CPM2-HEAD-001",
+        "decision": "REVALIDATE_AFFECTED",
+        "changed": [
+          "modelSHA256",
+          "revision"
+        ]
+      },
+      {
+        "experienceId": "CPM2-DOWN-NEG-001",
+        "decision": "REVALIDATE_AFFECTED",
+        "changed": [
+          "modelSHA256",
+          "revision"
+        ]
+      },
+      {
+        "experienceId": "CPM2-DOWN-001",
+        "decision": "REVALIDATE_AFFECTED",
+        "changed": [
+          "modelSHA256",
+          "revision"
+        ]
+      },
+      {
+        "experienceId": "G12-DOWN-NEG-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "NEGATIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "G12-DOWN-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-HEAD-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-Q8-NEG-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "NEGATIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-Q8-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-VOCAB-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-SUBSPACE-NEG-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "NEGATIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-INTERNAL-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "E62-minicpm5-2b-NATIVE",
+        "decision": "REVALIDATE_AFFECTED",
+        "changed": [
+          "modelSHA256",
+          "revision"
+        ]
+      },
+      {
+        "experienceId": "E62-gemma-4-12b-NATIVE",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "E62-minicpm5-15b-a2.5b-NATIVE",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "E61-CPM2-BOS-NEG",
+        "decision": "REVALIDATE_AFFECTED",
+        "changed": [
+          "modelSHA256",
+          "revision"
+        ]
+      },
+      {
+        "experienceId": "E63-SHARED",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "FIXTURE_TEST"
+      },
+      {
+        "experienceId": "E64-SHARED",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "FIXTURE_TEST"
+      },
+      {
+        "experienceId": "E65-SHARED",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "FIXTURE_TEST"
+      },
+      {
+        "experienceId": "E66-SHARED",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "FIXTURE_TEST"
+      }
+    ],
+    "actualModelsExecuted": 0,
+    "gpu": "NOT_RUN",
+    "fit": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "actualModelCalls": 0,
+  "actualSDKCalls": 0,
+  "gpuAttempts": 0,
+  "fitUpdates": 0,
+  "reference": "NOT_ADMITTED",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO",
+  "canonicalProgress": "44/68 unchanged",
+  "blocked": {
+    "E67": "BLOCKED_NOT_RUN",
+    "issue": 1857,
+    "comment": 7519752220
+  },
+  "limitations": [
+    "Default research profile migration consumer, not product dispatcher or actual model runtime.",
+    "Non-model dependency target pins remain historical defaults unless explicit overrides provided; matches still require scope audit. CPU compiler execution device remains distinct from model GPU profile device, CPU migration not inferred.",
+    "Synthetic addition/replacement and historical receipt regression, not fresh native validation or genuine residual. E67 remains blocked."
+  ]
+}

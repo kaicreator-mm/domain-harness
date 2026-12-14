@@ -1,0 +1,210 @@
+{
+  "checks": {
+    "actualConfigurationRuns": 0,
+    "dependenciesVerified": 3,
+    "dispatch": false,
+    "newFits": 0,
+    "templatesVerified": 3
+  },
+  "commonContract": {
+    "admissionReceiptDigest": "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+    "dependencyReceiptDigests": [
+      "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+      "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+      "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c"
+    ],
+    "limits": [
+      "No automatic dispatch or data access from B01/L01/E05 artifact credit.",
+      "A02 only admits exact DM1 train-only reuse verification, not fit or DM2/DM3 use.",
+      "A second contract must be distinct and applicable to the actual engineering check; no invented config execution credit, no fit requirement, no restricted data or weights.",
+      "A missing actual configuration result leaves X01 incomplete."
+    ],
+    "required": "Unified preparation, admission, train/calibrate/evaluate/export/receipt interfaces; exact existing implementation index; actual permitted different-contract configuration verification; original C/X/T obligations preserved.",
+    "role": "INTEGRATION",
+    "scopeId": "r58.x01.cross-role-construction-toolchain/v1",
+    "sourceHead": "49cfb761366b0bfaa6cb16def2dd68246f7097e0"
+  },
+  "commonContractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+  "configurationPlan": {
+    "actualResult": null,
+    "availableExactVerificationGrant": {
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "fitAuthorized": false,
+      "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+      "scopeId": "r5.1.dm1.tabular-risk/v1"
+    },
+    "requirement": "Find exact existing applicable distinct-contract config receipt or freeze one permitted metadata/config-interface check under two distinct exact contracts. If only one is admissible or evidence insufficient, report gap; no second data access, training, inference, or execution without applicable authority. Independent reviewer must confirm configuration contract before actual credit.",
+    "state": "PENDING_ACTUAL_PERMITTED_CONFIGURATION"
+  },
+  "dependencyReceiptDigests": [
+    "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+    "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+    "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c"
+  ],
+  "experience": {
+    "id": "R58-X01-PREP-25",
+    "lesson": "Separate interface index and actual distinct-contract verification; verify real eligibility before configuration execution. Limitation edges cannot turn historical handoff into execution permission."
+  },
+  "interfacePlan": [
+    {
+      "role": "DM0/COMMON",
+      "source": "a02_controller.py / a02_admission.py; purpose-specific authorization; no fit",
+      "stages": [
+        "admission",
+        "receipt"
+      ]
+    },
+    {
+      "role": "DM1",
+      "source": "b01-recipe-and-boundary.json exact historical registered entry, workflow, candidate and simulator pins; verify present scope before use",
+      "stages": [
+        "prepare",
+        "train",
+        "calibrate",
+        "evaluate",
+        "export",
+        "receipt"
+      ]
+    },
+    {
+      "role": "DM2",
+      "source": "l01-recipe-and-production-handoff.json exact typed-goal, factorized-evidence, packed-encoder, shared-base historical recipes; NOT_PRESENTLY_EXECUTION_ADMITTED",
+      "stages": [
+        "prepare",
+        "train",
+        "calibrate",
+        "evaluate",
+        "export",
+        "receipt"
+      ]
+    },
+    {
+      "role": "DM3",
+      "source": "e05-candidate-manifest-and-portfolio.json four purpose dispositions, no provider/student invocation or admitted DM3 data",
+      "stages": [
+        "prepare",
+        "evaluate",
+        "receipt"
+      ]
+    }
+  ],
+  "legacyHandoff": [
+    "M04-C",
+    "M04-X",
+    "M04-T",
+    "M07 original gates; applicable actual mixed/route/method transfer and independent qualification preserved"
+  ],
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "toolchain",
+        "required": true,
+        "scopeId": "r58.x01.cross-role-construction-toolchain/v1"
+      },
+      {
+        "contractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+        "evidenceClass": "ACTUAL",
+        "itemId": "distinct-contract-config",
+        "required": true,
+        "scopeId": "r58.x01.cross-role-construction-toolchain/v1"
+      },
+      {
+        "contractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "legacy-handoff",
+        "required": true,
+        "scopeId": "r58.x01.cross-role-construction-toolchain/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "7b5897f2d36ad717ed0290c9dd99615e361d9d8981721f4bf7c9b92dfa2e7049",
+    "sourceHead": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+    "unitId": "X01"
+  },
+  "manifestDigest": "1a176d30541983202093719271a21c6fb458f6568bbaa51a73a2627be1b5577e",
+  "schema": "dh-r58-x01-candidate-manifest-and-preparation/v1",
+  "scopePairs": [
+    {
+      "contractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+      "scopeId": "r58.x01.cross-role-construction-toolchain/v1"
+    }
+  ],
+  "sourcePins": [
+    {
+      "blob": "d142417603629de437be730c7b244021238df4a0",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json"
+    },
+    {
+      "blob": "76abd437d1fc2f610ce0711043027b6a43eea4dc",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/task-dag-candidate.json"
+    },
+    {
+      "blob": "3b1bbe047f541447e11d79a87bfa51d764817383",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/b01-unit-acceptance.json"
+    },
+    {
+      "blob": "1612a5dc990851a58c814df37f73963987804dc6",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/l01-unit-acceptance.json"
+    },
+    {
+      "blob": "1c938b9864746c54736b17300dd92e3b724d9868",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/e05-unit-acceptance.json"
+    },
+    {
+      "blob": "87e6fe362d2abbaea36026524d1e51a5a4ab1b2b",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/a02-unit-acceptance.json"
+    },
+    {
+      "blob": "4d7f278464c31abb87920778cbc0788551808000",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json"
+    },
+    {
+      "blob": "5f5e19ea792c6d72eb30ee3f11e326d09127296c",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/l01-recipe-and-production-handoff.json"
+    },
+    {
+      "blob": "16064a55708dabca4f8bb59c612afa5bd5a2bb4b",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/e05-candidate-manifest-and-portfolio.json"
+    },
+    {
+      "blob": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5",
+      "head": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+      "path": "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json"
+    }
+  ],
+  "status": "CANDIDATE_PENDING_INDEPENDENT_FREEZE_NO_EXECUTION",
+  "typedEdges": [
+    {
+      "from": "B01",
+      "limitationUse": "index missing route and remaining obligation only",
+      "mode": "LIMITATION_RECONCILIATION_ALLOWED",
+      "requires": "usable DM1 recipe for DM1 executable demonstration",
+      "to": "X01"
+    },
+    {
+      "from": "L01",
+      "limitationUse": "index missing route and remaining obligation only",
+      "mode": "LIMITATION_RECONCILIATION_ALLOWED",
+      "requires": "usable admitted DM2 recipe for DM2 executable demonstration",
+      "to": "X01"
+    },
+    {
+      "from": "E05",
+      "limitationUse": "index missing route and remaining obligation only",
+      "mode": "LIMITATION_RECONCILIATION_ALLOWED",
+      "requires": "usable DM3 interface for DM3 executable demonstration",
+      "to": "X01"
+    }
+  ]
+}

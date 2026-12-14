@@ -1,0 +1,45 @@
+{
+  "schema": "dh-matched-architecture-preparation/v1",
+  "status": "PREPARED_NOT_EVALUATED",
+  "parent": "#1847/7436612668",
+  "adapterSha256": "503e1ce49f0c925cef7167b16c8b9342db77d9fafb11c4966bdd7c942d0bef41",
+  "runnerSha256": "3696a954aa98cfb7804ed031a6cbb0e29c47ea96078bdd50a61ded345904ed4b",
+  "inferenceSha256": "83a856a449441a6fbf583270552be7745b8fbd82c051cde6a5d0aafaee9831b5",
+  "trainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+  "trainRows": 114,
+  "epochs": 6,
+  "updatesEach": 174,
+  "architecture": "dh-laya-architecture/v2",
+  "representation": "dh-architecture-fp32-delta",
+  "profiles": {
+    "depth1": {
+      "profileSha256": "812de47a2d0d7f6fd6eba7bae0efcd034cc2f5733b7885c358bdc2646cf19cad",
+      "planSha256": "eeb629025d7df5b690b3a1178c769de727a2ea36b48a73f0a841907ecf7cdd42"
+    },
+    "ngram": {
+      "profileSha256": "aa7b86fa9e312206ac68a7e580226fa52915e472a7a99cb1463c7d307d106dec",
+      "planSha256": "179b5d689b1db0f17d0572131cb8fb768f212cda03a1d45cae9f7b6fb5646593"
+    },
+    "unigram": {
+      "profileSha256": "b191aead3399c9f1f372205a237d5c3705556bbae9c4bac151f145812550c43e",
+      "planSha256": "68290a40d5614940e5585756636748dd63b663652eca90686f193836d646f153"
+    },
+    "loop2": {
+      "profileSha256": "cd3632e0da06720a04e9db4bd406b40f08f932c80b38f84c100cf0059b8daab5",
+      "planSha256": "de357159d0ead721511da53289b3abadd6cc577413c88a790122b205b2b048dd"
+    }
+  },
+  "actualMechanism": {
+    "v1Sha256": "dbe4e279fc1eaf34dc0c46596158852ea8cfa773b86d03b6df484e965233a04b",
+    "v2ControlSha256": "221760677c60f1bb14188110bfaded15fea48cc916daf258cf8503c30d34e5d4",
+    "agentMechanismSha256": "ab4241bcb054dd78d7ea3a30e79c1308e9ab335da891b55b83b94184e095688a"
+  },
+  "jobs": {
+    "mechanism": "job_01M92WWV4Y00QYFDD5QMGTQPJ5",
+    "controlV2": "job_01M92X644500NCM4QENB70CEDT",
+    "prepareAndAgent": "job_01M92XBBB500XTV7EDVR67WC1T",
+    "readback": "job_01M92XGD8B00MX09KQRHN8S4KR"
+  },
+  "independentTest": "NOT_RUN",
+  "quality": "NOT_QUALIFIED"
+}

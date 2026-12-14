@@ -1,0 +1,25 @@
+{
+  "schema": "dh-r53-m168-legal-proposal/v1",
+  "status": "FROZEN_MODEL_SELECTED_MENU",
+  "sourceHead": "eec6f6fa2fca8f10393b74e051d9f204ea74911a",
+  "pins": {
+    "examples/evolution/decision-model/r53-modern-dm2/m167-terminal.json": "bf24247a0eb085862390979be6a4d7152adaf62f",
+    "examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+    "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs": "f53b1fd34c8b1466a13ddda07f4f2ba725832e4b"
+  },
+  "method": "Use finite native-generated menu of legal action/focus/request subsets. Model chooses one code, no future facts or expected labels, no host chooses correct menu entry. Exact native bind/observe; model consumes actual observed qualitative facts to output status and advice, screened with native ledger. Read-only; no approval. ASK stops without tool call. Wrong legal selection preserved as task failure. Paired worlds share question but separate actual calls. Base MiniCPM5 Q4, no adapter to isolate protocol. Independent qualification remains open.",
+  "budget": {
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxModelCalls": 12,
+    "maxNativeCalls": 12,
+    "context": 4096,
+    "proposalTokens": 64,
+    "adviceTokens": 192,
+    "trainingUpdates": 0,
+    "downloadBytes": 0
+  },
+  "reference": "same-author synthetic six rows/three families, en/zh. Reference not shipped to runner. Strict exact proposal, exact actual status, useful next step, no approval or facts fabricated. Any complete model-proposal→native→actual result consumption is scoped witness only, not overall M04-L2 quality acceptance.",
+  "next": "Factorized evidence relation training design separate; don't retrain old dev."
+}

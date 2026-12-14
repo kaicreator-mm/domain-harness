@@ -1,0 +1,8 @@
+# E47 — Gemma 4 12B internal FFN native reload
+
+- E46 frozen CPU fit consumed without any new update. E44 saturation negative retained.
+- Dispatch #1857/7515453723; native job job_01M9APJ60H00EYBZEJFW2Z3DNM EXIT0; independent readback job job_01M9APKMVM00DBJQM8M0C2ZW9G EXIT0, 13/13 source/receipt/capture artifact checks.
+- Receipt SHA256 86b67f78d5c38f70b5ac1fc54044a85ac27400a9d72399a728fe5c8c35f47f44. Two native loads scale zero and one, 19 frozen positions, full vocabulary 262144, same E43 binary, no build, no retraining.
+- Zero adapter and frozen GEGLU/attention exact; native delta RMS 1.245830, relative .000178857, cosine .999999984, train CE 4.818831→4.024273. Base SHA unchanged. Both shared locks, 5.229s GPU lease, 7485 MiB peak, 8660 MiB conservative margin, released 0.
+- Method: validate non-saturated technical target signal before fitting; use model-specific suffix math (post-FFN RMS, layer scaling, final RMS, Q8_1 F32 and logit softcap) and compare actual native delta against predicted delta, not merely loss. Zero-scale and unchanged upstream activations distinguish adapter effect from runtime drift. Native capture replay without template rebuild is appropriate only when original manifest and all hashes are pinned.
+- Scope: last FFN down rank4 on exact quantized base and neutral synthetic codebook only. No claim for tied output isolation, full-body or stacked adapters, CUDA backprop, generalization, business qualification, deployment, heldout, or release. Cal CE is reporting only, not model selection. Large native tensors and adapter remain on durable V100. Next consume scoped technical receipt in controller under existing DAG; domain admission separate.

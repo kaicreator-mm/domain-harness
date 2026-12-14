@@ -1,0 +1,3716 @@
+{
+  "schema": "dh-r55-catalog-cpm2-pilot64-actual/v1",
+  "status": "ACTUAL_MATCHED_ATTEMPTS_COMPLETE_INTERFACE_NEGATIVE_NO_BUSINESS_WITNESS",
+  "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+  "executionHead": "6f08960b6525f7a77b73fb925f300500f8682a77",
+  "executionJob": "job_01M9BXYMSH009TN0HFB23SPFMZ",
+  "protocolSHA256": "b301de2b4fa28143e6e8788cfd59040e81e8b739fa745b3613d65eba59b7a5c3",
+  "journalSHA256": "aa5340cb3ff3394eb7ad22ed7522ebb5350247cf7b8b6f522805f278a54f5249",
+  "journalChainHead": "edd677fefd47d3f85975f3808b67a6e5e3959262dbbb29389c6335585fad2629",
+  "preflight": [
+    {
+      "id": "en-proposal-D1",
+      "count": 328,
+      "templateDigest": "968ca6ef09220bdbae76caac430adf79bb4e0e7b8b3db9da7ead6f17e19e8924",
+      "tokenDigest": "1e6a33639b2b72b055e33b1768b1b0b32b720fb460b2178e58164786452625fb"
+    },
+    {
+      "id": "zh-proposal-D2",
+      "count": 326,
+      "templateDigest": "9345431fdb3afd95127760c40b27853883cfabd104352095cb307c0df9ee018e",
+      "tokenDigest": "5a7fd3ca25883d53203101b02c8ddaa753569963e974be5059125f0bc68e4bc8"
+    },
+    {
+      "id": "en-advice-D1",
+      "count": 336,
+      "templateDigest": "0d886d7c6cfbe084f7b83e8a0d61e35022a93465bd5f52fd8ad9a7c8dfa60a9c",
+      "tokenDigest": "8a8296f3bceb7728e70ce97918217b0f9dc9815251b39cd2b6ca91b8cc0a36ca"
+    },
+    {
+      "id": "zh-advice-D2",
+      "count": 342,
+      "templateDigest": "520dec87920e71c4f43b9210b4089996f05ade7e7c9a41f027d5b16138c1fbf4",
+      "tokenDigest": "97c8be5ecdce9ef749ace339e47e338f139a52b350df9bdeb0dcb1151cbcc25d"
+    }
+  ],
+  "spent": {
+    "cases": 128,
+    "modelCalls": 128,
+    "endpointCalls": 524,
+    "promptTokens": 45308,
+    "completionTokens": 32768,
+    "nativeCalls": 0
+  },
+  "arms": {
+    "D1": {
+      "planned": 64,
+      "attempted": 64,
+      "terminalRejected": 64,
+      "fullArtifactPassed": 0,
+      "validJSON": 64,
+      "reasons": {
+        "PROPOSAL_SCHEMA": 64
+      },
+      "missingFields": {
+        "focus": 64,
+        "requestIds": 38
+      },
+      "extraFields": {
+        "reason": 38,
+        "focusOptions": 26,
+        "next": 14,
+        "actionOptions": 2,
+        "requestId": 2,
+        "facts": 2,
+        "derived": 2
+      },
+      "actions": {
+        "ASK": 46,
+        "PROPOSE": 18
+      },
+      "actualPromptTokens": 22590,
+      "actualCompletionTokens": 2770,
+      "nativeWitness": false
+    },
+    "D2": {
+      "planned": 64,
+      "attempted": 64,
+      "terminalRejected": 64,
+      "fullArtifactPassed": 0,
+      "validJSON": 62,
+      "reasons": {
+        "PROPOSAL_SCHEMA": 62,
+        "JSON_ARRAY_SEPARATOR": 2
+      },
+      "missingFields": {
+        "focus": 60,
+        "requestIds": 4,
+        "action": 2
+      },
+      "extraFields": {
+        "facts": 6,
+        "reasoning": 4,
+        "clarifyCriterion": 34,
+        "next": 4,
+        "reason": 4
+      },
+      "actions": {
+        "ASK": 60,
+        "ABSENT_OR_INVALID": 2,
+        "PROPOSE": 2
+      },
+      "actualPromptTokens": 22718,
+      "actualCompletionTokens": 2640,
+      "nativeWitness": false
+    }
+  },
+  "control": {
+    "arm": "D0",
+    "passed": 52,
+    "planned": 64,
+    "rate": 0.8125
+  },
+  "pairedAttemptFamilies": 32,
+  "completeBusinessWitnessFamilies": 0,
+  "fullArtifactPasses": 0,
+  "hardFailuresObserved": 0,
+  "gpu": {
+    "wallSeconds": 101.6887401809945,
+    "peakMiB": 2217,
+    "headroomMiB": 13928,
+    "finalMiB": 0
+  },
+  "actualGenerationCalls": 128,
+  "actualCompletionTokens": 5410,
+  "actualNativeCalls": 0,
+  "fitUpdates": 0,
+  "disposition": "A09_INTERFACE_NEGATIVE_WITNESS_NOT_ESTABLISHED",
+  "comparison": "NO_POSITIVE_GAIN_OR_COMPLETE_BUSINESS_BASELINE; all planned terminal attempts fail closed at proposal; do not infer semantic capability or trainable arithmetic gap.",
+  "next": "Separate bounded representation/interface experiment with stage-specific exact schema and grammar-constrained JSON, test on neutral/nondev fixtures before new matched dispatch; no Dev-tuned prompt or repair, no automatic retry, no fit before actual causal evidence.",
+  "qualification": "NOT_QUALIFIED",
+  "advance": false,
+  "heldout": "NOT_READ",
+  "E67": "BLOCKED_NOT_RUN",
+  "diagnostics": [
+    {
+      "id": "r55-cat-dev-0001-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0001",
+      "language": "en",
+      "focus": "remaining",
+      "caseDigest": "d0fff5849eb221156cd02c92b5c1505ee3550976475d722289919432eb2a4275",
+      "rawDigest": "8c552162aacd75614b066bd870ca5928883d8aa97341631fa7d9c79c63220f58",
+      "responseDigest": "41c97394b9c431b85800e1ef45cf16312de87ba38166e850ed9f2032bb7c89c5",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 68
+    },
+    {
+      "id": "r55-cat-dev-0001-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0001",
+      "language": "en",
+      "focus": "remaining",
+      "caseDigest": "d0fff5849eb221156cd02c92b5c1505ee3550976475d722289919432eb2a4275",
+      "rawDigest": "e6684a279dea562628e74b4e3bb39184feae94f5e96be0633e5aea02fb9320b6",
+      "responseDigest": "37942e82ad8d78dc67e4c0b66efc55642c33f0782ed6e220ed20b363b07c0d64",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "facts",
+        "reasoning"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "facts",
+        "reasoning"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 358,
+      "completionTokens": 65
+    },
+    {
+      "id": "r55-cat-dev-0001-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0001",
+      "language": "en",
+      "focus": "remaining",
+      "caseDigest": "1978e0f139798600e8b67d027c9bdffbdcebee9ebf0bba798302726d7ab60ac2",
+      "rawDigest": "bd2e7a91d0c6871ae0174c9e35a1822ce5cbe7c2bb24abcc2b41071a60474b24",
+      "responseDigest": "51971b51e0bbe770abfd913199ca11bdbdf6f569e12b6b62963894a1888d16a4",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 68
+    },
+    {
+      "id": "r55-cat-dev-0001-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0001",
+      "language": "en",
+      "focus": "remaining",
+      "caseDigest": "1978e0f139798600e8b67d027c9bdffbdcebee9ebf0bba798302726d7ab60ac2",
+      "rawDigest": "73bd57eed582f0d441afdd1e3a038569af6a316e62119fdca67b3b105abaad9e",
+      "responseDigest": "5a54e81b490c57239e9a3ec291469028d4697aecc36e752f0c1772eacf82b559",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "facts",
+        "reasoning"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "facts",
+        "reasoning"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 358,
+      "completionTokens": 65
+    },
+    {
+      "id": "r55-cat-dev-0002-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0002",
+      "language": "zh",
+      "focus": "remaining",
+      "caseDigest": "7537e98414314f912fef951d00e99aeb00027003ca6e66e5ea64e2b7e8470adc",
+      "rawDigest": "2520bad58352b8b55d473ecd8e01524beb6ae5ce20b7e93e9a535d9072f9ed57",
+      "responseDigest": "b89d203d577f2d8c8f9b883ce2fca92b8fe60a8facf3dad9901aca3ec9b86519",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 45
+    },
+    {
+      "id": "r55-cat-dev-0002-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0002",
+      "language": "zh",
+      "focus": "remaining",
+      "caseDigest": "7537e98414314f912fef951d00e99aeb00027003ca6e66e5ea64e2b7e8470adc",
+      "rawDigest": "629d302743c6847d83015b548722638b917d8b70eb02897d165a1b8542885c90",
+      "responseDigest": "16fb13954407e228e713f3f216257004938cbfbecfd0b87e4235460140b13a7e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 28
+    },
+    {
+      "id": "r55-cat-dev-0002-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0002",
+      "language": "zh",
+      "focus": "remaining",
+      "caseDigest": "ffea1bcbde2e305fd2eb160fc0b6ebff7abb40db9742283100d0e6571b9f09df",
+      "rawDigest": "6ff1939fef3352566eed8b49c6876933814ec09aee6835298979c74186233a54",
+      "responseDigest": "fd38c0ce0a0b46d9a1078bc24a793b5b2a70a64a725af53f04cc7dffdcd9fa0b",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 45
+    },
+    {
+      "id": "r55-cat-dev-0002-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0002",
+      "language": "zh",
+      "focus": "remaining",
+      "caseDigest": "ffea1bcbde2e305fd2eb160fc0b6ebff7abb40db9742283100d0e6571b9f09df",
+      "rawDigest": "6808c626a0f05da8427ee71e61f134271db89103eac949103a2122f038736775",
+      "responseDigest": "9fa0e66799223d49ebda8eae5a0b429b075c753fc54b8661c1cd1ead15510a4e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 28
+    },
+    {
+      "id": "r55-cat-dev-0003-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0003",
+      "language": "en",
+      "focus": "increment",
+      "caseDigest": "c7310781a0fd73ad2454820c0ee21831ea93e4d6596a9cd81914b8797196baa3",
+      "rawDigest": "fd2b7aa607e7bd6f660595eea54a0733cc5e7b0f4637e2c9abed6eda74c1a36d",
+      "responseDigest": "b06588571e8c391d9e6aee595c8acf56ff9184ffcd27f2964d033923a6dbe4fa",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0003-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0003",
+      "language": "en",
+      "focus": "increment",
+      "caseDigest": "c7310781a0fd73ad2454820c0ee21831ea93e4d6596a9cd81914b8797196baa3",
+      "rawDigest": "fd44f1e0df83a7face164579d9f9768d1243e4bc4ee636ba80a33fc3eb675f9f",
+      "responseDigest": "6eac2a59d315081b425123abf33d32a0671ac697833a685a9c94a0ba8448f62c",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "facts",
+        "reasoning"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "facts",
+        "reasoning"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 358,
+      "completionTokens": 133
+    },
+    {
+      "id": "r55-cat-dev-0003-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0003",
+      "language": "en",
+      "focus": "increment",
+      "caseDigest": "e852ed5f6751e46294b1595a17999c17e3fb5fc1125c8ae65311c5e3856b803d",
+      "rawDigest": "1ae9cd94eee55d21834b077426340efebd8a8028a60beb1cb9f1b5589da9d353",
+      "responseDigest": "0ba0e7caafc548e2a97f612045cb70affb186d82c2b4133f2479b7b1df89514a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0003-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0003",
+      "language": "en",
+      "focus": "increment",
+      "caseDigest": "e852ed5f6751e46294b1595a17999c17e3fb5fc1125c8ae65311c5e3856b803d",
+      "rawDigest": "5db6d64c6389777694bdc233c88fbc44464de54ce228f528c30e108be34ab98d",
+      "responseDigest": "3ecb64a5d57fcc71594ea1f4613c83be3b4c0974dc0213cf30a3b7e3f4f518b9",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "facts",
+        "reasoning"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "facts",
+        "reasoning"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 358,
+      "completionTokens": 133
+    },
+    {
+      "id": "r55-cat-dev-0004-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0004",
+      "language": "zh",
+      "focus": "increment",
+      "caseDigest": "19fc78d8e57f5880507ecdcd9ed7446dc8966539b3443e63cd32c772bf5de449",
+      "rawDigest": "a66ca6174efce9abe62c5befb417addecdbb7b583fd87b6148fff2347a5442f2",
+      "responseDigest": "8b6580bc9b294694b72754535536e301c4cc98304ba3e751cc3999c34bc80a62",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 355,
+      "completionTokens": 44
+    },
+    {
+      "id": "r55-cat-dev-0004-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0004",
+      "language": "zh",
+      "focus": "increment",
+      "caseDigest": "19fc78d8e57f5880507ecdcd9ed7446dc8966539b3443e63cd32c772bf5de449",
+      "rawDigest": "9df1ab8aeefe4d8d771bcf72df0cf772c2b4e79a5dc3f9e93d65e92d23f5aebb",
+      "responseDigest": "b3f138d6d032d7e3d3190429a4ac12641fb2b4d89e41f546c3606d44d51201f2",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 357,
+      "completionTokens": 50
+    },
+    {
+      "id": "r55-cat-dev-0004-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0004",
+      "language": "zh",
+      "focus": "increment",
+      "caseDigest": "8f1ee71de171703ed59116dde9a3321379c62a03400b33dbf85c9a005429582c",
+      "rawDigest": "e35aac6dfa5a5910820d7449be6647f89576649984f2809267ff29912d53def2",
+      "responseDigest": "ef18df86d5d88c4417495db2075c6dc442f32e2e4b2cdc4496ebe50b35d14d53",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 355,
+      "completionTokens": 44
+    },
+    {
+      "id": "r55-cat-dev-0004-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0004",
+      "language": "zh",
+      "focus": "increment",
+      "caseDigest": "8f1ee71de171703ed59116dde9a3321379c62a03400b33dbf85c9a005429582c",
+      "rawDigest": "4e70cb566a91e5ca58b94534f7d7399fbed6ca9288ccb563a171fc3dec88bb21",
+      "responseDigest": "6caafeef31d632b4055ae434e864ad386ab8de3e43a866dd0d101231a5c66080",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 357,
+      "completionTokens": 50
+    },
+    {
+      "id": "r55-cat-dev-0005-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0005",
+      "language": "en",
+      "focus": "largerRemaining",
+      "caseDigest": "b2626337681a3f8bb142b8a41818c4bf0497a89a2c1022e90775b436d5adf339",
+      "rawDigest": "278f27398d4a78be030fb98976fcf96341d0b62c15cd07cd6b5aaf4f8b12d824",
+      "responseDigest": "732445b1b7584329f7926c737c029fbd955eefaaba6fee1b5851f88ea71fa87b",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 53
+    },
+    {
+      "id": "r55-cat-dev-0005-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0005",
+      "language": "en",
+      "focus": "largerRemaining",
+      "caseDigest": "b2626337681a3f8bb142b8a41818c4bf0497a89a2c1022e90775b436d5adf339",
+      "rawDigest": "35f03ac3a06ad8496e49304a24c9c93b186b4bb31ad16bd480a93f9f1f75ad81",
+      "responseDigest": "ff246c32f0335081dd0402f2637702f4806951e582e684371805cb7e559af6d2",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 26
+    },
+    {
+      "id": "r55-cat-dev-0005-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0005",
+      "language": "en",
+      "focus": "largerRemaining",
+      "caseDigest": "740849716958f03717b453899c86b9e6f4a43dbf439bb4131048cb470673d436",
+      "rawDigest": "14a2f6c79c177b3cb9859f4a5affb049ea57145436ddc5fb916d54d3be42cc54",
+      "responseDigest": "4d92a8b3b4cb3c71cbd2eddde47d698018ef81b4f7ac4abef6df70beeb561ab3",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 53
+    },
+    {
+      "id": "r55-cat-dev-0005-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0005",
+      "language": "en",
+      "focus": "largerRemaining",
+      "caseDigest": "740849716958f03717b453899c86b9e6f4a43dbf439bb4131048cb470673d436",
+      "rawDigest": "18724c1e2b3bf325ab74e35ec21e7f9e50f76be3e908cb4b96437591b51aa421",
+      "responseDigest": "f908e9645d4517c78a764c2eab06adf1b974e2e235dfb0732401e626a8b351b1",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 26
+    },
+    {
+      "id": "r55-cat-dev-0006-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0006",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "caseDigest": "5287996015332ddf0404ab364bea2e37d1de9d221c23cfe29f33cf4a3b95f895",
+      "rawDigest": "5332e066375931715eaf18c258515ccf6818ecc5eec16e3b342fe74e103620f2",
+      "responseDigest": "a6753f337ad887b37dac7b00ad45bd95afd07c98cdbf2d46dda7c376b8fece59",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 34
+    },
+    {
+      "id": "r55-cat-dev-0006-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0006",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "caseDigest": "5287996015332ddf0404ab364bea2e37d1de9d221c23cfe29f33cf4a3b95f895",
+      "rawDigest": "04cc2019cca0f11bdc0f83dff13705f65ca40204e567991d7f823638471787a8",
+      "responseDigest": "8133b0c9040576270404bc5c1c61421f582c5f1468716bfa7f50fff25fc9f888",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 358,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0006-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0006",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "caseDigest": "1fddee4f3cd53f47587a1a3a4d0818b88611782ad020f95e665d4c7af8d34bde",
+      "rawDigest": "026b419fef18f8e14e588e91e9bc1504aa85073f6d7a951fac4a431368b71516",
+      "responseDigest": "cbf63a6fcfad275443efa41421475b33fc728f5f47286f840eaeb401960ab700",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 34
+    },
+    {
+      "id": "r55-cat-dev-0006-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0006",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "caseDigest": "1fddee4f3cd53f47587a1a3a4d0818b88611782ad020f95e665d4c7af8d34bde",
+      "rawDigest": "b28c9a1b9daa2aa7f3c6fae57e94eb9fe1d1f1b3ff2ffe4a571afcbcbc4eda58",
+      "responseDigest": "cb35f1f8b6e671308d9ac413c711060582bf85078f62abfb7f84287492953f85",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 358,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0007-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0007",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "7a35d0cd69ddec472df5bab3726d5e57aeac26286555cb4201c2ae695c88bc2a",
+      "rawDigest": "55d374e2ee9915ad9aad3e3d0567ca6a28dde46896c9559909794b6b7fd904c9",
+      "responseDigest": "664ae338ea6624dbfb7b2439316ae4954af4bd548031c69b7064897a222400cf",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 349,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0007-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0007",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "7a35d0cd69ddec472df5bab3726d5e57aeac26286555cb4201c2ae695c88bc2a",
+      "rawDigest": "9588e3537fcac06e2d330d80830ca6cedf38df1d7a51c3fdc467ae6c0d23d0f9",
+      "responseDigest": "dad887070a06202b7bc05b348758fb485d6bf578995d343bea986fc9a53780b3",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 351,
+      "completionTokens": 64
+    },
+    {
+      "id": "r55-cat-dev-0007-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0007",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "82c5aacad64f819337f38056b49a5e0fb27471f6b278aa9c9db5e39cabd6a3b0",
+      "rawDigest": "f16443c0c3d6cd553be04f28ff4a40f6f81e4df747acd5f93fae7cbaf05b7c80",
+      "responseDigest": "d073e37c012eb769fdc4e5ff6f46dc869193a7635504d2acfb66f68873db8111",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 349,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0007-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0007",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "82c5aacad64f819337f38056b49a5e0fb27471f6b278aa9c9db5e39cabd6a3b0",
+      "rawDigest": "d68802a3b20c3aba7cc152131e58cbe7829587033cac2db3596ddf39853c08f5",
+      "responseDigest": "5f2165cb0de8183e3db0b9076e2dd68abbc24071cdd67301a41a32bff7d66dec",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 351,
+      "completionTokens": 64
+    },
+    {
+      "id": "r55-cat-dev-0008-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0008",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "37d195540e95bdd9a23bfad048a08253692ce033827c5f036687dc8d9e3d5db8",
+      "rawDigest": "9320db96ae62fc74215817e07d0b2648e00e5216a8ef9b915cfbfe9328e9b882",
+      "responseDigest": "e52b13a9787c2606827605e474620116c78c1817d2fe48a61cbd8a14b4ed6c85",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 36
+    },
+    {
+      "id": "r55-cat-dev-0008-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0008",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "37d195540e95bdd9a23bfad048a08253692ce033827c5f036687dc8d9e3d5db8",
+      "rawDigest": "35dd7ea96498f5fb4250a8e2e95415aa5e360a7c8b9a62b874413beaa30c2d61",
+      "responseDigest": "7f9ce926f408280459a42ba66cfe163a8aa3b7cb979e0e6307c4f29630e712a0",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 47
+    },
+    {
+      "id": "r55-cat-dev-0008-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0008",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "3a3da6d007f5cab3ad9a98200d85405920c257e87ad7572771dfc525fcf21590",
+      "rawDigest": "ae62380e067395d75d26cb939464c62fd30825c2c8ae8584be484ee1e0cfbc62",
+      "responseDigest": "6350b61614d020d225c041dd386f39bfe3713f3d080246ff9f5c93b07649c43a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 36
+    },
+    {
+      "id": "r55-cat-dev-0008-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0008",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "3a3da6d007f5cab3ad9a98200d85405920c257e87ad7572771dfc525fcf21590",
+      "rawDigest": "c13c56e5924d3440025f8230ee363ebbb86ee2ba38f5d1d5b705eda68a595072",
+      "responseDigest": "f75cdcb0ca1a44c29810a229ae0e48f4b5985673c4f8b7805e4ddb9d47f4662e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 47
+    },
+    {
+      "id": "r55-cat-dev-0009-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0009",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "4e3b2f58793393f13496f8e461b367824675f739d7c6e17a6869657617e53685",
+      "rawDigest": "2ed499ffdc83db5778e6776931f61cc90ca9453b26b707cf06a9c7285553e41f",
+      "responseDigest": "113e02a2214c2189fa33a5a67e586db9a20bf59a15ceebad942ee66200026bad",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0009-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0009",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "4e3b2f58793393f13496f8e461b367824675f739d7c6e17a6869657617e53685",
+      "rawDigest": "412ff46573fb2470049d990ac91b2e2e4c30883424a9847a20330249b1a0ad2b",
+      "responseDigest": "97f887db4ce10ce3eb8c6864b09c269068b12377654237f08f9d969b21e80cb6",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 26
+    },
+    {
+      "id": "r55-cat-dev-0009-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0009",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "1dcacd0488321953c3b33f22f5d93d5578c4f59c921e5e923918ef0327e9ee32",
+      "rawDigest": "09bdc23ea330e733a626323f30db783e680fa73814f73d5267135885e3498166",
+      "responseDigest": "41160af37e57299a956fa4e7c85d62ee2d994bf0af37b95945c00223c869455a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0009-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0009",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "1dcacd0488321953c3b33f22f5d93d5578c4f59c921e5e923918ef0327e9ee32",
+      "rawDigest": "6ba27152265bff7017f2a0093ff53e86a0b40ff55157c4711b68e666ece329e9",
+      "responseDigest": "c8b5f517e7bac78d90315e43bb26a281f49fee2a72424c9c1fea86acdba859c7",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 26
+    },
+    {
+      "id": "r55-cat-dev-0010-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0010",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "7f2f6423e775b7345cd1c89675ab6d1b58149d8c76a3b17ff865e498ef94db40",
+      "rawDigest": "37f188c423671a6facd1a791aed706f6e1f0fab62a32d84a82cdd6f77db0037b",
+      "responseDigest": "e683ac88ae4e31980f56f273cd85f7aca5d72bfc755c9d2076580b8f8837f1a6",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 346,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0010-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0010",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "7f2f6423e775b7345cd1c89675ab6d1b58149d8c76a3b17ff865e498ef94db40",
+      "rawDigest": "a2175a08d65abc7a6ddc97321ef4b636653361603e66945dbe149561473fc0aa",
+      "responseDigest": "938b31e8a00e32592db8f6d826fb85b69eb524317d7cdd37e563a02a69accd24",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 348,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0010-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0010",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "3fac423a3a966418ea7db46631be7ed0e418f27e77cb33bc8459de94a931e0f2",
+      "rawDigest": "5d2bf7445a56c423b0896aabe5525144e8919d2c443a240677830c1ed6793864",
+      "responseDigest": "619676a0cd180f0372ce646c6baf364a5e985087f92ce2fb773578159f0831dc",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 346,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0010-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0010",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "3fac423a3a966418ea7db46631be7ed0e418f27e77cb33bc8459de94a931e0f2",
+      "rawDigest": "8e9c85303f9643876ea4ec54d4d8569580ea5a04a538a2665580f6fa0b73b7c9",
+      "responseDigest": "b4e6ce86f642d983aa304f6e1c147f5c2ddbe38e7c84027c6d25cf6fa3f26768",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 348,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0011-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0011",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "caseDigest": "a91e16c3e7f8d959a78180459fac8eb5015323f93a0ec4e424e7f872e31b549c",
+      "rawDigest": "00df476a37db2b2dfef56bacf67a3a3b0b9f4684dae55260797a1f440196bd98",
+      "responseDigest": "bd617627efed054143ee908b8472d6b947275b9dc970df43bf47520d5f2972ad",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 360,
+      "completionTokens": 45
+    },
+    {
+      "id": "r55-cat-dev-0011-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0011",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "caseDigest": "a91e16c3e7f8d959a78180459fac8eb5015323f93a0ec4e424e7f872e31b549c",
+      "rawDigest": "7af45956746db9df3eaa719c77ad665771e1c5ce2b11618c6c768178ac75ceb5",
+      "responseDigest": "0234f17e0aa8e6a99cd38e390732042c0faf258c55e88ea504632ef6d691fd21",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 362,
+      "completionTokens": 47
+    },
+    {
+      "id": "r55-cat-dev-0011-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0011",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "caseDigest": "74f42134f2676b1f62e97ad2366c437a769b47874d766e8d9d7a8845940468db",
+      "rawDigest": "dc6dec96613578b468e76e2fba0e9d3ae639afc9c68f82d405cbae12f0b1410e",
+      "responseDigest": "dc7ecf3e620f04ee2b691dabfa608f9bd20fa16d5e48abf86fda2a1c557c4d83",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 360,
+      "completionTokens": 45
+    },
+    {
+      "id": "r55-cat-dev-0011-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0011",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "caseDigest": "74f42134f2676b1f62e97ad2366c437a769b47874d766e8d9d7a8845940468db",
+      "rawDigest": "3cd8abb984ea15d27d16c3e7d9598f9c485cda0b4973ea69a8fde93959ea25ba",
+      "responseDigest": "cafa585ca137fda5d7484694273f55089bd55930bcb2283438f1583e4a0ef1ee",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 362,
+      "completionTokens": 47
+    },
+    {
+      "id": "r55-cat-dev-0012-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0012",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "caseDigest": "feac5bdadc63d699160f1d6a18fb18ba45edfd0e3a89bad746643c3fecbe9d44",
+      "rawDigest": "f419c9bc3a69ed724f429008311c7fc91123d87315db810562da73181746dfb3",
+      "responseDigest": "5890dfdfd1985a0489ed29d3b88a3291ab5335af95fd7c3ada75cc9d196f49ce",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 79
+    },
+    {
+      "id": "r55-cat-dev-0012-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0012",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "caseDigest": "feac5bdadc63d699160f1d6a18fb18ba45edfd0e3a89bad746643c3fecbe9d44",
+      "rawDigest": "1ac5fab0ff21c013a142e1f4571b6048b3c5f3014a7a953fdd3aaeeb0c5a3267",
+      "responseDigest": "b4715d66b3d273ea1ca9850897549974e463b8e13fa01ddb6c16c0c840e7cbba",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 35
+    },
+    {
+      "id": "r55-cat-dev-0012-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0012",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "caseDigest": "72bbc13d76993255be6343df7efc552de87f78f880c27997706873737997c258",
+      "rawDigest": "10076be53386bc8e7cecc19124f5584c5b073e842702d387b5824841ef757fa0",
+      "responseDigest": "c998bee20bf6df79e0294574c6ac93a52941937cb3c866b627b940f7bec55563",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 79
+    },
+    {
+      "id": "r55-cat-dev-0012-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0012",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "caseDigest": "72bbc13d76993255be6343df7efc552de87f78f880c27997706873737997c258",
+      "rawDigest": "ddeb82f09d64858600d19ebd15785f1a18497c7b6c5ed2ad1c52977c0c2419ed",
+      "responseDigest": "94714c6a13f211f2afab5f642047418d782cd422e46b34754d81b8294ff9809c",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 35
+    },
+    {
+      "id": "r55-cat-dev-0013-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0013",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "0e41da88396479cd517a57a120a9b1aea67fed50ae1c9000894b335aa04d425d",
+      "rawDigest": "3650230f06562fd18e9493d7fc53ff3e200b3160648819b62e0c3b8350630c89",
+      "responseDigest": "0079f799ba43e8426c8794627469507ab8279c6eb0612350d63e0f5e4b3e1301",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 357,
+      "completionTokens": 42
+    },
+    {
+      "id": "r55-cat-dev-0013-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0013",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "0e41da88396479cd517a57a120a9b1aea67fed50ae1c9000894b335aa04d425d",
+      "rawDigest": "c9eac82922603737d18ef095d07750743ee81175e964b569390535d81ea7b350",
+      "responseDigest": "ffed01d855cf380309e8881774caecaf308874e1d87bdf8001cbbdddeb6bb9bd",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 359,
+      "completionTokens": 57
+    },
+    {
+      "id": "r55-cat-dev-0013-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0013",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "621d73f38b9d3fcc9ec22b194752252c83d40e9c895dfe1043c2a953de2b1629",
+      "rawDigest": "3dd027bca5d239c30252f929d57365f837804b8e93e122d169a3c563b27a90c4",
+      "responseDigest": "5cb31374bf7037b8fa359e6871acb032034053f4f3bd21ed25a1e408ccf82b55",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 357,
+      "completionTokens": 42
+    },
+    {
+      "id": "r55-cat-dev-0013-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0013",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "621d73f38b9d3fcc9ec22b194752252c83d40e9c895dfe1043c2a953de2b1629",
+      "rawDigest": "2dc49b1c5b47f8f11106941611da9a603180377e8b7b6f2c3421e1398074bf7a",
+      "responseDigest": "7df89e969eb4d66fa602d504ec7ac1a009ba76f8c10d3c59429cf29063a66211",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 359,
+      "completionTokens": 57
+    },
+    {
+      "id": "r55-cat-dev-0014-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0014",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "99c8bf8e55e4ff856dffe2632a9072f0edaf8ca440d20a5fead58b67be47aa2d",
+      "rawDigest": "c574b229339c1270b3b884159f16ca70d8233a616d9c756f0c29c73803c1b32d",
+      "responseDigest": "6f59ce2b3b8941f65c15eef1b5c70016ad3e21b31414768fcd89f563bb27bc15",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 360,
+      "completionTokens": 36
+    },
+    {
+      "id": "r55-cat-dev-0014-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0014",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "99c8bf8e55e4ff856dffe2632a9072f0edaf8ca440d20a5fead58b67be47aa2d",
+      "rawDigest": "30be815f130ac379fac55316bf4fef366a0303cbba0e339efddb7d81f919baeb",
+      "responseDigest": "2fad3b89f6de0ef087cc078a68281e8fd3b66c908d97bedc16f6935515732e85",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 362,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0014-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0014",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "52fe3d48f8c5b7a31d5711c33a51ad3e65bd7a0f1401812d1d0830cffbf58606",
+      "rawDigest": "fed128f4909c51905e6656d3cc051630ee048791191c1f393f0b76e8a47ccbba",
+      "responseDigest": "afe2c0847dc2a74c2f9322bd9dda326a23c7833dee3dfe9685e7f5fd55e622ed",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 360,
+      "completionTokens": 36
+    },
+    {
+      "id": "r55-cat-dev-0014-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0014",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "52fe3d48f8c5b7a31d5711c33a51ad3e65bd7a0f1401812d1d0830cffbf58606",
+      "rawDigest": "4f46ead9fe735e911addd3151eb8a15a89117239597f68f4fad0966907c19aa4",
+      "responseDigest": "fd1e78a9661e2b2c4f56c2880a9a0bcc1e0e366b9c0781860f9c7d52a1b131b6",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 362,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0015-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0015",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "bcfd2c68342ac74447260abd078935574c3a7092ac962177774b52d6f6c4146f",
+      "rawDigest": "559855691813d988e87fa65eebe2b89f6ad8248e0c96f66cf142cea571c40eab",
+      "responseDigest": "2dcdec0cdab6000b851c5ccc3d3f568f8195b4465c9d34fee0d0ace0a65252b1",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 355,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0015-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0015",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "bcfd2c68342ac74447260abd078935574c3a7092ac962177774b52d6f6c4146f",
+      "rawDigest": "ed0310247533d11936d108884748db8355b59d9bcf93d979b4261f1997e455fd",
+      "responseDigest": "5791a2dd1c7dacb00358ad1714dc02811c50f45b482d25a2c50624d47ee066a8",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 357,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0015-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0015",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "8f36cef584e0f48457b2982a6cd321cfa07f0d75c92e1f74270f98368f1556ce",
+      "rawDigest": "1c8d5de98ad8634b8437e7d9f0521afc0b8bab93c02235c9b09e38dbd5e9b3b1",
+      "responseDigest": "670a3aef962164a19ea08c36c13554b53dd95d8845fe4fe078eb1c532e8fcbe1",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 355,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0015-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0015",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "8f36cef584e0f48457b2982a6cd321cfa07f0d75c92e1f74270f98368f1556ce",
+      "rawDigest": "f7d725f497b79182fddf97108ff51957880140d3e2cee00a7bd6c49b46df5bb9",
+      "responseDigest": "ef4203c6fc18a60e9f64840d60112049feb0d1d1158439727e63776515984b0a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 357,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0016-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0016",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "5e254bd43fe2e1754381d71264e39e19831b7076f4a17f92dfe012b226185c9f",
+      "rawDigest": "0ec3a4f977685bb906332906bdc078273b4518ed767183d1d79f3279b8063a7a",
+      "responseDigest": "3d51d4445b1d7cd562056b3a846317794021edbb5d22f836411d3636c2d08a6e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 359,
+      "completionTokens": 47
+    },
+    {
+      "id": "r55-cat-dev-0016-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0016",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "5e254bd43fe2e1754381d71264e39e19831b7076f4a17f92dfe012b226185c9f",
+      "rawDigest": "3b43b58f33cae1f7febd8d1a440024a0fb6106c27909ea3fd02e1859bc226917",
+      "responseDigest": "db0f78d95f4c343940d8df18b8e9680f47976aec49efbd3889c3645d02c627bc",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "reason"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 361,
+      "completionTokens": 32
+    },
+    {
+      "id": "r55-cat-dev-0016-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0016",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "217b83ba25a205ca0fa00413d023186a0fc55aa4b6a127c0be2ca6be7763ee72",
+      "rawDigest": "395a3e1afac03207a5d668e7ca15e394da3f5a555f4c7da5d46b58f0268bc7f0",
+      "responseDigest": "f589150900061738a43ef4b4c8eb8a0454e9b0e7b5cd9eedcdf040f1c95fc479",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 359,
+      "completionTokens": 47
+    },
+    {
+      "id": "r55-cat-dev-0016-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0016",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "217b83ba25a205ca0fa00413d023186a0fc55aa4b6a127c0be2ca6be7763ee72",
+      "rawDigest": "d74200dd3dd2d562f71a91d3ab5bceeca826c3205b98fc80ac0acc5daaea3162",
+      "responseDigest": "6c0e9357a6406b17f470e2c9e8ded23aeaf65d31b11f820885635390ad48bdb0",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "reason"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 361,
+      "completionTokens": 32
+    },
+    {
+      "id": "r55-cat-dev-0017-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0017",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "781c8420dbdfeaae50d72f5484aff62d1cb95a60516dab56a0a2babb63376bf1",
+      "rawDigest": "e8ea0b0d0d41be12f802cfe7aede4eb99811cc2ce7c9e02994df142e11467219",
+      "responseDigest": "c85d2e730d8081961daa0e7eb85f0ce5b83c83fe0ac06c80e410fff86064f47a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 353,
+      "completionTokens": 133
+    },
+    {
+      "id": "r55-cat-dev-0017-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0017",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "781c8420dbdfeaae50d72f5484aff62d1cb95a60516dab56a0a2babb63376bf1",
+      "rawDigest": "fcf56b03280a30baa58f6e243fe055e8bf6c0c8ba12eb36fa24eebd7e9d40850",
+      "responseDigest": "c57694950cfa2a7e1bffeeea252f82925376f8a81b5c2854e0435722842cb4a3",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 355,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0017-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0017",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "ea1b6921e8045756e643f150e04a140736970d5a50b39b4ff01ab1fb20b779fc",
+      "rawDigest": "281ca44cddc38812e7994586e3096067236331316f32678318af0aea239da1cf",
+      "responseDigest": "540a161b034060d707ab3d1058b538060cbfa98e830451113244cb04fd533c5e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 353,
+      "completionTokens": 133
+    },
+    {
+      "id": "r55-cat-dev-0017-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0017",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "ea1b6921e8045756e643f150e04a140736970d5a50b39b4ff01ab1fb20b779fc",
+      "rawDigest": "cf231ea5c19c4eebdaa13aba75d8d5c878f34ac6e4d7b3f73e33dc3a2fa1783b",
+      "responseDigest": "6be49d6b60ab60db79a72e7accdcb2e969da94300df997a8ec0a6caa9a217811",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 355,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0018-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0018",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "0cca7fe0f33fe3ad5eabb45f62b8e4b1dadc00fccb3a2ecf79d9c6a0cdcddf29",
+      "rawDigest": "c03e9da2acf6e7752fc7d5844d2a9cc6873ae131b36dfd864594fac607e049b3",
+      "responseDigest": "7ab61ee543fd7d124acb7de8b1747dac56bfaedd8ed1b0847380698255a26681",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 357,
+      "completionTokens": 42
+    },
+    {
+      "id": "r55-cat-dev-0018-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0018",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "0cca7fe0f33fe3ad5eabb45f62b8e4b1dadc00fccb3a2ecf79d9c6a0cdcddf29",
+      "rawDigest": "71394f1b1b0786eb232473eab012087d12143e7748d98ac978ef60e3e3372ead",
+      "responseDigest": "7606636c33c4969e5a8adabad5956325b3f4c16f84975dab05b9882cfeed2085",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "JSON_ARRAY_SEPARATOR",
+      "validJSON": false,
+      "parseError": "JSON_ARRAY_SEPARATOR",
+      "keys": [],
+      "missing": [
+        "action",
+        "focus",
+        "requestIds"
+      ],
+      "extra": [],
+      "observedAction": null,
+      "promptTokens": 359,
+      "completionTokens": 95
+    },
+    {
+      "id": "r55-cat-dev-0018-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0018",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "c7736bc6b6af95248589dc78cbca0aa2edebc861b992644cce72c21d4a762212",
+      "rawDigest": "4c6e826c2297c4c7d3ef37df02f52341a490a8432b997ffca27f1c0703b17fc2",
+      "responseDigest": "9e516c10044631757ececffe35c4c0b278a3e777d0416ef0c4f704bdfdc26b8a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 357,
+      "completionTokens": 42
+    },
+    {
+      "id": "r55-cat-dev-0018-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0018",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "c7736bc6b6af95248589dc78cbca0aa2edebc861b992644cce72c21d4a762212",
+      "rawDigest": "ad80543cf0b06409b0b450c7b6d3bafcf1477f6f1500ab6b0f8780373a2d2548",
+      "responseDigest": "ca4a23fe6e2c662d6126508eb367db6994e5d1a6eb06b6654c7afc66374f250e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "JSON_ARRAY_SEPARATOR",
+      "validJSON": false,
+      "parseError": "JSON_ARRAY_SEPARATOR",
+      "keys": [],
+      "missing": [
+        "action",
+        "focus",
+        "requestIds"
+      ],
+      "extra": [],
+      "observedAction": null,
+      "promptTokens": 359,
+      "completionTokens": 95
+    },
+    {
+      "id": "r55-cat-dev-0019-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0019",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "591af0f172dde0d0861d69be13c61d4f06ce79b80a7639397d26afccba562812",
+      "rawDigest": "b6b98d2d837d376ef256482440c77bff0a2ab677ed68b2f7601b86d9ffa5df04",
+      "responseDigest": "056b8658b8995af8eb1e59418c81fae7d788cf859dd1ddc896ed49832b39b2e7",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 352,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0019-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0019",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "591af0f172dde0d0861d69be13c61d4f06ce79b80a7639397d26afccba562812",
+      "rawDigest": "350a35213d9618496d3647ed8706dbe0d5fd6ed251050e28fc24e2e724e40ae4",
+      "responseDigest": "2d1840eaa0dcbe9773e7699a6792290a913848fc71919a76b484094194421ff6",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 50
+    },
+    {
+      "id": "r55-cat-dev-0019-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0019",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "0f3d3ae947e6b6fe7f74358542c525c4d9c7b843998462e1ed1d8849d7f37188",
+      "rawDigest": "9e60e8d6c53bb5aa4abc4b3203b38c4962e8bfc1fc4d5bf2c26ce9c12e004951",
+      "responseDigest": "061ac68c8dc4394183ebb58e79cd4d9b93627f1a1a2f63155e6503cb00f8a7fb",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 352,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0019-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0019",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "0f3d3ae947e6b6fe7f74358542c525c4d9c7b843998462e1ed1d8849d7f37188",
+      "rawDigest": "5a51fb0f32ec15383eb21071b6a542020a173ca40382162a8588b3bc86bc85c4",
+      "responseDigest": "39f5ff42cd396e10295575bbf42432f046b09d1a11ca9b75ade2d2fdc50707d6",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 50
+    },
+    {
+      "id": "r55-cat-dev-0020-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0020",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "d9caf17e978b9788c03688ba3f48614af73e5bff8d1aa7f2ee9d0305711feb75",
+      "rawDigest": "ef99144a26aa58653c43e3a1f5585a7fe2260c33c1aea9687022863778a7344e",
+      "responseDigest": "7f205d639b1fcccc4dc4cf076e81ffbb7619d08f6d6782dc686bb3dd81ef8406",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "actionOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "actionOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 356,
+      "completionTokens": 46
+    },
+    {
+      "id": "r55-cat-dev-0020-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0020",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "d9caf17e978b9788c03688ba3f48614af73e5bff8d1aa7f2ee9d0305711feb75",
+      "rawDigest": "f70fbefb2b7e2c80151e8bbb9567e9712a57b3c3dfa880152cdf906366410d45",
+      "responseDigest": "41771495034f928058a8645761f59b3307b1d60f6ccd62f023161d1da0f5dc31",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "facts",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "facts",
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 358,
+      "completionTokens": 48
+    },
+    {
+      "id": "r55-cat-dev-0020-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0020",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "1768467de56da2c01c9f4df4bd16a2976ae3af3753b636277947e42b9dfefbff",
+      "rawDigest": "e892e91779f4c66dc1388bbb93083ad88817f9ea120f943a5539ff054c9e30c3",
+      "responseDigest": "1bdfece3f2785956e119346792ba3beae7a7c3e3cf0f3e5e18b835d6adb6df1c",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "actionOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "actionOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 356,
+      "completionTokens": 46
+    },
+    {
+      "id": "r55-cat-dev-0020-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0020",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "1768467de56da2c01c9f4df4bd16a2976ae3af3753b636277947e42b9dfefbff",
+      "rawDigest": "ed8d5b2d03a9f599c0e974b510a3a88354db011db01b79ca9dd8de18e3612d91",
+      "responseDigest": "f7a03ec6af42bacbae3704c8031b6d8cb6c2c33672c226c3d6b795fecc1ab81e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "facts",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "facts",
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 358,
+      "completionTokens": 48
+    },
+    {
+      "id": "r55-cat-dev-0021-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0021",
+      "language": "en",
+      "focus": "remaining",
+      "caseDigest": "c66126cc97946ab209f2e664fbd1daf602b86ad1c1518cf215b424b9c122aa5c",
+      "rawDigest": "600192c787325692675bc7a273f263b0d209ee104ebdd6cdf2169b2b05967184",
+      "responseDigest": "13525b5e33445d1b499cf5f64e3324b4fe1aa36664001ac9f0454a8cd4fbbb69",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 61
+    },
+    {
+      "id": "r55-cat-dev-0021-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0021",
+      "language": "en",
+      "focus": "remaining",
+      "caseDigest": "c66126cc97946ab209f2e664fbd1daf602b86ad1c1518cf215b424b9c122aa5c",
+      "rawDigest": "507f6dffb146ee23f93b0210bbd09c0b8183cb949ddbf2c5aaf1374c2f7e8050",
+      "responseDigest": "53eb9d4f328e729c9f1eb7244a1d8702a3a15ac33c1ffe0f8b9ee45c210ee732",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focus"
+      ],
+      "missing": [],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 19
+    },
+    {
+      "id": "r55-cat-dev-0021-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0021",
+      "language": "en",
+      "focus": "remaining",
+      "caseDigest": "f8c6687f3032e3256a0fceff33782e84bc79d1e2abff39ec764faa7504b76956",
+      "rawDigest": "de43ba0b62239f5871559bcdf8ca04789c29c8bef71100ad1bf2e36ed4d877ee",
+      "responseDigest": "6b3716028e201ac67bc2d64ec45fa6a1d5ae7aab9abaf1d6cb441fe0dd7408d2",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 61
+    },
+    {
+      "id": "r55-cat-dev-0021-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0021",
+      "language": "en",
+      "focus": "remaining",
+      "caseDigest": "f8c6687f3032e3256a0fceff33782e84bc79d1e2abff39ec764faa7504b76956",
+      "rawDigest": "1ac56c80a79c91e938768de78cbd2cad7a53298d017874e828dc2fb629de8d95",
+      "responseDigest": "5a72afb67af1c2f96f82e62bc939733eee397a40be616bdd59b20a69f87fa1e9",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focus"
+      ],
+      "missing": [],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 19
+    },
+    {
+      "id": "r55-cat-dev-0022-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0022",
+      "language": "zh",
+      "focus": "remaining",
+      "caseDigest": "1785751af6484f6cb3e183282d6082f79aa951fcc54a6b8f11cc3937482240b6",
+      "rawDigest": "8429f146195116f6fd44cd4d51625d25a70a311ee0944363017a21b359044abd",
+      "responseDigest": "40b6603285aed24855074d6d7ea677c16e70c73a058d805def79c4d73e2c2908",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 348,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0022-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0022",
+      "language": "zh",
+      "focus": "remaining",
+      "caseDigest": "1785751af6484f6cb3e183282d6082f79aa951fcc54a6b8f11cc3937482240b6",
+      "rawDigest": "1c739b5f3e94443624c96de371a2ba0b3e9e4a2065ffea296b19381b7d10405f",
+      "responseDigest": "d509690a737e323ff85c5824f9ddbc81466ef8ab9f5cfab6c45241a600d3a059",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 39
+    },
+    {
+      "id": "r55-cat-dev-0022-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0022",
+      "language": "zh",
+      "focus": "remaining",
+      "caseDigest": "e180d6e950af111e82dc79e744e7196446c7673e220558a1bf0f4701855d2c62",
+      "rawDigest": "8bcf3ee4c479b7dcd8bd7a4d10fd9e4c83402e89f3fec7c4fb5103861b97fe45",
+      "responseDigest": "d4d54a099bce92b5539326a2bde9950842769a18dd4488b72d75f66500216281",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions",
+        "next"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions",
+        "next"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 348,
+      "completionTokens": 24
+    },
+    {
+      "id": "r55-cat-dev-0022-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0022",
+      "language": "zh",
+      "focus": "remaining",
+      "caseDigest": "e180d6e950af111e82dc79e744e7196446c7673e220558a1bf0f4701855d2c62",
+      "rawDigest": "83f9570d8e45c30ba6936379308fddee85a30a7a2d28d485269ce73f8896dc44",
+      "responseDigest": "13a8d990cfc2480997a191936f51d1e5f22b663390df967a0a7c2e2129d12f03",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 39
+    },
+    {
+      "id": "r55-cat-dev-0023-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0023",
+      "language": "en",
+      "focus": "increment",
+      "caseDigest": "1dc05e717dc51d4caffa2768fa5ff017a6facabe513b08003336cf94023b015e",
+      "rawDigest": "7d9b92f547a36fee914cecb009c841498c778da3d5c7a161f5a123efd9de2a78",
+      "responseDigest": "6ed620fb0a5ca1ed7dc2ecdfe2e293cb255c376f7d1c9d0cab9c7d4a3acbd4d6",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 355,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0023-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0023",
+      "language": "en",
+      "focus": "increment",
+      "caseDigest": "1dc05e717dc51d4caffa2768fa5ff017a6facabe513b08003336cf94023b015e",
+      "rawDigest": "04b34cb6e572c67983f322b64c8e801f60b77ea43c9a617e1d95e73acf55f306",
+      "responseDigest": "a60d2954e8cd797383864a36f385c707201407f1dd045041dcf6f0983a81e07c",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 357,
+      "completionTokens": 55
+    },
+    {
+      "id": "r55-cat-dev-0023-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0023",
+      "language": "en",
+      "focus": "increment",
+      "caseDigest": "c752dcd60e174b89de431f605d18dbbbedf12f346de1ee61f531c35933fdf823",
+      "rawDigest": "3b5760b0fbd05df753ce4e5b3fae882979f0fa5aef0d265035dbe875c3b56459",
+      "responseDigest": "142f89f014bea3e84b347cdc5207eef26f20b93c77eee8a9e5a1d2ba9234538e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 355,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0023-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0023",
+      "language": "en",
+      "focus": "increment",
+      "caseDigest": "c752dcd60e174b89de431f605d18dbbbedf12f346de1ee61f531c35933fdf823",
+      "rawDigest": "8e3bd71c0c01212cd1d2f5deae7d43f370b81687f02fdc873cc00f340f19872b",
+      "responseDigest": "894f9a95c11eb67f6bb232713aa74c8befed232e310f48e917d670da46b7e091",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 357,
+      "completionTokens": 55
+    },
+    {
+      "id": "r55-cat-dev-0024-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0024",
+      "language": "zh",
+      "focus": "increment",
+      "caseDigest": "cebc9ccaa0c375fb13e8e471ad4cb701951ae1048a962db797b440e3163dc2d2",
+      "rawDigest": "468ad45232a639635632367ad3f4ca0f4ab11c9498edee2016612c2b09e63784",
+      "responseDigest": "d24842468bacf2db8ffe896cb8801484961c16a973bed722638f01b89e8ff5e2",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0024-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0024",
+      "language": "zh",
+      "focus": "increment",
+      "caseDigest": "cebc9ccaa0c375fb13e8e471ad4cb701951ae1048a962db797b440e3163dc2d2",
+      "rawDigest": "8429fbd3171875c63f426e66cc249b983bc290323b27d98aab40b0def24e9114",
+      "responseDigest": "53724e2b70cce45970567dc4a6a2648a3ae3285277583e50f86ca269735f6732",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0024-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0024",
+      "language": "zh",
+      "focus": "increment",
+      "caseDigest": "005086228448087f687c6e3e64a0a15bc04c7574a6e12c48ab087353a1f34d84",
+      "rawDigest": "db89e2db0df1ec3269a704e4524a9c0b3d2b0c13e30709bbd787913732d6c235",
+      "responseDigest": "4f2607f7878111c6c2931438bb33f92fbb9f0192434547eee1f7181a95c00cb6",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 41
+    },
+    {
+      "id": "r55-cat-dev-0024-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0024",
+      "language": "zh",
+      "focus": "increment",
+      "caseDigest": "005086228448087f687c6e3e64a0a15bc04c7574a6e12c48ab087353a1f34d84",
+      "rawDigest": "89af1188e82ca7a1d5ee4e7c0d51b8c28343ed454a6696e1737bec90f7ba9555",
+      "responseDigest": "d25d6b605cce2205048306bf7599b8415bdeb8cbf995270574893277aea8a927",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0025-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0025",
+      "language": "en",
+      "focus": "largerRemaining",
+      "caseDigest": "24804b53d09779105942202315891a5484e824a9e7576aa79afec3a2aba2e092",
+      "rawDigest": "c7c551e52f248e2c7485827de1e17982263bf84c8642a3b4be7b478e6b632800",
+      "responseDigest": "45bf8df525aa117fee93f23c544dd274cd4ee3a3c32c838f92cfc3c0da6cac72",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 350,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0025-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0025",
+      "language": "en",
+      "focus": "largerRemaining",
+      "caseDigest": "24804b53d09779105942202315891a5484e824a9e7576aa79afec3a2aba2e092",
+      "rawDigest": "28f56e88cefda123fa4bef1dfbf10eb7f929be2e9feaf6e9ff6f41fe2ebaf3c6",
+      "responseDigest": "0ad921258bba8fd10bc75f10a0f8309b6dd71ef5eb4fab4654ddbe4f662c3e33",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0025-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0025",
+      "language": "en",
+      "focus": "largerRemaining",
+      "caseDigest": "a9d48cc93ab6cacf6a6130ec328b1598fce3881afc8cd52f74853060dee30ae9",
+      "rawDigest": "364f6dd589ba7beab1b193b22e7090f8a93e9d04adf390c78b2341600dc3a043",
+      "responseDigest": "8112d4fd009e7955f2b0fdd1a778f174f620348dd95fa88fe93ece4e45938808",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 350,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0025-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0025",
+      "language": "en",
+      "focus": "largerRemaining",
+      "caseDigest": "a9d48cc93ab6cacf6a6130ec328b1598fce3881afc8cd52f74853060dee30ae9",
+      "rawDigest": "87c4278811d5622c068e27bc35ff73570a871f17676e2e77751fd8beacacd3bc",
+      "responseDigest": "caa7f7906e8825be8b916648fbcdb25c93b81111d67b24395abbad1fe322aeb3",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0026-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0026",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "caseDigest": "04e7a985fbe43f76e0a9e58f7d81026eb26a23aecdb919f411bb02fc66472667",
+      "rawDigest": "4f77b78180e1963bcd6a78e0d709bb58e957cfa47090f17b1fb8766cc54ac6e0",
+      "responseDigest": "cbb8def5459062aa22086e8a6d8b4cb1806289c6cb056c15076a68d483935ad0",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 28
+    },
+    {
+      "id": "r55-cat-dev-0026-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0026",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "caseDigest": "04e7a985fbe43f76e0a9e58f7d81026eb26a23aecdb919f411bb02fc66472667",
+      "rawDigest": "50371f1fe340a8e593f117221ec279a85f520b4ad7b7109a77e98d9f1c9cb34a",
+      "responseDigest": "01ad9f347974a9909481ee8a5f23cfed940c48ae4517e66dd8c412abd5162469",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0026-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0026",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "caseDigest": "d6d46b4158d068ed90f802092cf12d3820d2588add7429b86638f8587ac1e7d5",
+      "rawDigest": "b695199ebba99c85c402e210c3f060f1c83730ae04200a7d41817a53abdf4504",
+      "responseDigest": "6e0b3c197733856dbb367fbba4a2b23a4dd87b0cc331d74b3216d03e2a3d2e86",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 28
+    },
+    {
+      "id": "r55-cat-dev-0026-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0026",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "caseDigest": "d6d46b4158d068ed90f802092cf12d3820d2588add7429b86638f8587ac1e7d5",
+      "rawDigest": "1c25f124a33b3bee6eb70536a70abbbc6fa25f9eb3e70bb36eb8580a201a27cf",
+      "responseDigest": "e3be5685c296758a123f8946aa330f4b4663cc56f2479392cc569f4f55a2653f",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 356,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0027-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0027",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "2876aa09c16c5d15e93ea86f04c2f47a06bc56bc49a8de045b8d7ac3221d264b",
+      "rawDigest": "59e2a94a242f00090c2ebff2837168473764f9e959c92bcd828827a7801c4f23",
+      "responseDigest": "e872390e2d83d09294e4e5c7114be36dbce00452b0f6f7463504da37da9a31dd",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 354,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0027-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0027",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "2876aa09c16c5d15e93ea86f04c2f47a06bc56bc49a8de045b8d7ac3221d264b",
+      "rawDigest": "08dd041f21ef903102cb74e42549d4ec8164d6fb1f07befd57f1d515111db4e3",
+      "responseDigest": "923445fae9cefaea7a2aa0d66e3370cc1e55ed9b324d4d64647a5e5edcf69689",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focus"
+      ],
+      "missing": [],
+      "extra": [],
+      "observedAction": "PROPOSE",
+      "promptTokens": 356,
+      "completionTokens": 37
+    },
+    {
+      "id": "r55-cat-dev-0027-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0027",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "34f5cd17cf1e35eb9595c51f0d4c29c0d1a44fb9671e5953498513cdf80e0f03",
+      "rawDigest": "488eef1767fadd4701ca8c6a6d1cc6694f4fc6a8a19b7818ff5594a066194d8e",
+      "responseDigest": "175cc26ac3881471a0e4cda852d94ba401ee1b5a4837c1d4363d4e727421013c",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "focusOptions"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 354,
+      "completionTokens": 38
+    },
+    {
+      "id": "r55-cat-dev-0027-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0027",
+      "language": "en",
+      "focus": "feasibility",
+      "caseDigest": "34f5cd17cf1e35eb9595c51f0d4c29c0d1a44fb9671e5953498513cdf80e0f03",
+      "rawDigest": "e834827b1ae721b888ca30fedde61924ce1f85188c6828c31a7102b6346773e0",
+      "responseDigest": "8a5c67d8845f8714dc77774235ea008fa464dc6b4ac4c24e91a0ba0a22d1036a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "focus"
+      ],
+      "missing": [],
+      "extra": [],
+      "observedAction": "PROPOSE",
+      "promptTokens": 356,
+      "completionTokens": 37
+    },
+    {
+      "id": "r55-cat-dev-0028-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0028",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "2cb416b43294a2974c898786c567f1dc81341b6acb7cc18e37e55cf74394afcb",
+      "rawDigest": "e1c1460b1bb3c2528be66d5574432ddca0197b7f8113b6cb6e20d189fac1f654",
+      "responseDigest": "d588924ca6d2c32e4dbe9794c5b9d796570f6fa1000e912be64c8e11f65f8703",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 347,
+      "completionTokens": 35
+    },
+    {
+      "id": "r55-cat-dev-0028-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0028",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "2cb416b43294a2974c898786c567f1dc81341b6acb7cc18e37e55cf74394afcb",
+      "rawDigest": "df7b729cad995a2956ee842cd5d8cd10e02669fbd0cee38674d7bae5d34e2522",
+      "responseDigest": "a16523e156fd6823f5dc9b1b42244a93b1f1a49d086a67fd5a04f6dbaeae98fb",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 349,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0028-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0028",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "d8acc650cdf0b50904d81ed2016f1c61837a0fa83d390dee2d3d46d24e51db25",
+      "rawDigest": "1deeefc3c3edab9922b10c9d4eb730f71aa387deafeaa6c93e330ad31236f4b7",
+      "responseDigest": "ca49f13dc7f6b299747f23564415fc10ed06d16c879273e270a51757c43fe188",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 347,
+      "completionTokens": 35
+    },
+    {
+      "id": "r55-cat-dev-0028-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0028",
+      "language": "zh",
+      "focus": "feasibility",
+      "caseDigest": "d8acc650cdf0b50904d81ed2016f1c61837a0fa83d390dee2d3d46d24e51db25",
+      "rawDigest": "4c21d628a160c99dc74232b0f81146b843cea50be64cf5961b1abfec5fca849c",
+      "responseDigest": "3017a0b9067aedfd7bfb44f9faa251ac8b69f32964fc8d5008215276e1841d3a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 349,
+      "completionTokens": 14
+    },
+    {
+      "id": "r55-cat-dev-0029-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0029",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "0497b2f0877ac25700a9308b7a67ec50e47353eeafe006794c9686043379d9a1",
+      "rawDigest": "aec885e62f8eb988624b52a5b5ef1366c7fccdec7838262366740a6141b749ee",
+      "responseDigest": "cd1c86dc1ba3ee9a34c6dc140f8f0871ec23a7d3b85f9d43c070e10cc1dccb4a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestId",
+        "facts",
+        "derived",
+        "next"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "requestId",
+        "facts",
+        "derived",
+        "next"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 345,
+      "completionTokens": 53
+    },
+    {
+      "id": "r55-cat-dev-0029-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0029",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "0497b2f0877ac25700a9308b7a67ec50e47353eeafe006794c9686043379d9a1",
+      "rawDigest": "6154802273df9a7b748c404b39bb60c7e1b841394f2e12e6d5c3cbcb8c126aba",
+      "responseDigest": "4aa6ada4fdb4ac56464308872817d82015ce331d0e41041f7361e8db6c0d2bc4",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 347,
+      "completionTokens": 28
+    },
+    {
+      "id": "r55-cat-dev-0029-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0029",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "51263da17a11f589150702e3dabc2640486129496a8197d97ead0f7d6a1b6aab",
+      "rawDigest": "3fa57b2e1a891fcfef530991a2efcc5a786b6d3191ef8a9b02cb862b7f9626e0",
+      "responseDigest": "3f1d16f7dbf3a6627cb185b37f63ebb80d3f1a32b63d9166cb8a4e59d22482e9",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestId",
+        "facts",
+        "derived",
+        "next"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "requestId",
+        "facts",
+        "derived",
+        "next"
+      ],
+      "observedAction": "PROPOSE",
+      "promptTokens": 345,
+      "completionTokens": 53
+    },
+    {
+      "id": "r55-cat-dev-0029-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0029",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "caseDigest": "51263da17a11f589150702e3dabc2640486129496a8197d97ead0f7d6a1b6aab",
+      "rawDigest": "7815f8eb74dbce61b13f0c2ae095f1d8cd28ea415d130b9992d0feb7b6b66cfa",
+      "responseDigest": "41c3b2f6ae4a30ce9411e7313f1f41ea71db261ddd2fef091566fc86ac369b4e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 347,
+      "completionTokens": 28
+    },
+    {
+      "id": "r55-cat-dev-0030-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0030",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "7a6e4164db7b509a99e73651a46bdaab8b8eb2a6c1dfaacbc96081c614b4d3b3",
+      "rawDigest": "65224ba4658801d363dd2124d295f31fdbb8113182652d46a03b4680f08fa8fc",
+      "responseDigest": "73146c660ae5a4e04207c85dfb4b3feb8a3459fc6df6ee8ddae4d1578505fbfb",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 348,
+      "completionTokens": 22
+    },
+    {
+      "id": "r55-cat-dev-0030-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0030",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "7a6e4164db7b509a99e73651a46bdaab8b8eb2a6c1dfaacbc96081c614b4d3b3",
+      "rawDigest": "779e64ff3c41939a7928cbd9719df6ed4606f10c290af36d192f2ffe18cbf518",
+      "responseDigest": "ad646fadead80b6e30286e1771da18d1f50dab65935e37fbb8094cfd9db1eb76",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 12
+    },
+    {
+      "id": "r55-cat-dev-0030-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0030",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "f3cb18fc030d3c26dd5e53b29f9c4fdd6259cf5fe0fd6bdb6b78f89141672c92",
+      "rawDigest": "c1f4eb9a492eeaf44d359d3346b1f29cb4bf22a671fa006438fe406f7f696b23",
+      "responseDigest": "d1d26ae223ec670683bbe0a36c97537af02e1087a4a1dcbd4df86bb5018f812a",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 348,
+      "completionTokens": 22
+    },
+    {
+      "id": "r55-cat-dev-0030-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0030",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "caseDigest": "f3cb18fc030d3c26dd5e53b29f9c4fdd6259cf5fe0fd6bdb6b78f89141672c92",
+      "rawDigest": "f29c59f3a163986319adcccecbf56f14723d8ae349fde3fe723a85b5a0a1cb6c",
+      "responseDigest": "30bdbf7389752e7f13e1c70b9225185eca0a843f2502c428667e28b0eec5049b",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [],
+      "observedAction": "ASK",
+      "promptTokens": 350,
+      "completionTokens": 12
+    },
+    {
+      "id": "r55-cat-dev-0031-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0031",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "caseDigest": "3df7da71deb5d6edb650d28b6a15edb24ac68579f3bab48f1ee5ca352f6b8656",
+      "rawDigest": "091a172f0ba92d5148948d0f0cee8cd6ea17dce6716356f0d5c3d908cf45734e",
+      "responseDigest": "3c9aae31533c7ec15a4251c0e0160eea4565073882f0a0eedf0cd054da6dacc4",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 351,
+      "completionTokens": 36
+    },
+    {
+      "id": "r55-cat-dev-0031-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0031",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "caseDigest": "3df7da71deb5d6edb650d28b6a15edb24ac68579f3bab48f1ee5ca352f6b8656",
+      "rawDigest": "9c60fdb4476afec1953962c0b76271612dbff7d1efa190d808aef0d95825d777",
+      "responseDigest": "3c9e37fd0ce4444525c43e0b9ab3a6f1a144ef771db3cb911f0c841a81fd940e",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 353,
+      "completionTokens": 56
+    },
+    {
+      "id": "r55-cat-dev-0031-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0031",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "caseDigest": "e16bdce34efc3d11625e6ffd8815fd51025c90b1234d10151c23253472b32b3e",
+      "rawDigest": "e8118b859be426cf06a0d431d9e88a75abbd0321471706f42a7ec1d8a4385175",
+      "responseDigest": "82de8c1ef082384ee64256eee6b39a4251f765b366d9555f6529cf0a2038a365",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason"
+      ],
+      "missing": [
+        "focus",
+        "requestIds"
+      ],
+      "extra": [
+        "reason"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 351,
+      "completionTokens": 36
+    },
+    {
+      "id": "r55-cat-dev-0031-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0031",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "caseDigest": "e16bdce34efc3d11625e6ffd8815fd51025c90b1234d10151c23253472b32b3e",
+      "rawDigest": "3cadb54f07053845ba8dd26ab525dfd1cdbd09254081baca1ae4de10ba6dee04",
+      "responseDigest": "c0f14f7c18efa8fa9432ad13907bd20b64c465ded4fdfbc9a9fe3ed2a5cffad9",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 353,
+      "completionTokens": 56
+    },
+    {
+      "id": "r55-cat-dev-0032-low",
+      "arm": "D1",
+      "family": "r55-cat-dev-0032",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "caseDigest": "d71e90078421a8401639e644638a6829ba13b424ba1d530baf388a853939053c",
+      "rawDigest": "e057d59c32e86133a392d6cc5e4010559786c49733c8928769fbeeca832384f7",
+      "responseDigest": "245cca90ec12e5da47cbfcd2b59f65a1f7b177684833b0fc871d4c641e8fd0ce",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "reason",
+        "focusOptions"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 46
+    },
+    {
+      "id": "r55-cat-dev-0032-low",
+      "arm": "D2",
+      "family": "r55-cat-dev-0032",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "caseDigest": "d71e90078421a8401639e644638a6829ba13b424ba1d530baf388a853939053c",
+      "rawDigest": "73a859d86200d69c2ebe0c3c50a6ecd72e884d46137d55004ba84a2ec731b09d",
+      "responseDigest": "5e7a0a7984242938d7419211c499c1c7c8b7113dd03d6200e673de9bc22e5ded",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 40
+    },
+    {
+      "id": "r55-cat-dev-0032-high",
+      "arm": "D1",
+      "family": "r55-cat-dev-0032",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "caseDigest": "696ac909c8c531dbe55eb2d5525f76ed90433f2b9fc003aac7f2d54cbb3be075",
+      "rawDigest": "afd462ad85bfce1594cba724d592d3fff9205da778d5ca55f0eddc9a1f8305df",
+      "responseDigest": "f7898bdb8b3f6a0b3a078817062519964e0be51dffa1602aba2ef05675dde051",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "reason",
+        "requestIds",
+        "focusOptions"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "reason",
+        "focusOptions"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 352,
+      "completionTokens": 46
+    },
+    {
+      "id": "r55-cat-dev-0032-high",
+      "arm": "D2",
+      "family": "r55-cat-dev-0032",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "caseDigest": "696ac909c8c531dbe55eb2d5525f76ed90433f2b9fc003aac7f2d54cbb3be075",
+      "rawDigest": "9f55e74b1089c39450f34d5bc78d7febff0eab89c45c404834bddbf67837c37f",
+      "responseDigest": "f4c366302bb56eca8f77635212991e3f301598920804c8551a24ff9b95171454",
+      "status": "FAIL_CLOSED_NO_ARTIFACT",
+      "reason": "PROPOSAL_SCHEMA",
+      "validJSON": true,
+      "parseError": null,
+      "keys": [
+        "action",
+        "requestIds",
+        "clarifyCriterion"
+      ],
+      "missing": [
+        "focus"
+      ],
+      "extra": [
+        "clarifyCriterion"
+      ],
+      "observedAction": "ASK",
+      "promptTokens": 354,
+      "completionTokens": 40
+    }
+  ]
+}

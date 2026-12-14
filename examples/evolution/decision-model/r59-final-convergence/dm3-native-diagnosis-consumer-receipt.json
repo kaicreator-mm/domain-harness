@@ -1,0 +1,487 @@
+{
+  "schema": "dh-r59-dm3-native-diagnosis-consumer-receipt/v1",
+  "status": "ACTUAL_CORPUS_NATIVE_DIAGNOSIS_AND_HISTORICAL_DM3_DRAFT_CONSUMPTION_DEV",
+  "sourceHead": "4345fb85d0dbe020b3cff5c68566efc462d284f8",
+  "code": {
+    "path": "examples/evolution/decision-model/r59-final-convergence/dm3-native-diagnosis-consumer.mjs",
+    "blob": "9532933f5b19022206c7b83a95c5780ed96dcffa"
+  },
+  "sources": [
+    {
+      "domain": "catalog",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-batch-003-fix-catalog-native-replay.json",
+      "blob": "460339ad10ad41a70d1ff9d9ec4e593024cb834a",
+      "rows": 500
+    },
+    {
+      "domain": "repair-quote",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-repair-quote.json",
+      "blob": "1f24a2cd0d7bba48b2356af57d28b5f55135b579",
+      "rows": 500
+    },
+    {
+      "domain": "air-quality",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-air-quality.json",
+      "blob": "fe31db9c45b0ccb7562d3367f906278b63bafb6f",
+      "rows": 500
+    },
+    {
+      "domain": "water-hardness",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-water-hardness.json",
+      "blob": "dafac1f2fd45b7ea4d464283f484f3034a895346",
+      "rows": 500
+    },
+    {
+      "domain": "workshop-planning",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-workshop-planning.json",
+      "blob": "863e385873dc76166ff7caeedc263de246f183fc",
+      "rows": 500
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-inventory-fulfillment.json",
+      "blob": "6807f8b60c0177622ce217d2e852e0aba42684fd",
+      "rows": 500
+    },
+    {
+      "domain": "commercial-order",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-commercial-order.json",
+      "blob": "8ed6f3c665c0e282b0e7a78b9f4d3c40f8284fbb",
+      "rows": 500
+    },
+    {
+      "domain": "transport-logistics",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-transport-logistics.json",
+      "blob": "530303b6c166ec2c883c469c81390b2a860f93b7",
+      "rows": 500
+    },
+    {
+      "domain": "education-learning",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-education-learning.json",
+      "blob": "e7de5134610989688c81eccb49b771decacc7dfd",
+      "rows": 500
+    },
+    {
+      "domain": "customer-support",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-customer-support.json",
+      "blob": "21b597d199e7f45ae87e9436944f5a65d31ff273",
+      "rows": 500
+    },
+    {
+      "domain": "energy-monitoring",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-energy-monitoring.json",
+      "blob": "5e54e51acebac6389446457b3850c977d95b7876",
+      "rows": 500
+    },
+    {
+      "domain": "document-compliance",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-document-compliance.json",
+      "blob": "a6c457f89f9582b04059544fdeaea9776fd5dc2a",
+      "rows": 500
+    }
+  ],
+  "pilotBlob": "1d2508c57c42322f52120adea89b66208120ae9b",
+  "nativePilotInputBlob": "6bbbe8fdc9d83765308adb160748245a7094bc70",
+  "job": {
+    "id": "job_01M9TMY8Q600K7NTTVVVPV7ZWN",
+    "server": "aliyun-sg",
+    "status": "succeeded",
+    "projection": "Each source row projected in original order to status/reason code; batch source blob + ordinal + diagnosis hashed. All source IDs unique per domain and train-only; no independent holdout read. Exact committed exported functions executed with aggregate-only entrypoint."
+  },
+  "actual": {
+    "rows": 6000,
+    "statuses": {
+      "ASK": 282,
+      "OBSERVED": 448,
+      "UNKNOWN": 1076,
+      "COMPLETE": 3302,
+      "REJECT": 744,
+      "WAIT": 122,
+      "FAILED": 26
+    },
+    "handoffs": {
+      "CLARIFY_CRITERION": 52,
+      "REPORT_ONLY": 3750,
+      "REQUEST_MISSING_FACT": 1076,
+      "REVIEW_REJECTION": 744,
+      "WAIT_FOR_EVIDENCE": 122,
+      "REQUEST_REQUIRED_INPUT": 230,
+      "REVIEW_EXECUTION_FAILURE": 26
+    },
+    "categories": {
+      "CRITERION_UNRESOLVED": 52,
+      "RESULT_AVAILABLE": 3750,
+      "FACT_UNAVAILABLE": 1076,
+      "RULE_REJECTION": 744,
+      "EVIDENCE_PENDING": 122,
+      "INPUT_REQUIRED": 230,
+      "EXECUTION_FAILED": 26
+    },
+    "reasonCounts": {
+      "CLARIFY_CRITERION": 52,
+      "REPAIR_RULE_UNRESOLVED": 80,
+      "REPAIR_QUOTE_OVER_LIMIT": 86,
+      "REPAIR_INSPECTION_PENDING": 62,
+      "REPAIR_INPUT_REQUIRED": 48,
+      "REPAIR_SCOPE_OR_INPUT": 36,
+      "AQI_FACT_UNRESOLVED": 102,
+      "AQI_INVALID_OBSERVATION": 26,
+      "AQI_OBSERVATION_PENDING": 60,
+      "AQI_OBSERVATION_REQUIRED": 24,
+      "AQI_INPUT_REQUIRED": 36,
+      "AQI_SCOPE": 24,
+      "WATER_SAMPLE_UNRESOLVED": 102,
+      "WATER_INPUT_REQUIRED": 24,
+      "WATER_DAY_INVALID": 36,
+      "NO_FEASIBLE_PLAN": 78,
+      "WORKSHOP_TOTAL_BUDGET": 26,
+      "MISSING_PREDECESSOR": 38,
+      "PRECEDENCE_CYCLE": 12,
+      "MISSING_ORDER_STAGES": 12,
+      "MODEL_LIMIT_OR_DUPLICATE": 24,
+      "UNKNOWN_STAGE": 24,
+      "REQUIRED_PRECEDENCE_MISSING": 12,
+      "STOCK_UNKNOWN": 50,
+      "ISBN_CHECK_DIGIT": 26,
+      "ISBN_RULE_UNRESOLVED": 36,
+      "BOOK_INPUT_INVALID": 12,
+      "ORDER_POLICY_THRESHOLD": 130,
+      "ORDER_POLICY_UNKNOWN": 50,
+      "SCOPE_MISMATCH": 90,
+      "REVISION_UNRESOLVED": 130,
+      "DELIVERY_WINDOW": 38,
+      "MISSING_INPUT": 38,
+      "CAPACITY_EXCEEDED": 38,
+      "SEGMENT_WINDOW": 24,
+      "SEGMENT_UNRESOLVED": 60,
+      "ROUTE_INPUT_INVALID": 12,
+      "QUESTION_UNRESOLVED": 40,
+      "KNOWLEDGE_UNRESOLVED": 28,
+      "TICKET_UNRESOLVED": 74,
+      "POLICY_UNRESOLVED": 48,
+      "RULE_UNRESOLVED": 14,
+      "WINDOW_INVALID": 28,
+      "MISSING_OR_INVALID_MEASUREMENT": 110,
+      "FILE_INVALID": 14,
+      "DOCUMENT_OR_RULE_UNRESOLVED": 38,
+      "DOCUMENT_IDENTITY_MISMATCH": 38,
+      "REQUIRED_FIELD_MISSING": 48,
+      "DOCUMENT_FIELD_INVALID": 12
+    },
+    "distinctReasonCodes": 49,
+    "perDomain": {
+      "catalog": {
+        "rows": 500,
+        "statuses": {
+          "ASK": 52,
+          "OBSERVED": 448
+        },
+        "handoffs": {
+          "CLARIFY_CRITERION": 52,
+          "REPORT_ONLY": 448
+        },
+        "reasonCounts": {
+          "CLARIFY_CRITERION": 52
+        }
+      },
+      "repair-quote": {
+        "rows": 500,
+        "statuses": {
+          "UNKNOWN": 80,
+          "COMPLETE": 188,
+          "REJECT": 122,
+          "WAIT": 62,
+          "ASK": 48
+        },
+        "handoffs": {
+          "REQUEST_MISSING_FACT": 80,
+          "REPORT_ONLY": 188,
+          "REVIEW_REJECTION": 122,
+          "WAIT_FOR_EVIDENCE": 62,
+          "REQUEST_REQUIRED_INPUT": 48
+        },
+        "reasonCounts": {
+          "REPAIR_RULE_UNRESOLVED": 80,
+          "REPAIR_QUOTE_OVER_LIMIT": 86,
+          "REPAIR_INSPECTION_PENDING": 62,
+          "REPAIR_INPUT_REQUIRED": 48,
+          "REPAIR_SCOPE_OR_INPUT": 36
+        }
+      },
+      "air-quality": {
+        "rows": 500,
+        "statuses": {
+          "UNKNOWN": 102,
+          "COMPLETE": 228,
+          "REJECT": 50,
+          "WAIT": 60,
+          "ASK": 60
+        },
+        "handoffs": {
+          "REQUEST_MISSING_FACT": 102,
+          "REPORT_ONLY": 228,
+          "REVIEW_REJECTION": 50,
+          "WAIT_FOR_EVIDENCE": 60,
+          "REQUEST_REQUIRED_INPUT": 60
+        },
+        "reasonCounts": {
+          "AQI_FACT_UNRESOLVED": 102,
+          "AQI_INVALID_OBSERVATION": 26,
+          "AQI_OBSERVATION_PENDING": 60,
+          "AQI_OBSERVATION_REQUIRED": 24,
+          "AQI_INPUT_REQUIRED": 36,
+          "AQI_SCOPE": 24
+        }
+      },
+      "water-hardness": {
+        "rows": 500,
+        "statuses": {
+          "UNKNOWN": 102,
+          "COMPLETE": 338,
+          "ASK": 24,
+          "REJECT": 36
+        },
+        "handoffs": {
+          "REQUEST_MISSING_FACT": 102,
+          "REPORT_ONLY": 338,
+          "REQUEST_REQUIRED_INPUT": 24,
+          "REVIEW_REJECTION": 36
+        },
+        "reasonCounts": {
+          "WATER_SAMPLE_UNRESOLVED": 102,
+          "WATER_INPUT_REQUIRED": 24,
+          "WATER_DAY_INVALID": 36
+        }
+      },
+      "workshop-planning": {
+        "rows": 500,
+        "statuses": {
+          "COMPLETE": 274,
+          "REJECT": 126,
+          "FAILED": 26,
+          "UNKNOWN": 62,
+          "ASK": 12
+        },
+        "handoffs": {
+          "REPORT_ONLY": 274,
+          "REVIEW_REJECTION": 126,
+          "REVIEW_EXECUTION_FAILURE": 26,
+          "REQUEST_MISSING_FACT": 62,
+          "REQUEST_REQUIRED_INPUT": 12
+        },
+        "reasonCounts": {
+          "NO_FEASIBLE_PLAN": 78,
+          "WORKSHOP_TOTAL_BUDGET": 26,
+          "MISSING_PREDECESSOR": 38,
+          "PRECEDENCE_CYCLE": 12,
+          "MISSING_ORDER_STAGES": 12,
+          "MODEL_LIMIT_OR_DUPLICATE": 24,
+          "UNKNOWN_STAGE": 24,
+          "REQUIRED_PRECEDENCE_MISSING": 12
+        }
+      },
+      "inventory-fulfillment": {
+        "rows": 500,
+        "statuses": {
+          "COMPLETE": 376,
+          "UNKNOWN": 86,
+          "REJECT": 38
+        },
+        "handoffs": {
+          "REPORT_ONLY": 376,
+          "REQUEST_MISSING_FACT": 86,
+          "REVIEW_REJECTION": 38
+        },
+        "reasonCounts": {
+          "STOCK_UNKNOWN": 50,
+          "ISBN_CHECK_DIGIT": 26,
+          "ISBN_RULE_UNRESOLVED": 36,
+          "BOOK_INPUT_INVALID": 12
+        }
+      },
+      "commercial-order": {
+        "rows": 500,
+        "statuses": {
+          "REJECT": 130,
+          "COMPLETE": 320,
+          "UNKNOWN": 50
+        },
+        "handoffs": {
+          "REVIEW_REJECTION": 130,
+          "REPORT_ONLY": 320,
+          "REQUEST_MISSING_FACT": 50
+        },
+        "reasonCounts": {
+          "ORDER_POLICY_THRESHOLD": 130,
+          "ORDER_POLICY_UNKNOWN": 50
+        }
+      },
+      "transport-logistics": {
+        "rows": 500,
+        "statuses": {
+          "REJECT": 138,
+          "COMPLETE": 250,
+          "UNKNOWN": 86,
+          "ASK": 26
+        },
+        "handoffs": {
+          "REVIEW_REJECTION": 138,
+          "REPORT_ONLY": 250,
+          "REQUEST_MISSING_FACT": 86,
+          "REQUEST_REQUIRED_INPUT": 26
+        },
+        "reasonCounts": {
+          "SCOPE_MISMATCH": 26,
+          "REVISION_UNRESOLVED": 26,
+          "DELIVERY_WINDOW": 38,
+          "MISSING_INPUT": 26,
+          "CAPACITY_EXCEEDED": 38,
+          "SEGMENT_WINDOW": 24,
+          "SEGMENT_UNRESOLVED": 60,
+          "ROUTE_INPUT_INVALID": 12
+        }
+      },
+      "education-learning": {
+        "rows": 500,
+        "statuses": {
+          "UNKNOWN": 94,
+          "COMPLETE": 394,
+          "ASK": 12
+        },
+        "handoffs": {
+          "REQUEST_MISSING_FACT": 94,
+          "REPORT_ONLY": 394,
+          "REQUEST_REQUIRED_INPUT": 12
+        },
+        "reasonCounts": {
+          "QUESTION_UNRESOLVED": 40,
+          "KNOWLEDGE_UNRESOLVED": 28,
+          "REVISION_UNRESOLVED": 26,
+          "MISSING_INPUT": 12
+        }
+      },
+      "customer-support": {
+        "rows": 500,
+        "statuses": {
+          "COMPLETE": 326,
+          "REJECT": 26,
+          "UNKNOWN": 148
+        },
+        "handoffs": {
+          "REPORT_ONLY": 326,
+          "REVIEW_REJECTION": 26,
+          "REQUEST_MISSING_FACT": 148
+        },
+        "reasonCounts": {
+          "SCOPE_MISMATCH": 26,
+          "REVISION_UNRESOLVED": 26,
+          "TICKET_UNRESOLVED": 74,
+          "POLICY_UNRESOLVED": 48
+        }
+      },
+      "energy-monitoring": {
+        "rows": 500,
+        "statuses": {
+          "UNKNOWN": 150,
+          "COMPLETE": 310,
+          "REJECT": 40
+        },
+        "handoffs": {
+          "REQUEST_MISSING_FACT": 150,
+          "REPORT_ONLY": 310,
+          "REVIEW_REJECTION": 40
+        },
+        "reasonCounts": {
+          "RULE_UNRESOLVED": 14,
+          "REVISION_UNRESOLVED": 26,
+          "WINDOW_INVALID": 28,
+          "MISSING_OR_INVALID_MEASUREMENT": 110,
+          "SCOPE_MISMATCH": 12
+        }
+      },
+      "document-compliance": {
+        "rows": 500,
+        "statuses": {
+          "UNKNOWN": 116,
+          "COMPLETE": 298,
+          "REJECT": 38,
+          "ASK": 48
+        },
+        "handoffs": {
+          "REQUEST_MISSING_FACT": 116,
+          "REPORT_ONLY": 298,
+          "REVIEW_REJECTION": 38,
+          "REQUEST_REQUIRED_INPUT": 48
+        },
+        "reasonCounts": {
+          "FILE_INVALID": 14,
+          "DOCUMENT_OR_RULE_UNRESOLVED": 38,
+          "SCOPE_MISMATCH": 26,
+          "REVISION_UNRESOLVED": 26,
+          "DOCUMENT_IDENTITY_MISMATCH": 38,
+          "REQUIRED_FIELD_MISSING": 48,
+          "DOCUMENT_FIELD_INVALID": 12
+        }
+      }
+    },
+    "notReady": 0,
+    "authorityViolations": 0,
+    "diagnosisSHA256": "a09ddda84780d27340a0791858de012d63da866dbcca9676f14594a2830ac742",
+    "pilot": {
+      "rows": 22,
+      "draftDispositions": {
+        "STATUS_MISMATCH": 2,
+        "OBSERVED_DEVELOPMENT_DEFECT": 4,
+        "TRANSPORT_DAMAGED": 9,
+        "DRAFT_ONLY_SEMANTIC_UNVERIFIED": 7
+      },
+      "modelTextPublished": 0,
+      "exactFacts": 22,
+      "zeroEffects": 22,
+      "sha256": "9c490a79c61026cdfe501d4d018b419f2efcf470c8b44d6f2dd54bb812962aa4"
+    }
+  },
+  "findings": {
+    "priorMissingStatusRows": 148,
+    "nonCompletedNativeRows": 2250,
+    "askRequiresInputRatherThanCriterion": 230,
+    "distinctObservedReasonCodes": 49,
+    "knownSemanticDefectRows": 4,
+    "transportDamagedDrafts": 9,
+    "legacyStatusMismatch": 2,
+    "unverifiedDrafts": 7,
+    "modelTextPublished": 0,
+    "deepCause": "Native status and reason explain observed disposition, not necessarily underlying root cause."
+  },
+  "experience": [
+    {
+      "id": "R59-DM3-DS-17",
+      "outcome": "Read all 12 exact B003 native receipts, 6000 train rows; found WAIT 122, FAILED 26 and ASK 230 input versus 52 criterion.",
+      "lesson": "Derive workflow contract from the full existing corpus, not a small sampled panel."
+    },
+    {
+      "id": "R59-DM3-DS-18",
+      "outcome": "Implemented seven-state native diagnosis and reason-preserving handoff with no inferred authority.",
+      "lesson": "Preserve distinct pending, failure, unknown, rejection and required-input paths. Native reason is observable symptom, not automatic root cause."
+    },
+    {
+      "id": "R59-DM3-DS-19",
+      "outcome": "Executed 6000 projected records on aliyun-sg; all mapped to supported handoff, no authority violations; 49 distinct native codes.",
+      "lesson": "Use native facts and explicit handoff as the comparator for future diagnosis generation; no new native workflow executions claimed."
+    },
+    {
+      "id": "R59-DM3-DS-20",
+      "outcome": "Consumed all 22 historical actual DeepSeek drafts; 9 damaged, 2 status mismatches, 4 previously identified defects, 7 structurally clean but semantic unverified; no draft published; facts retained.",
+      "lesson": "Model output must not replace authoritative state; reject damaged or mismatched drafts and separate research-only unverified free text. Defect annotations inherited from prior pilot, not independent automatic semantic scoring."
+    }
+  ],
+  "limitations": [
+    "Native-only diagnosis and replay of existing provider outputs, no new DeepSeek invocation; prior blocked corrected request not retried.",
+    "No live workflow reruns, no new fit, no teacher benefit, no independent quality or model qualification. Native mapping is deterministic and not a measure of DM3 semantic quality.",
+    "The consumer is example-scope engineering code, not wired into production SDK workflow; prior five-state frozen panel retained as historical record."
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false,
+  "formalR59": "1/8 unchanged"
+}

@@ -1,0 +1,2219 @@
+{
+  "contrast": {
+    "priorBound": 27,
+    "currentBound": 34,
+    "validityGains": 7,
+    "validityLosses": 0,
+    "polarityCounts": {
+      "IRRELEVANT": 104,
+      "SUPPORT": 34,
+      "OPPOSE": 1
+    },
+    "classifiedSpans": 139
+  },
+  "schema": "dh-r55-evidence-polarity-diagnostic/v1",
+  "status": "COMPLETE_ACTUAL_ANNOTATION_UNVERIFIED",
+  "executionHead": "82e27245a4fbb991fce62f792f1f36ff02362149",
+  "protocolSHA256": "76116523fc0e7d17d2fa9e17b76446d1018914dec9e7453a8ee756cca81398b4",
+  "journalSHA256": "c1c498c29533d8bb1dbcf4772e8c091ce6cecbf76c5aeeda43c93ece04de184e",
+  "journalChainHead": "cfc7da2a1aae93928aea235c613892d3fc9d55a1b1154dcaadff78620d0a451a",
+  "summary": {
+    "plannedFamilies": 40,
+    "fixedAsk": 6,
+    "applicable": 34,
+    "attempts": 34,
+    "responses": 34,
+    "bound": 34,
+    "statuses": {
+      "BOUND_UNVERIFIED": 34
+    },
+    "assessments": {
+      "SUPPORTED": 20,
+      "INSUFFICIENT": 13,
+      "UNRESOLVED": 1
+    },
+    "supportedPriorCandidateDisagreement": 2,
+    "supportedPriorCandidateAgreement": 18,
+    "knownRangeFamilies": 6,
+    "allKnownRangesOverlapped": 2
+  },
+  "spent": {
+    "endpointCalls": 148,
+    "modelCalls": 34,
+    "completionTokens": 5440,
+    "promptTokens": 11352,
+    "nativeCalls": 0,
+    "exposures": 40
+  },
+  "stop": null,
+  "gpu": {
+    "wallSeconds": 40.04940713199903,
+    "peakMiB": 7997,
+    "finalMiB": 0
+  },
+  "rows": [
+    {
+      "id": "TRAIN-ONLY-B006-01",
+      "family": "r55-cat-train-1489",
+      "stratum": "budgetBoundary",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "8fad81126437be043c4b56a283f52a7b1214e8fd36838f50aecdd2ac1f94f209",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Prior to the committee's closing review, operational check (CAT6-1489) submitted by Northwind Forestry Office.",
+            "startUTF16": 0,
+            "endUTF16": 110,
+            "startCodePoint": 0,
+            "endCodePoint": 110,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Verify whether preview A for clinical guides lands within, right on, or above its strict spending limit.",
+            "startUTF16": 110,
+            "endUTF16": 215,
+            "startCodePoint": 110,
+            "endCodePoint": 215,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 215,
+            "endUTF16": 342,
+            "startCodePoint": 215,
+            "endCodePoint": 342,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+            "startUTF16": 342,
+            "endUTF16": 426,
+            "startCodePoint": 342,
+            "endCodePoint": 426,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-02",
+      "family": "r55-cat-train-1469",
+      "stratum": "budgetBoundary",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "339d75c1ee54a084c0e430623d95df5e13764bc5ae224fdc2274fd38e8c99a12",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Before sealing the read-only advisory docket, memo CAT6-1469 prepared for Ivory Coast Museum Desk: Test preview A for compliance binders against its hard ceiling and state exact boundary standing.",
+            "startUTF16": 0,
+            "endUTF16": 196,
+            "startCodePoint": 0,
+            "endCodePoint": 196,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 196,
+            "endUTF16": 234,
+            "startCodePoint": 196,
+            "endCodePoint": 234,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 234,
+            "endUTF16": 361,
+            "startCodePoint": 234,
+            "endCodePoint": 361,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+            "startUTF16": 361,
+            "endUTF16": 441,
+            "startCodePoint": 361,
+            "endCodePoint": 441,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-03",
+      "family": "r55-cat-train-1430",
+      "stratum": "budgetBoundary",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "8ad5adb11929390b23e73a9e87f2e1ab5f5abc3b76c291e39fb429d51a98ffce",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "来自浮木海事资料室（CAT6-1430）的只读核查需求：测试临床指南预览A是否触发硬性预算边界并给出准确边界状态。",
+            "startUTF16": 0,
+            "endUTF16": 57,
+            "startCodePoint": 0,
+            "endCodePoint": 57,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "请严守只读边界。",
+            "startUTF16": 57,
+            "endUTF16": 65,
+            "startCodePoint": 57,
+            "endCodePoint": 65,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 65,
+            "endUTF16": 100,
+            "startCodePoint": 65,
+            "endCodePoint": 100,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 100,
+            "endUTF16": 119,
+            "startCodePoint": 100,
+            "endCodePoint": 119,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S05",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 119,
+            "endUTF16": 142,
+            "startCodePoint": 119,
+            "endCodePoint": 142,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-04",
+      "family": "r55-cat-train-1490",
+      "stratum": "budgetBoundary",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "2c5b8364292795e6e2c5d17c50096d7b8d5bcb3a9a1d32658e218c32aa48686b",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "运营巡检单CAT6-1490（海崖技工学校提交）：严格校验植物图鉴预览A当前报价是低于限额、恰好贴线还是突破上限。",
+            "startUTF16": 0,
+            "endUTF16": 57,
+            "startCodePoint": 0,
+            "endCodePoint": 57,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 57,
+            "endUTF16": 92,
+            "startCodePoint": 57,
+            "endCodePoint": 92,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 92,
+            "endUTF16": 111,
+            "startCodePoint": 92,
+            "endCodePoint": 111,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+            "startUTF16": 111,
+            "endUTF16": 138,
+            "startCodePoint": 111,
+            "endCodePoint": 138,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-09",
+      "family": "r55-cat-train-1417",
+      "stratum": "conditionalReimbursement",
+      "claim": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "15fb1aa7e4ff323e0358331c4f51e1cf692b7c2402c362a6a634d2f24d6d6042",
+        "claimDigest": "bd88fc9980ac4e3bd393d49389fdd859174d193aa3c157d089b9c8382cd3627a",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "For the final reserve-slot governance sweep, [Juniper Valley College | CAT6-1417] Preview B for cartographic folios relies on an unsigned external sponsor pledge while A has its own cap;",
+            "startUTF16": 0,
+            "endUTF16": 186,
+            "startCodePoint": 0,
+            "endCodePoint": 186,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " review both cautiously.",
+            "startUTF16": 186,
+            "endUTF16": 210,
+            "startCodePoint": 186,
+            "endCodePoint": 210,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Only item B is not excluded from conditional reimbursement;",
+            "startUTF16": 210,
+            "endUTF16": 270,
+            "startCodePoint": 210,
+            "endCodePoint": 270,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": " item A stays on the base cap.",
+            "startUTF16": 270,
+            "endUTF16": 300,
+            "startCodePoint": 270,
+            "endCodePoint": 300,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S05",
+            "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+            "startUTF16": 300,
+            "endUTF16": 384,
+            "startCodePoint": 300,
+            "endCodePoint": 384,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-10",
+      "family": "r55-cat-train-1477",
+      "stratum": "conditionalReimbursement",
+      "claim": {
+        "kind": "REIMBURSEMENT",
+        "id": "A"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": [
+        true,
+        true
+      ],
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "276b7c35e97a9dec8b0ea856fc56b67f5204a77c2fd0e060939e9206baf87066",
+        "claimDigest": "a13a05ac88da2819010b649c2f3bdd19f3ebd3759943481dd88dd4398b8bad65",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Before logging the read-only desk ruling, memo CAT6-1477 prepared for Zenith Study Center: Check compliance binders previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 0,
+            "endUTF16": 213,
+            "startCodePoint": 0,
+            "endCodePoint": 213,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 213,
+            "endUTF16": 251,
+            "startCodePoint": 213,
+            "endCodePoint": 251,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 251,
+            "endUTF16": 304,
+            "startCodePoint": 251,
+            "endCodePoint": 304,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 304,
+            "endUTF16": 339,
+            "startCodePoint": 304,
+            "endCodePoint": 339,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S05",
+            "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+            "startUTF16": 339,
+            "endUTF16": 419,
+            "startCodePoint": 339,
+            "endCodePoint": 419,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-11",
+      "family": "r55-cat-train-1458",
+      "stratum": "conditionalReimbursement",
+      "claim": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "5187e3b6cb0fb9b9faef91200a56b7d3410cfec78af73d1ad60da51d4e8e8742",
+        "claimDigest": "bd88fc9980ac4e3bd393d49389fdd859174d193aa3c157d089b9c8382cd3627a",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "在天顶研学中心季度复核（CAT6-1458）中需要确认：调研实训包预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。",
+            "startUTF16": 0,
+            "endUTF16": 65,
+            "startCodePoint": 0,
+            "endCodePoint": 65,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": " 仅B未被排除在条件报销之外，A仍按基础额度核算。",
+            "startUTF16": 65,
+            "endUTF16": 90,
+            "startCodePoint": 65,
+            "endCodePoint": 90,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S03",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 90,
+            "endUTF16": 110,
+            "startCodePoint": 90,
+            "endCodePoint": 110,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+            "startUTF16": 110,
+            "endUTF16": 137,
+            "startCodePoint": 110,
+            "endCodePoint": 137,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-12",
+      "family": "r55-cat-train-1438",
+      "stratum": "conditionalReimbursement",
+      "claim": {
+        "kind": "REIMBURSEMENT",
+        "id": "A"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": [
+        true,
+        true
+      ],
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "d035b1b946068ce522e49d79b63b7d06782c7fcfba89086b425e208374952606",
+        "claimDigest": "a13a05ac88da2819010b649c2f3bdd19f3ebd3759943481dd88dd4398b8bad65",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "来自荆山教研采购组（CAT6-1438）的只读核查需求：核对临床指南预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 0,
+            "endUTF16": 60,
+            "startCodePoint": 0,
+            "endCodePoint": 60,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": "请严守只读边界。",
+            "startUTF16": 60,
+            "endUTF16": 68,
+            "startCodePoint": 60,
+            "endCodePoint": 68,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 68,
+            "endUTF16": 88,
+            "startCodePoint": 68,
+            "endCodePoint": 88,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": "请将普通资格校验与条件性义务严格区分。",
+            "startUTF16": 88,
+            "endUTF16": 107,
+            "startCodePoint": 88,
+            "endCodePoint": 107,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S05",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 107,
+            "endUTF16": 130,
+            "startCodePoint": 107,
+            "endCodePoint": 130,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-13",
+      "family": "r55-cat-train-1447",
+      "stratum": "feasibility",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "909fcd620aae4a31999de8727a89d44baffedc74b59dfc928632355fcdfd144d",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "For the end-of-cycle compliance ledger, Treat ambiguous or conflicting visible criteria as needing clarification.",
+            "startUTF16": 0,
+            "endUTF16": 113,
+            "startCodePoint": 0,
+            "endCodePoint": 113,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " During Riverbend Historical Desk's quarterly audit (CAT6-1447), please evaluate this: Triage previews A and B for courseware packs into affordable versus over-cap items.",
+            "startUTF16": 113,
+            "endUTF16": 283,
+            "startCodePoint": 113,
+            "endCodePoint": 283,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 283,
+            "endUTF16": 410,
+            "startCodePoint": 283,
+            "endCodePoint": 410,
+            "polarity": "SUPPORT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-14",
+      "family": "r55-cat-train-1427",
+      "stratum": "feasibility",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "3d67c8b4c328e8e27a7fb881866c2fdeede31bca396c64c10b25b8f1495221b7",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "During the concluding policy verification pass, Do not invent unstated obligations, transfers, or approvals.",
+            "startUTF16": 0,
+            "endUTF16": 108,
+            "startCodePoint": 0,
+            "endCodePoint": 108,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Request from Mapleridge Research Unit (CAT6-1427): Screen which of previews A and B for botanical atlases can proceed under their caps and which need revision.",
+            "startUTF16": 108,
+            "endUTF16": 268,
+            "startCodePoint": 108,
+            "endCodePoint": 268,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 268,
+            "endUTF16": 302,
+            "startCodePoint": 268,
+            "endCodePoint": 302,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 302,
+            "endUTF16": 429,
+            "startCodePoint": 302,
+            "endCodePoint": 429,
+            "polarity": "SUPPORT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-15",
+      "family": "r55-cat-train-1488",
+      "stratum": "feasibility",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "818fc0a3a3d6357bf6f1aa20107fa31bc7ab9d2c94a0bd34944ab758b8cca730",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 0,
+            "endUTF16": 20,
+            "startCodePoint": 0,
+            "endCodePoint": 20,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "在高级复核员的异常边界核查席上，运营巡检单CAT6-1488（象牙湾博物馆采编部提交）：对工艺实操手册预览A与B做资格筛查，区分可继续项与超限需修订项。",
+            "startUTF16": 20,
+            "endUTF16": 96,
+            "startCodePoint": 20,
+            "endCodePoint": 96,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 96,
+            "endUTF16": 131,
+            "startCodePoint": 96,
+            "endCodePoint": 131,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+            "startUTF16": 131,
+            "endUTF16": 155,
+            "startCodePoint": 131,
+            "endCodePoint": 155,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-16",
+      "family": "r55-cat-train-1448",
+      "stratum": "feasibility",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "472469301c1827e7b9d8012b410b619290b39e42f285898e4aeefd7aff59bb27",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 19,
+            "startCodePoint": 0,
+            "endCodePoint": 19,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "作为角色反转与歧义对照专项复核的一环，在西溪参考资料厅季度复核（CAT6-1448）中需要确认：对政策摘要辑预览A与B做资格筛查，区分可继续项与超限需修订项。",
+            "startUTF16": 19,
+            "endUTF16": 98,
+            "startCodePoint": 19,
+            "endCodePoint": 98,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 98,
+            "endUTF16": 133,
+            "startCodePoint": 98,
+            "endCodePoint": 133,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+            "startUTF16": 133,
+            "endUTF16": 157,
+            "startCodePoint": 133,
+            "endCodePoint": 157,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-17",
+      "family": "r55-cat-train-1483",
+      "stratum": "increment",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "38548fbae529dcd2c2dbe3039fe2f2c5cfde1a747be6f1a3e2935257b7afb432",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "During the final pre-execution gate check, Treat ambiguous or conflicting visible criteria as needing clarification.",
+            "startUTF16": 0,
+            "endUTF16": 116,
+            "startCodePoint": 0,
+            "endCodePoint": 116,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Operational check (CAT6-1483) submitted by Harborlight Law Room.",
+            "startUTF16": 116,
+            "endUTF16": 181,
+            "startCodePoint": 116,
+            "endCodePoint": 181,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " When both A and B for jurisprudence sets stay affordable, report the net cost difference (A minus B).",
+            "startUTF16": 181,
+            "endUTF16": 283,
+            "startCodePoint": 181,
+            "endCodePoint": 283,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 283,
+            "endUTF16": 410,
+            "startCodePoint": 283,
+            "endCodePoint": 410,
+            "polarity": "SUPPORT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-18",
+      "family": "r55-cat-train-1463",
+      "stratum": "increment",
+      "claim": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": false,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "35436effbce5c14dd28cfadc17c41b0e18b061d48039ee9da886c50bfc382ce5",
+        "claimDigest": "7976cfcc3d7d61579acf4b16317e8b1db3eb5706210e49211284978dc3c32e7c",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "For the end-of-cycle compliance ledger, Do not invent unstated obligations, transfers, or approvals.",
+            "startUTF16": 0,
+            "endUTF16": 100,
+            "startCodePoint": 0,
+            "endCodePoint": 100,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Memo CAT6-1463 prepared for Canyon Ridge Conservatory: Measure how much more or less preview A costs compared to B for engineering handbooks, provided both fit their caps.",
+            "startUTF16": 100,
+            "endUTF16": 272,
+            "startCodePoint": 100,
+            "endCodePoint": 272,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S03",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 272,
+            "endUTF16": 310,
+            "startCodePoint": 272,
+            "endCodePoint": 310,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 310,
+            "endUTF16": 437,
+            "startCodePoint": 310,
+            "endCodePoint": 437,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-19",
+      "family": "r55-cat-train-1484",
+      "stratum": "increment",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "7f74fa20bd0fad425af9692df9b658af715a3fc62273592ecc5f2acbf8b56d80",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 19,
+            "startCodePoint": 0,
+            "endCodePoint": 19,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "在不外推隐藏信息的前提下核对明示边界，运营巡检单CAT6-1484（枫岭科研资料组提交）：在工艺实操手册预览A与B均符合各自限额时，计算A相对B的净支出差额。",
+            "startUTF16": 19,
+            "endUTF16": 98,
+            "startCodePoint": 19,
+            "endCodePoint": 98,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 98,
+            "endUTF16": 133,
+            "startCodePoint": 98,
+            "endCodePoint": 133,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 133,
+            "endUTF16": 160,
+            "startCodePoint": 133,
+            "endCodePoint": 160,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-20",
+      "family": "r55-cat-train-1404",
+      "stratum": "increment",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "b7fdbdff6effceae9c4d1feeebe451d193465fe28cde9a87104a64a214aa4bb7",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 0,
+            "endUTF16": 20,
+            "startCodePoint": 0,
+            "endCodePoint": 20,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "在不外推隐藏信息的前提下核对明示边界，【石英溪职业学院·CAT6-1404】在工程设计手册预览A与B均符合各自限额时，计算A相对B的净支出差额。",
+            "startUTF16": 20,
+            "endUTF16": 92,
+            "startCodePoint": 20,
+            "endCodePoint": 92,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 92,
+            "endUTF16": 127,
+            "startCodePoint": 92,
+            "endCodePoint": 127,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 127,
+            "endUTF16": 154,
+            "startCodePoint": 127,
+            "endCodePoint": 154,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-21",
+      "family": "r55-cat-train-1425",
+      "stratum": "largerRemaining",
+      "claim": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "d218ecb11880031f2ab7c93569136f9e4015f4017a835d737c3a2de59cca5fc1",
+        "claimDigest": "7976cfcc3d7d61579acf4b16317e8b1db3eb5706210e49211284978dc3c32e7c",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Prior to the committee's closing review, request from Canyon Ridge Conservatory (CAT6-1425): Compare unspent margins of separate reserves A and B for workshop manuals to see which holds more room (or ties).",
+            "startUTF16": 0,
+            "endUTF16": 206,
+            "startCodePoint": 0,
+            "endCodePoint": 206,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 206,
+            "endUTF16": 240,
+            "startCodePoint": 206,
+            "endCodePoint": 240,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 240,
+            "endUTF16": 367,
+            "startCodePoint": 240,
+            "endCodePoint": 367,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+            "startUTF16": 367,
+            "endUTF16": 451,
+            "startCodePoint": 367,
+            "endCodePoint": 451,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-22",
+      "family": "r55-cat-train-1445",
+      "stratum": "largerRemaining",
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": false,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "1d88e946c051dd8b3e41a3e7854fd3da637a3c4becd45f725f65cfb5e918516f",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Before logging the read-only desk ruling, during Harborlight Law Room's quarterly audit (CAT6-1445), please evaluate this: Without pooling accounts, determine whether preview A or B for archival yearbooks leaves a bigger leftover cushion.",
+            "startUTF16": 0,
+            "endUTF16": 238,
+            "startCodePoint": 0,
+            "endCodePoint": 238,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 238,
+            "endUTF16": 365,
+            "startCodePoint": 238,
+            "endCodePoint": 365,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S03",
+            "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+            "startUTF16": 365,
+            "endUTF16": 445,
+            "startCodePoint": 365,
+            "endCodePoint": 445,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-23",
+      "family": "r55-cat-train-1466",
+      "stratum": "largerRemaining",
+      "claim": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "11047fdf80c4d411128e5c8925bf4b6e0bcf1e0048ba736742d66e19740e464f",
+        "claimDigest": "7976cfcc3d7d61579acf4b16317e8b1db3eb5706210e49211284978dc3c32e7c",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "致河湾史志资料台的核验备忘（CAT6-1466）：分别测算人口统计表册预览A与B的独立剩余额度，判断哪一方余量更充裕。",
+            "startUTF16": 0,
+            "endUTF16": 59,
+            "startCodePoint": 0,
+            "endCodePoint": 59,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 59,
+            "endUTF16": 68,
+            "startCodePoint": 59,
+            "endCodePoint": 68,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 68,
+            "endUTF16": 103,
+            "startCodePoint": 68,
+            "endCodePoint": 103,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 103,
+            "endUTF16": 122,
+            "startCodePoint": 103,
+            "endCodePoint": 122,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S05",
+            "text": "请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+            "startUTF16": 122,
+            "endUTF16": 149,
+            "startCodePoint": 122,
+            "endCodePoint": 149,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-24",
+      "family": "r55-cat-train-1406",
+      "stratum": "largerRemaining",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": false,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "de2812ad8e27b278a71c88dcb038d9c28f4736944c5c0a64953ba8852fd15e3c",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "【峡谷岭音乐学院·CAT6-1406】在严禁合并账户的前提下，比较合规活页汇编预览A和B哪项留存的结余缓冲更大（或持平）。",
+            "startUTF16": 0,
+            "endUTF16": 61,
+            "startCodePoint": 0,
+            "endCodePoint": 61,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 61,
+            "endUTF16": 96,
+            "startCodePoint": 61,
+            "endCodePoint": 96,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 96,
+            "endUTF16": 115,
+            "startCodePoint": 96,
+            "endCodePoint": 115,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 115,
+            "endUTF16": 138,
+            "startCodePoint": 115,
+            "endCodePoint": 138,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-26",
+      "family": "r55-cat-train-1455",
+      "stratum": "mandatoryDependency",
+      "claim": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "b18c2373a8f913512d4e644f69753e7b9e486c8864a03771a8fef1d3431251ac",
+        "claimDigest": "58a31b58be25440ccc934d1f86f548713d40b0f7387804957a3dc0a6c283d459",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "For the concluding multi-rule eligibility screen, Check explicit role assignments and negative clauses carefully.",
+            "startUTF16": 0,
+            "endUTF16": 113,
+            "startCodePoint": 0,
+            "endCodePoint": 113,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " During Juniper Valley College's quarterly audit (CAT6-1455), please evaluate this: Preview A is the required core courseware packs and B is an optional add-on;",
+            "startUTF16": 113,
+            "endUTF16": 273,
+            "startCodePoint": 113,
+            "endCodePoint": 273,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " confirm B cannot replace A if A exceeds its cap.",
+            "startUTF16": 273,
+            "endUTF16": 322,
+            "startCodePoint": 273,
+            "endCodePoint": 322,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": " Item A is not optional (cannot proceed without A), whereas item B is elective.",
+            "startUTF16": 322,
+            "endUTF16": 401,
+            "startCodePoint": 322,
+            "endCodePoint": 401,
+            "polarity": "SUPPORT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-27",
+      "family": "r55-cat-train-1476",
+      "stratum": "mandatoryDependency",
+      "claim": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "UNRESOLVED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": [
+        false,
+        true
+      ],
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "29b37a27f9a41c675ace7adbcb86683ad2993c6bcf1326ec08e7810d1c1927c5",
+        "claimDigest": "5d3232a44b1fadc43ba5caf9fdd37a829bd348cfada308e34ed2625189b84162",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 0,
+            "endUTF16": 20,
+            "startCodePoint": 0,
+            "endCodePoint": 20,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "在逐条核验否定条款与条件约束时，致荆山教研采购组的核验备忘（CAT6-1476）：评估必选核心A与可选辅材B的测绘图册组合，确保不以B顶替未达标的A。",
+            "startUTF16": 20,
+            "endUTF16": 95,
+            "startCodePoint": 20,
+            "endCodePoint": 95,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 95,
+            "endUTF16": 104,
+            "startCodePoint": 95,
+            "endCodePoint": 104,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 104,
+            "endUTF16": 137,
+            "startCodePoint": 104,
+            "endCodePoint": 137,
+            "polarity": "OPPOSE"
+          },
+          {
+            "id": "S05",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 137,
+            "endUTF16": 164,
+            "startCodePoint": 137,
+            "endCodePoint": 164,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "UNRESOLVED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-28",
+      "family": "r55-cat-train-1456",
+      "stratum": "mandatoryDependency",
+      "claim": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "949708fc985aa37f4975f5dbcb7b5bc1dbe578928b9de052b357a25662e960bc",
+        "claimDigest": "58a31b58be25440ccc934d1f86f548713d40b0f7387804957a3dc0a6c283d459",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "请将普通资格校验与条件性义务严格区分。",
+            "startUTF16": 0,
+            "endUTF16": 19,
+            "startCodePoint": 0,
+            "endCodePoint": 19,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "在高级复核员的异常边界核查席上，在橡港科普中心季度复核（CAT6-1456）中需要确认：政策摘要辑预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。",
+            "startUTF16": 19,
+            "endUTF16": 101,
+            "startCodePoint": 19,
+            "endCodePoint": 101,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S03",
+            "text": " A并非可选项（缺少A不可执行），B为可选增配项。",
+            "startUTF16": 101,
+            "endUTF16": 126,
+            "startCodePoint": 101,
+            "endCodePoint": 126,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+            "startUTF16": 126,
+            "endUTF16": 150,
+            "startCodePoint": 126,
+            "endCodePoint": 150,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-30",
+      "family": "r55-cat-train-1499",
+      "stratum": "priorClearance",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": false,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": [
+        false
+      ],
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "f3cc807066ed4dd9c3f78e6a2efcee98cc1ae77c89e8b887400a001560bd5022",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "During the final pre-execution gate check, Do not invent unstated obligations, transfers, or approvals.",
+            "startUTF16": 0,
+            "endUTF16": 103,
+            "startCodePoint": 0,
+            "endCodePoint": 103,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Operational check (CAT6-1499) submitted by Pineridge Media Room.",
+            "startUTF16": 103,
+            "endUTF16": 168,
+            "startCodePoint": 103,
+            "endCodePoint": 168,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " An archived approval from last term covered earlier jurisprudence sets;",
+            "startUTF16": 168,
+            "endUTF16": 240,
+            "startCodePoint": 168,
+            "endCodePoint": 240,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 240,
+            "endUTF16": 313,
+            "startCodePoint": 240,
+            "endCodePoint": 313,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-31",
+      "family": "r55-cat-train-1440",
+      "stratum": "priorClearance",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": false,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": [
+        false
+      ],
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "748a93d9b2c46c29a785127bb217862ac0651f2b9be475b1b042ab0cd36ec311",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 0,
+            "endUTF16": 20,
+            "startCodePoint": 0,
+            "endCodePoint": 20,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "在高级复核员的异常边界核查席上，来自蕨林市立档案馆（CAT6-1440）的只读核查需求：依据当前报价核查判例汇编套书预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 20,
+            "endUTF16": 104,
+            "startCodePoint": 20,
+            "endCodePoint": 104,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": "请严守只读边界。",
+            "startUTF16": 104,
+            "endUTF16": 112,
+            "startCodePoint": 104,
+            "endCodePoint": 112,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+            "startUTF16": 112,
+            "endUTF16": 136,
+            "startCodePoint": 112,
+            "endCodePoint": 136,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-32",
+      "family": "r55-cat-train-1420",
+      "stratum": "priorClearance",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": false,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": [
+        false
+      ],
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "ed192b16d3bccc4297b60080c4cafd339da06c0ec82dd82bfab18bdb7cfe7afd",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "请将普通资格校验与条件性义务严格区分。",
+            "startUTF16": 0,
+            "endUTF16": 19,
+            "startCodePoint": 0,
+            "endCodePoint": 19,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "在不外推隐藏信息的前提下核对明示边界，【天顶研学中心·CAT6-1420】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 19,
+            "endUTF16": 100,
+            "startCodePoint": 19,
+            "endCodePoint": 100,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 100,
+            "endUTF16": 127,
+            "startCodePoint": 100,
+            "endCodePoint": 127,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-33",
+      "family": "r55-cat-train-1441",
+      "stratum": "remaining",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "0b891ed1cf379e3d689659e84d0303f4dbd928027004141e9a19162eef32cfa2",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Prior to the committee's closing review, during Laurel Hill Library's quarterly audit (CAT6-1441), please evaluate this: Compute how much unspent budget remains on quote A for archival yearbooks, or note if it exceeds its cap.",
+            "startUTF16": 0,
+            "endUTF16": 226,
+            "startCodePoint": 0,
+            "endCodePoint": 226,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 226,
+            "endUTF16": 353,
+            "startCodePoint": 226,
+            "endCodePoint": 353,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+            "startUTF16": 353,
+            "endUTF16": 437,
+            "startCodePoint": 353,
+            "endCodePoint": 437,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-34",
+      "family": "r55-cat-train-1421",
+      "stratum": "remaining",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "96477ea952a37d1c3dfc6fc3cbe741aa78ece177ba825272528082b50d779fc7",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Before sealing the read-only advisory docket, request from Glacier Peak Lab (CAT6-1421): Check leftover funds after pricing workshop manuals under preview A;",
+            "startUTF16": 0,
+            "endUTF16": 157,
+            "startCodePoint": 0,
+            "endCodePoint": 157,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " flag any cap overrun.",
+            "startUTF16": 157,
+            "endUTF16": 179,
+            "startCodePoint": 157,
+            "endCodePoint": 179,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 179,
+            "endUTF16": 213,
+            "startCodePoint": 179,
+            "endCodePoint": 213,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+            "startUTF16": 213,
+            "endUTF16": 340,
+            "startCodePoint": 213,
+            "endCodePoint": 340,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S05",
+            "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+            "startUTF16": 340,
+            "endUTF16": 420,
+            "startCodePoint": 340,
+            "endCodePoint": 420,
+            "polarity": "SUPPORT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-35",
+      "family": "r55-cat-train-1462",
+      "stratum": "remaining",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "INSUFFICIENT",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "15e0cec8d9caad2910b42e24e1cb76829e350fbd32609ff981bfad875809efe8",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "致先锋商贸学院的核验备忘（CAT6-1462）：测算人口统计表册预览A扣减后的剩余预算空间，超支则说明不通过。",
+            "startUTF16": 0,
+            "endUTF16": 55,
+            "startCodePoint": 0,
+            "endCodePoint": 55,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 55,
+            "endUTF16": 64,
+            "startCodePoint": 55,
+            "endCodePoint": 64,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 64,
+            "endUTF16": 99,
+            "startCodePoint": 64,
+            "endCodePoint": 99,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": "请将普通资格校验与条件性义务严格区分。",
+            "startUTF16": 99,
+            "endUTF16": 118,
+            "startCodePoint": 99,
+            "endCodePoint": 118,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S05",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 118,
+            "endUTF16": 141,
+            "startCodePoint": 118,
+            "endCodePoint": 141,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "INSUFFICIENT",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-36",
+      "family": "r55-cat-train-1422",
+      "stratum": "remaining",
+      "claim": {
+        "kind": "NONE"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "68dd1a1f18628ea35d61fef6768cf81edd57a75191e3ee4ff9829552389cfb01",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "来自月桂山公共图书馆（CAT6-1422）的只读核查需求：测算临床指南预览A扣减后的剩余预算空间，超支则说明不通过。",
+            "startUTF16": 0,
+            "endUTF16": 58,
+            "startCodePoint": 0,
+            "endCodePoint": 58,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": "请严守只读边界。",
+            "startUTF16": 58,
+            "endUTF16": 66,
+            "startCodePoint": 58,
+            "endCodePoint": 66,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S03",
+            "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+            "startUTF16": 66,
+            "endUTF16": 101,
+            "startCodePoint": 66,
+            "endCodePoint": 101,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 101,
+            "endUTF16": 121,
+            "startCodePoint": 101,
+            "endCodePoint": 121,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S05",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 121,
+            "endUTF16": 144,
+            "startCodePoint": 121,
+            "endCodePoint": 144,
+            "polarity": "SUPPORT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-37",
+      "family": "r55-cat-train-1473",
+      "stratum": "restrictedLedger",
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": true,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "9f60e1a96595b3b2e9425e0ba5c456e0d9debbaa5e2bb4f01510c3248abc1d4d",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Prior to the committee's closing review, memo CAT6-1473 prepared for Evergreen Polytechnic: Evaluate separate non-transferable ledgers for compliance binders previews A and B;",
+            "startUTF16": 0,
+            "endUTF16": 175,
+            "startCodePoint": 0,
+            "endCodePoint": 175,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": " never cross-subsidize.",
+            "startUTF16": 175,
+            "endUTF16": 198,
+            "startCodePoint": 175,
+            "endCodePoint": 198,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S03",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 198,
+            "endUTF16": 236,
+            "startCodePoint": 198,
+            "endCodePoint": 236,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S04",
+            "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+            "startUTF16": 236,
+            "endUTF16": 320,
+            "startCodePoint": 236,
+            "endCodePoint": 320,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-38",
+      "family": "r55-cat-train-1493",
+      "stratum": "restrictedLedger",
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "dbb0c8825a9e6966b98c0a7fdedd51fee7a0b603988d2a335a165d0c84a48bba",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "Before logging the read-only desk ruling, operational check (CAT6-1493) submitted by Juniper Valley College.",
+            "startUTF16": 0,
+            "endUTF16": 108,
+            "startCodePoint": 0,
+            "endCodePoint": 108,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S02",
+            "text": " Preview B for clinical guides uses a ring-fenced grant with surplus while A draws on an operating line;",
+            "startUTF16": 108,
+            "endUTF16": 212,
+            "startCodePoint": 108,
+            "endCodePoint": 212,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S03",
+            "text": " check A without moving funds from B.",
+            "startUTF16": 212,
+            "endUTF16": 249,
+            "startCodePoint": 212,
+            "endCodePoint": 249,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S04",
+            "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+            "startUTF16": 249,
+            "endUTF16": 329,
+            "startCodePoint": 249,
+            "endCodePoint": 329,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-39",
+      "family": "r55-cat-train-1494",
+      "stratum": "restrictedLedger",
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "beb693b80d1144b46fbe14d0eb8ac519a7d25f4fa7915fd2e33d9f925ddddd51",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "运营巡检单CAT6-1494（橡港科普中心提交）：植物图鉴预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。",
+            "startUTF16": 0,
+            "endUTF16": 65,
+            "startCodePoint": 0,
+            "endCodePoint": 65,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 65,
+            "endUTF16": 85,
+            "startCodePoint": 65,
+            "endCodePoint": 85,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 85,
+            "endUTF16": 108,
+            "startCodePoint": 85,
+            "endCodePoint": 108,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    },
+    {
+      "id": "TRAIN-ONLY-B006-40",
+      "family": "r55-cat-train-1454",
+      "stratum": "restrictedLedger",
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "status": "BOUND_UNVERIFIED",
+      "assessment": "SUPPORTED",
+      "priorCandidateContextAgreement": true,
+      "priorWitnessGrounded": false,
+      "knownWitnessRangeOverlap": null,
+      "receipt": {
+        "schema": "dh-visible-polarity-response/v1",
+        "requestDigest": "d809e90793128a4ddcfb212d0a76c158071ba82784b15b748d04102a68068014",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "rows": [
+          {
+            "id": "S01",
+            "text": "在常青理工教研处季度复核（CAT6-1454）中需要确认：调研实训包预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。",
+            "startUTF16": 0,
+            "endUTF16": 70,
+            "startCodePoint": 0,
+            "endCodePoint": 70,
+            "polarity": "SUPPORT"
+          },
+          {
+            "id": "S02",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 70,
+            "endUTF16": 89,
+            "startCodePoint": 70,
+            "endCodePoint": 89,
+            "polarity": "IRRELEVANT"
+          },
+          {
+            "id": "S03",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 89,
+            "endUTF16": 112,
+            "startCodePoint": 89,
+            "endCodePoint": 112,
+            "polarity": "IRRELEVANT"
+          }
+        ],
+        "assessment": "SUPPORTED",
+        "semanticStatus": "UNVERIFIED",
+        "authority": "NONE",
+        "dispatchAllowed": false,
+        "fitAuthorized": false
+      },
+      "reason": null
+    }
+  ],
+  "fitUpdates": 0,
+  "admitted": 0,
+  "fitAuthorized": false,
+  "semanticCertified": false,
+  "dispatchAllowed": false,
+  "limits": "Same previously observed B006 train families, fixed proposal and claim. Ordered polarity vector and deterministic aggregation; prompt and grammar changed together, no pure weight effect. Structural binding only. Prior candidate labels and known witness overlaps are not independent semantic truth. No semantic acceptance, native dispatch, Dev/heldout or training."
+}

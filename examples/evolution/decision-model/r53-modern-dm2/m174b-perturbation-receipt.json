@@ -1,0 +1,53 @@
+{
+  "schema": "dh-m174b-anchored-perturbation/v1",
+  "status": "PERTURBATION_GATE_FAIL",
+  "reports": [
+    {
+      "probe": "plus",
+      "sequence": 0,
+      "nativeDeltaRMS": 0.037397224456071854,
+      "relativeDeltaError": 0.9293096614406129,
+      "cosine": 0.40397119522094727,
+      "nativeCEDelta": 0.42924976348876953,
+      "predictedCEDelta": 0.36353015899658203,
+      "routingSetExact": true,
+      "pass": false
+    },
+    {
+      "probe": "plus",
+      "sequence": 1,
+      "nativeDeltaRMS": 0.03452462702989578,
+      "relativeDeltaError": 0.8511197680011964,
+      "cosine": 0.5250604748725891,
+      "nativeCEDelta": 0.010894060134887695,
+      "predictedCEDelta": 0.03203237056732178,
+      "routingSetExact": true,
+      "pass": false
+    },
+    {
+      "probe": "minus",
+      "sequence": 0,
+      "nativeDeltaRMS": 0.03722042962908745,
+      "relativeDeltaError": 0.8582633481605916,
+      "cosine": 0.5161595940589905,
+      "nativeCEDelta": -0.3573017120361328,
+      "predictedCEDelta": -0.35968875885009766,
+      "routingSetExact": true,
+      "pass": false
+    },
+    {
+      "probe": "minus",
+      "sequence": 1,
+      "nativeDeltaRMS": 0.035621680319309235,
+      "relativeDeltaError": 0.8478148469555189,
+      "cosine": 0.5304326415061951,
+      "nativeCEDelta": -0.06035590171813965,
+      "predictedCEDelta": -0.031321167945861816,
+      "routingSetExact": true,
+      "pass": false
+    }
+  ],
+  "allPass": false,
+  "peakRSSMiB": 3803.05078125,
+  "limits": "Anchored surrogate, not exact Q4 differentiable forward. Two technical sequences, no business fit or dev access. Original M174 parity failure unchanged."
+}

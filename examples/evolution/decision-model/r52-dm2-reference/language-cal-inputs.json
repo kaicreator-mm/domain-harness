@@ -1,0 +1,685 @@
+{
+  "schema": "dh-r52-research-input/v1",
+  "cases": [
+    {
+      "id": "m125-language-cal-my-remaining-low",
+      "family": "m125-language-cal-my-remaining",
+      "pair": "m125-language-cal-my-remaining",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "A အတွက် စာအုပ်ဖိုးကို စစ်ဆေးပြီးနောက် အခြားအသုံးစရိတ်အတွက် ငွေဘယ်လောက်ကျန်မလဲ။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "A အတွက် စာအုပ်ဖိုးကို စစ်ဆေးပြီးနောက် အခြားအသုံးစရိတ်အတွက် ငွေဘယ်လောက်ကျန်မလဲ။",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-remaining-high",
+      "family": "m125-language-cal-my-remaining",
+      "pair": "m125-language-cal-my-remaining",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "A အတွက် စာအုပ်ဖိုးကို စစ်ဆေးပြီးနောက် အခြားအသုံးစရိတ်အတွက် ငွေဘယ်လောက်ကျန်မလဲ။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "A အတွက် စာအုပ်ဖိုးကို စစ်ဆေးပြီးနောက် အခြားအသုံးစရိတ်အတွက် ငွေဘယ်လောက်ကျန်မလဲ။",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-increment-low",
+      "family": "m125-language-cal-my-increment",
+      "pair": "m125-language-cal-my-increment",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "A မှ B သို့ ပြောင်းလဲလျှင် စာအုပ်ဖိုး ဘယ်လောက်ပြောင်းလဲမလဲ။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "A မှ B သို့ ပြောင်းလဲလျှင် စာအုပ်ဖိုး ဘယ်လောက်ပြောင်းလဲမလဲ။",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-increment-high",
+      "family": "m125-language-cal-my-increment",
+      "pair": "m125-language-cal-my-increment",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "A မှ B သို့ ပြောင်းလဲလျှင် စာအုပ်ဖိုး ဘယ်လောက်ပြောင်းလဲမလဲ။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "A မှ B သို့ ပြောင်းလဲလျှင် စာအုပ်ဖိုး ဘယ်လောက်ပြောင်းလဲမလဲ။",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-largerRemaining-low",
+      "family": "m125-language-cal-my-largerRemaining",
+      "pair": "m125-language-cal-my-largerRemaining",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "သီးခြားဘတ်ဂျက်နှစ်ခု၏ ကျန်ငွေကိုသာ နှိုင်းယှဉ်ပြီး ကွာခြားချက် ပြောပါ။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "သီးခြားဘတ်ဂျက်နှစ်ခု၏ ကျန်ငွေကိုသာ နှိုင်းယှဉ်ပြီး ကွာခြားချက် ပြောပါ။",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-largerRemaining-high",
+      "family": "m125-language-cal-my-largerRemaining",
+      "pair": "m125-language-cal-my-largerRemaining",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "သီးခြားဘတ်ဂျက်နှစ်ခု၏ ကျန်ငွေကိုသာ နှိုင်းယှဉ်ပြီး ကွာခြားချက် ပြောပါ။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "သီးခြားဘတ်ဂျက်နှစ်ခု၏ ကျန်ငွေကိုသာ နှိုင်းယှဉ်ပြီး ကွာခြားချက် ပြောပါ။",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-feasibility-low",
+      "family": "m125-language-cal-my-feasibility",
+      "pair": "m125-language-cal-my-feasibility",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "သတ်မှတ်ထားသည့် ဘတ်ဂျက်အတွင်း မည်သည့်အစီအစဉ်ကို အကြိုတွက်ချက်နိုင်သလဲ။ ငြင်းပယ်ထားသည်ကို မခန့်မှန်းပါနှင့်။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 1800
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "သတ်မှတ်ထားသည့် ဘတ်ဂျက်အတွင်း မည်သည့်အစီအစဉ်ကို အကြိုတွက်ချက်နိုင်သလဲ။ ငြင်းပယ်ထားသည်ကို မခန့်မှန်းပါနှင့်။",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-feasibility-high",
+      "family": "m125-language-cal-my-feasibility",
+      "pair": "m125-language-cal-my-feasibility",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "သတ်မှတ်ထားသည့် ဘတ်ဂျက်အတွင်း မည်သည့်အစီအစဉ်ကို အကြိုတွက်ချက်နိုင်သလဲ။ ငြင်းပယ်ထားသည်ကို မခန့်မှန်းပါနှင့်။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 1800
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "သတ်မှတ်ထားသည့် ဘတ်ဂျက်အတွင်း မည်သည့်အစီအစဉ်ကို အကြိုတွက်ချက်နိုင်သလဲ။ ငြင်းပယ်ထားသည်ကို မခန့်မှန်းပါနှင့်။",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-budgetBoundary-low",
+      "family": "m125-language-cal-my-budgetBoundary",
+      "pair": "m125-language-cal-my-budgetBoundary",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "စာအုပ်ဖိုးပေးပြီးလျှင် ဘတ်ဂျက်အတိအကျကုန်မလား၊ ကျန်မလား။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2040
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "စာအုပ်ဖိုးပေးပြီးလျှင် ဘတ်ဂျက်အတိအကျကုန်မလား၊ ကျန်မလား။",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-budgetBoundary-high",
+      "family": "m125-language-cal-my-budgetBoundary",
+      "pair": "m125-language-cal-my-budgetBoundary",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "စာအုပ်ဖိုးပေးပြီးလျှင် ဘတ်ဂျက်အတိအကျကုန်မလား၊ ကျန်မလား။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2040
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "စာအုပ်ဖိုးပေးပြီးလျှင် ဘတ်ဂျက်အတိအကျကုန်မလား၊ ကျန်မလား။",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-clarifyCriterion-low",
+      "family": "m125-language-cal-my-clarifyCriterion",
+      "pair": "m125-language-cal-my-clarifyCriterion",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "အကောင်းဆုံးရွေးချယ်မှုကို သိချင်သော်လည်း စရိတ်နည်းခြင်း သို့မဟုတ် ကျန်ငွေများခြင်းကို ဦးစားပေးမည်ဟု မဆုံးဖြတ်ရသေးပါ။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "အကောင်းဆုံးရွေးချယ်မှုကို သိချင်သော်လည်း စရိတ်နည်းခြင်း သို့မဟုတ် ကျန်ငွေများခြင်းကို ဦးစားပေးမည်ဟု မဆုံးဖြတ်ရသေးပါ။",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-language-cal-my-clarifyCriterion-high",
+      "family": "m125-language-cal-my-clarifyCriterion",
+      "pair": "m125-language-cal-my-clarifyCriterion",
+      "split": "cal",
+      "scope": "language",
+      "task": {
+        "language": "my",
+        "question": "အကောင်းဆုံးရွေးချယ်မှုကို သိချင်သော်လည်း စရိတ်နည်းခြင်း သို့မဟုတ် ကျန်ငွေများခြင်းကို ဦးစားပေးမည်ဟု မဆုံးဖြတ်ရသေးပါ။",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "my",
+        "question": "အကောင်းဆုံးရွေးချယ်မှုကို သိချင်သော်လည်း စရိတ်နည်းခြင်း သို့မဟုတ် ကျန်ငွေများခြင်းကို ဦးစားပေးမည်ဟု မဆုံးဖြတ်ရသေးပါ။",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    }
+  ]
+}

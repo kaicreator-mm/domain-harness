@@ -1,0 +1,141 @@
+{
+  "schema": "dh-r59-c01-exact-profile-reuse-handoff/v1",
+  "status": "EXTRACTED_EXISTING_DEV_PROFILE_PENDING_INDEPENDENT_REFERENCE_NOT_REGISTERED_OR_ADMITTED",
+  "sourceHead": "2ebabbfba1ee06e32c6a104e76890b08ff605d7f",
+  "sourcePins": {
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-preflight.test.mjs": "fd8bd03dbe38c0438effc7efad0732d3c49553dc",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-preflight-receipt.json": "c8896f822963a4c604620c28fccc323f2a3f6c47",
+    "examples/evolution/decision-model/test-compile-domain.mjs": "3d7d336e781c0185b3d4377680167db199fe800f",
+    "examples/evolution/decision-model/compile-domain.mjs": "e2d4111a0149b3cb713294ffa0fa2f2d0c895be5",
+    "examples/evolution/decision-model/DOMAIN_TRAINING_TEMPLATE.md": "fcedf3a03a2f520a57affb36a8824253f8905fdb",
+    "examples/evolution/decision-model/r55-repair/scope.json": "b1ec87cba0b852a36ba59da74b64c3dbcd9ac180",
+    "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+    "examples/evolution/decision-model/r59-final-convergence/existing-data-first-reuse-batch.json": "cb8885d1bf11e0ef78804a3b6eb1a8879cdef150",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "601e52e402227748808c0f0e2ea3c15162d364e2",
+    "examples/evolution/decision-model/prepare-prediction.mjs": "b0f30015ba4bc32e9fef19a220a74d7e3e862e4f",
+    "examples/evolution/decision-model/r59-final-convergence/b01-workshop-representation-dev-receipt.json": "eabf0c2c708c8d683a00221901ce4429c2772cd6",
+    "examples/evolution/decision-model/r59-final-convergence/b01-native-serialization-dev-receipt.json": "55eec1f316d42c226a31bbe244ded0d195101545"
+  },
+  "scopeId": "maintenance.route",
+  "proposedContractDigest": "a448fb5ef52ff35bcac93baf93950cc50476fb4dca7cde2282f87681f25f832a",
+  "contractDigestRule": "SHA256 UTF8 recursively sorted JSON object keys, preserve array order (existing R4 rule); contract projection explicitly listed here; independent review required before actual scope registration.",
+  "contract": {
+    "decisionId": "maintenance.route",
+    "projectionRevision": "1",
+    "languages": [
+      "en"
+    ],
+    "contextKeys": [
+      "request",
+      "asset"
+    ],
+    "requiredContextKeys": [
+      "request"
+    ],
+    "candidateIds": [
+      "inspect",
+      "repair",
+      "replace"
+    ],
+    "candidateMode": "eligible-subset",
+    "candidateDefinitions": {
+      "inspect": "Inspect before deciding",
+      "repair": "Repair if authorized",
+      "replace": "Replace if authorized"
+    },
+    "goal": "Choose advisory route only",
+    "abstainDefinition": "Ask for clarification or stop when no eligible requested route",
+    "nativeBoundary": "Advisory route only; never perform work without native authorization"
+  },
+  "profilePath": "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-profile.json",
+  "profileSha256": "525b0075fa85484181dc97f350edf4d68471a10905b531bef322921bec0f5f5d",
+  "configurationIdentity": "Exact existing inlined R59 DEV fixture profile extracted to reusable JSON; no referenceSeal, no fit permission, no new executable adapter or qualification.",
+  "historical": {
+    "baselineCompilerTests": {
+      "passed": 5,
+      "total": 5
+    },
+    "newCompilerTests": {
+      "passed": 5,
+      "total": 5,
+      "cases": 6,
+      "families": 6,
+      "labels": {
+        "inspect": 2,
+        "repair": 1,
+        "replace": 1,
+        "abstain": 2
+      },
+      "planSha256": "6931d1e201305f9289b1b38fa851ad39172aa67049e3bddad931b8a1d202e1dc",
+      "trainSha256": "cca8bf4035b742349b85810edf7bba966e5911067e939c9b979e07a77b8783e6",
+      "logSha256": "8965784ec5b813eda5fefd15fb4042a226f45e0ef9d11a6c7a0b222dee1bfd18"
+    },
+    "job": "job_01M9SHJRQW00R35DKGYW35553P",
+    "compilerUnchanged": true,
+    "referenceAuthority": "Developer-authored synthetic fixture only; no independent author/qualification/actual business data; compiler ACCEPTED field is a test input, not actual seal",
+    "rerun": false
+  },
+  "repairSourceComparison": {
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "domainProblem": "Read-only simulated service quote triage and evidence-bound stakeholder handoff.",
+    "structuredInput": "Visible bilingual question, confirmed typed request fields or explicit missing fields, source notes; one native call, no reference label, no hidden fixture or future tool result in decision input. tenant, intents, service, source, policyRevision, asOf, quote, inspection; fixture tenant shop-a/shop-b; no actual diagnosis or repair.",
+    "expectedArtifact": "Quote feasibility only, clarification, inspection wait, unresolved rule or rejection with distinct next steps; never operational approval.",
+    "decision": "NOT_EXACT_CONTRACT_EQUIVALENT; candidate family source only; do not reuse old quote-triage targets as maintenance route gold. Independent custodian may select only compatible unexposed families with independently established exact reference semantics; no assumed eligible count."
+  },
+  "predictionAdapter": {
+    "existing": "examples/evolution/decision-model/prepare-prediction.mjs",
+    "gap": "Default unconditioned projection uses utterance, whereas maintenance uses request. If independent protocol requires this ablation, explicitly register unconditionedContextKeys:['request'] in an affected profile; do not silently claim current DEV fixture satisfies independent prediction adapter. No change to compiler or current fixture."
+  },
+  "custodian": {
+    "batch": "#1847/7697449350",
+    "row": "EDF-C01",
+    "return": "Confirm exact proposed contract or independently review affected semantics; reference manifest/rights/custody/exposure/eligible family counts and measured gaps. No raw labels to implementer.",
+    "eligibleUnusedRows": null,
+    "measuredGap": null,
+    "grant": null
+  },
+  "experience": [
+    {
+      "id": "R59-EDF-C01-01",
+      "result": "LIVE_ACTIVATION_AND_BATCH_RECHECK_PENDING_CUSTODIAN",
+      "lesson": "Use activated six-row work package, no repeated broad data generation."
+    },
+    {
+      "id": "R59-EDF-C01-02",
+      "result": "EXACT_EXISTING_MAINTENANCE_DEV_PROFILE_EXTRACTED",
+      "lesson": "Reuse tested configuration as standalone JSON, separate contract identity from independent seal and backend permission."
+    },
+    {
+      "id": "R59-EDF-C01-03",
+      "result": "REPAIR_SCOPE_NOT_EXACT_EQUIVALENT_AND_PROJECTION_GAP_IDENTIFIED",
+      "lesson": "Domain name alone cannot prove target equivalence; request-only ablation must be explicitly registered if needed."
+    },
+    {
+      "id": "R59-EDF-C01-04",
+      "result": "THREE_PRIOR_B01_SOURCE_PINS_VERIFIED_AT_ORIGINAL_HEADS",
+      "pins": [
+        {
+          "ref": "19c91e4e41de52e0764b52707de62463ef5ee47d",
+          "path": "examples/evolution/decision-model/r4-small-dm1/linear.json",
+          "blob": "51b3123c58ed49183b8d584ca85d30ee1911109a"
+        },
+        {
+          "ref": "19c91e4e41de52e0764b52707de62463ef5ee47d",
+          "path": "examples/evolution/decision-model/r4-small-dm1/structured-forecast-baseline.mjs",
+          "blob": "11bc09f697fbd3d9c0a61a8edbc9fbf0637ba86a"
+        },
+        {
+          "ref": "0de4fa0f6b56ab60228cd11915db3bf4686b922c",
+          "path": "package-lock.json",
+          "blob": "c29910c4256debb02f8c45d0109feecbd4881aa7"
+        }
+      ],
+      "lesson": "Verify historical source identities before reusing evidence; all three matches, no historical rerun."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false,
+  "fitAuthorized": false,
+  "dataAccess": false
+}

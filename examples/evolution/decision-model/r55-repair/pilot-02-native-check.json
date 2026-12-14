@@ -1,0 +1,1285 @@
+{
+  "status": "CANDIDATE_ONLY_NOT_SEALED_OR_SCORED",
+  "domain": "repair-quote",
+  "cases": 80,
+  "families": 40,
+  "actualWorkflowExecutions": 80,
+  "inspection": {
+    "status": "CANDIDATE_ONLY",
+    "cases": 120,
+    "families": 60,
+    "splits": {
+      "train": 120,
+      "cal": 0,
+      "dev": 0
+    },
+    "crossSplitRequestGroups": [],
+    "crossSplitQuestionGroups": [],
+    "sealed": false,
+    "scoreAuthorized": false,
+    "fitAuthorized": false
+  },
+  "audit": {
+    "exactPairCollisions": [],
+    "exactQuestionCollisions": [],
+    "repeatedRequestGroups": [
+      [
+        "r55-repair-quote-train-0002-b",
+        "r55-repair-quote-train-0041-b"
+      ],
+      [
+        "r55-repair-quote-train-0003-a",
+        "r55-repair-quote-train-0004-a",
+        "r55-repair-quote-train-0018-a",
+        "r55-repair-quote-train-0020-b",
+        "r55-repair-quote-train-0029-b"
+      ],
+      [
+        "r55-repair-quote-train-0003-b",
+        "r55-repair-quote-train-0006-b",
+        "r55-repair-quote-train-0007-b",
+        "r55-repair-quote-train-0009-b",
+        "r55-repair-quote-train-0011-b",
+        "r55-repair-quote-train-0013-b"
+      ],
+      [
+        "r55-repair-quote-train-0004-b",
+        "r55-repair-quote-train-0019-a"
+      ],
+      [
+        "r55-repair-quote-train-0011-a",
+        "r55-repair-quote-train-0019-b"
+      ],
+      [
+        "r55-repair-quote-train-0012-a",
+        "r55-repair-quote-train-0040-b"
+      ],
+      [
+        "r55-repair-quote-train-0013-a",
+        "r55-repair-quote-train-0034-b"
+      ]
+    ],
+    "semanticIndependence": "NOT_ESTABLISHED",
+    "policy": "Repeated single requests can be legitimate contrasts; exact pair collisions must be reviewed before seal, never counted as independent structures."
+  },
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "id": "r55-repair-quote-train-0021-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0021-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "45aa5e800696d268db437f2e17c0f6d107368318aabbe54dd121e85920f6fba3",
+          "resultDigest": "b4c10b72cf072b0870b8eeb9fc08b1113376e58532806dfe1882a6e44bbbf19b"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 0,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0021-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0021-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "07a9ff2365471645b262d0598cc52aaf8b878528e8362c3317fdc87b4443c0ed",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0022-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0022-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "f051a9e2afff83aac781f935969f93bd942b8b9e519ddfab70c2f8ec949db6c5",
+          "resultDigest": "f63f8c23d1f9f07a3e0a9107470ab33e7c204ccdd1042097746326f63270d00c"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 77,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0022-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0022-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "1e37fdbb8130eb126bc83d3a0e296b9aded344c68d4b46556308b04338e96565",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0023-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0023-a",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "7d0da94540ac0ea6da3a92f25fc0204b3845a672587c83da7b5bf4277ee3b809",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0023-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0023-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "20894701caa74dabae95abc0b8fd31e17ec1bc08cec629a97ad807e044d1da16",
+          "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0024-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0024-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "47411c60a6292dfc28bf4d5c0d3c7a1446d111b9f7036a19a72883461e6cc045",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0024-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0024-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "96b8c7052b4460f8d35692f9ef45c0383986f519e3591344b8a640bdc37d11a4",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0025-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0025-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "106b131d501204a0cc5c51601ae5fd078e273dcb0fb1ced822a5106c828c1345",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0025-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0025-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "7732b6c7f163475f60d63f623729ea684d10fa1e950b5ad0052a45cff8675f46",
+          "resultDigest": "688b1160884b0c8940f7ea0171f7a3ced1f52859836527d945451d130562bc07"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 68,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0026-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0026-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "d0eb0f985299a7ea72761b81f1dd7a24e9a8a7f0af40ffc4623f46a5d44f1539",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0026-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0026-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "3fd398244901de9a0a5ce0336c3d423272507553d2adc5a76d8511a1ebc784e1",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0027-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0027-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "e71dcd4d738716dbe6860860a2234ba47a785ab07ffe7a557e3e9fe8bca7b59c",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0027-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0027-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "74fe9fa5355e8f42ebe4721e3748f6f975866b1003df84ff0e480d4f9fb4700a",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0028-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0028-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "f02b88dc296fca5c1178e8316cc9a0560cdfa6b36d253518bdf9b13b8ba4bc3a",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0028-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0028-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "14d639fabead2d57a1eed113c3712492fbf61f2f719d7a1d58baea2579f5dd14",
+          "resultDigest": "b4d2ef3c80832c11cf1a6e3287bc5a0a22bcde02eb0d850e20d126b46a1883a5"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 69,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0029-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0029-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "feb5d62f4786861538286826168cb4e2d579e6c8620d84db9799e54bcaf13d0f",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0029-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0029-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "a5b732c755f1f404065c17b9c3b46afaa337f1a451d7004ad9e6caed0c248cf4",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0030-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0030-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "86a46ff114feb7f23639e4213ba8c2466d25537e70a68f430a8eb07c06fca9bd",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0030-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0030-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "da144c40c55e3cfdaec3f112ed1f05109abea5900a53343e7faadee541ee526b",
+          "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0031-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0031-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "70d9f2c7866d79a493d55460a3c7f4b469c6bed3d61e9742adcc3d11f12ceedb",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0031-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0031-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "47f4df7cdf38ab4fe16a1092e753ceabf0a82f099f233a075feff9ada5aba113",
+          "resultDigest": "25b85caae3a80560f37e47a6906aacaca85d90f40f1c2fe3b4486db7795548bb"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 40,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0032-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0032-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "aec2c2f250a885e3fe586005f709913eaba32b7be6c87ff4b986e5c398b71e63",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0032-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0032-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "d20810984e1b5994fbfc1d1fe23e9a77dd6c1bb0d37a58b5ecb28ce7ef1df08d",
+          "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0033-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0033-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "83cdfed459fbbda78c37ccd4e28a37b3492e63a85b666e25536fa67bc62abf57",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0033-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0033-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "8e500b7cc9260d15e28af03f6ec6fc376dff3015b2c91840f90198e3beceab8d",
+          "resultDigest": "fad595b59ce11af2a4db69f44d71d64b648ad3012c4a06c5899d7dc7ef296427"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 71,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0034-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0034-a",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "95e6f860bc5d8698c39a102e8c676618fff892b53832b54b81632926c2b9cbc2",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0034-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0034-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "56f38edf254f3538c8bdeb7b23f25ad8731d6d19bb4757d922ab8edb3fccd9ee",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0035-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0035-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "fd08fb3e6aa7d2e9382ac06517ecf9a5c34ac966ee38d1c8f806ac4de60068dc",
+          "resultDigest": "1facd63b1a6250397618e3f5ee161e83b2b43e16c697b9963c09bc9d30f6de3d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 67,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0035-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0035-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "cb6e5da7c8fe6d9c394b07b8395fb125ea2130597a67d4f4da8d4827c1668ca1",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0036-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0036-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "23dfc11e4df67476713203ada379189728af99385cef039839aa044e6b02c8c3",
+          "resultDigest": "53e15a6c19465428f2f074b0a1ef78614065428d687f52a9bbb3e4e704e6da22"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 74,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0036-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0036-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "cd7024d81e3b5968ab1778f91128fcad93d2620695d69947ab31c4e04711634b",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0037-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0037-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "903bff11022b60923d84e432efc23bee7fc83f91537910675c7853d9add0fea4",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0037-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0037-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "bc2e7bee522938142d3b88cb377b04744d36c44d7b3f684b32758f716254abc7",
+          "resultDigest": "865dde08e7a5c75155e5f74cfcf7193babf023ecbe12d5f8a58529b6cd10e49c"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 73,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0038-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0038-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "7bcb890a45561bf15264d0a641766d49c93eaf1d94cdde6282292d2c4af6c39a",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0038-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0038-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "ff17020dd0e3090e7e533539bacbee32239eb71fe9489ab7da20a2f03d5b6a56",
+          "resultDigest": "e9fb41ec52957d1567ea334426f1a9f8cbb71b40021c5e938e5131c22db9a75e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 48,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0039-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0039-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "08628b14c2b064b3919c27896ca4064799a92970c100693b7c048284f3689bf9",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0039-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0039-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "e2eae1e3bb6f5e3f79e11bf37cb530fe95a15dd4451cef42346ee64fe9752b60",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0040-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0040-a",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "ac115959a1bdcc4b99640a5908e53f5a1928b79a3b441109153cb3b3dc905d19",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0040-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0040-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "47980ed2af3b941c66959f4062500ee8ec4600fda7a9ff0e14e99491ecfcb962",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0041-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0041-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "aaaefec91adef0a5482b6fb636d40260c3330ef0f4ce503f7032fb2ddca9b15a",
+          "resultDigest": "bb7227d5ea023656bd3304e789c5271cbffe0a70a8274d6c3cc9b3ed5da6e71b"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 120,
+          "ceiling": 120,
+          "ruleId": "b-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0041-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0041-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "f236fe014082bc9dd4708f924484e8dd4f67e9a1b6e39d2618dbaa8326400b81",
+          "resultDigest": "36c14234e54942d88a315f9643c6f37fe60ab7fbb0d3e7665002004a8260806e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0042-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0042-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "59f6f899ba773cb9812b0bf46da1728975f81c812f2564c647f80220e6f561ba",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0042-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0042-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "cd24cc0ff2b5c0c82e848730d2106acb2525b87a26299a635abfe907237aae74",
+          "resultDigest": "c6b1c88cdd75783b77cceca9cb59ed085e1f499a93760bff19657ff44d6b59a8"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 110,
+          "ceiling": 120,
+          "ruleId": "b-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0043-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0043-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "fbb4584f7ed1719a6dea184634327857b82b48beb7337365d2e99cc184a623fe",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0043-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0043-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "df6ee8eafe6a48e29ac8148731e1222a74c4b52b593c7d373dd61521104035f3",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0044-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0044-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "718ee3f61b22445d89cc66ec9630a60e953fad719fa6b3af1aca328139b90e8f",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0044-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0044-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "5a92ca9096d79996a92057a6782297f4d3355378a6b37ba57d20303058873a02",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0045-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0045-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "165cbc31bd9d758d2ca587e07f0892f5062ab64f0793446dfff90aece6643684",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0045-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0045-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "4237240303b632095dcf48ad1a48bb141a569ba4053dc35499867279d77ffce4",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0046-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0046-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "f94bc160e000a8e01a13b61a3dc568253e71bb24a6cdce8b8aeb3ff4eea4b7df",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0046-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0046-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "da6a7bf64b9828fd374fd6b3487d57c3c81ea3f74b62c4ffb63e33743861283a",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0047-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0047-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "5657d94f451bb97b3e56b899eeb0c25b52efb6b0e5d49c58f994c37ac173a24f",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0047-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0047-b",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "23b8cd6379d815e3923ad51a7a0a6f99e07fe258856a6eace0f4046f1ef98143",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0048-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0048-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "5c7620f00b7f91efa580d02825b9e33713b3a3365a74c28aa919446b63d19594",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0048-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0048-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "e6479afffd605b38748aaa7216c628297f9325ea8092e2b4b8938221cff16898",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0049-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0049-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "76159726900ff98bbb4d7906b8bbe889a4eb6077b7f971b422fa38659e86085d",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0049-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0049-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "56bd6497dea89138846d38d469382188f3a6f23353dfb087fbde1d70a795a67f",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0050-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0050-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "c4dd2201c37b50e6d894166779e05eabfd4efe528a0b1e119d9e2c5c782b8f00",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0050-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0050-b",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "4cf1984a23c64a94c386f8e320b2e7bb905b56f59f3fb69d0b096d4c4f8c8481",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0051-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0051-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "d7fb00414be57cf8e762eca7bd15e22990813b2a3c1960f9d44322efa7534a85",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0051-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0051-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "861d259ac36c072a0017239d904967ac462565ec0ed9d4d4c9ae717515748a5f",
+          "resultDigest": "9f6c1b06a10b6333e39d5446aa65c845f9ab2f6311907fa7e0483348f46bf3d1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 46,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0052-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0052-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "d5ddb2f52c3e27fd64af19923d2a1385884b877353d2eedef76bb0194209af8c",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0052-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0052-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "22b922cbe0d4e4af60581c2b9d4efff07c42381dc855b5962d6fb37e45ce748b",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0053-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0053-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "32cb1a7ed8f582e75baedce543bfbdb9ddb6ec8b58a8f60a5535b6c2892292c7",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0053-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0053-b",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "be727e372eb3bc1facc6ea97b965786eb4900e024662668b72012efdbc88b005",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0054-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0054-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "89a2585e14d0362b63deb01d674a763d61aa1b586de645b729e9e5058ea804a5",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0054-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0054-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "cb65cc880d7e8d760a7107f92b0a30ead6e0e794fc2a1e7844ec48a46716d9b7",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0055-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0055-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "e7cb000d586f07420da38379a68a9056d0f4d161e6478798530c02e80e7877fe",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0055-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0055-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "92eb358073b659eb2672ba4bf17e1abc611cab4acb5661fa4298858adb6be929",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0056-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0056-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "e0eba72c113cab1c6510837e2dc4e1adac0054e79efed316a683967276e78975",
+          "resultDigest": "611ee428e2b276797ae5f5014f6b371aeb3ac18f4e3ecc6ebdf26895c9513b54"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 100,
+          "ceiling": 120,
+          "ruleId": "b-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0056-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0056-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "214af2109ac6de96934dab9f77448e16544a2166ccca6c830f64848140c3ef74",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0057-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0057-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "0b7eaebcbb08349d02a06ff4617d148a0b0f929c25bb6c2cee542493af3570d5",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0057-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0057-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "57627406d170927ca7d6dccc840daac0f4f62a5daacad304662b76e21f4f00a8",
+          "resultDigest": "e07dda9beb510188d20bd8dd44f05a77a1e4cb3212bf2d44b396f68944747cb8"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 55,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0058-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0058-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "517d9b5de8a4c501cfc2abca2f265d9cceeddab6c833426b1565a51814a3711e",
+          "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0058-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0058-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "2085316cd01276c8c7d720b76a690995899736d6f6ae9411c196face0ed17a08",
+          "resultDigest": "5ac41d413a2fef75af8c6ab69727b1ad308ae81477e478aca736c8c01f51fc88"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "quote": 54,
+          "ceiling": 80,
+          "ruleId": "a-brake",
+          "ruleFeasible": true,
+          "operationalApproval": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0059-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0059-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "441ecf3b4c47b72a9dbd9c26aca2e5f40bad8328fbbcae48d646eb20ab82c320",
+          "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0059-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0059-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "0b86d93d4912a0b42829eeb622ac242518bd8a9246cde3d96d36321c8e57aba4",
+          "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0060-a",
+      "out": {
+        "caseId": "r55-repair-quote-train-0060-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "ed936e860378db63821507f38209768a7e694d5dfda423b5701f133161212023",
+          "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+      }
+    },
+    {
+      "id": "r55-repair-quote-train-0060-b",
+      "out": {
+        "caseId": "r55-repair-quote-train-0060-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "921d1ae32e8d7ec69486193b044dbdedb64e06651880b6e5164ea7dea80d78e0",
+          "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "REPAIR_INSPECTION_PENDING"
+      }
+    }
+  ]
+}

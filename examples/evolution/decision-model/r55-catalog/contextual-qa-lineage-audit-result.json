@@ -1,0 +1,287 @@
+{
+  "schema": "dh-r55-contextual-qa-lineage-audit/v1",
+  "status": "SOURCE_BOUND_CANDIDATE_CONTRACT_HOLD",
+  "duplicateManifestSHA256": "2de54fede28c24fd1e4420f19e297ec37b88f940e222944276aff108825a2f44",
+  "duplicateZIP_SHA256": "c18df8b55c335d6feb27f4d9a1125598bc909531abfce3583100f2bbd5f5d83b",
+  "groupsBound": 620,
+  "memberFamiliesBoundToAssignment": 1363,
+  "redundantTypedFamilies": 743,
+  "classificationCounts": {
+    "BILINGUAL_TRANSLATION_PAIR": 570,
+    "MIXED_BILINGUAL_AND_TEMPLATE_STRESS": 32,
+    "GENUINE_DECISION_CONTRAST": 16,
+    "SAME_LANGUAGE_PARAPHRASE": 1,
+    "SAME_TEMPLATE_PARAMETER_STRESS": 1
+  },
+  "claimedContrastGroups": [
+    {
+      "groupId": "DUP-GRP-0014",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0399",
+        "r55-cat-train-0400"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0022",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0219",
+        "r55-cat-train-0220"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0042",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0319",
+        "r55-cat-train-0320"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0043",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0299",
+        "r55-cat-train-0300"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0045",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0359",
+        "r55-cat-train-0360"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0049",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0379",
+        "r55-cat-train-0380"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0073",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0179",
+        "r55-cat-train-0180"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0074",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0239",
+        "r55-cat-train-0240"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0076",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0259",
+        "r55-cat-train-0260"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0088",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0159",
+        "r55-cat-train-0160"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0109",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0035",
+        "r55-cat-train-0037"
+      ],
+      "strata": [
+        "conditionalReimbursement",
+        "mandatoryDependency"
+      ],
+      "sameStratum": false
+    },
+    {
+      "groupId": "DUP-GRP-0113",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0038",
+        "r55-cat-train-0040"
+      ],
+      "strata": [
+        "conditionalReimbursement",
+        "priorClearance"
+      ],
+      "sameStratum": false
+    },
+    {
+      "groupId": "DUP-GRP-0114",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0021",
+        "r55-cat-train-0430",
+        "r55-cat-train-0510",
+        "r55-cat-train-0590"
+      ],
+      "strata": [
+        "budgetBoundary",
+        "remaining"
+      ],
+      "sameStratum": false
+    },
+    {
+      "groupId": "DUP-GRP-0118",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0339",
+        "r55-cat-train-0340"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0130",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0199",
+        "r55-cat-train-0200"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    },
+    {
+      "groupId": "DUP-GRP-0134",
+      "domain": "catalog",
+      "families": [
+        "r55-cat-train-0279",
+        "r55-cat-train-0280"
+      ],
+      "strata": [
+        "priorClearance"
+      ],
+      "sameStratum": true
+    }
+  ],
+  "sameStratumClaimedContrastGroups": 13,
+  "contextManifestSHA256": "b733e7261f69e8d48e264c8dec2d631463e74783208ea45d0ea79bc847649a17",
+  "batches": [
+    {
+      "batch": "BATCH-004",
+      "zipSHA256": "6750e4e19a6450d74a7a45e8298b5258d9ee3332b041f84b07e42a6cdd52123a",
+      "manifestSHA256": "11dc61896b2295f330eef14105852492d7e6e573eb5495dcec725df4e11442ca",
+      "rows": 500
+    },
+    {
+      "batch": "BATCH-005",
+      "zipSHA256": "8547a55204bdf0ddf49dcb5dcd44289d82fdff7b3e55bd4d21382eb357052ed6",
+      "manifestSHA256": "10fb7d74426837e80e9b6746453172bc08bcfcf9917f64f9b9cb65ee402eb236",
+      "rows": 500
+    },
+    {
+      "batch": "BATCH-006",
+      "zipSHA256": "5a25f2db1dea82a12c08a5958c66b1de5a4c992c3a5c09828c90ad2ea5f8e4c6",
+      "manifestSHA256": "9c5b5a4d1df1bdd9fbdcd1b62a9b5412a8ceb445015181fcdc437c01b518db1f",
+      "rows": 200
+    }
+  ],
+  "contextRowsBound": 1200,
+  "contextFamiliesBound": 600,
+  "evidenceOffsets": {
+    "total": 3936,
+    "exact": 3936
+  },
+  "dispositionsAndContractRisks": {
+    "VISIBLE_CANDIDATE": 1136,
+    "actionOutsideNativeContract": 1016,
+    "focusOutsideNativeContract": 480,
+    "HOLD_FOR_REVIEW": 64,
+    "askOutsideNativeContract": 64
+  },
+  "actions": {
+    "READ_ONLY_EVALUATE": 1016,
+    "ASK": 184
+  },
+  "focuses": {
+    "remaining": 120,
+    "increment": 120,
+    "largerRemaining": 120,
+    "feasibility": 120,
+    "budgetBoundary": 120,
+    "clarifyCriterion": 120,
+    "restrictedLedger": 120,
+    "mandatoryDependency": 88,
+    "conditionalReimbursement": 88,
+    "priorClearance": 120,
+    "contradictoryRoleClarification": 64
+  },
+  "existingHoldOverlap": {
+    "HOLD_GENERAL_AUTH_SCOPE_REVIEW|VISIBLE_CANDIDATE": 120,
+    "HOLD_MANDATORY_CONFLICT|HOLD_FOR_REVIEW": 32,
+    "HOLD_REIMBURSEMENT_SCOPE_REVIEW|HOLD_FOR_REVIEW": 32
+  },
+  "obligationTypes": {
+    "INDEPENDENT_CAP_NO_POOLING": 152,
+    "PRE_CALL_CLARIFICATION_REQUIRED": 192,
+    "RESTRICTED_LEDGER_NON_TRANSFERABLE": 120,
+    "REQUIRED_DEPENDENCY_NO_SUBSTITUTION": 192,
+    "CONDITIONAL_REIMBURSEMENT_PENDING": 192,
+    "GENERAL_HISTORICAL_AUTHORIZATION_EXPIRED": 120
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "modelCalls": 0,
+  "fitUpdates": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Exact assignment membership is not a new fingerprint or semantic split seal. Context candidates are bound to visible source, not approved labels. Posterior files checksum only, not parsed or used. No mapping, source deletion, split change or hold release."
+}

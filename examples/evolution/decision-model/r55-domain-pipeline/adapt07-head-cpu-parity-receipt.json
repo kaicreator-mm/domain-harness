@@ -1,0 +1,63 @@
+{
+  "schema": "dh-r55-adapt07-cpu-backend-parity/v1",
+  "status": "ACTUAL_CPU_PILOT_DIFFERENCE_GPU_EVALUATION_STILL_RESOURCE_BLOCKED",
+  "sourceHead": "6529896a9b6fcd7c04f7b1f1cc08e1f6fe3392cf",
+  "pilotCodeHead": "2a4593a7a63b490448ed342de962212a1929d4d4",
+  "jobs": {
+    "initialResourceCheck": "job_01M9DNR57H00875VS4GAMFW1ZX",
+    "cpuResourceCheck": "job_01M9DNRSKG00F96C50Z2EKBS7K",
+    "actualCpuPilot": "job_01M9DNT74P00MANPAA2GQH53VX",
+    "evidenceAndResourceCheck": "job_01M9DNWK2B00RHME09587FGZD1"
+  },
+  "scope": "Historical first training group, 8 rows. CPU/GPU comparison of frozen model and heads; no prospective panel consumed or parameter update. Separate CPU-only technical pilot, not a replacement for staged GPU evaluation.",
+  "binarySHA256": "483324dec13649f24cd895f3357047d0077707d38fb4949e6720dc919f3e9024",
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "headSHA256": "19acbc803f603755d76bc08c37a1ca31d5e6b10d7be24db471c28cc5cd2cd1cc",
+  "result": {
+    "scope": "HISTORICAL_TRAIN_FIRST_GROUP8",
+    "nativePredictionMatch": 5,
+    "nativeLogitMaxAbsDiff": 1.5451030698486328,
+    "heads": {
+      "block29": {
+        "minCosine": 0.99804282845949,
+        "relativeRMS": 0.0484051911774177,
+        "predictionMatch": 8
+      },
+      "final": {
+        "minCosine": 0.9936510980122704,
+        "relativeRMS": 0.09707025716667503,
+        "predictionMatch": 6
+      }
+    },
+    "rows": 8,
+    "gpuEquivalenceClaim": false,
+    "status": "CPU_PILOT_DIFFERENCE"
+  },
+  "cpu": {
+    "threads": 4,
+    "nice": 10,
+    "cudaVisibleDevices": "",
+    "wallSeconds": 31.82,
+    "maxRSSKiB": 2071908,
+    "nativeCPUModelBufferMiB": 568.61,
+    "nativeCPURepackBufferMiB": 915.47
+  },
+  "files": {
+    "adapt07-head-cpu-actual/features.bin": "7bdacaafe846e7cf9e4145320cbc158bdef90c56b4e889cc27b7b7d590ec3c37",
+    "adapt07-head-cpu-actual/manifest.txt": "cf1053f0d2c53bc98ece688c6071df0dfb50073e6fbd96cb022ace4db107218e",
+    "adapt07-head-cpu-actual/result.json": "50a98f975218fba6800b4956ab8037585d5e1bdc7e0c71e92f9a409c4655a7e3",
+    "adapt07-head-cpu-actual/scores.tsv": "52fe4b74396d65de759316e93afd5455df85067654e4bb0c08b0b555a8c6817d",
+    "adapt07-head-cpu-actual/time.txt": "3fb972c24096a0ac13ad690c919e16dc244d3f70d75e410f437461dc59732814"
+  },
+  "archive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt07-head-cpu-parity-01/native.log",
+    "sha256": "b9d419e4dff212408835ae4aedcb98d68558401c3a4e302f3d05c98b2e277358",
+    "readbackVerified": true
+  },
+  "actualOtherGpuProcessMiB": 11896,
+  "freshGpuCalls": 0,
+  "freshCpuCalls": 0,
+  "fitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "next": "Keep staged GPU panel unchanged. Run its 64-row full-graph capture when GPU physically available. CPU parity did not meet predeclared minimum 7/8 across readouts and native labels; no backend equivalence claim. Investigate backend-specific quantization/repack and numeric precision only if warranted by scope; do not tune on the scored context panel."
+}

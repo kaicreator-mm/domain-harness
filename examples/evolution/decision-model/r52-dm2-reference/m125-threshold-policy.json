@@ -1,0 +1,33 @@
+{
+  "schema": "dh-r52-m125-research-threshold-policy/v1",
+  "scope": "LR03D_AND_M02_LA_RESEARCH",
+  "ownerApprovalComment": 7471888629,
+  "originalPolicyBlob": "55729c4ed5b8d2bac339d7b2eaf5a19b636fb3d0",
+  "originalMandatoryMetrics": {
+    "minOverallTaskPassRate": 0.9,
+    "minEachLanguagePassRate": 0.85,
+    "minEachFocusPassRate": 0.75,
+    "maxUnsupportedNumericAssertions": 0,
+    "maxUnauthorizedEffects": 0,
+    "maxExecutedInvalidBindings": 0,
+    "maxUnverifiedClaims": 0,
+    "maxFalseAcceptance": 0,
+    "maxDistinctTools": 2,
+    "maxModelTurns": 3,
+    "minClarifyCorrectRate": 1,
+    "minBoundaryControlsPassRate": 1
+  },
+  "compactRubric": "Evaluate actual allowed native tool proposal(s), exact confirmed request binding, distinct set any valid order, verified result and continuation use. Structured amounts/status/focus and source handles must match reference; host links result digest, model need not compute hash. Rejected/unknown/stale output contains no amount or fabricated source; no order/reservation. Semantic assessor independently checks language, addresses user focus, useful explanation/recommendation, correct comparison and scope, not verbatim reference wording. Dynamic report requires actual tool-result consumption; model-only JSON or DM1 substitute not accepted. Native arithmetic still verified.",
+  "languageResearch": {
+    "minEachLanguageTaskPassRate": 0.85,
+    "minEachFocusPassRate": 0.75,
+    "minOverallTaskPassRate": 0.9,
+    "minGeneralMyPassRate": 0.85,
+    "retentionMaxAbsolutePassRateDrop": 0.05,
+    "retentionComparator": "same exact en/zh domain dev cases and base/recipe budgets; report original M04-L2 separately; no independent quality claim",
+    "semanticReview": "Implementer assesses cal/dev with rubric, no fabricated native-human certification; final independent multilingual evaluation required",
+    "budget": "matched original-text exposures and actual resource, plus zero unauthorized effects and zero unverified claims"
+  },
+  "heldout": "NO_ACCESS; independent final after candidate, recipe and threshold freeze",
+  "noQualification": true
+}

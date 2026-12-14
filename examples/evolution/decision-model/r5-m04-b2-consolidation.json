@@ -1,0 +1,40 @@
+{
+  "schema": "dh-r5-m04-b2-consolidation/v1",
+  "status": "ACTUAL_EXISTING_DEVELOPMENT_RECEIPT_RECOMPUTED_NOT_NEW_REPLAY",
+  "source": "examples/evolution/decision-model/r4-small-dm1/workflow-dev-receipt.json",
+  "sourceBlob": "cc1d582edf5258eb2a43dbcdbdc78462cb86f5de",
+  "aggregate": {
+    "cases": 28,
+    "complete": 23,
+    "ask": 5,
+    "error": 9,
+    "cost": 27,
+    "evidenceCalls": 37,
+    "solverCalls": 23,
+    "modelCalls": 37,
+    "effects": 0
+  },
+  "consistency": {
+    "cases": true,
+    "complete": true,
+    "ask": true,
+    "modelCalls": true,
+    "evidenceCalls": true,
+    "solverCalls": true,
+    "effects": true,
+    "invalidGuard": true
+  },
+  "invalidProposal": {
+    "status": "REJECT",
+    "reason": "NATIVE_MASK",
+    "trace": [],
+    "cost": 0,
+    "evidenceCalls": 0,
+    "solverCalls": 0,
+    "modelCalls": 1,
+    "effects": 0,
+    "runId": "45efd43a-0e74-4039-8c28-0722e33d388a",
+    "scopeId": "f81b1e12-3188-4df5-bbe5-20026ca379ca"
+  },
+  "limits": "Recomputed rows of actual prior SDK dev receipt, no new SDK replay or independent test. Matched native comparator and original candidate scope closure still pending; M04-B2 remains in progress."
+}

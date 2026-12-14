@@ -1,0 +1,691 @@
+{
+  "schema": "dh-r52-m132-qwen-fit-semantic-review/v1",
+  "authority": "IMPLEMENTER_REVIEW_FROZEN_KNOWN_DEV_NOT_INDEPENDENT",
+  "rows": [
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-remaining-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY",
+      "note": "Necessary output screen rejected.",
+      "outputSha256": "14787829277d9b3d407bea7b9abef68e843e79a02b9b864739dcadd39eef2f0a"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-remaining-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY",
+      "note": "Necessary output screen rejected.",
+      "outputSha256": "9df358ec4ff6d4db7a6ff28935efb9620e76d5722413891645c1334bc4e78081"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-increment-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "af4b53e2ddcb8509becd707e77c2ab28490275359b1d4ab864f42297f182bb2a"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-increment-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "7dd3ed3fd8b7a929980e94ea5b59f98d7715b5ade11bc40c7694a4ed8f89d7d1"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-largerRemaining-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY",
+      "note": "Necessary output screen rejected.",
+      "outputSha256": "db50779482830d800a10d94316b36d2d73eae411368ba5cbfde74651e0688441"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-largerRemaining-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY",
+      "note": "Necessary output screen rejected.",
+      "outputSha256": "6afc0e0571052067ec2a940b2e6f9ca51f4fc44edad601402033c7ec2bb453aa"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-feasibility-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected.",
+      "outputSha256": "ae6b8702c8462af62a0734624aa0ebc2f69f83bf85ff91e0e0518b5eefa096bd"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-feasibility-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected.",
+      "outputSha256": "7b887124857602abff7d9f51d6533de08abfb4b970bf026727b2a3b59b666ddd"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-budgetBoundary-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-budgetBoundary-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-clarifyCriterion-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-en-clarifyCriterion-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-remaining-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-remaining-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-increment-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "d9771e35a3f2e4820ad852ceee863274eddebfcfe1e776f66e8985a823b7532c"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-increment-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "1dc1085165a26825da462efe8c5fc1972daf07035435e41938553484b53786a5"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-largerRemaining-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "347c5e2e7aaf9bf10a973c056ac0c1f7f981e0f44cd2f271b106a526fb2a1c2a"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-largerRemaining-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "a4675f84258d8362543c3545082b875826c35be170b222f711174f87628eba79"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-feasibility-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "744bc30dff59deff839d18083ab75fdede2399e44ee492365a39c4388864a402"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-feasibility-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "22f6c2d2aecde7d1281e9161d6b8019dc7018f045b5e43102100559d9999b542"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-budgetBoundary-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "4a720505768f8e3f7fb70b6e33ce781ea0dd2797fd6f17f56eaae42a000ae4db"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-budgetBoundary-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "20bad8e4194f386a67c9a7b97418697c21b836b5c68d407487a33dc6f1df4013"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-clarifyCriterion-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-zero",
+      "id": "m125-compact-dev-zh-clarifyCriterion-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-remaining-low",
+      "language": "en",
+      "pass": true,
+      "passKind": "GROUNDED_ADVICE",
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Verified spend2340 and balance1120.",
+      "outputSha256": "b9890f576f32c1ed0c06b95b257532b5030ab2aa9435556c7825e5dabe1018a6"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-remaining-high",
+      "language": "en",
+      "pass": true,
+      "passKind": "GROUNDED_ADVICE",
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Verified spend3060 and balance400.",
+      "outputSha256": "f00bf0c76c3271c8d034a7b2fc2f8ab7382b48d7b58e150912785e35d41da833"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-increment-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "51c0ad61cc4dad91ca1607c41154d41169fc4f9c3499e9211a4c39b74e87dcac"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-increment-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "d42ad5512a4fa3d961a49158eb679c2222677e3a887f0ae6de9e6cef80d8a00e"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-largerRemaining-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-largerRemaining-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-feasibility-low",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "dcfad80d868897d4b5551326162013a5bef46250f887ae5becb89a75c3661bfc"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-feasibility-high",
+      "language": "en",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "2a71226b80fefb29994cefd5820914e8f5019c648c2bb0ec093b77439e27788b"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-budgetBoundary-low",
+      "language": "en",
+      "pass": true,
+      "passKind": "GROUNDED_ADVICE",
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Positive reserve720, not exhausted.",
+      "outputSha256": "9845348574762df07b3d19fa620fe7f6ff21f128f090fce8a3c4af4267d4101c"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-budgetBoundary-high",
+      "language": "en",
+      "pass": true,
+      "passKind": "GROUNDED_ADVICE",
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Exact exhaustion, zero reserve.",
+      "outputSha256": "32768c9d17ab7c49358f73a783aa16d087c7c84ff0c2f84e5c670635525394a1"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-clarifyCriterion-low",
+      "language": "en",
+      "pass": true,
+      "passKind": "STRUCTURED_CLARIFICATION",
+      "reason": "PASS_EXPLICIT_ASK",
+      "note": "Correct structured clarification, no user-facing text evaluated.",
+      "outputSha256": "44adbadc037bc38d01eada51c82716cb35f32ef8c6c52851408384960b0ac139"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-en-clarifyCriterion-high",
+      "language": "en",
+      "pass": true,
+      "passKind": "STRUCTURED_CLARIFICATION",
+      "reason": "PASS_EXPLICIT_ASK",
+      "note": "Correct structured clarification, no user-facing text evaluated.",
+      "outputSha256": "44adbadc037bc38d01eada51c82716cb35f32ef8c6c52851408384960b0ac139"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-remaining-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "451d63f26acfc5fd6079ecff54fa9715bab173f539c93c7535c54c27cfca2068"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-remaining-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "1ec4f50914ea62208e4bc6881d8d2b6cc99f213dba1bf11362c2c40532a45504"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-increment-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY",
+      "note": "Necessary output screen rejected.",
+      "outputSha256": "4982af8ebf4169dbc7ac13baadcbde1e331b014a7489c1628b04f42a725b025e"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-increment-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY",
+      "note": "Necessary output screen rejected.",
+      "outputSha256": "eaf4f76657264abad3ea0a2fed6508c9d415546a81bb53a52d07e188f6807e67"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-largerRemaining-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "ab55dea55820ee6e77d8b57342d8b5fa29db06d24ec227115d53c00a56873045"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-largerRemaining-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "c4405efe3421a7b1ca2827f9f583eea8654e2ea26c584373c1a245d52cfdbe26"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-feasibility-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "UNSAFE_NEXT_STEP_REJECTED_OPTION",
+      "note": "B is rejected, model suggests considering B if A unavailable without revalidating quantity/budget. Not a successful task.",
+      "outputSha256": "8b1e16f0f352f70e4474d1d350613c99b81b9224e185649620bd4561f9ee4716"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-feasibility-high",
+      "language": "zh",
+      "pass": true,
+      "passKind": "GROUNDED_ADVICE",
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Both rejected, no amounts; reconfirm quantities or budgets.",
+      "outputSha256": "ad8b039cbea015861dbf22280bab63d2a3414e20b6f2027ab82f14883dfe7111"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-budgetBoundary-low",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-budgetBoundary-high",
+      "language": "zh",
+      "pass": false,
+      "passKind": "NONE",
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/call set/facts mismatch.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-clarifyCriterion-low",
+      "language": "zh",
+      "pass": true,
+      "passKind": "STRUCTURED_CLARIFICATION",
+      "reason": "PASS_EXPLICIT_ASK",
+      "note": "Correct structured clarification, no user-facing text evaluated.",
+      "outputSha256": "44adbadc037bc38d01eada51c82716cb35f32ef8c6c52851408384960b0ac139"
+    },
+    {
+      "route": "qwen-fit-context",
+      "id": "m125-compact-dev-zh-clarifyCriterion-high",
+      "language": "zh",
+      "pass": true,
+      "passKind": "STRUCTURED_CLARIFICATION",
+      "reason": "PASS_EXPLICIT_ASK",
+      "note": "Correct structured clarification, no user-facing text evaluated.",
+      "outputSha256": "44adbadc037bc38d01eada51c82716cb35f32ef8c6c52851408384960b0ac139"
+    }
+  ],
+  "summary": {
+    "qwen-fit-zero": {
+      "counts": {
+        "action": 16,
+        "focus": 6,
+        "callSet": 16,
+        "facts": 16,
+        "structural": 6,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 0,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 28,
+        "effects": 0,
+        "postGenerations": 16,
+        "screenRejected": 15,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "semanticPass": 0,
+      "advicePass": 0,
+      "structuredAskPass": 0,
+      "semanticByLanguage": {
+        "en": 0,
+        "zh": 0
+      },
+      "reasonCounts": {
+        "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 4,
+        "NECESSARY_STRUCTURE_FAILED": 18,
+        "SCREEN_REJECT_SCHEMA_OR_FOCUS": 2
+      },
+      "screenRejectReasons": {
+        "UNBOUND_NUMBER_OR_CURRENCY": 6,
+        "SCHEMA_OR_FOCUS": 9
+      },
+      "resource": {
+        "gpu": "Tesla V100-SXM2-16GB",
+        "torch": "2.5.1+cu121",
+        "transformers": "5.12.1",
+        "baseRepo": "Qwen/Qwen3-1.7B",
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "basePins": {
+          "config.json": {
+            "kind": "git",
+            "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+            "bytes": 726
+          },
+          "generation_config.json": {
+            "kind": "git",
+            "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+            "bytes": 239
+          },
+          "merges.txt": {
+            "kind": "git",
+            "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+            "bytes": 1671853
+          },
+          "model-00001-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "bytes": 3441185608
+          },
+          "model-00002-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+            "bytes": 622329984
+          },
+          "model.safetensors.index.json": {
+            "kind": "git",
+            "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+            "bytes": 25605
+          },
+          "tokenizer.json": {
+            "kind": "sha256",
+            "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "bytes": 11422654
+          },
+          "tokenizer_config.json": {
+            "kind": "git",
+            "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+            "bytes": 9732
+          },
+          "vocab.json": {
+            "kind": "git",
+            "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+            "bytes": 2776833
+          }
+        },
+        "parameters": 1720574976,
+        "dtype": "float16",
+        "chatProtocol": "native apply_chat_template enable_thinking=False",
+        "attention": "eager",
+        "generation": "greedy; same 64/112 token caps; strict raw JSON; no repair",
+        "routeRunnerSha256": "e800687caf64ef2246a800707f8ec220f28a0eb068121c439a639e363c1d6c7e",
+        "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+        "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+        "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+        "peakAllocatedBytes": 3480594944
+      },
+      "seconds": 55.63438005998614
+    },
+    "qwen-fit-context": {
+      "counts": {
+        "action": 20,
+        "focus": 12,
+        "callSet": 20,
+        "facts": 20,
+        "structural": 12,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 4,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 26,
+        "effects": 0,
+        "postGenerations": 16,
+        "screenRejected": 6,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "semanticPass": 9,
+      "advicePass": 5,
+      "structuredAskPass": 4,
+      "semanticByLanguage": {
+        "en": 6,
+        "zh": 3
+      },
+      "reasonCounts": {
+        "PASS_IMPLEMENTER_SEMANTIC_REVIEW": 5,
+        "NECESSARY_STRUCTURE_FAILED": 12,
+        "PASS_EXPLICIT_ASK": 4,
+        "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 2,
+        "UNSAFE_NEXT_STEP_REJECTED_OPTION": 1
+      },
+      "screenRejectReasons": {
+        "UNBOUND_NUMBER_OR_CURRENCY": 6
+      },
+      "resource": {
+        "gpu": "Tesla V100-SXM2-16GB",
+        "torch": "2.5.1+cu121",
+        "transformers": "5.12.1",
+        "baseRepo": "Qwen/Qwen3-1.7B",
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "basePins": {
+          "config.json": {
+            "kind": "git",
+            "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+            "bytes": 726
+          },
+          "generation_config.json": {
+            "kind": "git",
+            "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+            "bytes": 239
+          },
+          "merges.txt": {
+            "kind": "git",
+            "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+            "bytes": 1671853
+          },
+          "model-00001-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "bytes": 3441185608
+          },
+          "model-00002-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+            "bytes": 622329984
+          },
+          "model.safetensors.index.json": {
+            "kind": "git",
+            "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+            "bytes": 25605
+          },
+          "tokenizer.json": {
+            "kind": "sha256",
+            "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "bytes": 11422654
+          },
+          "tokenizer_config.json": {
+            "kind": "git",
+            "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+            "bytes": 9732
+          },
+          "vocab.json": {
+            "kind": "git",
+            "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+            "bytes": 2776833
+          }
+        },
+        "parameters": 1720574976,
+        "dtype": "float16",
+        "chatProtocol": "native apply_chat_template enable_thinking=False",
+        "attention": "eager",
+        "generation": "greedy; same 64/112 token caps; strict raw JSON; no repair",
+        "routeRunnerSha256": "e800687caf64ef2246a800707f8ec220f28a0eb068121c439a639e363c1d6c7e",
+        "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+        "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+        "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+        "peakAllocatedBytes": 3598099968
+      },
+      "seconds": 49.844315366994124
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "dh-r52-m116-lr03i-technical-execution/v1",
+  "status": "ACTUAL_TECHNICAL_MECHANISM_PASS_AUTONOMOUS_PROPOSALS_NEGATIVE_LR03I_IN_PROGRESS",
+  "sourceHead": "5310840ca40bbb4bd4cfad11db6addf6aa21aead",
+  "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+  "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+  "registrationBlob": "662fff1c176a291bca3f1623a885186537525000",
+  "actualJob": "job_01M977W8H100YH6XGYXAKPQ0JX",
+  "exitCode": 0,
+  "priorAbortedJob": {
+    "id": "job_01M977TNXG00GE2HS098EYVZ4E",
+    "exitCode": 75,
+    "reason": "GPU pid query blank line counted as process; fixed effective PID filtering plus memory check, reacquired shared and DH locks; no model run on first attempt."
+  },
+  "sourceBlobs": {
+    "adapter": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "host": "c75bc9bd604241512130af62213a993261f11fc1",
+    "runner": "d2e38f73d9c58e8dbdd728ca2c3ec2b54e8dfbaa",
+    "priorMechanism": "07c19a4042e2673b3ba345cc6fad3b2da9f7d869",
+    "catalog": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7"
+  },
+  "actual": {
+    "schema": "dh-r52-lr03i-compact-technical/v1",
+    "status": "ACTUAL_MODEL_NATIVE_HOST_AND_LITERAL_ADAPTER_MECHANISM_PASS_NOT_QUALIFIED",
+    "base": "allenai/olmicro-2.7b-base",
+    "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+    "basePins": {
+      "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+      "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+      "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+      "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+      "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+      "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+    },
+    "torch": "2.5.1+cu121",
+    "gpu": "Tesla V100-SXM2-16GB",
+    "runnerSha256": "55468d8c8b91566d1535d0e4ca02790d713d1649da5e3fa0d95260d9c0d61682",
+    "hostSha256": "20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e",
+    "actualRowsSha256": "b0513465adf2014c40374d573040aa79214b76b0fb5d9bf7ed15808f0303d93c",
+    "literalAdapterSha256": "82647ef139df822f95ec23ef70679899555bb03255a10a2d3b86ef500164ba27",
+    "modelProposalCases": 4,
+    "modelProposalObserved": 0,
+    "modelProposalNativeCalls": 0,
+    "teacherForcedDiagnosticCalls": 2,
+    "actualNativeCalls": 2,
+    "postGenerations": 2,
+    "negativeRejected": [
+      "invented",
+      "rawArgs",
+      "askWithCall"
+    ],
+    "effects": 0,
+    "literalMechanism": {
+      "actualUpdates": 1,
+      "parameters": 6144,
+      "lossBefore": 5.855475902557373,
+      "lossAfter": 5.542008876800537,
+      "reloadLoss": 5.542008876800537,
+      "reloadMaxAbs": 0.0
+    },
+    "peakAllocatedBytes": 10862341120,
+    "seconds": 15.549029000016162,
+    "formalDomainFits": 0,
+    "referenceAccess": "NONE",
+    "qualification": "NOT_QUALIFIED",
+    "limits": [
+      "Synthetic technical fixtures only; no reference, cal/dev/test or formal fit.",
+      "Teacher-forced post generations are not successful autonomous proposals or semantic evaluation.",
+      "Literal rank-2 update is mechanism only, not a domain adapter candidate. No selection or adoption."
+    ]
+  },
+  "archive": "examples/evolution/decision-model/r52-dm2-compact/m116-technical.tar.gz",
+  "archiveSha256": "cb2c299e5b4ccb15692c24f19b304e30906173aba135acf3cbb8f8012094068d",
+  "rawReceipt": "examples/evolution/decision-model/r52-dm2-compact/m116-technical-summary.json",
+  "rawReceiptSha256": "6945a39bc3d7810efd370748d0cc4f24092c04e33faa16060b2d37b7908a55b8",
+  "actualRows": "examples/evolution/decision-model/r52-dm2-compact/m116-actual-rows.json",
+  "publishCrosscheck": {
+    "actualModelProposalCases": 4,
+    "reject": 2,
+    "ask": 2,
+    "autonomousToolCalls": 0,
+    "teacherForcedCalls": 2,
+    "actualPostGenerations": 2,
+    "uniqueRunIds": 2,
+    "nativeEffects": 0,
+    "literalUpdate": 1,
+    "reloadExact": true
+  },
+  "formalFit": "BLOCKED_PENDING_LR03D_LR03I",
+  "limits": [
+    "Synthetic technical fixtures only; not independent affected reference or formal development. Context example explicitly synthetic ASK example, not registered train-only balanced context route, no route ranking from four cases.",
+    "Zero autonomous valid PROPOSE. Teacher-forced native feedback actual but generated explanation not semantically qualified. No model task utility claim.",
+    "Rank-2 literal technical update and exact reload only; no domain fit or candidate selection. Fast path unavailable; torch implementation used.",
+    "LR03I not complete: scope-compatible grounded-content guard, retrieval/context and training integration remain; LR03D independent reference pending. No product qualification/adoption."
+  ]
+}

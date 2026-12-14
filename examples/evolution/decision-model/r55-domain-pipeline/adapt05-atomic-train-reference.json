@@ -1,0 +1,221 @@
+{
+  "rows": [
+    {
+      "id": "vis-d36f5316e72b:1:0",
+      "sourceId": "vis-d36f5316e72b",
+      "taskDigest": "7ec704656cfdf336525edeb4db9dd6842531540d433e45143ff68db2e890d539",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "S"
+    },
+    {
+      "id": "vis-d36f5316e72b:1:3",
+      "sourceId": "vis-d36f5316e72b",
+      "taskDigest": "7ec704656cfdf336525edeb4db9dd6842531540d433e45143ff68db2e890d539",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "O"
+    },
+    {
+      "id": "vis-d36f5316e72b:1:1",
+      "sourceId": "vis-d36f5316e72b",
+      "taskDigest": "7ec704656cfdf336525edeb4db9dd6842531540d433e45143ff68db2e890d539",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "I"
+    },
+    {
+      "id": "vis-f5de8b49c279:1:0",
+      "sourceId": "vis-f5de8b49c279",
+      "taskDigest": "dfab7a16e03a5d2159b7a95e993fe0ec0410800a2abc59d346ee6e044387c75b",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "S"
+    },
+    {
+      "id": "vis-f5de8b49c279:1:3",
+      "sourceId": "vis-f5de8b49c279",
+      "taskDigest": "dfab7a16e03a5d2159b7a95e993fe0ec0410800a2abc59d346ee6e044387c75b",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "O"
+    },
+    {
+      "id": "vis-f5de8b49c279:1:1",
+      "sourceId": "vis-f5de8b49c279",
+      "taskDigest": "dfab7a16e03a5d2159b7a95e993fe0ec0410800a2abc59d346ee6e044387c75b",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "I"
+    },
+    {
+      "id": "vis-dece84a657e4:1:8",
+      "sourceId": "vis-dece84a657e4",
+      "taskDigest": "fd5a0e3bb21067384cee83dd6fb58afe8f82184f3c8171d575ab36f0f4f355c5",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 8,
+      "label": "S"
+    },
+    {
+      "id": "vis-dece84a657e4:1:0",
+      "sourceId": "vis-dece84a657e4",
+      "taskDigest": "fd5a0e3bb21067384cee83dd6fb58afe8f82184f3c8171d575ab36f0f4f355c5",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O"
+    },
+    {
+      "id": "vis-dece84a657e4:1:1",
+      "sourceId": "vis-dece84a657e4",
+      "taskDigest": "fd5a0e3bb21067384cee83dd6fb58afe8f82184f3c8171d575ab36f0f4f355c5",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "I"
+    },
+    {
+      "id": "vis-6dee1038326d:1:8",
+      "sourceId": "vis-6dee1038326d",
+      "taskDigest": "7dbe4e0846315174f772db17f7b589f9b100449099bc5e95991c8b8b1fb07b9f",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 8,
+      "label": "S"
+    },
+    {
+      "id": "vis-6dee1038326d:1:0",
+      "sourceId": "vis-6dee1038326d",
+      "taskDigest": "7dbe4e0846315174f772db17f7b589f9b100449099bc5e95991c8b8b1fb07b9f",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O"
+    },
+    {
+      "id": "vis-6dee1038326d:1:1",
+      "sourceId": "vis-6dee1038326d",
+      "taskDigest": "7dbe4e0846315174f772db17f7b589f9b100449099bc5e95991c8b8b1fb07b9f",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "I"
+    },
+    {
+      "id": "vis-1b740372569f:1:1",
+      "sourceId": "vis-1b740372569f",
+      "taskDigest": "8a514c2ac1d70756ff045b3498d0eec55ab1ed0ed22ae8008c2fedf48a0a8397",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "S"
+    },
+    {
+      "id": "vis-1b740372569f:1:0",
+      "sourceId": "vis-1b740372569f",
+      "taskDigest": "8a514c2ac1d70756ff045b3498d0eec55ab1ed0ed22ae8008c2fedf48a0a8397",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O"
+    },
+    {
+      "id": "vis-1b740372569f:1:3",
+      "sourceId": "vis-1b740372569f",
+      "taskDigest": "8a514c2ac1d70756ff045b3498d0eec55ab1ed0ed22ae8008c2fedf48a0a8397",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "I"
+    },
+    {
+      "id": "vis-22ad39cbb761:1:1",
+      "sourceId": "vis-22ad39cbb761",
+      "taskDigest": "fbab2ae3ab977eda910518dd9881fbf70e3c1141e9f135937184afb3f3f591da",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "S"
+    },
+    {
+      "id": "vis-22ad39cbb761:1:0",
+      "sourceId": "vis-22ad39cbb761",
+      "taskDigest": "fbab2ae3ab977eda910518dd9881fbf70e3c1141e9f135937184afb3f3f591da",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O"
+    },
+    {
+      "id": "vis-22ad39cbb761:1:3",
+      "sourceId": "vis-22ad39cbb761",
+      "taskDigest": "fbab2ae3ab977eda910518dd9881fbf70e3c1141e9f135937184afb3f3f591da",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "I"
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:2",
+      "sourceId": "vis-6dd3cc38a81e",
+      "taskDigest": "df466ea91ca6a2e5752d41a81accad415cfb862d3d0e872c10355ef066129a8c",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 2,
+      "label": "S"
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:0",
+      "sourceId": "vis-6dd3cc38a81e",
+      "taskDigest": "df466ea91ca6a2e5752d41a81accad415cfb862d3d0e872c10355ef066129a8c",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O"
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:3",
+      "sourceId": "vis-6dd3cc38a81e",
+      "taskDigest": "df466ea91ca6a2e5752d41a81accad415cfb862d3d0e872c10355ef066129a8c",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "I"
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:2",
+      "sourceId": "vis-c31c0c52fa29",
+      "taskDigest": "b16923937e16afe12925ddb4bb3835e43f73a6618f708cb63a8497eef1e62e33",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 2,
+      "label": "S"
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:0",
+      "sourceId": "vis-c31c0c52fa29",
+      "taskDigest": "b16923937e16afe12925ddb4bb3835e43f73a6618f708cb63a8497eef1e62e33",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O"
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:3",
+      "sourceId": "vis-c31c0c52fa29",
+      "taskDigest": "b16923937e16afe12925ddb4bb3835e43f73a6618f708cb63a8497eef1e62e33",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "I"
+    }
+  ],
+  "scope": "TRAIN_ONLY_DIAGNOSTIC"
+}

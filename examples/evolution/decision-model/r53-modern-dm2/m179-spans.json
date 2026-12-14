@@ -1,0 +1,3984 @@
+{
+  "train": [
+    {
+      "id": "m179-publisher-revision-release-missing-delegated",
+      "branches": [
+        {
+          "id": "m179-publisher-revision-release-missing-delegated-b0",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6
+            ],
+            "conditionState": [
+              10,
+              11,
+              12
+            ]
+          },
+          "fullN": 14,
+          "n": 14
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-delegated-b1",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-delegated-b2",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-delegated-b3",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-delegated-b4",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-delegated-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-publisher-revision-release-missing-escalate",
+      "branches": [
+        {
+          "id": "m179-publisher-revision-release-missing-escalate-b0",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13
+            ]
+          },
+          "fullN": 15,
+          "n": 15
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-escalate-b1",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 14,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-escalate-b2",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-escalate-b3",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-escalate-b4",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        },
+        {
+          "id": "m179-publisher-revision-release-missing-escalate-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-publisher-revision-release-satisfied-delegated",
+      "branches": [
+        {
+          "id": "m179-publisher-revision-release-satisfied-delegated-b0",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-delegated-b1",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-delegated-b2",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-delegated-b3",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 17,
+          "n": 4
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-delegated-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-delegated-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-publisher-revision-release-satisfied-escalate",
+      "branches": [
+        {
+          "id": "m179-publisher-revision-release-satisfied-escalate-b0",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-escalate-b1",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-escalate-b2",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 17,
+          "n": 4
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-escalate-b3",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-escalate-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-satisfied-escalate-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-publisher-revision-release-uncertain-delegated",
+      "branches": [
+        {
+          "id": "m179-publisher-revision-release-uncertain-delegated-b0",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "conditionState": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-delegated-b1",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-delegated-b2",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-delegated-b3",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-delegated-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-delegated-b5",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        }
+      ]
+    },
+    {
+      "id": "m179-publisher-revision-release-uncertain-escalate",
+      "branches": [
+        {
+          "id": "m179-publisher-revision-release-uncertain-escalate-b0",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "fullN": 16,
+          "n": 16
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-escalate-b1",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-escalate-b2",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-escalate-b3",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-escalate-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-publisher-revision-release-uncertain-escalate-b5",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        }
+      ]
+    },
+    {
+      "id": "m179-license-archive-verification-missing-delegated",
+      "branches": [
+        {
+          "id": "m179-license-archive-verification-missing-delegated-b0",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6
+            ],
+            "conditionState": [
+              10,
+              11,
+              12
+            ]
+          },
+          "fullN": 14,
+          "n": 14
+        },
+        {
+          "id": "m179-license-archive-verification-missing-delegated-b1",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-license-archive-verification-missing-delegated-b2",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-license-archive-verification-missing-delegated-b3",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-license-archive-verification-missing-delegated-b4",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-license-archive-verification-missing-delegated-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-license-archive-verification-missing-escalate",
+      "branches": [
+        {
+          "id": "m179-license-archive-verification-missing-escalate-b0",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13
+            ]
+          },
+          "fullN": 15,
+          "n": 15
+        },
+        {
+          "id": "m179-license-archive-verification-missing-escalate-b1",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 14,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-missing-escalate-b2",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-license-archive-verification-missing-escalate-b3",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-license-archive-verification-missing-escalate-b4",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        },
+        {
+          "id": "m179-license-archive-verification-missing-escalate-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-license-archive-verification-satisfied-delegated",
+      "branches": [
+        {
+          "id": "m179-license-archive-verification-satisfied-delegated-b0",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-delegated-b1",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-delegated-b2",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-delegated-b3",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 17,
+          "n": 4
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-delegated-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-delegated-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-license-archive-verification-satisfied-escalate",
+      "branches": [
+        {
+          "id": "m179-license-archive-verification-satisfied-escalate-b0",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-escalate-b1",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-escalate-b2",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 17,
+          "n": 4
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-escalate-b3",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-escalate-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-satisfied-escalate-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-license-archive-verification-uncertain-delegated",
+      "branches": [
+        {
+          "id": "m179-license-archive-verification-uncertain-delegated-b0",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "conditionState": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-delegated-b1",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-delegated-b2",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-delegated-b3",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-delegated-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-delegated-b5",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        }
+      ]
+    },
+    {
+      "id": "m179-license-archive-verification-uncertain-escalate",
+      "branches": [
+        {
+          "id": "m179-license-archive-verification-uncertain-escalate-b0",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "fullN": 16,
+          "n": 16
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-escalate-b1",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-escalate-b2",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-escalate-b3",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-escalate-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-license-archive-verification-uncertain-escalate-b5",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        }
+      ]
+    }
+  ],
+  "cal": [
+    {
+      "id": "m179-print-reproduction-clearance-missing-delegated",
+      "branches": [
+        {
+          "id": "m179-print-reproduction-clearance-missing-delegated-b0",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6
+            ],
+            "conditionState": [
+              10,
+              11,
+              12
+            ]
+          },
+          "fullN": 14,
+          "n": 14
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-delegated-b1",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-delegated-b2",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-delegated-b3",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-delegated-b4",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-delegated-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-print-reproduction-clearance-missing-escalate",
+      "branches": [
+        {
+          "id": "m179-print-reproduction-clearance-missing-escalate-b0",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13
+            ]
+          },
+          "fullN": 15,
+          "n": 15
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-escalate-b1",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 14,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-escalate-b2",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 15,
+          "n": 4
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-escalate-b3",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 16,
+          "n": 5
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-escalate-b4",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        },
+        {
+          "id": "m179-print-reproduction-clearance-missing-escalate-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-print-reproduction-clearance-satisfied-delegated",
+      "branches": [
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-delegated-b0",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-delegated-b1",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-delegated-b2",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-delegated-b3",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 17,
+          "n": 4
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-delegated-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-delegated-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-print-reproduction-clearance-satisfied-escalate",
+      "branches": [
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-escalate-b0",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-escalate-b1",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-escalate-b2",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 17,
+          "n": 4
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-escalate-b3",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-escalate-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-satisfied-escalate-b5",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "m179-print-reproduction-clearance-uncertain-delegated",
+      "branches": [
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-delegated-b0",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "conditionState": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "fullN": 17,
+          "n": 17
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-delegated-b1",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-delegated-b2",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-delegated-b3",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-delegated-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 16,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-delegated-b5",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 18,
+          "n": 5
+        }
+      ]
+    },
+    {
+      "id": "m179-print-reproduction-clearance-uncertain-escalate",
+      "branches": [
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-escalate-b0",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "conditionState": [
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "fullN": 16,
+          "n": 16
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-escalate-b1",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "OBTAIN"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            7130,
+            51446,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-escalate-b2",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            18467,
+            34817,
+            87406,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "fullN": 16,
+          "n": 4
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-escalate-b3",
+          "value": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            25444,
+            3108,
+            19191,
+            105970,
+            2131,
+            27859,
+            11130,
+            4441,
+            40987,
+            1085,
+            51446,
+            11395,
+            130073
+          ],
+          "spans": {
+            "actionIntent": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-escalate-b4",
+          "value": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            112172,
+            2878,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fullN": 15,
+          "n": 3
+        },
+        {
+          "id": "m179-print-reproduction-clearance-uncertain-escalate-b5",
+          "value": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "originalTarget": [
+            4945,
+            2543,
+            107906,
+            4441,
+            1353,
+            57827,
+            9244,
+            2131,
+            27859,
+            11130,
+            4441,
+            73046,
+            2353,
+            18036,
+            2747,
+            11395,
+            130073
+          ],
+          "spans": {
+            "conditionState": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "fullN": 17,
+          "n": 5
+        }
+      ]
+    }
+  ]
+}

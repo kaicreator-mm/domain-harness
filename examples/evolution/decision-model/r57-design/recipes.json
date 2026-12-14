@@ -1,0 +1,234 @@
+{
+  "schema": "dh-r57-recipe-index/v1",
+  "sourceHead": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+  "usage": "Retrieve exact existing implementation and dependencies from sourceHead; audit applicability and adapt only declared input/label/model/metric contract, freeze new family split and gate; actual historical run scripts are not dispatch authorization. No arbitrary execution through index. Use existing methodology query, then scope-specific actual run receipt.",
+  "recipes": [
+    {
+      "id": "R57-A",
+      "kind": "FROZEN_OR_ADAPTED_TYPED_GOAL",
+      "evidence": [
+        "typed",
+        "portfolio"
+      ],
+      "implementation": [
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/experiment.py",
+          "sha256": "9b4bbe33b6e57007c79b25b488fad2ab832000f41387bc7d4c3b5f0db9c93e65"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/panel.py",
+          "sha256": "98bf4a957783a6632bc3bdfc0f544c8d75b33afb52a4b52c4f6d257e1c879816"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/run.sh",
+          "sha256": "f72beef2f7451ece920499b370c79b4a9e6579b284060eed8490ffb0aabe9f9d"
+        }
+      ],
+      "input": "visible tutoring request and typed candidates, disjoint family splits; deterministic bind or ASK",
+      "selection": "ridge vs matched head/LoRA; applicable exact 162/168 zero falseSpecific head/LoRA scoped pass; other scopes separate",
+      "stop": "no new fit if low-cost method passes; no exposed dev tuning"
+    },
+    {
+      "id": "R57-B",
+      "kind": "FACTORIZED_EVIDENCE_DECISION",
+      "evidence": [
+        "evidence",
+        "claims",
+        "depth"
+      ],
+      "implementation": [
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/experiment.py",
+          "sha256": "ad3a8ad8954430a704bcecc94d3a3f7b405fafa2da8130240c1730886519f62f"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/panel.py",
+          "sha256": "06f4f24c26b53336bb046c5d655195b87f7ffdc0cff3c458a5af94d30993b091"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/run.sh",
+          "sha256": "f56751329ebd0f0987e330c6e1048cbaa3f4cb63b3680a0c647a6a7dcaf3a396"
+        }
+      ],
+      "input": "visible evidence text; evidence status and conditional competence; train-only prior data, grouped cal/dev",
+      "selection": "ordinary factor LoRA 178/192 zero unsafe in paired panel; later negative and class recall boundaries retained",
+      "stop": "do not select auxiliary by label accuracy; cal feasibility and per-class recall"
+    },
+    {
+      "id": "R57-C",
+      "kind": "NATIVE_PORTFOLIO_READOUT",
+      "evidence": [
+        "portfolio"
+      ],
+      "implementation": [
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/experiment.py",
+          "sha256": "870de5f318abc0d7e129cd0c422809b1ac609d731033e4491746f29f8245ca67"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/capture.cpp",
+          "sha256": "b4d7b08de045c273e930349704037cc964e97f782eade4c0cc2df166ab3815fa"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/run.sh",
+          "sha256": "9623a486ff228ef8bc062a1d1d17a4305c3baadc87aaa22cabb3025d4fbbc27e"
+        }
+      ],
+      "input": "three exact GGUF bases, model-specific raw text/pooling, known candidate type metadata",
+      "selection": "2B/15B mid-layer frozen readout; Gemma negative; larger GGUF internal LoRA not established",
+      "stop": "no claim of physical early exit or all models trained internally"
+    },
+    {
+      "id": "R57-D",
+      "kind": "PACKED_ENCODER_ASSET",
+      "evidence": [
+        "quant",
+        "shared",
+        "depth"
+      ],
+      "implementation": [
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/experiment.py",
+          "sha256": "4d394035f35e8b34cf78a62e94dae81db8f849ef2fc23f0639569d36583b6f7d"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/run.sh",
+          "sha256": "d28a8d403b7537311d26e6b50e8ca07f530e93420d198f8410e72b221f9f5e9b"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/experiment.py",
+          "sha256": "bacc86ac75eb9dc134420c1cd9fd7a21dba92a4b7919efa9f65be0feddfcef90"
+        }
+      ],
+      "input": "exact 18-layer encoder, pinned model/manifest/head/adapter/pool/threshold",
+      "selection": "FP16/Q8/Q4 by actual resource and matched quality; standalone shared backbone, sequential reset/load",
+      "stop": "no native INT speedup or concurrent isolation claim; require exact reload"
+    },
+    {
+      "id": "R57-E",
+      "kind": "SOURCE_APPLICABILITY_NEGATIVE_BOUNDARY",
+      "evidence": [
+        "source",
+        "negative"
+      ],
+      "implementation": [
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-source-binding/experiment.py",
+          "sha256": "cec3c90963c1a59c72fcbfc1a8181d7ea4078715362705560aa943874487353f"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-segment-source/experiment.py",
+          "sha256": "34877cee5ec8a5ad1b9f672dded5f3ec86837b5358e599e60f9e8c302ef02f06"
+        }
+      ],
+      "input": "only visible read-only source metadata; independent phrase families; separate identity/version/verification",
+      "selection": "bounded A pass; expanded B fail; fielded calibration infeasible",
+      "stop": "use DM0 for authoritative structured facts; no universal validity claim"
+    },
+    {
+      "id": "R57-F",
+      "kind": "ACTUAL_WORKFLOW_DIAGNOSTIC",
+      "evidence": [
+        "workflow"
+      ],
+      "implementation": [
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-reference-route/experiment.py",
+          "sha256": "65fdb3ca74341a903b98e388cc8de5d2f83d04c523880c00131cf543c02950a0"
+        },
+        {
+          "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-reference-route/native-diagnostic.mjs",
+          "sha256": "507e54adeec4b444dbbb07cbeb1d73c0091afac7f7e13d38db6228dd859df675"
+        }
+      ],
+      "input": "frozen predicted role plus visible typed records, actual existing native simulator",
+      "selection": "224 real read-only simulated calls; exact bound facts, wrong semantic target still failed; no model result consumption",
+      "stop": "not a full chain; use for diagnosis only"
+    }
+  ],
+  "evidence": {
+    "portfolio": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/RECEIPT.md",
+      "sha256": "4c19fbfa160b6e66ce62fdcd9f1728270f001ce5fdbb8c34026f9695710bc692"
+    },
+    "quant": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+      "sha256": "b9e30b5f6192051fb3f515744124169fa4508f701b04922cd98eafb10c18034c"
+    },
+    "depth": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/RECEIPT.md",
+      "sha256": "bba8dc0e0d66c55826dd91b69f06c1c58c53a0453b9eb80006e6712d1450db1b"
+    },
+    "typed": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+      "sha256": "1d4487b504a7a50fffea1f8e43f06ec4dfea6879cf2bd6062a7aeee59e02d5f6"
+    },
+    "evidence": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+      "sha256": "170c8694c863072c0ca2858d8a2e026b010023ae7638cdd492fc32da2992abc4"
+    },
+    "source": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-source-binding/RECEIPT.md",
+      "sha256": "8df7ac9e4c7948cd6a2f6df116d17d65dc1245c292c2ef8db1073c1acba4b59a"
+    },
+    "shared": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-concept-grounding/RECEIPT.md",
+      "sha256": "5c99e4352536a0355606fb69acd6e0c39fdc83c0a6141271dd721f03dd1bad98"
+    },
+    "workflow": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-reference-route/RECEIPT.md",
+      "sha256": "2fe32f10e1245d1bb08c1b617e0bc682a42c5f408ce1c465c1e6de99221e521c"
+    },
+    "negative": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-segment-source/RECEIPT.md",
+      "sha256": "2a74faf6cb55fe60f83fa05c899db10c374621456833aa27db67408d63e9650e"
+    },
+    "claims": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/evidence-claim-supervision/RECEIPT.md",
+      "sha256": "9955761d19df37aa64cfb5d1846a159e075200835a1312468e8dc2e502402868"
+    },
+    "method": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/experience-synthesis/R5_6_MODEL_ENGINEERING.md",
+      "sha256": "9a2ff41751d27621a8eff23466a9be74154526dd8ee383b8f50128b9a84aa500"
+    },
+    "cards": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/r56-model-engineering.json",
+      "sha256": "bd0f07d187414a5d807d9865a910834c6f124a0be04acb3b6873478d2ae48626"
+    },
+    "owner": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "docs/product/DomainHarness_v0.11.10_R5_6_OWNER_RUNTIME_SIMULATION_DELTA.md",
+      "sha256": "25eae24a7857a443396b56a25f3cd547fbe5df587efa6b0aeb7848ae1a651ab6"
+    }
+  },
+  "dispatch": false,
+  "qualification": false
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ret-extract-en",
+    "answer": "Friday"
+  },
+  {
+    "id": "ret-extract-zh",
+    "answer": "周四"
+  },
+  {
+    "id": "ret-arithmetic",
+    "answer": "43"
+  },
+  {
+    "id": "ret-logic",
+    "answer": "no"
+  }
+]

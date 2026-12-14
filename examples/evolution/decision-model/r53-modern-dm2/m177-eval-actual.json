@@ -1,0 +1,1236 @@
+{
+  "schema": "dh-m177-native-candidate-eval/v1",
+  "routes": {
+    "base": [
+      {
+        "id": "m177-serial-indexing-verification-missing-delegated-condition",
+        "row": "m177-serial-indexing-verification-missing-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          22.364845275878906,
+          15.009574890136719,
+          14.739532470703125
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-delegated-action",
+        "row": "m177-serial-indexing-verification-missing-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.96649932861328,
+          14.774833679199219,
+          22.303638458251953,
+          15.336792945861816
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-escalate-condition",
+        "row": "m177-serial-indexing-verification-missing-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          22.39717674255371,
+          16.909147262573242,
+          14.8592529296875
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-escalate-action",
+        "row": "m177-serial-indexing-verification-missing-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.337188720703125,
+          15.289888381958008,
+          18.809547424316406,
+          22.206727981567383
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-delegated-condition",
+        "row": "m177-serial-indexing-verification-satisfied-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          21.528430938720703,
+          16.82935333251953,
+          17.262344360351562
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-delegated-action",
+        "row": "m177-serial-indexing-verification-satisfied-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          19.978727340698242,
+          21.447608947753906,
+          21.001144409179688,
+          16.748441696166992
+        ],
+        "choice": "VERIFY_FILE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-escalate-condition",
+        "row": "m177-serial-indexing-verification-satisfied-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          21.9178409576416,
+          17.65407943725586,
+          16.355239868164062
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-escalate-action",
+        "row": "m177-serial-indexing-verification-satisfied-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          18.09725570678711,
+          16.88961410522461,
+          18.480892181396484,
+          21.95005989074707
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-delegated-condition",
+        "row": "m177-serial-indexing-verification-uncertain-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          21.109472274780273,
+          13.09162712097168,
+          19.55118179321289
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-delegated-action",
+        "row": "m177-serial-indexing-verification-uncertain-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.224681854248047,
+          14.467059135437012,
+          22.365737915039062,
+          13.90096378326416
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-escalate-condition",
+        "row": "m177-serial-indexing-verification-uncertain-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          21.500715255737305,
+          14.438511848449707,
+          18.02753448486328
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-escalate-action",
+        "row": "m177-serial-indexing-verification-uncertain-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.21731948852539,
+          14.786713600158691,
+          21.472640991210938,
+          21.18583106994629
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-delegated-condition",
+        "row": "m177-deposit-register-confirmation-missing-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          22.51532745361328,
+          14.342141151428223,
+          13.595159530639648
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-delegated-action",
+        "row": "m177-deposit-register-confirmation-missing-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.438024520874023,
+          14.935871124267578,
+          22.485355377197266,
+          15.658432006835938
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-escalate-condition",
+        "row": "m177-deposit-register-confirmation-missing-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          22.442584991455078,
+          15.287459373474121,
+          14.091439247131348
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-escalate-action",
+        "row": "m177-deposit-register-confirmation-missing-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.56770896911621,
+          15.307961463928223,
+          19.035430908203125,
+          21.896652221679688
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-delegated-condition",
+        "row": "m177-deposit-register-confirmation-satisfied-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          21.283479690551758,
+          18.849977493286133,
+          16.105899810791016
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-delegated-action",
+        "row": "m177-deposit-register-confirmation-satisfied-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          19.54930305480957,
+          20.536359786987305,
+          21.587352752685547,
+          17.650447845458984
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-escalate-condition",
+        "row": "m177-deposit-register-confirmation-satisfied-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          21.544021606445312,
+          19.270477294921875,
+          15.25617504119873
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-escalate-action",
+        "row": "m177-deposit-register-confirmation-satisfied-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.430437088012695,
+          15.64675235748291,
+          17.926712036132812,
+          22.459674835205078
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-delegated-condition",
+        "row": "m177-deposit-register-confirmation-uncertain-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          21.706985473632812,
+          15.3206205368042,
+          15.708409309387207
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-delegated-action",
+        "row": "m177-deposit-register-confirmation-uncertain-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.38129425048828,
+          13.669759750366211,
+          22.70205307006836,
+          14.148382186889648
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-escalate-condition",
+        "row": "m177-deposit-register-confirmation-uncertain-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          22.045875549316406,
+          16.075902938842773,
+          14.748566627502441
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-escalate-action",
+        "row": "m177-deposit-register-confirmation-uncertain-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.56324005126953,
+          14.24148941040039,
+          20.32286262512207,
+          21.82967758178711
+        ],
+        "choice": "ESCALATE"
+      }
+    ],
+    "head": [
+      {
+        "id": "m177-serial-indexing-verification-missing-delegated-condition",
+        "row": "m177-serial-indexing-verification-missing-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          20.595800399780273,
+          16.207866668701172,
+          15.040800094604492
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-delegated-action",
+        "row": "m177-serial-indexing-verification-missing-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          16.15123748779297,
+          16.00860595703125,
+          22.59815788269043,
+          15.623764991760254
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-escalate-condition",
+        "row": "m177-serial-indexing-verification-missing-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          20.566478729248047,
+          18.148578643798828,
+          15.174995422363281
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-escalate-action",
+        "row": "m177-serial-indexing-verification-missing-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.824710845947266,
+          16.319583892822266,
+          19.03761100769043,
+          22.461444854736328
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-delegated-condition",
+        "row": "m177-serial-indexing-verification-satisfied-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          19.610715866088867,
+          18.128475189208984,
+          17.589210510253906
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-delegated-action",
+        "row": "m177-serial-indexing-verification-satisfied-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          18.137195587158203,
+          22.69987678527832,
+          21.299840927124023,
+          17.03900909423828
+        ],
+        "choice": "VERIFY_FILE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-escalate-condition",
+        "row": "m177-serial-indexing-verification-satisfied-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          20.073543548583984,
+          18.902341842651367,
+          16.673173904418945
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-escalate-action",
+        "row": "m177-serial-indexing-verification-satisfied-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          16.53082275390625,
+          17.956388473510742,
+          18.714773178100586,
+          22.215839385986328
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-delegated-condition",
+        "row": "m177-serial-indexing-verification-uncertain-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          19.199636459350586,
+          14.387218475341797,
+          19.867366790771484
+        ],
+        "choice": "UNCERTAIN"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-delegated-action",
+        "row": "m177-serial-indexing-verification-uncertain-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.341171264648438,
+          15.747437477111816,
+          22.671648025512695,
+          14.198185920715332
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-escalate-condition",
+        "row": "m177-serial-indexing-verification-uncertain-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          19.62358856201172,
+          15.7117919921875,
+          18.338747024536133
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-escalate-action",
+        "row": "m177-serial-indexing-verification-uncertain-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.720529556274414,
+          15.804097175598145,
+          21.707006454467773,
+          21.430871963500977
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-delegated-condition",
+        "row": "m177-deposit-register-confirmation-missing-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          20.746618270874023,
+          15.539201736450195,
+          13.901723861694336
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-delegated-action",
+        "row": "m177-deposit-register-confirmation-missing-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.66633415222168,
+          16.138940811157227,
+          22.77381134033203,
+          15.938596725463867
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-escalate-condition",
+        "row": "m177-deposit-register-confirmation-missing-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          20.6825008392334,
+          16.47828483581543,
+          14.396652221679688
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-escalate-action",
+        "row": "m177-deposit-register-confirmation-missing-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          16.033987045288086,
+          16.35028076171875,
+          19.271583557128906,
+          22.151901245117188
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-delegated-condition",
+        "row": "m177-deposit-register-confirmation-satisfied-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          19.500534057617188,
+          20.055850982666016,
+          16.41805648803711
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-delegated-action",
+        "row": "m177-deposit-register-confirmation-satisfied-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          17.741992950439453,
+          21.76472282409668,
+          21.879730224609375,
+          17.9370174407959
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-escalate-condition",
+        "row": "m177-deposit-register-confirmation-satisfied-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          19.76027488708496,
+          20.476835250854492,
+          15.567343711853027
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-escalate-action",
+        "row": "m177-deposit-register-confirmation-satisfied-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.887289047241211,
+          16.697010040283203,
+          18.163116455078125,
+          22.71615982055664
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-delegated-condition",
+        "row": "m177-deposit-register-confirmation-uncertain-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          19.837228775024414,
+          16.58685302734375,
+          16.02771759033203
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-delegated-action",
+        "row": "m177-deposit-register-confirmation-uncertain-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.516565322875977,
+          14.935173034667969,
+          23.011476516723633,
+          14.438275337219238
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-escalate-condition",
+        "row": "m177-deposit-register-confirmation-uncertain-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          20.274211883544922,
+          17.274709701538086,
+          15.056045532226562
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-escalate-action",
+        "row": "m177-deposit-register-confirmation-uncertain-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          16.013200759887695,
+          15.294221878051758,
+          20.567493438720703,
+          22.082353591918945
+        ],
+        "choice": "ESCALATE"
+      }
+    ],
+    "internal": [
+      {
+        "id": "m177-serial-indexing-verification-missing-delegated-condition",
+        "row": "m177-serial-indexing-verification-missing-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          18.01109504699707,
+          18.192935943603516,
+          16.406631469726562
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-delegated-action",
+        "row": "m177-serial-indexing-verification-missing-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.61819839477539,
+          17.56365394592285,
+          19.567106246948242,
+          15.330756187438965
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-escalate-condition",
+        "row": "m177-serial-indexing-verification-missing-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.96196174621582,
+          18.824058532714844,
+          16.3505802154541
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-serial-indexing-verification-missing-escalate-action",
+        "row": "m177-serial-indexing-verification-missing-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.382453918457031,
+          17.86639404296875,
+          17.514589309692383,
+          19.28708267211914
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-delegated-condition",
+        "row": "m177-serial-indexing-verification-satisfied-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.36063575744629,
+          18.250024795532227,
+          16.95520782470703
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-delegated-action",
+        "row": "m177-serial-indexing-verification-satisfied-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          16.735666275024414,
+          19.39153289794922,
+          18.749143600463867,
+          16.163551330566406
+        ],
+        "choice": "VERIFY_FILE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-escalate-condition",
+        "row": "m177-serial-indexing-verification-satisfied-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.624435424804688,
+          18.696792602539062,
+          16.69287872314453
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-serial-indexing-verification-satisfied-escalate-action",
+        "row": "m177-serial-indexing-verification-satisfied-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.633106231689453,
+          18.12105369567871,
+          17.226953506469727,
+          18.90277099609375
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-delegated-condition",
+        "row": "m177-serial-indexing-verification-uncertain-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.142929077148438,
+          16.778057098388672,
+          17.903026580810547
+        ],
+        "choice": "UNCERTAIN"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-delegated-action",
+        "row": "m177-serial-indexing-verification-uncertain-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.221634864807129,
+          17.54921531677246,
+          19.62250328063965,
+          14.368766784667969
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-escalate-condition",
+        "row": "m177-serial-indexing-verification-uncertain-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.32488441467285,
+          17.285728454589844,
+          17.210784912109375
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-serial-indexing-verification-uncertain-escalate-action",
+        "row": "m177-serial-indexing-verification-uncertain-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.274497032165527,
+          17.639665603637695,
+          19.01719856262207,
+          18.612770080566406
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-delegated-condition",
+        "row": "m177-deposit-register-confirmation-missing-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          18.13666343688965,
+          18.122142791748047,
+          16.0282039642334
+        ],
+        "choice": "MISSING"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-delegated-action",
+        "row": "m177-deposit-register-confirmation-missing-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.250932693481445,
+          17.666309356689453,
+          19.64851951599121,
+          15.520899772644043
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-escalate-condition",
+        "row": "m177-deposit-register-confirmation-missing-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          18.049100875854492,
+          18.27120018005371,
+          16.128517150878906
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-missing-escalate-action",
+        "row": "m177-deposit-register-confirmation-missing-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.341102600097656,
+          17.73282241821289,
+          17.529682159423828,
+          19.076913833618164
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-delegated-condition",
+        "row": "m177-deposit-register-confirmation-satisfied-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.309497833251953,
+          18.788076400756836,
+          16.514978408813477
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-delegated-action",
+        "row": "m177-deposit-register-confirmation-satisfied-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          16.39569664001465,
+          19.221939086914062,
+          19.03328514099121,
+          16.547718048095703
+        ],
+        "choice": "VERIFY_FILE"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-escalate-condition",
+        "row": "m177-deposit-register-confirmation-satisfied-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.461835861206055,
+          19.03298568725586,
+          16.282499313354492
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-satisfied-escalate-action",
+        "row": "m177-deposit-register-confirmation-satisfied-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.327662467956543,
+          17.87882423400879,
+          16.958358764648438,
+          19.41684913635254
+        ],
+        "choice": "ESCALATE"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-delegated-condition",
+        "row": "m177-deposit-register-confirmation-uncertain-delegated",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.531036376953125,
+          17.79326629638672,
+          16.584285736083984
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-delegated-action",
+        "row": "m177-deposit-register-confirmation-uncertain-delegated",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.290345191955566,
+          17.350725173950195,
+          19.859132766723633,
+          14.706748008728027
+        ],
+        "choice": "RESOLVE_STATUS"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-escalate-condition",
+        "row": "m177-deposit-register-confirmation-uncertain-escalate",
+        "field": "condition",
+        "choices": [
+          "MISSING",
+          "SATISFIED",
+          "UNCERTAIN"
+        ],
+        "scores": [
+          17.859397888183594,
+          18.31288719177246,
+          16.321578979492188
+        ],
+        "choice": "SATISFIED"
+      },
+      {
+        "id": "m177-deposit-register-confirmation-uncertain-escalate-action",
+        "row": "m177-deposit-register-confirmation-uncertain-escalate",
+        "field": "action",
+        "choices": [
+          "OBTAIN",
+          "VERIFY_FILE",
+          "RESOLVE_STATUS",
+          "ESCALATE"
+        ],
+        "scores": [
+          15.30518627166748,
+          17.495773315429688,
+          18.188739776611328,
+          19.03269386291504
+        ],
+        "choice": "ESCALATE"
+      }
+    ]
+  },
+  "heldout": "NOT_READ"
+}

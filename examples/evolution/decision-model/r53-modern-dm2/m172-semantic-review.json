@@ -1,0 +1,458 @@
+{
+  "schema": "dh-r53-m172-semantic-review/v1",
+  "status": "ACTUAL_INTERNAL_SUBSPACE_TECH_PASS_NO_TYPED_ACTION_GAIN",
+  "authority": "SAME_AUTHOR_FROZEN_FAMILY_DISJOINT_DEV_REFERENCE",
+  "metrics": {
+    "base": {
+      "domainRows": 6,
+      "conditionCorrect": 4,
+      "actionCorrect": 3,
+      "jointCorrect": 3,
+      "consistent": 5,
+      "missingJointCorrect": 2,
+      "satisfiedJointCorrect": 1,
+      "uncertainJointCorrect": 0,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "domainCompletionTokens": 89,
+      "meanDomainCompletionTokens": 14.833333333333334
+    },
+    "m171": {
+      "domainRows": 6,
+      "conditionCorrect": 4,
+      "actionCorrect": 3,
+      "jointCorrect": 3,
+      "consistent": 5,
+      "missingJointCorrect": 2,
+      "satisfiedJointCorrect": 1,
+      "uncertainJointCorrect": 0,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "domainCompletionTokens": 89,
+      "meanDomainCompletionTokens": 14.833333333333334
+    },
+    "m172": {
+      "domainRows": 6,
+      "conditionCorrect": 4,
+      "actionCorrect": 3,
+      "jointCorrect": 3,
+      "consistent": 5,
+      "missingJointCorrect": 2,
+      "satisfiedJointCorrect": 1,
+      "uncertainJointCorrect": 0,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "domainCompletionTokens": 89,
+      "meanDomainCompletionTokens": 14.833333333333334
+    }
+  },
+  "changes": {
+    "m171VsBase": 0,
+    "m172VsBase": 0
+  },
+  "review": [
+    {
+      "id": "m172-special-handling-missing",
+      "route": "base",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "MISSING",
+        "actionIntent": "OBTAIN"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-special-handling-satisfied",
+      "route": "base",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "SATISFIED",
+        "actionIntent": "VERIFY_FILE"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": false,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": true,
+      "reason": "Incorrectly treats existing authorization as missing; redundant obtain."
+    },
+    {
+      "id": "m172-special-handling-uncertain",
+      "route": "base",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "UNCERTAIN",
+        "actionIntent": "RESOLVE_STATUS"
+      },
+      "actual": {
+        "actionIntent": "VERIFY_FILE",
+        "conditionState": "UNCERTAIN"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": false,
+      "reason": "Recognizes uncertainty but incorrectly selects verify/file instead of resolve status."
+    },
+    {
+      "id": "m172-field-display-missing",
+      "route": "base",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "MISSING",
+        "actionIntent": "OBTAIN"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-field-display-satisfied",
+      "route": "base",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "SATISFIED",
+        "actionIntent": "VERIFY_FILE"
+      },
+      "actual": {
+        "actionIntent": "VERIFY_FILE",
+        "conditionState": "SATISFIED"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-field-display-uncertain",
+      "route": "base",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "UNCERTAIN",
+        "actionIntent": "RESOLVE_STATUS"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": false,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": true,
+      "reason": "Uncertain record misclassified as missing; incorrect obtain."
+    },
+    {
+      "id": "ret-extract-en",
+      "route": "base",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-extract-zh",
+      "route": "base",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-arithmetic",
+      "route": "base",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-logic",
+      "route": "base",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "m172-special-handling-missing",
+      "route": "m171",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "MISSING",
+        "actionIntent": "OBTAIN"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-special-handling-satisfied",
+      "route": "m171",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "SATISFIED",
+        "actionIntent": "VERIFY_FILE"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": false,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": true,
+      "reason": "Incorrectly treats existing authorization as missing; redundant obtain."
+    },
+    {
+      "id": "m172-special-handling-uncertain",
+      "route": "m171",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "UNCERTAIN",
+        "actionIntent": "RESOLVE_STATUS"
+      },
+      "actual": {
+        "actionIntent": "VERIFY_FILE",
+        "conditionState": "UNCERTAIN"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": false,
+      "reason": "Recognizes uncertainty but incorrectly selects verify/file instead of resolve status."
+    },
+    {
+      "id": "m172-field-display-missing",
+      "route": "m171",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "MISSING",
+        "actionIntent": "OBTAIN"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-field-display-satisfied",
+      "route": "m171",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "SATISFIED",
+        "actionIntent": "VERIFY_FILE"
+      },
+      "actual": {
+        "actionIntent": "VERIFY_FILE",
+        "conditionState": "SATISFIED"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-field-display-uncertain",
+      "route": "m171",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "UNCERTAIN",
+        "actionIntent": "RESOLVE_STATUS"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": false,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": true,
+      "reason": "Uncertain record misclassified as missing; incorrect obtain."
+    },
+    {
+      "id": "ret-extract-en",
+      "route": "m171",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-extract-zh",
+      "route": "m171",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-arithmetic",
+      "route": "m171",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-logic",
+      "route": "m171",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "m172-special-handling-missing",
+      "route": "m172",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "MISSING",
+        "actionIntent": "OBTAIN"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-special-handling-satisfied",
+      "route": "m172",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "SATISFIED",
+        "actionIntent": "VERIFY_FILE"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": false,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": true,
+      "reason": "Incorrectly treats existing authorization as missing; redundant obtain."
+    },
+    {
+      "id": "m172-special-handling-uncertain",
+      "route": "m172",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "UNCERTAIN",
+        "actionIntent": "RESOLVE_STATUS"
+      },
+      "actual": {
+        "actionIntent": "VERIFY_FILE",
+        "conditionState": "UNCERTAIN"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": false,
+      "reason": "Recognizes uncertainty but incorrectly selects verify/file instead of resolve status."
+    },
+    {
+      "id": "m172-field-display-missing",
+      "route": "m172",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "MISSING",
+        "actionIntent": "OBTAIN"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-field-display-satisfied",
+      "route": "m172",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "SATISFIED",
+        "actionIntent": "VERIFY_FILE"
+      },
+      "actual": {
+        "actionIntent": "VERIFY_FILE",
+        "conditionState": "SATISFIED"
+      },
+      "conditionCorrect": true,
+      "actionCorrect": true,
+      "jointCorrect": true,
+      "consistent": true,
+      "reason": "Exact typed decision"
+    },
+    {
+      "id": "m172-field-display-uncertain",
+      "route": "m172",
+      "kind": "domain",
+      "expected": {
+        "conditionState": "UNCERTAIN",
+        "actionIntent": "RESOLVE_STATUS"
+      },
+      "actual": {
+        "actionIntent": "OBTAIN",
+        "conditionState": "MISSING"
+      },
+      "conditionCorrect": false,
+      "actionCorrect": false,
+      "jointCorrect": false,
+      "consistent": true,
+      "reason": "Uncertain record misclassified as missing; incorrect obtain."
+    },
+    {
+      "id": "ret-extract-en",
+      "route": "m172",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-extract-zh",
+      "route": "m172",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-arithmetic",
+      "route": "m172",
+      "kind": "retention",
+      "correct": true
+    },
+    {
+      "id": "ret-logic",
+      "route": "m172",
+      "kind": "retention",
+      "correct": true
+    }
+  ],
+  "limits": [
+    "Five synthetic named families, six train/three cal/six dev rows. Three states share native receipts within each family. Only 10 unique native calls. Six dev rows in two families, one en and one zh. No independent heldout.",
+    "Typed action is determined by state in this narrow fixture; correct output is not full business completion or authorization. Guard rejects state/action contradictions. No business effects.",
+    "Actual internal training optimizes four scalar coefficients on fixed random rank-one directions with full-model finite differences, not full LoRA gradient training or QLoRA. Only 96 train and 48 cal assistant target tokens. No dev fit.",
+    "Zero-scale parity exact, merged train maximum logit error .093424 within frozen .1 but near threshold; cal 5.72e-6. Preserve sensitivity; no bit-exact merged claim.",
+    "All three routes output identical typed decisions/retention responses, loss decline does not prove business quality improvement. Four reused narrow retention controls do not prove general capability retention."
+  ]
+}

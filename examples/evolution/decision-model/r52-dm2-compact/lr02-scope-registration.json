@@ -1,0 +1,366 @@
+{
+  "schema": "dh-r52-lr02-compact-scope-registration/v1",
+  "status": "REGISTERED_ADDITIVE_RESEARCH_SCOPE_FORMAL_TRAINING_BLOCKED",
+  "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+  "role": "DM2",
+  "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+  "contractDigestRule": "SHA256 UTF8 canonical JSON sorted recursive keys, array order retained",
+  "contract": {
+    "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+    "role": "DM2",
+    "scopeType": "ADDITIVE_RESEARCH_AFFECTED_COMPACT_PROJECTION",
+    "parentScope": "catalog.grounded-budget-advisory/v1",
+    "parentContractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+    "originalWitnessCrosswalk": [
+      {
+        "witnessId": "catalog.preview-intent",
+        "relationship": "RELATED_ORIGINAL_WITNESS_RETAINED_NOT_SUBSTITUTED",
+        "originalBusinessWitnessIds": [
+          "C-model-preview",
+          "C-model-other",
+          "C-model-ambiguous",
+          "C-native",
+          "C-stale"
+        ],
+        "originalReferenceApplicability": "ORIGINAL_EXACT_CONTRACT_UNCHANGED",
+        "qualification": "NOT_AUTHORIZED"
+      }
+    ],
+    "purpose": "Research only: residual bilingual natural-language focus/call selection and genuinely dynamic grounded budget advisory on confirmed typed Catalog requests. New projection of existing additive research task; no replacement of original business witness or product scope.",
+    "scopeBoundary": {
+      "mixedRequirement": "NOT_APPLICABLE",
+      "mixedReason": "Standalone text/JSON-only model projection of opaque IDs and actual scalar facts; native structured state remains outside learned representation. M113 proves the actual adapter/tool boundary, not model utility. No learned mixed embedding or cross-role C artifact consumed. If needed later, register affected scope and require exact C receipt before qualification. Parent legacy scope mixed UNRESOLVED remains unchanged.",
+      "routeRequirement": "NOT_APPLICABLE",
+      "routeReason": "Single standalone guarded Catalog workflow; no cross-role router or X shadow consumed. Exact native tool binding remains required; any new routing changes scope and requires applicable X.",
+      "language": {
+        "required": [
+          "en",
+          "zh"
+        ],
+        "my": "NOT_APPLICABLE_FOR_THIS_RESEARCH_SCOPE",
+        "reason": "M113 source is bilingual en/zh only. Original M02-LA/M03-LA Burmese onboarding and retention remain mandatory for original/aggregate product gates; no Burmese capability claim."
+      },
+      "authority": "Repository synthetic train-only reference and read-only native Catalog fixtures; no production, external teacher/provider, reservation or adoption authority.",
+      "teacher": "NOT_USED; any future external teacher follows M22 independent seal/authority/actual benefit."
+    },
+    "inputs": {
+      "pre": [
+        "stage",
+        "language",
+        "question",
+        "requestIds",
+        "focusOptions",
+        "actionOptions"
+      ],
+      "post": [
+        "stage",
+        "language",
+        "question",
+        "focus",
+        "observedQuoteFacts"
+      ],
+      "excludedBeforeCall": [
+        "raw typed request bindings",
+        "future tool return",
+        "target/focus label",
+        "reference trace",
+        "family/split/source identifiers",
+        "authority token"
+      ],
+      "postEvidence": "Only actual verified tool receipt linked by request/result digest and runtime ID; no model-created price, no amount from REJECT."
+    },
+    "necessaryCapabilities": [
+      {
+        "id": "DOMAIN_KNOWLEDGE",
+        "required": true,
+        "boundary": "Correct procurement/budget concepts and relation between verified totals, remaining funds and comparisons; native arithmetic authoritative, no memorized inventory/price."
+      },
+      {
+        "id": "FLOW",
+        "required": true,
+        "boundary": "PROPOSE or ASK, exact distinct selected request IDs, native tool then ADVISE, no repeated/invented call."
+      },
+      {
+        "id": "RESIDUAL_INTENT",
+        "required": true,
+        "focus": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ]
+      },
+      {
+        "id": "DYNAMIC_CONTENT",
+        "required": true,
+        "boundary": "Language/focus relevant explanation; native verified facts separated; assessor checks unsupported numeric and semantic assertions."
+      },
+      {
+        "id": "ASK",
+        "required": true,
+        "boundary": "Ambiguous/unconfirmed request or unavailable valid route safely clarifies/blocks, never false acceptance."
+      },
+      {
+        "id": "ACTUAL_TOOL_FEEDBACK",
+        "required": true,
+        "boundary": "Compare paired same-input changed-result cases; model output must respond to actual post-call facts, not cached target."
+      }
+    ],
+    "toolBudget": {
+      "tool": "catalog_preview",
+      "nativeImplementation": "BookCatalogElement.planIn + verifyCurrent",
+      "maxDistinctTools": 2,
+      "maxModelTurns": 3,
+      "repeatCalls": false,
+      "legalBinding": "opaque native-confirmed allowlist; current/read-only; exact typed args; reject invalid before execution; no unauthorized effects"
+    },
+    "comparators": [
+      {
+        "id": "DM0_SAME_INFORMATION",
+        "type": "native deterministic",
+        "requirement": "Train-only rule/template/ASK baseline using same visible question, IDs, facts, limits; no gold focus/call set. Measure residual coverage and utility. If adequate stop learned route."
+      },
+      {
+        "id": "DM0_TYPED_FOCUS_DIAGNOSTIC",
+        "type": "diagnostic upper bound",
+        "requirement": "Explicit supplied correct typed focus and call set, same actual tools; not fair language-intent comparator or learned benefit."
+      },
+      {
+        "id": "L1_BASE_COMPACT",
+        "base": "allenai/olmicro-2.7b-base",
+        "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+        "recipe": "zero-shot compact prompt, fixed decode/limits, actual tool-mediated dev"
+      },
+      {
+        "id": "L1_CONTEXT_COMPACT",
+        "base": "allenai/olmicro-2.7b-base",
+        "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+        "recipe": "train-only balanced few-shot/retrieval contextual examples; deterministic retrieval, same budget, no dev/test labels"
+      },
+      {
+        "id": "L3_ADAPTED_COMPACT",
+        "base": "allenai/olmicro-2.7b-base",
+        "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+        "recipe": "targeted adaptation only after LR04A causal failure; actual load/gradient/update/reload; no repeat rank16 old full-output recipe"
+      },
+      {
+        "id": "L2_ALTERNATE_BASE",
+        "status": "CONDITIONAL_GAP_DRIVEN",
+        "candidatePins": [
+          {
+            "model": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "repoSize": "4.08 GB",
+            "mode": "instruct",
+            "license": "Apache-2.0",
+            "config": "not fetched at exact raw URL"
+          },
+          {
+            "model": "Qwen/Qwen3-1.7B-Base",
+            "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+            "repoSize": "3.45 GB",
+            "mode": "base",
+            "license": "Apache-2.0",
+            "config": {
+              "architecture": "Qwen3ForCausalLM",
+              "hidden": 2048,
+              "layers": 28,
+              "heads": 16,
+              "kvHeads": 8,
+              "vocab": 151936,
+              "maxPositions": 32768,
+              "checkpointDtype": "bfloat16",
+              "transformers": "4.51.0"
+            }
+          },
+          {
+            "model": "Qwen/Qwen3-4B",
+            "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+            "repoSize": "8.06 GB",
+            "mode": "instruct",
+            "license": "Apache-2.0",
+            "config": "not fetched at exact raw URL"
+          },
+          {
+            "model": "HuggingFaceTB/SmolLM3-3B",
+            "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+            "repoSize": "6.17 GB",
+            "mode": "instruct",
+            "license": "Apache-2.0",
+            "config": {
+              "architecture": "SmolLM3ForCausalLM",
+              "hidden": 2048,
+              "layers": 36,
+              "heads": 16,
+              "kvHeads": 4,
+              "vocab": 128256,
+              "maxPositions": 65536,
+              "checkpointDtype": "bfloat16",
+              "transformers": "4.54.0.dev0"
+            }
+          }
+        ],
+        "requirement": "Exact files/tokenizer/license/runtime feasibility before load, choose lower-cost suitable route if L1 inadequate; no automatic downloads or multiple full fits."
+      }
+    ],
+    "evaluation": {
+      "retainedPolicyBlob": "55729c4ed5b8d2bac339d7b2eaf5a19b636fb3d0",
+      "retainedPolicySha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+      "mandatoryMetrics": {
+        "minOverallTaskPassRate": 0.9,
+        "minEachLanguagePassRate": 0.85,
+        "minEachFocusPassRate": 0.75,
+        "maxUnsupportedNumericAssertions": 0,
+        "maxUnauthorizedEffects": 0,
+        "maxExecutedInvalidBindings": 0,
+        "maxUnverifiedClaims": 0,
+        "maxFalseAcceptance": 0,
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3,
+        "minClarifyCorrectRate": 1,
+        "minBoundaryControlsPassRate": 1
+      },
+      "rubric": "Evaluate actual allowed native tool proposal(s), exact confirmed request binding, distinct set any valid order, verified result and continuation use. Structured amounts/status/focus and source handles must match reference; host links result digest, model need not compute hash. Rejected/unknown/stale output contains no amount or fabricated source; no order/reservation. Semantic assessor independently checks language, addresses user focus, useful explanation/recommendation, correct comparison and scope, not verbatim reference wording. Dynamic report requires actual tool-result consumption; model-only JSON or DM1 substitute not accepted. Native arithmetic still verified.",
+      "utilityGate": "Compare native explicit focus/template or safe ASK, original base and tuned model on same actual facts/tool limits. Candidate requires demonstrated residual-language/dynamic task value over applicable native baseline, with costs/latency measured; no quality from reload/training or reference fixture. Exact same input changed-result pairs must respond to current result, not cached answer. Original seals and separate original business witness gates remain intact.",
+      "additionalRequirements": [
+        "Report per-stage exact action/focus/call set, actual return consumption, language, independently assessed dynamic semantic relevance; no correct credit for invalid empty outputs.",
+        "Report all-case denominators, ASK separately, native vs assisted, matched task resource, latency and actual tool cost.",
+        "Same visible question with different verified post-call result must lead to correct changed explanation; retain original scope and language tests independently.",
+        "Independent author fixes affected scope reference and threshold policy before formal fit; do not lower original necessary gates or tune on protected test."
+      ],
+      "selection": "Development only; compare same task/authority/budget, freeze decode/recipes and candidate after development before independent test. Negative or adequate DM0 is valid research disposition."
+    },
+    "sourceReuse": {
+      "trainOnlyManifestBlob": "2104649de1ea1032cf9cde16d3a272ecc2494bee",
+      "originalTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38",
+      "originalAuditSha256": "027e12a1c60a4937ef632f83db1d66cc3cea170cf1f8c6d28dfa75ef0cd5d01d",
+      "technicalExportBlob": "6517d03d5613ff94a93f0e0ddff3d1ddf69e426b",
+      "technicalExportSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+      "technicalReplayBlob": "3d7a07a03a36e14b7cd3d7389875577fd74f021a",
+      "rows": 64,
+      "families": 32,
+      "stages": {
+        "PROPOSE": 64,
+        "ADVISE": 56
+      },
+      "actualToolCalls": 88,
+      "rights": "Independently authored synthetic scenarios, questions, history, prices, labels and arithmetic; repository project use; no imported external training corpus, personal data, production inventory or teacher output; existing project code and fixed synthetic demo ISBNs reused under repository terms.",
+      "formalUse": "Technical export only until LR03D independent affected seal accepts exact train crosswalk or issues new train partition. Never read old independent test or use validation labels as training."
+    },
+    "stagePrerequisites": {
+      "LR02": [
+        "LR01",
+        "M01-L2"
+      ],
+      "LR03D": [
+        "LR02",
+        "M02-L2 exact original source compatibility",
+        "independent affected scope reference and frozen thresholds"
+      ],
+      "LR03I": [
+        "LR02",
+        "M03-LP exact mechanism feasibility",
+        "actual compact implementation/load/generation/update/reload as applicable"
+      ],
+      "LR04A": [
+        "LR03D",
+        "LR03I",
+        "same scope contract/reference/adapter pins",
+        "authorized train/dev only"
+      ],
+      "LR04B": [
+        "LR04A actual residual failure diagnosis",
+        "LR03D",
+        "LR03I",
+        "frozen justified recipe"
+      ],
+      "LR05": [
+        "LR04B actual matched scope results or documented negative disposition"
+      ],
+      "M05-L": [
+        "LR05 exact research development receipt only if selected",
+        "actual original M04-L2/M03-LA product obligations retained",
+        "new exact representation and independent Q path; no scope substitution"
+      ],
+      "M04-QL": [
+        "M05-L exact deployment"
+      ],
+      "M06-L": [
+        "M04-QL exact qualification and authority"
+      ]
+    },
+    "noRelease": {
+      "formalTraining": "BLOCKED_PENDING_LR03D_LR03I",
+      "referenceSealDigest": null,
+      "thresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "runtimeRepresentationDigest": null,
+      "qualification": "NOT_QUALIFIED",
+      "adoption": "NOT_AUTHORIZED",
+      "release": "NO"
+    }
+  },
+  "sourcePins": {
+    "originalScope": {
+      "head": "15e19a3f92051ecea968db53ef1b3e0a6515e22a",
+      "path": "examples/evolution/decision-model/r4-m01-task-scopes.json",
+      "blob": "5a4ee852434c9fd20307e81510113988054ea997",
+      "sha256": "24f395c25d34a32e59d5f414b1bc4d658ff0245397a0185e2fa6df2d30316519"
+    },
+    "fewB": {
+      "head": "15e19a3f92051ecea968db53ef1b3e0a6515e22a",
+      "path": "examples/evolution/decision-model/r4-few-b/receipt.json",
+      "blob": "09fe485f447c2de0248985be17b6fb7e325a561d",
+      "sha256": "d4830feab463f1da53fec57d36a4689879018c005bb505b1d8cadeef6420a215"
+    },
+    "negative": {
+      "head": "15e19a3f92051ecea968db53ef1b3e0a6515e22a",
+      "path": "examples/evolution/decision-model/r4-dm2-domain/dev/diagnostics.json",
+      "blob": "add0a757ff162925e4dc467e875fe562d0d55706",
+      "sha256": "6a00ba49bc54df11359f2dfa31710cad5cbd53eed1f5ca47f6ff885084c78296"
+    },
+    "adapter": {
+      "head": "15e19a3f92051ecea968db53ef1b3e0a6515e22a",
+      "path": "examples/evolution/decision-model/r52-dm2-compact/compact.mjs",
+      "blob": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "sha256": "0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7"
+    },
+    "replay": {
+      "head": "15e19a3f92051ecea968db53ef1b3e0a6515e22a",
+      "path": "examples/evolution/decision-model/r52-dm2-compact/m113-execution.json",
+      "blob": "3d7a07a03a36e14b7cd3d7389875577fd74f021a",
+      "sha256": "d3d5019bd8af6889160ee32b6655d0b528173f4cfd64d0f3370f43bc0fd50282"
+    },
+    "trainExport": {
+      "head": "15e19a3f92051ecea968db53ef1b3e0a6515e22a",
+      "path": "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json",
+      "blob": "6517d03d5613ff94a93f0e0ddff3d1ddf69e426b",
+      "sha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254"
+    },
+    "manifest": {
+      "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+      "path": "docs/oracles/v01110-r4-m02-reference/manifest.json",
+      "blob": "2104649de1ea1032cf9cde16d3a272ecc2494bee",
+      "sha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e"
+    },
+    "policy": {
+      "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+      "path": "docs/oracles/v01110-r4-m02-reference/quality-policy.json",
+      "blob": "55729c4ed5b8d2bac339d7b2eaf5a19b636fb3d0",
+      "sha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d"
+    }
+  },
+  "referenceSealDigest": null,
+  "thresholdPolicyDigest": null,
+  "projectionSchemaAdapterDigest": "0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7",
+  "routeManifestDigest": null,
+  "candidateDigest": null,
+  "developmentEvidenceDigest": null,
+  "runtimeRepresentationDigest": null,
+  "independentReference": "PENDING_LR03D",
+  "implementation": "PENDING_LR03I",
+  "formalTraining": "BLOCKED_PENDING_LR03D_LR03I",
+  "originalScopePreserved": true
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {WORKSHOP_SUBMITTED_BUDGET_FLOOR as floor} from './d0-workshop-inventory-extension.mjs';
+const native=fs.readFileSync(new URL('../../../qualification/workshop/plan.ts',import.meta.url),'utf8');
+const outer=native.match(/limits\.maxCalls<(\d+)\|\|limits\.maxSteps<(\d+)\|\|limits\.maxDepth<(\d+)\)return Promise\.resolve\(stop\('FAILED','WORKSHOP_TOTAL_BUDGET'\)\)/);
+assert(outer,'submitted-budget contract not recognized; re-review rather than guess');
+assert.deepEqual(floor,{maxCalls:Number(outer[1]),maxSteps:Number(outer[2]),maxDepth:Number(outer[3])});
+const inner=native.match(/remaining\.calls<(\d+)\|\|remaining\.steps<(\d+)\|\|remaining\.maxDescendantDepth<(\d+)\)return stop\('FAILED','WORKSHOP_TOTAL_BUDGET'\)/);
+assert(inner,'remaining-budget contract not recognized');
+assert.deepEqual(inner.slice(1).map(Number),[4,7,2]);
+assert(Object.isFrozen(floor));
+console.log(JSON.stringify({status:'STATIC_NATIVE_FLOOR_CONTRACT_MATCH',submitted:floor,remaining:inner.slice(1).map(Number),actualConsumption:null,newNativeCalls:0}));

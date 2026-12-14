@@ -1,0 +1,45 @@
+# DH 0.11.10 / R5.5 — TRAIN-QA-01 existing corpus quality
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_TRAIN_QA_01
+ROLE=EXTERNAL_SYNTHETIC_DATA_AUTHOR
+SOURCE_HEAD=7c34851322d895d459d69b3e86228bdb4c54bf64
+TASK_ISSUE=#1857
+
+All 36,000 train slots are populated. This task is quality rectification only, not BATCH-007, not additional data generation. Do not access cal/dev/independent evaluation, model scores, model output traces, or private customer data. No training or qualification.
+
+Read exact train-only assignment:
+https://drive.google.com/file/d/10K6ZxRcPx60saGbyrMo-TTPx7c64EVQ0/view
+SHA256=b5b3246df98ff320e09412bb5bf1b9ef2b40e61f9db1d2389f7558a66116421e
+Verify package manifest and each payload hash and length. Read source BATCH-004/005/006 inputs and original sidecars from DomainHarness/0.11.10/R5.5/Gemini. Expected roots:
+B004=273a29726a7da0e4284a889860375a9d67c9a13e9d39a30dcdae60386b0b9168
+B005=a66b7834fa041d1f3910838c44ad081f12bcffa7c45651e8bcf4ed06d368629b
+B006=c828558e30d49372871a2d82ffa2673661a22e010c78d11f9bc31f5a3fe904cf
+Prior train-only assignment for duplicate groups:
+https://drive.google.com/file/d/1yD-GFecwntg_o_mDF3FtnEwlyRPIqybR/view
+SHA256=78fc41a3d9eb2903b945cac649c90a9682c08d440c174086826016edb8491a1e
+Never alter any original inputs, worlds, references, manifests, sidecars or previous corrective deliveries.
+
+1. Priority visible-only review: exactly 780 families / 1560 existing cases in priority-visible-families.json. First all 1200 Catalog cases of B004–006, then 360 existing ASK-labeled cases of repair-quote, air-quality, education-learning (retain complete family pairs). Before comparing existing labels, independently derive intended decision, requested scope, explicit constraints and whether a pre-call clarification is genuinely required, solely from visible task. Freeze a candidate projection with source case/family ID, original input/sidecar hashes, canonical visible task digest, supported verbatim evidence with character offsets and typed field paths, and explicit confidence/hold disposition. For Catalog use existing action/focus/requestIds as the compatible proposal contract. Separately describe semantic goal and any contextual obligation (general versus target-specific). Do not force role A/B, do not silently change a proposal to reconcile a model or native result. Prior clearance is not current authorization; a general clearance obligation has no automatic A/B target. Independent budget comparison may coexist with no-pooling; do not infer authorization, reimbursement, substitution or transfer. Pay attention to contradictory suffixes, negation, role switches, requested single item vs both, and boilerplate "clarify if necessary". Preserve original reference even if the new candidate conflicts; mark HOLD and record reason. For the other three domains distinguish a genuine pre-call ambiguity (ASK) from a legitimate native read-only evaluation that may return ASK/UNKNOWN/WAIT/REJECT/COMPLETE. An input may be enough to query while native facts are unresolved. Do not infer ASK solely from stratum or result. If no semantic residual exists, record DETERMINISTIC_NATIVE_CANDIDATE, not a fabricated model label. A literal public contract can be shared; do not confuse it with a latent answer template.
+
+2. Duplicate groups: review all 620 exact typed-pair repeat groups in exact-typed-repeat-groups.json (743 redundant families by fingerprint). Identify whether the different questions represent genuine decision contrasts, translation/paraphrase, same template/parameter stress or unresolved cases. Supply concrete evidence, group IDs, canonical representative candidates and retained variants; no delete, no changing split, no claiming all 743 families are semantically redundant. Each source family appears in its assigned group. Distinguish typed equality from semantic equivalence. Register authoring-template lineage, semantic archetype, paraphrase/translation relation, public rule vs latent answer template. Only use train sources. Do not certify cross-split isolation; implementation performs that check separately.
+
+3. Model applicability matrix for all 12 domains: describe actual available read-only native path (use frozen source contracts; no invented tools), visible input, deterministic handling, residual intent/context/evidence decision if present, candidate label schema, explicit abstention and post-call status semantics. 8 domains have only READ_ONLY_EVALUATE action in recent sidecars; do not manufacture tool selection or relabel deterministic arithmetic as reasoning. Mark insufficient evidence when no meaningful residual is shown. Prioritize Catalog, repair, air, education. No new scenarios, cases or model training.
+
+4. Deliver separate, versioned files under Gemini/TRAIN-QA-01: per-batch/per-domain projection ZIP+manifest and diff ledger, exact source bindings; duplicate group disposition and domain applicability matrix as separate files. Keep native/hidden facts and old reference comparison ONLY in separate posterior/diff ledger. Use exact source ID/byte checks and pair completeness. Review every assigned family, mark unsupported/ambiguous HOLD. Source preservation and no new business cases required. Upload incrementally, root manifest and summary bind actual ZIP/file SHA256/bytes, coverage, holds, actual tests and blockers. No blanket qualification or invented tests.
+
+Final receipt:
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_TRAIN_QA_01
+STATUS=
+PRIORITY_FAMILIES_REVIEWED= /780
+PRIORITY_CASES_REVIEWED= /1560
+VISIBLE_CANDIDATES=
+HELD_FAMILIES=
+DUPLICATE_GROUPS_REVIEWED= /620
+REDUNDANT_TYPED_FAMILIES_ACCOUNTED= /743
+DOMAIN_APPLICABILITY_MATRIX= /12
+NEW_BUSINESS_CASES=0
+SOURCE_MUTATIONS=0
+ACTUAL_TESTS=
+BLOCKERS=
+DRIVE_FOLDER_URL=
+ROOT_MANIFEST_SHA256=
+直接实施，逐域上传，不只返回计划。

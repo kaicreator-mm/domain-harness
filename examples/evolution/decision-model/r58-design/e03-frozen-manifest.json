@@ -1,0 +1,65 @@
+{
+  "commonContract": {
+    "authority": "NONE_LOCAL_ONLY",
+    "dataTransfer": false,
+    "dependencyReceiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+    "externalCalls": 0,
+    "limits": [
+      "No new fit, new provider call, protected independent panel or restricted DM2 execution",
+      "E5 weights inventory only, no automatic operational qualification"
+    ],
+    "retainedOriginal": "ER03I provider capability and ordinary SDK qualification not established; original Catalog/Workshop witness and production obligations preserved",
+    "role": "DM3",
+    "scopeId": "r58.e03.dm3-external-boundary/v1",
+    "sourceHead": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+    "studentRelease": false,
+    "unitId": "E03"
+  },
+  "commonContractDigest": "7a9fe339be1cdb3f06b7b71b82f383d08cedefd1d60fbfcede9721d0dd04b6d4",
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "evidenceClass": "ACTUAL",
+        "itemId": "local-adapter",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "evidenceClass": "ACTUAL",
+        "itemId": "guard-and-reload",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "7a9fe339be1cdb3f06b7b71b82f383d08cedefd1d60fbfcede9721d0dd04b6d4",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "external-boundary",
+        "required": true,
+        "scopeId": "r58.e03.dm3-external-boundary/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "285af26bd048f0f90ddae0b5e9a01c407cca939fa6cbb0f9dbac74ac7e37f79d",
+    "sourceHead": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+    "unitId": "E03"
+  },
+  "manifestDigest": "5c16d95a47160112f76af24ad3b20cae31903ce8e514283d1595d246948115bc",
+  "reviewReceipt": {
+    "comment": 7674907404,
+    "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+    "issue": 1847,
+    "pr": 1855,
+    "reviewer": "kaicreator-mm",
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-frozen-manifest/v1",
+  "sourcePin": {
+    "blob": "bf7216876190619b4e51cc7637675f4e9fc7c10b",
+    "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+    "path": "examples/evolution/decision-model/r58-design/e03-candidate-manifest-and-engineering-evidence.json"
+  },
+  "status": "FROZEN_APPROVED_EXACT"
+}

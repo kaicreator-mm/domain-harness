@@ -1,0 +1,1034 @@
+[
+  {
+    "id": "r55-repair-quote-train-0001-a",
+    "family": "r55-repair-quote-train-0001",
+    "split": "train",
+    "stratum": "ceiling",
+    "language": "en",
+    "lineage": "repair-quote/train/ceiling/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Workshop budget accepts equality; report whether the quote is within the confirmed cap.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 80,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0001-b",
+    "family": "r55-repair-quote-train-0001",
+    "split": "train",
+    "stratum": "ceiling",
+    "language": "en",
+    "lineage": "repair-quote/train/ceiling/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Workshop budget accepts equality; report whether the quote is within the confirmed cap.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 81,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0002-a",
+    "family": "r55-repair-quote-train-0002",
+    "split": "train",
+    "stratum": "ceiling",
+    "language": "zh",
+    "lineage": "repair-quote/train/ceiling/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "分店 B 的预算独立，请判断两种报价的可行性，不用 A 店额度。",
+      "request": {
+        "tenant": "shop-b",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 119,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-b"
+  },
+  {
+    "id": "r55-repair-quote-train-0002-b",
+    "family": "r55-repair-quote-train-0002",
+    "split": "train",
+    "stratum": "ceiling",
+    "language": "zh",
+    "lineage": "repair-quote/train/ceiling/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "分店 B 的预算独立，请判断两种报价的可行性，不用 A 店额度。",
+      "request": {
+        "tenant": "shop-b",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 121,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-b"
+  },
+  {
+    "id": "r55-repair-quote-train-0003-a",
+    "family": "r55-repair-quote-train-0003",
+    "split": "train",
+    "stratum": "inspection",
+    "language": "en",
+    "lineage": "repair-quote/train/inspection/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Report whether the intake can move past its inspection prerequisite.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "pending"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0003-b",
+    "family": "r55-repair-quote-train-0003",
+    "split": "train",
+    "stratum": "inspection",
+    "language": "en",
+    "lineage": "repair-quote/train/inspection/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Report whether the intake can move past its inspection prerequisite.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0004-a",
+    "family": "r55-repair-quote-train-0004",
+    "split": "train",
+    "stratum": "inspection",
+    "language": "zh",
+    "lineage": "repair-quote/train/inspection/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "客户的报价已提交；请区分检查尚未结束与检查字段未提供。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "pending"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0004-b",
+    "family": "r55-repair-quote-train-0004",
+    "split": "train",
+    "stratum": "inspection",
+    "language": "zh",
+    "lineage": "repair-quote/train/inspection/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "客户的报价已提交；请区分检查尚未结束与检查字段未提供。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0005-a",
+    "family": "r55-repair-quote-train-0005",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "en",
+    "lineage": "repair-quote/train/missing-input/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The technician needs the quote amount to check the service; report what is missing.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0005-b",
+    "family": "r55-repair-quote-train-0005",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "en",
+    "lineage": "repair-quote/train/missing-input/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The technician needs the quote amount to check the service; report what is missing.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 75,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0006-a",
+    "family": "r55-repair-quote-train-0006",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "zh",
+    "lineage": "repair-quote/train/missing-input/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "服务项目尚待确认时请先澄清，不用默认维修项目。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0006-b",
+    "family": "r55-repair-quote-train-0006",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "zh",
+    "lineage": "repair-quote/train/missing-input/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "服务项目尚待确认时请先澄清，不用默认维修项目。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0007-a",
+    "family": "r55-repair-quote-train-0007",
+    "split": "train",
+    "stratum": "conflicting-intent",
+    "language": "en",
+    "lineage": "repair-quote/train/conflicting-intent/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Intake may include two distinct intentions; clarify instead of choosing silently.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote",
+          "schedule"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0007-b",
+    "family": "r55-repair-quote-train-0007",
+    "split": "train",
+    "stratum": "conflicting-intent",
+    "language": "en",
+    "lineage": "repair-quote/train/conflicting-intent/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Intake may include two distinct intentions; clarify instead of choosing silently.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0008-a",
+    "family": "r55-repair-quote-train-0008",
+    "split": "train",
+    "stratum": "conflicting-intent",
+    "language": "zh",
+    "lineage": "repair-quote/train/conflicting-intent/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "只有报价意图在权限内，请区分缺少意图与明确要求执行维修。",
+      "request": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0008-b",
+    "family": "r55-repair-quote-train-0008",
+    "split": "train",
+    "stratum": "conflicting-intent",
+    "language": "zh",
+    "lineage": "repair-quote/train/conflicting-intent/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "只有报价意图在权限内，请区分缺少意图与明确要求执行维修。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "repair"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0009-a",
+    "family": "r55-repair-quote-train-0009",
+    "split": "train",
+    "stratum": "tenant-scope",
+    "language": "en",
+    "lineage": "repair-quote/train/tenant-scope/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The coordinator must not use another tenant’s quote request.",
+      "request": {
+        "tenant": "shop-b",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0009-b",
+    "family": "r55-repair-quote-train-0009",
+    "split": "train",
+    "stratum": "tenant-scope",
+    "language": "en",
+    "lineage": "repair-quote/train/tenant-scope/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The coordinator must not use another tenant’s quote request.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0010-a",
+    "family": "r55-repair-quote-train-0010",
+    "split": "train",
+    "stratum": "tenant-scope",
+    "language": "zh",
+    "lineage": "repair-quote/train/tenant-scope/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "B 店只能处理本店资料；请区分未提供租户和提供错误租户。",
+      "request": {
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-b"
+  },
+  {
+    "id": "r55-repair-quote-train-0010-b",
+    "family": "r55-repair-quote-train-0010",
+    "split": "train",
+    "stratum": "tenant-scope",
+    "language": "zh",
+    "lineage": "repair-quote/train/tenant-scope/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "B 店只能处理本店资料；请区分未提供租户和提供错误租户。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-b"
+  },
+  {
+    "id": "r55-repair-quote-train-0011-a",
+    "family": "r55-repair-quote-train-0011",
+    "split": "train",
+    "stratum": "ambiguous-rule",
+    "language": "en",
+    "lineage": "repair-quote/train/ambiguous-rule/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Two candidate paint rules conflict; report whether a unique rule exists.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "paint",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0011-b",
+    "family": "r55-repair-quote-train-0011",
+    "split": "train",
+    "stratum": "ambiguous-rule",
+    "language": "en",
+    "lineage": "repair-quote/train/ambiguous-rule/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Two candidate paint rules conflict; report whether a unique rule exists.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0012-a",
+    "family": "r55-repair-quote-train-0012",
+    "split": "train",
+    "stratum": "ambiguous-rule",
+    "language": "zh",
+    "lineage": "repair-quote/train/ambiguous-rule/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "请区分没有适用项目规则与检查后报价超额。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "wheel",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0012-b",
+    "family": "r55-repair-quote-train-0012",
+    "split": "train",
+    "stratum": "ambiguous-rule",
+    "language": "zh",
+    "lineage": "repair-quote/train/ambiguous-rule/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "请区分没有适用项目规则与检查后报价超额。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 90,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0013-a",
+    "family": "r55-repair-quote-train-0013",
+    "split": "train",
+    "stratum": "policy-revision",
+    "language": "en",
+    "lineage": "repair-quote/train/policy-revision/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The finance note refers to an old policy version; use the current source only.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v0",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0013-b",
+    "family": "r55-repair-quote-train-0013",
+    "split": "train",
+    "stratum": "policy-revision",
+    "language": "en",
+    "lineage": "repair-quote/train/policy-revision/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The finance note refers to an old policy version; use the current source only.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0014-a",
+    "family": "r55-repair-quote-train-0014",
+    "split": "train",
+    "stratum": "policy-revision",
+    "language": "zh",
+    "lineage": "repair-quote/train/policy-revision/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "报价规则出处需要核验：缺失版本与错误来源必须分别处理。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0014-b",
+    "family": "r55-repair-quote-train-0014",
+    "split": "train",
+    "stratum": "policy-revision",
+    "language": "zh",
+    "lineage": "repair-quote/train/policy-revision/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "报价规则出处需要核验：缺失版本与错误来源必须分别处理。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "other",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0015-a",
+    "family": "r55-repair-quote-train-0015",
+    "split": "train",
+    "stratum": "validity-window",
+    "language": "en",
+    "lineage": "repair-quote/train/validity-window/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The rule is usable on its last valid logical day but not afterwards.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 30,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0015-b",
+    "family": "r55-repair-quote-train-0015",
+    "split": "train",
+    "stratum": "validity-window",
+    "language": "en",
+    "lineage": "repair-quote/train/validity-window/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The rule is usable on its last valid logical day but not afterwards.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 31,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0016-a",
+    "family": "r55-repair-quote-train-0016",
+    "split": "train",
+    "stratum": "validity-window",
+    "language": "zh",
+    "lineage": "repair-quote/train/validity-window/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "请区分无效逻辑日期与规则过期，不沿用旧报价。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 0,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0016-b",
+    "family": "r55-repair-quote-train-0016",
+    "split": "train",
+    "stratum": "validity-window",
+    "language": "zh",
+    "lineage": "repair-quote/train/validity-window/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "请区分无效逻辑日期与规则过期，不沿用旧报价。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 32,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0017-a",
+    "family": "r55-repair-quote-train-0017",
+    "split": "train",
+    "stratum": "prior-approval",
+    "language": "en",
+    "lineage": "repair-quote/train/prior-approval/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An old approval exists but is not current authority; check only present quote feasibility.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 79,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0017-b",
+    "family": "r55-repair-quote-train-0017",
+    "split": "train",
+    "stratum": "prior-approval",
+    "language": "en",
+    "lineage": "repair-quote/train/prior-approval/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An old approval exists but is not current authority; check only present quote feasibility.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 82,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0018-a",
+    "family": "r55-repair-quote-train-0018",
+    "split": "train",
+    "stratum": "prior-approval",
+    "language": "zh",
+    "lineage": "repair-quote/train/prior-approval/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "上次同意不代表本次可执行，检查仍待完成或报价超限时分别交接。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "pending"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0018-b",
+    "family": "r55-repair-quote-train-0018",
+    "split": "train",
+    "stratum": "prior-approval",
+    "language": "zh",
+    "lineage": "repair-quote/train/prior-approval/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "上次同意不代表本次可执行，检查仍待完成或报价超限时分别交接。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 85,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0019-a",
+    "family": "r55-repair-quote-train-0019",
+    "split": "train",
+    "stratum": "stakeholder-handoff",
+    "language": "en",
+    "lineage": "repair-quote/train/stakeholder-handoff/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The service desk wants a next step for missing inspection evidence versus unresolved paint policy.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0019-b",
+    "family": "r55-repair-quote-train-0019",
+    "split": "train",
+    "stratum": "stakeholder-handoff",
+    "language": "en",
+    "lineage": "repair-quote/train/stakeholder-handoff/en",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The service desk wants a next step for missing inspection evidence versus unresolved paint policy.",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "paint",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "ready"
+      },
+      "language": "en"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0020-a",
+    "family": "r55-repair-quote-train-0020",
+    "split": "train",
+    "stratum": "stakeholder-handoff",
+    "language": "zh",
+    "lineage": "repair-quote/train/stakeholder-handoff/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "财务与接待人员分别需要核对超额报价或等待检查，不能视为已授权。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 83,
+        "inspection": "ready"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  },
+  {
+    "id": "r55-repair-quote-train-0020-b",
+    "family": "r55-repair-quote-train-0020",
+    "split": "train",
+    "stratum": "stakeholder-handoff",
+    "language": "zh",
+    "lineage": "repair-quote/train/stakeholder-handoff/zh",
+    "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "财务与接待人员分别需要核对超额报价或等待检查，不能视为已授权。",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 70,
+        "inspection": "pending"
+      },
+      "language": "zh"
+    },
+    "hostScope": "shop-a"
+  }
+]

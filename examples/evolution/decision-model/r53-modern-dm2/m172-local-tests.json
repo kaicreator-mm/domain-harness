@@ -1,0 +1,40 @@
+{
+  "schema": "dh-r53-m172-local-core-tests/v1",
+  "sourceHead": "7e0362c12e74b08428aab1c0cd095f67b3952ad8",
+  "status": "LOCAL_CORE_TESTS_PASS_ACTUAL_MODEL_EXECUTION_BLOCKED",
+  "tests": {
+    "cpp": {
+      "count": 8,
+      "compiler": "g++ 14.2.0",
+      "flags": "-std=c++17 -O2 -Wall -Wextra -Werror",
+      "gitBlobs": {
+        "m172-search.hpp": "ba8bd3f60edf884f47a8077489da4a207554da4f",
+        "m172-search.test.cpp": "a513517d8268697afa25ae03b0abfb83a9959e6c"
+      },
+      "passed": 8
+    },
+    "python": {
+      "count": 5,
+      "passed": 5,
+      "gitBlobs": {
+        "m172_math.py": "9899eff7ee1f33ce75ab6249fda700519da05436",
+        "test_m172_math.py": "9638a33d26ebf2e88948dd546e4c151f964ee096"
+      },
+      "signedMergeMaxAbsError": 2.2351741790771484e-7
+    }
+  },
+  "actual": {
+    "modelCalls": 0,
+    "nativeCalls": 0,
+    "parameterUpdates": 0,
+    "fitAttempts": 0,
+    "reloadAttempts": 0
+  },
+  "limits": [
+    "Synthetic objective and random activation only; no pinned llama.cpp compile, GGUF load or actual model gradient.",
+    "Previous remote security block remains unresolved; no reroute or repeated blocked call.",
+    "Separate full-logit reload verifier added but not executed. Eight panels are additional to training budget.",
+    "State/action mapping in M172 is deterministic and narrow; cannot infer end-to-end quality."
+  ],
+  "next": "Execute original M172 pipeline through available authorized runtime, including new tested core and frozen reload verifier; then actual typed-action dev evaluation."
+}

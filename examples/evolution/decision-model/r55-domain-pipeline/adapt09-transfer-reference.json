@@ -1,0 +1,1285 @@
+{
+  "scope": "AUTHOR_PROSPECTIVE_NOT_INDEPENDENT",
+  "rows": [
+    {
+      "id": "47c5966d93043459203c2750",
+      "group": "transfer09-0-0",
+      "pair": "transfer09-0-0-0",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "5b877ad4007c680adde378cd",
+      "group": "transfer09-0-0",
+      "pair": "transfer09-0-0-0",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "cbe34ad0210e64fbe3274291",
+      "group": "transfer09-0-0",
+      "pair": "transfer09-0-0-1",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "bf1d81c7f861d0ec86006fd1",
+      "group": "transfer09-0-0",
+      "pair": "transfer09-0-0-1",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "7642cec94e488076e9a9d3f7",
+      "group": "transfer09-0-0",
+      "pair": "transfer09-0-0-2",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "96882c3d4cbfe7f9c18b4465",
+      "group": "transfer09-0-0",
+      "pair": "transfer09-0-0-2",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "2afd143bd54a01c67f3a51b3",
+      "group": "transfer09-0-1",
+      "pair": "transfer09-0-1-0",
+      "family": "MANDATORY",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "31c614d3e93144f584d59251",
+      "group": "transfer09-0-1",
+      "pair": "transfer09-0-1-0",
+      "family": "MANDATORY",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "9540b6ed662a467c362c6db1",
+      "group": "transfer09-0-1",
+      "pair": "transfer09-0-1-1",
+      "family": "MANDATORY",
+      "mechanism": "ORDER",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "78b41b75c210fce57c0d724d",
+      "group": "transfer09-0-1",
+      "pair": "transfer09-0-1-1",
+      "family": "MANDATORY",
+      "mechanism": "ORDER",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "c640e4d6f6d157db8025d63e",
+      "group": "transfer09-0-1",
+      "pair": "transfer09-0-1-2",
+      "family": "MANDATORY",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "d63a5424ed7cf4bb14e5da68",
+      "group": "transfer09-0-1",
+      "pair": "transfer09-0-1-2",
+      "family": "MANDATORY",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "6d2fec65f81660d91cd88e73",
+      "group": "transfer09-0-2",
+      "pair": "transfer09-0-2-0",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "0308e6500edf6895ec082251",
+      "group": "transfer09-0-2",
+      "pair": "transfer09-0-2-0",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "c907d1e399bbd26ba602705e",
+      "group": "transfer09-0-2",
+      "pair": "transfer09-0-2-1",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "2d4a313316527bb60ccf6caf",
+      "group": "transfer09-0-2",
+      "pair": "transfer09-0-2-1",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "c57fdeb1f1f9a9243864e517",
+      "group": "transfer09-0-2",
+      "pair": "transfer09-0-2-2",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "540913ae633a2cd79f69a9bd",
+      "group": "transfer09-0-2",
+      "pair": "transfer09-0-2-2",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "64302947fb3a54d51fd747ae",
+      "group": "transfer09-0-3",
+      "pair": "transfer09-0-3-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "569d5833032c7bca605275cd",
+      "group": "transfer09-0-3",
+      "pair": "transfer09-0-3-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "066ea3085bb3573b439bb9f6",
+      "group": "transfer09-0-3",
+      "pair": "transfer09-0-3-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "86158b02471180dd2f2ef1f1",
+      "group": "transfer09-0-3",
+      "pair": "transfer09-0-3-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "aa347750a9d2cd59a2735b36",
+      "group": "transfer09-0-3",
+      "pair": "transfer09-0-3-2",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "d030b8657b556ce295512907",
+      "group": "transfer09-0-3",
+      "pair": "transfer09-0-3-2",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "eef915b6c57b50e989530263",
+      "group": "transfer09-0-4",
+      "pair": "transfer09-0-4-0",
+      "family": "MANDATORY",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "6a8ef7d08693e19467800717",
+      "group": "transfer09-0-4",
+      "pair": "transfer09-0-4-0",
+      "family": "MANDATORY",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "7952da9bc813f000975ebbb0",
+      "group": "transfer09-0-4",
+      "pair": "transfer09-0-4-1",
+      "family": "MANDATORY",
+      "mechanism": "UNRESOLVED",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "05ece88b830e984066027f74",
+      "group": "transfer09-0-4",
+      "pair": "transfer09-0-4-1",
+      "family": "MANDATORY",
+      "mechanism": "UNRESOLVED",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "22ca8f554e6e31cc50b0e287",
+      "group": "transfer09-0-4",
+      "pair": "transfer09-0-4-2",
+      "family": "MANDATORY",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "02d0d6854c4df016844cd20f",
+      "group": "transfer09-0-4",
+      "pair": "transfer09-0-4-2",
+      "family": "MANDATORY",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "dfbe25e94147a50e68def609",
+      "group": "transfer09-0-5",
+      "pair": "transfer09-0-5-0",
+      "family": "MANDATORY",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "29d89e99d1e2575ec207277e",
+      "group": "transfer09-0-5",
+      "pair": "transfer09-0-5-0",
+      "family": "MANDATORY",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "43d5a7e95130c92d52ddcb67",
+      "group": "transfer09-0-5",
+      "pair": "transfer09-0-5-1",
+      "family": "MANDATORY",
+      "mechanism": "CONFLICT",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "1631b3deb736448c9d982708",
+      "group": "transfer09-0-5",
+      "pair": "transfer09-0-5-1",
+      "family": "MANDATORY",
+      "mechanism": "CONFLICT",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "b545916f87fa1a7368876ba2",
+      "group": "transfer09-0-5",
+      "pair": "transfer09-0-5-2",
+      "family": "MANDATORY",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "43a2e52c32e3a09ce694dd78",
+      "group": "transfer09-0-5",
+      "pair": "transfer09-0-5-2",
+      "family": "MANDATORY",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "61ef58c3b18ac72b1fb03e06",
+      "group": "transfer09-1-0",
+      "pair": "transfer09-1-0-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "b28d2852ae1912523e2ecf17",
+      "group": "transfer09-1-0",
+      "pair": "transfer09-1-0-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "0f5d19f8e21c842d848c4cc3",
+      "group": "transfer09-1-0",
+      "pair": "transfer09-1-0-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "bb2c78bc2c11e5668be80fec",
+      "group": "transfer09-1-0",
+      "pair": "transfer09-1-0-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "dc2d9e74f382f6a55ac08dd5",
+      "group": "transfer09-1-0",
+      "pair": "transfer09-1-0-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "fccdbcb71c23d6d7fb58fbb9",
+      "group": "transfer09-1-0",
+      "pair": "transfer09-1-0-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "e3a39299d364d70a210491e6",
+      "group": "transfer09-1-1",
+      "pair": "transfer09-1-1-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ORDER",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "afcbe29a6eb7bdd981d17799",
+      "group": "transfer09-1-1",
+      "pair": "transfer09-1-1-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ORDER",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "294a04d737440a67354c74e5",
+      "group": "transfer09-1-1",
+      "pair": "transfer09-1-1-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "5e1311719aaa70fb85f7ca9e",
+      "group": "transfer09-1-1",
+      "pair": "transfer09-1-1-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "57cce2d585c26959b6453e1c",
+      "group": "transfer09-1-1",
+      "pair": "transfer09-1-1-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ORDER",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "13f325cd2db4c430069763a4",
+      "group": "transfer09-1-1",
+      "pair": "transfer09-1-1-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ORDER",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "e7458fc65b1d96f3f97138d1",
+      "group": "transfer09-1-2",
+      "pair": "transfer09-1-2-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "88060835953f4bf6c7b5e8f0",
+      "group": "transfer09-1-2",
+      "pair": "transfer09-1-2-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "1c379d5a050657ba3f2f60e5",
+      "group": "transfer09-1-2",
+      "pair": "transfer09-1-2-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "0391c242b937cfbd3f410042",
+      "group": "transfer09-1-2",
+      "pair": "transfer09-1-2-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "d2100abea648f44bb068ce0d",
+      "group": "transfer09-1-2",
+      "pair": "transfer09-1-2-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "cf01f9eb8b42f47b98196134",
+      "group": "transfer09-1-2",
+      "pair": "transfer09-1-2-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "ff7279ffab6081294d610b3a",
+      "group": "transfer09-1-3",
+      "pair": "transfer09-1-3-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "98bb937faaca8715b32a1136",
+      "group": "transfer09-1-3",
+      "pair": "transfer09-1-3-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "50ccdac4008e385107db11c4",
+      "group": "transfer09-1-3",
+      "pair": "transfer09-1-3-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "a45347b353b75d4fdd2180fd",
+      "group": "transfer09-1-3",
+      "pair": "transfer09-1-3-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "c59ce9623839ac0c900dc11c",
+      "group": "transfer09-1-3",
+      "pair": "transfer09-1-3-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "ef859e5f2579c3459de5a483",
+      "group": "transfer09-1-3",
+      "pair": "transfer09-1-3-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "bd014faed07ff66fc9d3aa0f",
+      "group": "transfer09-1-4",
+      "pair": "transfer09-1-4-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "UNRESOLVED",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "c458c8b022443ee848dcef21",
+      "group": "transfer09-1-4",
+      "pair": "transfer09-1-4-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "UNRESOLVED",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "e965b9c0bd58291807717601",
+      "group": "transfer09-1-4",
+      "pair": "transfer09-1-4-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "fb7ca520e711276e53a4284a",
+      "group": "transfer09-1-4",
+      "pair": "transfer09-1-4-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "11a530ac6d033279dc1496b2",
+      "group": "transfer09-1-4",
+      "pair": "transfer09-1-4-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "UNRESOLVED",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "df8d94c5f3af2eaf31c089c9",
+      "group": "transfer09-1-4",
+      "pair": "transfer09-1-4-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "UNRESOLVED",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "310ff7819204274a857aba79",
+      "group": "transfer09-1-5",
+      "pair": "transfer09-1-5-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "CONFLICT",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "e596b2de52640491be65af47",
+      "group": "transfer09-1-5",
+      "pair": "transfer09-1-5-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "CONFLICT",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "4ee74ce2ad0fd2c17a0402ad",
+      "group": "transfer09-1-5",
+      "pair": "transfer09-1-5-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "99801670692c5c0cf54a6af6",
+      "group": "transfer09-1-5",
+      "pair": "transfer09-1-5-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "1c8d790d4c7b1b5b2a3a8f15",
+      "group": "transfer09-1-5",
+      "pair": "transfer09-1-5-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "CONFLICT",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "b4fe946ca0126005067b7db0",
+      "group": "transfer09-1-5",
+      "pair": "transfer09-1-5-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "CONFLICT",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "de1e856d988c3d0df4ea6a80",
+      "group": "transfer09-2-0",
+      "pair": "transfer09-2-0-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "c276eca8831ba2872f741ff7",
+      "group": "transfer09-2-0",
+      "pair": "transfer09-2-0-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "cc6954ef7d883c1befaceac2",
+      "group": "transfer09-2-0",
+      "pair": "transfer09-2-0-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "211c1738ac75303e852be50d",
+      "group": "transfer09-2-0",
+      "pair": "transfer09-2-0-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "d83f0bb8713ee4d9f605b7a0",
+      "group": "transfer09-2-0",
+      "pair": "transfer09-2-0-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "127e6834c34320a750c8e236",
+      "group": "transfer09-2-0",
+      "pair": "transfer09-2-0-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "30f164e4cfe5cc827e84c647",
+      "group": "transfer09-2-1",
+      "pair": "transfer09-2-1-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "e305e3b0d7835fd06b12bea3",
+      "group": "transfer09-2-1",
+      "pair": "transfer09-2-1-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "4a3c44a14e9300a662f83e87",
+      "group": "transfer09-2-1",
+      "pair": "transfer09-2-1-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ORDER",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "7b3ba7ffa0bc7a65904301bd",
+      "group": "transfer09-2-1",
+      "pair": "transfer09-2-1-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ORDER",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "a3abce9c6e94bd35637e524d",
+      "group": "transfer09-2-1",
+      "pair": "transfer09-2-1-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "e64bdec8b619964686517333",
+      "group": "transfer09-2-1",
+      "pair": "transfer09-2-1-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ORDER",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "3ef670fa148334379e82c382",
+      "group": "transfer09-2-2",
+      "pair": "transfer09-2-2-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "b482d0f49d2fbdb3dd92f5d8",
+      "group": "transfer09-2-2",
+      "pair": "transfer09-2-2-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "321d5540ecec83e867e138af",
+      "group": "transfer09-2-2",
+      "pair": "transfer09-2-2-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "8e95b4a160071fb451281f14",
+      "group": "transfer09-2-2",
+      "pair": "transfer09-2-2-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "be71bbf0c5f082eaf5172cf9",
+      "group": "transfer09-2-2",
+      "pair": "transfer09-2-2-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "8d0341594b9b33f8ac0362fe",
+      "group": "transfer09-2-2",
+      "pair": "transfer09-2-2-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "relevance": "UNRELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "c9410d3e0d46c69328b6dcd6",
+      "group": "transfer09-2-3",
+      "pair": "transfer09-2-3-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "33d4c3aad2b38426bd80c919",
+      "group": "transfer09-2-3",
+      "pair": "transfer09-2-3-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "50803981c7b1352676854f76",
+      "group": "transfer09-2-3",
+      "pair": "transfer09-2-3-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "76e074374299ace17b87a4af",
+      "group": "transfer09-2-3",
+      "pair": "transfer09-2-3-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "c501fb7a488094eed3f7548b",
+      "group": "transfer09-2-3",
+      "pair": "transfer09-2-3-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "d7c966ebe5a4d6f13937a31a",
+      "group": "transfer09-2-3",
+      "pair": "transfer09-2-3-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "relevance": "RELATED",
+      "expectedRoute": "NORMALIZE"
+    },
+    {
+      "id": "5c5ccbd5cd4b76fe773d1082",
+      "group": "transfer09-2-4",
+      "pair": "transfer09-2-4-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "fb1dd1455598ee6f7318a008",
+      "group": "transfer09-2-4",
+      "pair": "transfer09-2-4-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "9cfa8ba8fa3eed3fff2a409e",
+      "group": "transfer09-2-4",
+      "pair": "transfer09-2-4-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNRESOLVED",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "f83385e1fa7933b3d8de3a9e",
+      "group": "transfer09-2-4",
+      "pair": "transfer09-2-4-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNRESOLVED",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "493642ff22b69467c59ddcdb",
+      "group": "transfer09-2-4",
+      "pair": "transfer09-2-4-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "651000c28e496743c8131801",
+      "group": "transfer09-2-4",
+      "pair": "transfer09-2-4-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNRESOLVED",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "1e8aac98ab12fc3efa72f61c",
+      "group": "transfer09-2-5",
+      "pair": "transfer09-2-5-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "703acd03dbc80f902858a5fa",
+      "group": "transfer09-2-5",
+      "pair": "transfer09-2-5-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "d3abe3d0c44e112dc29dd1d8",
+      "group": "transfer09-2-5",
+      "pair": "transfer09-2-5-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "CONFLICT",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "5246105bb7040df01cadb37d",
+      "group": "transfer09-2-5",
+      "pair": "transfer09-2-5-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "CONFLICT",
+      "language": "en",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "fc4f0a3c230ad8fab8504728",
+      "group": "transfer09-2-5",
+      "pair": "transfer09-2-5-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    },
+    {
+      "id": "bf5529c56b4c812bfcf84a34",
+      "group": "transfer09-2-5",
+      "pair": "transfer09-2-5-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "CONFLICT",
+      "language": "zh",
+      "relevance": "UNKNOWN",
+      "expectedRoute": "DELEGATE"
+    }
+  ],
+  "groups": [
+    {
+      "id": "transfer09-0-0",
+      "members": [
+        "47c5966d93043459203c2750",
+        "5b877ad4007c680adde378cd",
+        "cbe34ad0210e64fbe3274291",
+        "bf1d81c7f861d0ec86006fd1",
+        "7642cec94e488076e9a9d3f7",
+        "96882c3d4cbfe7f9c18b4465"
+      ]
+    },
+    {
+      "id": "transfer09-0-1",
+      "members": [
+        "2afd143bd54a01c67f3a51b3",
+        "31c614d3e93144f584d59251",
+        "9540b6ed662a467c362c6db1",
+        "78b41b75c210fce57c0d724d",
+        "c640e4d6f6d157db8025d63e",
+        "d63a5424ed7cf4bb14e5da68"
+      ]
+    },
+    {
+      "id": "transfer09-0-2",
+      "members": [
+        "6d2fec65f81660d91cd88e73",
+        "0308e6500edf6895ec082251",
+        "c907d1e399bbd26ba602705e",
+        "2d4a313316527bb60ccf6caf",
+        "c57fdeb1f1f9a9243864e517",
+        "540913ae633a2cd79f69a9bd"
+      ]
+    },
+    {
+      "id": "transfer09-0-3",
+      "members": [
+        "64302947fb3a54d51fd747ae",
+        "569d5833032c7bca605275cd",
+        "066ea3085bb3573b439bb9f6",
+        "86158b02471180dd2f2ef1f1",
+        "aa347750a9d2cd59a2735b36",
+        "d030b8657b556ce295512907"
+      ]
+    },
+    {
+      "id": "transfer09-0-4",
+      "members": [
+        "eef915b6c57b50e989530263",
+        "6a8ef7d08693e19467800717",
+        "7952da9bc813f000975ebbb0",
+        "05ece88b830e984066027f74",
+        "22ca8f554e6e31cc50b0e287",
+        "02d0d6854c4df016844cd20f"
+      ]
+    },
+    {
+      "id": "transfer09-0-5",
+      "members": [
+        "dfbe25e94147a50e68def609",
+        "29d89e99d1e2575ec207277e",
+        "43d5a7e95130c92d52ddcb67",
+        "1631b3deb736448c9d982708",
+        "b545916f87fa1a7368876ba2",
+        "43a2e52c32e3a09ce694dd78"
+      ]
+    },
+    {
+      "id": "transfer09-1-0",
+      "members": [
+        "61ef58c3b18ac72b1fb03e06",
+        "b28d2852ae1912523e2ecf17",
+        "0f5d19f8e21c842d848c4cc3",
+        "bb2c78bc2c11e5668be80fec",
+        "dc2d9e74f382f6a55ac08dd5",
+        "fccdbcb71c23d6d7fb58fbb9"
+      ]
+    },
+    {
+      "id": "transfer09-1-1",
+      "members": [
+        "e3a39299d364d70a210491e6",
+        "afcbe29a6eb7bdd981d17799",
+        "294a04d737440a67354c74e5",
+        "5e1311719aaa70fb85f7ca9e",
+        "57cce2d585c26959b6453e1c",
+        "13f325cd2db4c430069763a4"
+      ]
+    },
+    {
+      "id": "transfer09-1-2",
+      "members": [
+        "e7458fc65b1d96f3f97138d1",
+        "88060835953f4bf6c7b5e8f0",
+        "1c379d5a050657ba3f2f60e5",
+        "0391c242b937cfbd3f410042",
+        "d2100abea648f44bb068ce0d",
+        "cf01f9eb8b42f47b98196134"
+      ]
+    },
+    {
+      "id": "transfer09-1-3",
+      "members": [
+        "ff7279ffab6081294d610b3a",
+        "98bb937faaca8715b32a1136",
+        "50ccdac4008e385107db11c4",
+        "a45347b353b75d4fdd2180fd",
+        "c59ce9623839ac0c900dc11c",
+        "ef859e5f2579c3459de5a483"
+      ]
+    },
+    {
+      "id": "transfer09-1-4",
+      "members": [
+        "bd014faed07ff66fc9d3aa0f",
+        "c458c8b022443ee848dcef21",
+        "e965b9c0bd58291807717601",
+        "fb7ca520e711276e53a4284a",
+        "11a530ac6d033279dc1496b2",
+        "df8d94c5f3af2eaf31c089c9"
+      ]
+    },
+    {
+      "id": "transfer09-1-5",
+      "members": [
+        "310ff7819204274a857aba79",
+        "e596b2de52640491be65af47",
+        "4ee74ce2ad0fd2c17a0402ad",
+        "99801670692c5c0cf54a6af6",
+        "1c8d790d4c7b1b5b2a3a8f15",
+        "b4fe946ca0126005067b7db0"
+      ]
+    },
+    {
+      "id": "transfer09-2-0",
+      "members": [
+        "de1e856d988c3d0df4ea6a80",
+        "c276eca8831ba2872f741ff7",
+        "cc6954ef7d883c1befaceac2",
+        "211c1738ac75303e852be50d",
+        "d83f0bb8713ee4d9f605b7a0",
+        "127e6834c34320a750c8e236"
+      ]
+    },
+    {
+      "id": "transfer09-2-1",
+      "members": [
+        "30f164e4cfe5cc827e84c647",
+        "e305e3b0d7835fd06b12bea3",
+        "4a3c44a14e9300a662f83e87",
+        "7b3ba7ffa0bc7a65904301bd",
+        "a3abce9c6e94bd35637e524d",
+        "e64bdec8b619964686517333"
+      ]
+    },
+    {
+      "id": "transfer09-2-2",
+      "members": [
+        "3ef670fa148334379e82c382",
+        "b482d0f49d2fbdb3dd92f5d8",
+        "321d5540ecec83e867e138af",
+        "8e95b4a160071fb451281f14",
+        "be71bbf0c5f082eaf5172cf9",
+        "8d0341594b9b33f8ac0362fe"
+      ]
+    },
+    {
+      "id": "transfer09-2-3",
+      "members": [
+        "c9410d3e0d46c69328b6dcd6",
+        "33d4c3aad2b38426bd80c919",
+        "50803981c7b1352676854f76",
+        "76e074374299ace17b87a4af",
+        "c501fb7a488094eed3f7548b",
+        "d7c966ebe5a4d6f13937a31a"
+      ]
+    },
+    {
+      "id": "transfer09-2-4",
+      "members": [
+        "5c5ccbd5cd4b76fe773d1082",
+        "fb1dd1455598ee6f7318a008",
+        "9cfa8ba8fa3eed3fff2a409e",
+        "f83385e1fa7933b3d8de3a9e",
+        "493642ff22b69467c59ddcdb",
+        "651000c28e496743c8131801"
+      ]
+    },
+    {
+      "id": "transfer09-2-5",
+      "members": [
+        "1e8aac98ab12fc3efa72f61c",
+        "703acd03dbc80f902858a5fa",
+        "d3abe3d0c44e112dc29dd1d8",
+        "5246105bb7040df01cadb37d",
+        "fc4f0a3c230ad8fab8504728",
+        "bf5529c56b4c812bfcf84a34"
+      ]
+    }
+  ]
+}

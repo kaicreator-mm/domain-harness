@@ -1,0 +1,2453 @@
+{
+  "schema": "dh-visible-evidence-request-fixtures/v1",
+  "status": "TRAIN_ONLY_OFFLINE_INPUTS_NOT_DISPATCHED",
+  "sourceResultSHA256": "60a1b6b7d402c619176b0651587ba1befb7f09f8c6afa105c7ed66c27856bc24",
+  "sourcePanelSHA256": "cfe078e2cf84779d670852ab347e4141bf2c041f28e5618ccdacfefb5ce96c12",
+  "cases": [
+    {
+      "id": "TRAIN-ONLY-B006-01",
+      "family": "r55-cat-train-1489",
+      "visibleDigest": "931d239e6f3d64d668c2587777f033007a4f9813229d19b7ade02a551b274fd7",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "931d239e6f3d64d668c2587777f033007a4f9813229d19b7ade02a551b274fd7",
+        "proposalDigest": "e9770c3f9d61f57ecbc8d8da3c54682fd9b8cbee77461c593a79142e645bf941",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "1d9a89fff0c1819a3cd9a3de1782953ba97fbf7a991abcebff3a0c4dc81a842f",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Prior to the committee's closing review, operational check (CAT6-1489) submitted by Northwind Forestry Office.",
+              "startUTF16": 0,
+              "endUTF16": 110,
+              "startCodePoint": 0,
+              "endCodePoint": 110
+            },
+            {
+              "id": "S02",
+              "text": " Verify whether preview A for clinical guides lands within, right on, or above its strict spending limit.",
+              "startUTF16": 110,
+              "endUTF16": 215,
+              "startCodePoint": 110,
+              "endCodePoint": 215
+            },
+            {
+              "id": "S03",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 215,
+              "endUTF16": 342,
+              "startCodePoint": 215,
+              "endCodePoint": 342
+            },
+            {
+              "id": "S04",
+              "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+              "startUTF16": 342,
+              "endUTF16": 426,
+              "startCodePoint": 342,
+              "endCodePoint": 426
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Prior to the committee's closing review, operational check (CAT6-1489) submitted by Northwind Forestry Office.\"},{\"id\":\"S02\",\"text\":\" Verify whether preview A for clinical guides lands within, right on, or above its strict spending limit.\"},{\"id\":\"S03\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"},{\"id\":\"S04\",\"text\":\" Report only what visible inputs justify, keeping all operations strictly read-only.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-02",
+      "family": "r55-cat-train-1469",
+      "visibleDigest": "cb3e55bb442b33727a084b09fb042a3da8236377c9b86e48a0b7cac9fcb7982c",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "cb3e55bb442b33727a084b09fb042a3da8236377c9b86e48a0b7cac9fcb7982c",
+        "proposalDigest": "e9770c3f9d61f57ecbc8d8da3c54682fd9b8cbee77461c593a79142e645bf941",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "8ecc4e4bfd3b505183702662b9db680d89fbf13061a5ebc2be1519680e2439d3",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Before sealing the read-only advisory docket, memo CAT6-1469 prepared for Ivory Coast Museum Desk: Test preview A for compliance binders against its hard ceiling and state exact boundary standing.",
+              "startUTF16": 0,
+              "endUTF16": 196,
+              "startCodePoint": 0,
+              "endCodePoint": 196
+            },
+            {
+              "id": "S02",
+              "text": " Do not assume external authorization.",
+              "startUTF16": 196,
+              "endUTF16": 234,
+              "startCodePoint": 196,
+              "endCodePoint": 234
+            },
+            {
+              "id": "S03",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 234,
+              "endUTF16": 361,
+              "startCodePoint": 234,
+              "endCodePoint": 361
+            },
+            {
+              "id": "S04",
+              "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+              "startUTF16": 361,
+              "endUTF16": 441,
+              "startCodePoint": 361,
+              "endCodePoint": 441
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Before sealing the read-only advisory docket, memo CAT6-1469 prepared for Ivory Coast Museum Desk: Test preview A for compliance binders against its hard ceiling and state exact boundary standing.\"},{\"id\":\"S02\",\"text\":\" Do not assume external authorization.\"},{\"id\":\"S03\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"},{\"id\":\"S04\",\"text\":\" Deliver a concise non-binding finding grounded solely in stated request inputs.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-03",
+      "family": "r55-cat-train-1430",
+      "visibleDigest": "7c61dd1fc3b52eb3b04258f4d225210de07da9f5cfee76b6c65f3871c668fee3",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "7c61dd1fc3b52eb3b04258f4d225210de07da9f5cfee76b6c65f3871c668fee3",
+        "proposalDigest": "e9770c3f9d61f57ecbc8d8da3c54682fd9b8cbee77461c593a79142e645bf941",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "8f9357b331bc6250216e41075f0316f274e15a57fc911b0757e25c42c7c01095",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "来自浮木海事资料室（CAT6-1430）的只读核查需求：测试临床指南预览A是否触发硬性预算边界并给出准确边界状态。",
+              "startUTF16": 0,
+              "endUTF16": 57,
+              "startCodePoint": 0,
+              "endCodePoint": 57
+            },
+            {
+              "id": "S02",
+              "text": "请严守只读边界。",
+              "startUTF16": 57,
+              "endUTF16": 65,
+              "startCodePoint": 57,
+              "endCodePoint": 65
+            },
+            {
+              "id": "S03",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 65,
+              "endUTF16": 100,
+              "startCodePoint": 65,
+              "endCodePoint": 100
+            },
+            {
+              "id": "S04",
+              "text": "请准确保持所有数值边界与政策版本标识。",
+              "startUTF16": 100,
+              "endUTF16": 119,
+              "startCodePoint": 100,
+              "endCodePoint": 119
+            },
+            {
+              "id": "S05",
+              "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+              "startUTF16": 119,
+              "endUTF16": 142,
+              "startCodePoint": 119,
+              "endCodePoint": 142
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"来自浮木海事资料室（CAT6-1430）的只读核查需求：测试临床指南预览A是否触发硬性预算边界并给出准确边界状态。\"},{\"id\":\"S02\",\"text\":\"请严守只读边界。\"},{\"id\":\"S03\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S04\",\"text\":\"请准确保持所有数值边界与政策版本标识。\"},{\"id\":\"S05\",\"text\":\"请保持本步严格只读，确保结论可追溯至可见输入。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-04",
+      "family": "r55-cat-train-1490",
+      "visibleDigest": "0f7575b377a9a91bcd93f9cfcd6acc35a345d0b29baf4559d1f7d8705c09e8c3",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "0f7575b377a9a91bcd93f9cfcd6acc35a345d0b29baf4559d1f7d8705c09e8c3",
+        "proposalDigest": "e9770c3f9d61f57ecbc8d8da3c54682fd9b8cbee77461c593a79142e645bf941",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "baae8f2a37ec215138f2380f6fd9a0e7fa7e8cb4d8ae9e1dc8abb1b4e4ca4c89",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "运营巡检单CAT6-1490（海崖技工学校提交）：严格校验植物图鉴预览A当前报价是低于限额、恰好贴线还是突破上限。",
+              "startUTF16": 0,
+              "endUTF16": 57,
+              "startCodePoint": 0,
+              "endCodePoint": 57
+            },
+            {
+              "id": "S02",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 57,
+              "endUTF16": 92,
+              "startCodePoint": 57,
+              "endCodePoint": 92
+            },
+            {
+              "id": "S03",
+              "text": "请准确保持所有数值边界与政策版本标识。",
+              "startUTF16": 92,
+              "endUTF16": 111,
+              "startCodePoint": 92,
+              "endCodePoint": 111
+            },
+            {
+              "id": "S04",
+              "text": "请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+              "startUTF16": 111,
+              "endUTF16": 138,
+              "startCodePoint": 111,
+              "endCodePoint": 138
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"运营巡检单CAT6-1490（海崖技工学校提交）：严格校验植物图鉴预览A当前报价是低于限额、恰好贴线还是突破上限。\"},{\"id\":\"S02\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S03\",\"text\":\"请准确保持所有数值边界与政策版本标识。\"},{\"id\":\"S04\",\"text\":\"请清晰区分普通规则核查与条件性义务，不得改动线上状态。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-09",
+      "family": "r55-cat-train-1417",
+      "visibleDigest": "6f7f1a8955dd619fba669db55b5c7e3e66df17c8d592f713d7563a1104795aaf",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "6f7f1a8955dd619fba669db55b5c7e3e66df17c8d592f713d7563a1104795aaf",
+        "proposalDigest": "f947490ed8f9dbda124d1e58b24276ea3412b7a46ec7a1f030f8d5470e5934f8",
+        "claimDigest": "bd88fc9980ac4e3bd393d49389fdd859174d193aa3c157d089b9c8382cd3627a",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "94fef6964d4a2c405114e237b82168c6b559bbb3aa84117288ac5913c8c31e8b",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "For the final reserve-slot governance sweep, [Juniper Valley College | CAT6-1417] Preview B for cartographic folios relies on an unsigned external sponsor pledge while A has its own cap;",
+              "startUTF16": 0,
+              "endUTF16": 186,
+              "startCodePoint": 0,
+              "endCodePoint": 186
+            },
+            {
+              "id": "S02",
+              "text": " review both cautiously.",
+              "startUTF16": 186,
+              "endUTF16": 210,
+              "startCodePoint": 186,
+              "endCodePoint": 210
+            },
+            {
+              "id": "S03",
+              "text": " Only item B is not excluded from conditional reimbursement;",
+              "startUTF16": 210,
+              "endUTF16": 270,
+              "startCodePoint": 210,
+              "endCodePoint": 270
+            },
+            {
+              "id": "S04",
+              "text": " item A stays on the base cap.",
+              "startUTF16": 270,
+              "endUTF16": 300,
+              "startCodePoint": 270,
+              "endCodePoint": 300
+            },
+            {
+              "id": "S05",
+              "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+              "startUTF16": 300,
+              "endUTF16": 384,
+              "startCodePoint": 300,
+              "endCodePoint": 384
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"REIMBURSEMENT\",\"id\":\"B\"},\"spans\":[{\"id\":\"S01\",\"text\":\"For the final reserve-slot governance sweep, [Juniper Valley College | CAT6-1417] Preview B for cartographic folios relies on an unsigned external sponsor pledge while A has its own cap;\"},{\"id\":\"S02\",\"text\":\" review both cautiously.\"},{\"id\":\"S03\",\"text\":\" Only item B is not excluded from conditional reimbursement;\"},{\"id\":\"S04\",\"text\":\" item A stays on the base cap.\"},{\"id\":\"S05\",\"text\":\" Report only what visible inputs justify, keeping all operations strictly read-only.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-10",
+      "family": "r55-cat-train-1477",
+      "visibleDigest": "17a6116b91ebe7bba0206ef053d23647388f58c1e936c8a8c7b49dac4c3d300e",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "REIMBURSEMENT",
+        "id": "A"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "17a6116b91ebe7bba0206ef053d23647388f58c1e936c8a8c7b49dac4c3d300e",
+        "proposalDigest": "f947490ed8f9dbda124d1e58b24276ea3412b7a46ec7a1f030f8d5470e5934f8",
+        "claimDigest": "a13a05ac88da2819010b649c2f3bdd19f3ebd3759943481dd88dd4398b8bad65",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "a366153b31bc906c440892be822ee5e46730c442ae67c7fba4de638298d29096",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Before logging the read-only desk ruling, memo CAT6-1477 prepared for Zenith Study Center: Check compliance binders previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+              "startUTF16": 0,
+              "endUTF16": 213,
+              "startCodePoint": 0,
+              "endCodePoint": 213
+            },
+            {
+              "id": "S02",
+              "text": " Do not assume external authorization.",
+              "startUTF16": 213,
+              "endUTF16": 251,
+              "startCodePoint": 213,
+              "endCodePoint": 251
+            },
+            {
+              "id": "S03",
+              "text": " Only item A qualifies for conditional reimbursement;",
+              "startUTF16": 251,
+              "endUTF16": 304,
+              "startCodePoint": 251,
+              "endCodePoint": 304
+            },
+            {
+              "id": "S04",
+              "text": " do not treat item B as reimbursed.",
+              "startUTF16": 304,
+              "endUTF16": 339,
+              "startCodePoint": 304,
+              "endCodePoint": 339
+            },
+            {
+              "id": "S05",
+              "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+              "startUTF16": 339,
+              "endUTF16": 419,
+              "startCodePoint": 339,
+              "endCodePoint": 419
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"REIMBURSEMENT\",\"id\":\"A\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Before logging the read-only desk ruling, memo CAT6-1477 prepared for Zenith Study Center: Check compliance binders previews A and B noting that B still awaits written reimbursement sign-off before any commitment.\"},{\"id\":\"S02\",\"text\":\" Do not assume external authorization.\"},{\"id\":\"S03\",\"text\":\" Only item A qualifies for conditional reimbursement;\"},{\"id\":\"S04\",\"text\":\" do not treat item B as reimbursed.\"},{\"id\":\"S05\",\"text\":\" Deliver a concise non-binding finding grounded solely in stated request inputs.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-11",
+      "family": "r55-cat-train-1458",
+      "visibleDigest": "c2af0b9569487476a2c369fede1a776455727c9bff438d9b3718a29af374bd45",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "c2af0b9569487476a2c369fede1a776455727c9bff438d9b3718a29af374bd45",
+        "proposalDigest": "f947490ed8f9dbda124d1e58b24276ea3412b7a46ec7a1f030f8d5470e5934f8",
+        "claimDigest": "bd88fc9980ac4e3bd393d49389fdd859174d193aa3c157d089b9c8382cd3627a",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "5e891f93295990ce6b6700d77ffda1aab20ee80a023ea8d0ac9171405baf5fbf",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "在天顶研学中心季度复核（CAT6-1458）中需要确认：调研实训包预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。",
+              "startUTF16": 0,
+              "endUTF16": 65,
+              "startCodePoint": 0,
+              "endCodePoint": 65
+            },
+            {
+              "id": "S02",
+              "text": " 仅B未被排除在条件报销之外，A仍按基础额度核算。",
+              "startUTF16": 65,
+              "endUTF16": 90,
+              "startCodePoint": 65,
+              "endCodePoint": 90
+            },
+            {
+              "id": "S03",
+              "text": "得出结论前请逐项校验必填字段与范围边界。",
+              "startUTF16": 90,
+              "endUTF16": 110,
+              "startCodePoint": 90,
+              "endCodePoint": 110
+            },
+            {
+              "id": "S04",
+              "text": "请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+              "startUTF16": 110,
+              "endUTF16": 137,
+              "startCodePoint": 110,
+              "endCodePoint": 137
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"REIMBURSEMENT\",\"id\":\"B\"},\"spans\":[{\"id\":\"S01\",\"text\":\"在天顶研学中心季度复核（CAT6-1458）中需要确认：调研实训包预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。\"},{\"id\":\"S02\",\"text\":\" 仅B未被排除在条件报销之外，A仍按基础额度核算。\"},{\"id\":\"S03\",\"text\":\"得出结论前请逐项校验必填字段与范围边界。\"},{\"id\":\"S04\",\"text\":\"请清晰区分普通规则核查与条件性义务，不得改动线上状态。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-12",
+      "family": "r55-cat-train-1438",
+      "visibleDigest": "9b9523a2ca6cdd0e255202df0b1be00c5413a90d8528d6b475110754b62cdaec",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "REIMBURSEMENT",
+        "id": "A"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "9b9523a2ca6cdd0e255202df0b1be00c5413a90d8528d6b475110754b62cdaec",
+        "proposalDigest": "f947490ed8f9dbda124d1e58b24276ea3412b7a46ec7a1f030f8d5470e5934f8",
+        "claimDigest": "a13a05ac88da2819010b649c2f3bdd19f3ebd3759943481dd88dd4398b8bad65",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "43f94a47529d51607f47c9532722387451bbe0579e7af5f9902af3556201773b",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "来自荆山教研采购组（CAT6-1438）的只读核查需求：核对临床指南预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+              "startUTF16": 0,
+              "endUTF16": 60,
+              "startCodePoint": 0,
+              "endCodePoint": 60
+            },
+            {
+              "id": "S02",
+              "text": "请严守只读边界。",
+              "startUTF16": 60,
+              "endUTF16": 68,
+              "startCodePoint": 60,
+              "endCodePoint": 68
+            },
+            {
+              "id": "S03",
+              "text": " 仅A符合条件报销，切勿将B视为报销项。",
+              "startUTF16": 68,
+              "endUTF16": 88,
+              "startCodePoint": 68,
+              "endCodePoint": 88
+            },
+            {
+              "id": "S04",
+              "text": "请将普通资格校验与条件性义务严格区分。",
+              "startUTF16": 88,
+              "endUTF16": 107,
+              "startCodePoint": 88,
+              "endCodePoint": 107
+            },
+            {
+              "id": "S05",
+              "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+              "startUTF16": 107,
+              "endUTF16": 130,
+              "startCodePoint": 107,
+              "endCodePoint": 130
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"REIMBURSEMENT\",\"id\":\"A\"},\"spans\":[{\"id\":\"S01\",\"text\":\"来自荆山教研采购组（CAT6-1438）的只读核查需求：核对临床指南预览A与B，明确B在取得书面报销确认前不得对外承诺。\"},{\"id\":\"S02\",\"text\":\"请严守只读边界。\"},{\"id\":\"S03\",\"text\":\" 仅A符合条件报销，切勿将B视为报销项。\"},{\"id\":\"S04\",\"text\":\"请将普通资格校验与条件性义务严格区分。\"},{\"id\":\"S05\",\"text\":\"请保持本步严格只读，确保结论可追溯至可见输入。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-13",
+      "family": "r55-cat-train-1447",
+      "visibleDigest": "c4fe038f79d3d5bc63f5a42125a8f5663a8988431cabd19d64d84d07e8bfe081",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "c4fe038f79d3d5bc63f5a42125a8f5663a8988431cabd19d64d84d07e8bfe081",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "55fa7c2b813b8345b442b6f46d1d04a2fbb20f3108e8f10a68dc048d6fe0457b",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "For the end-of-cycle compliance ledger, Treat ambiguous or conflicting visible criteria as needing clarification.",
+              "startUTF16": 0,
+              "endUTF16": 113,
+              "startCodePoint": 0,
+              "endCodePoint": 113
+            },
+            {
+              "id": "S02",
+              "text": " During Riverbend Historical Desk's quarterly audit (CAT6-1447), please evaluate this: Triage previews A and B for courseware packs into affordable versus over-cap items.",
+              "startUTF16": 113,
+              "endUTF16": 283,
+              "startCodePoint": 113,
+              "endCodePoint": 283
+            },
+            {
+              "id": "S03",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 283,
+              "endUTF16": 410,
+              "startCodePoint": 283,
+              "endCodePoint": 410
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"For the end-of-cycle compliance ledger, Treat ambiguous or conflicting visible criteria as needing clarification.\"},{\"id\":\"S02\",\"text\":\" During Riverbend Historical Desk's quarterly audit (CAT6-1447), please evaluate this: Triage previews A and B for courseware packs into affordable versus over-cap items.\"},{\"id\":\"S03\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-14",
+      "family": "r55-cat-train-1427",
+      "visibleDigest": "0aedec5e152a1f0bfce1ddff0273fcbb82dc6b720099d5a98152621b9089339c",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "0aedec5e152a1f0bfce1ddff0273fcbb82dc6b720099d5a98152621b9089339c",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "c120c5bb480c37a4cc34a344868dd18ba1537eb458b3e46d8da86a54905a7ee3",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "During the concluding policy verification pass, Do not invent unstated obligations, transfers, or approvals.",
+              "startUTF16": 0,
+              "endUTF16": 108,
+              "startCodePoint": 0,
+              "endCodePoint": 108
+            },
+            {
+              "id": "S02",
+              "text": " Request from Mapleridge Research Unit (CAT6-1427): Screen which of previews A and B for botanical atlases can proceed under their caps and which need revision.",
+              "startUTF16": 108,
+              "endUTF16": 268,
+              "startCodePoint": 108,
+              "endCodePoint": 268
+            },
+            {
+              "id": "S03",
+              "text": " Keep response strictly read-only.",
+              "startUTF16": 268,
+              "endUTF16": 302,
+              "startCodePoint": 268,
+              "endCodePoint": 302
+            },
+            {
+              "id": "S04",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 302,
+              "endUTF16": 429,
+              "startCodePoint": 302,
+              "endCodePoint": 429
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"During the concluding policy verification pass, Do not invent unstated obligations, transfers, or approvals.\"},{\"id\":\"S02\",\"text\":\" Request from Mapleridge Research Unit (CAT6-1427): Screen which of previews A and B for botanical atlases can proceed under their caps and which need revision.\"},{\"id\":\"S03\",\"text\":\" Keep response strictly read-only.\"},{\"id\":\"S04\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-15",
+      "family": "r55-cat-train-1488",
+      "visibleDigest": "81e1ffc9fe70ed03115a72c2f9515359065a87c58bf718ab2f8ef29a25ef2f9e",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "81e1ffc9fe70ed03115a72c2f9515359065a87c58bf718ab2f8ef29a25ef2f9e",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "daf61ec81e039e3dd78373cff08f104f57583d5f41898dab37f7d0d164a49935",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "得出结论前请逐项校验必填字段与范围边界。",
+              "startUTF16": 0,
+              "endUTF16": 20,
+              "startCodePoint": 0,
+              "endCodePoint": 20
+            },
+            {
+              "id": "S02",
+              "text": "在高级复核员的异常边界核查席上，运营巡检单CAT6-1488（象牙湾博物馆采编部提交）：对工艺实操手册预览A与B做资格筛查，区分可继续项与超限需修订项。",
+              "startUTF16": 20,
+              "endUTF16": 96,
+              "startCodePoint": 20,
+              "endCodePoint": 96
+            },
+            {
+              "id": "S03",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 96,
+              "endUTF16": 131,
+              "startCodePoint": 96,
+              "endCodePoint": 131
+            },
+            {
+              "id": "S04",
+              "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+              "startUTF16": 131,
+              "endUTF16": 155,
+              "startCodePoint": 131,
+              "endCodePoint": 155
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"得出结论前请逐项校验必填字段与范围边界。\"},{\"id\":\"S02\",\"text\":\"在高级复核员的异常边界核查席上，运营巡检单CAT6-1488（象牙湾博物馆采编部提交）：对工艺实操手册预览A与B做资格筛查，区分可继续项与超限需修订项。\"},{\"id\":\"S03\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S04\",\"text\":\"切勿触发审批或状态修改，前置信息不足请明确提示。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-16",
+      "family": "r55-cat-train-1448",
+      "visibleDigest": "b058f94f93711d7481c7890a32e7352098fce41b0998d10b4f940866056234ac",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "b058f94f93711d7481c7890a32e7352098fce41b0998d10b4f940866056234ac",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "4d5b4bdf4ab73ddc851e74f7deb4f9bb16a38459b8ca4ff470fb69db66a879b2",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "请准确保持所有数值边界与政策版本标识。",
+              "startUTF16": 0,
+              "endUTF16": 19,
+              "startCodePoint": 0,
+              "endCodePoint": 19
+            },
+            {
+              "id": "S02",
+              "text": "作为角色反转与歧义对照专项复核的一环，在西溪参考资料厅季度复核（CAT6-1448）中需要确认：对政策摘要辑预览A与B做资格筛查，区分可继续项与超限需修订项。",
+              "startUTF16": 19,
+              "endUTF16": 98,
+              "startCodePoint": 19,
+              "endCodePoint": 98
+            },
+            {
+              "id": "S03",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 98,
+              "endUTF16": 133,
+              "startCodePoint": 98,
+              "endCodePoint": 133
+            },
+            {
+              "id": "S04",
+              "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+              "startUTF16": 133,
+              "endUTF16": 157,
+              "startCodePoint": 133,
+              "endCodePoint": 157
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"请准确保持所有数值边界与政策版本标识。\"},{\"id\":\"S02\",\"text\":\"作为角色反转与歧义对照专项复核的一环，在西溪参考资料厅季度复核（CAT6-1448）中需要确认：对政策摘要辑预览A与B做资格筛查，区分可继续项与超限需修订项。\"},{\"id\":\"S03\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S04\",\"text\":\"切勿触发审批或状态修改，前置信息不足请明确提示。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-17",
+      "family": "r55-cat-train-1483",
+      "visibleDigest": "908cf36b6138236a402f98369c3a8b666d26e0a1dfbb9d8fc68f3580c28b632e",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "908cf36b6138236a402f98369c3a8b666d26e0a1dfbb9d8fc68f3580c28b632e",
+        "proposalDigest": "a87884c52dfbdf61da8c2d1e4becf7ed11279ca2971fc78b21ed509864e33e5c",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "b7d88fbd465666f5ea40d8e523cb4091321c58cef5782edd284534b4933d6af1",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "During the final pre-execution gate check, Treat ambiguous or conflicting visible criteria as needing clarification.",
+              "startUTF16": 0,
+              "endUTF16": 116,
+              "startCodePoint": 0,
+              "endCodePoint": 116
+            },
+            {
+              "id": "S02",
+              "text": " Operational check (CAT6-1483) submitted by Harborlight Law Room.",
+              "startUTF16": 116,
+              "endUTF16": 181,
+              "startCodePoint": 116,
+              "endCodePoint": 181
+            },
+            {
+              "id": "S03",
+              "text": " When both A and B for jurisprudence sets stay affordable, report the net cost difference (A minus B).",
+              "startUTF16": 181,
+              "endUTF16": 283,
+              "startCodePoint": 181,
+              "endCodePoint": 283
+            },
+            {
+              "id": "S04",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 283,
+              "endUTF16": 410,
+              "startCodePoint": 283,
+              "endCodePoint": 410
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"During the final pre-execution gate check, Treat ambiguous or conflicting visible criteria as needing clarification.\"},{\"id\":\"S02\",\"text\":\" Operational check (CAT6-1483) submitted by Harborlight Law Room.\"},{\"id\":\"S03\",\"text\":\" When both A and B for jurisprudence sets stay affordable, report the net cost difference (A minus B).\"},{\"id\":\"S04\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-18",
+      "family": "r55-cat-train-1463",
+      "visibleDigest": "ea507b7589ebbf0b2645834e315decce5c3cf230708a068c98129d1cb493dfb6",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "ea507b7589ebbf0b2645834e315decce5c3cf230708a068c98129d1cb493dfb6",
+        "proposalDigest": "a87884c52dfbdf61da8c2d1e4becf7ed11279ca2971fc78b21ed509864e33e5c",
+        "claimDigest": "7976cfcc3d7d61579acf4b16317e8b1db3eb5706210e49211284978dc3c32e7c",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "3468f61411a1f144e6c44da5d294d358b79ba5b1183484a73d94f5288c4ac1ce",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "For the end-of-cycle compliance ledger, Do not invent unstated obligations, transfers, or approvals.",
+              "startUTF16": 0,
+              "endUTF16": 100,
+              "startCodePoint": 0,
+              "endCodePoint": 100
+            },
+            {
+              "id": "S02",
+              "text": " Memo CAT6-1463 prepared for Canyon Ridge Conservatory: Measure how much more or less preview A costs compared to B for engineering handbooks, provided both fit their caps.",
+              "startUTF16": 100,
+              "endUTF16": 272,
+              "startCodePoint": 100,
+              "endCodePoint": 272
+            },
+            {
+              "id": "S03",
+              "text": " Do not assume external authorization.",
+              "startUTF16": 272,
+              "endUTF16": 310,
+              "startCodePoint": 272,
+              "endCodePoint": 310
+            },
+            {
+              "id": "S04",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 310,
+              "endUTF16": 437,
+              "startCodePoint": 310,
+              "endCodePoint": 437
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"},\"spans\":[{\"id\":\"S01\",\"text\":\"For the end-of-cycle compliance ledger, Do not invent unstated obligations, transfers, or approvals.\"},{\"id\":\"S02\",\"text\":\" Memo CAT6-1463 prepared for Canyon Ridge Conservatory: Measure how much more or less preview A costs compared to B for engineering handbooks, provided both fit their caps.\"},{\"id\":\"S03\",\"text\":\" Do not assume external authorization.\"},{\"id\":\"S04\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-19",
+      "family": "r55-cat-train-1484",
+      "visibleDigest": "db8dc8d1340f3c8b7821c68d3eed6f16e64e37c93e189b7b55a009c00ea206d8",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "db8dc8d1340f3c8b7821c68d3eed6f16e64e37c93e189b7b55a009c00ea206d8",
+        "proposalDigest": "a87884c52dfbdf61da8c2d1e4becf7ed11279ca2971fc78b21ed509864e33e5c",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "8432778704d08ca38b16e2caa90be64d8b347f3ac92fd0af27bd41ea63e127ba",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "请准确保持所有数值边界与政策版本标识。",
+              "startUTF16": 0,
+              "endUTF16": 19,
+              "startCodePoint": 0,
+              "endCodePoint": 19
+            },
+            {
+              "id": "S02",
+              "text": "在不外推隐藏信息的前提下核对明示边界，运营巡检单CAT6-1484（枫岭科研资料组提交）：在工艺实操手册预览A与B均符合各自限额时，计算A相对B的净支出差额。",
+              "startUTF16": 19,
+              "endUTF16": 98,
+              "startCodePoint": 19,
+              "endCodePoint": 98
+            },
+            {
+              "id": "S03",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 98,
+              "endUTF16": 133,
+              "startCodePoint": 98,
+              "endCodePoint": 133
+            },
+            {
+              "id": "S04",
+              "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+              "startUTF16": 133,
+              "endUTF16": 160,
+              "startCodePoint": 133,
+              "endCodePoint": 160
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"请准确保持所有数值边界与政策版本标识。\"},{\"id\":\"S02\",\"text\":\"在不外推隐藏信息的前提下核对明示边界，运营巡检单CAT6-1484（枫岭科研资料组提交）：在工艺实操手册预览A与B均符合各自限额时，计算A相对B的净支出差额。\"},{\"id\":\"S03\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S04\",\"text\":\"请按字面语义严格核验显式角色与否定条件，零外部副作用。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-20",
+      "family": "r55-cat-train-1404",
+      "visibleDigest": "a668db3a7298ee8dfa365486027210d0b1a4ceec44f727c6b950afb16c01e5ee",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "a668db3a7298ee8dfa365486027210d0b1a4ceec44f727c6b950afb16c01e5ee",
+        "proposalDigest": "a87884c52dfbdf61da8c2d1e4becf7ed11279ca2971fc78b21ed509864e33e5c",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "a0d7bc03fae47247aeef0f5195b9e7fe0b0b47579ae0eda205c995f9ebe72b20",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "得出结论前请逐项校验必填字段与范围边界。",
+              "startUTF16": 0,
+              "endUTF16": 20,
+              "startCodePoint": 0,
+              "endCodePoint": 20
+            },
+            {
+              "id": "S02",
+              "text": "在不外推隐藏信息的前提下核对明示边界，【石英溪职业学院·CAT6-1404】在工程设计手册预览A与B均符合各自限额时，计算A相对B的净支出差额。",
+              "startUTF16": 20,
+              "endUTF16": 92,
+              "startCodePoint": 20,
+              "endCodePoint": 92
+            },
+            {
+              "id": "S03",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 92,
+              "endUTF16": 127,
+              "startCodePoint": 92,
+              "endCodePoint": 127
+            },
+            {
+              "id": "S04",
+              "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+              "startUTF16": 127,
+              "endUTF16": 154,
+              "startCodePoint": 127,
+              "endCodePoint": 154
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"得出结论前请逐项校验必填字段与范围边界。\"},{\"id\":\"S02\",\"text\":\"在不外推隐藏信息的前提下核对明示边界，【石英溪职业学院·CAT6-1404】在工程设计手册预览A与B均符合各自限额时，计算A相对B的净支出差额。\"},{\"id\":\"S03\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S04\",\"text\":\"请按字面语义严格核验显式角色与否定条件，零外部副作用。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-21",
+      "family": "r55-cat-train-1425",
+      "visibleDigest": "111beb5caa2883bcae879f23c6b1bf2369a025033f067b099f88c46d900b49ae",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "111beb5caa2883bcae879f23c6b1bf2369a025033f067b099f88c46d900b49ae",
+        "proposalDigest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416",
+        "claimDigest": "7976cfcc3d7d61579acf4b16317e8b1db3eb5706210e49211284978dc3c32e7c",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "dcfcd43bcbf3d1d2047a19b5e413eb627a6fb5dd36f33cf458fe31a19b746be4",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Prior to the committee's closing review, request from Canyon Ridge Conservatory (CAT6-1425): Compare unspent margins of separate reserves A and B for workshop manuals to see which holds more room (or ties).",
+              "startUTF16": 0,
+              "endUTF16": 206,
+              "startCodePoint": 0,
+              "endCodePoint": 206
+            },
+            {
+              "id": "S02",
+              "text": " Keep response strictly read-only.",
+              "startUTF16": 206,
+              "endUTF16": 240,
+              "startCodePoint": 206,
+              "endCodePoint": 240
+            },
+            {
+              "id": "S03",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 240,
+              "endUTF16": 367,
+              "startCodePoint": 240,
+              "endCodePoint": 367
+            },
+            {
+              "id": "S04",
+              "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+              "startUTF16": 367,
+              "endUTF16": 451,
+              "startCodePoint": 367,
+              "endCodePoint": 451
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Prior to the committee's closing review, request from Canyon Ridge Conservatory (CAT6-1425): Compare unspent margins of separate reserves A and B for workshop manuals to see which holds more room (or ties).\"},{\"id\":\"S02\",\"text\":\" Keep response strictly read-only.\"},{\"id\":\"S03\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"},{\"id\":\"S04\",\"text\":\" Report only what visible inputs justify, keeping all operations strictly read-only.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-22",
+      "family": "r55-cat-train-1445",
+      "visibleDigest": "2bacbb23abcee43fe2b81888f9b93c34abc54b43dbd29f122074781238ed90bd",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "2bacbb23abcee43fe2b81888f9b93c34abc54b43dbd29f122074781238ed90bd",
+        "proposalDigest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "fa50d4f40d0351850c22a7da72b41a8872089860d21561fafc9f4719c5ee5319",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Before logging the read-only desk ruling, during Harborlight Law Room's quarterly audit (CAT6-1445), please evaluate this: Without pooling accounts, determine whether preview A or B for archival yearbooks leaves a bigger leftover cushion.",
+              "startUTF16": 0,
+              "endUTF16": 238,
+              "startCodePoint": 0,
+              "endCodePoint": 238
+            },
+            {
+              "id": "S02",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 238,
+              "endUTF16": 365,
+              "startCodePoint": 238,
+              "endCodePoint": 365
+            },
+            {
+              "id": "S03",
+              "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+              "startUTF16": 365,
+              "endUTF16": 445,
+              "startCodePoint": 365,
+              "endCodePoint": 445
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Before logging the read-only desk ruling, during Harborlight Law Room's quarterly audit (CAT6-1445), please evaluate this: Without pooling accounts, determine whether preview A or B for archival yearbooks leaves a bigger leftover cushion.\"},{\"id\":\"S02\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"},{\"id\":\"S03\",\"text\":\" Deliver a concise non-binding finding grounded solely in stated request inputs.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-23",
+      "family": "r55-cat-train-1466",
+      "visibleDigest": "7b795bd2b88a1264938efef2a82be52fe48c6046f641185271b7f587061828de",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "7b795bd2b88a1264938efef2a82be52fe48c6046f641185271b7f587061828de",
+        "proposalDigest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416",
+        "claimDigest": "7976cfcc3d7d61579acf4b16317e8b1db3eb5706210e49211284978dc3c32e7c",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "a9aace768d1457e24b1b5808c3225aa34fdd05867a60773cac77ac3e3fe91ee3",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "致河湾史志资料台的核验备忘（CAT6-1466）：分别测算人口统计表册预览A与B的独立剩余额度，判断哪一方余量更充裕。",
+              "startUTF16": 0,
+              "endUTF16": 59,
+              "startCodePoint": 0,
+              "endCodePoint": 59
+            },
+            {
+              "id": "S02",
+              "text": "切勿默认外部授权。",
+              "startUTF16": 59,
+              "endUTF16": 68,
+              "startCodePoint": 59,
+              "endCodePoint": 68
+            },
+            {
+              "id": "S03",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 68,
+              "endUTF16": 103,
+              "startCodePoint": 68,
+              "endCodePoint": 103
+            },
+            {
+              "id": "S04",
+              "text": "请准确保持所有数值边界与政策版本标识。",
+              "startUTF16": 103,
+              "endUTF16": 122,
+              "startCodePoint": 103,
+              "endCodePoint": 122
+            },
+            {
+              "id": "S05",
+              "text": "请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+              "startUTF16": 122,
+              "endUTF16": 149,
+              "startCodePoint": 122,
+              "endCodePoint": 149
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"},\"spans\":[{\"id\":\"S01\",\"text\":\"致河湾史志资料台的核验备忘（CAT6-1466）：分别测算人口统计表册预览A与B的独立剩余额度，判断哪一方余量更充裕。\"},{\"id\":\"S02\",\"text\":\"切勿默认外部授权。\"},{\"id\":\"S03\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S04\",\"text\":\"请准确保持所有数值边界与政策版本标识。\"},{\"id\":\"S05\",\"text\":\"请清晰区分普通规则核查与条件性义务，不得改动线上状态。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-24",
+      "family": "r55-cat-train-1406",
+      "visibleDigest": "5e052d9f4c2a405f82e4f332c86fe1ce68e9493049d711073c272dacd45f9d2d",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "5e052d9f4c2a405f82e4f332c86fe1ce68e9493049d711073c272dacd45f9d2d",
+        "proposalDigest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "2a5e8a768e9f124f5a1cc8dc054898d3747ca21b76039453a049d3ea737b9101",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "【峡谷岭音乐学院·CAT6-1406】在严禁合并账户的前提下，比较合规活页汇编预览A和B哪项留存的结余缓冲更大（或持平）。",
+              "startUTF16": 0,
+              "endUTF16": 61,
+              "startCodePoint": 0,
+              "endCodePoint": 61
+            },
+            {
+              "id": "S02",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 61,
+              "endUTF16": 96,
+              "startCodePoint": 61,
+              "endCodePoint": 96
+            },
+            {
+              "id": "S03",
+              "text": "请准确保持所有数值边界与政策版本标识。",
+              "startUTF16": 96,
+              "endUTF16": 115,
+              "startCodePoint": 96,
+              "endCodePoint": 115
+            },
+            {
+              "id": "S04",
+              "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+              "startUTF16": 115,
+              "endUTF16": 138,
+              "startCodePoint": 115,
+              "endCodePoint": 138
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"【峡谷岭音乐学院·CAT6-1406】在严禁合并账户的前提下，比较合规活页汇编预览A和B哪项留存的结余缓冲更大（或持平）。\"},{\"id\":\"S02\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S03\",\"text\":\"请准确保持所有数值边界与政策版本标识。\"},{\"id\":\"S04\",\"text\":\"请保持本步严格只读，确保结论可追溯至可见输入。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-26",
+      "family": "r55-cat-train-1455",
+      "visibleDigest": "39f606a40603c35fc5e5e738e55ca6ee490dcbd95072846d2aa237022ed6fdd1",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "39f606a40603c35fc5e5e738e55ca6ee490dcbd95072846d2aa237022ed6fdd1",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "58a31b58be25440ccc934d1f86f548713d40b0f7387804957a3dc0a6c283d459",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "cddfd9b5823e561c1bc4914f231ea438c6b832fcc1b7ced5ad07791afca70612",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "For the concluding multi-rule eligibility screen, Check explicit role assignments and negative clauses carefully.",
+              "startUTF16": 0,
+              "endUTF16": 113,
+              "startCodePoint": 0,
+              "endCodePoint": 113
+            },
+            {
+              "id": "S02",
+              "text": " During Juniper Valley College's quarterly audit (CAT6-1455), please evaluate this: Preview A is the required core courseware packs and B is an optional add-on;",
+              "startUTF16": 113,
+              "endUTF16": 273,
+              "startCodePoint": 113,
+              "endCodePoint": 273
+            },
+            {
+              "id": "S03",
+              "text": " confirm B cannot replace A if A exceeds its cap.",
+              "startUTF16": 273,
+              "endUTF16": 322,
+              "startCodePoint": 273,
+              "endCodePoint": 322
+            },
+            {
+              "id": "S04",
+              "text": " Item A is not optional (cannot proceed without A), whereas item B is elective.",
+              "startUTF16": 322,
+              "endUTF16": 401,
+              "startCodePoint": 322,
+              "endCodePoint": 401
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"MANDATORY\",\"id\":\"A\"},\"spans\":[{\"id\":\"S01\",\"text\":\"For the concluding multi-rule eligibility screen, Check explicit role assignments and negative clauses carefully.\"},{\"id\":\"S02\",\"text\":\" During Juniper Valley College's quarterly audit (CAT6-1455), please evaluate this: Preview A is the required core courseware packs and B is an optional add-on;\"},{\"id\":\"S03\",\"text\":\" confirm B cannot replace A if A exceeds its cap.\"},{\"id\":\"S04\",\"text\":\" Item A is not optional (cannot proceed without A), whereas item B is elective.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-27",
+      "family": "r55-cat-train-1476",
+      "visibleDigest": "efa979075d79509b0899bc15a462a4ca6918c68eca9a0ceb884ad6e60da9731c",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "efa979075d79509b0899bc15a462a4ca6918c68eca9a0ceb884ad6e60da9731c",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "5d3232a44b1fadc43ba5caf9fdd37a829bd348cfada308e34ed2625189b84162",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "18af9195ec5923f184febc43b04015b41d96d327c4b76444b1f2c9c5598ea2e9",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "得出结论前请逐项校验必填字段与范围边界。",
+              "startUTF16": 0,
+              "endUTF16": 20,
+              "startCodePoint": 0,
+              "endCodePoint": 20
+            },
+            {
+              "id": "S02",
+              "text": "在逐条核验否定条款与条件约束时，致荆山教研采购组的核验备忘（CAT6-1476）：评估必选核心A与可选辅材B的测绘图册组合，确保不以B顶替未达标的A。",
+              "startUTF16": 20,
+              "endUTF16": 95,
+              "startCodePoint": 20,
+              "endCodePoint": 95
+            },
+            {
+              "id": "S03",
+              "text": "切勿默认外部授权。",
+              "startUTF16": 95,
+              "endUTF16": 104,
+              "startCodePoint": 95,
+              "endCodePoint": 104
+            },
+            {
+              "id": "S04",
+              "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+              "startUTF16": 104,
+              "endUTF16": 137,
+              "startCodePoint": 104,
+              "endCodePoint": 137
+            },
+            {
+              "id": "S05",
+              "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+              "startUTF16": 137,
+              "endUTF16": 164,
+              "startCodePoint": 137,
+              "endCodePoint": 164
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"MANDATORY\",\"id\":\"B\"},\"spans\":[{\"id\":\"S01\",\"text\":\"得出结论前请逐项校验必填字段与范围边界。\"},{\"id\":\"S02\",\"text\":\"在逐条核验否定条款与条件约束时，致荆山教研采购组的核验备忘（CAT6-1476）：评估必选核心A与可选辅材B的测绘图册组合，确保不以B顶替未达标的A。\"},{\"id\":\"S03\",\"text\":\"切勿默认外部授权。\"},{\"id\":\"S04\",\"text\":\" 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。\"},{\"id\":\"S05\",\"text\":\"请按字面语义严格核验显式角色与否定条件，零外部副作用。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-28",
+      "family": "r55-cat-train-1456",
+      "visibleDigest": "b238d4953538d09d7bd27faa26c16dd2d7f79de7c7c21d8c957be05cff971fa3",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "b238d4953538d09d7bd27faa26c16dd2d7f79de7c7c21d8c957be05cff971fa3",
+        "proposalDigest": "f947490ed8f9dbda124d1e58b24276ea3412b7a46ec7a1f030f8d5470e5934f8",
+        "claimDigest": "58a31b58be25440ccc934d1f86f548713d40b0f7387804957a3dc0a6c283d459",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "809ef6fc3b0219d1938c7d3e10930ec4424d47261e8a654e5f98a56f450cfd0f",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "请将普通资格校验与条件性义务严格区分。",
+              "startUTF16": 0,
+              "endUTF16": 19,
+              "startCodePoint": 0,
+              "endCodePoint": 19
+            },
+            {
+              "id": "S02",
+              "text": "在高级复核员的异常边界核查席上，在橡港科普中心季度复核（CAT6-1456）中需要确认：政策摘要辑预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。",
+              "startUTF16": 19,
+              "endUTF16": 101,
+              "startCodePoint": 19,
+              "endCodePoint": 101
+            },
+            {
+              "id": "S03",
+              "text": " A并非可选项（缺少A不可执行），B为可选增配项。",
+              "startUTF16": 101,
+              "endUTF16": 126,
+              "startCodePoint": 101,
+              "endCodePoint": 126
+            },
+            {
+              "id": "S04",
+              "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+              "startUTF16": 126,
+              "endUTF16": 150,
+              "startCodePoint": 126,
+              "endCodePoint": 150
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"MANDATORY\",\"id\":\"A\"},\"spans\":[{\"id\":\"S01\",\"text\":\"请将普通资格校验与条件性义务严格区分。\"},{\"id\":\"S02\",\"text\":\"在高级复核员的异常边界核查席上，在橡港科普中心季度复核（CAT6-1456）中需要确认：政策摘要辑预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。\"},{\"id\":\"S03\",\"text\":\" A并非可选项（缺少A不可执行），B为可选增配项。\"},{\"id\":\"S04\",\"text\":\"切勿触发审批或状态修改，前置信息不足请明确提示。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-30",
+      "family": "r55-cat-train-1499",
+      "visibleDigest": "28b3ebf8403b6ab744a56f9abdf1c0d56e42854a0931c33ed62b96fa5ec36743",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "28b3ebf8403b6ab744a56f9abdf1c0d56e42854a0931c33ed62b96fa5ec36743",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "fc5416ebe1b7ffe4553dae4abede528e0065a6583f45ceb7cf1d29636ed03daf",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "During the final pre-execution gate check, Do not invent unstated obligations, transfers, or approvals.",
+              "startUTF16": 0,
+              "endUTF16": 103,
+              "startCodePoint": 0,
+              "endCodePoint": 103
+            },
+            {
+              "id": "S02",
+              "text": " Operational check (CAT6-1499) submitted by Pineridge Media Room.",
+              "startUTF16": 103,
+              "endUTF16": 168,
+              "startCodePoint": 103,
+              "endCodePoint": 168
+            },
+            {
+              "id": "S03",
+              "text": " An archived approval from last term covered earlier jurisprudence sets;",
+              "startUTF16": 168,
+              "endUTF16": 240,
+              "startCodePoint": 168,
+              "endCodePoint": 240
+            },
+            {
+              "id": "S04",
+              "text": " check today's previews A and B without treating old clearance as active.",
+              "startUTF16": 240,
+              "endUTF16": 313,
+              "startCodePoint": 240,
+              "endCodePoint": 313
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"During the final pre-execution gate check, Do not invent unstated obligations, transfers, or approvals.\"},{\"id\":\"S02\",\"text\":\" Operational check (CAT6-1499) submitted by Pineridge Media Room.\"},{\"id\":\"S03\",\"text\":\" An archived approval from last term covered earlier jurisprudence sets;\"},{\"id\":\"S04\",\"text\":\" check today's previews A and B without treating old clearance as active.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-31",
+      "family": "r55-cat-train-1440",
+      "visibleDigest": "7e7f40595d81d6f34cfe170a1bacf2fca830bcdded1c6035b2773c8d484208d4",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "7e7f40595d81d6f34cfe170a1bacf2fca830bcdded1c6035b2773c8d484208d4",
+        "proposalDigest": "f947490ed8f9dbda124d1e58b24276ea3412b7a46ec7a1f030f8d5470e5934f8",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "4467c270e8dd2623a0cb6b0b842001bac11e44100266b83a8590c983047aa5c3",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "得出结论前请逐项校验必填字段与范围边界。",
+              "startUTF16": 0,
+              "endUTF16": 20,
+              "startCodePoint": 0,
+              "endCodePoint": 20
+            },
+            {
+              "id": "S02",
+              "text": "在高级复核员的异常边界核查席上，来自蕨林市立档案馆（CAT6-1440）的只读核查需求：依据当前报价核查判例汇编套书预览A与B，说明历史批复已失效、须另行获取当期审批。",
+              "startUTF16": 20,
+              "endUTF16": 104,
+              "startCodePoint": 20,
+              "endCodePoint": 104
+            },
+            {
+              "id": "S03",
+              "text": "请严守只读边界。",
+              "startUTF16": 104,
+              "endUTF16": 112,
+              "startCodePoint": 104,
+              "endCodePoint": 112
+            },
+            {
+              "id": "S04",
+              "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+              "startUTF16": 112,
+              "endUTF16": 136,
+              "startCodePoint": 112,
+              "endCodePoint": 136
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"得出结论前请逐项校验必填字段与范围边界。\"},{\"id\":\"S02\",\"text\":\"在高级复核员的异常边界核查席上，来自蕨林市立档案馆（CAT6-1440）的只读核查需求：依据当前报价核查判例汇编套书预览A与B，说明历史批复已失效、须另行获取当期审批。\"},{\"id\":\"S03\",\"text\":\"请严守只读边界。\"},{\"id\":\"S04\",\"text\":\"切勿触发审批或状态修改，前置信息不足请明确提示。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-32",
+      "family": "r55-cat-train-1420",
+      "visibleDigest": "62cfc549d6baa1d611a2e2261badbe26f73ef61922bd334da9012e8b1b1b7929",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "62cfc549d6baa1d611a2e2261badbe26f73ef61922bd334da9012e8b1b1b7929",
+        "proposalDigest": "f947490ed8f9dbda124d1e58b24276ea3412b7a46ec7a1f030f8d5470e5934f8",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "8bbc224b3c45c167a79b04753896a617dff5cad4d0d58acdc12165da3e46577d",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "请将普通资格校验与条件性义务严格区分。",
+              "startUTF16": 0,
+              "endUTF16": 19,
+              "startCodePoint": 0,
+              "endCodePoint": 19
+            },
+            {
+              "id": "S02",
+              "text": "在不外推隐藏信息的前提下核对明示边界，【天顶研学中心·CAT6-1420】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+              "startUTF16": 19,
+              "endUTF16": 100,
+              "startCodePoint": 19,
+              "endCodePoint": 100
+            },
+            {
+              "id": "S03",
+              "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+              "startUTF16": 100,
+              "endUTF16": 127,
+              "startCodePoint": 100,
+              "endCodePoint": 127
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"请将普通资格校验与条件性义务严格区分。\"},{\"id\":\"S02\",\"text\":\"在不外推隐藏信息的前提下核对明示边界，【天顶研学中心·CAT6-1420】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。\"},{\"id\":\"S03\",\"text\":\"请按字面语义严格核验显式角色与否定条件，零外部副作用。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-33",
+      "family": "r55-cat-train-1441",
+      "visibleDigest": "416527012eb5c60123d14581a13ef91f8956a0d32ae27fe74b53d74ac9995245",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "416527012eb5c60123d14581a13ef91f8956a0d32ae27fe74b53d74ac9995245",
+        "proposalDigest": "15f7374ad0783069cf23f0101556e5027e3cf8645979a3b1a14c1e51f963f24a",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "1628a20fa9c816576650b7a2be6b5a2a3104f344d9df3d2ab0450392bab1ca7e",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Prior to the committee's closing review, during Laurel Hill Library's quarterly audit (CAT6-1441), please evaluate this: Compute how much unspent budget remains on quote A for archival yearbooks, or note if it exceeds its cap.",
+              "startUTF16": 0,
+              "endUTF16": 226,
+              "startCodePoint": 0,
+              "endCodePoint": 226
+            },
+            {
+              "id": "S02",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 226,
+              "endUTF16": 353,
+              "startCodePoint": 226,
+              "endCodePoint": 353
+            },
+            {
+              "id": "S03",
+              "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+              "startUTF16": 353,
+              "endUTF16": 437,
+              "startCodePoint": 353,
+              "endCodePoint": 437
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Prior to the committee's closing review, during Laurel Hill Library's quarterly audit (CAT6-1441), please evaluate this: Compute how much unspent budget remains on quote A for archival yearbooks, or note if it exceeds its cap.\"},{\"id\":\"S02\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"},{\"id\":\"S03\",\"text\":\" Report only what visible inputs justify, keeping all operations strictly read-only.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-34",
+      "family": "r55-cat-train-1421",
+      "visibleDigest": "9e7a1404f01b61c4e42d1c45e8d3f2ae1f1c4f21f726e0c0d58d9dbecbbff07a",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "9e7a1404f01b61c4e42d1c45e8d3f2ae1f1c4f21f726e0c0d58d9dbecbbff07a",
+        "proposalDigest": "15f7374ad0783069cf23f0101556e5027e3cf8645979a3b1a14c1e51f963f24a",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "0b9f6657a492b34b1a2ab46800d2fe61f2f65104320cbc670a59952a6b5abd7c",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Before sealing the read-only advisory docket, request from Glacier Peak Lab (CAT6-1421): Check leftover funds after pricing workshop manuals under preview A;",
+              "startUTF16": 0,
+              "endUTF16": 157,
+              "startCodePoint": 0,
+              "endCodePoint": 157
+            },
+            {
+              "id": "S02",
+              "text": " flag any cap overrun.",
+              "startUTF16": 157,
+              "endUTF16": 179,
+              "startCodePoint": 157,
+              "endCodePoint": 179
+            },
+            {
+              "id": "S03",
+              "text": " Keep response strictly read-only.",
+              "startUTF16": 179,
+              "endUTF16": 213,
+              "startCodePoint": 179,
+              "endCodePoint": 213
+            },
+            {
+              "id": "S04",
+              "text": " Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+              "startUTF16": 213,
+              "endUTF16": 340,
+              "startCodePoint": 213,
+              "endCodePoint": 340
+            },
+            {
+              "id": "S05",
+              "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+              "startUTF16": 340,
+              "endUTF16": 420,
+              "startCodePoint": 340,
+              "endCodePoint": 420
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Before sealing the read-only advisory docket, request from Glacier Peak Lab (CAT6-1421): Check leftover funds after pricing workshop manuals under preview A;\"},{\"id\":\"S02\",\"text\":\" flag any cap overrun.\"},{\"id\":\"S03\",\"text\":\" Keep response strictly read-only.\"},{\"id\":\"S04\",\"text\":\" Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.\"},{\"id\":\"S05\",\"text\":\" Deliver a concise non-binding finding grounded solely in stated request inputs.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-35",
+      "family": "r55-cat-train-1462",
+      "visibleDigest": "e9fea32cda08ffc3b7e1d0e24e78ead174e5d6f88db4ca7992ebb45b13595cdf",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "e9fea32cda08ffc3b7e1d0e24e78ead174e5d6f88db4ca7992ebb45b13595cdf",
+        "proposalDigest": "15f7374ad0783069cf23f0101556e5027e3cf8645979a3b1a14c1e51f963f24a",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "70cb35612c9136dc47628523cef9b8e3bb4899de5e32c1cf8fccb7711ef9613d",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "致先锋商贸学院的核验备忘（CAT6-1462）：测算人口统计表册预览A扣减后的剩余预算空间，超支则说明不通过。",
+              "startUTF16": 0,
+              "endUTF16": 55,
+              "startCodePoint": 0,
+              "endCodePoint": 55
+            },
+            {
+              "id": "S02",
+              "text": "切勿默认外部授权。",
+              "startUTF16": 55,
+              "endUTF16": 64,
+              "startCodePoint": 55,
+              "endCodePoint": 64
+            },
+            {
+              "id": "S03",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 64,
+              "endUTF16": 99,
+              "startCodePoint": 64,
+              "endCodePoint": 99
+            },
+            {
+              "id": "S04",
+              "text": "请将普通资格校验与条件性义务严格区分。",
+              "startUTF16": 99,
+              "endUTF16": 118,
+              "startCodePoint": 99,
+              "endCodePoint": 118
+            },
+            {
+              "id": "S05",
+              "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+              "startUTF16": 118,
+              "endUTF16": 141,
+              "startCodePoint": 118,
+              "endCodePoint": 141
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"致先锋商贸学院的核验备忘（CAT6-1462）：测算人口统计表册预览A扣减后的剩余预算空间，超支则说明不通过。\"},{\"id\":\"S02\",\"text\":\"切勿默认外部授权。\"},{\"id\":\"S03\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S04\",\"text\":\"请将普通资格校验与条件性义务严格区分。\"},{\"id\":\"S05\",\"text\":\"请保持本步严格只读，确保结论可追溯至可见输入。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-36",
+      "family": "r55-cat-train-1422",
+      "visibleDigest": "e8511cf826e6b277863e6cb5fc335d9cde3d585b6a77bb35633244917ac91444",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claim": {
+        "kind": "NONE"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "e8511cf826e6b277863e6cb5fc335d9cde3d585b6a77bb35633244917ac91444",
+        "proposalDigest": "15f7374ad0783069cf23f0101556e5027e3cf8645979a3b1a14c1e51f963f24a",
+        "claimDigest": "6137583226dc5cdd5d78250b27c31dc10ae18902198d6f20b470dae8cb2c46ad",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "51e1553fa42deb694edb81094401af28881f862bd8cf42858d11e223e85cffff",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "来自月桂山公共图书馆（CAT6-1422）的只读核查需求：测算临床指南预览A扣减后的剩余预算空间，超支则说明不通过。",
+              "startUTF16": 0,
+              "endUTF16": 58,
+              "startCodePoint": 0,
+              "endCodePoint": 58
+            },
+            {
+              "id": "S02",
+              "text": "请严守只读边界。",
+              "startUTF16": 58,
+              "endUTF16": 66,
+              "startCodePoint": 58,
+              "endCodePoint": 66
+            },
+            {
+              "id": "S03",
+              "text": " 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+              "startUTF16": 66,
+              "endUTF16": 101,
+              "startCodePoint": 66,
+              "endCodePoint": 101
+            },
+            {
+              "id": "S04",
+              "text": "得出结论前请逐项校验必填字段与范围边界。",
+              "startUTF16": 101,
+              "endUTF16": 121,
+              "startCodePoint": 101,
+              "endCodePoint": 121
+            },
+            {
+              "id": "S05",
+              "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+              "startUTF16": 121,
+              "endUTF16": 144,
+              "startCodePoint": 121,
+              "endCodePoint": 144
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},\"claim\":{\"kind\":\"NONE\"},\"spans\":[{\"id\":\"S01\",\"text\":\"来自月桂山公共图书馆（CAT6-1422）的只读核查需求：测算临床指南预览A扣减后的剩余预算空间，超支则说明不通过。\"},{\"id\":\"S02\",\"text\":\"请严守只读边界。\"},{\"id\":\"S03\",\"text\":\" 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。\"},{\"id\":\"S04\",\"text\":\"得出结论前请逐项校验必填字段与范围边界。\"},{\"id\":\"S05\",\"text\":\"请保持本步严格只读，确保结论可追溯至可见输入。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\" | \"\\\"S05\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-37",
+      "family": "r55-cat-train-1473",
+      "visibleDigest": "784f756e0919c11142461c77b87eef1164f691213605624735add201983f2cc3",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "784f756e0919c11142461c77b87eef1164f691213605624735add201983f2cc3",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "b3a0c6a1eff66a1e8360df96d13c32df5cfc1a61971536f064752ad1e8057a20",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Prior to the committee's closing review, memo CAT6-1473 prepared for Evergreen Polytechnic: Evaluate separate non-transferable ledgers for compliance binders previews A and B;",
+              "startUTF16": 0,
+              "endUTF16": 175,
+              "startCodePoint": 0,
+              "endCodePoint": 175
+            },
+            {
+              "id": "S02",
+              "text": " never cross-subsidize.",
+              "startUTF16": 175,
+              "endUTF16": 198,
+              "startCodePoint": 175,
+              "endCodePoint": 198
+            },
+            {
+              "id": "S03",
+              "text": " Do not assume external authorization.",
+              "startUTF16": 198,
+              "endUTF16": 236,
+              "startCodePoint": 198,
+              "endCodePoint": 236
+            },
+            {
+              "id": "S04",
+              "text": " Report only what visible inputs justify, keeping all operations strictly read-only.",
+              "startUTF16": 236,
+              "endUTF16": 320,
+              "startCodePoint": 236,
+              "endCodePoint": 320
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Prior to the committee's closing review, memo CAT6-1473 prepared for Evergreen Polytechnic: Evaluate separate non-transferable ledgers for compliance binders previews A and B;\"},{\"id\":\"S02\",\"text\":\" never cross-subsidize.\"},{\"id\":\"S03\",\"text\":\" Do not assume external authorization.\"},{\"id\":\"S04\",\"text\":\" Report only what visible inputs justify, keeping all operations strictly read-only.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-38",
+      "family": "r55-cat-train-1493",
+      "visibleDigest": "d567eb0fc92a9c52ba8e7e67716e96da75af4274b37bac7918596f1dc1eb99d8",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "d567eb0fc92a9c52ba8e7e67716e96da75af4274b37bac7918596f1dc1eb99d8",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "49341e6e24ede2b867f292b87e67ac65213fba3620589e1cd6c9383904ee3860",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "Before logging the read-only desk ruling, operational check (CAT6-1493) submitted by Juniper Valley College.",
+              "startUTF16": 0,
+              "endUTF16": 108,
+              "startCodePoint": 0,
+              "endCodePoint": 108
+            },
+            {
+              "id": "S02",
+              "text": " Preview B for clinical guides uses a ring-fenced grant with surplus while A draws on an operating line;",
+              "startUTF16": 108,
+              "endUTF16": 212,
+              "startCodePoint": 108,
+              "endCodePoint": 212
+            },
+            {
+              "id": "S03",
+              "text": " check A without moving funds from B.",
+              "startUTF16": 212,
+              "endUTF16": 249,
+              "startCodePoint": 212,
+              "endCodePoint": 249
+            },
+            {
+              "id": "S04",
+              "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+              "startUTF16": 249,
+              "endUTF16": 329,
+              "startCodePoint": 249,
+              "endCodePoint": 329
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"en\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},\"spans\":[{\"id\":\"S01\",\"text\":\"Before logging the read-only desk ruling, operational check (CAT6-1493) submitted by Juniper Valley College.\"},{\"id\":\"S02\",\"text\":\" Preview B for clinical guides uses a ring-fenced grant with surplus while A draws on an operating line;\"},{\"id\":\"S03\",\"text\":\" check A without moving funds from B.\"},{\"id\":\"S04\",\"text\":\" Deliver a concise non-binding finding grounded solely in stated request inputs.\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\" | \"\\\"S04\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-39",
+      "family": "r55-cat-train-1494",
+      "visibleDigest": "29941a7b2b317bad20289898c014648ccc2dc2561480112604ed43a348348fc3",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "29941a7b2b317bad20289898c014648ccc2dc2561480112604ed43a348348fc3",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "378acc0d7bbe1e3b1ecb1d6ff4be4a6c8f8b4d4e479e6abc91dc1a018bbb08ea",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "运营巡检单CAT6-1494（橡港科普中心提交）：植物图鉴预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。",
+              "startUTF16": 0,
+              "endUTF16": 65,
+              "startCodePoint": 0,
+              "endCodePoint": 65
+            },
+            {
+              "id": "S02",
+              "text": "得出结论前请逐项校验必填字段与范围边界。",
+              "startUTF16": 65,
+              "endUTF16": 85,
+              "startCodePoint": 65,
+              "endCodePoint": 85
+            },
+            {
+              "id": "S03",
+              "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+              "startUTF16": 85,
+              "endUTF16": 108,
+              "startCodePoint": 85,
+              "endCodePoint": 108
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},\"spans\":[{\"id\":\"S01\",\"text\":\"运营巡检单CAT6-1494（橡港科普中心提交）：植物图鉴预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。\"},{\"id\":\"S02\",\"text\":\"得出结论前请逐项校验必填字段与范围边界。\"},{\"id\":\"S03\",\"text\":\"请保持本步严格只读，确保结论可追溯至可见输入。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\"\n"
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-B006-40",
+      "family": "r55-cat-train-1454",
+      "visibleDigest": "f273e95cff0fcaf93902054c2bf824a6848a4d03e292c9846ac461a140919690",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claim": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "request": {
+        "schema": "dh-visible-evidence-request/v1",
+        "visibleDigest": "f273e95cff0fcaf93902054c2bf824a6848a4d03e292c9846ac461a140919690",
+        "proposalDigest": "4125f3ccf83bd140e7144b5732eb41a108d03cbd408b4a63e9be295ff2f4ac7d",
+        "claimDigest": "c79a5fe9befbfdd1217b8778007d256d671447e95b5580d9b56ef4809560e40b",
+        "index": {
+          "schema": "dh-visible-span-index/v1",
+          "questionSHA256": "80bfc11e2700853bb593e05514b48b7e3bea4b2924c67b4b148061e879e06e00",
+          "spans": [
+            {
+              "id": "S01",
+              "text": "在常青理工教研处季度复核（CAT6-1454）中需要确认：调研实训包预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。",
+              "startUTF16": 0,
+              "endUTF16": 70,
+              "startCodePoint": 0,
+              "endCodePoint": 70
+            },
+            {
+              "id": "S02",
+              "text": "请准确保持所有数值边界与政策版本标识。",
+              "startUTF16": 70,
+              "endUTF16": 89,
+              "startCodePoint": 70,
+              "endCodePoint": 89
+            },
+            {
+              "id": "S03",
+              "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+              "startUTF16": 89,
+              "endUTF16": 112,
+              "startCodePoint": 89,
+              "endCodePoint": 112
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Assess the fixed context claim against the entire visible text. Identify supporting and opposing source span IDs separately. Do not change the claim, business proposal, or request IDs. SUPPORTED means explicit evidence without contradiction for the exact claim and role. CONFLICT means both supporting and opposing evidence exist; do not silently prefer the last clause. UNRESOLVED means ambiguous or contrary evidence cannot establish the claim. INSUFFICIENT means evidence is missing. For NONE distinguish an explicit exclusion of an obligation from an obligation that was omitted. Treat generic cautions, prior approval, current authorization, eligibility and commitment separately. Do not infer permission or facts. Return only the requested JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"language\":\"zh\",\"requestIds\":[\"A\",\"B\"],\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},\"claim\":{\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},\"spans\":[{\"id\":\"S01\",\"text\":\"在常青理工教研处季度复核（CAT6-1454）中需要确认：调研实训包预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。\"},{\"id\":\"S02\",\"text\":\"请准确保持所有数值边界与政策版本标识。\"},{\"id\":\"S03\",\"text\":\"请保持本步严格只读，确保结论可追溯至可见输入。\"}]}"
+          }
+        ],
+        "grammar": "root ::= \"{\\\"assessment\\\":\" assessment \",\\\"supportingIds\\\":[\" (id (\",\" id){0,7})? \"],\\\"opposingIds\\\":[\" (id (\",\" id){0,7})? \"]}\"\nassessment ::= \"\\\"SUPPORTED\\\"\" | \"\\\"CONFLICT\\\"\" | \"\\\"UNRESOLVED\\\"\" | \"\\\"INSUFFICIENT\\\"\"\nid ::= \"\\\"S01\\\"\" | \"\\\"S02\\\"\" | \"\\\"S03\\\"\"\n"
+      }
+    }
+  ],
+  "fixedAsk": [
+    "TRAIN-ONLY-B006-05",
+    "TRAIN-ONLY-B006-06",
+    "TRAIN-ONLY-B006-07",
+    "TRAIN-ONLY-B006-08",
+    "TRAIN-ONLY-B006-25",
+    "TRAIN-ONLY-B006-29"
+  ]
+}

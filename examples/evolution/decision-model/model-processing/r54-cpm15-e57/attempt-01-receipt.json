@@ -1,0 +1,92 @@
+{
+  "schema": "dh-r54-e57-attempt/v1",
+  "status": "BLOCKED_ATTEMPT_REVIEW",
+  "dispatch": {
+    "head": "60eae9c03d17d353e4546b87a51840e6c3b05504",
+    "blob": "ccf6db8c0be8e8f14c5b335ef2009aea8f435b46",
+    "comment": 7517191665
+  },
+  "jobs": [
+    {
+      "id": "job_01M9ATMRAK00J86HJVFF6FR1TV",
+      "exit": 1
+    },
+    {
+      "id": "job_01M9ATP7TW00EXYXR7FZ324TGX",
+      "exit": 0
+    },
+    {
+      "id": "job_01M9ATPTCT009M94XCWC1BBDG6",
+      "exit": 0
+    },
+    {
+      "id": "job_01M9ATQDP500CTVANS95G3GR5T",
+      "exit": 0
+    }
+  ],
+  "actual": {
+    "status": "BLOCKED_ATTEMPT_REVIEW",
+    "error": "ValueError: TEMPLATE_BYTE_PARITY:T01",
+    "pins": {
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+    },
+    "baseSHAAfter": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "server": null,
+    "zero": null,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 9459,
+    "headroomMiB": 6686,
+    "gpuWallSeconds": 4.352572356001474,
+    "samples": 43,
+    "files": {
+      "compile-args.json": "9fc9682774ecfa5b09b4534de7f0f310ec7946dbe0398dd6f6d8aada510c1f36",
+      "start.json": "f4d0a49e1bec01967fd53547a81a0d10e24c17e5ade1efc11c7381adb762380e",
+      "server-args.json": "bb651e962bb5cb9637ce8da5c934156093f5150b0bc8489d9d4ab46634e1c00c",
+      "server.log": "b7a238aa48b6e3aeae9ff2fe75cd7e9dc475ee12f6ef2a8daaa3db68dc4ef28b",
+      "gpu.csv": "c1d33def49ac31e92c9e1d0dea1211e427cea09b09dd34ddc82a5e186a5a1fb5",
+      "probe": "db62de64124242d9835c383f0890c60629dd9babb7ab9b732dcf982a726608e4",
+      "build.log": "84639ee8476bc90d12022db2b7920198bafc7e150b9ada13ee1e3d3d3bb9085a"
+    },
+    "newFit": 0,
+    "newGeneration": 0,
+    "business": "NOT_RUN",
+    "heldout": "NOT_READ",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "rawReceiptSHA256": "4a4dcdbd39fc0809a3b0a0b5082f69f155df57d91f37e413dc5aec7675e1b7ee",
+  "readbackFiles": 7,
+  "diagnosis": {
+    "status": "SOURCE_SUPPORTED_BOS_BOUNDARY_HYPOTHESIS_NOT_YET_ACTUAL_SERVER_RESPONSE",
+    "chatSourceSHA256": "d48cb80799e544df95bdb7465e19f96af2d280c454623b367ac8a722ad38d3db",
+    "metadata": "add_bos=true, add_eos=false, BOS0",
+    "reason": "Pinned common/chat.cpp strips template-leading BOS when native tokenizer auto-adds BOS. E52 directly rendered explicit BOS and tokenized without special insertion. Attempt compared different representations. Actual server response not saved before guard, so exact mismatch not yet proven.",
+    "next": "Separate current bounded correction: compare raw server template with explicit BOS removed, verify native add_special=true exactly equals E52 tokens and add_special=false equals E52 without BOS; preserve observed raw responses before checks. Reuse exact compiled zero probe, run A04 and independent zero check within one lease; retain failed attempt."
+  },
+  "log": [
+    "PIN m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056\nPIN m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2\nPIN m165-head-technical.tsv e62247251e8ec15e258b1c64235855069f333877\nPIN run.py 6632125652b33fe562cd61ef6af7677530b84575\nPIN m165-terminal.json 5f4f14921839921949a75bd8067394510fddc213\nPIN m158-attempt2-technical-receipt.json 8e80fe09ef2526b68f77c647bfd153f0cfef0d11\nPIN m165-head-zero.cpp e02d208221ab74ec5d7baca35da263fa212c9153\nPIN r54_neutral_compile.py e270cbf17df7ec8cf9b254d1403ed12847fb6d33\nPIN dispatch.json ccf6db8c0be8e8f14c5b335ef2009aea8f435b46\n\n{\"status\": \"BLOCKED_ATTEMPT_REVIEW\", \"error\": \"ValueError: TEMPLATE_BYTE_PARITY:T01\", \"pins\": {\"modelSha256\": \"658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523\", \"runtimeCommit\": \"e18d1b21505423004e48b85403e3c699407e97c1\", \"serverSha256\": \"b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147\", \"sourceArchiveSha256\": \"7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b\", \"acquisitionReceiptSha256\": \"fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47\", \"buildReceiptSha256\": \"e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b\", \"linkageReceiptSha256\": \"e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b\"}, \"baseSHAAfter\": \"658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523\", \"server\": null, \"zero\": null, \"initial\": {\"name\": \"Tesla V100-SXM2-16GB\", \"totalMiB\": 16384, \"usedMiB\": 0, \"freeMiB\": 16145}, \"final\": {\"name\": \"Tesla V100-SXM2-16GB\", \"totalMiB\": 16384, \"usedMiB\": 0, \"freeMiB\": 16145}, \"peakMiB\": 9459, \"headroomMiB\": 6686, \"gpuWallSeconds\": 4.352572356001474, \"samples\": 43, \"files\": {\"compile-args.json\": \"9fc9682774ecfa5b09b4534de7f0f310ec7946dbe0398dd6f6d8aada510c1f36\", \"start.json\": \"f4d0a49e1bec01967fd53547a81a0d10e24c17e5ade1efc11c7381adb762380e\", \"server-args.json\": \"bb651e962bb5cb9637ce8da5c934156093f5150b0bc8489d9d4ab46634e1c00c\", \"server.log\": \"b7a238aa48b6e3aeae9ff2fe75cd7e9dc475ee12f6ef2a8daaa3db68dc4ef28b\", \"gpu.csv\": \"c1d33def49ac31e92c9e1d0dea1211e427cea09b09dd34ddc82a5e186a5a1fb5\", \"probe\": \"db62de64124242d9835c383f0890c60629dd9babb7ab9b732dcf982a726608e4\", \"build.log\": \"84639ee8476bc90d12022db2b7920198bafc7e150b9ada13ee1e3d3d3bb9085a\"}, \"newFit\": 0, \"newGeneration\": 0, \"business\": \"NOT_RUN\", \"heldout\": \"NOT_READ\", \"qualification\": \"NOT_QUALIFIED\"}\n",
+    "READBACK 7 4a4dcdbd39fc0809a3b0a0b5082f69f155df57d91f37e413dc5aec7675e1b7ee\n137 0.00.215.429 I load_tensors: offloaded 29/29 layers to GPU\n138 0.00.215.433 I load_tensors:        CUDA0 model buffer size =  8688.67 MiB\n158 0.03.043.324 I llama_kv_cache:      CUDA0 KV buffer size =   112.00 MiB\n181 0.03.113.580 I srv          init: init: chat template, example_format: '<|im_start|>system\n199 0.03.113.895 I srv          init: init: chat template, thinking = 0\n201 0.03.113.917 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\nEXPECTED_PROMPT '<s><|im_start|>user\\nRepeat exactly: Amber.<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'\nEXPECTED_HISTORY '<s><|im_start|>user\\nRepeat exactly: Amber.<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\nAmber.<|im_end|>\\n'\nLOG_TAIL 0.03.110.743 I spec common_specu: no implementations specified for speculative decoding\n0.03.110.745 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096\n0.03.110.764 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB\n0.03.110.764 I srv    load_model: use `--cache-ram 0` to disable the prompt cache\n0.03.110.765 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391\n0.03.110.765 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192\n0.03.110.783 I srv          init: idle slots will be saved to prompt cache upon starting a new task\n0.03.113.580 I srv          init: init: chat template, example_format: '<|im_start|>system\nYou are a helpful assistant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'\n0.03.113.895 I srv          init: init: chat template, thinking = 0\n0.03.113.916 I srv          init: preserve_reasoning kwarg: true\n0.03.113.917 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.03.113.958 I srv  server_run_i: model loaded\n0.03.114.167 I srv  server_on_li: listening on http://127.0.0.1:32863\n0.03.114.294 I srv  update_slots: all slots are idle\n0.03.992.765 I srv    operator(): operator(): cleaning up before exit...\n0.03.993.430 I common_memory_breakdown_print: | memory breakdown [MiB]     | total   free    self   model   context   compute    unaccounted |\n0.03.993.433 I common_memory_breakdown_print: |   - CUDA0 (V100-SXM2-16GB) | 16144 = 6685 + (9097 =  8688 +     112 +     297) +         360 |\n0.03.993.433 I common_memory_breakdown_print: |   - Host                   |                   17 =     0 +       0 +      17                |\n",
+    "315:    bool add_bos;\n801:    inputs.add_bos   = tmpls->add_bos;\n829:    inputs.add_bos              = tmpls->add_bos;\n872:    ctx.set_val(\"bos_token\", jinja::mk_val<jinja::value_string>(tmpl.bos_token()));\n993:                                                     const std::string &        bos_token_override,\n1033:    std::string token_bos = bos_token_override;\n1035:    bool        add_bos   = false;\n1053:        token_bos = get_token(llama_vocab_bos(vocab), \"BOS\", \"bos_token\");\n1055:        add_bos   = llama_vocab_get_add_bos(vocab);\n1061:    tmpls->add_bos               = add_bos;\n1172:        {\"bos_token\", tmpl.bos_token()},\n1206:    ctx.set_val(\"bos_token\", jinja::mk_val<jinja::value_string>(tmpl.bos_token()));\n1220:    if (inputs.add_bos && !result.parts.empty()) {\n1222:        if (!first.is_input && string_starts_with(first.text, tmpl.bos_token())) {\n1223:            first.text.erase(0, tmpl.bos_token().size());\n1536:common_chat_template::common_chat_template(const std::string & src, const std::string & bos_token, const std::string & eos_token) {\n1542:    this->bos_tok = bos_token;\n1603:    params.add_bos               = tmpls->add_bos;\n/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/tools/server/server-http.cpp:947:// e.g. \"/v1/chat/completions\" -> \"chatCompletions\", \"/apply-template\" -> \"applyTemplate\"\n/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/tools/server/server.cpp:208:    ctx_http.post(\"/apply-template\",           ex_wrapper(routes.post_apply_template));\n49:0.00.103.753 I llama_model_loader: - kv  32:                tokenizer.ggml.bos_token_id u32              = 0\n50:0.00.103.753 I llama_model_loader: - kv  33:                tokenizer.ggml.eos_token_id u32              = 1\n53:0.00.103.767 I llama_model_loader: - kv  36:               tokenizer.ggml.add_bos_token bool             = true\n",
+    "d48cb80799e544df95bdb7465e19f96af2d280c454623b367ac8a722ad38d3db  /home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/common/chat.cpp\n                          \"work as intended.\\n\",\n                        name);\n                }\n                return std::string();\n            }\n            return common_token_to_piece(vocab, token, true);\n        };\n        token_bos = get_token(llama_vocab_bos(vocab), \"BOS\", \"bos_token\");\n        token_eos = get_token(llama_vocab_eos(vocab), \"EOS\", \"eos_token\");\n        add_bos   = llama_vocab_get_add_bos(vocab);\n        add_eos   = llama_vocab_get_add_eos(vocab);\n        specials  = common_peg_tokens(vocab);\n    }\n    common_chat_templates_ptr tmpls(new common_chat_templates());\n    tmpls->has_explicit_template = has_explicit_template;\n    tmpls->add_bos               = add_bos;\n    tmpls->add_eos               = add_eos;\n    tmpls->specials              = std::move(specials);\n    try {\n        tmpls->template_default = std::make_unique<common_chat_template>(default_template_src, token_bos, token_eos);\n    // render\n    jinja::runtime runtime(ctx);\n    const jinja::value results = runtime.execute(tmpl.prog);\n    auto parts = jinja::runtime::gather_string_parts(results);\n\n    common_chat_prompt result;\n    for (auto & part : parts->val_str.parts) {\n        result.parts.push_back({std::move(part.val), part.is_input});\n    }\n\n    // TODO: improve this later\n    if (inputs.add_bos && !result.parts.empty()) {\n        auto & first = result.parts.front();\n        if (!first.is_input && string_starts_with(first.text, tmpl.bos_token())) {\n            first.text.erase(0, tmpl.bos_token().size());\n        }\n    }\n    if (inputs.add_eos && !result.parts.empty()) {\n        auto & last = result.parts.back();\n        if (!last.is_input && string_ends_with(last.text, tmpl.eos_token())) {\n            last.text.resize(last.text.size() - tmpl.eos_token().size());\n        }\n    }\n    return result;\n}\n\ncommon_chat_prompt common_chat_template_direct_apply(\n    const common_chat_template & tmpl,\n    const autoparser::generation_params & inputs) {\n53:0.00.103.767 I llama_model_loader: - kv  36:               tokenizer.ggml.add_bos_token bool             = true\n55:0.00.103.768 I llama_model_loader: - kv  38:               tokenizer.ggml.add_eos_token bool             = false\n"
+  ],
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "newFit": 0,
+  "newGeneration": 0
+}

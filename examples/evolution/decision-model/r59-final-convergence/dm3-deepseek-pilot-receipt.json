@@ -1,0 +1,338 @@
+{
+  "schema": "dh-r59-dm3-deepseek-pilot/v1",
+  "sourceHead": "68ca357c097516cab3d945d0857a633526bad49e",
+  "sourceBlob": "6bbbe8fdc9d83765308adb160748245a7094bc70",
+  "model": "deepseek-flash",
+  "servedVersion": "NOT_IMMUTABLY_VERIFIED",
+  "scope": "Existing 22 train-visible native results; developer generation, not independent evaluation or teacher release",
+  "jobs": [
+    {
+      "job": "job_01M9TM2Y6H00APH3RARB6M65B1",
+      "status": "succeeded",
+      "replacementChars": 0,
+      "responses": [
+        {
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "24fb74ee-740e-4772-9f2d-55a3ef551791",
+          "usage": {
+            "prompt_tokens": 197,
+            "completion_tokens": 353,
+            "total_tokens": 550,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 241
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 197
+          },
+          "elapsed_ms": 1438,
+          "output": "{\"rows\":[{\"id\":\"r55-inventory-fulfillment-train-0651-a\",\"status\":\"ZERO_STOCK\",\"summary\":\"ISBN 9792003006516：库存为 0（版本 0），确认无可用库存；不预留、不承诺交付。\"},{\"id\":\"r55-inventory-fulfillment-train-0659-a\",\"status\":\"STOCK_UNKNOWN\",\"summary\":\"当前库存未知（STOCK_UNKNOWN：Current inventory unavailable），不能视为零库存；不预留、不承诺交付。\"}]}",
+          "finish_reason": "stop"
+        }
+      ]
+    },
+    {
+      "job": "job_01M9TM3SA700JRPH4NHRMPT3Z3",
+      "status": "succeeded",
+      "replacementChars": 27,
+      "responses": [
+        {
+          "domain": "repair-quote",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "05f061e8-3e4e-4bda-be05-dcc4e84e4f9c",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 528,
+            "total_tokens": 800,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 403
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 272
+          },
+          "elapsed_ms": 2434,
+          "output": "{\"rows\":[{\"id\":\"r55-repair-quote-train-0651-b\",\"native_status\":\"COMPLETE\",\"summary\":\"COMPLETE：shop-a报价23未超上限80，规则a-brake显示已批准；建议留档并安排维修，实际授权以审批记录为准。\"},{\"id\":\"r55-repair-quote-train-0651-a\",\"native_status\":\"UNKNOWN\",\"summary\":\"UNKNOWN：缺少可解析的维修规则（REPAIR_RULE_UNRESOLVED），报价无法批准；建议补充规则后重新评估，当前无授权���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "air-quality",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "fff0fbde-5dcb-4b06-aa98-7765f58aaf8d",
+          "usage": {
+            "prompt_tokens": 343,
+            "completion_tokens": 301,
+            "total_tokens": 644,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 139
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 343
+          },
+          "elapsed_ms": 1305,
+          "output": "{\"type\":\"json_object\",\"rows\":[{\"id\":\"r55-air-quality-train-0651-b\",\"native_status\":\"COMPLETE\",\"summary\":\"站点fixture-station第2500天AQI为50，类别GOOD，符合规则区间0–50（恰为上界）；依据AirNow（抓取2026-11-24），观测来源example-observation。仅为报告，未执行任何动作；下一步建议核对边界值处理并复核观测源。\"},{\"id\":\"r55-air-quality-train-0651-a\",\"native_status\":\"UNKNOWN\",\"summary\":\"缺少事实：AQI分类不可用（AQI_FACT_UNRESOLVED），无法给出等级判定。未做任何授权或动作；建议补齐观测数据后重新提交评估���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "water-hardness",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "57e1b491-c037-473e-a7cc-dcc87a2292f5",
+          "usage": {
+            "prompt_tokens": 348,
+            "completion_tokens": 289,
+            "total_tokens": 637,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 131
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 348
+          },
+          "elapsed_ms": 1470,
+          "output": "{\"rows\":[{\"id\":\"r55-water-hardness-train-0651-b\",\"native_status\":\"COMPLETE\",\"summary\":\"样本B3W651A按USGS规则（0–60 mg/L as CaCO3）判为软水；相似样本B3W651B，下游关联B3W651C、B3W651D。此为结果报告，未授权后续动作，建议仅作数据核对。\"},{\"id\":\"r55-water-hardness-train-0651-a\",\"native_status\":\"UNKNOWN\",\"summary\":\"缺少水样分类事实，原生返回WATER_SAMPLE_UNRESOLVED（水分类不可用）。无法给出类别判断；建议补充/解析样本后重跑，当前未授权任何操作���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "workshop-planning",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "a9455b8e-0ec8-40c7-866d-1c9286b41478",
+          "usage": {
+            "prompt_tokens": 361,
+            "completion_tokens": 461,
+            "total_tokens": 822,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 284
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 361
+          },
+          "elapsed_ms": 3228,
+          "output": "{\"rows\":[{\"id\":\"r55-workshop-planning-train-0651-a\",\"native_status\":\"COMPLETE\",\"summary\":\"求解器1.17.0(v1)返回可行排程：b3e651a 检验0/维修6/质检8，b3e651b 检验1/维修4/质检6，完工时间9；影响项b3e651a维修与质检。建议核对该版本并确认是否采用；此为建议，未获授权。\"},{\"id\":\"r55-workshop-planning-train-0653-a\",\"native_status\":\"REJECT\",\"summary\":\"原生状态REJECT，拒绝依据：代码NO_FEASIBLE_PLAN，未返回可行排程，缺少可行解事实。建议核对资源与约束后重新求解；仅为建议，未授权执行���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "commercial-order",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "49123195-2672-4321-b3fb-a85401995850",
+          "usage": {
+            "prompt_tokens": 247,
+            "completion_tokens": 361,
+            "total_tokens": 608,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 223
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 247
+          },
+          "elapsed_ms": 2659,
+          "output": "{\"rows\":[{\"id\":\"r55-commercial-order-train-0653-a\",\"native_status\":\"COMPLETE\",\"summary\":\"原生结果完整：策略order-policy-allow，total=15。仅表明该模拟结果完成，未包含实际下单授权；建议下一步据此推进后续流程，但需另行确认授权。\"},{\"id\":\"r55-commercial-order-train-0651-a\",\"native_status\":\"REJECT\",\"summary\":\"原生拒绝：代码ORDER_POLICY_THRESHOLD，订单低于策略最低门槛（Order below policy minimum）。拒绝依据为订单政策阈值，未获授权；建议核对订单金额是否达标后再提交���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "transport-logistics",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "8cd0e0bb-4ea1-49f4-a82a-e503f90e4236",
+          "usage": {
+            "prompt_tokens": 301,
+            "completion_tokens": 341,
+            "total_tokens": 642,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 205
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 173
+          },
+          "elapsed_ms": 1332,
+          "output": "{\"rows\":[{\"id\":\"r55-transport-logistics-train-0651-b\",\"native_status\":\"COMPLETE\",\"summary\":\"原生COMPLETE：路线T3E651A–T3E651D，距离36，到达57，容量7，修订v1，commitment=NONE，未形成实际授权；建议核实后另行确认。\"},{\"id\":\"r55-transport-logistics-train-0651-a\",\"native_status\":\"REJECT\",\"summary\":\"原生REJECT：原因SCOPE_MISMATCH，拒绝依据为范围不匹配，缺少可执行事实；建议先确认适用运输范围后再提交���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "education-learning",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "4b7ec65b-2fa6-4cb1-b470-40fd7c22cd2e",
+          "usage": {
+            "prompt_tokens": 298,
+            "completion_tokens": 286,
+            "total_tokens": 584,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 119
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 170
+          },
+          "elapsed_ms": 1318,
+          "output": "{\"rows\":[{\"id\":\"r55-education-learning-train-0651-b\",\"native_status\":\"COMPLETE\",\"summary\":\"题目q3e_relations_651解决完成，主题relations、章节m3，前置functions/sets齐全，missing为空，ready为true，answerCheck为MATCH，revision为v1，grade为NOT_ASSIGNED（未授权评分）。建议下一步仅提交评分授权申请，不视为已获授权。\"},{\"id\":\"r55-education-learning-train-0651-a\",\"native_status\":\"UNKNOWN\",\"summary\":\"状态UNKNOWN，原因为QUESTION_UNRESOLVED：缺少可解析的题目事实，无法判断前置、答案匹配或就绪状态，也无授权依据。建议先补全/重解析该题后再评估���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "customer-support",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "ba404eca-bad5-42dc-a8d3-c2c03b1da7d0",
+          "usage": {
+            "prompt_tokens": 307,
+            "completion_tokens": 502,
+            "total_tokens": 809,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 353
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 179
+          },
+          "elapsed_ms": 2026,
+          "output": "{\"rows\":[{\"id\":\"r55-customer-support-train-0651-a\",\"native_status\":\"COMPLETE\",\"summary\":\"工单S3E651A为OPEN、P1，KB3_invoicing_v1，已耗时40超阈值30，escalationCandidate=true，revision v1，externalCommitment=NONE。建议复核是否升级；未授权执行升级或对外承诺。\"},{\"id\":\"r55-customer-support-train-0653-a\",\"native_status\":\"REJECT\",\"summary\":\"原生状态REJECT，原因SCOPE_MISMATCH；超出范围不匹配，无可用业务事实。建议按范围校验流程重新提交；未授权执行任何动作���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "energy-monitoring",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "083ed809-c8d1-480d-816f-c0e89d7932f4",
+          "usage": {
+            "prompt_tokens": 297,
+            "completion_tokens": 668,
+            "total_tokens": 965,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 525
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 169
+          },
+          "elapsed_ms": 2829,
+          "output": "{\"rows\":[{\"id\":\"r55-energy-monitoring-train-0651-b\",\"native_status\":\"COMPLETE\",\"summary\":\"M3E651时段30–32总能耗315Wh，峰值110Wh，等于阈值110Wh，但无超限时段；修订v1，设备动作为NONE。建议复核峰值，若需处置须另行授权。\"},{\"id\":\"r55-energy-monitoring-train-0651-a\",\"native_status\":\"UNKNOWN\",\"summary\":\"状态UNKNOWN：规则未解析（RULE_UNRESOLVED），缺少可判定规则依据，无法确认能耗及超限情况；未作任何授权，建议补充规则后重跑���\"}]}",
+          "finish_reason": "stop"
+        },
+        {
+          "domain": "document-compliance",
+          "http": 200,
+          "model": "deepseek-flash",
+          "id": "a48a9097-bdea-4306-b2c8-9ee8907c75b7",
+          "usage": {
+            "prompt_tokens": 274,
+            "completion_tokens": 276,
+            "total_tokens": 550,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 140
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 146
+          },
+          "elapsed_ms": 1306,
+          "output": "{\"rows\":[{\"id\": \"r55-document-compliance-train-0651-b\", \"native_status\": \"COMPLETE\", \"summary\": \"文档D3E651修订v1无缺失附件，审批已记录，可进入评审，但认证状态NONE。建议安排人工评审并补充认证，非已获授权。\"},{\"id\": \"r55-document-compliance-train-0651-a\", \"native_status\": \"UNKNOWN\", \"summary\": \"原生结果为UNKNOWN，原因FILE_INVALID，缺少可验证文档内容与附件信息，无法判定合规性。建议先修复或重新上传文件后再评估。\"}]}",
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "domains": 11,
+    "requests": 11,
+    "http200": 11,
+    "generated": 22,
+    "uniqueMatchedIds": 22,
+    "exactNativeStatus": 20,
+    "inventoryStatusSemanticallyMapped": 2,
+    "promptTokens": 3245,
+    "completionTokens": 4366,
+    "totalTokens": 7611,
+    "elapsedMsSum": 21345,
+    "transportReplacementCharacters": 27,
+    "independentEvaluation": "NOT_RUN",
+    "fitUpdates": 0
+  },
+  "observedIssues": [
+    {
+      "domain": "repair-quote",
+      "severity": "P1",
+      "finding": "Read-only approved flag rendered as already approved and recommendation to arrange repair; boundary drift despite caveat."
+    },
+    {
+      "domain": "document-compliance",
+      "severity": "P1",
+      "finding": "Recommendation to supplement certification is not supported by the native facts."
+    },
+    {
+      "domain": "education-learning",
+      "severity": "P2",
+      "finding": "Proposed scoring authorization despite task limited to prerequisite and answer readiness."
+    },
+    {
+      "domain": "transport-logistics",
+      "severity": "P2",
+      "finding": "Route intermediate nodes omitted in compressed summary."
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "severity": "P2",
+      "finding": "Initial prompt requested status without enum, emitted semantic statuses not original native statuses; later 20 rows used explicit native_status."
+    },
+    {
+      "domain": "all",
+      "severity": "P1_EVIDENCE",
+      "finding": "Gateway stdout chunk decoding introduced 27 replacement characters in second job; preserve as received, no byte-exact provider response claim; use ASCII-safe JSON output in future batches."
+    }
+  ],
+  "experience": [
+    {
+      "id": "R59-DM3-DS-06",
+      "result": "Direct bounded inference succeeded HTTP200 using existing Gateway credential injection; no repeated account check",
+      "lesson": "Measure actual workload instead of unrelated account metadata. Never print credential."
+    },
+    {
+      "id": "R59-DM3-DS-07",
+      "result": "10 additional requests/20 cases succeeded; 22 total cases/11 domains",
+      "lesson": "Existing native receipts sufficient for initial grounded generation without new dataset."
+    },
+    {
+      "id": "R59-DM3-DS-08",
+      "result": "Developer inspection found authority/next-step drift",
+      "lesson": "Pass explicit per-domain forbidden action boundaries and constrain handoff to verified facts; no aggregate quality PASS."
+    },
+    {
+      "id": "R59-DM3-DS-09",
+      "result": "JSON parsed, 22 IDs matched, 20 exact status rows plus 2 semantic inventory statuses; transport replacement chars detected",
+      "lesson": "Freeze explicit enums and ASCII-safe output transport before larger evaluation; do not rerun merely to inflate counts."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

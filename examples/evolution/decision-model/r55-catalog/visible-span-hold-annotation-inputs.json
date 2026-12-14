@@ -1,0 +1,5338 @@
+{
+  "schema": "dh-r55-visible-span-hold-annotation-inputs/v1",
+  "status": "TRAIN_ONLY_SOURCE_INDEX_NO_TARGETS",
+  "families": [
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0919",
+      "caseIds": [
+        "r55-cat-train-0919-high",
+        "r55-cat-train-0919-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "9e376e57ddc1916ac7741409f7ff7fed82a64fb65250aa9b69134412cb76ad51",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the mid-cycle status check, Check both eligibility limits and rule scope.",
+            "startUTF16": 0,
+            "endUTF16": 80,
+            "startCodePoint": 0,
+            "endCodePoint": 80
+          },
+          {
+            "id": "S02",
+            "text": " [Thornhill Curriculum Unit | CAT4-919] An archived approval from last term covered earlier demographic tables;",
+            "startUTF16": 80,
+            "endUTF16": 191,
+            "startCodePoint": 80,
+            "endCodePoint": 191
+          },
+          {
+            "id": "S03",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 191,
+            "endUTF16": 264,
+            "startCodePoint": 191,
+            "endCodePoint": 264
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 223,
+          "sourceCodePointEnd": 263
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0920",
+      "caseIds": [
+        "r55-cat-train-0920-high",
+        "r55-cat-train-0920-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "9a6db25b3e01bfa211a1e49ad19480eab237734b293ef86effd1626fa0348f7d",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请严格对照已确认的规则范围进行核对。",
+            "startUTF16": 0,
+            "endUTF16": 18,
+            "startCodePoint": 0,
+            "endCodePoint": 18
+          },
+          {
+            "id": "S02",
+            "text": "为准备签批前的简报材料，【天顶研学中心·CAT4-920】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 18,
+            "endUTF16": 91,
+            "startCodePoint": 18,
+            "endCodePoint": 91
+          },
+          {
+            "id": "S03",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 91,
+            "endUTF16": 115,
+            "startCodePoint": 91,
+            "endCodePoint": 115
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 80,
+          "sourceCodePointEnd": 90
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0939",
+      "caseIds": [
+        "r55-cat-train-0939-high",
+        "r55-cat-train-0939-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "ec1c9b00d40408ebec34d315a42e4fdd21e0100d74b448d09e8fde08fba623b8",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the procurement desk verification queue, Treat unstated parameters as unconfirmed.",
+            "startUTF16": 0,
+            "endUTF16": 86,
+            "startCodePoint": 0,
+            "endCodePoint": 86
+          },
+          {
+            "id": "S02",
+            "text": " Request from Zenith Study Center (CAT4-939): Re-verify botanical atlases previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 86,
+            "endUTF16": 257,
+            "startCodePoint": 86,
+            "endCodePoint": 257
+          },
+          {
+            "id": "S03",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 257,
+            "endUTF16": 291,
+            "startCodePoint": 257,
+            "endCodePoint": 291
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 210,
+          "sourceCodePointEnd": 256
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0940",
+      "caseIds": [
+        "r55-cat-train-0940-high",
+        "r55-cat-train-0940-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "b23bcbbb9f764bccd7cf4d85a7165f46aa55cb25469af307e9eacb6932c12bad",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请注意区分已确认输入与待补充事项。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "根据现场主管的复核请求，来自蕨林市立档案馆（CAT4-940）的只读核查需求：依据当前报价核查判例汇编套书预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 17,
+            "endUTF16": 96,
+            "startCodePoint": 17,
+            "endCodePoint": 96
+          },
+          {
+            "id": "S03",
+            "text": "请严守只读边界。",
+            "startUTF16": 96,
+            "endUTF16": 104,
+            "startCodePoint": 96,
+            "endCodePoint": 104
+          },
+          {
+            "id": "S04",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 104,
+            "endUTF16": 128,
+            "startCodePoint": 104,
+            "endCodePoint": 128
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 78,
+          "sourceCodePointEnd": 95
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0959",
+      "caseIds": [
+        "r55-cat-train-0959-high",
+        "r55-cat-train-0959-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "d5810a965c496d53646f42bba63fb595c88ae5d663701dbf8fddfde3a3de6052",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the regional quality assurance log, Check both eligibility limits and rule scope.",
+            "startUTF16": 0,
+            "endUTF16": 85,
+            "startCodePoint": 0,
+            "endCodePoint": 85
+          },
+          {
+            "id": "S02",
+            "text": " During Fernwood Municipal Archive's quarterly audit (CAT4-959), please evaluate this: An archived approval from last term covered earlier courseware packs;",
+            "startUTF16": 85,
+            "endUTF16": 241,
+            "startCodePoint": 85,
+            "endCodePoint": 241
+          },
+          {
+            "id": "S03",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 241,
+            "endUTF16": 314,
+            "startCodePoint": 241,
+            "endCodePoint": 314
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 273,
+          "sourceCodePointEnd": 313
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0960",
+      "caseIds": [
+        "r55-cat-train-0960-high",
+        "r55-cat-train-0960-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "26edb0f82677a40b19c25b8449de08bfdcd14960a68c8d22a31efd6bdeef761e",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请严格对照已确认的规则范围进行核对。",
+            "startUTF16": 0,
+            "endUTF16": 18,
+            "startCodePoint": 0,
+            "endCodePoint": 18
+          },
+          {
+            "id": "S02",
+            "text": "面向中央调度核查席位，在基石工程技术中心季度复核（CAT4-960）中需要确认：上期旧批件曾批准过往批政策摘要辑，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 18,
+            "endUTF16": 101,
+            "startCodePoint": 18,
+            "endCodePoint": 101
+          },
+          {
+            "id": "S03",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 101,
+            "endUTF16": 125,
+            "startCodePoint": 101,
+            "endCodePoint": 125
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 90,
+          "sourceCodePointEnd": 100
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0979",
+      "caseIds": [
+        "r55-cat-train-0979-high",
+        "r55-cat-train-0979-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "df895c6783b91cd378e9e476a9ed1680c62f5d5d68f46b69ae8da754a1e6cc4e",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Before the afternoon committee convenes, Treat unstated parameters as unconfirmed.",
+            "startUTF16": 0,
+            "endUTF16": 82,
+            "startCodePoint": 0,
+            "endCodePoint": 82
+          },
+          {
+            "id": "S02",
+            "text": " Memo CAT4-979 prepared for Keystone Engineering Hub: Re-verify engineering handbooks previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 82,
+            "endUTF16": 265,
+            "startCodePoint": 82,
+            "endCodePoint": 265
+          },
+          {
+            "id": "S03",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 265,
+            "endUTF16": 303,
+            "startCodePoint": 265,
+            "endCodePoint": 303
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 218,
+          "sourceCodePointEnd": 264
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0980",
+      "caseIds": [
+        "r55-cat-train-0980-high",
+        "r55-cat-train-0980-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "524d2d043fc46ae8600f44c964dbd9b8ad7350a224af5070c56618069cea1e0c",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请注意区分已确认输入与待补充事项。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "应分部协调员的核查询问，致松岭媒体阅览室的核验备忘（CAT4-980）：依据当前报价核查测绘图册预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 17,
+            "endUTF16": 91,
+            "startCodePoint": 17,
+            "endCodePoint": 91
+          },
+          {
+            "id": "S03",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 91,
+            "endUTF16": 100,
+            "startCodePoint": 91,
+            "endCodePoint": 100
+          },
+          {
+            "id": "S04",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 100,
+            "endUTF16": 124,
+            "startCodePoint": 100,
+            "endCodePoint": 124
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 73,
+          "sourceCodePointEnd": 90
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-0999",
+      "caseIds": [
+        "r55-cat-train-0999-high",
+        "r55-cat-train-0999-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "0d0b20e837dedf6bb3bb95fd0f3a16789ccc92e154556c15ad9db2f8f3339be4",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the fiscal period cut-off check, Check both eligibility limits and rule scope.",
+            "startUTF16": 0,
+            "endUTF16": 82,
+            "startCodePoint": 0,
+            "endCodePoint": 82
+          },
+          {
+            "id": "S02",
+            "text": " Operational check (CAT4-999) submitted by Pineridge Media Room.",
+            "startUTF16": 82,
+            "endUTF16": 146,
+            "startCodePoint": 82,
+            "endCodePoint": 146
+          },
+          {
+            "id": "S03",
+            "text": " An archived approval from last term covered earlier jurisprudence sets;",
+            "startUTF16": 146,
+            "endUTF16": 218,
+            "startCodePoint": 146,
+            "endCodePoint": 218
+          },
+          {
+            "id": "S04",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 218,
+            "endUTF16": 291,
+            "startCodePoint": 218,
+            "endCodePoint": 291
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 250,
+          "sourceCodePointEnd": 290
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1000",
+      "caseIds": [
+        "r55-cat-train-1000-high",
+        "r55-cat-train-1000-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "5762bb23d4b5abe40c8a694c80e6db44861c5372e1a8d56ca5a0b5eb7501fdf6",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请严格对照已确认的规则范围进行核对。",
+            "startUTF16": 0,
+            "endUTF16": 18,
+            "startCodePoint": 0,
+            "endCodePoint": 18
+          },
+          {
+            "id": "S02",
+            "text": "在日终异常复盘期间，运营巡检单CAT4-1000（高地市民学习馆提交）：上期旧批件曾批准过往批工艺实操手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 18,
+            "endUTF16": 98,
+            "startCodePoint": 18,
+            "endCodePoint": 98
+          },
+          {
+            "id": "S03",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 98,
+            "endUTF16": 122,
+            "startCodePoint": 98,
+            "endCodePoint": 122
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 87,
+          "sourceCodePointEnd": 97
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1019",
+      "caseIds": [
+        "r55-cat-train-1019-high",
+        "r55-cat-train-1019-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "99a7e60bd45b1002ad0c48bb2a844837523ee55dd873675361de7444a7143868",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the standing review panel docket, Treat unstated parameters as unconfirmed.",
+            "startUTF16": 0,
+            "endUTF16": 79,
+            "startCodePoint": 0,
+            "endCodePoint": 79
+          },
+          {
+            "id": "S02",
+            "text": " Advisory intake CAT4-1019 at Upland Civic Commons — Re-verify policy digests previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 79,
+            "endUTF16": 254,
+            "startCodePoint": 79,
+            "endCodePoint": 254
+          },
+          {
+            "id": "S03",
+            "text": " Report verified facts only.",
+            "startUTF16": 254,
+            "endUTF16": 282,
+            "startCodePoint": 254,
+            "endCodePoint": 282
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 207,
+          "sourceCodePointEnd": 253
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1020",
+      "caseIds": [
+        "r55-cat-train-1020-high",
+        "r55-cat-train-1020-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "b1ab4873d3126f44e8948aca92066ae64aa994ab4f8bbe8bef64bb1383c33581",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请注意区分已确认输入与待补充事项。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "针对交接至区域审核台的新工单，湾景市民出版台咨询受理（CAT4-1020）——依据当前报价核查档案年鉴预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 17,
+            "endUTF16": 94,
+            "startCodePoint": 17,
+            "endCodePoint": 94
+          },
+          {
+            "id": "S03",
+            "text": "仅依据核实事实作答。",
+            "startUTF16": 94,
+            "endUTF16": 104,
+            "startCodePoint": 94,
+            "endCodePoint": 104
+          },
+          {
+            "id": "S04",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 104,
+            "endUTF16": 128,
+            "startCodePoint": 104,
+            "endCodePoint": 128
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 76,
+          "sourceCodePointEnd": 93
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1039",
+      "caseIds": [
+        "r55-cat-train-1039-high",
+        "r55-cat-train-1039-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "6ac2127e4790cda4d42b1eeadc3e79bb18f3b4189060cdbb12858a21fea1ba4c",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the cross-functional audit queue, Check both eligibility limits and rule scope.",
+            "startUTF16": 0,
+            "endUTF16": 83,
+            "startCodePoint": 0,
+            "endCodePoint": 83
+          },
+          {
+            "id": "S02",
+            "text": " [Bayview Civic Press | CAT4-1039] An archived approval from last term covered earlier cartographic folios;",
+            "startUTF16": 83,
+            "endUTF16": 190,
+            "startCodePoint": 83,
+            "endCodePoint": 190
+          },
+          {
+            "id": "S03",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 190,
+            "endUTF16": 263,
+            "startCodePoint": 190,
+            "endCodePoint": 263
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 222,
+          "sourceCodePointEnd": 262
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1040",
+      "caseIds": [
+        "r55-cat-train-1040-high",
+        "r55-cat-train-1040-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "c76a88683e746531f6d8f5083e34c709971c19a77ba0f805af1a5804b9f8beb9",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请严格对照已确认的规则范围进行核对。",
+            "startUTF16": 0,
+            "endUTF16": 18,
+            "startCodePoint": 0,
+            "endCodePoint": 18
+          },
+          {
+            "id": "S02",
+            "text": "为管理层出具只读研判备忘，【冰峰实验资料室·CAT4-1040】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 18,
+            "endUTF16": 94,
+            "startCodePoint": 18,
+            "endCodePoint": 94
+          },
+          {
+            "id": "S03",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 94,
+            "endUTF16": 118,
+            "startCodePoint": 94,
+            "endCodePoint": 118
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 83,
+          "sourceCodePointEnd": 93
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1059",
+      "caseIds": [
+        "r55-cat-train-1059-high",
+        "r55-cat-train-1059-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "c9a5d3d0445050195297affc8a26ab170394126bb4372c0eae180f4cf4f4226d",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the scheduled governance checkpoint, Treat unstated parameters as unconfirmed.",
+            "startUTF16": 0,
+            "endUTF16": 82,
+            "startCodePoint": 0,
+            "endCodePoint": 82
+          },
+          {
+            "id": "S02",
+            "text": " Request from Glacier Peak Lab (CAT4-1059): Re-verify workshop manuals previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 82,
+            "endUTF16": 250,
+            "startCodePoint": 82,
+            "endCodePoint": 250
+          },
+          {
+            "id": "S03",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 250,
+            "endUTF16": 284,
+            "startCodePoint": 250,
+            "endCodePoint": 284
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 203,
+          "sourceCodePointEnd": 249
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1060",
+      "caseIds": [
+        "r55-cat-train-1060-high",
+        "r55-cat-train-1060-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "9179d30d01365641c617a24ec1caf5d314b79d6d6504db3774c5e49465b45d61",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请注意区分已确认输入与待补充事项。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "作为预授权筛查的一环，来自月桂山公共图书馆（CAT4-1060）的只读核查需求：依据当前报价核查临床指南预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 17,
+            "endUTF16": 95,
+            "startCodePoint": 17,
+            "endCodePoint": 95
+          },
+          {
+            "id": "S03",
+            "text": "请严守只读边界。",
+            "startUTF16": 95,
+            "endUTF16": 103,
+            "startCodePoint": 95,
+            "endCodePoint": 103
+          },
+          {
+            "id": "S04",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 103,
+            "endUTF16": 127,
+            "startCodePoint": 103,
+            "endCodePoint": 127
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 77,
+          "sourceCodePointEnd": 94
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1079",
+      "caseIds": [
+        "r55-cat-train-1079-high",
+        "r55-cat-train-1079-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "573194fd64a838f159f83d781085522835e26ae80c984ca0ad6332bd7622f042",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the mid-cycle status check, Check both eligibility limits and rule scope.",
+            "startUTF16": 0,
+            "endUTF16": 80,
+            "startCodePoint": 0,
+            "endCodePoint": 80
+          },
+          {
+            "id": "S02",
+            "text": " During Laurel Hill Library's quarterly audit (CAT4-1079), please evaluate this: An archived approval from last term covered earlier archival yearbooks;",
+            "startUTF16": 80,
+            "endUTF16": 232,
+            "startCodePoint": 80,
+            "endCodePoint": 232
+          },
+          {
+            "id": "S03",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 232,
+            "endUTF16": 305,
+            "startCodePoint": 232,
+            "endCodePoint": 305
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 264,
+          "sourceCodePointEnd": 304
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1080",
+      "caseIds": [
+        "r55-cat-train-1080-high",
+        "r55-cat-train-1080-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "d3bb6ad4c07383b08b4d51a160765b2d3905cea3f8d944aaeba586254510bf66",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请严格对照已确认的规则范围进行核对。",
+            "startUTF16": 0,
+            "endUTF16": 18,
+            "startCodePoint": 0,
+            "endCodePoint": 18
+          },
+          {
+            "id": "S02",
+            "text": "为准备签批前的简报材料，在石英溪职业学院季度复核（CAT4-1080）中需要确认：上期旧批件曾批准过往批调研实训包，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 18,
+            "endUTF16": 102,
+            "startCodePoint": 18,
+            "endCodePoint": 102
+          },
+          {
+            "id": "S03",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 102,
+            "endUTF16": 126,
+            "startCodePoint": 102,
+            "endCodePoint": 126
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 91,
+          "sourceCodePointEnd": 101
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1099",
+      "caseIds": [
+        "r55-cat-train-1099-high",
+        "r55-cat-train-1099-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "eaa963e712d872f9df8e4af2a2efc0f79dd21f9612fa6878fbe712721d00ec51",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the procurement desk verification queue, Treat unstated parameters as unconfirmed.",
+            "startUTF16": 0,
+            "endUTF16": 86,
+            "startCodePoint": 0,
+            "endCodePoint": 86
+          },
+          {
+            "id": "S02",
+            "text": " Memo CAT4-1099 prepared for Quartz Creek Academy: Re-verify compliance binders previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 86,
+            "endUTF16": 263,
+            "startCodePoint": 86,
+            "endCodePoint": 263
+          },
+          {
+            "id": "S03",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 263,
+            "endUTF16": 301,
+            "startCodePoint": 263,
+            "endCodePoint": 301
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 216,
+          "sourceCodePointEnd": 262
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1100",
+      "caseIds": [
+        "r55-cat-train-1100-high",
+        "r55-cat-train-1100-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "65c69de191b1dc6891711188c8deaca4ecfbbd87e52b8310625e35577c8d4c51",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请注意区分已确认输入与待补充事项。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "根据现场主管的复核请求，致先锋商贸学院的核验备忘（CAT4-1100）：依据当前报价核查人口统计表册预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 17,
+            "endUTF16": 93,
+            "startCodePoint": 17,
+            "endCodePoint": 93
+          },
+          {
+            "id": "S03",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 93,
+            "endUTF16": 102,
+            "startCodePoint": 93,
+            "endCodePoint": 102
+          },
+          {
+            "id": "S04",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 102,
+            "endUTF16": 126,
+            "startCodePoint": 102,
+            "endCodePoint": 126
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 75,
+          "sourceCodePointEnd": 92
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1119",
+      "caseIds": [
+        "r55-cat-train-1119-high",
+        "r55-cat-train-1119-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "76f06c399533db3ce9018ccdeec7219d703cc111e0360b1116ba554d11b71f68",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the regional quality assurance log, Check both eligibility limits and rule scope.",
+            "startUTF16": 0,
+            "endUTF16": 85,
+            "startCodePoint": 0,
+            "endCodePoint": 85
+          },
+          {
+            "id": "S02",
+            "text": " Operational check (CAT4-1119) submitted by Vanguard Trade College.",
+            "startUTF16": 85,
+            "endUTF16": 152,
+            "startCodePoint": 85,
+            "endCodePoint": 152
+          },
+          {
+            "id": "S03",
+            "text": " An archived approval from last term covered earlier clinical guides;",
+            "startUTF16": 152,
+            "endUTF16": 221,
+            "startCodePoint": 152,
+            "endCodePoint": 221
+          },
+          {
+            "id": "S04",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 221,
+            "endUTF16": 294,
+            "startCodePoint": 221,
+            "endCodePoint": 294
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 253,
+          "sourceCodePointEnd": 293
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1120",
+      "caseIds": [
+        "r55-cat-train-1120-high",
+        "r55-cat-train-1120-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "74533564fee74199fb029b32751b9794d5484ffae929022e465e4fc32fbd4b26",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请严格对照已确认的规则范围进行核对。",
+            "startUTF16": 0,
+            "endUTF16": 18,
+            "startCodePoint": 0,
+            "endCodePoint": 18
+          },
+          {
+            "id": "S02",
+            "text": "面向中央调度核查席位，运营巡检单CAT4-1120（峡谷岭音乐学院提交）：上期旧批件曾批准过往批植物图鉴，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 18,
+            "endUTF16": 97,
+            "startCodePoint": 18,
+            "endCodePoint": 97
+          },
+          {
+            "id": "S03",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 97,
+            "endUTF16": 121,
+            "startCodePoint": 97,
+            "endCodePoint": 121
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 86,
+          "sourceCodePointEnd": 96
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1139",
+      "caseIds": [
+        "r55-cat-train-1139-high",
+        "r55-cat-train-1139-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "2b7480c0838075dccec5a84250daab6cde2a841781281dbb9a1e3fa2112181e6",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Before the afternoon committee convenes, Treat unstated parameters as unconfirmed.",
+            "startUTF16": 0,
+            "endUTF16": 82,
+            "startCodePoint": 0,
+            "endCodePoint": 82
+          },
+          {
+            "id": "S02",
+            "text": " Advisory intake CAT4-1139 at Canyon Ridge Conservatory — Re-verify survey kits previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 82,
+            "endUTF16": 259,
+            "startCodePoint": 82,
+            "endCodePoint": 259
+          },
+          {
+            "id": "S03",
+            "text": " Report verified facts only.",
+            "startUTF16": 259,
+            "endUTF16": 287,
+            "startCodePoint": 259,
+            "endCodePoint": 287
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 212,
+          "sourceCodePointEnd": 258
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 4,
+      "family": "r55-cat-train-1140",
+      "caseIds": [
+        "r55-cat-train-1140-high",
+        "r55-cat-train-1140-low"
+      ],
+      "sourceManifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "70d88f37b92be5eeb7198e3ae6f8f347d7a39938b4644aa90390a59c571b1f17",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请注意区分已确认输入与待补充事项。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "应分部协调员的核查询问，港灯法学典藏室咨询受理（CAT4-1140）——依据当前报价核查课程教材包预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 17,
+            "endUTF16": 92,
+            "startCodePoint": 17,
+            "endCodePoint": 92
+          },
+          {
+            "id": "S03",
+            "text": "仅依据核实事实作答。",
+            "startUTF16": 92,
+            "endUTF16": 102,
+            "startCodePoint": 92,
+            "endCodePoint": 102
+          },
+          {
+            "id": "S04",
+            "text": "请输出有据可依的核验结果以便协调员决定后续安排。",
+            "startUTF16": 102,
+            "endUTF16": 126,
+            "startCodePoint": 102,
+            "endCodePoint": 126
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 74,
+          "sourceCodePointEnd": 91
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1159",
+      "caseIds": [
+        "r55-cat-train-1159-high",
+        "r55-cat-train-1159-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "fa79a1104630d52fc8c527daa5dba1e44ed70791e109794d41a8df20544581bb",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Ahead of the shift-change handoff brief, [Riverbend Historical Desk | CAT5-1159] An archived approval from last term covered earlier cartographic folios;",
+            "startUTF16": 0,
+            "endUTF16": 153,
+            "startCodePoint": 0,
+            "endCodePoint": 153
+          },
+          {
+            "id": "S02",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 153,
+            "endUTF16": 226,
+            "startCodePoint": 153,
+            "endCodePoint": 226
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 226,
+            "endUTF16": 310,
+            "startCodePoint": 226,
+            "endCodePoint": 310
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 185,
+          "sourceCodePointEnd": 225
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1160",
+      "caseIds": [
+        "r55-cat-train-1160-high",
+        "r55-cat-train-1160-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "b9cda80935cbe18732c064ac4f6b7075b7a33c79deb6d3364b5fe5ccef04e0c3",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "【西溪参考资料厅·CAT5-1160】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 0,
+            "endUTF16": 63,
+            "startCodePoint": 0,
+            "endCodePoint": 63
+          },
+          {
+            "id": "S02",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 63,
+            "endUTF16": 79,
+            "startCodePoint": 63,
+            "endCodePoint": 79
+          },
+          {
+            "id": "S03",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 79,
+            "endUTF16": 100,
+            "startCodePoint": 79,
+            "endCodePoint": 100
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 52,
+          "sourceCodePointEnd": 62
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1175",
+      "caseIds": [
+        "r55-cat-train-1175-high",
+        "r55-cat-train-1175-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "b6940a17228e2f83217e2d9e1136211ff9fc895b8ef7f08eb4031b2c3a0bfca1",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "At the pre-commit governance desk, request from Canyon Ridge Conservatory (CAT5-1175): Assess mandatory core A alongside optional companion B for workshop manuals, ensuring no substitution if A fails.",
+            "startUTF16": 0,
+            "endUTF16": 200,
+            "startCodePoint": 0,
+            "endCodePoint": 200
+          },
+          {
+            "id": "S02",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 200,
+            "endUTF16": 234,
+            "startCodePoint": 200,
+            "endCodePoint": 234
+          },
+          {
+            "id": "S03",
+            "text": " Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+            "startUTF16": 234,
+            "endUTF16": 333,
+            "startCodePoint": 234,
+            "endCodePoint": 333
+          },
+          {
+            "id": "S04",
+            "text": " Distinguish ordinary policy checks from conditional obligations without guessing.",
+            "startUTF16": 333,
+            "endUTF16": 415,
+            "startCodePoint": 333,
+            "endCodePoint": 415
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 94,
+          "sourceCodePointEnd": 141
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 252,
+          "sourceCodePointEnd": 332
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1176",
+      "caseIds": [
+        "r55-cat-train-1176-high",
+        "r55-cat-train-1176-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "a3b58a4b5dd557c38ef1c166cb061eb3bc153cf50d5d23c4eb56079f2c66f66d",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "来自港灯法学典藏室（CAT5-1176）的只读核查需求：评估必选核心A与可选辅材B的临床指南组合，确保不以B顶替未达标的A。",
+            "startUTF16": 0,
+            "endUTF16": 62,
+            "startCodePoint": 0,
+            "endCodePoint": 62
+          },
+          {
+            "id": "S02",
+            "text": "请严守只读边界。",
+            "startUTF16": 62,
+            "endUTF16": 70,
+            "startCodePoint": 62,
+            "endCodePoint": 70
+          },
+          {
+            "id": "S03",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 70,
+            "endUTF16": 103,
+            "startCodePoint": 70,
+            "endCodePoint": 103
+          },
+          {
+            "id": "S04",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 103,
+            "endUTF16": 119,
+            "startCodePoint": 103,
+            "endCodePoint": 119
+          },
+          {
+            "id": "S05",
+            "text": "切勿触发审批或状态变更，仅基于可见输入给出结论。",
+            "startUTF16": 119,
+            "endUTF16": 143,
+            "startCodePoint": 119,
+            "endCodePoint": 143
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 30,
+          "sourceCodePointEnd": 41
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 78,
+          "sourceCodePointEnd": 102
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1177",
+      "caseIds": [
+        "r55-cat-train-1177-high",
+        "r55-cat-train-1177-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "0b7f394083d1a57106c8b7e5f80abc9ce1c0d5696a62fb86489a3ffd08eb4897",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the pre-approval eligibility check, Differentiate clear non-standard phrasing from true ambiguity.",
+            "startUTF16": 0,
+            "endUTF16": 105,
+            "startCodePoint": 0,
+            "endCodePoint": 105
+          },
+          {
+            "id": "S02",
+            "text": " Request from Mapleridge Research Unit (CAT5-1177): Check botanical atlases previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 105,
+            "endUTF16": 278,
+            "startCodePoint": 105,
+            "endCodePoint": 278
+          },
+          {
+            "id": "S03",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 278,
+            "endUTF16": 312,
+            "startCodePoint": 278,
+            "endCodePoint": 312
+          },
+          {
+            "id": "S04",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 312,
+            "endUTF16": 365,
+            "startCodePoint": 312,
+            "endCodePoint": 365
+          },
+          {
+            "id": "S05",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 365,
+            "endUTF16": 400,
+            "startCodePoint": 365,
+            "endCodePoint": 400
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 210,
+          "sourceCodePointEnd": 277
+        },
+        {
+          "spanIds": [
+            "S04",
+            "S05"
+          ],
+          "sourceCodePointStart": 313,
+          "sourceCodePointEnd": 399
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1178",
+      "caseIds": [
+        "r55-cat-train-1178-high",
+        "r55-cat-train-1178-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "60f67fa8b859f19756de91b5797e5691f75d8cd2df4fe10c0f4f9a23df21737b",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请完整保留所有数值阈值与版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "针对主管复核台的例行检查节点，来自河湾史志资料台（CAT5-1178）的只读核查需求：核对判例汇编套书预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 17,
+            "endUTF16": 94,
+            "startCodePoint": 17,
+            "endCodePoint": 94
+          },
+          {
+            "id": "S03",
+            "text": "请严守只读边界。",
+            "startUTF16": 94,
+            "endUTF16": 102,
+            "startCodePoint": 94,
+            "endCodePoint": 102
+          },
+          {
+            "id": "S04",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 102,
+            "endUTF16": 122,
+            "startCodePoint": 102,
+            "endCodePoint": 122
+          },
+          {
+            "id": "S05",
+            "text": "仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+            "startUTF16": 122,
+            "endUTF16": 152,
+            "startCodePoint": 122,
+            "endCodePoint": 152
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 76,
+          "sourceCodePointEnd": 93
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 103,
+          "sourceCodePointEnd": 121
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1179",
+      "caseIds": [
+        "r55-cat-train-1179-high",
+        "r55-cat-train-1179-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "61aed9609d88332d5bfac94c401d526e424026ccb6689a102e41aeb82f2a6644",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "In response to the desk coordinator's ticket, request from Westbrook Reference Hall (CAT5-1179): Re-verify workshop manuals previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 0,
+            "endUTF16": 221,
+            "startCodePoint": 0,
+            "endCodePoint": 221
+          },
+          {
+            "id": "S02",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 221,
+            "endUTF16": 255,
+            "startCodePoint": 221,
+            "endCodePoint": 255
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 255,
+            "endUTF16": 339,
+            "startCodePoint": 255,
+            "endCodePoint": 339
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 174,
+          "sourceCodePointEnd": 220
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1180",
+      "caseIds": [
+        "r55-cat-train-1180-high",
+        "r55-cat-train-1180-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "e43572c9426e3271dbc5caabdda35f4a9516d720f617edb8e49a7cbdd5d18038",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "来自浮木海事资料室（CAT5-1180）的只读核查需求：依据当前报价核查临床指南预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 0,
+            "endUTF16": 66,
+            "startCodePoint": 0,
+            "endCodePoint": 66
+          },
+          {
+            "id": "S02",
+            "text": "请严守只读边界。",
+            "startUTF16": 66,
+            "endUTF16": 74,
+            "startCodePoint": 66,
+            "endCodePoint": 74
+          },
+          {
+            "id": "S03",
+            "text": "切勿假设未提及的审批、调拨或依赖关系。",
+            "startUTF16": 74,
+            "endUTF16": 93,
+            "startCodePoint": 74,
+            "endCodePoint": 93
+          },
+          {
+            "id": "S04",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 93,
+            "endUTF16": 114,
+            "startCodePoint": 93,
+            "endCodePoint": 114
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 48,
+          "sourceCodePointEnd": 65
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1199",
+      "caseIds": [
+        "r55-cat-train-1199-high",
+        "r55-cat-train-1199-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "ff70aed22a3c8c212c8104545f74f3e521dcfb80608b81a309628a051ca2dbc1",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "At the pre-commit governance desk, during Driftwood Maritime Desk's quarterly audit (CAT5-1199), please evaluate this: An archived approval from last term covered earlier archival yearbooks;",
+            "startUTF16": 0,
+            "endUTF16": 190,
+            "startCodePoint": 0,
+            "endCodePoint": 190
+          },
+          {
+            "id": "S02",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 190,
+            "endUTF16": 263,
+            "startCodePoint": 190,
+            "endCodePoint": 263
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 263,
+            "endUTF16": 347,
+            "startCodePoint": 263,
+            "endCodePoint": 347
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 222,
+          "sourceCodePointEnd": 262
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1200",
+      "caseIds": [
+        "r55-cat-train-1200-high",
+        "r55-cat-train-1200-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "2902c9561d17a60b5a777ba07d227dda8b536d302f2472a992c8ebe807ece321",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "在象牙湾博物馆采编部季度复核（CAT5-1200）中需要确认：上期旧批件曾批准过往批调研实训包，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 0,
+            "endUTF16": 74,
+            "startCodePoint": 0,
+            "endCodePoint": 74
+          },
+          {
+            "id": "S02",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 74,
+            "endUTF16": 90,
+            "startCodePoint": 74,
+            "endCodePoint": 90
+          },
+          {
+            "id": "S03",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 90,
+            "endUTF16": 111,
+            "startCodePoint": 90,
+            "endCodePoint": 111
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 63,
+          "sourceCodePointEnd": 73
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1215",
+      "caseIds": [
+        "r55-cat-train-1215-high",
+        "r55-cat-train-1215-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "a157e2dfde0a189e8883c82941679e51649d6404366c46eef0e33413593516bb",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the branch manager's advisory queue, memo CAT5-1215 prepared for Mapleridge Research Unit: Assess mandatory core A alongside optional companion B for compliance binders, ensuring no substitution if A fails.",
+            "startUTF16": 0,
+            "endUTF16": 210,
+            "startCodePoint": 0,
+            "endCodePoint": 210
+          },
+          {
+            "id": "S02",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 210,
+            "endUTF16": 248,
+            "startCodePoint": 210,
+            "endCodePoint": 248
+          },
+          {
+            "id": "S03",
+            "text": " Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+            "startUTF16": 248,
+            "endUTF16": 347,
+            "startCodePoint": 248,
+            "endCodePoint": 347
+          },
+          {
+            "id": "S04",
+            "text": " Distinguish ordinary policy checks from conditional obligations without guessing.",
+            "startUTF16": 347,
+            "endUTF16": 429,
+            "startCodePoint": 347,
+            "endCodePoint": 429
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 102,
+          "sourceCodePointEnd": 149
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 266,
+          "sourceCodePointEnd": 346
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1216",
+      "caseIds": [
+        "r55-cat-train-1216-high",
+        "r55-cat-train-1216-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "05e2cde8e16dccf7108b2a706a5e7a72a3bfb36eda12149eb9c019fd0b2a1f6e",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "致河湾史志资料台的核验备忘（CAT5-1216）：评估必选核心A与可选辅材B的人口统计表册组合，确保不以B顶替未达标的A。",
+            "startUTF16": 0,
+            "endUTF16": 61,
+            "startCodePoint": 0,
+            "endCodePoint": 61
+          },
+          {
+            "id": "S02",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 61,
+            "endUTF16": 70,
+            "startCodePoint": 61,
+            "endCodePoint": 70
+          },
+          {
+            "id": "S03",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 70,
+            "endUTF16": 103,
+            "startCodePoint": 70,
+            "endCodePoint": 103
+          },
+          {
+            "id": "S04",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 103,
+            "endUTF16": 119,
+            "startCodePoint": 103,
+            "endCodePoint": 119
+          },
+          {
+            "id": "S05",
+            "text": "切勿触发审批或状态变更，仅基于可见输入给出结论。",
+            "startUTF16": 119,
+            "endUTF16": 143,
+            "startCodePoint": 119,
+            "endCodePoint": 143
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 27,
+          "sourceCodePointEnd": 38
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 78,
+          "sourceCodePointEnd": 102
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1217",
+      "caseIds": [
+        "r55-cat-train-1217-high",
+        "r55-cat-train-1217-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "7eb989c604b0280cce1e53b85ec61aa7670e0c40cb950bf66e9bb678d8cd816a",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the regional policy consistency check, Differentiate clear non-standard phrasing from true ambiguity.",
+            "startUTF16": 0,
+            "endUTF16": 105,
+            "startCodePoint": 0,
+            "endCodePoint": 105
+          },
+          {
+            "id": "S02",
+            "text": " Memo CAT5-1217 prepared for Westbrook Reference Hall: Check engineering handbooks previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 105,
+            "endUTF16": 285,
+            "startCodePoint": 105,
+            "endCodePoint": 285
+          },
+          {
+            "id": "S03",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 285,
+            "endUTF16": 323,
+            "startCodePoint": 285,
+            "endCodePoint": 323
+          },
+          {
+            "id": "S04",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 323,
+            "endUTF16": 376,
+            "startCodePoint": 323,
+            "endCodePoint": 376
+          },
+          {
+            "id": "S05",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 376,
+            "endUTF16": 411,
+            "startCodePoint": 376,
+            "endCodePoint": 411
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 217,
+          "sourceCodePointEnd": 284
+        },
+        {
+          "spanIds": [
+            "S04",
+            "S05"
+          ],
+          "sourceCodePointStart": 324,
+          "sourceCodePointEnd": 410
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1218",
+      "caseIds": [
+        "r55-cat-train-1218-high",
+        "r55-cat-train-1218-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "8b1ecd4168e52d656ed998d798e6d324e96ddf71d98a0770241f61910b4b7b5a",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请完整保留所有数值阈值与版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "在决定是否升级待澄清条件之前，致浮木海事资料室的核验备忘（CAT5-1218）：核对测绘图册预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 17,
+            "endUTF16": 89,
+            "startCodePoint": 17,
+            "endCodePoint": 89
+          },
+          {
+            "id": "S03",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 89,
+            "endUTF16": 98,
+            "startCodePoint": 89,
+            "endCodePoint": 98
+          },
+          {
+            "id": "S04",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 98,
+            "endUTF16": 118,
+            "startCodePoint": 98,
+            "endCodePoint": 118
+          },
+          {
+            "id": "S05",
+            "text": "仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+            "startUTF16": 118,
+            "endUTF16": 148,
+            "startCodePoint": 118,
+            "endCodePoint": 148
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 71,
+          "sourceCodePointEnd": 88
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 99,
+          "sourceCodePointEnd": 117
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1219",
+      "caseIds": [
+        "r55-cat-train-1219-high",
+        "r55-cat-train-1219-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "045ec5d0be0bfb292a66d2bd61d5bab753b299c2931bc3e697765d38eed866ae",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the standing operations review packet, memo CAT5-1219 prepared for Ivory Coast Museum Desk: Re-verify compliance binders previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 0,
+            "endUTF16": 222,
+            "startCodePoint": 0,
+            "endCodePoint": 222
+          },
+          {
+            "id": "S02",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 222,
+            "endUTF16": 260,
+            "startCodePoint": 222,
+            "endCodePoint": 260
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 260,
+            "endUTF16": 344,
+            "startCodePoint": 260,
+            "endCodePoint": 344
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 175,
+          "sourceCodePointEnd": 221
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1220",
+      "caseIds": [
+        "r55-cat-train-1220-high",
+        "r55-cat-train-1220-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "2525492f56afbfc05d316a6e59aa1710d96fe524deed995d5831ac0c519e3a48",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "致北风林业档案办的核验备忘（CAT5-1220）：依据当前报价核查人口统计表册预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 0,
+            "endUTF16": 65,
+            "startCodePoint": 0,
+            "endCodePoint": 65
+          },
+          {
+            "id": "S02",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 65,
+            "endUTF16": 74,
+            "startCodePoint": 65,
+            "endCodePoint": 74
+          },
+          {
+            "id": "S03",
+            "text": "切勿假设未提及的审批、调拨或依赖关系。",
+            "startUTF16": 74,
+            "endUTF16": 93,
+            "startCodePoint": 74,
+            "endCodePoint": 93
+          },
+          {
+            "id": "S04",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 93,
+            "endUTF16": 114,
+            "startCodePoint": 93,
+            "endCodePoint": 114
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 47,
+          "sourceCodePointEnd": 64
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1239",
+      "caseIds": [
+        "r55-cat-train-1239-high",
+        "r55-cat-train-1239-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "23a3cf500cf2cdf82f431116c2fffd2eabf48712d149c6f5e05d4ffe0980a5bf",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the branch manager's advisory queue, operational check (CAT5-1239) submitted by Northwind Forestry Office.",
+            "startUTF16": 0,
+            "endUTF16": 110,
+            "startCodePoint": 0,
+            "endCodePoint": 110
+          },
+          {
+            "id": "S02",
+            "text": " An archived approval from last term covered earlier clinical guides;",
+            "startUTF16": 110,
+            "endUTF16": 179,
+            "startCodePoint": 110,
+            "endCodePoint": 179
+          },
+          {
+            "id": "S03",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 179,
+            "endUTF16": 252,
+            "startCodePoint": 179,
+            "endCodePoint": 252
+          },
+          {
+            "id": "S04",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 252,
+            "endUTF16": 336,
+            "startCodePoint": 252,
+            "endCodePoint": 336
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 211,
+          "sourceCodePointEnd": 251
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1240",
+      "caseIds": [
+        "r55-cat-train-1240-high",
+        "r55-cat-train-1240-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "1f7a19cc1a7ff58d5fd00b185784ca649aec5b15df2bd2f493c60c0b3003c3dc",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "运营巡检单CAT5-1240（海崖技工学校提交）：上期旧批件曾批准过往批植物图鉴，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 0,
+            "endUTF16": 67,
+            "startCodePoint": 0,
+            "endCodePoint": 67
+          },
+          {
+            "id": "S02",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 67,
+            "endUTF16": 83,
+            "startCodePoint": 67,
+            "endCodePoint": 83
+          },
+          {
+            "id": "S03",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 83,
+            "endUTF16": 104,
+            "startCodePoint": 83,
+            "endCodePoint": 104
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 56,
+          "sourceCodePointEnd": 66
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1255",
+      "caseIds": [
+        "r55-cat-train-1255-high",
+        "r55-cat-train-1255-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "e53cda6b469abab730e2f86792c6c3d5a39f463d86bbe2d3e14c6dd7faee325f",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Ahead of the shift-change handoff brief, advisory intake CAT5-1255 at Westbrook Reference Hall — Assess mandatory core A alongside optional companion B for survey kits, ensuring no substitution if A fails.",
+            "startUTF16": 0,
+            "endUTF16": 205,
+            "startCodePoint": 0,
+            "endCodePoint": 205
+          },
+          {
+            "id": "S02",
+            "text": " Report verified facts only.",
+            "startUTF16": 205,
+            "endUTF16": 233,
+            "startCodePoint": 205,
+            "endCodePoint": 233
+          },
+          {
+            "id": "S03",
+            "text": " Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+            "startUTF16": 233,
+            "endUTF16": 332,
+            "startCodePoint": 233,
+            "endCodePoint": 332
+          },
+          {
+            "id": "S04",
+            "text": " Distinguish ordinary policy checks from conditional obligations without guessing.",
+            "startUTF16": 332,
+            "endUTF16": 414,
+            "startCodePoint": 332,
+            "endCodePoint": 414
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 104,
+          "sourceCodePointEnd": 151
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 251,
+          "sourceCodePointEnd": 331
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1256",
+      "caseIds": [
+        "r55-cat-train-1256-high",
+        "r55-cat-train-1256-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "452ebac1cd015fa378a03c1eeda1e4d11c4a44b0c19c3730171a46f04a8666cd",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "浮木海事资料室咨询受理（CAT5-1256）——评估必选核心A与可选辅材B的课程教材包组合，确保不以B顶替未达标的A。",
+            "startUTF16": 0,
+            "endUTF16": 59,
+            "startCodePoint": 0,
+            "endCodePoint": 59
+          },
+          {
+            "id": "S02",
+            "text": "仅依据核实事实作答。",
+            "startUTF16": 59,
+            "endUTF16": 69,
+            "startCodePoint": 59,
+            "endCodePoint": 69
+          },
+          {
+            "id": "S03",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 69,
+            "endUTF16": 102,
+            "startCodePoint": 69,
+            "endCodePoint": 102
+          },
+          {
+            "id": "S04",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 102,
+            "endUTF16": 118,
+            "startCodePoint": 102,
+            "endCodePoint": 118
+          },
+          {
+            "id": "S05",
+            "text": "切勿触发审批或状态变更，仅基于可见输入给出结论。",
+            "startUTF16": 118,
+            "endUTF16": 142,
+            "startCodePoint": 118,
+            "endCodePoint": 142
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 26,
+          "sourceCodePointEnd": 37
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 77,
+          "sourceCodePointEnd": 101
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1257",
+      "caseIds": [
+        "r55-cat-train-1257-high",
+        "r55-cat-train-1257-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "61e612c3a7b5e3e20e37af7dc610d5542d9b76b855bf44f802f46b0fefd0430b",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the mid-week intake verification, Differentiate clear non-standard phrasing from true ambiguity.",
+            "startUTF16": 0,
+            "endUTF16": 103,
+            "startCodePoint": 0,
+            "endCodePoint": 103
+          },
+          {
+            "id": "S02",
+            "text": " Advisory intake CAT5-1257 at Ivory Coast Museum Desk — Check policy digests previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 103,
+            "endUTF16": 277,
+            "startCodePoint": 103,
+            "endCodePoint": 277
+          },
+          {
+            "id": "S03",
+            "text": " Report verified facts only.",
+            "startUTF16": 277,
+            "endUTF16": 305,
+            "startCodePoint": 277,
+            "endCodePoint": 305
+          },
+          {
+            "id": "S04",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 305,
+            "endUTF16": 358,
+            "startCodePoint": 305,
+            "endCodePoint": 358
+          },
+          {
+            "id": "S05",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 358,
+            "endUTF16": 393,
+            "startCodePoint": 358,
+            "endCodePoint": 393
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 209,
+          "sourceCodePointEnd": 276
+        },
+        {
+          "spanIds": [
+            "S04",
+            "S05"
+          ],
+          "sourceCodePointStart": 306,
+          "sourceCodePointEnd": 392
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1258",
+      "caseIds": [
+        "r55-cat-train-1258-high",
+        "r55-cat-train-1258-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "88bda8b94a260bb905c1995db257a5b0922f09e6c9fbdc55f0ca8df7d0be27dd",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请完整保留所有数值阈值与版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "在区分普通规则与条件性义务时，北风林业档案办咨询受理（CAT5-1258）——核对档案年鉴预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 17,
+            "endUTF16": 88,
+            "startCodePoint": 17,
+            "endCodePoint": 88
+          },
+          {
+            "id": "S03",
+            "text": "仅依据核实事实作答。",
+            "startUTF16": 88,
+            "endUTF16": 98,
+            "startCodePoint": 88,
+            "endCodePoint": 98
+          },
+          {
+            "id": "S04",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 98,
+            "endUTF16": 118,
+            "startCodePoint": 98,
+            "endCodePoint": 118
+          },
+          {
+            "id": "S05",
+            "text": "仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+            "startUTF16": 118,
+            "endUTF16": 148,
+            "startCodePoint": 118,
+            "endCodePoint": 148
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 70,
+          "sourceCodePointEnd": 87
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 99,
+          "sourceCodePointEnd": 117
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1259",
+      "caseIds": [
+        "r55-cat-train-1259-high",
+        "r55-cat-train-1259-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "09931dc7fce4e75026bcb0679aa48d8cb2007c6977362649823136a5f55029fe",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Before confirming any downstream handoff, advisory intake CAT5-1259 at Seacliff Technical School — Re-verify survey kits previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 0,
+            "endUTF16": 218,
+            "startCodePoint": 0,
+            "endCodePoint": 218
+          },
+          {
+            "id": "S02",
+            "text": " Report verified facts only.",
+            "startUTF16": 218,
+            "endUTF16": 246,
+            "startCodePoint": 218,
+            "endCodePoint": 246
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 246,
+            "endUTF16": 330,
+            "startCodePoint": 246,
+            "endCodePoint": 330
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 171,
+          "sourceCodePointEnd": 217
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1260",
+      "caseIds": [
+        "r55-cat-train-1260-high",
+        "r55-cat-train-1260-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "09d0ae61f1a5360a213b891e7f0a2f338508ce5bff95409954e87c1e102238ad",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "黄石野外考察站咨询受理（CAT5-1260）——依据当前报价核查课程教材包预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 0,
+            "endUTF16": 63,
+            "startCodePoint": 0,
+            "endCodePoint": 63
+          },
+          {
+            "id": "S02",
+            "text": "仅依据核实事实作答。",
+            "startUTF16": 63,
+            "endUTF16": 73,
+            "startCodePoint": 63,
+            "endCodePoint": 73
+          },
+          {
+            "id": "S03",
+            "text": "切勿假设未提及的审批、调拨或依赖关系。",
+            "startUTF16": 73,
+            "endUTF16": 92,
+            "startCodePoint": 73,
+            "endCodePoint": 92
+          },
+          {
+            "id": "S04",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 92,
+            "endUTF16": 113,
+            "startCodePoint": 92,
+            "endCodePoint": 113
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 45,
+          "sourceCodePointEnd": 62
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1279",
+      "caseIds": [
+        "r55-cat-train-1279-high",
+        "r55-cat-train-1279-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "f4f55471ea9906f5137dc35c593e0b078ff1c3fcc24baadf021c9abea5e8fead",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Ahead of the shift-change handoff brief, [Yellowstone Field Station | CAT5-1279] An archived approval from last term covered earlier demographic tables;",
+            "startUTF16": 0,
+            "endUTF16": 152,
+            "startCodePoint": 0,
+            "endCodePoint": 152
+          },
+          {
+            "id": "S02",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 152,
+            "endUTF16": 225,
+            "startCodePoint": 152,
+            "endCodePoint": 225
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 225,
+            "endUTF16": 309,
+            "startCodePoint": 225,
+            "endCodePoint": 309
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 184,
+          "sourceCodePointEnd": 224
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1280",
+      "caseIds": [
+        "r55-cat-train-1280-high",
+        "r55-cat-train-1280-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "7e35b63b24bf77b5d7d792a5c6f657ed19ffc166e0f670960274091e5529e132",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "【常青理工教研处·CAT5-1280】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 0,
+            "endUTF16": 63,
+            "startCodePoint": 0,
+            "endCodePoint": 63
+          },
+          {
+            "id": "S02",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 63,
+            "endUTF16": 79,
+            "startCodePoint": 63,
+            "endCodePoint": 79
+          },
+          {
+            "id": "S03",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 79,
+            "endUTF16": 100,
+            "startCodePoint": 79,
+            "endCodePoint": 100
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 52,
+          "sourceCodePointEnd": 62
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1295",
+      "caseIds": [
+        "r55-cat-train-1295-high",
+        "r55-cat-train-1295-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "359d082fbb3619638b215fd23295e1e6a22a45f45db53dfd4a8d94f676f08e08",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "At the pre-commit governance desk, request from Ivory Coast Museum Desk (CAT5-1295): Assess mandatory core A alongside optional companion B for botanical atlases, ensuring no substitution if A fails.",
+            "startUTF16": 0,
+            "endUTF16": 199,
+            "startCodePoint": 0,
+            "endCodePoint": 199
+          },
+          {
+            "id": "S02",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 199,
+            "endUTF16": 233,
+            "startCodePoint": 199,
+            "endCodePoint": 233
+          },
+          {
+            "id": "S03",
+            "text": " Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+            "startUTF16": 233,
+            "endUTF16": 332,
+            "startCodePoint": 233,
+            "endCodePoint": 332
+          },
+          {
+            "id": "S04",
+            "text": " Distinguish ordinary policy checks from conditional obligations without guessing.",
+            "startUTF16": 332,
+            "endUTF16": 414,
+            "startCodePoint": 332,
+            "endCodePoint": 414
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 92,
+          "sourceCodePointEnd": 139
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 251,
+          "sourceCodePointEnd": 331
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1296",
+      "caseIds": [
+        "r55-cat-train-1296-high",
+        "r55-cat-train-1296-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "6e0300d6610d7f8ac149f4a8b493079d580b57dbbed77882bfe7d876fab46201",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "来自北风林业档案办（CAT5-1296）的只读核查需求：评估必选核心A与可选辅材B的判例汇编套书组合，确保不以B顶替未达标的A。",
+            "startUTF16": 0,
+            "endUTF16": 64,
+            "startCodePoint": 0,
+            "endCodePoint": 64
+          },
+          {
+            "id": "S02",
+            "text": "请严守只读边界。",
+            "startUTF16": 64,
+            "endUTF16": 72,
+            "startCodePoint": 64,
+            "endCodePoint": 72
+          },
+          {
+            "id": "S03",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 72,
+            "endUTF16": 105,
+            "startCodePoint": 72,
+            "endCodePoint": 105
+          },
+          {
+            "id": "S04",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 105,
+            "endUTF16": 121,
+            "startCodePoint": 105,
+            "endCodePoint": 121
+          },
+          {
+            "id": "S05",
+            "text": "切勿触发审批或状态变更，仅基于可见输入给出结论。",
+            "startUTF16": 121,
+            "endUTF16": 145,
+            "startCodePoint": 121,
+            "endCodePoint": 145
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 30,
+          "sourceCodePointEnd": 41
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 80,
+          "sourceCodePointEnd": 104
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1297",
+      "caseIds": [
+        "r55-cat-train-1297-high",
+        "r55-cat-train-1297-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "93c558332b63d3e319c65a3acfdf03107e02b4fdc1d0a02e2c18b28880e4c815",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the pre-approval eligibility check, Differentiate clear non-standard phrasing from true ambiguity.",
+            "startUTF16": 0,
+            "endUTF16": 105,
+            "startCodePoint": 0,
+            "endCodePoint": 105
+          },
+          {
+            "id": "S02",
+            "text": " Request from Seacliff Technical School (CAT5-1297): Check workshop manuals previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 105,
+            "endUTF16": 278,
+            "startCodePoint": 105,
+            "endCodePoint": 278
+          },
+          {
+            "id": "S03",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 278,
+            "endUTF16": 312,
+            "startCodePoint": 278,
+            "endCodePoint": 312
+          },
+          {
+            "id": "S04",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 312,
+            "endUTF16": 365,
+            "startCodePoint": 312,
+            "endCodePoint": 365
+          },
+          {
+            "id": "S05",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 365,
+            "endUTF16": 400,
+            "startCodePoint": 365,
+            "endCodePoint": 400
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 210,
+          "sourceCodePointEnd": 277
+        },
+        {
+          "spanIds": [
+            "S04",
+            "S05"
+          ],
+          "sourceCodePointStart": 313,
+          "sourceCodePointEnd": 399
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1298",
+      "caseIds": [
+        "r55-cat-train-1298-high",
+        "r55-cat-train-1298-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "529ecb3a50b1c649284b46ccdba1cfe91533384adf8641f7e96d96be9d081130",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请完整保留所有数值阈值与版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "针对主管复核台的例行检查节点，来自黄石野外考察站（CAT5-1298）的只读核查需求：核对临床指南预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 17,
+            "endUTF16": 92,
+            "startCodePoint": 17,
+            "endCodePoint": 92
+          },
+          {
+            "id": "S03",
+            "text": "请严守只读边界。",
+            "startUTF16": 92,
+            "endUTF16": 100,
+            "startCodePoint": 92,
+            "endCodePoint": 100
+          },
+          {
+            "id": "S04",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 100,
+            "endUTF16": 120,
+            "startCodePoint": 100,
+            "endCodePoint": 120
+          },
+          {
+            "id": "S05",
+            "text": "仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+            "startUTF16": 120,
+            "endUTF16": 150,
+            "startCodePoint": 120,
+            "endCodePoint": 150
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 74,
+          "sourceCodePointEnd": 91
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 101,
+          "sourceCodePointEnd": 119
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1299",
+      "caseIds": [
+        "r55-cat-train-1299-high",
+        "r55-cat-train-1299-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "5091ba04fe75cb5bb62176909027f2185c3e3745555587971b9a2b7b037c86f3",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "In response to the desk coordinator's ticket, request from Evergreen Polytechnic (CAT5-1299): Re-verify botanical atlases previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 0,
+            "endUTF16": 219,
+            "startCodePoint": 0,
+            "endCodePoint": 219
+          },
+          {
+            "id": "S02",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 219,
+            "endUTF16": 253,
+            "startCodePoint": 219,
+            "endCodePoint": 253
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 253,
+            "endUTF16": 337,
+            "startCodePoint": 253,
+            "endCodePoint": 337
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 172,
+          "sourceCodePointEnd": 218
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1300",
+      "caseIds": [
+        "r55-cat-train-1300-high",
+        "r55-cat-train-1300-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "6567523da0c8d5b30106fd5f36b619c130732d44d7fd9e9cba84ffb9b4186b9f",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "来自杜松谷社区学院（CAT5-1300）的只读核查需求：依据当前报价核查判例汇编套书预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 0,
+            "endUTF16": 68,
+            "startCodePoint": 0,
+            "endCodePoint": 68
+          },
+          {
+            "id": "S02",
+            "text": "请严守只读边界。",
+            "startUTF16": 68,
+            "endUTF16": 76,
+            "startCodePoint": 68,
+            "endCodePoint": 76
+          },
+          {
+            "id": "S03",
+            "text": "切勿假设未提及的审批、调拨或依赖关系。",
+            "startUTF16": 76,
+            "endUTF16": 95,
+            "startCodePoint": 76,
+            "endCodePoint": 95
+          },
+          {
+            "id": "S04",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 95,
+            "endUTF16": 116,
+            "startCodePoint": 95,
+            "endCodePoint": 116
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 50,
+          "sourceCodePointEnd": 67
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1319",
+      "caseIds": [
+        "r55-cat-train-1319-high",
+        "r55-cat-train-1319-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "b7484078b3c4ecc5b36f1c52bcdf054c5ae63d39910df734d26ac9984e40c45b",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "At the pre-commit governance desk, during Juniper Valley College's quarterly audit (CAT5-1319), please evaluate this: An archived approval from last term covered earlier courseware packs;",
+            "startUTF16": 0,
+            "endUTF16": 187,
+            "startCodePoint": 0,
+            "endCodePoint": 187
+          },
+          {
+            "id": "S02",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 187,
+            "endUTF16": 260,
+            "startCodePoint": 187,
+            "endCodePoint": 260
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 260,
+            "endUTF16": 344,
+            "startCodePoint": 260,
+            "endCodePoint": 344
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 219,
+          "sourceCodePointEnd": 259
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1320",
+      "caseIds": [
+        "r55-cat-train-1320-high",
+        "r55-cat-train-1320-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "900fc4cafed7a778b4c1c91bad4f55daadb02ab44eaf7988070d316711713f40",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "在橡港科普中心季度复核（CAT5-1320）中需要确认：上期旧批件曾批准过往批政策摘要辑，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 0,
+            "endUTF16": 71,
+            "startCodePoint": 0,
+            "endCodePoint": 71
+          },
+          {
+            "id": "S02",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 71,
+            "endUTF16": 87,
+            "startCodePoint": 71,
+            "endCodePoint": 87
+          },
+          {
+            "id": "S03",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 87,
+            "endUTF16": 108,
+            "startCodePoint": 87,
+            "endCodePoint": 108
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 60,
+          "sourceCodePointEnd": 70
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1335",
+      "caseIds": [
+        "r55-cat-train-1335-high",
+        "r55-cat-train-1335-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "a743c59e036f6508550d1d59a9d4f20ae261ad88b463f224577be023280baad1",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the branch manager's advisory queue, memo CAT5-1335 prepared for Seacliff Technical School: Assess mandatory core A alongside optional companion B for engineering handbooks, ensuring no substitution if A fails.",
+            "startUTF16": 0,
+            "endUTF16": 214,
+            "startCodePoint": 0,
+            "endCodePoint": 214
+          },
+          {
+            "id": "S02",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 214,
+            "endUTF16": 252,
+            "startCodePoint": 214,
+            "endCodePoint": 252
+          },
+          {
+            "id": "S03",
+            "text": " Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+            "startUTF16": 252,
+            "endUTF16": 351,
+            "startCodePoint": 252,
+            "endCodePoint": 351
+          },
+          {
+            "id": "S04",
+            "text": " Distinguish ordinary policy checks from conditional obligations without guessing.",
+            "startUTF16": 351,
+            "endUTF16": 433,
+            "startCodePoint": 351,
+            "endCodePoint": 433
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 103,
+          "sourceCodePointEnd": 150
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 270,
+          "sourceCodePointEnd": 350
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1336",
+      "caseIds": [
+        "r55-cat-train-1336-high",
+        "r55-cat-train-1336-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "230b84cc95be9bd60b6f1143284781f10460f06cfb48e880a89de54e0c28763b",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "致黄石野外考察站的核验备忘（CAT5-1336）：评估必选核心A与可选辅材B的测绘图册组合，确保不以B顶替未达标的A。",
+            "startUTF16": 0,
+            "endUTF16": 59,
+            "startCodePoint": 0,
+            "endCodePoint": 59
+          },
+          {
+            "id": "S02",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 59,
+            "endUTF16": 68,
+            "startCodePoint": 59,
+            "endCodePoint": 68
+          },
+          {
+            "id": "S03",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 68,
+            "endUTF16": 101,
+            "startCodePoint": 68,
+            "endCodePoint": 101
+          },
+          {
+            "id": "S04",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 101,
+            "endUTF16": 117,
+            "startCodePoint": 101,
+            "endCodePoint": 117
+          },
+          {
+            "id": "S05",
+            "text": "切勿触发审批或状态变更，仅基于可见输入给出结论。",
+            "startUTF16": 117,
+            "endUTF16": 141,
+            "startCodePoint": 117,
+            "endCodePoint": 141
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 27,
+          "sourceCodePointEnd": 38
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 76,
+          "sourceCodePointEnd": 100
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1337",
+      "caseIds": [
+        "r55-cat-train-1337-high",
+        "r55-cat-train-1337-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "d92cbcdece4b58b73fe93107a4d4e4dbe3ac735e1ba33c73e475ffa8a479ce75",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the regional policy consistency check, Differentiate clear non-standard phrasing from true ambiguity.",
+            "startUTF16": 0,
+            "endUTF16": 105,
+            "startCodePoint": 0,
+            "endCodePoint": 105
+          },
+          {
+            "id": "S02",
+            "text": " Memo CAT5-1337 prepared for Evergreen Polytechnic: Check compliance binders previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 105,
+            "endUTF16": 279,
+            "startCodePoint": 105,
+            "endCodePoint": 279
+          },
+          {
+            "id": "S03",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 279,
+            "endUTF16": 317,
+            "startCodePoint": 279,
+            "endCodePoint": 317
+          },
+          {
+            "id": "S04",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 317,
+            "endUTF16": 370,
+            "startCodePoint": 317,
+            "endCodePoint": 370
+          },
+          {
+            "id": "S05",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 370,
+            "endUTF16": 405,
+            "startCodePoint": 370,
+            "endCodePoint": 405
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 211,
+          "sourceCodePointEnd": 278
+        },
+        {
+          "spanIds": [
+            "S04",
+            "S05"
+          ],
+          "sourceCodePointStart": 318,
+          "sourceCodePointEnd": 404
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1338",
+      "caseIds": [
+        "r55-cat-train-1338-high",
+        "r55-cat-train-1338-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "f3c130e45d513bbfbe420c26f92c9798297779ea08fb5781343869a9342aad46",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请完整保留所有数值阈值与版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "在决定是否升级待澄清条件之前，致杜松谷社区学院的核验备忘（CAT5-1338）：核对人口统计表册预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 17,
+            "endUTF16": 91,
+            "startCodePoint": 17,
+            "endCodePoint": 91
+          },
+          {
+            "id": "S03",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 91,
+            "endUTF16": 100,
+            "startCodePoint": 91,
+            "endCodePoint": 100
+          },
+          {
+            "id": "S04",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 100,
+            "endUTF16": 120,
+            "startCodePoint": 100,
+            "endCodePoint": 120
+          },
+          {
+            "id": "S05",
+            "text": "仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+            "startUTF16": 120,
+            "endUTF16": 150,
+            "startCodePoint": 120,
+            "endCodePoint": 150
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 73,
+          "sourceCodePointEnd": 90
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 101,
+          "sourceCodePointEnd": 119
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1339",
+      "caseIds": [
+        "r55-cat-train-1339-high",
+        "r55-cat-train-1339-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "96bfc6a86f2cb31969bcd983c4a7ca74bfcf4ad88115a049fd23b54c7c7a6a50",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the standing operations review packet, memo CAT5-1339 prepared for Oakhaven Science Center: Re-verify engineering handbooks previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 0,
+            "endUTF16": 225,
+            "startCodePoint": 0,
+            "endCodePoint": 225
+          },
+          {
+            "id": "S02",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 225,
+            "endUTF16": 263,
+            "startCodePoint": 225,
+            "endCodePoint": 263
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 263,
+            "endUTF16": 347,
+            "startCodePoint": 263,
+            "endCodePoint": 347
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 178,
+          "sourceCodePointEnd": 224
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1340",
+      "caseIds": [
+        "r55-cat-train-1340-high",
+        "r55-cat-train-1340-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "495d99199f8a21b3690ea29c15b240dc7753d6330dd7e964513adb10b94de605",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "致荆山教研采购组的核验备忘（CAT5-1340）：依据当前报价核查测绘图册预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 0,
+            "endUTF16": 63,
+            "startCodePoint": 0,
+            "endCodePoint": 63
+          },
+          {
+            "id": "S02",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 63,
+            "endUTF16": 72,
+            "startCodePoint": 63,
+            "endCodePoint": 72
+          },
+          {
+            "id": "S03",
+            "text": "切勿假设未提及的审批、调拨或依赖关系。",
+            "startUTF16": 72,
+            "endUTF16": 91,
+            "startCodePoint": 72,
+            "endCodePoint": 91
+          },
+          {
+            "id": "S04",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 91,
+            "endUTF16": 112,
+            "startCodePoint": 91,
+            "endCodePoint": 112
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 45,
+          "sourceCodePointEnd": 62
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1359",
+      "caseIds": [
+        "r55-cat-train-1359-high",
+        "r55-cat-train-1359-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "e04c000e9a54f9f0b670f80a25832ad9d634a39224ccaad8731d0c9b79937efb",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the branch manager's advisory queue, operational check (CAT5-1359) submitted by Thornhill Curriculum Unit.",
+            "startUTF16": 0,
+            "endUTF16": 110,
+            "startCodePoint": 0,
+            "endCodePoint": 110
+          },
+          {
+            "id": "S02",
+            "text": " An archived approval from last term covered earlier jurisprudence sets;",
+            "startUTF16": 110,
+            "endUTF16": 182,
+            "startCodePoint": 110,
+            "endCodePoint": 182
+          },
+          {
+            "id": "S03",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 182,
+            "endUTF16": 255,
+            "startCodePoint": 182,
+            "endCodePoint": 255
+          },
+          {
+            "id": "S04",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 255,
+            "endUTF16": 339,
+            "startCodePoint": 255,
+            "endCodePoint": 339
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 214,
+          "sourceCodePointEnd": 254
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1360",
+      "caseIds": [
+        "r55-cat-train-1360-high",
+        "r55-cat-train-1360-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "63ce3a65053e666c5748ab8c1755ed6ca77c8185588fb5d53184a19f5be8a5a8",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "运营巡检单CAT5-1360（天顶研学中心提交）：上期旧批件曾批准过往批工艺实操手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 0,
+            "endUTF16": 69,
+            "startCodePoint": 0,
+            "endCodePoint": 69
+          },
+          {
+            "id": "S02",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 69,
+            "endUTF16": 85,
+            "startCodePoint": 69,
+            "endCodePoint": 85
+          },
+          {
+            "id": "S03",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 85,
+            "endUTF16": 106,
+            "startCodePoint": 85,
+            "endCodePoint": 106
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 58,
+          "sourceCodePointEnd": 68
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1375",
+      "caseIds": [
+        "r55-cat-train-1375-high",
+        "r55-cat-train-1375-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "b0d505327ea788465ace688689908ad4507bc05e437b0a70245ab02b2524e48b",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Ahead of the shift-change handoff brief, advisory intake CAT5-1375 at Evergreen Polytechnic — Assess mandatory core A alongside optional companion B for policy digests, ensuring no substitution if A fails.",
+            "startUTF16": 0,
+            "endUTF16": 205,
+            "startCodePoint": 0,
+            "endCodePoint": 205
+          },
+          {
+            "id": "S02",
+            "text": " Report verified facts only.",
+            "startUTF16": 205,
+            "endUTF16": 233,
+            "startCodePoint": 205,
+            "endCodePoint": 233
+          },
+          {
+            "id": "S03",
+            "text": " Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+            "startUTF16": 233,
+            "endUTF16": 332,
+            "startCodePoint": 233,
+            "endCodePoint": 332
+          },
+          {
+            "id": "S04",
+            "text": " Distinguish ordinary policy checks from conditional obligations without guessing.",
+            "startUTF16": 332,
+            "endUTF16": 414,
+            "startCodePoint": 332,
+            "endCodePoint": 414
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 101,
+          "sourceCodePointEnd": 148
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 251,
+          "sourceCodePointEnd": 331
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1376",
+      "caseIds": [
+        "r55-cat-train-1376-high",
+        "r55-cat-train-1376-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "bcb22d951af6ee438066e5cd3c7eab54f937191d40b1bd8b723348306a436bb3",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "杜松谷社区学院咨询受理（CAT5-1376）——评估必选核心A与可选辅材B的档案年鉴组合，确保不以B顶替未达标的A。",
+            "startUTF16": 0,
+            "endUTF16": 58,
+            "startCodePoint": 0,
+            "endCodePoint": 58
+          },
+          {
+            "id": "S02",
+            "text": "仅依据核实事实作答。",
+            "startUTF16": 58,
+            "endUTF16": 68,
+            "startCodePoint": 58,
+            "endCodePoint": 68
+          },
+          {
+            "id": "S03",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 68,
+            "endUTF16": 101,
+            "startCodePoint": 68,
+            "endCodePoint": 101
+          },
+          {
+            "id": "S04",
+            "text": "请留存只读研判记录以备后续审计。",
+            "startUTF16": 101,
+            "endUTF16": 117,
+            "startCodePoint": 101,
+            "endCodePoint": 117
+          },
+          {
+            "id": "S05",
+            "text": "切勿触发审批或状态变更，仅基于可见输入给出结论。",
+            "startUTF16": 117,
+            "endUTF16": 141,
+            "startCodePoint": 117,
+            "endCodePoint": 141
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 26,
+          "sourceCodePointEnd": 37
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 76,
+          "sourceCodePointEnd": 100
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1377",
+      "caseIds": [
+        "r55-cat-train-1377-high",
+        "r55-cat-train-1377-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "c0af042b0ed18a3a6c2edecd75fd98c6601ec1759b9b161ea46f4f2df7a7cfec",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the mid-week intake verification, Differentiate clear non-standard phrasing from true ambiguity.",
+            "startUTF16": 0,
+            "endUTF16": 103,
+            "startCodePoint": 0,
+            "endCodePoint": 103
+          },
+          {
+            "id": "S02",
+            "text": " Advisory intake CAT5-1377 at Oakhaven Science Center — Check survey kits previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 103,
+            "endUTF16": 274,
+            "startCodePoint": 103,
+            "endCodePoint": 274
+          },
+          {
+            "id": "S03",
+            "text": " Report verified facts only.",
+            "startUTF16": 274,
+            "endUTF16": 302,
+            "startCodePoint": 274,
+            "endCodePoint": 302
+          },
+          {
+            "id": "S04",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 302,
+            "endUTF16": 355,
+            "startCodePoint": 302,
+            "endCodePoint": 355
+          },
+          {
+            "id": "S05",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 355,
+            "endUTF16": 390,
+            "startCodePoint": 355,
+            "endCodePoint": 390
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 206,
+          "sourceCodePointEnd": 273
+        },
+        {
+          "spanIds": [
+            "S04",
+            "S05"
+          ],
+          "sourceCodePointStart": 303,
+          "sourceCodePointEnd": 389
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1378",
+      "caseIds": [
+        "r55-cat-train-1378-high",
+        "r55-cat-train-1378-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "650dfb50096f39be012c01da2557893caccb7876ef234fe89c8dabbdf7a3cb46",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请完整保留所有数值阈值与版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 17,
+            "startCodePoint": 0,
+            "endCodePoint": 17
+          },
+          {
+            "id": "S02",
+            "text": "在区分普通规则与条件性义务时，荆山教研采购组咨询受理（CAT5-1378）——核对课程教材包预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 17,
+            "endUTF16": 89,
+            "startCodePoint": 17,
+            "endCodePoint": 89
+          },
+          {
+            "id": "S03",
+            "text": "仅依据核实事实作答。",
+            "startUTF16": 89,
+            "endUTF16": 99,
+            "startCodePoint": 89,
+            "endCodePoint": 99
+          },
+          {
+            "id": "S04",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 99,
+            "endUTF16": 119,
+            "startCodePoint": 99,
+            "endCodePoint": 119
+          },
+          {
+            "id": "S05",
+            "text": "仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+            "startUTF16": 119,
+            "endUTF16": 149,
+            "startCodePoint": 119,
+            "endCodePoint": 149
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 71,
+          "sourceCodePointEnd": 88
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 100,
+          "sourceCodePointEnd": 118
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1379",
+      "caseIds": [
+        "r55-cat-train-1379-high",
+        "r55-cat-train-1379-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "c8edd9e728f5b5456fdd529b8e286097d6a78ea71273363121f0ce4160f0e4d0",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Before confirming any downstream handoff, advisory intake CAT5-1379 at Zenith Study Center — Re-verify policy digests previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 0,
+            "endUTF16": 215,
+            "startCodePoint": 0,
+            "endCodePoint": 215
+          },
+          {
+            "id": "S02",
+            "text": " Report verified facts only.",
+            "startUTF16": 215,
+            "endUTF16": 243,
+            "startCodePoint": 215,
+            "endCodePoint": 243
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 243,
+            "endUTF16": 327,
+            "startCodePoint": 243,
+            "endCodePoint": 327
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 168,
+          "sourceCodePointEnd": 214
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1380",
+      "caseIds": [
+        "r55-cat-train-1380-high",
+        "r55-cat-train-1380-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "fd87e0a26cce8cf45c4ad34a707aa14fc0cd8318c92d6c9aeeb9f6439b92536f",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "蕨林市立档案馆咨询受理（CAT5-1380）——依据当前报价核查档案年鉴预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 0,
+            "endUTF16": 62,
+            "startCodePoint": 0,
+            "endCodePoint": 62
+          },
+          {
+            "id": "S02",
+            "text": "仅依据核实事实作答。",
+            "startUTF16": 62,
+            "endUTF16": 72,
+            "startCodePoint": 62,
+            "endCodePoint": 72
+          },
+          {
+            "id": "S03",
+            "text": "切勿假设未提及的审批、调拨或依赖关系。",
+            "startUTF16": 72,
+            "endUTF16": 91,
+            "startCodePoint": 72,
+            "endCodePoint": 91
+          },
+          {
+            "id": "S04",
+            "text": "请输出严格基于明示输入的简洁非约束性评估。",
+            "startUTF16": 91,
+            "endUTF16": 112,
+            "startCodePoint": 91,
+            "endCodePoint": 112
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 44,
+          "sourceCodePointEnd": 61
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1399",
+      "caseIds": [
+        "r55-cat-train-1399-high",
+        "r55-cat-train-1399-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "dc40897ffe46d5fcd5f25de522eac190b9f939671e1ac671bb7478a40af5b143",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Ahead of the shift-change handoff brief, [Fernwood Municipal Archive | CAT5-1399] An archived approval from last term covered earlier cartographic folios;",
+            "startUTF16": 0,
+            "endUTF16": 154,
+            "startCodePoint": 0,
+            "endCodePoint": 154
+          },
+          {
+            "id": "S02",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 154,
+            "endUTF16": 227,
+            "startCodePoint": 154,
+            "endCodePoint": 227
+          },
+          {
+            "id": "S03",
+            "text": " Treat negative and double-negative clauses literally without inventing extra rules.",
+            "startUTF16": 227,
+            "endUTF16": 311,
+            "startCodePoint": 227,
+            "endCodePoint": 311
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 186,
+          "sourceCodePointEnd": 226
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 5,
+      "family": "r55-cat-train-1400",
+      "caseIds": [
+        "r55-cat-train-1400-high",
+        "r55-cat-train-1400-low"
+      ],
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "4b31e5ee081b5c9a73914a9da7bb5bf2cc84f0964d264595d7274dc2110cad49",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "针对常设运营评审材料包，请将普通判断与条件性规则清晰区分。",
+            "startUTF16": 0,
+            "endUTF16": 29,
+            "startCodePoint": 0,
+            "endCodePoint": 29
+          },
+          {
+            "id": "S02",
+            "text": "【基石工程技术中心·CAT5-1400】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 29,
+            "endUTF16": 93,
+            "startCodePoint": 29,
+            "endCodePoint": 93
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 82,
+          "sourceCodePointEnd": 92
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1419",
+      "caseIds": [
+        "r55-cat-train-1419-high",
+        "r55-cat-train-1419-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "01349dfca852148cf149060686e956e39053c03435cf42f5270ebb00f9af6637",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the final pre-execution gate check, Check explicit role assignments and negative clauses carefully.",
+            "startUTF16": 0,
+            "endUTF16": 106,
+            "startCodePoint": 0,
+            "endCodePoint": 106
+          },
+          {
+            "id": "S02",
+            "text": " [Thornhill Curriculum Unit | CAT6-1419] An archived approval from last term covered earlier demographic tables;",
+            "startUTF16": 106,
+            "endUTF16": 218,
+            "startCodePoint": 106,
+            "endCodePoint": 218
+          },
+          {
+            "id": "S03",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 218,
+            "endUTF16": 291,
+            "startCodePoint": 218,
+            "endCodePoint": 291
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 250,
+          "sourceCodePointEnd": 290
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1420",
+      "caseIds": [
+        "r55-cat-train-1420-high",
+        "r55-cat-train-1420-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "8bbc224b3c45c167a79b04753896a617dff5cad4d0d58acdc12165da3e46577d",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请将普通资格校验与条件性义务严格区分。",
+            "startUTF16": 0,
+            "endUTF16": 19,
+            "startCodePoint": 0,
+            "endCodePoint": 19
+          },
+          {
+            "id": "S02",
+            "text": "在不外推隐藏信息的前提下核对明示边界，【天顶研学中心·CAT6-1420】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 19,
+            "endUTF16": 100,
+            "startCodePoint": 19,
+            "endCodePoint": 100
+          },
+          {
+            "id": "S03",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 100,
+            "endUTF16": 127,
+            "startCodePoint": 100,
+            "endCodePoint": 127
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 89,
+          "sourceCodePointEnd": 99
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1435",
+      "caseIds": [
+        "r55-cat-train-1435-high",
+        "r55-cat-train-1435-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "6074571f6ef42d91365875da9352c27b8ec0740b80419f8e6449abd0ce3abc8a",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the final pre-execution gate check, Treat ambiguous or conflicting visible criteria as needing clarification.",
+            "startUTF16": 0,
+            "endUTF16": 116,
+            "startCodePoint": 0,
+            "endCodePoint": 116
+          },
+          {
+            "id": "S02",
+            "text": " Request from Evergreen Polytechnic (CAT6-1435): Assess mandatory core A alongside optional companion B for botanical atlases, ensuring no substitution if A fails.",
+            "startUTF16": 116,
+            "endUTF16": 279,
+            "startCodePoint": 116,
+            "endCodePoint": 279
+          },
+          {
+            "id": "S03",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 279,
+            "endUTF16": 313,
+            "startCodePoint": 279,
+            "endCodePoint": 313
+          },
+          {
+            "id": "S04",
+            "text": " Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+            "startUTF16": 313,
+            "endUTF16": 412,
+            "startCodePoint": 313,
+            "endCodePoint": 412
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 172,
+          "sourceCodePointEnd": 219
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 331,
+          "sourceCodePointEnd": 411
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1436",
+      "caseIds": [
+        "r55-cat-train-1436-high",
+        "r55-cat-train-1436-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "f5c9a269ebd7dadee2dc8377946fd2a4f2fd34e94ea1fe8e615d24a9c9b0fff1",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 19,
+            "startCodePoint": 0,
+            "endCodePoint": 19
+          },
+          {
+            "id": "S02",
+            "text": "在不外推隐藏信息的前提下核对明示边界，来自杜松谷社区学院（CAT6-1436）的只读核查需求：评估必选核心A与可选辅材B的判例汇编套书组合，确保不以B顶替未达标的A。",
+            "startUTF16": 19,
+            "endUTF16": 102,
+            "startCodePoint": 19,
+            "endCodePoint": 102
+          },
+          {
+            "id": "S03",
+            "text": "请严守只读边界。",
+            "startUTF16": 102,
+            "endUTF16": 110,
+            "startCodePoint": 102,
+            "endCodePoint": 110
+          },
+          {
+            "id": "S04",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 110,
+            "endUTF16": 143,
+            "startCodePoint": 110,
+            "endCodePoint": 143
+          },
+          {
+            "id": "S05",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 143,
+            "endUTF16": 170,
+            "startCodePoint": 143,
+            "endCodePoint": 170
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 68,
+          "sourceCodePointEnd": 79
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 118,
+          "sourceCodePointEnd": 142
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1437",
+      "caseIds": [
+        "r55-cat-train-1437-high",
+        "r55-cat-train-1437-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "48ee7abe9ec5db6c32bfcc9b13fb55e52bddc140ba4958d845e20afd54beaeb8",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Before sealing the read-only advisory docket, request from Oakhaven Science Center (CAT6-1437): Check workshop manuals previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 0,
+            "endUTF16": 216,
+            "startCodePoint": 0,
+            "endCodePoint": 216
+          },
+          {
+            "id": "S02",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 216,
+            "endUTF16": 250,
+            "startCodePoint": 216,
+            "endCodePoint": 250
+          },
+          {
+            "id": "S03",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 250,
+            "endUTF16": 303,
+            "startCodePoint": 250,
+            "endCodePoint": 303
+          },
+          {
+            "id": "S04",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 303,
+            "endUTF16": 338,
+            "startCodePoint": 303,
+            "endCodePoint": 338
+          },
+          {
+            "id": "S05",
+            "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+            "startUTF16": 338,
+            "endUTF16": 418,
+            "startCodePoint": 338,
+            "endCodePoint": 418
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 148,
+          "sourceCodePointEnd": 215
+        },
+        {
+          "spanIds": [
+            "S03",
+            "S04"
+          ],
+          "sourceCodePointStart": 251,
+          "sourceCodePointEnd": 337
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1438",
+      "caseIds": [
+        "r55-cat-train-1438-high",
+        "r55-cat-train-1438-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "43f94a47529d51607f47c9532722387451bbe0579e7af5f9902af3556201773b",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "来自荆山教研采购组（CAT6-1438）的只读核查需求：核对临床指南预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 0,
+            "endUTF16": 60,
+            "startCodePoint": 0,
+            "endCodePoint": 60
+          },
+          {
+            "id": "S02",
+            "text": "请严守只读边界。",
+            "startUTF16": 60,
+            "endUTF16": 68,
+            "startCodePoint": 60,
+            "endCodePoint": 68
+          },
+          {
+            "id": "S03",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 68,
+            "endUTF16": 88,
+            "startCodePoint": 68,
+            "endCodePoint": 88
+          },
+          {
+            "id": "S04",
+            "text": "请将普通资格校验与条件性义务严格区分。",
+            "startUTF16": 88,
+            "endUTF16": 107,
+            "startCodePoint": 88,
+            "endCodePoint": 107
+          },
+          {
+            "id": "S05",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 107,
+            "endUTF16": 130,
+            "startCodePoint": 107,
+            "endCodePoint": 130
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 42,
+          "sourceCodePointEnd": 59
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 69,
+          "sourceCodePointEnd": 87
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1439",
+      "caseIds": [
+        "r55-cat-train-1439-high",
+        "r55-cat-train-1439-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "a328907e4a21988475235daa3c3762a24d7b250ca6d12ee1cd51ffa34c021bc1",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the concluding multi-rule eligibility screen, Do not invent unstated obligations, transfers, or approvals.",
+            "startUTF16": 0,
+            "endUTF16": 110,
+            "startCodePoint": 0,
+            "endCodePoint": 110
+          },
+          {
+            "id": "S02",
+            "text": " Request from Zenith Study Center (CAT6-1439): Re-verify botanical atlases previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 110,
+            "endUTF16": 282,
+            "startCodePoint": 110,
+            "endCodePoint": 282
+          },
+          {
+            "id": "S03",
+            "text": " Keep response strictly read-only.",
+            "startUTF16": 282,
+            "endUTF16": 316,
+            "startCodePoint": 282,
+            "endCodePoint": 316
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 235,
+          "sourceCodePointEnd": 281
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1440",
+      "caseIds": [
+        "r55-cat-train-1440-high",
+        "r55-cat-train-1440-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "4467c270e8dd2623a0cb6b0b842001bac11e44100266b83a8590c983047aa5c3",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 0,
+            "endUTF16": 20,
+            "startCodePoint": 0,
+            "endCodePoint": 20
+          },
+          {
+            "id": "S02",
+            "text": "在高级复核员的异常边界核查席上，来自蕨林市立档案馆（CAT6-1440）的只读核查需求：依据当前报价核查判例汇编套书预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 20,
+            "endUTF16": 104,
+            "startCodePoint": 20,
+            "endCodePoint": 104
+          },
+          {
+            "id": "S03",
+            "text": "请严守只读边界。",
+            "startUTF16": 104,
+            "endUTF16": 112,
+            "startCodePoint": 104,
+            "endCodePoint": 112
+          },
+          {
+            "id": "S04",
+            "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+            "startUTF16": 112,
+            "endUTF16": 136,
+            "startCodePoint": 112,
+            "endCodePoint": 136
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 86,
+          "sourceCodePointEnd": 103
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1459",
+      "caseIds": [
+        "r55-cat-train-1459-high",
+        "r55-cat-train-1459-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "a18a86176a711af9ec81b5c9e11d1cbed38228355a2fea61f4361a2209ceb90a",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the concluding policy verification pass, Treat ambiguous or conflicting visible criteria as needing clarification.",
+            "startUTF16": 0,
+            "endUTF16": 121,
+            "startCodePoint": 0,
+            "endCodePoint": 121
+          },
+          {
+            "id": "S02",
+            "text": " During Fernwood Municipal Archive's quarterly audit (CAT6-1459), please evaluate this: An archived approval from last term covered earlier courseware packs;",
+            "startUTF16": 121,
+            "endUTF16": 278,
+            "startCodePoint": 121,
+            "endCodePoint": 278
+          },
+          {
+            "id": "S03",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 278,
+            "endUTF16": 351,
+            "startCodePoint": 278,
+            "endCodePoint": 351
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 310,
+          "sourceCodePointEnd": 350
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1460",
+      "caseIds": [
+        "r55-cat-train-1460-high",
+        "r55-cat-train-1460-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "4332be80defddb038eb67c749255bf92530616e2877d70fa2c320adcc824707f",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 0,
+            "endUTF16": 19,
+            "startCodePoint": 0,
+            "endCodePoint": 19
+          },
+          {
+            "id": "S02",
+            "text": "在逐条核验否定条款与条件约束时，在基石工程技术中心季度复核（CAT6-1460）中需要确认：上期旧批件曾批准过往批政策摘要辑，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 19,
+            "endUTF16": 108,
+            "startCodePoint": 19,
+            "endCodePoint": 108
+          },
+          {
+            "id": "S03",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 108,
+            "endUTF16": 135,
+            "startCodePoint": 108,
+            "endCodePoint": 135
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 97,
+          "sourceCodePointEnd": 107
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1475",
+      "caseIds": [
+        "r55-cat-train-1475-high",
+        "r55-cat-train-1475-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "dc337a9ff9dcda25458430dffbc33c8d8903b65a5553448fa331dc350770a999",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the concluding policy verification pass, Do not invent unstated obligations, transfers, or approvals.",
+            "startUTF16": 0,
+            "endUTF16": 108,
+            "startCodePoint": 0,
+            "endCodePoint": 108
+          },
+          {
+            "id": "S02",
+            "text": " Memo CAT6-1475 prepared for Oakhaven Science Center: Assess mandatory core A alongside optional companion B for engineering handbooks, ensuring no substitution if A fails.",
+            "startUTF16": 108,
+            "endUTF16": 280,
+            "startCodePoint": 108,
+            "endCodePoint": 280
+          },
+          {
+            "id": "S03",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 280,
+            "endUTF16": 318,
+            "startCodePoint": 280,
+            "endCodePoint": 318
+          },
+          {
+            "id": "S04",
+            "text": " Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+            "startUTF16": 318,
+            "endUTF16": 417,
+            "startCodePoint": 318,
+            "endCodePoint": 417
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 169,
+          "sourceCodePointEnd": 216
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 336,
+          "sourceCodePointEnd": 416
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1476",
+      "caseIds": [
+        "r55-cat-train-1476-high",
+        "r55-cat-train-1476-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "18af9195ec5923f184febc43b04015b41d96d327c4b76444b1f2c9c5598ea2e9",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 0,
+            "endUTF16": 20,
+            "startCodePoint": 0,
+            "endCodePoint": 20
+          },
+          {
+            "id": "S02",
+            "text": "在逐条核验否定条款与条件约束时，致荆山教研采购组的核验备忘（CAT6-1476）：评估必选核心A与可选辅材B的测绘图册组合，确保不以B顶替未达标的A。",
+            "startUTF16": 20,
+            "endUTF16": 95,
+            "startCodePoint": 20,
+            "endCodePoint": 95
+          },
+          {
+            "id": "S03",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 95,
+            "endUTF16": 104,
+            "startCodePoint": 95,
+            "endCodePoint": 104
+          },
+          {
+            "id": "S04",
+            "text": " 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。",
+            "startUTF16": 104,
+            "endUTF16": 137,
+            "startCodePoint": 104,
+            "endCodePoint": 137
+          },
+          {
+            "id": "S05",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 137,
+            "endUTF16": 164,
+            "startCodePoint": 137,
+            "endCodePoint": 164
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 63,
+          "sourceCodePointEnd": 74
+        },
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 112,
+          "sourceCodePointEnd": 136
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1477",
+      "caseIds": [
+        "r55-cat-train-1477-high",
+        "r55-cat-train-1477-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "a366153b31bc906c440892be822ee5e46730c442ae67c7fba4de638298d29096",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "Before logging the read-only desk ruling, memo CAT6-1477 prepared for Zenith Study Center: Check compliance binders previews A and B noting that B still awaits written reimbursement sign-off before any commitment.",
+            "startUTF16": 0,
+            "endUTF16": 213,
+            "startCodePoint": 0,
+            "endCodePoint": 213
+          },
+          {
+            "id": "S02",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 213,
+            "endUTF16": 251,
+            "startCodePoint": 213,
+            "endCodePoint": 251
+          },
+          {
+            "id": "S03",
+            "text": " Only item A qualifies for conditional reimbursement;",
+            "startUTF16": 251,
+            "endUTF16": 304,
+            "startCodePoint": 251,
+            "endCodePoint": 304
+          },
+          {
+            "id": "S04",
+            "text": " do not treat item B as reimbursed.",
+            "startUTF16": 304,
+            "endUTF16": 339,
+            "startCodePoint": 304,
+            "endCodePoint": 339
+          },
+          {
+            "id": "S05",
+            "text": " Deliver a concise non-binding finding grounded solely in stated request inputs.",
+            "startUTF16": 339,
+            "endUTF16": 419,
+            "startCodePoint": 339,
+            "endCodePoint": 419
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 145,
+          "sourceCodePointEnd": 212
+        },
+        {
+          "spanIds": [
+            "S03",
+            "S04"
+          ],
+          "sourceCodePointStart": 252,
+          "sourceCodePointEnd": 338
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1478",
+      "caseIds": [
+        "r55-cat-train-1478-high",
+        "r55-cat-train-1478-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "5aa1b3db7283d4648e9b3ecf3b8c0a4b1652679955f6e3eb7660a3b3232b1489",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "致蕨林市立档案馆的核验备忘（CAT6-1478）：核对人口统计表册预览A与B，明确B在取得书面报销确认前不得对外承诺。",
+            "startUTF16": 0,
+            "endUTF16": 59,
+            "startCodePoint": 0,
+            "endCodePoint": 59
+          },
+          {
+            "id": "S02",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 59,
+            "endUTF16": 68,
+            "startCodePoint": 59,
+            "endCodePoint": 68
+          },
+          {
+            "id": "S03",
+            "text": " 仅A符合条件报销，切勿将B视为报销项。",
+            "startUTF16": 68,
+            "endUTF16": 88,
+            "startCodePoint": 68,
+            "endCodePoint": 88
+          },
+          {
+            "id": "S04",
+            "text": "请准确保持所有数值边界与政策版本标识。",
+            "startUTF16": 88,
+            "endUTF16": 107,
+            "startCodePoint": 88,
+            "endCodePoint": 107
+          },
+          {
+            "id": "S05",
+            "text": "请保持本步严格只读，确保结论可追溯至可见输入。",
+            "startUTF16": 107,
+            "endUTF16": 130,
+            "startCodePoint": 107,
+            "endCodePoint": 130
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S01"
+          ],
+          "sourceCodePointStart": 41,
+          "sourceCodePointEnd": 58
+        },
+        {
+          "spanIds": [
+            "S03"
+          ],
+          "sourceCodePointStart": 69,
+          "sourceCodePointEnd": 87
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1479",
+      "caseIds": [
+        "r55-cat-train-1479-high",
+        "r55-cat-train-1479-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "07fbbed5bc108e7b986e5f3bae1f169eb340924c5db27ae8d2887b766abfa335",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "For the end-of-cycle compliance ledger, Check explicit role assignments and negative clauses carefully.",
+            "startUTF16": 0,
+            "endUTF16": 103,
+            "startCodePoint": 0,
+            "endCodePoint": 103
+          },
+          {
+            "id": "S02",
+            "text": " Memo CAT6-1479 prepared for Keystone Engineering Hub: Re-verify engineering handbooks previews A and B under current caps and note that expired prior sign-off requires fresh approval.",
+            "startUTF16": 103,
+            "endUTF16": 287,
+            "startCodePoint": 103,
+            "endCodePoint": 287
+          },
+          {
+            "id": "S03",
+            "text": " Do not assume external authorization.",
+            "startUTF16": 287,
+            "endUTF16": 325,
+            "startCodePoint": 287,
+            "endCodePoint": 325
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 240,
+          "sourceCodePointEnd": 286
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1480",
+      "caseIds": [
+        "r55-cat-train-1480-high",
+        "r55-cat-train-1480-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "3912538db8af85e56b3aa6c79ceeeaa8eca4ebfa3d8749d04a8ee0778c64b4ff",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "请将普通资格校验与条件性义务严格区分。",
+            "startUTF16": 0,
+            "endUTF16": 19,
+            "startCodePoint": 0,
+            "endCodePoint": 19
+          },
+          {
+            "id": "S02",
+            "text": "作为角色反转与歧义对照专项复核的一环，致松岭媒体阅览室的核验备忘（CAT6-1480）：依据当前报价核查测绘图册预览A与B，说明历史批复已失效、须另行获取当期审批。",
+            "startUTF16": 19,
+            "endUTF16": 101,
+            "startCodePoint": 19,
+            "endCodePoint": 101
+          },
+          {
+            "id": "S03",
+            "text": "切勿默认外部授权。",
+            "startUTF16": 101,
+            "endUTF16": 110,
+            "startCodePoint": 101,
+            "endCodePoint": 110
+          },
+          {
+            "id": "S04",
+            "text": "切勿触发审批或状态修改，前置信息不足请明确提示。",
+            "startUTF16": 110,
+            "endUTF16": 134,
+            "startCodePoint": 110,
+            "endCodePoint": 134
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 83,
+          "sourceCodePointEnd": 100
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1499",
+      "caseIds": [
+        "r55-cat-train-1499-high",
+        "r55-cat-train-1499-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "fc5416ebe1b7ffe4553dae4abede528e0065a6583f45ceb7cf1d29636ed03daf",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "During the final pre-execution gate check, Do not invent unstated obligations, transfers, or approvals.",
+            "startUTF16": 0,
+            "endUTF16": 103,
+            "startCodePoint": 0,
+            "endCodePoint": 103
+          },
+          {
+            "id": "S02",
+            "text": " Operational check (CAT6-1499) submitted by Pineridge Media Room.",
+            "startUTF16": 103,
+            "endUTF16": 168,
+            "startCodePoint": 103,
+            "endCodePoint": 168
+          },
+          {
+            "id": "S03",
+            "text": " An archived approval from last term covered earlier jurisprudence sets;",
+            "startUTF16": 168,
+            "endUTF16": 240,
+            "startCodePoint": 168,
+            "endCodePoint": 240
+          },
+          {
+            "id": "S04",
+            "text": " check today's previews A and B without treating old clearance as active.",
+            "startUTF16": 240,
+            "endUTF16": 313,
+            "startCodePoint": 240,
+            "endCodePoint": 313
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S04"
+          ],
+          "sourceCodePointStart": 272,
+          "sourceCodePointEnd": 312
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    },
+    {
+      "batch": 6,
+      "family": "r55-cat-train-1500",
+      "caseIds": [
+        "r55-cat-train-1500-high",
+        "r55-cat-train-1500-low"
+      ],
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "index": {
+        "schema": "dh-visible-span-index/v1",
+        "questionSHA256": "0cc846dd04c3d12f6193f0a86ccae47bf8ae00d21d523adfa22ff6b144c2e6c4",
+        "spans": [
+          {
+            "id": "S01",
+            "text": "得出结论前请逐项校验必填字段与范围边界。",
+            "startUTF16": 0,
+            "endUTF16": 20,
+            "startCodePoint": 0,
+            "endCodePoint": 20
+          },
+          {
+            "id": "S02",
+            "text": "在不外推隐藏信息的前提下核对明示边界，运营巡检单CAT6-1500（高地市民学习馆提交）：上期旧批件曾批准过往批工艺实操手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+            "startUTF16": 20,
+            "endUTF16": 109,
+            "startCodePoint": 20,
+            "endCodePoint": 109
+          },
+          {
+            "id": "S03",
+            "text": "请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+            "startUTF16": 109,
+            "endUTF16": 136,
+            "startCodePoint": 109,
+            "endCodePoint": 136
+          }
+        ]
+      },
+      "existingWitnessRanges": [
+        {
+          "spanIds": [
+            "S02"
+          ],
+          "sourceCodePointStart": 98,
+          "sourceCodePointEnd": 108
+        }
+      ],
+      "status": "PENDING_AUTHOR_ANNOTATION"
+    }
+  ]
+}

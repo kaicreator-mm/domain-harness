@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {domains,dimensions,planStage,domainDisposition,rotateFocus} from './closure-policy.mjs';
+const root=new URL('../../../../',import.meta.url);
+const read=p=>fs.readFileSync(new URL(p,root));
+const c=JSON.parse(read('docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_6_DM2_REVIEW.json'));
+const old=JSON.parse(read('docs/product/DomainHarness_v0.11.10_TASK_DAG.json'));
+for(const [p,expected] of Object.entries(c.sourcePins)){const b=read(p);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),expected);}
+assert.equal(old.status,'ACTIVE_R5_5');assert.equal(c.ads.active,false);assert.equal(c.transition.canonicalChangesUntilFreeze,false);
+assert.equal(old.nodes.length,68);assert.equal(old.nodes.reduce((a,n)=>a+n.depends.length,0),114);assert.equal(old.nodes.filter(x=>x.status.startsWith('COMPLETE')).length,44);
+assert.deepEqual([...domains].sort(),old.r5_5DM2.policy.domains.map(x=>x.id).sort());
+assert.deepEqual(c.schedule.domainOrder,domains);assert.deepEqual(c.budget.fixtureDimensions,dimensions);
+assert.equal(c.product.totalCases,old.r5_5DM2.policy.panelBudget.totalTargetCases);assert.equal(c.product.totalFamilies,30000);
+const ledger=Object.fromEntries(dimensions.map(k=>[k,{spent:10,requested:5,cap:15}]));
+const common={active:true,domainOrder:domains,focus:'catalog',domain:'catalog',gpuActive:0,prepActive:0,blockedOperation:false,deniedOperationOverlap:false,independentAccess:false,scopeReady:true,sourceReady:true,projectionBound:true,exactAdmission:true,operationAuthorized:true,hardFailure:false,budgetAuthorized:true,priorCostsRetained:true,ledgerIdentityBound:true,ledger,priorFocusHold:false};
+const m={...common,operation:'MODEL',methodMode:'BOOTSTRAP',methodIdentityBound:true,bootstrapContractBound:true,bootstrapAuthorized:true,residualAdmitted:true,fit:true,trainableGap:true};
+const prepLedger={...ledger,...Object.fromEntries(['gpuMillis','peakVramMiB','fitUpdates'].map(k=>[k,{...ledger[k],requested:0}]))};
+const prep={...common,ledger:prepLedger,operation:'PREP',domain:'inventory-fulfillment',prepMode:'SOURCE_ONLY',gpuActive:1,priorFocusHold:true,independentScope:true};
+const d={...common,completePairs:true,declaredTierComplete:true,plannedDenominatorBound:true,budgetIncomplete:false,methodReceipt:true,independentDisposition:true,exactScope:true,blocked:false,actualD0:true,actualMatched:true,actualToolWitnessRequired:true,actualToolWitness:true,fit:true,actualUpdates:true,exactExport:true,exactReload:true,outcome:'POSITIVE',comparisonMode:'MATCHED_MODEL',meaningfulGain:true,retentionPass:true};
+const d0={...d,outcome:'D0_SUFFICIENT',fit:false,noFitReasonBound:true,comparisonMode:'D0_ADEQUACY',d0AdequacyProtocolBound:true};
+const neg={...d,outcome:'NEGATIVE',fit:false,noFitReasonBound:true};
+const rot={...common,domain:'inventory-fulfillment',nextScopeReady:true,authorizedSchedule:true,transitionIdentityBound:true,priorDisposition:'BLOCKED',priorFocusHold:true,independentScope:true,explicitBlockedDisposition:true,returnCondition:true,methodMode:'REUSED',methodReceipt:true,methodIdentityBound:true,methodApplicabilityBound:true};
+const normal={...rot,priorDisposition:'NEGATIVE_COMPLETE_SCOPED',priorFocusHold:false,priorMethodReceipt:true};
+const cases=[];
+const add=(f,input,want,diag)=>cases.push([f,input,want,diag]);
+const deny=(f,base,changes,diag)=>{for(const change of changes)add(f,{...base,...change},'HOLD',diag)};
+add(planStage,m,'MODEL_STAGE_CANDIDATE_ONLY');
+deny(planStage,m,[{active:false},{gpuActive:1},{gpuActive:2},{prepActive:2},{blockedOperation:true},{deniedOperationOverlap:true},{deniedOperationOverlap:undefined},{independentAccess:true},{methodIdentityBound:false},{bootstrapAuthorized:undefined},{bootstrapContractBound:false},{budgetAuthorized:false},{trainableGap:false},{residualAdmitted:false},{hardFailure:true},{domain:'inventory-fulfillment'},{fit:undefined},{fit:false},{priorFocusHold:true},{priorFocusHold:undefined},{projectionBound:false},{operationAuthorized:undefined},{sourceReady:undefined},{domainOrder:[...domains.slice(0,-1),domains[0]]},{domainOrder:[...domains.slice(0,-1),'unknown']}]);
+add(planStage,{...m,fit:false,noFitReasonBound:true},'MODEL_STAGE_CANDIDATE_ONLY');
+deny(planStage,m,[{ledger:{...ledger,gpuMillis:{spent:11,requested:5,cap:15}}},{ledger:{...ledger,peakVramMiB:{spent:10,requested:16,cap:15}}},{ledger:{...ledger,cpuMillis:undefined}},{ledgerIdentityBound:false},{priorCostsRetained:false}],'BUDGET_INCOMPLETE');
+add(planStage,{...m,ledger:{...ledger,peakVramMiB:{spent:14,requested:15,cap:15}}},'MODEL_STAGE_CANDIDATE_ONLY');
+add(planStage,prep,'PREP_CANDIDATE');
+add(planStage,{...prep,prepMode:'AUTHORIZED_TRAIN_CAL_DEV_PREPARATION'},'PREP_CANDIDATE');
+deny(planStage,prep,[{deniedOperationOverlap:true},{deniedOperationOverlap:undefined},{blockedOperation:true},{independentAccess:true},{independentAccess:undefined},{independentScope:false},{priorFocusHold:undefined},{sourceReady:false},{projectionBound:false},{operationAuthorized:false},{exactAdmission:false},{domain:'repair-quote'},{domain:undefined},{focus:domains.at(-1),domain:undefined},{focus:domains.at(-1),domain:domains[0]},{prepActive:1},{prepMode:undefined},{ledger:{...prepLedger,gpuMillis:{spent:10,requested:1,cap:15}}},{ledger:{...prepLedger,fitUpdates:{spent:10,requested:1,cap:15}}},{ledger:{...prepLedger,peakVramMiB:{spent:10,requested:1,cap:15}}}]);
+deny(planStage,prep,[{ledger:{...prepLedger,cpuMillis:{spent:15,requested:1,cap:15}}}],'BUDGET_INCOMPLETE');
+add(domainDisposition,d,'RESEARCH_COMPLETE_SCOPED');
+add(domainDisposition,neg,'NEGATIVE_COMPLETE_SCOPED');
+add(domainDisposition,d0,'NO_MODEL_D0_SUFFICIENT');
+add(domainDisposition,{...d0,actualToolWitnessRequired:false,actualToolWitness:false},'NO_MODEL_D0_SUFFICIENT');
+for(const base of [d,d0,neg]){
+ deny(domainDisposition,base,[{blocked:true},{deniedOperationOverlap:true},{deniedOperationOverlap:undefined},{hardFailure:true},{actualD0:false},{actualD0:undefined},{actualMatched:false},{actualToolWitnessRequired:undefined},{actualToolWitnessRequired:true,actualToolWitness:false},{completePairs:false},{declaredTierComplete:false},{plannedDenominatorBound:undefined},{methodReceipt:false},{independentDisposition:false},{exactScope:false},{fit:undefined}]);
+ deny(domainDisposition,base,[{budgetIncomplete:true},{budgetIncomplete:undefined},{ledgerIdentityBound:false},{ledger:{...ledger,evalCases:{spent:16,cap:15}}}],'BUDGET_INCOMPLETE');
+}
+deny(domainDisposition,d,[{exactExport:false},{exactReload:false},{actualUpdates:false},{retentionPass:false},{meaningfulGain:false},{fit:false}]);
+deny(domainDisposition,d0,[{noFitReasonBound:undefined},{d0AdequacyProtocolBound:false},{comparisonMode:'MATCHED_MODEL'}]);
+deny(domainDisposition,neg,[{noFitReasonBound:undefined},{comparisonMode:'D0_ADEQUACY'}]);
+add(rotateFocus,rot,'SCOPED_ROTATION_CANDIDATE_KEEP_PRIOR_HOLD');
+add(rotateFocus,normal,'NEXT_FOCUS_CANDIDATE');
+for(const base of [rot,normal])deny(rotateFocus,base,[{deniedOperationOverlap:true},{deniedOperationOverlap:undefined},{blockedOperation:true},{independentAccess:true},{independentAccess:undefined},{authorizedSchedule:false},{operationAuthorized:false},{projectionBound:false},{sourceReady:false},{transitionIdentityBound:false},{ledgerIdentityBound:false},{methodIdentityBound:false},{methodApplicabilityBound:false},{domain:'repair-quote'},{domain:undefined},{focus:domains.at(-1)},{gpuActive:1},{priorCostsRetained:false}]);
+deny(rotateFocus,rot,[{ledger:{...ledger,cpuMillis:{spent:15,requested:1,cap:15}}}],'BUDGET_INCOMPLETE');
+deny(rotateFocus,rot,[{independentScope:false},{returnCondition:false},{explicitBlockedDisposition:false},{priorFocusHold:false},{priorDisposition:'BUDGET_INCOMPLETE'}]);
+deny(rotateFocus,normal,[{priorMethodReceipt:false},{priorFocusHold:true}]);
+add(rotateFocus,{...normal,domain:'repair-quote',authorizedOverride:true,overrideReasonBound:true},'NEXT_FOCUS_CANDIDATE');
+deny(rotateFocus,normal,[{domain:'repair-quote',authorizedOverride:true}]);
+for(const [f,input,want,diag] of cases){const x=f(input);assert.equal(x.status,want,JSON.stringify({f:f.name,input,want,actual:x}));assert.equal(x.dispatch,false);assert.equal(x.qualification,false);if(diag)assert.equal(x.diagnostic,diag);}
+console.log(JSON.stringify({status:'R56_FOCUSED_DELTA_FIXTURES_PASS',fixtures:cases.length,sourcePins:4,domains:12,resourceDimensions:dimensions.length,canonicalNodes:68,staticEdges:114,completed:44,active:false,dispatch:false}));

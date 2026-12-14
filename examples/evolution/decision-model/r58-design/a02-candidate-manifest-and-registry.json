@@ -1,0 +1,162 @@
+{
+  "schema": "dh-r58-a02-preparation/v1",
+  "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+  "actualAssetRead": false,
+  "commonContractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+  "fixtureChecks": [
+    "valid fixture",
+    "wrong bytes",
+    "wrong scope",
+    "family duplicate",
+    "unknown family",
+    "duplicate row",
+    "label leakage field",
+    "bad action binding",
+    "wrong consumption"
+  ],
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "registry",
+        "required": true,
+        "scopeId": "r58.a02.registry-and-admission/v1"
+      },
+      {
+        "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "admission-control",
+        "required": true,
+        "scopeId": "r58.a02.registry-and-admission/v1"
+      },
+      {
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+        "evidenceClass": "ACTUAL",
+        "itemId": "existing-asset-reuse",
+        "required": true,
+        "scopeId": "r5.1.dm1.tabular-risk/v1"
+      },
+      {
+        "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "custody-and-gaps",
+        "required": true,
+        "scopeId": "r58.a02.registry-and-admission/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "664189b99d504dd4e02896ab073b11b08034770527bd678405e158698f84c73b",
+    "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+    "unitId": "A02"
+  },
+  "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+  "registryCandidateDigest": "c9d3ec39b02b069545ea59c6eddd636a8e9990bf247efa5772711abeed28ce45",
+  "status": "CANDIDATE_PENDING_MANIFEST_REVIEW",
+  "contract": {
+    "scopeId": "r58.a02.registry-and-admission/v1",
+    "role": "COMMON",
+    "unitId": "A02",
+    "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+    "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+    "purpose": "registry and purpose-specific reuse verification, not new fit",
+    "required": [
+      "registry",
+      "admission-control",
+      "custody-and-gaps"
+    ],
+    "limits": [
+      "train-only verification",
+      "no independent-reference content",
+      "no model calls",
+      "no production qualification"
+    ]
+  },
+  "registryCandidate": {
+    "assetId": "r5.1.dm1.tabular-risk/train-export",
+    "version": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+    "sourceTree": "54cae0d76fbb3b479cf21055cef808f540426acb",
+    "path": "examples/evolution/decision-model/r5_1-d1-05-independent/tabular-risk/train-export.json",
+    "blob": "508656b7850c0bb8188bf1b235e67698a501e947",
+    "bytes": 189830,
+    "sha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+    "scopeId": "r5.1.dm1.tabular-risk/v1",
+    "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+    "sourceManifestBlob": "5b8d20713b2a9b68c8ad557d014579266e37d8e1",
+    "sourceManifestDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+    "rightsDisposition": "historical independent-author released train-only export, current owner requests bounded research reuse; no inferred new fit or redistribution right",
+    "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+    "split": "train",
+    "familyNamespace": "r5.1.dm1.tabular-risk/v1@67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+    "lineage": {
+      "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+      "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+      "thresholdPolicyDigest": "d7c2af2643ea2042053f1fc3f38c7c25802d640c41ab9d35a348399b476b7770",
+      "sourceReview": {
+        "issue": 1856,
+        "comment": 7447778092
+      }
+    },
+    "consumptionHistory": {
+      "historicalTrainReceiptComment": 7447915682,
+      "trainReceiptBlob": "ba9f15351a97cd152d3940384c9d1bbf107e0af7",
+      "recipe": "tabular-risk-01",
+      "prefixFamilies": 24,
+      "rows": 112,
+      "consumptionDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770"
+    },
+    "referenceCustodian": "historical independent author/controller; only released train export may be read",
+    "admissionStatus": "DISCOVERED",
+    "limitations": [
+      "no read of custody archive or cal/dev/research/product-Q",
+      "historical cross-split disjointness attested by independent author, not independently recomputed by implementer",
+      "no actual bytes fetched in preparation",
+      "not admitted until reviewed exact manifest and actual verification"
+    ]
+  },
+  "actualPreparation": {
+    "job": "job_01M9QVD09Z00PC068PZX95EFGT",
+    "exit": 0,
+    "host": "aliyun-sg",
+    "kind": "synthetic fixture tests and exact candidate manifest generation; not actual asset verification"
+  },
+  "sourceEvidence": {
+    "releasedTrainExport": {
+      "issue": 1856,
+      "comment": 7447778092
+    },
+    "historicalConsumption": {
+      "issue": 1856,
+      "comment": 7447915682
+    },
+    "manifest": {
+      "head": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+      "blob": "5b8d20713b2a9b68c8ad557d014579266e37d8e1",
+      "sha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+    },
+    "treeEntry": {
+      "head": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+      "tree": "54cae0d76fbb3b479cf21055cef808f540426acb",
+      "path": "examples/evolution/decision-model/r5_1-d1-05-independent/tabular-risk/train-export.json",
+      "blob": "508656b7850c0bb8188bf1b235e67698a501e947",
+      "bytes": 189830
+    }
+  },
+  "remaining": [
+    "independent reviewer confirms candidate manifest and exact train-only release; verify manifest freeze and operation authority before actual data read",
+    "perform exact byte/schema/family/consumption checks on the single released train export; do not read custody archive or protected splits",
+    "bind current reviewed admission disposition and custody/history, complete actual registry and admission controls before unit acceptance; fixture tests are not full runtime authentication"
+  ],
+  "experience": {
+    "id": "R58-A02-PREP-03",
+    "lesson": "Resolve the actual released train-only Git object from historical independent author evidence and exact tree, distinguish source scenario counts from recipe label counts, reuse original export shape and historical consumed-row digest; validate with synthetic fixtures first and do not promote metadata or fixture pass to actual admission."
+  },
+  "counts": {
+    "researchDelivered": 1,
+    "researchTotal": 11,
+    "legacyComplete": 47,
+    "legacyTerminal": 48
+  },
+  "dispatch": false,
+  "qualification": false
+}

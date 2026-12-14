@@ -1,0 +1,2040 @@
+{
+  "r55-document-compliance-train-0021-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0021-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0022-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ]
+      }
+    }
+  },
+  "r55-document-compliance-train-0022-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0023-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "other1"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0023-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0024-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0024-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "audit1"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0025-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0025-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0026-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "REVOKED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0026-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0027-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0027-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0028-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0028-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0029-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "old1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0029-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0030-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "wrong1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0030-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0031-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": "{\"broken\":1"
+    }
+  },
+  "r55-document-compliance-train-0031-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0032-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": "invoice",
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0032-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0033-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-document-compliance-train-0033-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0034-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ],
+        [
+          "D1",
+          "b"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      },
+      "b": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0034-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0035-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0035-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0036-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0036-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0037-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0037-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0038-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0038-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0039-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": []
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0039-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0040-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "invalid owner 1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0040-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "invoice"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner1",
+        "attachments": [
+          "invoice"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0041-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0041-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0042-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ]
+      }
+    }
+  },
+  "r55-document-compliance-train-0042-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0043-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "other2"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0043-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0044-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0044-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "audit2"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0045-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0045-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0046-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "REVOKED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0046-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0047-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0047-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0048-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0048-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0049-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "old2",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0049-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0050-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "wrong2",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0050-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0051-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": "{\"broken\":2"
+    }
+  },
+  "r55-document-compliance-train-0051-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0052-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": "packing",
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0052-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0053-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-document-compliance-train-0053-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0054-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ],
+        [
+          "D1",
+          "b"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      },
+      "b": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  },
+  "r55-document-compliance-train-0054-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0055-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0055-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0056-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0056-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0057-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0057-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0058-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0058-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0059-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": []
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0059-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0060-a": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "invalid owner 2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "RECORDED"
+      }
+    }
+  },
+  "r55-document-compliance-train-0060-b": {
+    "tables": {
+      "documents": [
+        [
+          "D1",
+          "a"
+        ]
+      ],
+      "document_rules": [
+        [
+          "packing"
+        ]
+      ]
+    },
+    "files": {
+      "a": {
+        "documentId": "D1",
+        "revision": "v1",
+        "owner": "owner2",
+        "attachments": [
+          "packing"
+        ],
+        "approval": "PENDING"
+      }
+    }
+  }
+}

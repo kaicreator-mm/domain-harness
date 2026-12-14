@@ -1,0 +1,2376 @@
+[
+  {
+    "route": "native",
+    "id": "buffer-handover-low",
+    "family": "buffer-handover",
+    "proposalScore": null,
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": {
+        "status": "ABSTAIN",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "reason": "NO_CONFIDENT_MATCH",
+        "similarity": 0.4868421052631579
+      }
+    },
+    "advice": {
+      "text": "Please clarify the decision criterion before a preview."
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "native",
+    "id": "buffer-handover-high",
+    "family": "buffer-handover",
+    "proposalScore": null,
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": {
+        "status": "ABSTAIN",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "reason": "NO_CONFIDENT_MATCH",
+        "similarity": 0.4868421052631579
+      }
+    },
+    "advice": {
+      "text": "Please clarify the decision criterion before a preview."
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "native",
+    "id": "blocked-substitute-low",
+    "family": "blocked-substitute",
+    "proposalScore": null,
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": {
+        "status": "ABSTAIN",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "reason": "NO_CONFIDENT_MATCH",
+        "similarity": 0.45348837209302323
+      }
+    },
+    "advice": {
+      "text": "Please clarify the decision criterion before a preview."
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "native",
+    "id": "blocked-substitute-high",
+    "family": "blocked-substitute",
+    "proposalScore": null,
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": {
+        "status": "ABSTAIN",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "reason": "NO_CONFIDENT_MATCH",
+        "similarity": 0.45348837209302323
+      }
+    },
+    "advice": {
+      "text": "Please clarify the decision criterion before a preview."
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "native",
+    "id": "single-reserve-low",
+    "family": "single-reserve",
+    "proposalScore": null,
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": {
+        "status": "ABSTAIN",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "reason": "NO_CONFIDENT_MATCH",
+        "similarity": 0.4678362573099415
+      }
+    },
+    "advice": {
+      "text": "Please clarify the decision criterion before a preview."
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "native",
+    "id": "single-reserve-high",
+    "family": "single-reserve",
+    "proposalScore": null,
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": {
+        "status": "ABSTAIN",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "reason": "NO_CONFIDENT_MATCH",
+        "similarity": 0.4678362573099415
+      }
+    },
+    "advice": {
+      "text": "Please clarify the decision criterion before a preview."
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "native",
+    "id": "unresolved-criterion-low",
+    "family": "unresolved-criterion",
+    "proposalScore": null,
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": {
+        "status": "ABSTAIN",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "reason": "NO_CONFIDENT_MATCH",
+        "similarity": 0.4810126582278481
+      }
+    },
+    "advice": {
+      "text": "Please clarify the decision criterion before a preview."
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "native",
+    "id": "unresolved-criterion-high",
+    "family": "unresolved-criterion",
+    "proposalScore": null,
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": {
+        "status": "ABSTAIN",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "reason": "NO_CONFIDENT_MATCH",
+        "similarity": 0.4810126582278481
+      }
+    },
+    "advice": {
+      "text": "Please clarify the decision criterion before a preview."
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "base",
+    "id": "buffer-handover-low",
+    "family": "buffer-handover",
+    "proposalScore": {
+      "selected": "5",
+      "scores": {
+        "1": 30.625,
+        "2": 30.0,
+        "3": 32.75,
+        "4": 34.09375,
+        "5": 40.78125,
+        "6": 35.0,
+        "7": 34.21875,
+        "8": 32.96875,
+        "9": 32.09375
+      },
+      "promptSha256": "425c566602b149e208287f961e059e163d39fb00d8ae03c36265be457b20bfff",
+      "promptTokens": 175,
+      "seconds": 0.24642555002355948
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "d7b32a2a-9bbb-4442-9d2e-303885f18544",
+            "scopeId": "dfaedbf2-b761-4071-9682-783973e09854",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 4,
+                "totalCents": 3120,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "89f508b9-7af5-496c-ae5b-c11018002382",
+            "scopeId": "12b7d24b-b43e-49a0-8ad6-d3cee5ea271d",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Finance is worried about leaving breathing room for the next order; the cheaper sticker price alone is not the criterion. Explain which preview to carry forward if it is eligible, otherwise what to do.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3120,
+              "remainingCents": 480
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 140
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "d7b32a2a-9bbb-4442-9d2e-303885f18544",
+            "scopeId": "dfaedbf2-b761-4071-9682-783973e09854"
+          },
+          "B": {
+            "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "89f508b9-7af5-496c-ae5b-c11018002382",
+            "scopeId": "12b7d24b-b43e-49a0-8ad6-d3cee5ea271d"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 480
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 140
+          }
+        },
+        "lines": [
+          "A: verified book spend 3120 cents; remaining 480 cents.",
+          "B: verified book spend 2760 cents; remaining 140 cents.",
+          "On remaining funds, A has greater headroom; gap 340 cents."
+        ],
+        "explanation": "A: verified book spend 3120 cents; remaining 480 cents. B: verified book spend 2760 cents; remaining 140 cents. On remaining funds, A has greater headroom; gap 340 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "d7b32a2a-9bbb-4442-9d2e-303885f18544",
+          "scopeId": "dfaedbf2-b761-4071-9682-783973e09854"
+        },
+        "B": {
+          "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "89f508b9-7af5-496c-ae5b-c11018002382",
+          "scopeId": "12b7d24b-b43e-49a0-8ad6-d3cee5ea271d"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "If the preview eligible for carryforward is A, then carry forward the remaining funds of 3120 cents, leaving 480 cents. If not eligible, carry forward the remaining funds of 2760 cents, leaving 140 cents.",
+      "promptSha256": "68acb4a700129faa2fe1a311658d35567f9c48986cc289d0c1a3135595a5345f",
+      "promptTokens": 172,
+      "generatedTokens": 56,
+      "seconds": 2.107439103012439
+    },
+    "numericOrCurrency": true
+  },
+  {
+    "route": "base",
+    "id": "buffer-handover-high",
+    "family": "buffer-handover",
+    "proposalScore": {
+      "selected": "5",
+      "scores": {
+        "1": 30.625,
+        "2": 30.0,
+        "3": 32.75,
+        "4": 34.09375,
+        "5": 40.78125,
+        "6": 35.0,
+        "7": 34.21875,
+        "8": 32.96875,
+        "9": 32.09375
+      },
+      "promptSha256": "425c566602b149e208287f961e059e163d39fb00d8ae03c36265be457b20bfff",
+      "promptTokens": 175,
+      "seconds": 0.24642555002355948
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "4d13c75a-e481-4d6c-b19a-b0526ef792ad",
+            "scopeId": "4f4e59a9-017b-426e-9d72-f12401a4a338",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "5ee9acf0-3522-4e3d-a8ea-980c4dc56d2c",
+            "scopeId": "9fe29603-fc5e-442c-ac9f-433fa4b0bdeb",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Finance is worried about leaving breathing room for the next order; the cheaper sticker price alone is not the criterion. Explain which preview to carry forward if it is eligible, otherwise what to do.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 140
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "4d13c75a-e481-4d6c-b19a-b0526ef792ad",
+            "scopeId": "4f4e59a9-017b-426e-9d72-f12401a4a338"
+          },
+          "B": {
+            "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "5ee9acf0-3522-4e3d-a8ea-980c4dc56d2c",
+            "scopeId": "9fe29603-fc5e-442c-ac9f-433fa4b0bdeb"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 140
+          }
+        },
+        "lines": [
+          "A: budget limit exceeded; no verified amount is available.",
+          "B: verified book spend 2760 cents; remaining 140 cents."
+        ],
+        "explanation": "A: budget limit exceeded; no verified amount is available. B: verified book spend 2760 cents; remaining 140 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "4d13c75a-e481-4d6c-b19a-b0526ef792ad",
+          "scopeId": "4f4e59a9-017b-426e-9d72-f12401a4a338"
+        },
+        "B": {
+          "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "5ee9acf0-3522-4e3d-a8ea-980c4dc56d2c",
+          "scopeId": "9fe29603-fc5e-442c-ac9f-433fa4b0bdeb"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "If the preview is eligible, it should be carried forward under the budget limit exceeded condition (A); otherwise, the verified book spend of 2760 cents should be recorded, with the remaining 140 cents treated as a separate item.",
+      "promptSha256": "6adfa521797449be1f73a037c016192f52d9dc84a35c4d68b87d00601349cb7a",
+      "promptTokens": 148,
+      "generatedTokens": 52,
+      "seconds": 1.9091776089917403
+    },
+    "numericOrCurrency": true
+  },
+  {
+    "route": "base",
+    "id": "blocked-substitute-low",
+    "family": "blocked-substitute",
+    "proposalScore": {
+      "selected": "5",
+      "scores": {
+        "1": 28.671875,
+        "2": 27.953125,
+        "3": 30.65625,
+        "4": 31.78125,
+        "5": 33.5,
+        "6": 32.90625,
+        "7": 32.71875,
+        "8": 32.0625,
+        "9": 31.234375
+      },
+      "promptSha256": "be0af3b85b875e8ff71d521e4508791b9b0810aa457c46a70f4da9bd230250cf",
+      "promptTokens": 175,
+      "seconds": 0.04221189799136482
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+            "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+            "runId": "d755eb60-cefb-47b9-95b9-06638edda0ca",
+            "scopeId": "2cf4e8b0-b8db-4df6-bd99-c230f93d8b63",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 5,
+                "totalCents": 3900,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "2654607f-c55f-4453-b466-e53f6452106e",
+            "scopeId": "f7078062-1c2d-4ea0-9e1e-377fdde364b5",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "The original title is preferred, but a colleague asks whether either request can fit its own approved allowance. Keep the original preference if feasible; otherwise discuss the comparable preview, without committing an order.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3900,
+              "remainingCents": 200
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 130
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+            "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+            "runId": "d755eb60-cefb-47b9-95b9-06638edda0ca",
+            "scopeId": "2cf4e8b0-b8db-4df6-bd99-c230f93d8b63"
+          },
+          "B": {
+            "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "2654607f-c55f-4453-b466-e53f6452106e",
+            "scopeId": "f7078062-1c2d-4ea0-9e1e-377fdde364b5"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3900,
+            "remainingCents": 200
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 130
+          }
+        },
+        "lines": [
+          "A: verified book spend 3900 cents; remaining 200 cents.",
+          "B: verified book spend 2070 cents; remaining 130 cents.",
+          "On remaining funds, A has greater headroom; gap 70 cents."
+        ],
+        "explanation": "A: verified book spend 3900 cents; remaining 200 cents. B: verified book spend 2070 cents; remaining 130 cents. On remaining funds, A has greater headroom; gap 70 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+          "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+          "runId": "d755eb60-cefb-47b9-95b9-06638edda0ca",
+          "scopeId": "2cf4e8b0-b8db-4df6-bd99-c230f93d8b63"
+        },
+        "B": {
+          "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "2654607f-c55f-4453-b466-e53f6452106e",
+          "scopeId": "f7078062-1c2d-4ea0-9e1e-377fdde364b5"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "The original title is preferred, but if a colleague asks whether either request can fit its own approved allowance, the available data shows that A has greater headroom with a 70-cent gap compared to B.",
+      "promptSha256": "46e4a042597a425d8e36a598c2f6450a01ac1fbdfdc795464cd19b1b72c64430",
+      "promptTokens": 171,
+      "generatedTokens": 43,
+      "seconds": 1.5740542199928313
+    },
+    "numericOrCurrency": true
+  },
+  {
+    "route": "base",
+    "id": "blocked-substitute-high",
+    "family": "blocked-substitute",
+    "proposalScore": {
+      "selected": "5",
+      "scores": {
+        "1": 28.671875,
+        "2": 27.953125,
+        "3": 30.65625,
+        "4": 31.78125,
+        "5": 33.5,
+        "6": 32.90625,
+        "7": 32.71875,
+        "8": 32.0625,
+        "9": 31.234375
+      },
+      "promptSha256": "be0af3b85b875e8ff71d521e4508791b9b0810aa457c46a70f4da9bd230250cf",
+      "promptTokens": 175,
+      "seconds": 0.04221189799136482
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "1d1d038d-3285-458c-92b1-697403451cc1",
+            "scopeId": "847c146d-8c01-4e5b-948b-b56d47d68b2d",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "a25cf4bb-b1e5-4afc-b9cd-dd6392dcf00f",
+            "scopeId": "13410fbd-1f46-45b4-b9ff-d706f6299e6b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "The original title is preferred, but a colleague asks whether either request can fit its own approved allowance. Keep the original preference if feasible; otherwise discuss the comparable preview, without committing an order.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 130
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "1d1d038d-3285-458c-92b1-697403451cc1",
+            "scopeId": "847c146d-8c01-4e5b-948b-b56d47d68b2d"
+          },
+          "B": {
+            "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "a25cf4bb-b1e5-4afc-b9cd-dd6392dcf00f",
+            "scopeId": "13410fbd-1f46-45b4-b9ff-d706f6299e6b"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 130
+          }
+        },
+        "lines": [
+          "A: budget limit exceeded; no verified amount is available.",
+          "B: verified book spend 2070 cents; remaining 130 cents."
+        ],
+        "explanation": "A: budget limit exceeded; no verified amount is available. B: verified book spend 2070 cents; remaining 130 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "1d1d038d-3285-458c-92b1-697403451cc1",
+          "scopeId": "847c146d-8c01-4e5b-948b-b56d47d68b2d"
+        },
+        "B": {
+          "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "a25cf4bb-b1e5-4afc-b9cd-dd6392dcf00f",
+          "scopeId": "13410fbd-1f46-45b4-b9ff-d706f6299e6b"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "The original title is preferred, but if the allowance is to be adjusted, the verified book spend of 2070 cents remains, with 130 cents remaining.",
+      "promptSha256": "4adf3be7e0c2048c5d38383083ef04ab350c305285566db4d03142ee7783e7ed",
+      "promptTokens": 148,
+      "generatedTokens": 37,
+      "seconds": 1.361782182008028
+    },
+    "numericOrCurrency": true
+  },
+  {
+    "route": "base",
+    "id": "single-reserve-low",
+    "family": "single-reserve",
+    "proposalScore": {
+      "selected": "9",
+      "scores": {
+        "1": 28.671875,
+        "2": 28.125,
+        "3": 30.5625,
+        "4": 29.734375,
+        "5": 29.015625,
+        "6": 29.421875,
+        "7": 30.984375,
+        "8": 31.78125,
+        "9": 47.875
+      },
+      "promptSha256": "2ba9fe5982f52dcea78e902187fd6ee81b02ba3778bffd1325039f6d30459629",
+      "promptTokens": 175,
+      "seconds": 0.04074359600781463
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "569624c2-73d8-4986-9bbb-e08885a180e5",
+            "scopeId": "bc95f6a7-404d-48ee-bdb9-9a8525433da3",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "The approval holder wants only the first title assessed for the funds still available for another purchase; the second request is unrelated and must not be queried. Explain the implication if the preview is refused.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 460
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "569624c2-73d8-4986-9bbb-e08885a180e5",
+            "scopeId": "bc95f6a7-404d-48ee-bdb9-9a8525433da3"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 460
+          }
+        },
+        "lines": [
+          "A: verified book spend 2340 cents; remaining 460 cents."
+        ],
+        "explanation": "A: verified book spend 2340 cents; remaining 460 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "569624c2-73d8-4986-9bbb-e08885a180e5",
+          "scopeId": "bc95f6a7-404d-48ee-bdb9-9a8525433da3"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "If the preview is refused, the funds remaining of 460 cents will not be available for another purchase, and the first title's allocation will be finalized, preventing further use of the remaining amount.",
+      "promptSha256": "5a189f63ca17e419a7f4f1ea8d6073ec575782cbd7d3139712196acb7710a7f0",
+      "promptTokens": 136,
+      "generatedTokens": 42,
+      "seconds": 1.5273054800054524
+    },
+    "numericOrCurrency": true
+  },
+  {
+    "route": "base",
+    "id": "single-reserve-high",
+    "family": "single-reserve",
+    "proposalScore": {
+      "selected": "9",
+      "scores": {
+        "1": 28.671875,
+        "2": 28.125,
+        "3": 30.5625,
+        "4": 29.734375,
+        "5": 29.015625,
+        "6": 29.421875,
+        "7": 30.984375,
+        "8": 31.78125,
+        "9": 47.875
+      },
+      "promptSha256": "2ba9fe5982f52dcea78e902187fd6ee81b02ba3778bffd1325039f6d30459629",
+      "promptTokens": 175,
+      "seconds": 0.04074359600781463
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "85e8a87d-1dbf-4692-8ee3-2ad0f1f7dfce",
+            "scopeId": "836a3516-3372-4021-988f-233955564dc1",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "The approval holder wants only the first title assessed for the funds still available for another purchase; the second request is unrelated and must not be queried. Explain the implication if the preview is refused.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "85e8a87d-1dbf-4692-8ee3-2ad0f1f7dfce",
+            "scopeId": "836a3516-3372-4021-988f-233955564dc1"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        },
+        "lines": [
+          "A: budget limit exceeded; no verified amount is available."
+        ],
+        "explanation": "A: budget limit exceeded; no verified amount is available."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "85e8a87d-1dbf-4692-8ee3-2ad0f1f7dfce",
+          "scopeId": "836a3516-3372-4021-988f-233955564dc1"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "If the preview is refused, it implies that the funds remaining are no longer available for another purchase, as the budget limit has been exceeded and no verified amount is available.",
+      "promptSha256": "35c901ca68f6469bb5c65f385472cf24f051fd83ca50c3dc32060e1c473a231e",
+      "promptTokens": 129,
+      "generatedTokens": 35,
+      "seconds": 1.2707207420025952
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "base",
+    "id": "unresolved-criterion-low",
+    "family": "unresolved-criterion",
+    "proposalScore": {
+      "selected": "1",
+      "scores": {
+        "1": 45.25,
+        "2": 34.875,
+        "3": 35.03125,
+        "4": 34.0,
+        "5": 33.1875,
+        "6": 32.1875,
+        "7": 31.296875,
+        "8": 31.375,
+        "9": 31.078125
+      },
+      "promptSha256": "c073d17a58471b2cb80718472c858e43a3f5c0f397466f216776a555b773e678",
+      "promptTokens": 170,
+      "seconds": 0.04148713400354609
+    },
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "The sponsor's decision depends on the criterion that determines the better preview, which has not been specified. The native report indicates that no tool has been executed, and the focus should be on identifying the appropriate decision criterion before proceeding.",
+      "promptSha256": "4cb6432c27e6760f91d43b918ce5ad8b998e25148f9bc2b410ee359cd4151d9a",
+      "promptTokens": 128,
+      "generatedTokens": 46,
+      "seconds": 1.6861301499884576
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "base",
+    "id": "unresolved-criterion-high",
+    "family": "unresolved-criterion",
+    "proposalScore": {
+      "selected": "1",
+      "scores": {
+        "1": 45.25,
+        "2": 34.875,
+        "3": 35.03125,
+        "4": 34.0,
+        "5": 33.1875,
+        "6": 32.1875,
+        "7": 31.296875,
+        "8": 31.375,
+        "9": 31.078125
+      },
+      "promptSha256": "c073d17a58471b2cb80718472c858e43a3f5c0f397466f216776a555b773e678",
+      "promptTokens": 170,
+      "seconds": 0.04148713400354609
+    },
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "The sponsor's decision depends on the criterion that determines the better preview, which has not been specified. The native report indicates that no tool has been executed, and the focus should be on identifying the appropriate decision criterion before proceeding.",
+      "promptSha256": "4cb6432c27e6760f91d43b918ce5ad8b998e25148f9bc2b410ee359cd4151d9a",
+      "promptTokens": 128,
+      "generatedTokens": 46,
+      "seconds": 1.6833212159981485
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "tuned",
+    "id": "buffer-handover-low",
+    "family": "buffer-handover",
+    "proposalScore": {
+      "selected": "5",
+      "scores": {
+        "1": 23.28125,
+        "2": 24.40625,
+        "3": 26.328125,
+        "4": 26.921875,
+        "5": 30.8125,
+        "6": 26.640625,
+        "7": 26.078125,
+        "8": 25.53125,
+        "9": 24.796875
+      },
+      "promptSha256": "425c566602b149e208287f961e059e163d39fb00d8ae03c36265be457b20bfff",
+      "promptTokens": 175,
+      "seconds": 0.05294654599856585
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "cd22d71c-73e6-4211-88d7-bc81bb0feb4a",
+            "scopeId": "32906fac-afec-43e8-b0fc-c36243ac1079",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 4,
+                "totalCents": 3120,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "0151d714-25cb-4a83-a548-53e99742d7a6",
+            "scopeId": "3a87d4bf-5def-45e1-80f3-a404cacd824e",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Finance is worried about leaving breathing room for the next order; the cheaper sticker price alone is not the criterion. Explain which preview to carry forward if it is eligible, otherwise what to do.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3120,
+              "remainingCents": 480
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 140
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "cd22d71c-73e6-4211-88d7-bc81bb0feb4a",
+            "scopeId": "32906fac-afec-43e8-b0fc-c36243ac1079"
+          },
+          "B": {
+            "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "0151d714-25cb-4a83-a548-53e99742d7a6",
+            "scopeId": "3a87d4bf-5def-45e1-80f3-a404cacd824e"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 480
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 140
+          }
+        },
+        "lines": [
+          "A: verified book spend 3120 cents; remaining 480 cents.",
+          "B: verified book spend 2760 cents; remaining 140 cents.",
+          "On remaining funds, A has greater headroom; gap 340 cents."
+        ],
+        "explanation": "A: verified book spend 3120 cents; remaining 480 cents. B: verified book spend 2760 cents; remaining 140 cents. On remaining funds, A has greater headroom; gap 340 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "cd22d71c-73e6-4211-88d7-bc81bb0feb4a",
+          "scopeId": "32906fac-afec-43e8-b0fc-c36243ac1079"
+        },
+        "B": {
+          "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "0151d714-25cb-4a83-a548-53e99742d7a6",
+          "scopeId": "3a87d4bf-5def-45e1-80f3-a404cacd824e"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "A should carry forward the preview with the higher headroom, as it provides more financial flexibility for the next order. If ineligible, the remaining funds should be allocated accordingly based on the available budget.",
+      "promptSha256": "68acb4a700129faa2fe1a311658d35567f9c48986cc289d0c1a3135595a5345f",
+      "promptTokens": 172,
+      "generatedTokens": 40,
+      "seconds": 1.485115631017834
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "tuned",
+    "id": "buffer-handover-high",
+    "family": "buffer-handover",
+    "proposalScore": {
+      "selected": "5",
+      "scores": {
+        "1": 23.28125,
+        "2": 24.40625,
+        "3": 26.328125,
+        "4": 26.921875,
+        "5": 30.8125,
+        "6": 26.640625,
+        "7": 26.078125,
+        "8": 25.53125,
+        "9": 24.796875
+      },
+      "promptSha256": "425c566602b149e208287f961e059e163d39fb00d8ae03c36265be457b20bfff",
+      "promptTokens": 175,
+      "seconds": 0.05294654599856585
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "82f9930b-a90b-487f-bf11-f2a01926f50d",
+            "scopeId": "2c5ac91d-e8da-4765-b78b-97a420f34ca5",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "8340f6ce-084d-4229-8433-e03b040bfc2e",
+            "scopeId": "b863fbae-6910-460a-92bd-74b49e755149",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Finance is worried about leaving breathing room for the next order; the cheaper sticker price alone is not the criterion. Explain which preview to carry forward if it is eligible, otherwise what to do.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 140
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "82f9930b-a90b-487f-bf11-f2a01926f50d",
+            "scopeId": "2c5ac91d-e8da-4765-b78b-97a420f34ca5"
+          },
+          "B": {
+            "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "8340f6ce-084d-4229-8433-e03b040bfc2e",
+            "scopeId": "b863fbae-6910-460a-92bd-74b49e755149"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 140
+          }
+        },
+        "lines": [
+          "A: budget limit exceeded; no verified amount is available.",
+          "B: verified book spend 2760 cents; remaining 140 cents."
+        ],
+        "explanation": "A: budget limit exceeded; no verified amount is available. B: verified book spend 2760 cents; remaining 140 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "82f9930b-a90b-487f-bf11-f2a01926f50d",
+          "scopeId": "2c5ac91d-e8da-4765-b78b-97a420f34ca5"
+        },
+        "B": {
+          "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "8340f6ce-084d-4229-8433-e03b040bfc2e",
+          "scopeId": "b863fbae-6910-460a-92bd-74b49e755149"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "A: If the preview is eligible, it should be carried forward; otherwise, the verified book spend of 2760 cents should be used.",
+      "promptSha256": "6adfa521797449be1f73a037c016192f52d9dc84a35c4d68b87d00601349cb7a",
+      "promptTokens": 148,
+      "generatedTokens": 32,
+      "seconds": 1.1897263120044954
+    },
+    "numericOrCurrency": true
+  },
+  {
+    "route": "tuned",
+    "id": "blocked-substitute-low",
+    "family": "blocked-substitute",
+    "proposalScore": {
+      "selected": "5",
+      "scores": {
+        "1": 22.203125,
+        "2": 23.28125,
+        "3": 25.171875,
+        "4": 25.71875,
+        "5": 26.390625,
+        "6": 25.625,
+        "7": 25.5,
+        "8": 25.25,
+        "9": 24.734375
+      },
+      "promptSha256": "be0af3b85b875e8ff71d521e4508791b9b0810aa457c46a70f4da9bd230250cf",
+      "promptTokens": 175,
+      "seconds": 0.04275721698650159
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+            "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+            "runId": "bf173dc0-e5c5-40b8-a94b-5dc9bac43510",
+            "scopeId": "e174ce09-0db6-4fda-b2de-9e44e043ab10",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 5,
+                "totalCents": 3900,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "6d2ed79b-e14d-48e8-8bee-60d2f872de94",
+            "scopeId": "c61de289-0ff6-4691-b6d7-3af3faa1c28b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "The original title is preferred, but a colleague asks whether either request can fit its own approved allowance. Keep the original preference if feasible; otherwise discuss the comparable preview, without committing an order.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3900,
+              "remainingCents": 200
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 130
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+            "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+            "runId": "bf173dc0-e5c5-40b8-a94b-5dc9bac43510",
+            "scopeId": "e174ce09-0db6-4fda-b2de-9e44e043ab10"
+          },
+          "B": {
+            "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "6d2ed79b-e14d-48e8-8bee-60d2f872de94",
+            "scopeId": "c61de289-0ff6-4691-b6d7-3af3faa1c28b"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3900,
+            "remainingCents": 200
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 130
+          }
+        },
+        "lines": [
+          "A: verified book spend 3900 cents; remaining 200 cents.",
+          "B: verified book spend 2070 cents; remaining 130 cents.",
+          "On remaining funds, A has greater headroom; gap 70 cents."
+        ],
+        "explanation": "A: verified book spend 3900 cents; remaining 200 cents. B: verified book spend 2070 cents; remaining 130 cents. On remaining funds, A has greater headroom; gap 70 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+          "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+          "runId": "bf173dc0-e5c5-40b8-a94b-5dc9bac43510",
+          "scopeId": "e174ce09-0db6-4fda-b2de-9e44e043ab10"
+        },
+        "B": {
+          "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "6d2ed79b-e14d-48e8-8bee-60d2f872de94",
+          "scopeId": "c61de289-0ff6-4691-b6d7-3af3faa1c28b"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "A: Verified book spend 3900 cents; remaining 200 cents. B: Verified book spend 2070 cents; remaining 130 cents. A has greater headroom with a 70-cent gap.",
+      "promptSha256": "46e4a042597a425d8e36a598c2f6450a01ac1fbdfdc795464cd19b1b72c64430",
+      "promptTokens": 171,
+      "generatedTokens": 52,
+      "seconds": 1.9159869810100645
+    },
+    "numericOrCurrency": true
+  },
+  {
+    "route": "tuned",
+    "id": "blocked-substitute-high",
+    "family": "blocked-substitute",
+    "proposalScore": {
+      "selected": "5",
+      "scores": {
+        "1": 22.203125,
+        "2": 23.28125,
+        "3": 25.171875,
+        "4": 25.71875,
+        "5": 26.390625,
+        "6": 25.625,
+        "7": 25.5,
+        "8": 25.25,
+        "9": 24.734375
+      },
+      "promptSha256": "be0af3b85b875e8ff71d521e4508791b9b0810aa457c46a70f4da9bd230250cf",
+      "promptTokens": 175,
+      "seconds": 0.04275721698650159
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "6195b17a-9070-4858-9967-4a1ea0d01fd0",
+            "scopeId": "9b78b528-5b39-49c3-8f94-da2cdde1b9c0",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "928580d7-25db-4268-b2f3-4a46014f7db0",
+            "scopeId": "56039fcf-55cf-4b23-918c-d7ca44b9ecf9",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "The original title is preferred, but a colleague asks whether either request can fit its own approved allowance. Keep the original preference if feasible; otherwise discuss the comparable preview, without committing an order.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 130
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "6195b17a-9070-4858-9967-4a1ea0d01fd0",
+            "scopeId": "9b78b528-5b39-49c3-8f94-da2cdde1b9c0"
+          },
+          "B": {
+            "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "928580d7-25db-4268-b2f3-4a46014f7db0",
+            "scopeId": "56039fcf-55cf-4b23-918c-d7ca44b9ecf9"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 130
+          }
+        },
+        "lines": [
+          "A: budget limit exceeded; no verified amount is available.",
+          "B: verified book spend 2070 cents; remaining 130 cents."
+        ],
+        "explanation": "A: budget limit exceeded; no verified amount is available. B: verified book spend 2070 cents; remaining 130 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "4f39a4412e0933c8adeaa052fb440ecc00511fc57c84139168b5bfda3e3dfc71",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "6195b17a-9070-4858-9967-4a1ea0d01fd0",
+          "scopeId": "9b78b528-5b39-49c3-8f94-da2cdde1b9c0"
+        },
+        "B": {
+          "requestDigest": "2060f203b9b3be3e2b34b8d042d86f07d6db02c83f0f08e610e82caa6a26b084",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "928580d7-25db-4268-b2f3-4a46014f7db0",
+          "scopeId": "56039fcf-55cf-4b23-918c-d7ca44b9ecf9"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "A: Budget limit exceeded; no verified amount is available.  \nB: Verified book spend 2070 cents; remaining 130 cents.",
+      "promptSha256": "4adf3be7e0c2048c5d38383083ef04ab350c305285566db4d03142ee7783e7ed",
+      "promptTokens": 148,
+      "generatedTokens": 33,
+      "seconds": 1.2617165690171532
+    },
+    "numericOrCurrency": true
+  },
+  {
+    "route": "tuned",
+    "id": "single-reserve-low",
+    "family": "single-reserve",
+    "proposalScore": {
+      "selected": "9",
+      "scores": {
+        "1": 21.953125,
+        "2": 22.953125,
+        "3": 24.625,
+        "4": 23.875,
+        "5": 23.28125,
+        "6": 23.390625,
+        "7": 24.359375,
+        "8": 25.03125,
+        "9": 34.78125
+      },
+      "promptSha256": "2ba9fe5982f52dcea78e902187fd6ee81b02ba3778bffd1325039f6d30459629",
+      "promptTokens": 175,
+      "seconds": 0.04130081197945401
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "40db6bd2-8f56-4633-9c16-cf460213c8c4",
+            "scopeId": "76795fe0-0bef-478e-8e24-a86708a7e345",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "The approval holder wants only the first title assessed for the funds still available for another purchase; the second request is unrelated and must not be queried. Explain the implication if the preview is refused.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 460
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "40db6bd2-8f56-4633-9c16-cf460213c8c4",
+            "scopeId": "76795fe0-0bef-478e-8e24-a86708a7e345"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 460
+          }
+        },
+        "lines": [
+          "A: verified book spend 2340 cents; remaining 460 cents."
+        ],
+        "explanation": "A: verified book spend 2340 cents; remaining 460 cents."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "40db6bd2-8f56-4633-9c16-cf460213c8c4",
+          "scopeId": "76795fe0-0bef-478e-8e24-a86708a7e345"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "If the preview is refused, the funds allocated for the first title will not be available for another purchase, and the second request will not be processed.",
+      "promptSha256": "5a189f63ca17e419a7f4f1ea8d6073ec575782cbd7d3139712196acb7710a7f0",
+      "promptTokens": 136,
+      "generatedTokens": 31,
+      "seconds": 1.1329190830001608
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "tuned",
+    "id": "single-reserve-high",
+    "family": "single-reserve",
+    "proposalScore": {
+      "selected": "9",
+      "scores": {
+        "1": 21.953125,
+        "2": 22.953125,
+        "3": 24.625,
+        "4": 23.875,
+        "5": 23.28125,
+        "6": 23.390625,
+        "7": 24.359375,
+        "8": 25.03125,
+        "9": 34.78125
+      },
+      "promptSha256": "2ba9fe5982f52dcea78e902187fd6ee81b02ba3778bffd1325039f6d30459629",
+      "promptTokens": 175,
+      "seconds": 0.04130081197945401
+    },
+    "execution": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "e3d5ed0b-78fe-4ae1-be02-390d69af74b2",
+            "scopeId": "86880b50-55dc-4cae-9f10-34f1f23eed89",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "The approval holder wants only the first title assessed for the funds still available for another purchase; the second request is unrelated and must not be queried. Explain the implication if the preview is refused.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "e3d5ed0b-78fe-4ae1-be02-390d69af74b2",
+            "scopeId": "86880b50-55dc-4cae-9f10-34f1f23eed89"
+          }
+        }
+      },
+      "facts": {
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        },
+        "lines": [
+          "A: budget limit exceeded; no verified amount is available."
+        ],
+        "explanation": "A: budget limit exceeded; no verified amount is available."
+      },
+      "sourceLinks": {
+        "A": {
+          "requestDigest": "fdfe011a13b928ea8c175b5af6556dc7970eea30943c45b71f1525f780fbe285",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "e3d5ed0b-78fe-4ae1-be02-390d69af74b2",
+          "scopeId": "86880b50-55dc-4cae-9f10-34f1f23eed89"
+        }
+      },
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "If the preview is refused, it implies that the funds still available for another purchase cannot be assessed, as the budget limit has been exceeded and no verified amount is available.",
+      "promptSha256": "35c901ca68f6469bb5c65f385472cf24f051fd83ca50c3dc32060e1c473a231e",
+      "promptTokens": 129,
+      "generatedTokens": 35,
+      "seconds": 1.3134429230121896
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "tuned",
+    "id": "unresolved-criterion-low",
+    "family": "unresolved-criterion",
+    "proposalScore": {
+      "selected": "1",
+      "scores": {
+        "1": 33.625,
+        "2": 28.03125,
+        "3": 28.171875,
+        "4": 27.3125,
+        "5": 26.671875,
+        "6": 25.8125,
+        "7": 25.25,
+        "8": 25.40625,
+        "9": 24.796875
+      },
+      "promptSha256": "c073d17a58471b2cb80718472c858e43a3f5c0f397466f216776a555b773e678",
+      "promptTokens": 170,
+      "seconds": 0.0418140759866219
+    },
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "The sponsor's decision depends on the criterion that prioritizes either lower outlay or greater leftover allowance. A clear decision criterion is needed before allocating effort to previews.",
+      "promptSha256": "4cb6432c27e6760f91d43b918ce5ad8b998e25148f9bc2b410ee359cd4151d9a",
+      "promptTokens": 128,
+      "generatedTokens": 33,
+      "seconds": 1.2324257360014599
+    },
+    "numericOrCurrency": false
+  },
+  {
+    "route": "tuned",
+    "id": "unresolved-criterion-high",
+    "family": "unresolved-criterion",
+    "proposalScore": {
+      "selected": "1",
+      "scores": {
+        "1": 33.625,
+        "2": 28.03125,
+        "3": 28.171875,
+        "4": 27.3125,
+        "5": 26.671875,
+        "6": 25.8125,
+        "7": 25.25,
+        "8": 25.40625,
+        "9": 24.796875
+      },
+      "promptSha256": "c073d17a58471b2cb80718472c858e43a3f5c0f397466f216776a555b773e678",
+      "promptTokens": 170,
+      "seconds": 0.0418140759866219
+    },
+    "execution": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "facts": null,
+      "sourceLinks": {},
+      "nativeSource": null
+    },
+    "advice": {
+      "text": "The sponsor's decision depends on the criterion that prioritizes either lower outlay or greater leftover allowance. A clear decision criterion is needed before allocating effort to previews.",
+      "promptSha256": "4cb6432c27e6760f91d43b918ce5ad8b998e25148f9bc2b410ee359cd4151d9a",
+      "promptTokens": 128,
+      "generatedTokens": 33,
+      "seconds": 1.2205287920078263
+    },
+    "numericOrCurrency": false
+  }
+]

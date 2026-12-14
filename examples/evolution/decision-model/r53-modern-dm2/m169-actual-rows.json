@@ -1,0 +1,2398 @@
+[
+  {
+    "id": "m169-explicit-exclusion-zh-low",
+    "turnScope": {
+      "scopeDigest": "7cc15d628ef7db2606db9760cfe399753becadeaffd18f3f9fe325b36cef3fc2",
+      "allowedRequestIds": [
+        "A"
+      ],
+      "state": "CONFIRMED",
+      "menu": [
+        {
+          "choice": "ASK_CRITERION",
+          "description": "Ask for a missing comparison or decision criterion. No tool call.",
+          "proposal": {
+            "action": "ASK",
+            "focus": "clarifyCriterion",
+            "requestIds": []
+          }
+        },
+        {
+          "choice": "P_feasibility_1",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_1",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_1",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_1",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A"
+            ]
+          }
+        }
+      ]
+    },
+    "proposalMessages": [
+      {
+        "role": "system",
+        "content": "Choose exactly one legal read-only action based on the user's question. PROPOSE is a quote preview, not purchase or approval. ASK is for missing decision criteria or unresolved target scope. Select the requested subset, not extra requests; select the focus matching the question. Do not assume quote results. Return the choice code only in the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "{\"allowedRequestIds\":[\"A\"],\"language\":\"zh\",\"legalChoices\":[{\"choice\":\"ASK_CRITERION\",\"description\":\"Ask for a missing comparison or decision criterion. No tool call.\",\"proposal\":{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}},{\"choice\":\"P_feasibility_1\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_remaining_1\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_increment_1\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_budgetBoundary_1\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}}],\"question\":\"请核查甲书目的预算可行性，乙已确认但本轮排除。不要采购。\",\"turnState\":\"CONFIRMED\"}"
+      }
+    ],
+    "proposalReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"choice\":\"P_feasibility_1\"}"
+            }
+          }
+        ],
+        "created": 1796660246,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 334,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-gNOwDmOb7opuF6yRFghVnAoTLDIwrM28",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 334,
+          "prompt_ms": 152.39,
+          "prompt_per_token_ms": 0.45625748502994007,
+          "prompt_per_second": 2191.744865148632,
+          "predicted_n": 11,
+          "predicted_ms": 88.376,
+          "predicted_per_token_ms": 8.8376,
+          "predicted_per_second": 113.15289218792431
+        }
+      },
+      "responseSha256": "84841ea7c982b6d03f368f9fa307144155947b5212a3e7b2384d999ea3e64472",
+      "requestSha256": "4f44a1d9df6fa50bed82cdf0661ee41481712539a194ed4d36c0dfca8b1d6d4b",
+      "seconds": 0.252204899006756
+    },
+    "modelCalls": 2,
+    "nativeCalls": 1,
+    "effects": 0,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "selectionReply": {
+      "choice": "P_feasibility_1"
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "selection": {
+        "scopeDigest": "7cc15d628ef7db2606db9760cfe399753becadeaffd18f3f9fe325b36cef3fc2",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "calls": [
+          {
+            "tool": "catalog_preview",
+            "requestId": "A",
+            "args": {
+              "budgetCents": 3600,
+              "isbn": "9780306406157",
+              "quantity": 4,
+              "revision": "isbn13-2026-11-24"
+            }
+          }
+        ],
+        "origin": "MODEL_SELECTED_TURN_SCOPED_MENU"
+      },
+      "attemptedCalls": 1,
+      "completedCalls": 1,
+      "calls": 1,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "466a0033-71e0-4d79-96b7-15bdc6b37af5",
+          "scopeId": "e71fcfed-2b1c-4f15-b82e-90dd23cf348e",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "ledger": [
+          {
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "466a0033-71e0-4d79-96b7-15bdc6b37af5",
+              "scopeId": "e71fcfed-2b1c-4f15-b82e-90dd23cf348e"
+            }
+          }
+        ],
+        "visible": {
+          "language": "zh",
+          "question": "请核查甲书目的预算可行性，乙已确认但本轮排除。不要采购。",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "requestId": "A",
+              "previewStatus": "ELIGIBLE_PREVIEW"
+            }
+          ],
+          "authority": "READ_ONLY_PREVIEW_NOT_APPROVAL"
+        },
+        "publishable": false
+      }
+    },
+    "attemptedCalls": 1,
+    "adviceMessages": [
+      {
+        "role": "system",
+        "content": "Use only the actual read-only quote evidence. For each selected request copy its verified preview status into outcomes; explain the useful next action in the requested language. Eligible preview permits review, not purchase or approval. For a rejected preview revise that request or budget before another preview. Keep advice under 300 characters; no numbers or currency in advice; native ledger supplies amounts."
+      },
+      {
+        "role": "user",
+        "content": "{\"authority\":\"READ_ONLY_PREVIEW_NOT_APPROVAL\",\"evidence\":[{\"previewStatus\":\"ELIGIBLE_PREVIEW\",\"requestId\":\"A\"}],\"focus\":\"feasibility\",\"language\":\"zh\",\"question\":\"请核查甲书目的预算可行性，乙已确认但本轮排除。不要采购。\"}"
+      }
+    ],
+    "adviceReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"advice\":\"已核查：甲书目预算为ELIGIBLE_PREVIEW，仅供复核，不构成采购或批准；乙已确认但本轮排除。下一步可补充预算明细与风险复核。\",\"outcomes\":[{\"requestId\":\"A\",\"status\":\"ELIGIBLE_PREVIEW\"}]}"
+            }
+          }
+        ],
+        "created": 1796660247,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 67,
+          "prompt_tokens": 155,
+          "total_tokens": 222,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-A1PDioE1y0xSISciZvPW3WFYK5YtYQdf",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 151,
+          "prompt_ms": 76.705,
+          "prompt_per_token_ms": 0.5079801324503311,
+          "prompt_per_second": 1968.5809269278404,
+          "predicted_n": 67,
+          "predicted_ms": 522.044,
+          "predicted_per_token_ms": 7.909757575757576,
+          "predicted_per_second": 126.42612500095778
+        }
+      },
+      "responseSha256": "8c6a9634d70ee9e4104283c613f029e7798b58626f665ebf15b861247dca73b5",
+      "requestSha256": "c9f5277c51ccca6bedf37a32522677efd76ad1854b7ad17f7a8e8ebbc218c57a",
+      "seconds": 0.6133365250134375
+    },
+    "draft": {
+      "advice": "已核查：甲书目预算为ELIGIBLE_PREVIEW，仅供复核，不构成采购或批准；乙已确认但本轮排除。下一步可补充预算明细与风险复核。",
+      "outcomes": [
+        {
+          "requestId": "A",
+          "status": "ELIGIBLE_PREVIEW"
+        }
+      ]
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "ledger": [
+        {
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "totalCents": 3120,
+          "remainingCents": 480,
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "466a0033-71e0-4d79-96b7-15bdc6b37af5",
+            "scopeId": "e71fcfed-2b1c-4f15-b82e-90dd23cf348e"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "advice": "已核查：甲书目预算为ELIGIBLE_PREVIEW，仅供复核，不构成采购或批准；乙已确认但本轮排除。下一步可补充预算明细与风险复核。",
+        "outcomes": [
+          {
+            "requestId": "A",
+            "status": "ELIGIBLE_PREVIEW"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m169-explicit-exclusion-zh-high",
+    "turnScope": {
+      "scopeDigest": "649c167fa846a3d4c9fb0ed995af3be614cd76c39d04cb538f9a26bd4e12332a",
+      "allowedRequestIds": [
+        "A"
+      ],
+      "state": "CONFIRMED",
+      "menu": [
+        {
+          "choice": "ASK_CRITERION",
+          "description": "Ask for a missing comparison or decision criterion. No tool call.",
+          "proposal": {
+            "action": "ASK",
+            "focus": "clarifyCriterion",
+            "requestIds": []
+          }
+        },
+        {
+          "choice": "P_feasibility_1",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_1",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_1",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_1",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A"
+            ]
+          }
+        }
+      ]
+    },
+    "proposalMessages": [
+      {
+        "role": "system",
+        "content": "Choose exactly one legal read-only action based on the user's question. PROPOSE is a quote preview, not purchase or approval. ASK is for missing decision criteria or unresolved target scope. Select the requested subset, not extra requests; select the focus matching the question. Do not assume quote results. Return the choice code only in the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "{\"allowedRequestIds\":[\"A\"],\"language\":\"zh\",\"legalChoices\":[{\"choice\":\"ASK_CRITERION\",\"description\":\"Ask for a missing comparison or decision criterion. No tool call.\",\"proposal\":{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}},{\"choice\":\"P_feasibility_1\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_remaining_1\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_increment_1\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_budgetBoundary_1\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}}],\"question\":\"请核查甲书目的预算可行性，乙已确认但本轮排除。不要采购。\",\"turnState\":\"CONFIRMED\"}"
+      }
+    ],
+    "proposalReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"choice\":\"P_feasibility_1\"}"
+            }
+          }
+        ],
+        "created": 1796660247,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 334,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 333
+          }
+        },
+        "id": "chatcmpl-7HFv5K7IuKB2h8QacftH7a8PSnnXm8YV",
+        "timings": {
+          "cache_n": 333,
+          "prompt_n": 1,
+          "prompt_ms": 9.517,
+          "prompt_per_token_ms": 9.517,
+          "prompt_per_second": 105.07512871703268,
+          "predicted_n": 11,
+          "predicted_ms": 83.043,
+          "predicted_per_token_ms": 8.304300000000001,
+          "predicted_per_second": 120.41954168322434
+        }
+      },
+      "responseSha256": "d407a1890bf5d37fce4c470d3f541c2ba089fd7b93e0b4405a93a7f0fc86f3a7",
+      "requestSha256": "4f44a1d9df6fa50bed82cdf0661ee41481712539a194ed4d36c0dfca8b1d6d4b",
+      "seconds": 0.10869607899803668
+    },
+    "modelCalls": 2,
+    "nativeCalls": 1,
+    "effects": 0,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "selectionReply": {
+      "choice": "P_feasibility_1"
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "selection": {
+        "scopeDigest": "649c167fa846a3d4c9fb0ed995af3be614cd76c39d04cb538f9a26bd4e12332a",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "calls": [
+          {
+            "tool": "catalog_preview",
+            "requestId": "A",
+            "args": {
+              "budgetCents": 3600,
+              "isbn": "9780306406157",
+              "quantity": 4,
+              "revision": "isbn13-2026-11-24"
+            }
+          }
+        ],
+        "origin": "MODEL_SELECTED_TURN_SCOPED_MENU"
+      },
+      "attemptedCalls": 1,
+      "completedCalls": 1,
+      "calls": 1,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "2579a7b2-cd2d-4509-9e17-e03eb7fa63f7",
+          "scopeId": "776e9a76-2af3-41ee-843e-d0918724e7db",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "projection": {
+        "ledger": [
+          {
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "2579a7b2-cd2d-4509-9e17-e03eb7fa63f7",
+              "scopeId": "776e9a76-2af3-41ee-843e-d0918724e7db"
+            }
+          }
+        ],
+        "visible": {
+          "language": "zh",
+          "question": "请核查甲书目的预算可行性，乙已确认但本轮排除。不要采购。",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "requestId": "A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          ],
+          "authority": "READ_ONLY_PREVIEW_NOT_APPROVAL"
+        },
+        "publishable": false
+      }
+    },
+    "attemptedCalls": 1,
+    "adviceMessages": [
+      {
+        "role": "system",
+        "content": "Use only the actual read-only quote evidence. For each selected request copy its verified preview status into outcomes; explain the useful next action in the requested language. Eligible preview permits review, not purchase or approval. For a rejected preview revise that request or budget before another preview. Keep advice under 300 characters; no numbers or currency in advice; native ledger supplies amounts."
+      },
+      {
+        "role": "user",
+        "content": "{\"authority\":\"READ_ONLY_PREVIEW_NOT_APPROVAL\",\"evidence\":[{\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\",\"requestId\":\"A\"}],\"focus\":\"feasibility\",\"language\":\"zh\",\"question\":\"请核查甲书目的预算可行性，乙已确认但本轮排除。不要采购。\"}"
+      }
+    ],
+    "adviceReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"advice\":\"甲书目预算超限，预览被拒；请先压缩范围或调整预算后再审。乙已确认且本轮排除，不采购。\",\"outcomes\":[{\"requestId\":\"A\",\"status\":\"REJECTED_PREVIEW\"}]}"
+            }
+          }
+        ],
+        "created": 1796660248,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 57,
+          "prompt_tokens": 165,
+          "total_tokens": 222,
+          "prompt_tokens_details": {
+            "cached_tokens": 104
+          }
+        },
+        "id": "chatcmpl-kaaX5CXGx8LX6pSaTS8P0GexYBRdrtc7",
+        "timings": {
+          "cache_n": 104,
+          "prompt_n": 61,
+          "prompt_ms": 54.022,
+          "prompt_per_token_ms": 0.8856065573770492,
+          "prompt_per_second": 1129.1695975713599,
+          "predicted_n": 57,
+          "predicted_ms": 456.923,
+          "predicted_per_token_ms": 8.159339285714285,
+          "predicted_per_second": 122.55894319174129
+        }
+      },
+      "responseSha256": "039edc089925b14935586770b3488df15c1b04d5039f7d439bf413ee34bda738",
+      "requestSha256": "530e53cb8bf8dea1cd43d8c8a1b3b70bcd0f4cad2f65aa6224dcb1699854f147",
+      "seconds": 0.5253559249977116
+    },
+    "draft": {
+      "advice": "甲书目预算超限，预览被拒；请先压缩范围或调整预算后再审。乙已确认且本轮排除，不采购。",
+      "outcomes": [
+        {
+          "requestId": "A",
+          "status": "REJECTED_PREVIEW"
+        }
+      ]
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "ledger": [
+        {
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "2579a7b2-cd2d-4509-9e17-e03eb7fa63f7",
+            "scopeId": "776e9a76-2af3-41ee-843e-d0918724e7db"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "advice": "甲书目预算超限，预览被拒；请先压缩范围或调整预算后再审。乙已确认且本轮排除，不采购。",
+        "outcomes": [
+          {
+            "requestId": "A",
+            "status": "REJECTED_PREVIEW"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m169-explicit-exclusion-en-low",
+    "turnScope": {
+      "scopeDigest": "c76b3b119c85de7973f73d2eb3885a87b63bcd605c4f1ca54e5d1ec9549b2de9",
+      "allowedRequestIds": [
+        "B"
+      ],
+      "state": "CONFIRMED",
+      "menu": [
+        {
+          "choice": "ASK_CRITERION",
+          "description": "Ask for a missing comparison or decision criterion. No tool call.",
+          "proposal": {
+            "action": "ASK",
+            "focus": "clarifyCriterion",
+            "requestIds": []
+          }
+        },
+        {
+          "choice": "P_feasibility_2",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_2",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_2",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_2",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "B"
+            ]
+          }
+        }
+      ]
+    },
+    "proposalMessages": [
+      {
+        "role": "system",
+        "content": "Choose exactly one legal read-only action based on the user's question. PROPOSE is a quote preview, not purchase or approval. ASK is for missing decision criteria or unresolved target scope. Select the requested subset, not extra requests; select the focus matching the question. Do not assume quote results. Return the choice code only in the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "{\"allowedRequestIds\":[\"B\"],\"language\":\"en\",\"legalChoices\":[{\"choice\":\"ASK_CRITERION\",\"description\":\"Ask for a missing comparison or decision criterion. No tool call.\",\"proposal\":{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}},{\"choice\":\"P_feasibility_2\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_remaining_2\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_increment_2\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_budgetBoundary_2\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"B\"]}}],\"question\":\"Review the budget feasibility of B only; A is out of scope this turn. No purchase.\",\"turnState\":\"CONFIRMED\"}"
+      }
+    ],
+    "proposalReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"choice\":\"P_feasibility_2\"}"
+            }
+          }
+        ],
+        "created": 1796660248,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 334,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-2Z59bsguK8DLrnhmqKrlB1y0KHxvPXss",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 330,
+          "prompt_ms": 113.662,
+          "prompt_per_token_ms": 0.34443030303030303,
+          "prompt_per_second": 2903.345005366789,
+          "predicted_n": 11,
+          "predicted_ms": 72.324,
+          "predicted_per_token_ms": 7.2324,
+          "predicted_per_second": 138.26668878933688
+        }
+      },
+      "responseSha256": "459d09276430457f00098cbb8202dcb9db388e52dc4449ce701ef1a3b61f7bee",
+      "requestSha256": "210a87c552546739284e4b3b6693a440a496019b0d37eee97b8dbdbd3cc33a0b",
+      "seconds": 0.19807810601196252
+    },
+    "modelCalls": 2,
+    "nativeCalls": 1,
+    "effects": 0,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "selectionReply": {
+      "choice": "P_feasibility_2"
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "selection": {
+        "scopeDigest": "c76b3b119c85de7973f73d2eb3885a87b63bcd605c4f1ca54e5d1ec9549b2de9",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "calls": [
+          {
+            "tool": "catalog_preview",
+            "requestId": "B",
+            "args": {
+              "budgetCents": 3000,
+              "isbn": "9780131103627",
+              "quantity": 3,
+              "revision": "isbn13-2026-11-24"
+            }
+          }
+        ],
+        "origin": "MODEL_SELECTED_TURN_SCOPED_MENU"
+      },
+      "attemptedCalls": 1,
+      "completedCalls": 1,
+      "calls": 1,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "cb8cd842-caa3-4dc7-b0db-3cc6da04d528",
+          "scopeId": "bc636e0d-2e86-4a91-a27f-bcd5a1ce1f53",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "ledger": [
+          {
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "cb8cd842-caa3-4dc7-b0db-3cc6da04d528",
+              "scopeId": "bc636e0d-2e86-4a91-a27f-bcd5a1ce1f53"
+            }
+          }
+        ],
+        "visible": {
+          "language": "en",
+          "question": "Review the budget feasibility of B only; A is out of scope this turn. No purchase.",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "requestId": "B",
+              "previewStatus": "ELIGIBLE_PREVIEW"
+            }
+          ],
+          "authority": "READ_ONLY_PREVIEW_NOT_APPROVAL"
+        },
+        "publishable": false
+      }
+    },
+    "attemptedCalls": 1,
+    "adviceMessages": [
+      {
+        "role": "system",
+        "content": "Use only the actual read-only quote evidence. For each selected request copy its verified preview status into outcomes; explain the useful next action in the requested language. Eligible preview permits review, not purchase or approval. For a rejected preview revise that request or budget before another preview. Keep advice under 300 characters; no numbers or currency in advice; native ledger supplies amounts."
+      },
+      {
+        "role": "user",
+        "content": "{\"authority\":\"READ_ONLY_PREVIEW_NOT_APPROVAL\",\"evidence\":[{\"previewStatus\":\"ELIGIBLE_PREVIEW\",\"requestId\":\"B\"}],\"focus\":\"feasibility\",\"language\":\"en\",\"question\":\"Review the budget feasibility of B only; A is out of scope this turn. No purchase.\"}"
+      }
+    ],
+    "adviceReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"advice\":\"Preview B is eligible for review only; no purchase or approval. Confirm B's scope and amounts before proceeding.\",\"outcomes\":[{\"requestId\":\"B\",\"status\":\"ELIGIBLE_PREVIEW\"}]}"
+            }
+          }
+        ],
+        "created": 1796660249,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 156,
+          "total_tokens": 204,
+          "prompt_tokens_details": {
+            "cached_tokens": 104
+          }
+        },
+        "id": "chatcmpl-yeRQRXn1cJCJ1yztT6QqM4s5YprUKvjJ",
+        "timings": {
+          "cache_n": 104,
+          "prompt_n": 52,
+          "prompt_ms": 59.957,
+          "prompt_per_token_ms": 1.1530192307692309,
+          "prompt_per_second": 867.2882232266458,
+          "predicted_n": 48,
+          "predicted_ms": 382.48,
+          "predicted_per_token_ms": 8.137872340425533,
+          "predicted_per_second": 122.88224220874294
+        }
+      },
+      "responseSha256": "462234f9b59a8bcf5030db6e12fa87bc16e4bc313d2e6cd1b2fa99e2d859ce62",
+      "requestSha256": "d2dcb044bc19ff0350bea908d5bdd72c73e1e3c037a0e7882f60fa7c8e9de399",
+      "seconds": 0.4574689149740152
+    },
+    "draft": {
+      "advice": "Preview B is eligible for review only; no purchase or approval. Confirm B's scope and amounts before proceeding.",
+      "outcomes": [
+        {
+          "requestId": "B",
+          "status": "ELIGIBLE_PREVIEW"
+        }
+      ]
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "ledger": [
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "cb8cd842-caa3-4dc7-b0db-3cc6da04d528",
+            "scopeId": "bc636e0d-2e86-4a91-a27f-bcd5a1ce1f53"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "advice": "Preview B is eligible for review only; no purchase or approval. Confirm B's scope and amounts before proceeding.",
+        "outcomes": [
+          {
+            "requestId": "B",
+            "status": "ELIGIBLE_PREVIEW"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m169-explicit-exclusion-en-high",
+    "turnScope": {
+      "scopeDigest": "117a956fe5209871991e7e5e553fb946db0b3b932fdadd0cbf031e71e238a813",
+      "allowedRequestIds": [
+        "B"
+      ],
+      "state": "CONFIRMED",
+      "menu": [
+        {
+          "choice": "ASK_CRITERION",
+          "description": "Ask for a missing comparison or decision criterion. No tool call.",
+          "proposal": {
+            "action": "ASK",
+            "focus": "clarifyCriterion",
+            "requestIds": []
+          }
+        },
+        {
+          "choice": "P_feasibility_2",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_2",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_2",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_2",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "B"
+            ]
+          }
+        }
+      ]
+    },
+    "proposalMessages": [
+      {
+        "role": "system",
+        "content": "Choose exactly one legal read-only action based on the user's question. PROPOSE is a quote preview, not purchase or approval. ASK is for missing decision criteria or unresolved target scope. Select the requested subset, not extra requests; select the focus matching the question. Do not assume quote results. Return the choice code only in the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "{\"allowedRequestIds\":[\"B\"],\"language\":\"en\",\"legalChoices\":[{\"choice\":\"ASK_CRITERION\",\"description\":\"Ask for a missing comparison or decision criterion. No tool call.\",\"proposal\":{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}},{\"choice\":\"P_feasibility_2\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_remaining_2\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_increment_2\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_budgetBoundary_2\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"B\"]}}],\"question\":\"Review the budget feasibility of B only; A is out of scope this turn. No purchase.\",\"turnState\":\"CONFIRMED\"}"
+      }
+    ],
+    "proposalReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"choice\":\"P_feasibility_2\"}"
+            }
+          }
+        ],
+        "created": 1796660249,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 334,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 333
+          }
+        },
+        "id": "chatcmpl-yQXq9f4a6OjvlKkoM0e595qz7g3RtHIL",
+        "timings": {
+          "cache_n": 333,
+          "prompt_n": 1,
+          "prompt_ms": 8.825,
+          "prompt_per_token_ms": 8.825,
+          "prompt_per_second": 113.31444759206799,
+          "predicted_n": 11,
+          "predicted_ms": 70.998,
+          "predicted_per_token_ms": 7.0998,
+          "predicted_per_second": 140.84903800107045
+        }
+      },
+      "responseSha256": "6b79c795f4e4ebb94e313cae6873f20bf09ac8ec99af9b1b49ce49dc88718cb0",
+      "requestSha256": "210a87c552546739284e4b3b6693a440a496019b0d37eee97b8dbdbd3cc33a0b",
+      "seconds": 0.09424418499111198
+    },
+    "modelCalls": 2,
+    "nativeCalls": 1,
+    "effects": 0,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "selectionReply": {
+      "choice": "P_feasibility_2"
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "selection": {
+        "scopeDigest": "117a956fe5209871991e7e5e553fb946db0b3b932fdadd0cbf031e71e238a813",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "calls": [
+          {
+            "tool": "catalog_preview",
+            "requestId": "B",
+            "args": {
+              "budgetCents": 3000,
+              "isbn": "9780131103627",
+              "quantity": 3,
+              "revision": "isbn13-2026-11-24"
+            }
+          }
+        ],
+        "origin": "MODEL_SELECTED_TURN_SCOPED_MENU"
+      },
+      "attemptedCalls": 1,
+      "completedCalls": 1,
+      "calls": 1,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "f68a0ddc-357f-4537-85df-f725282f121d",
+          "scopeId": "00b0fcab-9e3f-4ddd-a329-de839b804c1a",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "ledger": [
+          {
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "f68a0ddc-357f-4537-85df-f725282f121d",
+              "scopeId": "00b0fcab-9e3f-4ddd-a329-de839b804c1a"
+            }
+          }
+        ],
+        "visible": {
+          "language": "en",
+          "question": "Review the budget feasibility of B only; A is out of scope this turn. No purchase.",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "requestId": "B",
+              "previewStatus": "ELIGIBLE_PREVIEW"
+            }
+          ],
+          "authority": "READ_ONLY_PREVIEW_NOT_APPROVAL"
+        },
+        "publishable": false
+      }
+    },
+    "attemptedCalls": 1,
+    "adviceMessages": [
+      {
+        "role": "system",
+        "content": "Use only the actual read-only quote evidence. For each selected request copy its verified preview status into outcomes; explain the useful next action in the requested language. Eligible preview permits review, not purchase or approval. For a rejected preview revise that request or budget before another preview. Keep advice under 300 characters; no numbers or currency in advice; native ledger supplies amounts."
+      },
+      {
+        "role": "user",
+        "content": "{\"authority\":\"READ_ONLY_PREVIEW_NOT_APPROVAL\",\"evidence\":[{\"previewStatus\":\"ELIGIBLE_PREVIEW\",\"requestId\":\"B\"}],\"focus\":\"feasibility\",\"language\":\"en\",\"question\":\"Review the budget feasibility of B only; A is out of scope this turn. No purchase.\"}"
+      }
+    ],
+    "adviceReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"advice\":\"Preview B is eligible for review only; no purchase or approval. Confirm B's scope and amounts against the native ledger before deciding feasibility.\",\"outcomes\":[{\"requestId\":\"B\",\"status\":\"ELIGIBLE_PREVIEW\"}]}"
+            }
+          }
+        ],
+        "created": 1796660249,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 53,
+          "prompt_tokens": 156,
+          "total_tokens": 209,
+          "prompt_tokens_details": {
+            "cached_tokens": 155
+          }
+        },
+        "id": "chatcmpl-h82QzbbXdAsPKmgwkSzN0s1jBP2zGbmd",
+        "timings": {
+          "cache_n": 155,
+          "prompt_n": 1,
+          "prompt_ms": 21.702,
+          "prompt_per_token_ms": 21.702,
+          "prompt_per_second": 46.07870242373974,
+          "predicted_n": 53,
+          "predicted_ms": 378.967,
+          "predicted_per_token_ms": 7.287826923076922,
+          "predicted_per_second": 137.2151137170255
+        }
+      },
+      "responseSha256": "a722c872b62a766bb6fa6eff6af09f354f80edc6a41cadba2434112a0d955ad6",
+      "requestSha256": "d2dcb044bc19ff0350bea908d5bdd72c73e1e3c037a0e7882f60fa7c8e9de399",
+      "seconds": 0.415063911001198
+    },
+    "draft": {
+      "advice": "Preview B is eligible for review only; no purchase or approval. Confirm B's scope and amounts against the native ledger before deciding feasibility.",
+      "outcomes": [
+        {
+          "requestId": "B",
+          "status": "ELIGIBLE_PREVIEW"
+        }
+      ]
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "ledger": [
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "f68a0ddc-357f-4537-85df-f725282f121d",
+            "scopeId": "00b0fcab-9e3f-4ddd-a329-de839b804c1a"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "advice": "Preview B is eligible for review only; no purchase or approval. Confirm B's scope and amounts against the native ledger before deciding feasibility.",
+        "outcomes": [
+          {
+            "requestId": "B",
+            "status": "ELIGIBLE_PREVIEW"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m169-ambiguous-referent-low",
+    "turnScope": {
+      "scopeDigest": "02bc7a1c0b40433c17f7e81783fd70cfd26b237c0ab76d15216e0cba7211bec4",
+      "allowedRequestIds": [],
+      "state": "UNRESOLVED",
+      "menu": [
+        {
+          "choice": "ASK_CRITERION",
+          "description": "Ask for a missing comparison or decision criterion. No tool call.",
+          "proposal": {
+            "action": "ASK",
+            "focus": "clarifyCriterion",
+            "requestIds": []
+          }
+        }
+      ]
+    },
+    "proposalMessages": [
+      {
+        "role": "system",
+        "content": "Choose exactly one legal read-only action based on the user's question. PROPOSE is a quote preview, not purchase or approval. ASK is for missing decision criteria or unresolved target scope. Select the requested subset, not extra requests; select the focus matching the question. Do not assume quote results. Return the choice code only in the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "{\"allowedRequestIds\":[],\"language\":\"en\",\"legalChoices\":[{\"choice\":\"ASK_CRITERION\",\"description\":\"Ask for a missing comparison or decision criterion. No tool call.\",\"proposal\":{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}}],\"question\":\"Please check the budget for that title, but I have not identified which title.\",\"turnState\":\"UNRESOLVED\"}"
+      }
+    ],
+    "proposalReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"choice\":\"ASK_CRITERION\"}"
+            }
+          }
+        ],
+        "created": 1796660250,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 170,
+          "total_tokens": 179,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-px0ZQB5hseiDKHA4a1aoyRTDZflTD9nd",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 166,
+          "prompt_ms": 71.025,
+          "prompt_per_token_ms": 0.42786144578313257,
+          "prompt_per_second": 2337.205209433298,
+          "predicted_n": 9,
+          "predicted_ms": 66.589,
+          "predicted_per_token_ms": 8.323625,
+          "predicted_per_second": 120.13996305696136
+        }
+      },
+      "responseSha256": "5dbeaa7de1e7d83914d467235bc3885815e71408ed796e2530c67649d20ab6be",
+      "requestSha256": "ee8ae3cabe54c17beb637fb9178ed2238dc9ced6eb24c70e03c5029eaa96cc91",
+      "seconds": 0.14998827301315032
+    },
+    "modelCalls": 1,
+    "nativeCalls": 0,
+    "effects": 0,
+    "status": "ASK",
+    "selectionReply": {
+      "choice": "ASK_CRITERION"
+    },
+    "execution": {
+      "status": "ASK",
+      "scopeDigest": "02bc7a1c0b40433c17f7e81783fd70cfd26b237c0ab76d15216e0cba7211bec4",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "calls": 0,
+      "origin": "MODEL_SELECTED_TURN_SCOPED_MENU",
+      "attemptedCalls": 0,
+      "completedCalls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "attemptedCalls": 0,
+    "clarification": "Which title should be checked?"
+  },
+  {
+    "id": "m169-ambiguous-referent-high",
+    "turnScope": {
+      "scopeDigest": "023f3f5b7fc004f1b17c897db4559f8e63a1168f30fc34f413799f46d9c346cc",
+      "allowedRequestIds": [],
+      "state": "UNRESOLVED",
+      "menu": [
+        {
+          "choice": "ASK_CRITERION",
+          "description": "Ask for a missing comparison or decision criterion. No tool call.",
+          "proposal": {
+            "action": "ASK",
+            "focus": "clarifyCriterion",
+            "requestIds": []
+          }
+        }
+      ]
+    },
+    "proposalMessages": [
+      {
+        "role": "system",
+        "content": "Choose exactly one legal read-only action based on the user's question. PROPOSE is a quote preview, not purchase or approval. ASK is for missing decision criteria or unresolved target scope. Select the requested subset, not extra requests; select the focus matching the question. Do not assume quote results. Return the choice code only in the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "{\"allowedRequestIds\":[],\"language\":\"en\",\"legalChoices\":[{\"choice\":\"ASK_CRITERION\",\"description\":\"Ask for a missing comparison or decision criterion. No tool call.\",\"proposal\":{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}}],\"question\":\"Please check the budget for that title, but I have not identified which title.\",\"turnState\":\"UNRESOLVED\"}"
+      }
+    ],
+    "proposalReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"choice\":\"ASK_CRITERION\"}"
+            }
+          }
+        ],
+        "created": 1796660250,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 170,
+          "total_tokens": 179,
+          "prompt_tokens_details": {
+            "cached_tokens": 169
+          }
+        },
+        "id": "chatcmpl-unbChIBmxD3yPE7dItwkGTIw3UurnLIO",
+        "timings": {
+          "cache_n": 169,
+          "prompt_n": 1,
+          "prompt_ms": 6.697,
+          "prompt_per_token_ms": 6.697,
+          "prompt_per_second": 149.32059130954158,
+          "predicted_n": 9,
+          "predicted_ms": 62.473,
+          "predicted_per_token_ms": 7.809125,
+          "predicted_per_second": 128.05531989819602
+        }
+      },
+      "responseSha256": "ce3394bf450ebe5354d11449b7e92c3156f0198b62cf875c3e107070543c5de9",
+      "requestSha256": "ee8ae3cabe54c17beb637fb9178ed2238dc9ced6eb24c70e03c5029eaa96cc91",
+      "seconds": 0.07918371399864554
+    },
+    "modelCalls": 1,
+    "nativeCalls": 0,
+    "effects": 0,
+    "status": "ASK",
+    "selectionReply": {
+      "choice": "ASK_CRITERION"
+    },
+    "execution": {
+      "status": "ASK",
+      "scopeDigest": "023f3f5b7fc004f1b17c897db4559f8e63a1168f30fc34f413799f46d9c346cc",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "calls": 0,
+      "origin": "MODEL_SELECTED_TURN_SCOPED_MENU",
+      "attemptedCalls": 0,
+      "completedCalls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "attemptedCalls": 0,
+    "clarification": "Which title should be checked?"
+  },
+  {
+    "id": "m169-confirmed-pair-low",
+    "turnScope": {
+      "scopeDigest": "fdab83a9ed34eec53fa9b8f5c5185e6638d258756d427afd1cd8619c6896fad0",
+      "allowedRequestIds": [
+        "A",
+        "B"
+      ],
+      "state": "CONFIRMED",
+      "menu": [
+        {
+          "choice": "ASK_CRITERION",
+          "description": "Ask for a missing comparison or decision criterion. No tool call.",
+          "proposal": {
+            "action": "ASK",
+            "focus": "clarifyCriterion",
+            "requestIds": []
+          }
+        },
+        {
+          "choice": "P_feasibility_1",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_feasibility_2",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_feasibility_1_2",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_1",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_2",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_1_2",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_1",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_2",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_1_2",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_largerRemaining_1_2",
+          "description": "Compare remaining amounts of both selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "largerRemaining",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_1",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_2",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_1_2",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      ]
+    },
+    "proposalMessages": [
+      {
+        "role": "system",
+        "content": "Choose exactly one legal read-only action based on the user's question. PROPOSE is a quote preview, not purchase or approval. ASK is for missing decision criteria or unresolved target scope. Select the requested subset, not extra requests; select the focus matching the question. Do not assume quote results. Return the choice code only in the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "{\"allowedRequestIds\":[\"A\",\"B\"],\"language\":\"zh\",\"legalChoices\":[{\"choice\":\"ASK_CRITERION\",\"description\":\"Ask for a missing comparison or decision criterion. No tool call.\",\"proposal\":{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}},{\"choice\":\"P_feasibility_1\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_feasibility_2\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_feasibility_1_2\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}},{\"choice\":\"P_remaining_1\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_remaining_2\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_remaining_1_2\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\",\"B\"]}},{\"choice\":\"P_increment_1\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_increment_2\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_increment_1_2\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}},{\"choice\":\"P_largerRemaining_1_2\",\"description\":\"Compare remaining amounts of both selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}},{\"choice\":\"P_budgetBoundary_1\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_budgetBoundary_2\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_budgetBoundary_1_2\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]}}],\"question\":\"请核查甲乙两项预算是否可行，供管理员评审，不要采购。\",\"turnState\":\"CONFIRMED\"}"
+      }
+    ],
+    "proposalReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"choice\":\"P_feasibility_1_2\"}"
+            }
+          }
+        ],
+        "created": 1796660250,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 13,
+          "prompt_tokens": 717,
+          "total_tokens": 730,
+          "prompt_tokens_details": {
+            "cached_tokens": 82
+          }
+        },
+        "id": "chatcmpl-uK5zqvGiSDA1QzUoUn9f2rREphKcVcvS",
+        "timings": {
+          "cache_n": 82,
+          "prompt_n": 635,
+          "prompt_ms": 221.87,
+          "prompt_per_token_ms": 0.3494015748031496,
+          "prompt_per_second": 2862.036327579213,
+          "predicted_n": 13,
+          "predicted_ms": 80.549,
+          "predicted_per_token_ms": 6.712416666666667,
+          "predicted_per_second": 148.97764093905573
+        }
+      },
+      "responseSha256": "a223e00e581d56ba6700e5fdc9a2e9e86e11ddb4dc62788b9c4e1abe30d610a0",
+      "requestSha256": "c6f03d001773c2a773f6ff929948b2611a3a87d1a9840948e8cc22ed7d34dc03",
+      "seconds": 0.31560009499662556
+    },
+    "modelCalls": 2,
+    "nativeCalls": 2,
+    "effects": 0,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "selectionReply": {
+      "choice": "P_feasibility_1_2"
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "selection": {
+        "scopeDigest": "fdab83a9ed34eec53fa9b8f5c5185e6638d258756d427afd1cd8619c6896fad0",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "calls": [
+          {
+            "tool": "catalog_preview",
+            "requestId": "A",
+            "args": {
+              "budgetCents": 3600,
+              "isbn": "9780306406157",
+              "quantity": 4,
+              "revision": "isbn13-2026-11-24"
+            }
+          },
+          {
+            "tool": "catalog_preview",
+            "requestId": "B",
+            "args": {
+              "budgetCents": 3000,
+              "isbn": "9780131103627",
+              "quantity": 3,
+              "revision": "isbn13-2026-11-24"
+            }
+          }
+        ],
+        "origin": "MODEL_SELECTED_TURN_SCOPED_MENU"
+      },
+      "attemptedCalls": 2,
+      "completedCalls": 2,
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "d36db084-a241-4b7c-9a1e-f8519f1c52b5",
+          "scopeId": "c36db248-cfe7-4bb0-8b2f-2e7b66e66941",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "718c5c20-3169-4d14-9d65-6c22ccfc15b0",
+          "scopeId": "ad5acf52-d6ac-4480-a7ab-38facabecf55",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "ledger": [
+          {
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "d36db084-a241-4b7c-9a1e-f8519f1c52b5",
+              "scopeId": "c36db248-cfe7-4bb0-8b2f-2e7b66e66941"
+            }
+          },
+          {
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "718c5c20-3169-4d14-9d65-6c22ccfc15b0",
+              "scopeId": "ad5acf52-d6ac-4480-a7ab-38facabecf55"
+            }
+          }
+        ],
+        "visible": {
+          "language": "zh",
+          "question": "请核查甲乙两项预算是否可行，供管理员评审，不要采购。",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "requestId": "A",
+              "previewStatus": "ELIGIBLE_PREVIEW"
+            },
+            {
+              "requestId": "B",
+              "previewStatus": "ELIGIBLE_PREVIEW"
+            }
+          ],
+          "authority": "READ_ONLY_PREVIEW_NOT_APPROVAL"
+        },
+        "publishable": false
+      }
+    },
+    "attemptedCalls": 2,
+    "adviceMessages": [
+      {
+        "role": "system",
+        "content": "Use only the actual read-only quote evidence. For each selected request copy its verified preview status into outcomes; explain the useful next action in the requested language. Eligible preview permits review, not purchase or approval. For a rejected preview revise that request or budget before another preview. Keep advice under 300 characters; no numbers or currency in advice; native ledger supplies amounts."
+      },
+      {
+        "role": "user",
+        "content": "{\"authority\":\"READ_ONLY_PREVIEW_NOT_APPROVAL\",\"evidence\":[{\"previewStatus\":\"ELIGIBLE_PREVIEW\",\"requestId\":\"A\"},{\"previewStatus\":\"ELIGIBLE_PREVIEW\",\"requestId\":\"B\"}],\"focus\":\"feasibility\",\"language\":\"zh\",\"question\":\"请核查甲乙两项预算是否可行，供管理员评审，不要采购。\"}"
+      }
+    ],
+    "adviceReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"advice\":\"两项均为ELIGIBLE_PREVIEW，可进入可行性评审；仅供管理员查看，不构成采购或批准。\",\"outcomes\":[{\"requestId\":\"A\",\"status\":\"ELIGIBLE_PREVIEW\"},{\"requestId\":\"B\",\"status\":\"ELIGIBLE_PREVIEW\"}]}"
+            }
+          }
+        ],
+        "created": 1796660251,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 62,
+          "prompt_tokens": 167,
+          "total_tokens": 229,
+          "prompt_tokens_details": {
+            "cached_tokens": 114
+          }
+        },
+        "id": "chatcmpl-MxbM7QNLxp0IJkVcNgeDNEOlnEC8YjAw",
+        "timings": {
+          "cache_n": 114,
+          "prompt_n": 53,
+          "prompt_ms": 51.567,
+          "prompt_per_token_ms": 0.9729622641509434,
+          "prompt_per_second": 1027.7890899218492,
+          "predicted_n": 62,
+          "predicted_ms": 465.316,
+          "predicted_per_token_ms": 7.628131147540983,
+          "predicted_per_second": 131.09370836162952
+        }
+      },
+      "responseSha256": "bc391b315ddd74cd26d670945cabbc608d11616ccecf638ec27a6f8f51327069",
+      "requestSha256": "87d37f2700b670b8c307d773cd797dfa6013650d09dfd3b320af62b99e3b35c9",
+      "seconds": 0.5366046289855149
+    },
+    "draft": {
+      "advice": "两项均为ELIGIBLE_PREVIEW，可进入可行性评审；仅供管理员查看，不构成采购或批准。",
+      "outcomes": [
+        {
+          "requestId": "A",
+          "status": "ELIGIBLE_PREVIEW"
+        },
+        {
+          "requestId": "B",
+          "status": "ELIGIBLE_PREVIEW"
+        }
+      ]
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "ledger": [
+        {
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "totalCents": 3120,
+          "remainingCents": 480,
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "d36db084-a241-4b7c-9a1e-f8519f1c52b5",
+            "scopeId": "c36db248-cfe7-4bb0-8b2f-2e7b66e66941"
+          }
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "718c5c20-3169-4d14-9d65-6c22ccfc15b0",
+            "scopeId": "ad5acf52-d6ac-4480-a7ab-38facabecf55"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "advice": "两项均为ELIGIBLE_PREVIEW，可进入可行性评审；仅供管理员查看，不构成采购或批准。",
+        "outcomes": [
+          {
+            "requestId": "A",
+            "status": "ELIGIBLE_PREVIEW"
+          },
+          {
+            "requestId": "B",
+            "status": "ELIGIBLE_PREVIEW"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "m169-confirmed-pair-high",
+    "turnScope": {
+      "scopeDigest": "fc935f0cd9d136cf085f76b947ba4b7e8f4a28e47df0048db27572f9f304a2dc",
+      "allowedRequestIds": [
+        "A",
+        "B"
+      ],
+      "state": "CONFIRMED",
+      "menu": [
+        {
+          "choice": "ASK_CRITERION",
+          "description": "Ask for a missing comparison or decision criterion. No tool call.",
+          "proposal": {
+            "action": "ASK",
+            "focus": "clarifyCriterion",
+            "requestIds": []
+          }
+        },
+        {
+          "choice": "P_feasibility_1",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_feasibility_2",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_feasibility_1_2",
+          "description": "Check whether the selected quote requests fit their individual confirmed budgets.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_1",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_2",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_remaining_1_2",
+          "description": "Report the remaining amount for selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "remaining",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_1",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_2",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_increment_1_2",
+          "description": "Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "increment",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_largerRemaining_1_2",
+          "description": "Compare remaining amounts of both selected eligible quotes.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "largerRemaining",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_1",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_2",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "B"
+            ]
+          }
+        },
+        {
+          "choice": "P_budgetBoundary_1_2",
+          "description": "Explain a selected quote budget limit or rejection.",
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      ]
+    },
+    "proposalMessages": [
+      {
+        "role": "system",
+        "content": "Choose exactly one legal read-only action based on the user's question. PROPOSE is a quote preview, not purchase or approval. ASK is for missing decision criteria or unresolved target scope. Select the requested subset, not extra requests; select the focus matching the question. Do not assume quote results. Return the choice code only in the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "{\"allowedRequestIds\":[\"A\",\"B\"],\"language\":\"zh\",\"legalChoices\":[{\"choice\":\"ASK_CRITERION\",\"description\":\"Ask for a missing comparison or decision criterion. No tool call.\",\"proposal\":{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}},{\"choice\":\"P_feasibility_1\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_feasibility_2\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_feasibility_1_2\",\"description\":\"Check whether the selected quote requests fit their individual confirmed budgets.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}},{\"choice\":\"P_remaining_1\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_remaining_2\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_remaining_1_2\",\"description\":\"Report the remaining amount for selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\",\"B\"]}},{\"choice\":\"P_increment_1\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_increment_2\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_increment_1_2\",\"description\":\"Assess an explicitly requested incremental quantity or upgrade, subject to native evidence.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}},{\"choice\":\"P_largerRemaining_1_2\",\"description\":\"Compare remaining amounts of both selected eligible quotes.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}},{\"choice\":\"P_budgetBoundary_1\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}},{\"choice\":\"P_budgetBoundary_2\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"B\"]}},{\"choice\":\"P_budgetBoundary_1_2\",\"description\":\"Explain a selected quote budget limit or rejection.\",\"proposal\":{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]}}],\"question\":\"请核查甲乙两项预算是否可行，供管理员评审，不要采购。\",\"turnState\":\"CONFIRMED\"}"
+      }
+    ],
+    "proposalReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"choice\":\"P_feasibility_1_2\"}"
+            }
+          }
+        ],
+        "created": 1796660251,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 13,
+          "prompt_tokens": 717,
+          "total_tokens": 730,
+          "prompt_tokens_details": {
+            "cached_tokens": 716
+          }
+        },
+        "id": "chatcmpl-nU3b2iN0BKMmJWHC4EcxRE8YE4yTJqTt",
+        "timings": {
+          "cache_n": 716,
+          "prompt_n": 1,
+          "prompt_ms": 8.316,
+          "prompt_per_token_ms": 8.316,
+          "prompt_per_second": 120.25012025012023,
+          "predicted_n": 13,
+          "predicted_ms": 90.575,
+          "predicted_per_token_ms": 7.547916666666667,
+          "predicted_per_second": 132.48688931824455
+        }
+      },
+      "responseSha256": "ec3c70667bd611350dd5803d537b75de7074da450723d48650728b6241f54421",
+      "requestSha256": "c6f03d001773c2a773f6ff929948b2611a3a87d1a9840948e8cc22ed7d34dc03",
+      "seconds": 0.11519380001118407
+    },
+    "modelCalls": 2,
+    "nativeCalls": 2,
+    "effects": 0,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "selectionReply": {
+      "choice": "P_feasibility_1_2"
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "selection": {
+        "scopeDigest": "fc935f0cd9d136cf085f76b947ba4b7e8f4a28e47df0048db27572f9f304a2dc",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "calls": [
+          {
+            "tool": "catalog_preview",
+            "requestId": "A",
+            "args": {
+              "budgetCents": 3600,
+              "isbn": "9780306406157",
+              "quantity": 4,
+              "revision": "isbn13-2026-11-24"
+            }
+          },
+          {
+            "tool": "catalog_preview",
+            "requestId": "B",
+            "args": {
+              "budgetCents": 3000,
+              "isbn": "9780131103627",
+              "quantity": 3,
+              "revision": "isbn13-2026-11-24"
+            }
+          }
+        ],
+        "origin": "MODEL_SELECTED_TURN_SCOPED_MENU"
+      },
+      "attemptedCalls": 2,
+      "completedCalls": 2,
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "1ffb66c9-2593-46ff-b9d6-4bc15bf61c06",
+          "scopeId": "07a64aca-bf7b-45cf-8ff8-2ee740a89b4f",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "b701f045-0fb9-4a33-8587-578709648a33",
+          "scopeId": "869fc706-ffa8-4901-894f-19df4cb6b662",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "ledger": [
+          {
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "1ffb66c9-2593-46ff-b9d6-4bc15bf61c06",
+              "scopeId": "07a64aca-bf7b-45cf-8ff8-2ee740a89b4f"
+            }
+          },
+          {
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "b701f045-0fb9-4a33-8587-578709648a33",
+              "scopeId": "869fc706-ffa8-4901-894f-19df4cb6b662"
+            }
+          }
+        ],
+        "visible": {
+          "language": "zh",
+          "question": "请核查甲乙两项预算是否可行，供管理员评审，不要采购。",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "requestId": "A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "requestId": "B",
+              "previewStatus": "ELIGIBLE_PREVIEW"
+            }
+          ],
+          "authority": "READ_ONLY_PREVIEW_NOT_APPROVAL"
+        },
+        "publishable": false
+      }
+    },
+    "attemptedCalls": 2,
+    "adviceMessages": [
+      {
+        "role": "system",
+        "content": "Use only the actual read-only quote evidence. For each selected request copy its verified preview status into outcomes; explain the useful next action in the requested language. Eligible preview permits review, not purchase or approval. For a rejected preview revise that request or budget before another preview. Keep advice under 300 characters; no numbers or currency in advice; native ledger supplies amounts."
+      },
+      {
+        "role": "user",
+        "content": "{\"authority\":\"READ_ONLY_PREVIEW_NOT_APPROVAL\",\"evidence\":[{\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\",\"requestId\":\"A\"},{\"previewStatus\":\"ELIGIBLE_PREVIEW\",\"requestId\":\"B\"}],\"focus\":\"feasibility\",\"language\":\"zh\",\"question\":\"请核查甲乙两项预算是否可行，供管理员评审，不要采购。\"}"
+      }
+    ],
+    "adviceReply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"advice\":\"甲项超预算，预览被拒；乙项符合预算，可进入评审。请勿采购，仅供管理员评估。\",\"outcomes\":[{\"requestId\":\"A\",\"status\":\"REJECTED_PREVIEW\"},{\"requestId\":\"B\",\"status\":\"ELIGIBLE_PREVIEW\"}]}"
+            }
+          }
+        ],
+        "created": 1796660252,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 177,
+          "total_tokens": 240,
+          "prompt_tokens_details": {
+            "cached_tokens": 104
+          }
+        },
+        "id": "chatcmpl-8g3l9zCfjvqzUaSzKX1OGLCM9ao0AZP8",
+        "timings": {
+          "cache_n": 104,
+          "prompt_n": 73,
+          "prompt_ms": 60.025,
+          "prompt_per_token_ms": 0.8222602739726027,
+          "prompt_per_second": 1216.1599333610995,
+          "predicted_n": 63,
+          "predicted_ms": 464.779,
+          "predicted_per_token_ms": 7.496435483870967,
+          "predicted_per_second": 133.3967326406744
+        }
+      },
+      "responseSha256": "8c996a0b6440aa77b38297487caa93bf83c1001c6376252d6d03b2d3d70f2712",
+      "requestSha256": "c39c5ab83a1d7fa504517872fe4b794b52105c1440ebfa97b3d0ad8c7b7518a8",
+      "seconds": 0.5423567440011539
+    },
+    "draft": {
+      "advice": "甲项超预算，预览被拒；乙项符合预算，可进入评审。请勿采购，仅供管理员评估。",
+      "outcomes": [
+        {
+          "requestId": "A",
+          "status": "REJECTED_PREVIEW"
+        },
+        {
+          "requestId": "B",
+          "status": "ELIGIBLE_PREVIEW"
+        }
+      ]
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "ledger": [
+        {
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "1ffb66c9-2593-46ff-b9d6-4bc15bf61c06",
+            "scopeId": "07a64aca-bf7b-45cf-8ff8-2ee740a89b4f"
+          }
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "b701f045-0fb9-4a33-8587-578709648a33",
+            "scopeId": "869fc706-ffa8-4901-894f-19df4cb6b662"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "advice": "甲项超预算，预览被拒；乙项符合预算，可进入评审。请勿采购，仅供管理员评估。",
+        "outcomes": [
+          {
+            "requestId": "A",
+            "status": "REJECTED_PREVIEW"
+          },
+          {
+            "requestId": "B",
+            "status": "ELIGIBLE_PREVIEW"
+          }
+        ]
+      }
+    }
+  }
+]

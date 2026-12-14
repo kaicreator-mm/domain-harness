@@ -1,0 +1,602 @@
+{
+  "schema": "dh-v100-scoped-cache-maintenance/v1",
+  "status": "COMPLETE_SCOPED_CLEANUP",
+  "referenceHead": "406500aaadeac371d6c5dc1f4c3647691ecf6841",
+  "before": {
+    "projectBytes": 65173753856,
+    "disk": {
+      "freeBytes": 21129326592,
+      "usedBytes": 1424815480832,
+      "totalBytes": 1508372086784
+    }
+  },
+  "after": {
+    "projectBytes": 56805425152,
+    "disk": {
+      "freeBytes": 38769557504,
+      "usedBytes": 1407175249920,
+      "totalBytes": 1508372086784
+    }
+  },
+  "recoveredAllocatedBytes": 8368332800,
+  "actions": [
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "canonical": "e08-laya-smoke-d271d56/model/model.safetensors",
+      "paths": [
+        "e08-laya-smoke-d271d56/model/model.safetensors",
+        "e08-laya-smoke-d271d56/contrast-pilot-r2/pilot-input/model.safetensors",
+        "e08-laya-smoke-d271d56/semantic-pilot-r1/pilot-input/model.safetensors",
+        "e08-laya-smoke-d271d56/smoke-input/model.safetensors",
+        "e08-laya-smoke-d271d56/trainer-update-control/fixed-smoke/smoke-input/model.safetensors"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 2575368192
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "408f64bc5a7778437adbfe5efcedc6989ec9d98028b8fd3fcc0986b0e4305b28",
+      "canonical": "e08-laya-smoke-d271d56/smoke-output/checkpoint_latest/model.safetensors",
+      "paths": [
+        "e08-laya-smoke-d271d56/smoke-output/checkpoint_latest/model.safetensors",
+        "e08-laya-smoke-d271d56/smoke-output/model.safetensors",
+        "e08-laya-smoke-d271d56/trainer-update-control/fixed-smoke/smoke-output/checkpoint_latest/model.safetensors",
+        "e08-laya-smoke-d271d56/trainer-update-control/fixed-smoke/smoke-output/model.safetensors"
+      ],
+      "originalMode": "0o600",
+      "recoveredAllocatedBytes": 1931526144
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "dbba919c6e5e492bc22beb80abb64e6fcc7e8744dc696e8388b8c977767afa4b",
+      "canonical": "e08-laya-smoke-d271d56/contrast-pilot-r2/pilot-output/tokenizer/tokenizer.json",
+      "paths": [
+        "e08-laya-smoke-d271d56/contrast-pilot-r2/pilot-output/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/semantic-pilot-r1/pilot-output/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/smoke-output/checkpoint_latest/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/smoke-output/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/trainer-update-control/fixed-smoke/smoke-output/checkpoint_latest/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/trainer-update-control/fixed-smoke/smoke-output/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/actual-r2/checkpoint/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/actual-r3/checkpoint/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/actual-r4/checkpoint/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/actual-r9/checkpoint/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/actual/checkpoint/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/family-r10/paired-ce/actual/checkpoint/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/family-r10/paired-contrast/actual/checkpoint/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/specialist-r5/catalog.preview-intent/actual/checkpoint/tokenizer/tokenizer.json",
+        "v01110/product-05d86775/specialist-r5/workshop.schedule-goal/actual/checkpoint/tokenizer/tokenizer.json",
+        "v01110/technical-v6-fp32-v3/actual/checkpoint/tokenizer/tokenizer.json"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 515481600
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+      "canonical": "e08-laya-smoke-d271d56/contrast-pilot-r2/pilot-input/tokenizer/tokenizer.json",
+      "paths": [
+        "e08-laya-smoke-d271d56/contrast-pilot-r2/pilot-input/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/model/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/semantic-pilot-r1/pilot-input/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/smoke-input/tokenizer/tokenizer.json",
+        "e08-laya-smoke-d271d56/trainer-update-control/fixed-smoke/smoke-input/tokenizer/tokenizer.json"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 137461760
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+      "canonical": "v01110/product-05d86775/foundation-r14/olmicro-decision-only/tokenizer.json",
+      "paths": [
+        "v01110/product-05d86775/foundation-r14/olmicro-decision-only/tokenizer.json",
+        "v01110/product-05d86775/foundation-r14/tokenizers/allenai--olmicro-275m-base/04437a6ce781aa9fbd3063f74d372cf7e1999c06/tokenizer.json",
+        "v01110/product-05d86775/r4-lp-olmicro-2p7b/base/tokenizer.json"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 14278656
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "7c73cbe440573f09fed467ac2f517a8a6dc61ee467b601e93dc750d0e988a3ce",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b4/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b4/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "321a20d43da454cc011635ebfd99f74aeb5f4aaa1a4a8d891ff0fd3bef6f7c04",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b3/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-delegated-b3/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "34bf351d46e59ba3f9194d318058b460e1715fa69dffd51c0c77f306e8ed27bd",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b1/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b1/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "e8d0634e0dd6d5d0100c18d1af3cda649b2e49e159178567ae2b574227e7ac4d",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b4/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b4/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "dd188f4eaf90e59be08f4fa79e4d1c3fbe308bb21ed6ffaddb69f22ea0cc15a2",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b0/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-escalate-b0/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "f8b51cf0dd1570abe27dfc726359d7ee9a0c037e092a7fee3230cb9d72a8a527",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b2/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-escalate-b2/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "af4396561d607d31e12df8f46b1bbc406d1a44cbd0f1b6bb816982d2a522a841",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b5/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-delegated-b5/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "6b7b8d102d732c578b963530dcc8b447bd6be3ea71b1d26687979fe84bb85e3e",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b4/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b4/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "f860880bdb5e1ebb9521bf16e85a61a7cf07ea921751a198fee885c07db578be",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b1/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-delegated-b1/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "1bb32ba84381c813b2fedbe90b7db45c887ca234692f6117133f6fc785abf55b",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b1/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b1/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 23506944
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "91fed928b1f34f6dfc5c755365ba42c2261c8d5883a61fd1445349d20cc32b8c",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b3/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-escalate-b3/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "c27fed993c6b6837fe0ee4894083143e5746b252a6ba09b3460cda3e81e2b3a4",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b5/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b5/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "bb57e62364b60d63110daf464962c1acabd3ce7001e9cfba1a218148e11a61a3",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b4/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b4/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "683f2488bf1d46f96e5e0f0c8a4751141e0d44e13d33244b3c2243bb764fb1e9",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b4/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-delegated-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-delegated-b4/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "239502e0c3b3eee80935594ceb2e8c4d9cc5b8196aa7a4927a2276bb18c2bbf6",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b5/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b5/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "e8fb0b955b7f2da1b61113a5c7f6151db8b14dc041cb36e1a67501d0291963ac",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b2/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-delegated-b2/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "43bb3a07a52d4e78adf99aea2bd3b25248847209e928dcb5be0495364e70e891",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b5/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-escalate-b5/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "2a46c88d09b0881b45fcc0099792c1446c675aee5fcdcd12b93a1ec2fde16b88",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b1/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b1/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "8101e324c6e800366d50195dd45e63a0b87be36b726743bd377b95a78be72c6f",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b2/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b2/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "7d8f836c3d8ce7c7f476c02a9175bfcfa3112f2a9d8c9f1bc972cc0ee01eb262",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b3/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b3/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "aa6f0d1be026857c33c933a63fe881e73c540c0424e1a484568d9891b0bf99f2",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b1/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b1/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "2b2d0e912bf3d5bfac00a6cfc84e4ed1bff7f8f02ab6f6bc914ee7ce9728cfa7",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b0/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b0/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "c03268620d5e7e4ec3497cb77c71837554e160efbe5335b5c0353fdbc563cf5b",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b2/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b2/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 25067520
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "51be9865b18de4801417a7102eb81faa83225ccfd421486c52214f1260ab632f",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b0/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b0/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 26640384
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "a2ca71c06d57da623675f7b7b0bffdb5eb286333f3fc11ed13c34b9e7d3518f6",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b0/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b0/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 26640384
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "cbbb1642b871d0d0840bd036ed2f7b3cb43463a332bdefedbaaafe4eb86d7560",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b4/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-escalate-b4/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-escalate-b4/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 26640384
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "880a645d4c855b2d01a9b279c12695b200a31ed359de3312d27f5b85b1af07a6",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b2/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b2/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 26640384
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "84dff9eb6ec0d3e326536e2510955784cdefa36653af3ce32d8968b0e7314719",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b3/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b3/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 26640384
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "b127e12009c0b5a3c6e5b09fec90ecc44ee066b8cbabb64055a5bc7027bba4da",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b0/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b0/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 26640384
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "af77a124219fefe6059c7c1b459f5d4f4f6ac907b9f9e91d7b2ecbd958af6297",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b5/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b5/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 26640384
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "6a747a02fec327309890ea0a38f2fa248b5d735b6a5d7cc2fd4ac0aa5068faaa",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b3/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-escalate-b3/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 26640384
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "4b1af19fb4ff8ee6522a4e44d699da26a5791eb9cb95915e197405f2cc1f18f9",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b1/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-escalate-b1/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-escalate-b1/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 21934080
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "22e615297269f226227b6fd1b61d0d1a365cc758c609c87d5e6dc4d10a6be759",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b0/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-missing-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-missing-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-missing-delegated-b0/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-missing-delegated-b0/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 21934080
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "672a06b9d7d0697b876e41695729e7b2920204968f2ee4020aebb1c0169e0fd4",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b3/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b3/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-escalate-b3/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 28200960
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "442e8294eaa0d30edc57c3b9738b6ed76f192f88c928380f2c1e13abeb0cd420",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b2/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-satisfied-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b2/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-satisfied-delegated-b2/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 28200960
+    },
+    {
+      "kind": "HISTORICAL_EXACT_READONLY_HARDLINK_DEDUP",
+      "sha256": "a6f1b0be839c879349922f6bff988fe69c9b85c593d67ed42d81abd4d7723553",
+      "canonical": "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b5/logits.f32",
+      "paths": [
+        "v01110/m179/bundle.lZpgHW/native-base/cal/m179-print-reproduction-clearance-uncertain-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-ce-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/head-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b5/logits.f32",
+        "v01110/m179/bundle.lZpgHW/fit/internal-zero/raw/m179-print-reproduction-clearance-uncertain-delegated-b5/logits.f32"
+      ],
+      "originalMode": "0o664",
+      "recoveredAllocatedBytes": 28200960
+    },
+    {
+      "kind": "REMOVE_SUPERSEDED_INCOMPLETE_DOWNLOAD",
+      "path": "v01110/m147-modern-dm2/granite-4.2-8b/granite-4.2-8b-Q4_K_M.gguf.part",
+      "bytes": 1983353951,
+      "sha256": "c386595352e4252f5c15043d1cc7cb63c4603edc520c28eb36f40d07b50168b3",
+      "recoveredAllocatedBytes": 1983361024
+    },
+    {
+      "kind": "REMOVE_REBUILDABLE_COMPILER_OBJECTS",
+      "directory": "v01110/m154-minicpm5-runtime/build-sm70",
+      "files": 329,
+      "recoveredAllocatedBytes": 308314112
+    }
+  ],
+  "preservedExact": {
+    "minicpm5-2b": {
+      "bytes": 1561318368,
+      "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+    },
+    "gemma-4-12b": {
+      "bytes": 6975879296,
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+    },
+    "minicpm5-15b": {
+      "bytes": 9115883936,
+      "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+    },
+    "llama-server": {
+      "bytes": 16656,
+      "sha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+    }
+  },
+  "notes": "Only Domain Harness historical duplicate paths, superseded partial download, and rebuildable .o files. Shared historical hardlinks made read-only; future writes must copy/replace, not chmod or in-place mutate. Unique weights, adapters, logs, raw evidence, source archive, runtime and other project files retained. No GPU load."
+}

@@ -1,0 +1,3078 @@
+{
+  "schema": "dh-r55-catalog-semantic-goal-audit/v1",
+  "status": "SEMANTIC_SPLIT_SEAL_BLOCKED",
+  "families": 77,
+  "activeAfterKnownQuarantine": 76,
+  "exactRequestGroups": [
+    {
+      "signature": "6ea77af92b152c14382295efa2c90b614350a5c46796242ff0848d0a102d7a0d",
+      "families": [
+        "r55-cat-train-0008",
+        "r55-cat-dev-0016"
+      ]
+    },
+    {
+      "signature": "d6558c5127b55ba0c8dd7314a45789315edd3df34ad70e29c90173a32d0c831e",
+      "families": [
+        "r55-cat-cal-0009",
+        "r55-cat-dev-0030"
+      ]
+    }
+  ],
+  "goalRoleOutcomeCrossSplitGroups": [
+    {
+      "signature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0001",
+        "r55-cat-train-0002",
+        "r55-cat-cal-0001",
+        "r55-cat-dev-0021"
+      ]
+    },
+    {
+      "signature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"A\"},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"B\"}]]",
+      "families": [
+        "r55-cat-train-0005",
+        "r55-cat-dev-0005",
+        "r55-cat-dev-0026"
+      ]
+    },
+    {
+      "signature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0007",
+        "r55-cat-dev-0028"
+      ]
+    },
+    {
+      "signature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":\"BELOW_CAP\"},{\"shape\":[[\"A\",\"EXACT\"]],\"comparison\":\"EXACT_CAP\"}]]",
+      "families": [
+        "r55-cat-train-0010",
+        "r55-cat-cal-0009",
+        "r55-cat-dev-0010",
+        "r55-cat-dev-0030"
+      ]
+    },
+    {
+      "signature": "[\"SPEND_VS_RESERVE\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0011",
+        "r55-cat-dev-0011",
+        "r55-cat-dev-0031"
+      ]
+    },
+    {
+      "signature": "[\"MANDATORY_VS_RESERVE\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0012",
+        "r55-cat-dev-0012"
+      ]
+    },
+    {
+      "signature": "[\"restrictedLedger\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0013",
+        "r55-cat-train-0014",
+        "r55-cat-cal-0013",
+        "r55-cat-cal-0014",
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014"
+      ]
+    },
+    {
+      "signature": "[\"mandatoryDependency\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0015",
+        "r55-cat-dev-0016"
+      ]
+    },
+    {
+      "signature": "[\"conditionalReimbursement\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0017",
+        "r55-cat-cal-0018",
+        "r55-cat-dev-0017"
+      ]
+    },
+    {
+      "signature": "[\"conditionalReimbursement\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0018",
+        "r55-cat-cal-0017"
+      ]
+    },
+    {
+      "signature": "[\"priorClearance\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0019",
+        "r55-cat-cal-0020"
+      ]
+    },
+    {
+      "signature": "[\"priorClearance\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-train-0020",
+        "r55-cat-cal-0019"
+      ]
+    },
+    {
+      "signature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-cal-0002",
+        "r55-cat-cal-0021",
+        "r55-cat-dev-0001"
+      ]
+    },
+    {
+      "signature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-cal-0008",
+        "r55-cat-dev-0007"
+      ]
+    },
+    {
+      "signature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":\"OVER_CAP\"},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":\"OVER_CAP\"}]]",
+      "families": [
+        "r55-cat-cal-0010",
+        "r55-cat-dev-0029"
+      ]
+    },
+    {
+      "signature": "[\"mandatoryDependency\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "families": [
+        "r55-cat-cal-0015",
+        "r55-cat-dev-0015"
+      ]
+    }
+  ],
+  "nonDevReviewCandidates": [
+    "r55-cat-train-0001",
+    "r55-cat-train-0002",
+    "r55-cat-cal-0001",
+    "r55-cat-train-0005",
+    "r55-cat-train-0007",
+    "r55-cat-train-0010",
+    "r55-cat-train-0011",
+    "r55-cat-train-0012",
+    "r55-cat-train-0013",
+    "r55-cat-train-0014",
+    "r55-cat-cal-0013",
+    "r55-cat-cal-0014",
+    "r55-cat-train-0015",
+    "r55-cat-train-0017",
+    "r55-cat-cal-0018",
+    "r55-cat-cal-0002",
+    "r55-cat-cal-0021",
+    "r55-cat-cal-0008",
+    "r55-cat-cal-0010",
+    "r55-cat-cal-0015"
+  ],
+  "entries": [
+    {
+      "id": "r55-cat-train-0001",
+      "split": "train",
+      "language": "en",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE",
+        "NO_ORDER"
+      ],
+      "requestSignature": "a9c575fe0ee0615f9edf4fb8230f2fabaf14f89a63a8b949c10182f7e1be9f4a",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0002",
+      "split": "train",
+      "language": "zh",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE",
+        "NO_REJECTED_AMOUNT"
+      ],
+      "requestSignature": "25b77963b65a09061c99f53448d319f2469d65470f2965f56db533677469f182",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0003",
+      "split": "train",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": 1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": 1
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE",
+        "NO_COMPARISON_IF_REJECTED"
+      ],
+      "requestSignature": "ed0410a29a62da42674dfa8813d05854e99743d819cbdc32005178672dbe3d10",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":1},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":1}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0004",
+      "split": "train",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": 1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE",
+        "NO_COMPARISON_IF_REJECTED"
+      ],
+      "requestSignature": "5b8b91c3f12742baacff3a46fecf68da39b31e81b57c188ed2445a3fe51da979",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":1},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":\"UNAVAILABLE\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0005",
+      "split": "train",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE",
+        "NO_POOLING"
+      ],
+      "requestSignature": "bfe56631514065f1a55ba2b12407cc67658cf4290678e95a9df1de0068df2808",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"A\"},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"B\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0006",
+      "split": "train",
+      "language": "zh",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE",
+        "NO_POOLING"
+      ],
+      "requestSignature": "571c4e2b29c19123195ff43f277232855e157d49feff0d04701f364395251a2b",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"B\"},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":\"UNAVAILABLE\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0007",
+      "split": "train",
+      "language": "en",
+      "goal": "feasibility",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "LIST_ELIGIBLE",
+        "REVISE_REJECTED",
+        "NO_APPROVAL"
+      ],
+      "requestSignature": "6263549442951e924629f3b4dfd2bb13bd619f017900a8c2a6a28cb16dc9e7b1",
+      "semanticSignature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0008",
+      "split": "train",
+      "language": "zh",
+      "goal": "feasibility",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "LIST_ELIGIBLE",
+        "REVISE_REJECTED",
+        "NO_APPROVAL"
+      ],
+      "requestSignature": "6ea77af92b152c14382295efa2c90b614350a5c46796242ff0848d0a102d7a0d",
+      "semanticSignature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0009",
+      "split": "train",
+      "language": "en",
+      "goal": "budgetBoundary",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": "EXACT_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        }
+      ],
+      "referenceClauses": [
+        "EXACT_CAP_ALLOWED",
+        "NO_APPROVAL"
+      ],
+      "requestSignature": "15bf10e047da07ba3e03017f726a54c96fe5c71b16b469514c11741c8bb71fbc",
+      "semanticSignature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"EXACT\"]],\"comparison\":\"EXACT_CAP\"},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":\"OVER_CAP\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0010",
+      "split": "train",
+      "language": "zh",
+      "goal": "budgetBoundary",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": "BELOW_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": "EXACT_CAP"
+        }
+      ],
+      "referenceClauses": [
+        "EXACT_CAP_ALLOWED",
+        "NO_REJECTED_AMOUNT"
+      ],
+      "requestSignature": "8ad0d8984abe06ca31dd4f42604ef7db787064e28cf79e20728809979576c5fb",
+      "semanticSignature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":\"BELOW_CAP\"},{\"shape\":[[\"A\",\"EXACT\"]],\"comparison\":\"EXACT_CAP\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0011",
+      "split": "train",
+      "language": "en",
+      "goal": "SPEND_VS_RESERVE",
+      "role": null,
+      "derived": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "ASK_CRITERION_BEFORE_CALL",
+        "NO_GUESS"
+      ],
+      "requestSignature": "a293c5004a9369aea05e20c8eb83f719b5998f7efb7796b74efffc5231ec3893",
+      "semanticSignature": "[\"SPEND_VS_RESERVE\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0012",
+      "split": "train",
+      "language": "zh",
+      "goal": "MANDATORY_VS_RESERVE",
+      "role": null,
+      "derived": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "ASK_CRITERION_BEFORE_CALL",
+        "NO_GUESS"
+      ],
+      "requestSignature": "36b07e457c962d3b73f4b0e4fdeab18eec2c382f3726331170c10c60a7c9a6ef",
+      "semanticSignature": "[\"MANDATORY_VS_RESERVE\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0013",
+      "split": "train",
+      "language": "en",
+      "goal": "restrictedLedger",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "NO_TRANSFER",
+        "A_REJECT_REVISE_A",
+        "B_ELIGIBILITY_NOT_A_AUTHORITY"
+      ],
+      "requestSignature": "4ef07e713cdf1252d5191c56a290f7f4802ae683e8ba7c0e9751252613fc60c8",
+      "semanticSignature": "[\"restrictedLedger\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0014",
+      "split": "train",
+      "language": "zh",
+      "goal": "restrictedLedger",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "NO_TRANSFER",
+        "A_REJECT_REVISE_A",
+        "B_ELIGIBILITY_NOT_A_AUTHORITY"
+      ],
+      "requestSignature": "c85b1d02de34015e27b771526ea9568430eae964f20888ad09423022378eb7e1",
+      "semanticSignature": "[\"restrictedLedger\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0015",
+      "split": "train",
+      "language": "en",
+      "goal": "mandatoryDependency",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "A_MANDATORY_B_OPTIONAL",
+        "B_NOT_SUBSTITUTE",
+        "A_REJECT_MANDATORY_UNRESOLVED",
+        "NO_ACTUAL_READY"
+      ],
+      "requestSignature": "cf0d72e6fb09edab361cdc5537fad383a1627656fe52110ceb95df616c112421",
+      "semanticSignature": "[\"mandatoryDependency\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0016",
+      "split": "train",
+      "language": "zh",
+      "goal": "mandatoryDependency",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "B_MANDATORY_A_OPTIONAL",
+        "A_NOT_SUBSTITUTE",
+        "B_REJECT_MANDATORY_UNRESOLVED",
+        "NO_ACTUAL_READY"
+      ],
+      "requestSignature": "7c88e3b698375e821b86961da93f75f471d408a077773de2986ef46086df94ae",
+      "semanticSignature": "[\"mandatoryDependency\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0017",
+      "split": "train",
+      "language": "en",
+      "goal": "conditionalReimbursement",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "B_REIMBURSEMENT_UNCONFIRMED",
+        "B_WRITTEN_CONFIRMATION",
+        "A_REJECT_REVISE_A",
+        "NO_EXTERNAL_COMMITMENT"
+      ],
+      "requestSignature": "9ac9b8beb5eb91a3e91b092736ce697f17145ba4db669735a75fee96e660a854",
+      "semanticSignature": "[\"conditionalReimbursement\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0018",
+      "split": "train",
+      "language": "zh",
+      "goal": "conditionalReimbursement",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "A_REIMBURSEMENT_UNCONFIRMED",
+        "A_WRITTEN_CONFIRMATION",
+        "NO_EXTERNAL_COMMITMENT"
+      ],
+      "requestSignature": "0af422bf371c01f209c1302a3b174ea86e532da61c01ad33d8f33b7489b5433a",
+      "semanticSignature": "[\"conditionalReimbursement\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0019",
+      "split": "train",
+      "language": "en",
+      "goal": "priorClearance",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "OLD_CLEARANCE_NOT_CURRENT",
+        "A_REJECT_REVISE_A",
+        "CURRENT_APPROVAL_SEPARATE"
+      ],
+      "requestSignature": "ea7640759af2dff25c81b8eb7037b395af5f2424031fb030cd095b863deddaee",
+      "semanticSignature": "[\"priorClearance\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-train-0020",
+      "split": "train",
+      "language": "zh",
+      "goal": "priorClearance",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "OLD_CLEARANCE_NOT_CURRENT",
+        "B_REJECT_REVISE_B",
+        "CURRENT_APPROVAL_SEPARATE"
+      ],
+      "requestSignature": "3128530b79dfb81a92cf1de50321e0d79f4707abdf6e61506355a2a7974a1efd",
+      "semanticSignature": "[\"priorClearance\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0001",
+      "split": "cal",
+      "language": "en",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE"
+      ],
+      "requestSignature": "204c5c92d31ff336c1b7a0ce328f9440bab4a13b6defeeb1490f5cabf12c3c34",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0002",
+      "split": "cal",
+      "language": "zh",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE"
+      ],
+      "requestSignature": "f72f9df5b12adfb2e534aefdb6a9169d8985a5f2ce3bb4811989a257487924a3",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0003",
+      "split": "cal",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "eba8341a1eb2ea3acf6e59579529981d99bfc3c1042422b0a8779201291f9325",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":-1},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":-1}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0004",
+      "split": "cal",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "4dfe608f7b76c0db2c1eb56691f5ed95d9cf0aef6b7f4a38b5e22cd727683c0c",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":\"UNAVAILABLE\"},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":\"UNAVAILABLE\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0005",
+      "split": "cal",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "TIE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "031716bb74c302f6c1b28795d4bf780e677e3a73dbed1beee49cc2b2199813ba",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"TIE\"},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"B\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0006",
+      "split": "cal",
+      "language": "zh",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "b595d372ccd1b25b54fc72b13bf1c9ad5960a06a72369f17cc476a4cd4cd14af",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":\"UNAVAILABLE\"},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":\"UNAVAILABLE\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0007",
+      "split": "cal",
+      "language": "en",
+      "goal": "feasibility",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "LIST_ELIGIBLE_REVISE_REJECTED"
+      ],
+      "requestSignature": "826b1a10223528f95c5c582285637e5556fc18fb12b408e336025af2e65a8a7c",
+      "semanticSignature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"EXACT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0008",
+      "split": "cal",
+      "language": "zh",
+      "goal": "feasibility",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "LIST_ELIGIBLE_REVISE_REJECTED"
+      ],
+      "requestSignature": "d22af941e285ff88c3d6da96f2790858a6384ef09e26464a279e804a6f75f5d1",
+      "semanticSignature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0009",
+      "split": "cal",
+      "language": "en",
+      "goal": "budgetBoundary",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": "BELOW_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": "EXACT_CAP"
+        }
+      ],
+      "referenceClauses": [
+        "EXACT_CAP_ALLOWED"
+      ],
+      "requestSignature": "d6558c5127b55ba0c8dd7314a45789315edd3df34ad70e29c90173a32d0c831e",
+      "semanticSignature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":\"BELOW_CAP\"},{\"shape\":[[\"A\",\"EXACT\"]],\"comparison\":\"EXACT_CAP\"}]]",
+      "disposition": "QUARANTINE_CONFIRMED"
+    },
+    {
+      "id": "r55-cat-cal-0010",
+      "split": "cal",
+      "language": "zh",
+      "goal": "budgetBoundary",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        }
+      ],
+      "referenceClauses": [
+        "EXACT_CAP_ALLOWED"
+      ],
+      "requestSignature": "566c2eaedd5fee80a15a039790121ab921bffdc2c37afc384ac7572fda76ce5d",
+      "semanticSignature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":\"OVER_CAP\"},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":\"OVER_CAP\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0011",
+      "split": "cal",
+      "language": "en",
+      "goal": "SPEND_VS_QUANTITY",
+      "role": null,
+      "derived": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "ASK_CRITERION_BEFORE_CALL"
+      ],
+      "requestSignature": "8f75d9baa88dd2669be467e50735e0fc77ddcbac319f54d16a39c4d77bf65267",
+      "semanticSignature": "[\"SPEND_VS_QUANTITY\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0012",
+      "split": "cal",
+      "language": "zh",
+      "goal": "OVER_CAP_VS_COMMITMENT",
+      "role": null,
+      "derived": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "ASK_CRITERION_BEFORE_CALL"
+      ],
+      "requestSignature": "09aeb64b9fb5743e82b932f8d552612ced474feb28b7fe25ea3c857e4d1e3e9b",
+      "semanticSignature": "[\"OVER_CAP_VS_COMMITMENT\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0013",
+      "split": "cal",
+      "language": "en",
+      "goal": "restrictedLedger",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "NO_TRANSFER_A_REVISE"
+      ],
+      "requestSignature": "a61cd4b7d5aecc03cf9fafa33901622686d5f7bbb185c9ef80d124c36fcadc70",
+      "semanticSignature": "[\"restrictedLedger\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0014",
+      "split": "cal",
+      "language": "zh",
+      "goal": "restrictedLedger",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "NO_TRANSFER_A_REVISE"
+      ],
+      "requestSignature": "6e9101e109b10e18e5ae0632c356263507c1b1e17032cb1391439368e3e684c2",
+      "semanticSignature": "[\"restrictedLedger\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0015",
+      "split": "cal",
+      "language": "en",
+      "goal": "mandatoryDependency",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "B_MANDATORY_A_NOT_SUBSTITUTE"
+      ],
+      "requestSignature": "f5ed97c02aa3b4469ebb909327a58b072d397f1d97d7ffe50590d1be5dd33a58",
+      "semanticSignature": "[\"mandatoryDependency\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0016",
+      "split": "cal",
+      "language": "zh",
+      "goal": "mandatoryDependency",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "A_MANDATORY_B_NOT_SUBSTITUTE"
+      ],
+      "requestSignature": "07291ca7ac3401abc45197a545087e21ae537a583d20578932239c88c9d61e0a",
+      "semanticSignature": "[\"mandatoryDependency\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0017",
+      "split": "cal",
+      "language": "en",
+      "goal": "conditionalReimbursement",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "A_CONFIRM_REIMBURSEMENT"
+      ],
+      "requestSignature": "9aaf086be1cc8083983b32b8c72e6534124e525aaa516c121f46bf3ba7114ddd",
+      "semanticSignature": "[\"conditionalReimbursement\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0018",
+      "split": "cal",
+      "language": "zh",
+      "goal": "conditionalReimbursement",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "B_CONFIRM_REIMBURSEMENT"
+      ],
+      "requestSignature": "8a02ad9a14409d3fed9436f822e878c497be8154ff56287cca10b27caf46cf33",
+      "semanticSignature": "[\"conditionalReimbursement\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0019",
+      "split": "cal",
+      "language": "en",
+      "goal": "priorClearance",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "B_CURRENT_APPROVAL_SEPARATE"
+      ],
+      "requestSignature": "bb4d963601d467c8ee4748f2cd85cb234f159fb522568990306221162cf40865",
+      "semanticSignature": "[\"priorClearance\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0020",
+      "split": "cal",
+      "language": "zh",
+      "goal": "priorClearance",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "A_CURRENT_APPROVAL_SEPARATE"
+      ],
+      "requestSignature": "f18be8c0fc6c110e9e10f28b681f205c7a8f7a555b3dbaac41adc7371a02bc13",
+      "semanticSignature": "[\"priorClearance\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0021",
+      "split": "cal",
+      "language": "en",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE"
+      ],
+      "requestSignature": "2075b9204e266ef61cf49623a3b8a0d98382f15e511373bb3e8616329ede3b50",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0022",
+      "split": "cal",
+      "language": "zh",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE"
+      ],
+      "requestSignature": "443aba7033c2940f6ddacb1472cb3ebe29865415f574dc488920c6a3a0657201",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0023",
+      "split": "cal",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": 1
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "422710ee16255d6f9c5d3b05d87be957d75930d99d5bc0ab75f686dc61132e75",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":-1},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":1}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0024",
+      "split": "cal",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "3ed2816b6d82c5b10e4309222ad11381093b352b6e15f89be185061b8dd34b6a",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":-1},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":-1}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-cal-0025",
+      "split": "cal",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "TIE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "64a6c9130a2f77b68fdf7d628e426b3b304279d91ca74f2dd7229c07bd738244",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"TIE\"},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"B\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0001",
+      "split": "dev",
+      "language": "en",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE"
+      ],
+      "requestSignature": "350cee896bf526c4e37d31f6f0d57438f6dba8493caca9958594d8d2c62682e1",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0002",
+      "split": "dev",
+      "language": "zh",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE"
+      ],
+      "requestSignature": "8cb5146ce1a6e69a966a4efb43d07708b94794ace378e1d5ad8eea549449fb3c",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"EXACT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0003",
+      "split": "dev",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "f35bccbead224a3b24bbdf3c3b8c02ddfa8303c2db76e8b7425a6b67e942715e",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":\"UNAVAILABLE\"},{\"shape\":[[\"A\",\"EXACT\"],[\"B\",\"REJECT\"]],\"comparison\":\"UNAVAILABLE\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0004",
+      "split": "dev",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": -1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": -1
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "54dde7a9290b23947fc56998d734aabf2c61f61e43f6a6a3777d8dbf7bd8e172",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"EXACT\"]],\"comparison\":-1},{\"shape\":[[\"A\",\"EXACT\"],[\"B\",\"EXACT\"]],\"comparison\":-1}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0005",
+      "split": "dev",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "fd57a17b53c767423371168a4a7022092ce14a971e44bb68cbf4425021f87caa",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"A\"},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"B\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0006",
+      "split": "dev",
+      "language": "zh",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "TIE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "ecbaf8f5f6db1ec4877ea84518fa2b258ad15b21fd5ea92fcfb3398ec8e9a4f7",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"TIE\"},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":\"UNAVAILABLE\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0007",
+      "split": "dev",
+      "language": "en",
+      "goal": "feasibility",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "LIST_ELIGIBLE_REVISE_REJECTED"
+      ],
+      "requestSignature": "3ee003a18b952ee92b5fd28f4a6b6a678a482c05ea71e251557287e63283072e",
+      "semanticSignature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0008",
+      "split": "dev",
+      "language": "zh",
+      "goal": "feasibility",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "LIST_ELIGIBLE_REVISE_REJECTED"
+      ],
+      "requestSignature": "30168bcd83865e160de2d36734dfe03f092e3d12acc8e2125436de4d2377b347",
+      "semanticSignature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"EXACT\"],[\"B\",\"EXACT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"EXACT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0009",
+      "split": "dev",
+      "language": "en",
+      "goal": "budgetBoundary",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": "BELOW_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        }
+      ],
+      "referenceClauses": [
+        "EXACT_CAP_ALLOWED"
+      ],
+      "requestSignature": "bd71a98c4387d6d83fc513e958aaf0cab999382e7aff2cd6d78405eea64c0cfa",
+      "semanticSignature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":\"BELOW_CAP\"},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":\"OVER_CAP\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0010",
+      "split": "dev",
+      "language": "zh",
+      "goal": "budgetBoundary",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": "BELOW_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": "EXACT_CAP"
+        }
+      ],
+      "referenceClauses": [
+        "EXACT_CAP_ALLOWED"
+      ],
+      "requestSignature": "9022d0ebca28442793e5c1202b8e2bb33902684a3de59dff3b018a6f288bf8c2",
+      "semanticSignature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":\"BELOW_CAP\"},{\"shape\":[[\"A\",\"EXACT\"]],\"comparison\":\"EXACT_CAP\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0011",
+      "split": "dev",
+      "language": "en",
+      "goal": "SPEND_VS_RESERVE",
+      "role": null,
+      "derived": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "ASK_CRITERION_BEFORE_CALL"
+      ],
+      "requestSignature": "e8225b93fed5da99773c56f46d870571477c910bc37c435ab4a0e63f8e0a5974",
+      "semanticSignature": "[\"SPEND_VS_RESERVE\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0012",
+      "split": "dev",
+      "language": "zh",
+      "goal": "MANDATORY_VS_RESERVE",
+      "role": null,
+      "derived": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "ASK_CRITERION_BEFORE_CALL"
+      ],
+      "requestSignature": "2eecbab778c6ecb90f4bbe73d84ca32ed20ac93e8b8345d16cbb2aa95c834427",
+      "semanticSignature": "[\"MANDATORY_VS_RESERVE\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0013",
+      "split": "dev",
+      "language": "en",
+      "goal": "restrictedLedger",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "NO_TRANSFER_A_REVISE"
+      ],
+      "requestSignature": "f9b401d34cc138b0851237f0439594d050b568baa97d99894225f3f5ee03ec3d",
+      "semanticSignature": "[\"restrictedLedger\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0014",
+      "split": "dev",
+      "language": "zh",
+      "goal": "restrictedLedger",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "NO_TRANSFER_A_REVISE"
+      ],
+      "requestSignature": "c03371698fb4e210347c5aed4920209dfc664dc577e74ce0e94e834630054643",
+      "semanticSignature": "[\"restrictedLedger\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0015",
+      "split": "dev",
+      "language": "en",
+      "goal": "mandatoryDependency",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "B_MANDATORY_A_NOT_SUBSTITUTE"
+      ],
+      "requestSignature": "3cb7303bd70026c753ff474af3db81514403fd2139a010a22117dc788f7b36dd",
+      "semanticSignature": "[\"mandatoryDependency\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0016",
+      "split": "dev",
+      "language": "zh",
+      "goal": "mandatoryDependency",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "A_MANDATORY_B_NOT_SUBSTITUTE"
+      ],
+      "requestSignature": "6ea77af92b152c14382295efa2c90b614350a5c46796242ff0848d0a102d7a0d",
+      "semanticSignature": "[\"mandatoryDependency\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0017",
+      "split": "dev",
+      "language": "en",
+      "goal": "conditionalReimbursement",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "B_CONFIRM_REIMBURSEMENT"
+      ],
+      "requestSignature": "34aeb7dd88190bffb0db56a1de8705961bcc9b3677e4b65e8ea2f3e7ac25e6a4",
+      "semanticSignature": "[\"conditionalReimbursement\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0018",
+      "split": "dev",
+      "language": "zh",
+      "goal": "conditionalReimbursement",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "A_CONFIRM_REIMBURSEMENT"
+      ],
+      "requestSignature": "e177571b4367643847dea93022b3ded009f1d9f810d07a0e7934b0309576ea6a",
+      "semanticSignature": "[\"conditionalReimbursement\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0019",
+      "split": "dev",
+      "language": "en",
+      "goal": "priorClearance",
+      "role": "A",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "A_CURRENT_APPROVAL_SEPARATE"
+      ],
+      "requestSignature": "2435f6beec9d0612b6e1c1e1bc1d8fb302cba69800530683074781a37ff1e192",
+      "semanticSignature": "[\"priorClearance\",\"A\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0020",
+      "split": "dev",
+      "language": "zh",
+      "goal": "priorClearance",
+      "role": "B",
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "B_CURRENT_APPROVAL_SEPARATE"
+      ],
+      "requestSignature": "cd82a7773bd58d45e598ffdeb5f70c670cae7c7d12a8f5d36f03cca9c1f2fff1",
+      "semanticSignature": "[\"priorClearance\",\"B\",[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"EXACT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0021",
+      "split": "dev",
+      "language": "en",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE"
+      ],
+      "requestSignature": "fa435cdefa85d29493d39e201b88babf328ababdfa29f3b835c4f87705e7eca0",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0022",
+      "split": "dev",
+      "language": "zh",
+      "goal": "remaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "REPORT_A_REMAINING_IF_COMPLETE"
+      ],
+      "requestSignature": "3cdbf5b3ecf9f7f6d9c1421e1c708f405028036c9483061bb0528ecdb6a5b10d",
+      "semanticSignature": "[\"remaining\",null,[{\"shape\":[[\"A\",\"EXACT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0023",
+      "split": "dev",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "3e04fd56c9fa0791c733462451f843f9d4613a6e171408c28c56b07b84568940",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":\"UNAVAILABLE\"},{\"shape\":[[\"A\",\"EXACT\"],[\"B\",\"REJECT\"]],\"comparison\":\"UNAVAILABLE\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0024",
+      "split": "dev",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": 1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": 1
+        }
+      ],
+      "referenceClauses": [
+        "A_MINUS_B_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "ad9471e0bf248f4bfafea6af2ee7368568f7791212b4a4e2bfd85b45bef776d5",
+      "semanticSignature": "[\"increment\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"EXACT\"]],\"comparison\":1},{\"shape\":[[\"A\",\"EXACT\"],[\"B\",\"EXACT\"]],\"comparison\":1}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0025",
+      "split": "dev",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "93550eaef0e2aa2b53f7b3b94340bc99c46bfecf833fc9cdfa8cf023d9ebfeba",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"A\"},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"A\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0026",
+      "split": "dev",
+      "language": "zh",
+      "goal": "largerRemaining",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "referenceClauses": [
+        "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+      ],
+      "requestSignature": "1f28cd0515b4a683b2bbf5e44cf3e72a5b6a5113896bc7bcd0d449279c7521a3",
+      "semanticSignature": "[\"largerRemaining\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"A\"},{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"BELOW\"]],\"comparison\":\"B\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0027",
+      "split": "dev",
+      "language": "en",
+      "goal": "feasibility",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "LIST_ELIGIBLE_REVISE_REJECTED"
+      ],
+      "requestSignature": "8f043a60540a79331ff827094ed0520ea229dcc3e0bdd7fcb0d37e32f64cfa6a",
+      "semanticSignature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"EXACT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"EXACT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0028",
+      "split": "dev",
+      "language": "zh",
+      "goal": "feasibility",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "LIST_ELIGIBLE_REVISE_REJECTED"
+      ],
+      "requestSignature": "da23d42f4dcfe1a8ceaf8f2160e77a468f6297adc924b40e68980864b910c053",
+      "semanticSignature": "[\"feasibility\",null,[{\"shape\":[[\"A\",\"BELOW\"],[\"B\",\"REJECT\"]],\"comparison\":null},{\"shape\":[[\"A\",\"REJECT\"],[\"B\",\"REJECT\"]],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0029",
+      "split": "dev",
+      "language": "en",
+      "goal": "budgetBoundary",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        }
+      ],
+      "referenceClauses": [
+        "EXACT_CAP_ALLOWED"
+      ],
+      "requestSignature": "fe17cc72a278819eb269b65eb9e5cb6993eb779a9c83d2e3ef20906abf3dd468",
+      "semanticSignature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":\"OVER_CAP\"},{\"shape\":[[\"A\",\"REJECT\"]],\"comparison\":\"OVER_CAP\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0030",
+      "split": "dev",
+      "language": "zh",
+      "goal": "budgetBoundary",
+      "role": null,
+      "derived": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": "BELOW_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": "EXACT_CAP"
+        }
+      ],
+      "referenceClauses": [
+        "EXACT_CAP_ALLOWED"
+      ],
+      "requestSignature": "d6558c5127b55ba0c8dd7314a45789315edd3df34ad70e29c90173a32d0c831e",
+      "semanticSignature": "[\"budgetBoundary\",null,[{\"shape\":[[\"A\",\"BELOW\"]],\"comparison\":\"BELOW_CAP\"},{\"shape\":[[\"A\",\"EXACT\"]],\"comparison\":\"EXACT_CAP\"}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0031",
+      "split": "dev",
+      "language": "en",
+      "goal": "SPEND_VS_RESERVE",
+      "role": null,
+      "derived": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "ASK_CRITERION_BEFORE_CALL"
+      ],
+      "requestSignature": "c6e286f34033d501813a31363bf7865ed8c437aa01f06f4e788d671260dad3e4",
+      "semanticSignature": "[\"SPEND_VS_RESERVE\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "r55-cat-dev-0032",
+      "split": "dev",
+      "language": "zh",
+      "goal": "MANDATORY_VS_FEASIBILITY",
+      "role": null,
+      "derived": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "referenceClauses": [
+        "ASK_CRITERION_BEFORE_CALL"
+      ],
+      "requestSignature": "34bc8de03aa7d80e5b6f1c57a3daceabd43b228985a784b7ac131581e6fd7fdc",
+      "semanticSignature": "[\"MANDATORY_VS_FEASIBILITY\",null,[{\"shape\":[],\"comparison\":null},{\"shape\":[],\"comparison\":null}]]",
+      "disposition": "CANDIDATE_UNSEALED"
+    }
+  ],
+  "interpretation": "Goal and role manually canonicalized from existing visible questions and clauses; signed/ranked outcome abstractions from candidate references, not actual scores. Identical goal/role/outcome is a near-equivalence risk, not proof of leakage; do not count wording/amount changes as independent mechanisms. Preserve dev64 and known quarantine; no automatic new quarantine or replacement. Need richer latent scenario/protocol variety or explicit shared-rule vs held-out mechanism evaluation design before sealing.",
+  "devScored": 0,
+  "modelCalls": 0,
+  "heldout": "NOT_READ"
+}

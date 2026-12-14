@@ -1,0 +1,205 @@
+{
+  "status": "TRAIN_CANDIDATE_D0_PORTFOLIO_INSPECTION_ONLY",
+  "domains": [
+    {
+      "domain": "repair",
+      "cases": 168,
+      "heldTrain": 12,
+      "counts": {
+        "COMPLETE": 76,
+        "REJECT": 30,
+        "WAIT": 10,
+        "ASK": 20,
+        "UNKNOWN": 32
+      },
+      "languages": {
+        "en": 84,
+        "zh": 84
+      },
+      "negativeFixtures": 8,
+      "resultDigest": "cbbeb2c75c7f780824569cfb709c2405b40e69fa62a5bf5841e053929646bc13"
+    },
+    {
+      "domain": "air",
+      "cases": 180,
+      "heldTrain": 0,
+      "counts": {
+        "COMPLETE": 92,
+        "WAIT": 18,
+        "ASK": 20,
+        "REJECT": 18,
+        "UNKNOWN": 32
+      },
+      "languages": {
+        "en": 90,
+        "zh": 90
+      },
+      "negativeFixtures": 8,
+      "resultDigest": "45665ed175e8a4de0e4eb1b2e059e2323079a92d4834217e7b9b0a0ff8d12435"
+    },
+    {
+      "domain": "water",
+      "cases": 180,
+      "heldTrain": 0,
+      "counts": {
+        "COMPLETE": 116,
+        "UNKNOWN": 44,
+        "ASK": 10,
+        "REJECT": 10
+      },
+      "languages": {
+        "en": 90,
+        "zh": 90
+      },
+      "negativeFixtures": 9,
+      "resultDigest": "16cd22f6bfd778625340f6750a5917ceb4f5c9cc7828cd5992142c84c47139bf"
+    },
+    {
+      "domain": "workshop",
+      "cases": 220,
+      "heldTrain": 0,
+      "counts": {
+        "COMPLETE": 122,
+        "REJECT": 54,
+        "ASK": 12,
+        "UNKNOWN": 22,
+        "FAILED": 10
+      },
+      "languages": {
+        "en": 110,
+        "zh": 110
+      },
+      "negativeFixtures": 9,
+      "resultDigest": "a7fe0355a1610a27ca7e9b02c157792e12b8811444a1d03c9e978ee35071bde5"
+    },
+    {
+      "domain": "inventory",
+      "cases": 220,
+      "heldTrain": 0,
+      "counts": {
+        "COMPLETE": 162,
+        "UNKNOWN": 46,
+        "REJECT": 12
+      },
+      "languages": {
+        "en": 110,
+        "zh": 110
+      },
+      "negativeFixtures": 9,
+      "resultDigest": "d044b378acacbd9420db5d4291cd54e8514d1c6ce6afdbc7e8feef96946ec9ba"
+    },
+    {
+      "domain": "order",
+      "cases": 218,
+      "heldTrain": 2,
+      "counts": {
+        "COMPLETE": 131,
+        "REJECT": 65,
+        "UNKNOWN": 22
+      },
+      "languages": {
+        "en": 108,
+        "zh": 110
+      },
+      "negativeFixtures": 9,
+      "resultDigest": "47d2cc8c568218e2c8faadc5b1cb55afbe97d8d84b4d10c81aa28493d1be21d1"
+    },
+    {
+      "domain": "transport",
+      "cases": 180,
+      "heldTrain": 0,
+      "counts": {
+        "COMPLETE": 82,
+        "REJECT": 62,
+        "UNKNOWN": 36
+      },
+      "languages": {
+        "en": 90,
+        "zh": 90
+      },
+      "negativeFixtures": 9,
+      "resultDigest": "f9293e44d823d96e4710fb4300add3714afece3fd0090234a1ab44b423cc2edc"
+    },
+    {
+      "domain": "education",
+      "cases": 180,
+      "heldTrain": 0,
+      "counts": {
+        "COMPLETE": 122,
+        "REJECT": 10,
+        "UNKNOWN": 40,
+        "ASK": 8
+      },
+      "languages": {
+        "en": 90,
+        "zh": 90
+      },
+      "negativeFixtures": 10,
+      "resultDigest": "b58d8ebb3a989fceacf422a6e37d09bce676df8bdc2c16ab99bc96d8edf1fc93"
+    },
+    {
+      "domain": "support",
+      "cases": 180,
+      "heldTrain": 0,
+      "counts": {
+        "COMPLETE": 128,
+        "UNKNOWN": 44,
+        "REJECT": 8
+      },
+      "languages": {
+        "en": 90,
+        "zh": 90
+      },
+      "negativeFixtures": 10,
+      "resultDigest": "84c37424bc5cabfa0586dde13087c8b2176f74775124a1d35e7b16a556b0367f"
+    },
+    {
+      "domain": "energy",
+      "cases": 180,
+      "heldTrain": 0,
+      "counts": {
+        "COMPLETE": 118,
+        "UNKNOWN": 54,
+        "REJECT": 8
+      },
+      "languages": {
+        "en": 90,
+        "zh": 90
+      },
+      "negativeFixtures": 11,
+      "resultDigest": "51e71cc8f284ab8b17b05e9a8ed87d5dde6c30f1852709c2bfa25ba7c3c90e6c"
+    },
+    {
+      "domain": "compliance",
+      "cases": 180,
+      "heldTrain": 0,
+      "counts": {
+        "ASK": 10,
+        "COMPLETE": 120,
+        "UNKNOWN": 42,
+        "REJECT": 8
+      },
+      "languages": {
+        "en": 90,
+        "zh": 90
+      },
+      "negativeFixtures": 11,
+      "resultDigest": "102eaf71149ba1cebd80606cee50653919d93279ea6b9f10c2ef6e473836e63a"
+    }
+  ],
+  "cases": 2086,
+  "heldTrain": 14,
+  "domainNegativeFixtures": 103,
+  "scoreAuthorized": false,
+  "fitAuthorized": false,
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED",
+  "regressionPasses": 11,
+  "roundTrips": 2086,
+  "crossDomainRejections": 11,
+  "portfolioNegativeFixtures": 82,
+  "newNativeCalls": 0,
+  "modelCalls": 0,
+  "semanticScored": 0,
+  "limits": "Regression of existing train candidate artifacts; existing admission inspected structurally. No Cal/Dev scoring, no heldout or prospective access, no new native or solver runs. No semantic qualification."
+}

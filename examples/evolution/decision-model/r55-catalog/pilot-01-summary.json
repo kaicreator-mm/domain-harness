@@ -1,0 +1,22 @@
+{
+  "status": "ACTUAL_CANDIDATE_DATA_GENERATED_SCHEMA_VALIDATED_NOT_SEALED",
+  "families": 20,
+  "cases": 40,
+  "split": "train",
+  "strata": 10,
+  "language": {
+    "en": 20,
+    "zh": 20
+  },
+  "expectedAsk": 4,
+  "expectedPreviewCalls": 64,
+  "expectedFacts": {
+    "complete": 43,
+    "reject": 21
+  },
+  "changedWorldFactsPairs": 18,
+  "newActualSDKCalls": 0,
+  "newModelCalls": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}

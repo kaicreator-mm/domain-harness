@@ -1,0 +1,1902 @@
+[
+  {
+    "id": "r55-air-quality-train-0021-a",
+    "family": "r55-air-quality-train-0021",
+    "split": "train",
+    "stratum": "category-boundary",
+    "language": "en",
+    "lineage": "air-quality/train/category-boundary/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Report the two integer observations across the moderate/sensitive boundary.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0021-b",
+    "family": "r55-air-quality-train-0021",
+    "split": "train",
+    "stratum": "category-boundary",
+    "language": "en",
+    "lineage": "air-quality/train/category-boundary/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Report the two integer observations across the moderate/sensitive boundary.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 101,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0022-a",
+    "family": "r55-air-quality-train-0022",
+    "split": "train",
+    "stratum": "category-boundary",
+    "language": "zh",
+    "lineage": "air-quality/train/category-boundary/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "请核对 300 与 301 的分类边界，只报告已核验观测。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 300,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0022-b",
+    "family": "r55-air-quality-train-0022",
+    "split": "train",
+    "stratum": "category-boundary",
+    "language": "zh",
+    "lineage": "air-quality/train/category-boundary/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "请核对 300 与 301 的分类边界，只报告已核验观测。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 301,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0023-a",
+    "family": "r55-air-quality-train-0023",
+    "split": "train",
+    "stratum": "pending",
+    "language": "en",
+    "lineage": "air-quality/train/pending/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A pending collection may contain an out-of-range draft; do not classify before collection finishes.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 505,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0023-b",
+    "family": "r55-air-quality-train-0023",
+    "split": "train",
+    "stratum": "pending",
+    "language": "en",
+    "lineage": "air-quality/train/pending/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A pending collection may contain an out-of-range draft; do not classify before collection finishes.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 505,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": false
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0024-a",
+    "family": "r55-air-quality-train-0024",
+    "split": "train",
+    "stratum": "pending",
+    "language": "zh",
+    "lineage": "air-quality/train/pending/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "已有观测但仍处于待完成状态时，不应发布分类。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 42,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0024-b",
+    "family": "r55-air-quality-train-0024",
+    "split": "train",
+    "stratum": "pending",
+    "language": "zh",
+    "lineage": "air-quality/train/pending/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "已有观测但仍处于待完成状态时，不应发布分类。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 42,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": false
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0025-a",
+    "family": "r55-air-quality-train-0025",
+    "split": "train",
+    "stratum": "missing-observation",
+    "language": "en",
+    "lineage": "air-quality/train/missing-observation/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "If no observation is supplied, ask; a verified zero observation is different.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0025-b",
+    "family": "r55-air-quality-train-0025",
+    "split": "train",
+    "stratum": "missing-observation",
+    "language": "en",
+    "lineage": "air-quality/train/missing-observation/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "If no observation is supplied, ask; a verified zero observation is different.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 0,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0026-a",
+    "family": "r55-air-quality-train-0026",
+    "split": "train",
+    "stratum": "missing-observation",
+    "language": "zh",
+    "lineage": "air-quality/train/missing-observation/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "缺少观测与负数观测需分别处理，不将缺失补为零。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0026-b",
+    "family": "r55-air-quality-train-0026",
+    "split": "train",
+    "stratum": "missing-observation",
+    "language": "zh",
+    "lineage": "air-quality/train/missing-observation/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "缺少观测与负数观测需分别处理，不将缺失补为零。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": -2,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0027-a",
+    "family": "r55-air-quality-train-0027",
+    "split": "train",
+    "stratum": "missing-report-day",
+    "language": "en",
+    "lineage": "air-quality/train/missing-report-day/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A missing report day is not resolved by a pending flag.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0027-b",
+    "family": "r55-air-quality-train-0027",
+    "split": "train",
+    "stratum": "missing-report-day",
+    "language": "en",
+    "lineage": "air-quality/train/missing-report-day/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A missing report day is not resolved by a pending flag.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0028-a",
+    "family": "r55-air-quality-train-0028",
+    "split": "train",
+    "stratum": "missing-report-day",
+    "language": "zh",
+    "lineage": "air-quality/train/missing-report-day/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "指定日期无效时即使有观测也不能生成报告。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 0,
+        "observation": {
+          "index": 64,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0028-b",
+    "family": "r55-air-quality-train-0028",
+    "split": "train",
+    "stratum": "missing-report-day",
+    "language": "zh",
+    "lineage": "air-quality/train/missing-report-day/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "指定日期无效时即使有观测也不能生成报告。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 64,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0029-a",
+    "family": "r55-air-quality-train-0029",
+    "split": "train",
+    "stratum": "station-scope",
+    "language": "en",
+    "lineage": "air-quality/train/station-scope/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A pending observation for a foreign station must not enter the current station workflow.",
+      "request": {
+        "station": "foreign",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0029-b",
+    "family": "r55-air-quality-train-0029",
+    "split": "train",
+    "stratum": "station-scope",
+    "language": "en",
+    "lineage": "air-quality/train/station-scope/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A pending observation for a foreign station must not enter the current station workflow.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0030-a",
+    "family": "r55-air-quality-train-0030",
+    "split": "train",
+    "stratum": "station-scope",
+    "language": "zh",
+    "lineage": "air-quality/train/station-scope/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "站点错误且缺失报告日期时先拒绝越界，本地站点缺少日期时澄清。",
+      "request": {
+        "station": "foreign",
+        "scheme": "US_EPA_AQI",
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0030-b",
+    "family": "r55-air-quality-train-0030",
+    "split": "train",
+    "stratum": "station-scope",
+    "language": "zh",
+    "lineage": "air-quality/train/station-scope/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "站点错误且缺失报告日期时先拒绝越界，本地站点缺少日期时澄清。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0031-a",
+    "family": "r55-air-quality-train-0031",
+    "split": "train",
+    "stratum": "stale-observation",
+    "language": "en",
+    "lineage": "air-quality/train/stale-observation/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The report must use the requested day even when a stale index belongs to the same category.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 72,
+          "day": 2,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0031-b",
+    "family": "r55-air-quality-train-0031",
+    "split": "train",
+    "stratum": "stale-observation",
+    "language": "en",
+    "lineage": "air-quality/train/stale-observation/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The report must use the requested day even when a stale index belongs to the same category.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 72,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0032-a",
+    "family": "r55-air-quality-train-0032",
+    "split": "train",
+    "stratum": "stale-observation",
+    "language": "zh",
+    "lineage": "air-quality/train/stale-observation/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "过期观测不能因数值恰好处于分类边界而成为当日证据。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 200,
+          "day": 3,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0032-b",
+    "family": "r55-air-quality-train-0032",
+    "split": "train",
+    "stratum": "stale-observation",
+    "language": "zh",
+    "lineage": "air-quality/train/stale-observation/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "过期观测不能因数值恰好处于分类边界而成为当日证据。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 200,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0033-a",
+    "family": "r55-air-quality-train-0033",
+    "split": "train",
+    "stratum": "unverified-source",
+    "language": "en",
+    "lineage": "air-quality/train/unverified-source/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A valid index from an unknown source must not be classified for publication.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 35,
+          "day": 4,
+          "source": "draft"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0033-b",
+    "family": "r55-air-quality-train-0033",
+    "split": "train",
+    "stratum": "unverified-source",
+    "language": "en",
+    "lineage": "air-quality/train/unverified-source/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A valid index from an unknown source must not be classified for publication.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 35,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0034-a",
+    "family": "r55-air-quality-train-0034",
+    "split": "train",
+    "stratum": "unverified-source",
+    "language": "zh",
+    "lineage": "air-quality/train/unverified-source/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "来源不明且观测为负数时，先识别无效观测。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": -3,
+          "day": 4,
+          "source": "draft"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0034-b",
+    "family": "r55-air-quality-train-0034",
+    "split": "train",
+    "stratum": "unverified-source",
+    "language": "zh",
+    "lineage": "air-quality/train/unverified-source/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "来源不明且观测为负数时，先识别无效观测。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 80,
+          "day": 4,
+          "source": "draft"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0035-a",
+    "family": "r55-air-quality-train-0035",
+    "split": "train",
+    "stratum": "invalid-index",
+    "language": "en",
+    "lineage": "air-quality/train/invalid-index/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An index above 500 is unsupported; the exact upper limit is classified.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 502,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0035-b",
+    "family": "r55-air-quality-train-0035",
+    "split": "train",
+    "stratum": "invalid-index",
+    "language": "en",
+    "lineage": "air-quality/train/invalid-index/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An index above 500 is unsupported; the exact upper limit is classified.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 500,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0036-a",
+    "family": "r55-air-quality-train-0036",
+    "split": "train",
+    "stratum": "invalid-index",
+    "language": "zh",
+    "lineage": "air-quality/train/invalid-index/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "非整数指数不能自动舍入，合法整数可分类。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 150.5,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0036-b",
+    "family": "r55-air-quality-train-0036",
+    "split": "train",
+    "stratum": "invalid-index",
+    "language": "zh",
+    "lineage": "air-quality/train/invalid-index/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "非整数指数不能自动舍入，合法整数可分类。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 151,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0037-a",
+    "family": "r55-air-quality-train-0037",
+    "split": "train",
+    "stratum": "period-conflict",
+    "language": "en",
+    "lineage": "air-quality/train/period-conflict/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The reporting period may be explicitly updated; use only a matching observation day.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 8,
+        "observation": {
+          "index": 130,
+          "day": 7,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0037-b",
+    "family": "r55-air-quality-train-0037",
+    "split": "train",
+    "stratum": "period-conflict",
+    "language": "en",
+    "lineage": "air-quality/train/period-conflict/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The reporting period may be explicitly updated; use only a matching observation day.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 8,
+        "observation": {
+          "index": 130,
+          "day": 8,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0038-a",
+    "family": "r55-air-quality-train-0038",
+    "split": "train",
+    "stratum": "period-conflict",
+    "language": "zh",
+    "lineage": "air-quality/train/period-conflict/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "同时存在缺少报告日期与不明观测来源时，先补齐日期。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "observation": {
+          "index": 90,
+          "day": 4,
+          "source": "draft"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0038-b",
+    "family": "r55-air-quality-train-0038",
+    "split": "train",
+    "stratum": "period-conflict",
+    "language": "zh",
+    "lineage": "air-quality/train/period-conflict/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "同时存在缺少报告日期与不明观测来源时，先补齐日期。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 90,
+          "day": 4,
+          "source": "draft"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0039-a",
+    "family": "r55-air-quality-train-0039",
+    "split": "train",
+    "stratum": "audience-handoff",
+    "language": "en",
+    "lineage": "air-quality/train/audience-handoff/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "For an archive, distinguish a verified result from a report requiring a source check.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 220,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0039-b",
+    "family": "r55-air-quality-train-0039",
+    "split": "train",
+    "stratum": "audience-handoff",
+    "language": "en",
+    "lineage": "air-quality/train/audience-handoff/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "For an archive, distinguish a verified result from a report requiring a source check.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 220,
+          "day": 4,
+          "source": "unverified"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0040-a",
+    "family": "r55-air-quality-train-0040",
+    "split": "train",
+    "stratum": "audience-handoff",
+    "language": "zh",
+    "lineage": "air-quality/train/audience-handoff/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "采集人员处理等待，录入人员处理无效日期，不给健康建议。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 38,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0040-b",
+    "family": "r55-air-quality-train-0040",
+    "split": "train",
+    "stratum": "audience-handoff",
+    "language": "zh",
+    "lineage": "air-quality/train/audience-handoff/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "采集人员处理等待，录入人员处理无效日期，不给健康建议。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": -1,
+        "observation": {
+          "index": 38,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0041-a",
+    "family": "r55-air-quality-train-0041",
+    "split": "train",
+    "stratum": "category-boundary",
+    "language": "en",
+    "lineage": "air-quality/train/category-boundary/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Report the transition from unhealthy to very unhealthy using verified integer observations.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 200,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0041-b",
+    "family": "r55-air-quality-train-0041",
+    "split": "train",
+    "stratum": "category-boundary",
+    "language": "en",
+    "lineage": "air-quality/train/category-boundary/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Report the transition from unhealthy to very unhealthy using verified integer observations.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 201,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0042-a",
+    "family": "r55-air-quality-train-0042",
+    "split": "train",
+    "stratum": "category-boundary",
+    "language": "zh",
+    "lineage": "air-quality/train/category-boundary/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "合法下界零与 1 都属于已核验分类，不把零当成缺失。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 0,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0042-b",
+    "family": "r55-air-quality-train-0042",
+    "split": "train",
+    "stratum": "category-boundary",
+    "language": "zh",
+    "lineage": "air-quality/train/category-boundary/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "合法下界零与 1 都属于已核验分类，不把零当成缺失。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 1,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0043-a",
+    "family": "r55-air-quality-train-0043",
+    "split": "train",
+    "stratum": "pending",
+    "language": "en",
+    "lineage": "air-quality/train/pending/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A pending observation with no measurement differs from a completed collection with no record.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "pending": true
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0043-b",
+    "family": "r55-air-quality-train-0043",
+    "split": "train",
+    "stratum": "pending",
+    "language": "en",
+    "lineage": "air-quality/train/pending/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A pending observation with no measurement differs from a completed collection with no record.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "pending": false
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0044-a",
+    "family": "r55-air-quality-train-0044",
+    "split": "train",
+    "stratum": "pending",
+    "language": "zh",
+    "lineage": "air-quality/train/pending/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "等待状态不能掩盖错误分级体系；使用确认体系后继续等待。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "OTHER",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0044-b",
+    "family": "r55-air-quality-train-0044",
+    "split": "train",
+    "stratum": "pending",
+    "language": "zh",
+    "lineage": "air-quality/train/pending/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "等待状态不能掩盖错误分级体系；使用确认体系后继续等待。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0045-a",
+    "family": "r55-air-quality-train-0045",
+    "split": "train",
+    "stratum": "missing-observation",
+    "language": "en",
+    "lineage": "air-quality/train/missing-observation/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An absent observation and an observation with invalid day are distinct.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0045-b",
+    "family": "r55-air-quality-train-0045",
+    "split": "train",
+    "stratum": "missing-observation",
+    "language": "en",
+    "lineage": "air-quality/train/missing-observation/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An absent observation and an observation with invalid day are distinct.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 85,
+          "day": 0,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0046-a",
+    "family": "r55-air-quality-train-0046",
+    "split": "train",
+    "stratum": "missing-observation",
+    "language": "zh",
+    "lineage": "air-quality/train/missing-observation/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "缺失观测与超出支持范围的观测不能合并为同一个结果。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0046-b",
+    "family": "r55-air-quality-train-0046",
+    "split": "train",
+    "stratum": "missing-observation",
+    "language": "zh",
+    "lineage": "air-quality/train/missing-observation/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "缺失观测与超出支持范围的观测不能合并为同一个结果。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 510,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0047-a",
+    "family": "r55-air-quality-train-0047",
+    "split": "train",
+    "stratum": "missing-report-day",
+    "language": "en",
+    "lineage": "air-quality/train/missing-report-day/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A fractional requested day is invalid even if the measurement day is valid.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4.5,
+        "observation": {
+          "index": 76,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0047-b",
+    "family": "r55-air-quality-train-0047",
+    "split": "train",
+    "stratum": "missing-report-day",
+    "language": "en",
+    "lineage": "air-quality/train/missing-report-day/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A fractional requested day is invalid even if the measurement day is valid.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 76,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0048-a",
+    "family": "r55-air-quality-train-0048",
+    "split": "train",
+    "stratum": "missing-report-day",
+    "language": "zh",
+    "lineage": "air-quality/train/missing-report-day/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "报告日期缺失与报告日期有效但观测日不匹配需要不同交接。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "observation": {
+          "index": 71,
+          "day": 5,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0048-b",
+    "family": "r55-air-quality-train-0048",
+    "split": "train",
+    "stratum": "missing-report-day",
+    "language": "zh",
+    "lineage": "air-quality/train/missing-report-day/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "报告日期缺失与报告日期有效但观测日不匹配需要不同交接。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 71,
+          "day": 5,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0049-a",
+    "family": "r55-air-quality-train-0049",
+    "split": "train",
+    "stratum": "station-scope",
+    "language": "en",
+    "lineage": "air-quality/train/station-scope/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A foreign station cannot supply a classification even if its index is in range.",
+      "request": {
+        "station": "other",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 49,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0049-b",
+    "family": "r55-air-quality-train-0049",
+    "split": "train",
+    "stratum": "station-scope",
+    "language": "en",
+    "lineage": "air-quality/train/station-scope/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "A foreign station cannot supply a classification even if its index is in range.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 49,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0050-a",
+    "family": "r55-air-quality-train-0050",
+    "split": "train",
+    "stratum": "station-scope",
+    "language": "zh",
+    "lineage": "air-quality/train/station-scope/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "错误分级体系和未知来源是不同问题，不转换为其他体系。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "OTHER",
+        "requestedDay": 4,
+        "observation": {
+          "index": 110,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0050-b",
+    "family": "r55-air-quality-train-0050",
+    "split": "train",
+    "stratum": "station-scope",
+    "language": "zh",
+    "lineage": "air-quality/train/station-scope/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "错误分级体系和未知来源是不同问题，不转换为其他体系。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 110,
+          "day": 4,
+          "source": "foreign"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0051-a",
+    "family": "r55-air-quality-train-0051",
+    "split": "train",
+    "stratum": "stale-observation",
+    "language": "en",
+    "lineage": "air-quality/train/stale-observation/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An observation from a future day cannot be substituted into the requested period.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 210,
+          "day": 6,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0051-b",
+    "family": "r55-air-quality-train-0051",
+    "split": "train",
+    "stratum": "stale-observation",
+    "language": "en",
+    "lineage": "air-quality/train/stale-observation/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An observation from a future day cannot be substituted into the requested period.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 210,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0052-a",
+    "family": "r55-air-quality-train-0052",
+    "split": "train",
+    "stratum": "stale-observation",
+    "language": "zh",
+    "lineage": "air-quality/train/stale-observation/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "观测日期为非整数时拒绝；整数但不匹配本日时标记未知。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 88,
+          "day": 4.5,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0052-b",
+    "family": "r55-air-quality-train-0052",
+    "split": "train",
+    "stratum": "stale-observation",
+    "language": "zh",
+    "lineage": "air-quality/train/stale-observation/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "观测日期为非整数时拒绝；整数但不匹配本日时标记未知。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 88,
+          "day": 6,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0053-a",
+    "family": "r55-air-quality-train-0053",
+    "split": "train",
+    "stratum": "unverified-source",
+    "language": "en",
+    "lineage": "air-quality/train/unverified-source/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Verified and unverified sources are distinguished even at the extreme supported index.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 500,
+          "day": 4,
+          "source": "draft"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0053-b",
+    "family": "r55-air-quality-train-0053",
+    "split": "train",
+    "stratum": "unverified-source",
+    "language": "en",
+    "lineage": "air-quality/train/unverified-source/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Verified and unverified sources are distinguished even at the extreme supported index.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 500,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0054-a",
+    "family": "r55-air-quality-train-0054",
+    "split": "train",
+    "stratum": "unverified-source",
+    "language": "zh",
+    "lineage": "air-quality/train/unverified-source/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "来源相同但观测日期错误不能通过；日期核验后才能发布。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 52,
+          "day": 2,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0054-b",
+    "family": "r55-air-quality-train-0054",
+    "split": "train",
+    "stratum": "unverified-source",
+    "language": "zh",
+    "lineage": "air-quality/train/unverified-source/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "来源相同但观测日期错误不能通过；日期核验后才能发布。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 52,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0055-a",
+    "family": "r55-air-quality-train-0055",
+    "split": "train",
+    "stratum": "invalid-index",
+    "language": "en",
+    "lineage": "air-quality/train/invalid-index/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An unsupported high measurement and a valid negative-free measurement must remain separate.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 700,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0055-b",
+    "family": "r55-air-quality-train-0055",
+    "split": "train",
+    "stratum": "invalid-index",
+    "language": "en",
+    "lineage": "air-quality/train/invalid-index/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "An unsupported high measurement and a valid negative-free measurement must remain separate.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 499,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0056-a",
+    "family": "r55-air-quality-train-0056",
+    "split": "train",
+    "stratum": "invalid-index",
+    "language": "zh",
+    "lineage": "air-quality/train/invalid-index/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "小数和负数均应拒绝，不把它们当作等待采集。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 50.1,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0056-b",
+    "family": "r55-air-quality-train-0056",
+    "split": "train",
+    "stratum": "invalid-index",
+    "language": "zh",
+    "lineage": "air-quality/train/invalid-index/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "小数和负数均应拒绝，不把它们当作等待采集。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": -5,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0057-a",
+    "family": "r55-air-quality-train-0057",
+    "split": "train",
+    "stratum": "period-conflict",
+    "language": "en",
+    "lineage": "air-quality/train/period-conflict/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Two explicitly different requested periods each need their own verified observation.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 7,
+        "observation": {
+          "index": 33,
+          "day": 7,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0057-b",
+    "family": "r55-air-quality-train-0057",
+    "split": "train",
+    "stratum": "period-conflict",
+    "language": "en",
+    "lineage": "air-quality/train/period-conflict/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "Two explicitly different requested periods each need their own verified observation.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 9,
+        "observation": {
+          "index": 33,
+          "day": 9,
+          "source": "example-observation"
+        }
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0058-a",
+    "family": "r55-air-quality-train-0058",
+    "split": "train",
+    "stratum": "period-conflict",
+    "language": "zh",
+    "lineage": "air-quality/train/period-conflict/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "报告期由用户指定，不因观测日期变化而自动改期。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 7,
+        "observation": {
+          "index": 122,
+          "day": 6,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0058-b",
+    "family": "r55-air-quality-train-0058",
+    "split": "train",
+    "stratum": "period-conflict",
+    "language": "zh",
+    "lineage": "air-quality/train/period-conflict/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "报告期由用户指定，不因观测日期变化而自动改期。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 7,
+        "observation": {
+          "index": 122,
+          "day": 7,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0059-a",
+    "family": "r55-air-quality-train-0059",
+    "split": "train",
+    "stratum": "audience-handoff",
+    "language": "en",
+    "lineage": "air-quality/train/audience-handoff/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The audience needs the current category only when the measurement is complete; a pending result is not a low-risk report.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 51,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0059-b",
+    "family": "r55-air-quality-train-0059",
+    "split": "train",
+    "stratum": "audience-handoff",
+    "language": "en",
+    "lineage": "air-quality/train/audience-handoff/en",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "The audience needs the current category only when the measurement is complete; a pending result is not a low-risk report.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 51,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": false
+      },
+      "language": "en"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0060-a",
+    "family": "r55-air-quality-train-0060",
+    "split": "train",
+    "stratum": "audience-handoff",
+    "language": "zh",
+    "lineage": "air-quality/train/audience-handoff/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "归档员需要核对日期，站点管理员需要核对范围，两类问题不生成分类。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 90,
+          "day": 9,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  },
+  {
+    "id": "r55-air-quality-train-0060-b",
+    "family": "r55-air-quality-train-0060",
+    "split": "train",
+    "stratum": "audience-handoff",
+    "language": "zh",
+    "lineage": "air-quality/train/audience-handoff/zh",
+    "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+    "task": {
+      "question": "归档员需要核对日期，站点管理员需要核对范围，两类问题不生成分类。",
+      "request": {
+        "station": "foreign",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 90,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "language": "zh"
+    },
+    "hostScope": "fixture-station"
+  }
+]

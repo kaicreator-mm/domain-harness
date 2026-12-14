@@ -1,0 +1,95 @@
+{
+  "schema": "dh-r58-experience-coverage-checkpoint/v1",
+  "sourceHead": "419567cb0f2946058c958062aedd19f581df9b4d",
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json",
+      "head": "419567cb0f2946058c958062aedd19f581df9b4d",
+      "blob": "d142417603629de437be730c7b244021238df4a0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/z01-cumulative-preparation.json",
+      "head": "419567cb0f2946058c958062aedd19f581df9b4d",
+      "blob": "7b37a9c1dccad40f2a9f4f362413cabe6a525b2d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-failed-attempts-01.json",
+      "head": "419567cb0f2946058c958062aedd19f581df9b4d",
+      "blob": "982d2b747120b021d6a3bc3528c860052a6b0ecb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-success-attempts-01.json",
+      "head": "419567cb0f2946058c958062aedd19f581df9b4d",
+      "blob": "f48ff55d711c1ca5d43a1bcd7822dfc83b1175ca"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-index.json",
+      "head": "419567cb0f2946058c958062aedd19f581df9b4d",
+      "blob": "c5439f987b0095c1c18d5e0db60f3f3b6450d1ae"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-04.json",
+      "head": "419567cb0f2946058c958062aedd19f581df9b4d",
+      "blob": "55c5862e6e479cd622cb0b1fa15cabdd8c2e5baf"
+    }
+  ],
+  "z01Preparation": {
+    "sourceHead": "9b7986d0af95df8eb0632cb2140a15238a7a5eaa",
+    "status": "DRAFT_PREPARATION_ONLY",
+    "originalNodes": 68,
+    "researchUnits": 11,
+    "priorUnitReceiptsMatched": 9,
+    "experienceCoverageSupersedesDraftSnapshot": true,
+    "x01IndependentAcceptanceObserved": false,
+    "z01Frozen": false
+  },
+  "recovery": {
+    "originalReferenceOnlySet": 1202,
+    "directStatusAndIssueContextRecovered": 57,
+    "sourceReportedOutcomeAndCategorizedLesson": 748,
+    "remainingReferenceOnly": 397,
+    "verifiedNoDuplicateIntersection": true,
+    "sourceReportedRawStatusAndSpecificCausalReviewPending": 748,
+    "otherUnreferencedAndLocalAgentUnknown": true,
+    "currentRoundDirectRecovered": 35,
+    "currentRoundSourceReported": 748,
+    "currentRoundTotalAdded": 783
+  },
+  "currentAttempts": [
+    {
+      "attemptId": "R58-EXPERIENCE-SUCCESS-SCAN-01",
+      "status": "SUCCEEDED",
+      "result": "First scan of 7 Gateway succeeded pages found 22 candidate matches; separate first three page scan zero matches; pages8-11 found 14. Later exact dedup and targeted scan persisted 35 records.",
+      "lesson": "Retain cursor checkpoints and no-match results; deduplicate across read-only scans before writing."
+    },
+    {
+      "attemptId": "R58-Z01-PREP-28",
+      "status": "SUCCEEDED_PREPARATION_ONLY",
+      "result": "9 accepted receipt digests, 11-unit roster and 68 original nodes mapped; no X01/Z01 acceptance.",
+      "lesson": "Prepare crosswalk before dependency closure, keep status and manifest uncredited until receipts."
+    },
+    {
+      "attemptId": "R58-EXPLICIT-SOURCE-RECOVERY-03",
+      "status": "SUCCEEDED",
+      "result": "300 source-reported records, 27 failure/timeouts, separate from direct status evidence; exact 4-file semantic readback.",
+      "lesson": "Use explicit status marker near task ID, exclude conflicting exit code, preserve context and category limitations."
+    },
+    {
+      "attemptId": "R58-EXPLICIT-SOURCE-RECOVERY-04",
+      "status": "SUCCEEDED",
+      "result": "448 additional source-reported records; checked prior 100-row boundary before append.",
+      "lesson": "Use deterministic source cutoff and compact category dictionary; verify prior chunk boundary, no duplicates."
+    },
+    {
+      "attemptId": "R58-EXPERIENCE-COVERAGE-RECONCILIATION",
+      "status": "SUCCEEDED",
+      "result": "15-file readback, all 1202 original indexed IDs unique, 57 direct and 748 source-reported disjoint and contained, remaining397.",
+      "lesson": "Coverage is set reconciliation rather than summed counts; maintain separate evidence tiers and unknown local logs."
+    }
+  ],
+  "limits": [
+    "No current new fit, model execution, data admission, GPU use or release. Prior status/source evidence only.",
+    "397 still reference-only; 748 source-reported entries not directly raw verified; 57 have direct terminal status + historical context, not necessarily full raw output review.",
+    "Current source reports have category-based lessons that may need individual causal refinement. No claim all experience is fully reconstructed."
+  ]
+}

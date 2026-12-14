@@ -1,0 +1,162 @@
+{
+  "schema": "dh-r52-m134-a3-train-preflight/v1",
+  "status": "ACTUAL_TRAIN_ONLY_TOKEN_AUDIT_PASS_NOT_FIT",
+  "sourcePins": {
+    "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "myDomain": "902ffe72d28ed6c2d10356a26dc5afe81553faa09adf00b15fbb22aac967d298",
+    "replay": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "originalTokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "extendedTokenizer": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598"
+  },
+  "recipeSha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
+  "mappingSha256": "4f0063cd50340982cde0569894f9be81cf46725d7d2d4810a467d2392ed87cae",
+  "runnerSha256": "11f22eefd689de8143331d902a639b5b3b4622a8594f5875d953d7f7944b1f6a",
+  "oldLogicalMappingPreserved": 100278,
+  "newRows": 128,
+  "paddedRowsPreserved": 74,
+  "matchedRawRows": 276,
+  "actualEncodedRouteRows": 552,
+  "counts": {
+    "cpt/extended/en": {
+      "rows": 24,
+      "bytes": 13830,
+      "tokens": 3080,
+      "windows": 24,
+      "targets": 3056,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "cpt/extended/my": {
+      "rows": 48,
+      "bytes": 37741,
+      "tokens": 14077,
+      "windows": 82,
+      "targets": 14029,
+      "newInputOccurrences": 3462,
+      "newTargetOccurrences": 3443
+    },
+    "cpt/extended/zh": {
+      "rows": 24,
+      "bytes": 13437,
+      "tokens": 3478,
+      "windows": 24,
+      "targets": 3454,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "cpt/original/en": {
+      "rows": 24,
+      "bytes": 13830,
+      "tokens": 3080,
+      "windows": 24,
+      "targets": 3056,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "cpt/original/my": {
+      "rows": 48,
+      "bytes": 37741,
+      "tokens": 26106,
+      "windows": 127,
+      "targets": 26058,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "cpt/original/zh": {
+      "rows": 24,
+      "bytes": 13437,
+      "tokens": 3478,
+      "windows": 24,
+      "targets": 3454,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "sft/extended/en": {
+      "rows": 60,
+      "bytes": 34724,
+      "tokens": 7722,
+      "windows": 0,
+      "targets": 1643,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "sft/extended/my": {
+      "rows": 60,
+      "bytes": 51732,
+      "tokens": 15554,
+      "windows": 0,
+      "targets": 4313,
+      "newInputOccurrences": 2302,
+      "newTargetOccurrences": 806
+    },
+    "sft/extended/zh": {
+      "rows": 60,
+      "bytes": 33712,
+      "tokens": 8734,
+      "windows": 0,
+      "targets": 2002,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "sft/original/en": {
+      "rows": 60,
+      "bytes": 34724,
+      "tokens": 7722,
+      "windows": 0,
+      "targets": 1643,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "sft/original/my": {
+      "rows": 60,
+      "bytes": 51732,
+      "tokens": 23356,
+      "windows": 0,
+      "targets": 7123,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    },
+    "sft/original/zh": {
+      "rows": 60,
+      "bytes": 33712,
+      "tokens": 8734,
+      "windows": 0,
+      "targets": 2002,
+      "newInputOccurrences": 0,
+      "newTargetOccurrences": 0
+    }
+  },
+  "coverage": {
+    "cpt/my": {
+      "inputDistinct": 128,
+      "targetDistinct": 128
+    },
+    "cpt/en": {
+      "inputDistinct": 0,
+      "targetDistinct": 0
+    },
+    "cpt/zh": {
+      "inputDistinct": 0,
+      "targetDistinct": 0
+    },
+    "sft/en": {
+      "inputDistinct": 0,
+      "targetDistinct": 0
+    },
+    "sft/zh": {
+      "inputDistinct": 0,
+      "targetDistinct": 0
+    },
+    "sft/my": {
+      "inputDistinct": 67,
+      "targetDistinct": 34
+    }
+  },
+  "unionNewInputDistinct": 128,
+  "unionNewTargetDistinct": 128,
+  "unseenNewTargetIds": [],
+  "actualTrainingUpdates": 0,
+  "modelLoads": 0,
+  "devAccess": 0,
+  "heldout": "NOT_READ"
+}

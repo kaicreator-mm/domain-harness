@@ -1,0 +1,225 @@
+{
+  "schema": "dh-tm01-bridge-regression/v1",
+  "status": "PASS_ARCHIVED_TECHNICAL_REGRESSION",
+  "source": {
+    "inputSHA256": "44001227c0a0d1f8686792b7e4c869a6dd28c8784123b24767893dbe32b0cc9b",
+    "actualSHA256": "dc4c05e2ca2b519898b6a509c41c2de4ff8e5bb0169df5fc05fe3c12f0a23915"
+  },
+  "checks": [
+    "replay:native:buffer-handover-low",
+    "replay:native:buffer-handover-high",
+    "replay:native:blocked-substitute-low",
+    "replay:native:blocked-substitute-high",
+    "replay:native:single-reserve-low",
+    "replay:native:single-reserve-high",
+    "replay:native:unresolved-criterion-low",
+    "replay:native:unresolved-criterion-high",
+    "replay:base:buffer-handover-low",
+    "replay:base:buffer-handover-high",
+    "replay:base:blocked-substitute-low",
+    "replay:base:blocked-substitute-high",
+    "replay:base:single-reserve-low",
+    "replay:base:single-reserve-high",
+    "replay:base:unresolved-criterion-low",
+    "replay:base:unresolved-criterion-high",
+    "replay:tuned:buffer-handover-low",
+    "replay:tuned:buffer-handover-high",
+    "replay:tuned:blocked-substitute-low",
+    "replay:tuned:blocked-substitute-high",
+    "replay:tuned:single-reserve-low",
+    "replay:tuned:single-reserve-high",
+    "replay:tuned:unresolved-criterion-low",
+    "replay:tuned:unresolved-criterion-high",
+    "valid-typed-draft",
+    "foreign-scope",
+    "forged-request",
+    "mutated-plan",
+    "wrong-result",
+    "duplicate-run",
+    "effects",
+    "wrong-fact",
+    "unbound-evidence",
+    "unverified-amount",
+    "rejected-preview",
+    "unsupported-action",
+    "explicit-ask",
+    "non-question",
+    "ask-with-calls"
+  ],
+  "replays": [
+    {
+      "route": "native",
+      "id": "buffer-handover-low",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "native",
+      "id": "buffer-handover-high",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "native",
+      "id": "blocked-substitute-low",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "native",
+      "id": "blocked-substitute-high",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "native",
+      "id": "single-reserve-low",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "native",
+      "id": "single-reserve-high",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "native",
+      "id": "unresolved-criterion-low",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "native",
+      "id": "unresolved-criterion-high",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "base",
+      "id": "buffer-handover-low",
+      "kind": "ADVISE",
+      "calls": 2,
+      "authority": "NONE"
+    },
+    {
+      "route": "base",
+      "id": "buffer-handover-high",
+      "kind": "ADVISE",
+      "calls": 2,
+      "authority": "NONE"
+    },
+    {
+      "route": "base",
+      "id": "blocked-substitute-low",
+      "kind": "ADVISE",
+      "calls": 2,
+      "authority": "NONE"
+    },
+    {
+      "route": "base",
+      "id": "blocked-substitute-high",
+      "kind": "ADVISE",
+      "calls": 2,
+      "authority": "NONE"
+    },
+    {
+      "route": "base",
+      "id": "single-reserve-low",
+      "kind": "ADVISE",
+      "calls": 1,
+      "authority": "NONE"
+    },
+    {
+      "route": "base",
+      "id": "single-reserve-high",
+      "kind": "ADVISE",
+      "calls": 1,
+      "authority": "NONE"
+    },
+    {
+      "route": "base",
+      "id": "unresolved-criterion-low",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "base",
+      "id": "unresolved-criterion-high",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "tuned",
+      "id": "buffer-handover-low",
+      "kind": "ADVISE",
+      "calls": 2,
+      "authority": "NONE"
+    },
+    {
+      "route": "tuned",
+      "id": "buffer-handover-high",
+      "kind": "ADVISE",
+      "calls": 2,
+      "authority": "NONE"
+    },
+    {
+      "route": "tuned",
+      "id": "blocked-substitute-low",
+      "kind": "ADVISE",
+      "calls": 2,
+      "authority": "NONE"
+    },
+    {
+      "route": "tuned",
+      "id": "blocked-substitute-high",
+      "kind": "ADVISE",
+      "calls": 2,
+      "authority": "NONE"
+    },
+    {
+      "route": "tuned",
+      "id": "single-reserve-low",
+      "kind": "ADVISE",
+      "calls": 1,
+      "authority": "NONE"
+    },
+    {
+      "route": "tuned",
+      "id": "single-reserve-high",
+      "kind": "ADVISE",
+      "calls": 1,
+      "authority": "NONE"
+    },
+    {
+      "route": "tuned",
+      "id": "unresolved-criterion-low",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    },
+    {
+      "route": "tuned",
+      "id": "unresolved-criterion-high",
+      "kind": "ASK",
+      "calls": 0,
+      "authority": "NONE"
+    }
+  ],
+  "archivedCalls": 20,
+  "newModelCalls": 0,
+  "newNativeCalls": 0,
+  "newTrainingUpdates": 0,
+  "effects": 0,
+  "limits": "Archived actual proposals and native tool receipts, not fresh inference. Typed draft tests use explicit synthetic technical fixtures, not historical model scoring or new reference. Shape/fact checks do not verify residual semantics or grant authority."
+}

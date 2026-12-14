@@ -1,0 +1,151 @@
+{
+  "schema": "dh-context-sensitivity-diagnosis/v1",
+  "scope": "development aggregate only; reuse existing actual R3 predictions, no new inference or independent-test",
+  "modelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+  "splits": {
+    "calibration": {
+      "probabilityHashes": {
+        "conditioned": "8900e9a5cc5770d568d992991ea11f7ec8a7c4909de18e61a7819a7905f87002",
+        "unconditioned": "6d8bd193e3b0cdddf2063204ce64cbfe99fc5254eb82f4c52575e7fab350d275"
+      },
+      "contracts": {
+        "catalog.preview-intent": {
+          "direct-pair": {
+            "requests": 12,
+            "conditionedCorrect": 10,
+            "unconditionedCorrect": 10,
+            "contextHelped": 0,
+            "contextHurt": 0,
+            "choiceChanged": 0,
+            "bothWrong": 2,
+            "bothCorrect": 10
+          },
+          "context-pair": {
+            "requests": 4,
+            "conditionedCorrect": 4,
+            "unconditionedCorrect": 0,
+            "contextHelped": 4,
+            "contextHurt": 0,
+            "choiceChanged": 4,
+            "bothWrong": 0,
+            "bothCorrect": 0
+          },
+          "ambiguous-pair": {
+            "requests": 8,
+            "conditionedCorrect": 5,
+            "unconditionedCorrect": 4,
+            "contextHelped": 2,
+            "contextHurt": 1,
+            "choiceChanged": 3,
+            "bothWrong": 2,
+            "bothCorrect": 3
+          }
+        },
+        "workshop.schedule-goal": {
+          "direct-pair": {
+            "requests": 12,
+            "conditionedCorrect": 12,
+            "unconditionedCorrect": 11,
+            "contextHelped": 1,
+            "contextHurt": 0,
+            "choiceChanged": 1,
+            "bothWrong": 0,
+            "bothCorrect": 11
+          },
+          "context-pair": {
+            "requests": 4,
+            "conditionedCorrect": 3,
+            "unconditionedCorrect": 0,
+            "contextHelped": 3,
+            "contextHurt": 0,
+            "choiceChanged": 4,
+            "bothWrong": 1,
+            "bothCorrect": 0
+          },
+          "ambiguous-pair": {
+            "requests": 8,
+            "conditionedCorrect": 8,
+            "unconditionedCorrect": 3,
+            "contextHelped": 5,
+            "contextHurt": 0,
+            "choiceChanged": 5,
+            "bothWrong": 0,
+            "bothCorrect": 3
+          }
+        }
+      }
+    },
+    "validation": {
+      "probabilityHashes": {
+        "conditioned": "c726d455beed2735602ec3afae0956a45a5816bd399c6fab75b3186ea4a4d6df",
+        "unconditioned": "21ff80b93a6df9740421dc0f27bd0fd7716620d507ad16f4e80fe2a6511ec252"
+      },
+      "contracts": {
+        "catalog.preview-intent": {
+          "direct-pair": {
+            "requests": 16,
+            "conditionedCorrect": 16,
+            "unconditionedCorrect": 15,
+            "contextHelped": 1,
+            "contextHurt": 0,
+            "choiceChanged": 1,
+            "bothWrong": 0,
+            "bothCorrect": 15
+          },
+          "context-pair": {
+            "requests": 8,
+            "conditionedCorrect": 4,
+            "unconditionedCorrect": 0,
+            "contextHelped": 4,
+            "contextHurt": 0,
+            "choiceChanged": 6,
+            "bothWrong": 4,
+            "bothCorrect": 0
+          },
+          "ambiguous-pair": {
+            "requests": 8,
+            "conditionedCorrect": 6,
+            "unconditionedCorrect": 6,
+            "contextHelped": 0,
+            "contextHurt": 0,
+            "choiceChanged": 0,
+            "bothWrong": 2,
+            "bothCorrect": 6
+          }
+        },
+        "workshop.schedule-goal": {
+          "direct-pair": {
+            "requests": 12,
+            "conditionedCorrect": 10,
+            "unconditionedCorrect": 11,
+            "contextHelped": 0,
+            "contextHurt": 1,
+            "choiceChanged": 1,
+            "bothWrong": 1,
+            "bothCorrect": 10
+          },
+          "context-pair": {
+            "requests": 8,
+            "conditionedCorrect": 4,
+            "unconditionedCorrect": 0,
+            "contextHelped": 4,
+            "contextHurt": 0,
+            "choiceChanged": 5,
+            "bothWrong": 4,
+            "bothCorrect": 0
+          },
+          "ambiguous-pair": {
+            "requests": 12,
+            "conditionedCorrect": 11,
+            "unconditionedCorrect": 12,
+            "contextHelped": 0,
+            "contextHurt": 1,
+            "choiceChanged": 1,
+            "bothWrong": 0,
+            "bothCorrect": 11
+          }
+        }
+      }
+    }
+  }
+}

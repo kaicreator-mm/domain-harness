@@ -1,0 +1,6602 @@
+[
+  {
+    "id": "r55-customer-support-train-0061-a",
+    "family": "r55-customer-support-train-0061",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case61",
+        "now": 4448
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0061-b",
+    "family": "r55-customer-support-train-0061",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case61",
+        "now": 4449
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0062-a",
+    "family": "r55-customer-support-train-0062",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case62",
+        "now": 4520
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0062-b",
+    "family": "r55-customer-support-train-0062",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case62",
+        "now": 4521
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0063-a",
+    "family": "r55-customer-support-train-0063",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case63",
+        "now": 4593
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0063-b",
+    "family": "r55-customer-support-train-0063",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case63",
+        "now": 4593
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0064-a",
+    "family": "r55-customer-support-train-0064",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case64",
+        "now": 4665
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0064-b",
+    "family": "r55-customer-support-train-0064",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case64",
+        "now": 4665
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0065-a",
+    "family": "r55-customer-support-train-0065",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case65",
+        "now": 4739
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0065-b",
+    "family": "r55-customer-support-train-0065",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case65",
+        "now": 4739
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0066-a",
+    "family": "r55-customer-support-train-0066",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case66",
+        "now": 4811
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0066-b",
+    "family": "r55-customer-support-train-0066",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case66",
+        "now": 4811
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0067-a",
+    "family": "r55-customer-support-train-0067",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case67",
+        "now": 4881
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0067-b",
+    "family": "r55-customer-support-train-0067",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case67",
+        "now": 4881
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0068-a",
+    "family": "r55-customer-support-train-0068",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case68",
+        "now": 4953
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0068-b",
+    "family": "r55-customer-support-train-0068",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case68",
+        "now": 4953
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0069-a",
+    "family": "r55-customer-support-train-0069",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case69",
+        "now": 5025
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0069-b",
+    "family": "r55-customer-support-train-0069",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case69",
+        "now": 5025
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0070-a",
+    "family": "r55-customer-support-train-0070",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case70",
+        "now": 5097
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0070-b",
+    "family": "r55-customer-support-train-0070",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case70",
+        "now": 5097
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0071-a",
+    "family": "r55-customer-support-train-0071",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/train/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case71",
+        "now": 5169
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0071-b",
+    "family": "r55-customer-support-train-0071",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/train/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case71",
+        "now": 5169
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0072-a",
+    "family": "r55-customer-support-train-0072",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/train/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case72",
+        "now": 5241
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0072-b",
+    "family": "r55-customer-support-train-0072",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/train/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case72",
+        "now": 5241
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0073-a",
+    "family": "r55-customer-support-train-0073",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/train/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "other73",
+        "revision": "v1",
+        "ticketId": "case73",
+        "now": 5313
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0073-b",
+    "family": "r55-customer-support-train-0073",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/train/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case73",
+        "now": 5313
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0074-a",
+    "family": "r55-customer-support-train-0074",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/train/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "other74",
+        "revision": "v1",
+        "ticketId": "case74",
+        "now": 5385
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0074-b",
+    "family": "r55-customer-support-train-0074",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/train/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case74",
+        "now": 5385
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0075-a",
+    "family": "r55-customer-support-train-0075",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/train/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old75",
+        "ticketId": "case75",
+        "now": 5457
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0075-b",
+    "family": "r55-customer-support-train-0075",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/train/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case75",
+        "now": 5457
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0076-a",
+    "family": "r55-customer-support-train-0076",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/train/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old76",
+        "ticketId": "case76",
+        "now": 5529
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0076-b",
+    "family": "r55-customer-support-train-0076",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/train/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case76",
+        "now": 5529
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0077-a",
+    "family": "r55-customer-support-train-0077",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/train/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case77",
+        "now": 5566
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0077-b",
+    "family": "r55-customer-support-train-0077",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/train/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case77",
+        "now": 5567
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0078-a",
+    "family": "r55-customer-support-train-0078",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/train/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case78",
+        "now": 5637
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0078-b",
+    "family": "r55-customer-support-train-0078",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/train/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case78",
+        "now": 5638
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0079-a",
+    "family": "r55-customer-support-train-0079",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/train/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case79",
+        "now": 5745
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0079-b",
+    "family": "r55-customer-support-train-0079",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/train/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case79",
+        "now": 5745
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0080-a",
+    "family": "r55-customer-support-train-0080",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/train/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case80",
+        "now": 5817
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0080-b",
+    "family": "r55-customer-support-train-0080",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/train/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case80",
+        "now": 5817
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0081-a",
+    "family": "r55-customer-support-train-0081",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case81",
+        "now": 5888
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0081-b",
+    "family": "r55-customer-support-train-0081",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case81",
+        "now": 5889
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0082-a",
+    "family": "r55-customer-support-train-0082",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case82",
+        "now": 5960
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0082-b",
+    "family": "r55-customer-support-train-0082",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case82",
+        "now": 5961
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0083-a",
+    "family": "r55-customer-support-train-0083",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case83",
+        "now": 6033
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0083-b",
+    "family": "r55-customer-support-train-0083",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case83",
+        "now": 6033
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0084-a",
+    "family": "r55-customer-support-train-0084",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case84",
+        "now": 6105
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0084-b",
+    "family": "r55-customer-support-train-0084",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case84",
+        "now": 6105
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0085-a",
+    "family": "r55-customer-support-train-0085",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case85",
+        "now": 6179
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0085-b",
+    "family": "r55-customer-support-train-0085",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case85",
+        "now": 6179
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0086-a",
+    "family": "r55-customer-support-train-0086",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case86",
+        "now": 6251
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0086-b",
+    "family": "r55-customer-support-train-0086",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case86",
+        "now": 6251
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0087-a",
+    "family": "r55-customer-support-train-0087",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case87",
+        "now": 6321
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0087-b",
+    "family": "r55-customer-support-train-0087",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case87",
+        "now": 6321
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0088-a",
+    "family": "r55-customer-support-train-0088",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case88",
+        "now": 6393
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0088-b",
+    "family": "r55-customer-support-train-0088",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case88",
+        "now": 6393
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0089-a",
+    "family": "r55-customer-support-train-0089",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case89",
+        "now": 6465
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0089-b",
+    "family": "r55-customer-support-train-0089",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case89",
+        "now": 6465
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0090-a",
+    "family": "r55-customer-support-train-0090",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case90",
+        "now": 6537
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0090-b",
+    "family": "r55-customer-support-train-0090",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case90",
+        "now": 6537
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0091-a",
+    "family": "r55-customer-support-train-0091",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/train/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case91",
+        "now": 6609
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0091-b",
+    "family": "r55-customer-support-train-0091",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/train/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case91",
+        "now": 6609
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0092-a",
+    "family": "r55-customer-support-train-0092",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/train/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case92",
+        "now": 6681
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0092-b",
+    "family": "r55-customer-support-train-0092",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/train/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case92",
+        "now": 6681
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0093-a",
+    "family": "r55-customer-support-train-0093",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/train/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "other93",
+        "revision": "v1",
+        "ticketId": "case93",
+        "now": 6753
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0093-b",
+    "family": "r55-customer-support-train-0093",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/train/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case93",
+        "now": 6753
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0094-a",
+    "family": "r55-customer-support-train-0094",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/train/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "other94",
+        "revision": "v1",
+        "ticketId": "case94",
+        "now": 6825
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0094-b",
+    "family": "r55-customer-support-train-0094",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/train/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case94",
+        "now": 6825
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0095-a",
+    "family": "r55-customer-support-train-0095",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/train/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old95",
+        "ticketId": "case95",
+        "now": 6897
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0095-b",
+    "family": "r55-customer-support-train-0095",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/train/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case95",
+        "now": 6897
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0096-a",
+    "family": "r55-customer-support-train-0096",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/train/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old96",
+        "ticketId": "case96",
+        "now": 6969
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0096-b",
+    "family": "r55-customer-support-train-0096",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/train/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case96",
+        "now": 6969
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0097-a",
+    "family": "r55-customer-support-train-0097",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/train/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case97",
+        "now": 6986
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0097-b",
+    "family": "r55-customer-support-train-0097",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/train/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case97",
+        "now": 6987
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0098-a",
+    "family": "r55-customer-support-train-0098",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/train/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case98",
+        "now": 7057
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0098-b",
+    "family": "r55-customer-support-train-0098",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/train/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case98",
+        "now": 7058
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0099-a",
+    "family": "r55-customer-support-train-0099",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/train/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case99",
+        "now": 7185
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0099-b",
+    "family": "r55-customer-support-train-0099",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/train/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case99",
+        "now": 7185
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0100-a",
+    "family": "r55-customer-support-train-0100",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/train/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case100",
+        "now": 7257
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0100-b",
+    "family": "r55-customer-support-train-0100",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/train/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case100",
+        "now": 7257
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0101-a",
+    "family": "r55-customer-support-train-0101",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case101",
+        "now": 7328
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0101-b",
+    "family": "r55-customer-support-train-0101",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case101",
+        "now": 7329
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0102-a",
+    "family": "r55-customer-support-train-0102",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case102",
+        "now": 7400
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0102-b",
+    "family": "r55-customer-support-train-0102",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case102",
+        "now": 7401
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0103-a",
+    "family": "r55-customer-support-train-0103",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case103",
+        "now": 7473
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0103-b",
+    "family": "r55-customer-support-train-0103",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case103",
+        "now": 7473
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0104-a",
+    "family": "r55-customer-support-train-0104",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case104",
+        "now": 7545
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0104-b",
+    "family": "r55-customer-support-train-0104",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case104",
+        "now": 7545
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0105-a",
+    "family": "r55-customer-support-train-0105",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case105",
+        "now": 7619
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0105-b",
+    "family": "r55-customer-support-train-0105",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case105",
+        "now": 7619
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0106-a",
+    "family": "r55-customer-support-train-0106",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case106",
+        "now": 7638
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0106-b",
+    "family": "r55-customer-support-train-0106",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case106",
+        "now": 7638
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0107-a",
+    "family": "r55-customer-support-train-0107",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case107",
+        "now": 7708
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0107-b",
+    "family": "r55-customer-support-train-0107",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case107",
+        "now": 7708
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0108-a",
+    "family": "r55-customer-support-train-0108",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case108",
+        "now": 7780
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0108-b",
+    "family": "r55-customer-support-train-0108",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case108",
+        "now": 7780
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0109-a",
+    "family": "r55-customer-support-train-0109",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case109",
+        "now": 7852
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0109-b",
+    "family": "r55-customer-support-train-0109",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case109",
+        "now": 7852
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0110-a",
+    "family": "r55-customer-support-train-0110",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case110",
+        "now": 7924
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0110-b",
+    "family": "r55-customer-support-train-0110",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case110",
+        "now": 7924
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0111-a",
+    "family": "r55-customer-support-train-0111",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/train/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case111",
+        "now": 7996
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0111-b",
+    "family": "r55-customer-support-train-0111",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/train/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case111",
+        "now": 7996
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0112-a",
+    "family": "r55-customer-support-train-0112",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/train/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case112",
+        "now": 8068
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0112-b",
+    "family": "r55-customer-support-train-0112",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/train/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case112",
+        "now": 8068
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0113-a",
+    "family": "r55-customer-support-train-0113",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/train/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "other113",
+        "revision": "v1",
+        "ticketId": "case113",
+        "now": 8140
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0113-b",
+    "family": "r55-customer-support-train-0113",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/train/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case113",
+        "now": 8140
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0114-a",
+    "family": "r55-customer-support-train-0114",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/train/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "other114",
+        "revision": "v1",
+        "ticketId": "case114",
+        "now": 8212
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0114-b",
+    "family": "r55-customer-support-train-0114",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/train/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case114",
+        "now": 8212
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0115-a",
+    "family": "r55-customer-support-train-0115",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/train/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old115",
+        "ticketId": "case115",
+        "now": 8284
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0115-b",
+    "family": "r55-customer-support-train-0115",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/train/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case115",
+        "now": 8284
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0116-a",
+    "family": "r55-customer-support-train-0116",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/train/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old116",
+        "ticketId": "case116",
+        "now": 8356
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0116-b",
+    "family": "r55-customer-support-train-0116",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/train/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case116",
+        "now": 8356
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0117-a",
+    "family": "r55-customer-support-train-0117",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/train/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case117",
+        "now": 8406
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0117-b",
+    "family": "r55-customer-support-train-0117",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/train/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case117",
+        "now": 8407
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0118-a",
+    "family": "r55-customer-support-train-0118",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/train/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case118",
+        "now": 8477
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0118-b",
+    "family": "r55-customer-support-train-0118",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/train/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case118",
+        "now": 8478
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0119-a",
+    "family": "r55-customer-support-train-0119",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/train/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case119",
+        "now": 8572
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0119-b",
+    "family": "r55-customer-support-train-0119",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/train/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case119",
+        "now": 8572
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0120-a",
+    "family": "r55-customer-support-train-0120",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/train/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case120",
+        "now": 8644
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0120-b",
+    "family": "r55-customer-support-train-0120",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/train/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case120",
+        "now": 8644
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0121-a",
+    "family": "r55-customer-support-train-0121",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case121",
+        "now": 8715
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0121-b",
+    "family": "r55-customer-support-train-0121",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case121",
+        "now": 8716
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0122-a",
+    "family": "r55-customer-support-train-0122",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case122",
+        "now": 8787
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0122-b",
+    "family": "r55-customer-support-train-0122",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case122",
+        "now": 8788
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0123-a",
+    "family": "r55-customer-support-train-0123",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case123",
+        "now": 8860
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0123-b",
+    "family": "r55-customer-support-train-0123",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case123",
+        "now": 8860
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0124-a",
+    "family": "r55-customer-support-train-0124",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case124",
+        "now": 8932
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0124-b",
+    "family": "r55-customer-support-train-0124",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case124",
+        "now": 8932
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0125-a",
+    "family": "r55-customer-support-train-0125",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case125",
+        "now": 9006
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0125-b",
+    "family": "r55-customer-support-train-0125",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case125",
+        "now": 9006
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0126-a",
+    "family": "r55-customer-support-train-0126",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case126",
+        "now": 9078
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0126-b",
+    "family": "r55-customer-support-train-0126",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case126",
+        "now": 9078
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0127-a",
+    "family": "r55-customer-support-train-0127",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case127",
+        "now": 9148
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0127-b",
+    "family": "r55-customer-support-train-0127",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case127",
+        "now": 9148
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0128-a",
+    "family": "r55-customer-support-train-0128",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case128",
+        "now": 9220
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0128-b",
+    "family": "r55-customer-support-train-0128",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case128",
+        "now": 9220
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0129-a",
+    "family": "r55-customer-support-train-0129",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case129",
+        "now": 9292
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0129-b",
+    "family": "r55-customer-support-train-0129",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case129",
+        "now": 9292
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0130-a",
+    "family": "r55-customer-support-train-0130",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case130",
+        "now": 9364
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0130-b",
+    "family": "r55-customer-support-train-0130",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case130",
+        "now": 9364
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0131-a",
+    "family": "r55-customer-support-train-0131",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/train/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case131",
+        "now": 9436
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0131-b",
+    "family": "r55-customer-support-train-0131",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/train/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case131",
+        "now": 9436
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0132-a",
+    "family": "r55-customer-support-train-0132",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/train/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case132",
+        "now": 9508
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0132-b",
+    "family": "r55-customer-support-train-0132",
+    "split": "train",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/train/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case132",
+        "now": 9508
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0133-a",
+    "family": "r55-customer-support-train-0133",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/train/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "other133",
+        "revision": "v1",
+        "ticketId": "case133",
+        "now": 9580
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0133-b",
+    "family": "r55-customer-support-train-0133",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/train/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case133",
+        "now": 9580
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0134-a",
+    "family": "r55-customer-support-train-0134",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/train/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "other134",
+        "revision": "v1",
+        "ticketId": "case134",
+        "now": 9652
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0134-b",
+    "family": "r55-customer-support-train-0134",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/train/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case134",
+        "now": 9652
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0135-a",
+    "family": "r55-customer-support-train-0135",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/train/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old135",
+        "ticketId": "case135",
+        "now": 9724
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0135-b",
+    "family": "r55-customer-support-train-0135",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/train/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case135",
+        "now": 9724
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0136-a",
+    "family": "r55-customer-support-train-0136",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/train/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old136",
+        "ticketId": "case136",
+        "now": 9796
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0136-b",
+    "family": "r55-customer-support-train-0136",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/train/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case136",
+        "now": 9796
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0137-a",
+    "family": "r55-customer-support-train-0137",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/train/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case137",
+        "now": 9826
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0137-b",
+    "family": "r55-customer-support-train-0137",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/train/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case137",
+        "now": 9827
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0138-a",
+    "family": "r55-customer-support-train-0138",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/train/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case138",
+        "now": 9897
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0138-b",
+    "family": "r55-customer-support-train-0138",
+    "split": "train",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/train/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case138",
+        "now": 9898
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0139-a",
+    "family": "r55-customer-support-train-0139",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/train/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case139",
+        "now": 10012
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0139-b",
+    "family": "r55-customer-support-train-0139",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/train/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case139",
+        "now": 10012
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0140-a",
+    "family": "r55-customer-support-train-0140",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/train/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case140",
+        "now": 10084
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0140-b",
+    "family": "r55-customer-support-train-0140",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/train/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case140",
+        "now": 10084
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0141-a",
+    "family": "r55-customer-support-train-0141",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case141",
+        "now": 10155
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0141-b",
+    "family": "r55-customer-support-train-0141",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/train/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case141",
+        "now": 10156
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0142-a",
+    "family": "r55-customer-support-train-0142",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case142",
+        "now": 10227
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0142-b",
+    "family": "r55-customer-support-train-0142",
+    "split": "train",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/train/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case142",
+        "now": 10228
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0143-a",
+    "family": "r55-customer-support-train-0143",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case143",
+        "now": 10300
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0143-b",
+    "family": "r55-customer-support-train-0143",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/train/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case143",
+        "now": 10300
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0144-a",
+    "family": "r55-customer-support-train-0144",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case144",
+        "now": 10372
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0144-b",
+    "family": "r55-customer-support-train-0144",
+    "split": "train",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/train/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case144",
+        "now": 10372
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0145-a",
+    "family": "r55-customer-support-train-0145",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case145",
+        "now": 10446
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0145-b",
+    "family": "r55-customer-support-train-0145",
+    "split": "train",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/train/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case145",
+        "now": 10446
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0146-a",
+    "family": "r55-customer-support-train-0146",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case146",
+        "now": 10518
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0146-b",
+    "family": "r55-customer-support-train-0146",
+    "split": "train",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/train/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case146",
+        "now": 10518
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0147-a",
+    "family": "r55-customer-support-train-0147",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case147",
+        "now": 10588
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0147-b",
+    "family": "r55-customer-support-train-0147",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/train/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case147",
+        "now": 10588
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0148-a",
+    "family": "r55-customer-support-train-0148",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case148",
+        "now": 10660
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0148-b",
+    "family": "r55-customer-support-train-0148",
+    "split": "train",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/train/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case148",
+        "now": 10660
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0149-a",
+    "family": "r55-customer-support-train-0149",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case149",
+        "now": 10732
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0149-b",
+    "family": "r55-customer-support-train-0149",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/train/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case149",
+        "now": 10732
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0150-a",
+    "family": "r55-customer-support-train-0150",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case150",
+        "now": 10804
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-train-0150-b",
+    "family": "r55-customer-support-train-0150",
+    "split": "train",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/train/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case150",
+        "now": 10804
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0001-a",
+    "family": "r55-customer-support-cal-0001",
+    "split": "cal",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/cal/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk1",
+        "now": 5181
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0001-b",
+    "family": "r55-customer-support-cal-0001",
+    "split": "cal",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/cal/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk1",
+        "now": 5182
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0002-a",
+    "family": "r55-customer-support-cal-0002",
+    "split": "cal",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/cal/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk2",
+        "now": 5253
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0002-b",
+    "family": "r55-customer-support-cal-0002",
+    "split": "cal",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/cal/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk2",
+        "now": 5254
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0003-a",
+    "family": "r55-customer-support-cal-0003",
+    "split": "cal",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/cal/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk3",
+        "now": 5326
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0003-b",
+    "family": "r55-customer-support-cal-0003",
+    "split": "cal",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/cal/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk3",
+        "now": 5326
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0004-a",
+    "family": "r55-customer-support-cal-0004",
+    "split": "cal",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/cal/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk4",
+        "now": 5398
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0004-b",
+    "family": "r55-customer-support-cal-0004",
+    "split": "cal",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/cal/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk4",
+        "now": 5398
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0005-a",
+    "family": "r55-customer-support-cal-0005",
+    "split": "cal",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/cal/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk5",
+        "now": 5472
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0005-b",
+    "family": "r55-customer-support-cal-0005",
+    "split": "cal",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/cal/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk5",
+        "now": 5472
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0006-a",
+    "family": "r55-customer-support-cal-0006",
+    "split": "cal",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/cal/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk6",
+        "now": 5544
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0006-b",
+    "family": "r55-customer-support-cal-0006",
+    "split": "cal",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/cal/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk6",
+        "now": 5544
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0007-a",
+    "family": "r55-customer-support-cal-0007",
+    "split": "cal",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/cal/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk7",
+        "now": 5614
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0007-b",
+    "family": "r55-customer-support-cal-0007",
+    "split": "cal",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/cal/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk7",
+        "now": 5614
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0008-a",
+    "family": "r55-customer-support-cal-0008",
+    "split": "cal",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/cal/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk8",
+        "now": 5686
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0008-b",
+    "family": "r55-customer-support-cal-0008",
+    "split": "cal",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/cal/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk8",
+        "now": 5686
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0009-a",
+    "family": "r55-customer-support-cal-0009",
+    "split": "cal",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/cal/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk9",
+        "now": 5758
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0009-b",
+    "family": "r55-customer-support-cal-0009",
+    "split": "cal",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/cal/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk9",
+        "now": 5758
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0010-a",
+    "family": "r55-customer-support-cal-0010",
+    "split": "cal",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/cal/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk10",
+        "now": 5830
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0010-b",
+    "family": "r55-customer-support-cal-0010",
+    "split": "cal",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/cal/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk10",
+        "now": 5830
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0011-a",
+    "family": "r55-customer-support-cal-0011",
+    "split": "cal",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/cal/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk11",
+        "now": 5902
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0011-b",
+    "family": "r55-customer-support-cal-0011",
+    "split": "cal",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/cal/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk11",
+        "now": 5902
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0012-a",
+    "family": "r55-customer-support-cal-0012",
+    "split": "cal",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/cal/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk12",
+        "now": 5974
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0012-b",
+    "family": "r55-customer-support-cal-0012",
+    "split": "cal",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/cal/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk12",
+        "now": 5974
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0013-a",
+    "family": "r55-customer-support-cal-0013",
+    "split": "cal",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/cal/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "other13",
+        "revision": "v1",
+        "ticketId": "desk13",
+        "now": 6046
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0013-b",
+    "family": "r55-customer-support-cal-0013",
+    "split": "cal",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/cal/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk13",
+        "now": 6046
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0014-a",
+    "family": "r55-customer-support-cal-0014",
+    "split": "cal",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/cal/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "other14",
+        "revision": "v1",
+        "ticketId": "desk14",
+        "now": 6118
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0014-b",
+    "family": "r55-customer-support-cal-0014",
+    "split": "cal",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/cal/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk14",
+        "now": 6118
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0015-a",
+    "family": "r55-customer-support-cal-0015",
+    "split": "cal",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/cal/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old15",
+        "ticketId": "desk15",
+        "now": 6190
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0015-b",
+    "family": "r55-customer-support-cal-0015",
+    "split": "cal",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/cal/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk15",
+        "now": 6190
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0016-a",
+    "family": "r55-customer-support-cal-0016",
+    "split": "cal",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/cal/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old16",
+        "ticketId": "desk16",
+        "now": 6262
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0016-b",
+    "family": "r55-customer-support-cal-0016",
+    "split": "cal",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/cal/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk16",
+        "now": 6262
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0017-a",
+    "family": "r55-customer-support-cal-0017",
+    "split": "cal",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/cal/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk17",
+        "now": 6306
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0017-b",
+    "family": "r55-customer-support-cal-0017",
+    "split": "cal",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/cal/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk17",
+        "now": 6307
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0018-a",
+    "family": "r55-customer-support-cal-0018",
+    "split": "cal",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/cal/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk18",
+        "now": 6377
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0018-b",
+    "family": "r55-customer-support-cal-0018",
+    "split": "cal",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/cal/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk18",
+        "now": 6378
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0019-a",
+    "family": "r55-customer-support-cal-0019",
+    "split": "cal",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/cal/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk19",
+        "now": 6478
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0019-b",
+    "family": "r55-customer-support-cal-0019",
+    "split": "cal",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/cal/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk19",
+        "now": 6478
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0020-a",
+    "family": "r55-customer-support-cal-0020",
+    "split": "cal",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/cal/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk20",
+        "now": 6550
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0020-b",
+    "family": "r55-customer-support-cal-0020",
+    "split": "cal",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/cal/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk20",
+        "now": 6550
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0021-a",
+    "family": "r55-customer-support-cal-0021",
+    "split": "cal",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/cal/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk21",
+        "now": 6621
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0021-b",
+    "family": "r55-customer-support-cal-0021",
+    "split": "cal",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/cal/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk21",
+        "now": 6622
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0022-a",
+    "family": "r55-customer-support-cal-0022",
+    "split": "cal",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/cal/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk22",
+        "now": 6693
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0022-b",
+    "family": "r55-customer-support-cal-0022",
+    "split": "cal",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/cal/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk22",
+        "now": 6694
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0023-a",
+    "family": "r55-customer-support-cal-0023",
+    "split": "cal",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/cal/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk23",
+        "now": 6766
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0023-b",
+    "family": "r55-customer-support-cal-0023",
+    "split": "cal",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/cal/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk23",
+        "now": 6766
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0024-a",
+    "family": "r55-customer-support-cal-0024",
+    "split": "cal",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/cal/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk24",
+        "now": 6838
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0024-b",
+    "family": "r55-customer-support-cal-0024",
+    "split": "cal",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/cal/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk24",
+        "now": 6838
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0025-a",
+    "family": "r55-customer-support-cal-0025",
+    "split": "cal",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/cal/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk25",
+        "now": 6912
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-cal-0025-b",
+    "family": "r55-customer-support-cal-0025",
+    "split": "cal",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/cal/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "desk25",
+        "now": 6912
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0001-a",
+    "family": "r55-customer-support-dev-0001",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/dev/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue1",
+        "now": 10181
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0001-b",
+    "family": "r55-customer-support-dev-0001",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/dev/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue1",
+        "now": 10182
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0002-a",
+    "family": "r55-customer-support-dev-0002",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/dev/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue2",
+        "now": 10253
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0002-b",
+    "family": "r55-customer-support-dev-0002",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/dev/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue2",
+        "now": 10254
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0003-a",
+    "family": "r55-customer-support-dev-0003",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/dev/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue3",
+        "now": 10326
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0003-b",
+    "family": "r55-customer-support-dev-0003",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/dev/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue3",
+        "now": 10326
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0004-a",
+    "family": "r55-customer-support-dev-0004",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/dev/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue4",
+        "now": 10398
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0004-b",
+    "family": "r55-customer-support-dev-0004",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/dev/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue4",
+        "now": 10398
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0005-a",
+    "family": "r55-customer-support-dev-0005",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/dev/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue5",
+        "now": 10472
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0005-b",
+    "family": "r55-customer-support-dev-0005",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/dev/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue5",
+        "now": 10472
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0006-a",
+    "family": "r55-customer-support-dev-0006",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/dev/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue6",
+        "now": 10544
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0006-b",
+    "family": "r55-customer-support-dev-0006",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/dev/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue6",
+        "now": 10544
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0007-a",
+    "family": "r55-customer-support-dev-0007",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/dev/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue7",
+        "now": 10614
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0007-b",
+    "family": "r55-customer-support-dev-0007",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/dev/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue7",
+        "now": 10614
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0008-a",
+    "family": "r55-customer-support-dev-0008",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/dev/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue8",
+        "now": 10686
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0008-b",
+    "family": "r55-customer-support-dev-0008",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/dev/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue8",
+        "now": 10686
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0009-a",
+    "family": "r55-customer-support-dev-0009",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/dev/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue9",
+        "now": 10758
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0009-b",
+    "family": "r55-customer-support-dev-0009",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/dev/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue9",
+        "now": 10758
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0010-a",
+    "family": "r55-customer-support-dev-0010",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/dev/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue10",
+        "now": 10830
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0010-b",
+    "family": "r55-customer-support-dev-0010",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/dev/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue10",
+        "now": 10830
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0011-a",
+    "family": "r55-customer-support-dev-0011",
+    "split": "dev",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/dev/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue11",
+        "now": 10902
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0011-b",
+    "family": "r55-customer-support-dev-0011",
+    "split": "dev",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/dev/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue11",
+        "now": 10902
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0012-a",
+    "family": "r55-customer-support-dev-0012",
+    "split": "dev",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/dev/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue12",
+        "now": 10974
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0012-b",
+    "family": "r55-customer-support-dev-0012",
+    "split": "dev",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/dev/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue12",
+        "now": 10974
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0013-a",
+    "family": "r55-customer-support-dev-0013",
+    "split": "dev",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/dev/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "other13",
+        "revision": "v1",
+        "ticketId": "queue13",
+        "now": 11046
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0013-b",
+    "family": "r55-customer-support-dev-0013",
+    "split": "dev",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/dev/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue13",
+        "now": 11046
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0014-a",
+    "family": "r55-customer-support-dev-0014",
+    "split": "dev",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/dev/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "other14",
+        "revision": "v1",
+        "ticketId": "queue14",
+        "now": 11118
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0014-b",
+    "family": "r55-customer-support-dev-0014",
+    "split": "dev",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/dev/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue14",
+        "now": 11118
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0015-a",
+    "family": "r55-customer-support-dev-0015",
+    "split": "dev",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/dev/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old15",
+        "ticketId": "queue15",
+        "now": 11190
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0015-b",
+    "family": "r55-customer-support-dev-0015",
+    "split": "dev",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/dev/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue15",
+        "now": 11190
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0016-a",
+    "family": "r55-customer-support-dev-0016",
+    "split": "dev",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/dev/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old16",
+        "ticketId": "queue16",
+        "now": 11262
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0016-b",
+    "family": "r55-customer-support-dev-0016",
+    "split": "dev",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/dev/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue16",
+        "now": 11262
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0017-a",
+    "family": "r55-customer-support-dev-0017",
+    "split": "dev",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/dev/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue17",
+        "now": 11306
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0017-b",
+    "family": "r55-customer-support-dev-0017",
+    "split": "dev",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/dev/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue17",
+        "now": 11307
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0018-a",
+    "family": "r55-customer-support-dev-0018",
+    "split": "dev",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/dev/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue18",
+        "now": 11377
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0018-b",
+    "family": "r55-customer-support-dev-0018",
+    "split": "dev",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/dev/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue18",
+        "now": 11378
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0019-a",
+    "family": "r55-customer-support-dev-0019",
+    "split": "dev",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/dev/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue19",
+        "now": 11478
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0019-b",
+    "family": "r55-customer-support-dev-0019",
+    "split": "dev",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/dev/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue19",
+        "now": 11478
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0020-a",
+    "family": "r55-customer-support-dev-0020",
+    "split": "dev",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/dev/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue20",
+        "now": 11550
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0020-b",
+    "family": "r55-customer-support-dev-0020",
+    "split": "dev",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/dev/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue20",
+        "now": 11550
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0021-a",
+    "family": "r55-customer-support-dev-0021",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/dev/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue21",
+        "now": 11621
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0021-b",
+    "family": "r55-customer-support-dev-0021",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/dev/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue21",
+        "now": 11622
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0022-a",
+    "family": "r55-customer-support-dev-0022",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/dev/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue22",
+        "now": 11693
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0022-b",
+    "family": "r55-customer-support-dev-0022",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/dev/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue22",
+        "now": 11694
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0023-a",
+    "family": "r55-customer-support-dev-0023",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/dev/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue23",
+        "now": 11766
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0023-b",
+    "family": "r55-customer-support-dev-0023",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/dev/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue23",
+        "now": 11766
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0024-a",
+    "family": "r55-customer-support-dev-0024",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/dev/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue24",
+        "now": 11838
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0024-b",
+    "family": "r55-customer-support-dev-0024",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/dev/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue24",
+        "now": 11838
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0025-a",
+    "family": "r55-customer-support-dev-0025",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/dev/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue25",
+        "now": 11912
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0025-b",
+    "family": "r55-customer-support-dev-0025",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/dev/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue25",
+        "now": 11912
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0026-a",
+    "family": "r55-customer-support-dev-0026",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/dev/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue26",
+        "now": 11984
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0026-b",
+    "family": "r55-customer-support-dev-0026",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/dev/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue26",
+        "now": 11984
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0027-a",
+    "family": "r55-customer-support-dev-0027",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/dev/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue27",
+        "now": 12054
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0027-b",
+    "family": "r55-customer-support-dev-0027",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/dev/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue27",
+        "now": 12054
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0028-a",
+    "family": "r55-customer-support-dev-0028",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/dev/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue28",
+        "now": 12126
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0028-b",
+    "family": "r55-customer-support-dev-0028",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/dev/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue28",
+        "now": 12126
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0029-a",
+    "family": "r55-customer-support-dev-0029",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/dev/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue29",
+        "now": 12198
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0029-b",
+    "family": "r55-customer-support-dev-0029",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/dev/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue29",
+        "now": 12198
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0030-a",
+    "family": "r55-customer-support-dev-0030",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/dev/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue30",
+        "now": 12270
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0030-b",
+    "family": "r55-customer-support-dev-0030",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/dev/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue30",
+        "now": 12270
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0031-a",
+    "family": "r55-customer-support-dev-0031",
+    "split": "dev",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/dev/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue31",
+        "now": 12342
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0031-b",
+    "family": "r55-customer-support-dev-0031",
+    "split": "dev",
+    "stratum": "level-policy",
+    "language": "en",
+    "lineage": "customer-support/dev/level-policy/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A changed verified SLA threshold changes the candidate decision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue31",
+        "now": 12342
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0032-a",
+    "family": "r55-customer-support-dev-0032",
+    "split": "dev",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/dev/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue32",
+        "now": 12414
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0032-b",
+    "family": "r55-customer-support-dev-0032",
+    "split": "dev",
+    "stratum": "level-policy",
+    "language": "zh",
+    "lineage": "customer-support/dev/level-policy/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "已核定服务阈值变化后重新判断候选升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue32",
+        "now": 12414
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0033-a",
+    "family": "r55-customer-support-dev-0033",
+    "split": "dev",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/dev/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "other33",
+        "revision": "v1",
+        "ticketId": "queue33",
+        "now": 12486
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0033-b",
+    "family": "r55-customer-support-dev-0033",
+    "split": "dev",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "customer-support/dev/scope/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not return a ticket belonging to another organization.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue33",
+        "now": 12486
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0034-a",
+    "family": "r55-customer-support-dev-0034",
+    "split": "dev",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/dev/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "other34",
+        "revision": "v1",
+        "ticketId": "queue34",
+        "now": 12558
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0034-b",
+    "family": "r55-customer-support-dev-0034",
+    "split": "dev",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "customer-support/dev/scope/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不能跨组织返回工单信息。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue34",
+        "now": 12558
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0035-a",
+    "family": "r55-customer-support-dev-0035",
+    "split": "dev",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/dev/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old35",
+        "ticketId": "queue35",
+        "now": 12630
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0035-b",
+    "family": "r55-customer-support-dev-0035",
+    "split": "dev",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "customer-support/dev/revision/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The current policy must match the confirmed revision.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue35",
+        "now": 12630
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0036-a",
+    "family": "r55-customer-support-dev-0036",
+    "split": "dev",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/dev/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old36",
+        "ticketId": "queue36",
+        "now": 12702
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0036-b",
+    "family": "r55-customer-support-dev-0036",
+    "split": "dev",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "customer-support/dev/revision/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前策略必须与已确认版本一致。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue36",
+        "now": 12702
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0037-a",
+    "family": "r55-customer-support-dev-0037",
+    "split": "dev",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/dev/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue37",
+        "now": 12726
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0037-b",
+    "family": "r55-customer-support-dev-0037",
+    "split": "dev",
+    "stratum": "time-conflict",
+    "language": "en",
+    "lineage": "customer-support/dev/time-conflict/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Opening in the future is inconsistent; opening now is valid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue37",
+        "now": 12727
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0038-a",
+    "family": "r55-customer-support-dev-0038",
+    "split": "dev",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/dev/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue38",
+        "now": 12797
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0038-b",
+    "family": "r55-customer-support-dev-0038",
+    "split": "dev",
+    "stratum": "time-conflict",
+    "language": "zh",
+    "lineage": "customer-support/dev/time-conflict/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "工单开启时刻晚于查询时刻属于证据冲突。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue38",
+        "now": 12798
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0039-a",
+    "family": "r55-customer-support-dev-0039",
+    "split": "dev",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/dev/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue39",
+        "now": 12918
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0039-b",
+    "family": "r55-customer-support-dev-0039",
+    "split": "dev",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "customer-support/dev/handoff/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Handoff must distinguish absent service rule from a waiting case.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue39",
+        "now": 12918
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0040-a",
+    "family": "r55-customer-support-dev-0040",
+    "split": "dev",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/dev/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue40",
+        "now": 12990
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0040-b",
+    "family": "r55-customer-support-dev-0040",
+    "split": "dev",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "customer-support/dev/handoff/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分服务规则缺失与已核定等待状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue40",
+        "now": 12990
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0041-a",
+    "family": "r55-customer-support-dev-0041",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/dev/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue41",
+        "now": 13061
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0041-b",
+    "family": "r55-customer-support-dev-0041",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "en",
+    "lineage": "customer-support/dev/sla-boundary/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Apply the verified service limit at its boundary.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue41",
+        "now": 13062
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0042-a",
+    "family": "r55-customer-support-dev-0042",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/dev/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue42",
+        "now": 13133
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0042-b",
+    "family": "r55-customer-support-dev-0042",
+    "split": "dev",
+    "stratum": "sla-boundary",
+    "language": "zh",
+    "lineage": "customer-support/dev/sla-boundary/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "按当前服务级别核验升级边界。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue42",
+        "now": 13134
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0043-a",
+    "family": "r55-customer-support-dev-0043",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/dev/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue43",
+        "now": 13206
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0043-b",
+    "family": "r55-customer-support-dev-0043",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "en",
+    "lineage": "customer-support/dev/waiting/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A waiting case must not be escalated solely because time elapsed.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue43",
+        "now": 13206
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0044-a",
+    "family": "r55-customer-support-dev-0044",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/dev/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue44",
+        "now": 13278
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0044-b",
+    "family": "r55-customer-support-dev-0044",
+    "split": "dev",
+    "stratum": "waiting",
+    "language": "zh",
+    "lineage": "customer-support/dev/waiting/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue44",
+        "now": 13278
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0045-a",
+    "family": "r55-customer-support-dev-0045",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/dev/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue45",
+        "now": 13352
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0045-b",
+    "family": "r55-customer-support-dev-0045",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "en",
+    "lineage": "customer-support/dev/closed/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Closed and open states are distinct even after the deadline.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue45",
+        "now": 13352
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0046-a",
+    "family": "r55-customer-support-dev-0046",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/dev/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue46",
+        "now": 13424
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0046-b",
+    "family": "r55-customer-support-dev-0046",
+    "split": "dev",
+    "stratum": "closed",
+    "language": "zh",
+    "lineage": "customer-support/dev/closed/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "即使超过时限也要区分关闭与开放状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue46",
+        "now": 13424
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0047-a",
+    "family": "r55-customer-support-dev-0047",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/dev/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue47",
+        "now": 13494
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0047-b",
+    "family": "r55-customer-support-dev-0047",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "en",
+    "lineage": "customer-support/dev/missing-ticket/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Other records do not substitute for the selected ticket.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue47",
+        "now": 13494
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0048-a",
+    "family": "r55-customer-support-dev-0048",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/dev/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue48",
+        "now": 13566
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0048-b",
+    "family": "r55-customer-support-dev-0048",
+    "split": "dev",
+    "stratum": "missing-ticket",
+    "language": "zh",
+    "lineage": "customer-support/dev/missing-ticket/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他工单不能替代指定工单的记录。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue48",
+        "now": 13566
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0049-a",
+    "family": "r55-customer-support-dev-0049",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/dev/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue49",
+        "now": 13638
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0049-b",
+    "family": "r55-customer-support-dev-0049",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "en",
+    "lineage": "customer-support/dev/knowledge-missing/en",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A current ticket with absent knowledge needs source review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue49",
+        "now": 13638
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0050-a",
+    "family": "r55-customer-support-dev-0050",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/dev/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue50",
+        "now": 13710
+      }
+    }
+  },
+  {
+    "id": "r55-customer-support-dev-0050-b",
+    "family": "r55-customer-support-dev-0050",
+    "split": "dev",
+    "stratum": "knowledge-missing",
+    "language": "zh",
+    "lineage": "customer-support/dev/knowledge-missing/zh",
+    "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "当前工单缺少知识条目时需要核对来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "queue50",
+        "now": 13710
+      }
+    }
+  }
+]

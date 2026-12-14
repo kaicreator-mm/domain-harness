@@ -1,0 +1,101 @@
+{
+  "status": "ACTUAL_CAPTURE_DIAGNOSTIC_ONLY",
+  "priorReceiptSHA256": "7a865b173693647564f87efc1774924d804016ed617344f1c6ae788f601dc6e5",
+  "captureSHA256": "62b8649d9d08a5a860efcc64d157c92624b7055c4b867532c5751220ca6e8cc9",
+  "internalSHA256": "eb956b3e5b0cb65312f17c1d4afe1784a0565a0afde4d29c5a31112a3ba71ebd",
+  "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+  "positions": 18,
+  "train": 12,
+  "cal": 6,
+  "headTensor": "token_embd.weight",
+  "headType": "Q6_K",
+  "layerScale": 0.049560546875,
+  "epsilon": 9.999999974752427e-07,
+  "softcap": 30.0,
+  "layerOutput": {
+    "max": 1.9073486328125e-06,
+    "rms": 1.522779238149183e-08,
+    "relative": 8.074809275016243e-08
+  },
+  "hidden": {
+    "max": 1.52587890625e-05,
+    "rms": 5.129791501680871e-07,
+    "relative": 1.1175260339069847e-07
+  },
+  "nativeLayerToHidden": {
+    "max": 1.1444091796875e-05,
+    "rms": 3.554524213670906e-07,
+    "relative": 7.743537618689573e-08
+  },
+  "sampledVocab": 4675,
+  "sampledIdsSHA256": "a672d1173caa1bc3d1ded6cbb856d319edf8ed8993dfc4d471785e922f04c10a",
+  "metrics": {
+    "FP32": {
+      "softcapped": {
+        "max": 0.2793292999267578,
+        "rms": 0.0323289424986911,
+        "relative": 0.005797674354610936
+      },
+      "uncapped": {
+        "max": 20.087993621826172,
+        "rms": 0.4642419023613811,
+        "relative": 0.0832542967270069
+      }
+    },
+    "Q8_K_REFERENCE": {
+      "softcapped": {
+        "max": 0.7810525894165039,
+        "rms": 0.06939646832380597,
+        "relative": 0.012445137193021068
+      },
+      "uncapped": {
+        "max": 20.122974395751953,
+        "rms": 0.4687893782780348,
+        "relative": 0.084069813179525
+      }
+    },
+    "Q8_1_F32": {
+      "softcapped": {
+        "max": 8.392333984375e-05,
+        "rms": 2.354489160830279e-06,
+        "relative": 4.222396518694605e-07
+      },
+      "uncapped": {
+        "max": 20.169368743896484,
+        "rms": 0.46368853993226417,
+        "relative": 0.08315506010136638
+      }
+    },
+    "Q8_1_F16": {
+      "softcapped": {
+        "max": 0.04201984405517578,
+        "rms": 0.0011098799204739807,
+        "relative": 0.00019903906080101895
+      },
+      "uncapped": {
+        "max": 20.169933319091797,
+        "rms": 0.46370453910035536,
+        "relative": 0.0831579292940887
+      }
+    },
+    "FP32_PREDICTED_SUFFIX": {
+      "softcapped": {
+        "max": 0.27933406829833984,
+        "rms": 0.032328932475086426,
+        "relative": 0.005797672557039124
+      },
+      "uncapped": {
+        "max": 20.08798599243164,
+        "rms": 0.4642419476797793,
+        "relative": 0.0832543048541306
+      }
+    }
+  },
+  "fitUpdates": 0,
+  "newGPUAttempts": 0,
+  "business": "NOT_RUN",
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Deterministic sampled head projection of real captured states; quant activation reference only, no native CUDA dispatch trace or adapter isolation test.",
+  "wallSeconds": 22.05077768100091,
+  "peakRSSMiB": 1507.58984375
+}

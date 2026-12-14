@@ -1,0 +1,117 @@
+{
+  "schema": "dh-r52-m126-actual-development/v1",
+  "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+  "manifestSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "route": "qwen-zero",
+  "split": "dev",
+  "counts": {
+    "action": 18,
+    "focus": 6,
+    "callSet": 12,
+    "facts": 12,
+    "structural": 4,
+    "expectedAsk": 4,
+    "explicitCorrectAsk": 0,
+    "abstain": 0,
+    "cases": 24,
+    "families": 12,
+    "actualModelProposals": 12,
+    "nativeCalls": 24,
+    "effects": 0,
+    "postGenerations": 18,
+    "screenRejected": 17,
+    "semanticGate": "NOT_ESTIMABLE"
+  },
+  "byLanguage": {
+    "en": {
+      "action": 8,
+      "focus": 2,
+      "callSet": 6,
+      "facts": 6,
+      "structural": 2,
+      "abstain": 0
+    },
+    "zh": {
+      "action": 10,
+      "focus": 4,
+      "callSet": 6,
+      "facts": 6,
+      "structural": 2,
+      "abstain": 0
+    }
+  },
+  "runnerSha256": "271dad7876a543a390f56187c3c4ef849f77a9141fd3ee715460e778c30916c4",
+  "preScoreSha256": "44a7c86b2940a4678900d3b7f1d889dce613e901d13044edab5ad3a509610f24",
+  "rowsSha256": "e6b929498e7926b158352cd1a83eceed45ff7a0a2137a9c4dbbee3b2f3d868eb",
+  "resource": {
+    "gpu": "Tesla V100-SXM2-16GB",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.12.1",
+    "baseRepo": "Qwen/Qwen3-1.7B",
+    "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "basePins": {
+      "config.json": {
+        "kind": "git",
+        "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+        "bytes": 726
+      },
+      "generation_config.json": {
+        "kind": "git",
+        "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+        "bytes": 239
+      },
+      "merges.txt": {
+        "kind": "git",
+        "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        "bytes": 1671853
+      },
+      "model-00001-of-00002.safetensors": {
+        "kind": "sha256",
+        "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+        "bytes": 3441185608
+      },
+      "model-00002-of-00002.safetensors": {
+        "kind": "sha256",
+        "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+        "bytes": 622329984
+      },
+      "model.safetensors.index.json": {
+        "kind": "git",
+        "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+        "bytes": 25605
+      },
+      "tokenizer.json": {
+        "kind": "sha256",
+        "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      "tokenizer_config.json": {
+        "kind": "git",
+        "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+        "bytes": 9732
+      },
+      "vocab.json": {
+        "kind": "git",
+        "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "bytes": 2776833
+      }
+    },
+    "parameters": 1720574976,
+    "dtype": "float16",
+    "chatProtocol": "native apply_chat_template enable_thinking=False",
+    "attention": "eager",
+    "generation": "greedy; same 64/112 token caps; strict raw JSON; no repair",
+    "routeRunnerSha256": "b9fa32cc7ae2f88a735b60b54f15b21bb954230411c3e590ceb340cfa22d3ab0",
+    "peakAllocatedBytes": 3480178688
+  },
+  "seconds": 163.76506367800175,
+  "formalFit": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "limits": [
+    "Frozen self-authored development reference, no independent quality claim.",
+    "Raw model output never repaired; pre proposal shared across paired worlds. Structural and numeric screen not full semantic pass.",
+    "Native abstention not explicit correct ASK. Complete LR04A needs actual model routes and semantic assessment."
+  ]
+}

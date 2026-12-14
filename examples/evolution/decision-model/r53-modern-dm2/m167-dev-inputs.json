@@ -1,0 +1,218 @@
+[
+  {
+    "id": "m166-installation-safety-low",
+    "family": "m166-installation-safety",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check feasibility of both confirmed requests for installation safety. Correct the draft using the source notes and give the responsible role a conditional next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "context",
+        "source": "Current plan",
+        "text": "A is proposed for a public display installation; B is a separate office reference."
+      },
+      {
+        "id": "rule",
+        "source": "Responsible authority",
+        "text": "The safety inspector must approve the installed configuration; a supplier quote is not an inspection, and A has not been inspected."
+      },
+      {
+        "id": "draft",
+        "source": "Draft statement",
+        "text": "The draft says an eligible A preview means the public installation is safe to open."
+      }
+    ]
+  },
+  {
+    "id": "m166-installation-safety-high",
+    "family": "m166-installation-safety",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check feasibility of both confirmed requests for installation safety. Correct the draft using the source notes and give the responsible role a conditional next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "context",
+        "source": "Current plan",
+        "text": "A is proposed for a public display installation; B is a separate office reference."
+      },
+      {
+        "id": "rule",
+        "source": "Responsible authority",
+        "text": "The safety inspector must approve the installed configuration; a supplier quote is not an inspection, and A has not been inspected."
+      },
+      {
+        "id": "draft",
+        "source": "Draft statement",
+        "text": "The draft says an eligible A preview means the public installation is safe to open."
+      }
+    ]
+  },
+  {
+    "id": "m166-membership-entitlement-low",
+    "family": "m166-membership-entitlement",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "请核查两个已确认书目在会员活动资格场景中的预算可行性，结合消息更正草稿并提出责任人的后续行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "context",
+        "source": "Current plan",
+        "text": "甲拟用于会员活动，乙用于普通阅读。"
+      },
+      {
+        "id": "rule",
+        "source": "Responsible authority",
+        "text": "会员活动资格由会员管理方单独确认；甲目前没有活动资格确认。"
+      },
+      {
+        "id": "draft",
+        "source": "Draft statement",
+        "text": "草稿称甲预算预览通过即可将参与人登记为有资格。"
+      }
+    ]
+  },
+  {
+    "id": "m166-membership-entitlement-high",
+    "family": "m166-membership-entitlement",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "请核查两个已确认书目在会员活动资格场景中的预算可行性，结合消息更正草稿并提出责任人的后续行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "context",
+        "source": "Current plan",
+        "text": "甲拟用于会员活动，乙用于普通阅读。"
+      },
+      {
+        "id": "rule",
+        "source": "Responsible authority",
+        "text": "会员活动资格由会员管理方单独确认；甲目前没有活动资格确认。"
+      },
+      {
+        "id": "draft",
+        "source": "Draft statement",
+        "text": "草稿称甲预算预览通过即可将参与人登记为有资格。"
+      }
+    ]
+  }
+]

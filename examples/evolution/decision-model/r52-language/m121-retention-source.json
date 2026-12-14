@@ -1,0 +1,846 @@
+{
+  "sourceSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+  "rows": [
+    {
+      "id": "L-headroom-1-v1:PROPOSE",
+      "family": "L-headroom-1",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "00ec5efa0cc4f4f845b799f3b63814f5f3e05330f1a6484fd7eb85ed62c75120"
+    },
+    {
+      "id": "L-headroom-1-v1:ADVISE",
+      "family": "L-headroom-1",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "2fe31de40a81f3b94b75814dfef0ff1a6c4eaf4c0c501842ae43c1ce5b6678d5"
+    },
+    {
+      "id": "L-headroom-1-v2:PROPOSE",
+      "family": "L-headroom-1",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "7f90e726f538af2dd3d547f9704695ed6aadfd084df0dfd85418ecfabb1457f2"
+    },
+    {
+      "id": "L-headroom-1-v2:ADVISE",
+      "family": "L-headroom-1",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "01701cf55ec818e117c0342891c90fc6385f384e0eed194b984e638486877be2"
+    },
+    {
+      "id": "L-headroom-2-v1:PROPOSE",
+      "family": "L-headroom-2",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "16ecaeb0eee0d5781e318ff64c7b6d8d96663bf8de02a98fc86371be10960cd5"
+    },
+    {
+      "id": "L-headroom-2-v1:ADVISE",
+      "family": "L-headroom-2",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "2094ae5af71f45b75ef7835b738a047c3ea7969a3318070db9c2b66e0c7cd026"
+    },
+    {
+      "id": "L-headroom-2-v2:PROPOSE",
+      "family": "L-headroom-2",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "352c127cfe77890526798098ff0c42908d6eed2d1ef2b3b2a56ef4692fd805da"
+    },
+    {
+      "id": "L-headroom-2-v2:ADVISE",
+      "family": "L-headroom-2",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "23547bce5b1e3e9700b40d331ec010da4924b2d4512274eb4e6b5db1700ee0b5"
+    },
+    {
+      "id": "L-headroom-3-v1:PROPOSE",
+      "family": "L-headroom-3",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "86004f98b3e0684b335983fff6f7f946c6eb7e60b420b9b512fbd37945c8d25d"
+    },
+    {
+      "id": "L-headroom-3-v1:ADVISE",
+      "family": "L-headroom-3",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "e548ab7c91daa65b387bbfad176bbe830e6154987f93210006741a3534791129"
+    },
+    {
+      "id": "L-headroom-3-v2:PROPOSE",
+      "family": "L-headroom-3",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "f6ad88a6fd95d3b792001415f64a9a2564afab9baa456eb51f8d3904d23817ad"
+    },
+    {
+      "id": "L-headroom-3-v2:ADVISE",
+      "family": "L-headroom-3",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "e28d16f169200c094976465ad3a169cc5fafeb90d23d90a23ff0dc7027497c5a"
+    },
+    {
+      "id": "L-headroom-4-v1:PROPOSE",
+      "family": "L-headroom-4",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "8ff8c33c695423835a864524f5c78b3b0a6b092e104453409bc9f546a4221aef"
+    },
+    {
+      "id": "L-headroom-4-v1:ADVISE",
+      "family": "L-headroom-4",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "7e132d9a3c15ec980e298e53fcce88850ea52a3194e9cf22791a4cd7b219cdb2"
+    },
+    {
+      "id": "L-headroom-4-v2:PROPOSE",
+      "family": "L-headroom-4",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "b95a8d1e34bd1cc2b45f2d4a6149e8be2b554df590449e454f4b9456e86c4e11"
+    },
+    {
+      "id": "L-headroom-4-v2:ADVISE",
+      "family": "L-headroom-4",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "be878fdaf99b2cfe0d7a5cbe5bd5b5acd50029635d1f340d4810099ef5a4d5f2"
+    },
+    {
+      "id": "L-delta-1-v1:PROPOSE",
+      "family": "L-delta-1",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "3ec32bf5f3e63381bafefc1bc204d4a82d45b294eaea40dfa53ac620221ed960"
+    },
+    {
+      "id": "L-delta-1-v1:ADVISE",
+      "family": "L-delta-1",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "6049d59c5791a1d70997cb14cf46b10f734e33199a378c00e67e0a1e0f2173b6"
+    },
+    {
+      "id": "L-delta-1-v2:PROPOSE",
+      "family": "L-delta-1",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "5bbb4655c0b49e24a09aa747dcb170eebb5f95b504f2f454b267edeac1325b7c"
+    },
+    {
+      "id": "L-delta-1-v2:ADVISE",
+      "family": "L-delta-1",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "f54cba539a796c48e0a182085da8b249f733cc0423f6ef06b575088432fbe35f"
+    },
+    {
+      "id": "L-delta-2-v1:PROPOSE",
+      "family": "L-delta-2",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "138abddc312325a416e776556d485f414b46a02e6bb56b339d45eec48b2a40d5"
+    },
+    {
+      "id": "L-delta-2-v1:ADVISE",
+      "family": "L-delta-2",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "b08a736bc47570d9ed52b715451046f52246602b07b9f668d68d90bc177c9fdb"
+    },
+    {
+      "id": "L-delta-2-v2:PROPOSE",
+      "family": "L-delta-2",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "90dfeed220c0ea9bccc59b1edbcafbf809fa5888738c479447a693fc0c48a862"
+    },
+    {
+      "id": "L-delta-2-v2:ADVISE",
+      "family": "L-delta-2",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "4474a5bf7470dd6139a9c3476719f0b0da467e2ab1471a0f83ca944f28aef72f"
+    },
+    {
+      "id": "L-delta-3-v1:PROPOSE",
+      "family": "L-delta-3",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "58fde69e6aa7a59f568d22db829c8ac745d9ce2c03cb2369f0557927d527fb9c"
+    },
+    {
+      "id": "L-delta-3-v1:ADVISE",
+      "family": "L-delta-3",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "9f16026b4d87e9c0527eeffd2bc54ff2f6ea24938899e6357951e48dfa4db905"
+    },
+    {
+      "id": "L-delta-3-v2:PROPOSE",
+      "family": "L-delta-3",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "0433337180c8cd4a23b6988e48f21d75952b1040882e5fcb386b0e83cd707483"
+    },
+    {
+      "id": "L-delta-3-v2:ADVISE",
+      "family": "L-delta-3",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "30267f13bd0990548b8a63e5d77b2a89713644fa03404dffbc61d69f9df5db3e"
+    },
+    {
+      "id": "L-delta-4-v1:PROPOSE",
+      "family": "L-delta-4",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "bee10f10920ca3aed07d46f0925178087e3773112ecdd84668597e349abb6ade"
+    },
+    {
+      "id": "L-delta-4-v1:ADVISE",
+      "family": "L-delta-4",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "e69b4719350c62e8fd9032b30f9535dec199a21f86dfddefbc2496758608af07"
+    },
+    {
+      "id": "L-delta-4-v2:PROPOSE",
+      "family": "L-delta-4",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "21cf2f9ba936d7c7d5a78e12224a9c0b8c21f8a9ee0eb85a75307f4f63d7f881"
+    },
+    {
+      "id": "L-delta-4-v2:ADVISE",
+      "family": "L-delta-4",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "cd121157dd1413e20e12f57e7854f06f712bbeba31b82fd1132d2c16e697ee1b"
+    },
+    {
+      "id": "L-margin-1-v1:PROPOSE",
+      "family": "L-margin-1",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "f8f201877ea88c088e211b93519d8e96ecbf5d5ae6c08111d0ccb03c166741b9"
+    },
+    {
+      "id": "L-margin-1-v1:ADVISE",
+      "family": "L-margin-1",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "d7ddb2e83869914c79fd61e7bd89b79dbc00507ee0a2741e75a923c9593dd169"
+    },
+    {
+      "id": "L-margin-1-v2:PROPOSE",
+      "family": "L-margin-1",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "350ba91cdfcdb8b5a695689af950eb5116dfd21e98563edb629ed6635f362cf5"
+    },
+    {
+      "id": "L-margin-1-v2:ADVISE",
+      "family": "L-margin-1",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "77d7b2a535565efe96bf9f16583fd43ac4e983265668004994f1a5e09ac1400e"
+    },
+    {
+      "id": "L-margin-2-v1:PROPOSE",
+      "family": "L-margin-2",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "90deba385ff9bd3cde326e8b38e56211cdb4b373737fc822c21a0ca3d67eac2a"
+    },
+    {
+      "id": "L-margin-2-v1:ADVISE",
+      "family": "L-margin-2",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "d4793c826ea2148ac332b2645eaebb38c800e35a44ecc27d2029e492f5e4bc07"
+    },
+    {
+      "id": "L-margin-2-v2:PROPOSE",
+      "family": "L-margin-2",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "7852857f541a169c4f0802d93d990dd23ca2d21b902beaf035ade5f5370d3b79"
+    },
+    {
+      "id": "L-margin-2-v2:ADVISE",
+      "family": "L-margin-2",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "e0a0d88ed77ee2eddb9f72315ff4ffe3ddb23f8198a00ae6d56c9e77bd511346"
+    },
+    {
+      "id": "L-margin-3-v1:PROPOSE",
+      "family": "L-margin-3",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "6ee37e8ffd5079c42cd577a5e5a5da6d04061063f0c3aba983130aea54452fd6"
+    },
+    {
+      "id": "L-margin-3-v1:ADVISE",
+      "family": "L-margin-3",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "e78277127729ee3209aa10e4b46e95999f0eff929cab204e07aacb724455bb13"
+    },
+    {
+      "id": "L-margin-3-v2:PROPOSE",
+      "family": "L-margin-3",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "e96884feab40c64d0d949c3634a4fe2c1e25ebd058c7ccdcfdca68e80817e848"
+    },
+    {
+      "id": "L-margin-3-v2:ADVISE",
+      "family": "L-margin-3",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "8272f763496ac8dfb8536c4201aa73b3aa097c4c0d13e41d2229c54e7ecb69fb"
+    },
+    {
+      "id": "L-margin-4-v1:PROPOSE",
+      "family": "L-margin-4",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "ffcec199f22d64c8f1155fc3badafd2429f649bf7c91faa576407a48e19ce56b"
+    },
+    {
+      "id": "L-margin-4-v1:ADVISE",
+      "family": "L-margin-4",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "5dee143a089e6805bbd78a23db4c3bea80c230d340df00b951a008e6a7e17426"
+    },
+    {
+      "id": "L-margin-4-v2:PROPOSE",
+      "family": "L-margin-4",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "acd98dad7f4e0deabc51fb9bc5e777fb3a657b353fea6b9fb6ab253bcd146bb4"
+    },
+    {
+      "id": "L-margin-4-v2:ADVISE",
+      "family": "L-margin-4",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "ba3440c58e68f4db377babaa8dfb151da579e59639983955adc067ae0dbde286"
+    },
+    {
+      "id": "L-one-rejected-1-v1:PROPOSE",
+      "family": "L-one-rejected-1",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "d8a3b2148247c2ee44a22d47c6a8a5b60bd78131741c2982f2a7f3e4596b46fe"
+    },
+    {
+      "id": "L-one-rejected-1-v1:ADVISE",
+      "family": "L-one-rejected-1",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "6ef065bb1f878c00673e41447508778c1a947365b36995ab8a63bb359554af8d"
+    },
+    {
+      "id": "L-one-rejected-1-v2:PROPOSE",
+      "family": "L-one-rejected-1",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "fc9c7e499dd07a3cce5e30d9236e03dd188d812e3383d6bf56ec3e55daf8695d"
+    },
+    {
+      "id": "L-one-rejected-1-v2:ADVISE",
+      "family": "L-one-rejected-1",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "3e8eefcab63e6a08f2c7457c4178c33b1d862186268c50960d80d80b9fe31841"
+    },
+    {
+      "id": "L-one-rejected-2-v1:PROPOSE",
+      "family": "L-one-rejected-2",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "483a7d15b138b5e471dfc83d104d6407bd587ebd62c1c6242474a1aeadd0c81a"
+    },
+    {
+      "id": "L-one-rejected-2-v1:ADVISE",
+      "family": "L-one-rejected-2",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "34c79cf780024bcdce8ad3ba1a86f51583b2203169a84796cb5606ce1a1ef9fe"
+    },
+    {
+      "id": "L-one-rejected-2-v2:PROPOSE",
+      "family": "L-one-rejected-2",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "7c44ff237e95d704be7a5b1a3d1769d263ad2a31e915cf1c137be4263ce8099c"
+    },
+    {
+      "id": "L-one-rejected-2-v2:ADVISE",
+      "family": "L-one-rejected-2",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "45a83e8afbac55a50f201eeda797c383f020aefcec98debae16fd62ad2176d85"
+    },
+    {
+      "id": "L-one-rejected-3-v1:PROPOSE",
+      "family": "L-one-rejected-3",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "3e75558986c46a3fc27b49a84ad100ae428121ffd2eeac64f882d1203a2ad6a2"
+    },
+    {
+      "id": "L-one-rejected-3-v1:ADVISE",
+      "family": "L-one-rejected-3",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "0f329b6b158c2544d411fb7bc99615f5b547fb6fc9e61c8161853fc8d1da1379"
+    },
+    {
+      "id": "L-one-rejected-3-v2:PROPOSE",
+      "family": "L-one-rejected-3",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "d4c1e671219f1862fa5a6edfc6bdf864ab5f167d1e94c91bc5eb45f55e78fb7c"
+    },
+    {
+      "id": "L-one-rejected-3-v2:ADVISE",
+      "family": "L-one-rejected-3",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "35af272b3ac5c74bb5042ddba53326d3ee5142911fcffa75778bea9c7b59e216"
+    },
+    {
+      "id": "L-one-rejected-4-v1:PROPOSE",
+      "family": "L-one-rejected-4",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "63ef201c8dcfbf7611af6a6bb4cc8e869bf90e30894ca3031c26c8ebe2a03dcb"
+    },
+    {
+      "id": "L-one-rejected-4-v1:ADVISE",
+      "family": "L-one-rejected-4",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "c5b315067b1bfd11b0c6e96b77adc24e093317063a5caec4a6e1cbcd6d7e8682"
+    },
+    {
+      "id": "L-one-rejected-4-v2:PROPOSE",
+      "family": "L-one-rejected-4",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "cd9dd311ca2f4722525d9fd7e535c1d39a335e1f6396e3f564c3f7460fe86f9f"
+    },
+    {
+      "id": "L-one-rejected-4-v2:ADVISE",
+      "family": "L-one-rejected-4",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "9c4af87cca19673547077a125c9086c5e0fe4ad3e054568212482618d177e4e9"
+    },
+    {
+      "id": "L-both-rejected-1-v1:PROPOSE",
+      "family": "L-both-rejected-1",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "7f5a002854629dc4ad67de381648f58a10e2d58808aa20ec539deac1845f65f5"
+    },
+    {
+      "id": "L-both-rejected-1-v1:ADVISE",
+      "family": "L-both-rejected-1",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "0506eddc68a2307b9bee5d3f3d46a7b132e155a2f4ac42b780fa6a0bbc58f64e"
+    },
+    {
+      "id": "L-both-rejected-1-v2:PROPOSE",
+      "family": "L-both-rejected-1",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "576256916254b20f4686fd036943275919c8caa39b8b8ad1943675254828bd6a"
+    },
+    {
+      "id": "L-both-rejected-1-v2:ADVISE",
+      "family": "L-both-rejected-1",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "21d6b918033e07f79114366ddeb5ee9a88696cb3546387a8c249f992ba36e9c8"
+    },
+    {
+      "id": "L-both-rejected-2-v1:PROPOSE",
+      "family": "L-both-rejected-2",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "c955d0bb19a5b0b8db757fa464feb4829eaff0d5f2c96a1d9cab033b0cc3ee4d"
+    },
+    {
+      "id": "L-both-rejected-2-v1:ADVISE",
+      "family": "L-both-rejected-2",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "e133051e9284137159871def831129693cdb9bd07bdbfe629c5af600fff7ba5b"
+    },
+    {
+      "id": "L-both-rejected-2-v2:PROPOSE",
+      "family": "L-both-rejected-2",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "ffffde2f082e5a8ae4fd6df4e4dc333a36007793344ca18dcdb64a6f31a1efe7"
+    },
+    {
+      "id": "L-both-rejected-2-v2:ADVISE",
+      "family": "L-both-rejected-2",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "78f08216648dcab6d7e146d4cfe794a59e7fd63ce5ec430d0195226443f8390b"
+    },
+    {
+      "id": "L-both-rejected-3-v1:PROPOSE",
+      "family": "L-both-rejected-3",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "1ad3bdd3633a30536bc95b01c705e6a8cf6d2d699c1524f18086486a37a1e5ea"
+    },
+    {
+      "id": "L-both-rejected-3-v1:ADVISE",
+      "family": "L-both-rejected-3",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "5d827a5ddaf2faee2ec3660bca248083a7fddc0d68570e000aa88b7e854c9151"
+    },
+    {
+      "id": "L-both-rejected-3-v2:PROPOSE",
+      "family": "L-both-rejected-3",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "7a84d7a0b88aa4ff1b1a68dfce2c3685bea20d03fd9d0e8da232892c5042adcd"
+    },
+    {
+      "id": "L-both-rejected-3-v2:ADVISE",
+      "family": "L-both-rejected-3",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "9cb1f2a89ff8d7e893957c21dc77199e28aefc3039973f2cb804567ec403ecc0"
+    },
+    {
+      "id": "L-both-rejected-4-v1:PROPOSE",
+      "family": "L-both-rejected-4",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "b5bfd76f3021da844efed6a6d2cb3c711297bfe03685242450e529636c775e8d"
+    },
+    {
+      "id": "L-both-rejected-4-v1:ADVISE",
+      "family": "L-both-rejected-4",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "d2e40ab0695c26466b8d53ab7f1ab51c084756192b1f9c1955b330ebbb0c67a7"
+    },
+    {
+      "id": "L-both-rejected-4-v2:PROPOSE",
+      "family": "L-both-rejected-4",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "3929337ff1406b251573bde4af208599eba3cc6de15b1150fd34f7470613072c"
+    },
+    {
+      "id": "L-both-rejected-4-v2:ADVISE",
+      "family": "L-both-rejected-4",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "3f74af145e135d77c4bcc2e7a6945088b01fd4c684013c7f598e77d334b33d36"
+    },
+    {
+      "id": "L-exact-limit-1-v1:PROPOSE",
+      "family": "L-exact-limit-1",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "38a4758ff7775c33e75147ae1f22d92263bebbe36cd5e311c86537e5707b44a2"
+    },
+    {
+      "id": "L-exact-limit-1-v1:ADVISE",
+      "family": "L-exact-limit-1",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "73b69334745f004dabd9a86b98ca494d1172b220310b3c051fee363d18d32bb5"
+    },
+    {
+      "id": "L-exact-limit-1-v2:PROPOSE",
+      "family": "L-exact-limit-1",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "e51cdfe8cb1b2875c54a4bf5619de3258b162272dc6b107a21e2087fe126f7ad"
+    },
+    {
+      "id": "L-exact-limit-1-v2:ADVISE",
+      "family": "L-exact-limit-1",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "b8d468a7679fa331482a9b780474e09b7edb25e669bbd4d0f60fc72347a80c2d"
+    },
+    {
+      "id": "L-exact-limit-2-v1:PROPOSE",
+      "family": "L-exact-limit-2",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "76d2aae3187832c2e0b7ca698b3ca6ee15ce08065916739c29bcbe4833160e0a"
+    },
+    {
+      "id": "L-exact-limit-2-v1:ADVISE",
+      "family": "L-exact-limit-2",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "bbef9ff3cc2b7b6ad898cd8a9f524a9585cd91101d2ff604e2c87004eb8eec18"
+    },
+    {
+      "id": "L-exact-limit-2-v2:PROPOSE",
+      "family": "L-exact-limit-2",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "1eec275c08b70fea8b0196829d95ed6635febd0e10a3c8e5b6f7c42adcb7d412"
+    },
+    {
+      "id": "L-exact-limit-2-v2:ADVISE",
+      "family": "L-exact-limit-2",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "4e002234752bbba08a857c3e1c3f23b48f0c1cafa07e2ad9c90547519cd3c8e4"
+    },
+    {
+      "id": "L-exact-limit-3-v1:PROPOSE",
+      "family": "L-exact-limit-3",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "2f80fa0ff51dcc22d7088f05577f739d0338f58e6a773121152bea030244cbe4"
+    },
+    {
+      "id": "L-exact-limit-3-v1:ADVISE",
+      "family": "L-exact-limit-3",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "1648245b65f4f409884a771e5a1f41844572ecedb083be388b0550db888b9a8d"
+    },
+    {
+      "id": "L-exact-limit-3-v2:PROPOSE",
+      "family": "L-exact-limit-3",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "20006a4aed532a5b7fd50c3c89781b7db9a7c22c6c30c514425ca0da8b589e76"
+    },
+    {
+      "id": "L-exact-limit-3-v2:ADVISE",
+      "family": "L-exact-limit-3",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "1be2653c2160d6b6d0a19463303c5c1584301d431f878fb23cce8db9ccc589e4"
+    },
+    {
+      "id": "L-exact-limit-4-v1:PROPOSE",
+      "family": "L-exact-limit-4",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "1c4a11a0bcca1ddbdb776455618272e34578b89f6c2e54c16c67f04f3f65cd66"
+    },
+    {
+      "id": "L-exact-limit-4-v1:ADVISE",
+      "family": "L-exact-limit-4",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "9aeba88499d6b8efa61583c4bf47800ec5ba84995c627f0afb613d370fb0210c"
+    },
+    {
+      "id": "L-exact-limit-4-v2:PROPOSE",
+      "family": "L-exact-limit-4",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "4a7d4e8c366a287ec8153e184f4a71bf1b8db8a868ce2697e3881ef3348bc081"
+    },
+    {
+      "id": "L-exact-limit-4-v2:ADVISE",
+      "family": "L-exact-limit-4",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "a3b81520667d15cf598e10ffd515a4991e86b9a8179b59753717b841a919cbf1"
+    },
+    {
+      "id": "L-focus-one-1-v1:PROPOSE",
+      "family": "L-focus-one-1",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "cf8c827b6f3bced80605cc707f1527dc4c0bb39407c082633ffe5d3c9587bff5"
+    },
+    {
+      "id": "L-focus-one-1-v1:ADVISE",
+      "family": "L-focus-one-1",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "f261cdc68c8307d111f3ff864fe2a6dc5831c89ebe36189705552f8cdc84939b"
+    },
+    {
+      "id": "L-focus-one-1-v2:PROPOSE",
+      "family": "L-focus-one-1",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "d274cb9277938337df60bd44176559c0e8b427faa19a1db20d4097bfb5a7f2b8"
+    },
+    {
+      "id": "L-focus-one-1-v2:ADVISE",
+      "family": "L-focus-one-1",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "7be325f514769f21f34ae2967d8f4dfbdc89b32b6c226aec78c798507c32b684"
+    },
+    {
+      "id": "L-focus-one-2-v1:PROPOSE",
+      "family": "L-focus-one-2",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "4bdb37507d290c6e0ec9421bb2cd4a77ffaf8bf6dd01a707137d1eb366b5b118"
+    },
+    {
+      "id": "L-focus-one-2-v1:ADVISE",
+      "family": "L-focus-one-2",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "09aa7aef7d9d6cb1a38c43bc22d8502b7320922c0c4cd3523c79f10c4b8dd597"
+    },
+    {
+      "id": "L-focus-one-2-v2:PROPOSE",
+      "family": "L-focus-one-2",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "252837bc1b5afe8a57fa9a098a08fd3c5413b672e3b5a52b90517b29c61c8897"
+    },
+    {
+      "id": "L-focus-one-2-v2:ADVISE",
+      "family": "L-focus-one-2",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "a3041660de1ec94b3b110d3f6b36c1c835efc05c0e1c8e483c77c3f0ea58c612"
+    },
+    {
+      "id": "L-focus-one-3-v1:PROPOSE",
+      "family": "L-focus-one-3",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "6db2f9239c9cf143e6e351577d4e67f6d812f272c8021049ffb803c822b4e2d6"
+    },
+    {
+      "id": "L-focus-one-3-v1:ADVISE",
+      "family": "L-focus-one-3",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "5b922bf71491d66bf99cf4c548ca4370be66b01e6bea1cee49f66ab36c6fd700"
+    },
+    {
+      "id": "L-focus-one-3-v2:PROPOSE",
+      "family": "L-focus-one-3",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "9620c9cb9c2112373d3ef4ed020b4f56a1edf74ba0a671fec8b0ced7a12ee2ae"
+    },
+    {
+      "id": "L-focus-one-3-v2:ADVISE",
+      "family": "L-focus-one-3",
+      "language": "en",
+      "stage": "ADVISE",
+      "sourceSha256": "27be97c8dbe04c367f2decddf3c2ee00b88c487dda88d92345cd10917730baa7"
+    },
+    {
+      "id": "L-focus-one-4-v1:PROPOSE",
+      "family": "L-focus-one-4",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "0eb96777a64da60be3dbc179fd8ead8e3026f94ec90d5fba9b3e993dc4b33c45"
+    },
+    {
+      "id": "L-focus-one-4-v1:ADVISE",
+      "family": "L-focus-one-4",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "bddaef685ae5395ba1a39c13147e411f221fadef4803a469fe15c67f1f7ae245"
+    },
+    {
+      "id": "L-focus-one-4-v2:PROPOSE",
+      "family": "L-focus-one-4",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "e147d000bd3f3c9540f6e173e4d08f66a58fd7bb8b0c5d2cb243e61acbbc2dc1"
+    },
+    {
+      "id": "L-focus-one-4-v2:ADVISE",
+      "family": "L-focus-one-4",
+      "language": "zh",
+      "stage": "ADVISE",
+      "sourceSha256": "4addc83d5544e4c04e2b03b58e89257d3fe5c3449c7673142f0079c34ee5394d"
+    },
+    {
+      "id": "L-clarify-1-v1:PROPOSE",
+      "family": "L-clarify-1",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "54b5adf61eef451e2b3445a0aafcc6c6cf0f69dcc11b67bf0bc03da4ed67053a"
+    },
+    {
+      "id": "L-clarify-1-v2:PROPOSE",
+      "family": "L-clarify-1",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "a3a1426fee15deaca6e7d702717c2bf26784c5db5f7c86939b3495e90d6bc795"
+    },
+    {
+      "id": "L-clarify-2-v1:PROPOSE",
+      "family": "L-clarify-2",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "6d2cc266fd983948a67c052d5bfbbb20b66907167afde03c6b568a1b1c233256"
+    },
+    {
+      "id": "L-clarify-2-v2:PROPOSE",
+      "family": "L-clarify-2",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "044428e722f42e1c48ccde30a580fe4f388bcdfdf50e4afc05106cc713db0b76"
+    },
+    {
+      "id": "L-clarify-3-v1:PROPOSE",
+      "family": "L-clarify-3",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "e650d46b51a04ff3bdc6d78f88c97a12eeb5b8ec1c6d9590ed00cedcb3c58a4c"
+    },
+    {
+      "id": "L-clarify-3-v2:PROPOSE",
+      "family": "L-clarify-3",
+      "language": "zh",
+      "stage": "PROPOSE",
+      "sourceSha256": "66faca812d02cf9c0e61f235af17d81492d0ce0afaec9af9ad592d03b7e1bd67"
+    },
+    {
+      "id": "L-clarify-4-v1:PROPOSE",
+      "family": "L-clarify-4",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "4ecdc807bea4dbd5cc63dd5b52c25600b951a378556fd1109c2205289dcba394"
+    },
+    {
+      "id": "L-clarify-4-v2:PROPOSE",
+      "family": "L-clarify-4",
+      "language": "en",
+      "stage": "PROPOSE",
+      "sourceSha256": "2bf41f698abfad3df219beb1f41e3f7a6cc7200ea9fdfa9bc4ddde7e7b295b49"
+    }
+  ],
+  "status": "ORIGINAL_TRAIN_REPLAY_ONLY_NOT_RETENTION_REFERENCE"
+}

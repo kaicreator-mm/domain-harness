@@ -1,0 +1,29 @@
+{
+  "schema": "dh-r55-gemini-existing-train-quality-assignment/v1",
+  "status": "TRAIN_ONLY_CANDIDATE_REVIEW_NO_NEW_SLOTS",
+  "sourceHead": "7c34851322d895d459d69b3e86228bdb4c54bf64",
+  "rootSHA256s": {
+    "BATCH-004": "273a29726a7da0e4284a889860375a9d67c9a13e9d39a30dcdae60386b0b9168",
+    "BATCH-005": "a66b7834fa041d1f3910838c44ad081f12bcffa7c45651e8bcf4ed06d368629b",
+    "BATCH-006": "c828558e30d49372871a2d82ffa2673661a22e010c78d11f9bc31f5a3fe904cf"
+  },
+  "priorTrainAssignmentSHA256": "78fc41a3d9eb2903b945cac649c90a9682c08d440c174086826016edb8491a1e",
+  "priorityFamilies": 780,
+  "priorityCases": 1560,
+  "priorityCatalogCases": 1200,
+  "duplicateGroups": 620,
+  "redundantTypedPairFamilies": 743,
+  "newBusinessCases": 0,
+  "files": {
+    "priority-visible-families.json": {
+      "sha256": "1e422cb6277202709234dfd66bc0578061c69e41dfbc70ef13c8286e101f7b9e",
+      "bytes": 405423
+    },
+    "exact-typed-repeat-groups.json": {
+      "sha256": "d0826aa306255c31eefb7a50621802ce9ff54713fcea4a24a91c7b090d3ebb4f",
+      "bytes": 168007
+    }
+  },
+  "calDev": "EXCLUDED",
+  "heldout": "EXCLUDED"
+}

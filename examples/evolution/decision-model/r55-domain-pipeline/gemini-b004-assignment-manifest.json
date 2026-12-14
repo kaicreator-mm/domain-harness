@@ -1,0 +1,488 @@
+{
+  "schema": "dh-r55-gemini-b004-assignment/v1",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSHA256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "priorAssignmentSHA256": "e35cf9d1767cb3fcbf7b7e57d6326bcf8cf72d0405c92e1071e190d252b6df55",
+  "b003RootSHA256": "74641d99323e0a6b8e53e5e5b715eb2e8e0da17762a2e465f20edc62e324c26c",
+  "batch": "BATCH-004",
+  "assignedCases": 6000,
+  "assignedFamilies": 3000,
+  "priorTrainCandidateCases": 21600,
+  "domains": [
+    {
+      "domain": "catalog",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-cat-train-0901",
+      "last": "r55-cat-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "e52c8b33842e5578829afd7f9d38a56216d8c392",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "remaining": 26,
+        "increment": 26,
+        "largerRemaining": 26,
+        "feasibility": 26,
+        "budgetBoundary": 26,
+        "clarifyCriterion": 24,
+        "restrictedLedger": 24,
+        "mandatoryDependency": 24,
+        "conditionalReimbursement": 24,
+        "priorClearance": 24
+      }
+    },
+    {
+      "domain": "repair-quote",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-repair-quote-train-0901",
+      "last": "r55-repair-quote-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "32c393689f0b3b7c1f49baeea49898a52b5e6bf4",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "ceiling": 26,
+        "inspection": 26,
+        "missing-input": 26,
+        "conflicting-intent": 26,
+        "tenant-scope": 26,
+        "ambiguous-rule": 24,
+        "policy-revision": 24,
+        "validity-window": 24,
+        "prior-approval": 24,
+        "stakeholder-handoff": 24
+      }
+    },
+    {
+      "domain": "air-quality",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-air-quality-train-0901",
+      "last": "r55-air-quality-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "46b70508581cd4823084e852afbabb98d50f0b63",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "category-boundary": 26,
+        "pending": 26,
+        "missing-observation": 26,
+        "missing-report-day": 26,
+        "station-scope": 26,
+        "stale-observation": 24,
+        "unverified-source": 24,
+        "invalid-index": 24,
+        "period-conflict": 24,
+        "audience-handoff": 24
+      }
+    },
+    {
+      "domain": "water-hardness",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-water-hardness-train-0901",
+      "last": "r55-water-hardness-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "7c7cec0f4c966fa495b0c20930cd3027e693e10b",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "hardness-boundary": 26,
+        "sample-reference": 26,
+        "missing-input": 26,
+        "invalid-day": 26,
+        "stale-day": 26,
+        "revision-scope": 24,
+        "network-scope": 24,
+        "similarity-vs-flow": 24,
+        "directed-reachability": 24,
+        "retest-handoff": 24
+      }
+    },
+    {
+      "domain": "workshop-planning",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-workshop-planning-train-0901",
+      "last": "r55-workshop-planning-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "b4b22b7ce29c7937ee20610486af2930dfbef74d",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "duration-boundary": 26,
+        "precedence": 26,
+        "missing-stages": 26,
+        "duplicate-task": 26,
+        "machine-scope": 26,
+        "downtime": 24,
+        "horizon": 24,
+        "infeasibility": 24,
+        "budget": 24,
+        "handoff": 24
+      }
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-inventory-fulfillment-train-0901",
+      "last": "r55-inventory-fulfillment-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "6cba92410a27c65d3704c7f43203ac4a4f47231d",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "stock-boundary": 26,
+        "zero-stock": 26,
+        "missing-resource": 26,
+        "invalid-isbn": 26,
+        "revision-scope": 26,
+        "tenant-scope": 24,
+        "partial-fulfillment": 24,
+        "quantity-comparison": 24,
+        "permission-boundary": 24,
+        "handoff": 24
+      }
+    },
+    {
+      "domain": "commercial-order",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-commercial-order-train-0901",
+      "last": "r55-commercial-order-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "3e89b2c044ec2ee1b6c2def73a6740ff1d4e0e08",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "minimum-boundary": 26,
+        "current-policy": 26,
+        "hypothetical-policy": 26,
+        "missing-policy": 26,
+        "amount-composition": 26,
+        "below-threshold": 24,
+        "above-threshold": 24,
+        "policy-contrast": 24,
+        "approval-boundary": 24,
+        "handoff": 24
+      }
+    },
+    {
+      "domain": "transport-logistics",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-transport-logistics-train-0901",
+      "last": "r55-transport-logistics-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "c91cd4c1c91301e0894ac19ee2654a0998e3ba9c",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "capacity": 26,
+        "arrival-window": 26,
+        "segment-window": 26,
+        "direction": 26,
+        "missing-segment": 26,
+        "scope": 24,
+        "revision": 24,
+        "route-shape": 24,
+        "priority": 24,
+        "handoff": 24
+      }
+    },
+    {
+      "domain": "education-learning",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-education-learning-train-0901",
+      "last": "r55-education-learning-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "b5fad497e0bc5ee13949b3c31b0e703556109941",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "prerequisite": 26,
+        "transitive": 26,
+        "completed": 26,
+        "answer-match": 26,
+        "answer-missing": 26,
+        "item-scope": 24,
+        "topic-scope": 24,
+        "revision": 24,
+        "goal-conflict": 24,
+        "handoff": 24
+      }
+    },
+    {
+      "domain": "customer-support",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-customer-support-train-0901",
+      "last": "r55-customer-support-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "0f376e3ac1efa27f431ec68f0bef8565d12c6bd6",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "sla-boundary": 26,
+        "waiting": 26,
+        "closed": 26,
+        "missing-ticket": 26,
+        "knowledge-missing": 26,
+        "level-policy": 24,
+        "scope": 24,
+        "revision": 24,
+        "time-conflict": 24,
+        "handoff": 24
+      }
+    },
+    {
+      "domain": "energy-monitoring",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-energy-monitoring-train-0901",
+      "last": "r55-energy-monitoring-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "b437459e8160a5d5de787ead0b9abfe86c3d5c6a",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "threshold": 26,
+        "sum-peak": 26,
+        "missing-slot": 26,
+        "duplicate-slot": 26,
+        "unit": 26,
+        "meter-scope": 24,
+        "revision": 24,
+        "window": 24,
+        "review-priority": 24,
+        "handoff": 24
+      }
+    },
+    {
+      "domain": "document-compliance",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-document-compliance-train-0901",
+      "last": "r55-document-compliance-train-1150",
+      "priorTrainCandidateCases": 1800,
+      "sourcePlanBlob": "b85b400fb93185eccc664d3281a286a6fec40990",
+      "languageCounts": {
+        "en": 250,
+        "zh": 250
+      },
+      "stratumFamilyCounts": {
+        "required-field": 26,
+        "attachment": 26,
+        "recorded-approval": 26,
+        "pending": 26,
+        "identity": 26,
+        "invalid-file": 24,
+        "missing-file": 24,
+        "scope": 24,
+        "revision": 24,
+        "handoff": 24
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "domains/catalog/family-plan-authoring.json",
+      "bytes": 44348,
+      "sha256": "e1a76446c85885a74413cce40b677179889b9ffb38334232b4283dc0abf1b458"
+    },
+    {
+      "path": "domains/catalog/prior-train-candidate-inputs.json",
+      "bytes": 1419974,
+      "sha256": "1d11cccbdda4d0ae671d3227f66bfd19c14e3c6b6c1f864a9418b499cea07fe0"
+    },
+    {
+      "path": "domains/repair-quote/family-plan-authoring.json",
+      "bytes": 43646,
+      "sha256": "b4dbd2a2e1d2c328f79d1a193ac8577db09f3524b151f3a12c6e51e09fc80620"
+    },
+    {
+      "path": "domains/repair-quote/prior-train-candidate-inputs.json",
+      "bytes": 1080452,
+      "sha256": "797b568671f13e579225fc57f7e82a1eedfeef0c5f96201f2811a8ba4e27df75"
+    },
+    {
+      "path": "domains/air-quality/family-plan-authoring.json",
+      "bytes": 43936,
+      "sha256": "c2d6228de9994e8b0dd02e54aec8963ede50635ad0863aa649f5449e74c051cd"
+    },
+    {
+      "path": "domains/air-quality/prior-train-candidate-inputs.json",
+      "bytes": 1058666,
+      "sha256": "85ffa2e5b852dab0dd2497b6503e827b4dc1779efb5f61e7e215efa0e70b9983"
+    },
+    {
+      "path": "domains/water-hardness/family-plan-authoring.json",
+      "bytes": 45113,
+      "sha256": "4340292d2031107148373459520fbab893a6a061aee451c91453b2ced889de5f"
+    },
+    {
+      "path": "domains/water-hardness/prior-train-candidate-inputs.json",
+      "bytes": 919513,
+      "sha256": "7e9ab324ae4614561329dd1ff1c9367b9d759b5f44b3c97fe41ca62d8f682970"
+    },
+    {
+      "path": "domains/water-hardness/prior-train-candidate-host-worlds.json",
+      "bytes": 341262,
+      "sha256": "d023dcbade563cac4a5b12f46e7a60000ab931efe71f098d56e2410845413fed"
+    },
+    {
+      "path": "domains/workshop-planning/family-plan-authoring.json",
+      "bytes": 44811,
+      "sha256": "5641303c91eac20f53f80fe2a960a5292deb35915fbd1425f2de90ad551539c1"
+    },
+    {
+      "path": "domains/workshop-planning/prior-train-candidate-inputs.json",
+      "bytes": 2247949,
+      "sha256": "1c2d25db7071c0afcb9dab42b615f1e1b0de20259e22e31f642e7a5f64bb9ac5"
+    },
+    {
+      "path": "domains/workshop-planning/prior-train-candidate-host-worlds.json",
+      "bytes": 72002,
+      "sha256": "d1ea8e956a82c4468b105689c4dccdbcfbe1c594f2fbafa4b7dd985c3ad49381"
+    },
+    {
+      "path": "domains/inventory-fulfillment/family-plan-authoring.json",
+      "bytes": 48424,
+      "sha256": "7e15423dd02ba6c0b67b1d5b0cf1f010321236500cf0f5a6e7be47fcfbcc4890"
+    },
+    {
+      "path": "domains/inventory-fulfillment/prior-train-candidate-inputs.json",
+      "bytes": 996133,
+      "sha256": "bbdfcb8d88f22c241497baf1ef2554edd089f2ed8263e0cfe0451cac4d74e431"
+    },
+    {
+      "path": "domains/inventory-fulfillment/prior-train-candidate-host-worlds.json",
+      "bytes": 161831,
+      "sha256": "ec6f1f84bbd9ac0df05b7d5bf29086c14cf84c85e03fff7bc8d78329cefb4eb4"
+    },
+    {
+      "path": "domains/commercial-order/family-plan-authoring.json",
+      "bytes": 46371,
+      "sha256": "714bee28a1172fb63674ea2d7967d865697e1389c9c99832b7f6ef4b28327ba1"
+    },
+    {
+      "path": "domains/commercial-order/prior-train-candidate-inputs.json",
+      "bytes": 880059,
+      "sha256": "eef86b2f1de49d92980fc5b4db7ec9d8731c8a0f7b9e4d9e6d5aa57540b2ea1b"
+    },
+    {
+      "path": "domains/commercial-order/prior-train-candidate-host-worlds.json",
+      "bytes": 70202,
+      "sha256": "ddcf03e2a4f225e1c20395eac1b09a6aed88510940b227296adc3ef49de16d38"
+    },
+    {
+      "path": "domains/transport-logistics/family-plan-authoring.json",
+      "bytes": 45291,
+      "sha256": "8dcfffe4badd64761504615b9833b04ed061a202454b438f178ebedbf93d4a19"
+    },
+    {
+      "path": "domains/transport-logistics/prior-train-candidate-inputs.json",
+      "bytes": 1008981,
+      "sha256": "fe0924038fb18143820688a7e3ad226ef22f50539b36bb26dcb1bb2761f21cb5"
+    },
+    {
+      "path": "domains/transport-logistics/prior-train-candidate-host-worlds.json",
+      "bytes": 347246,
+      "sha256": "7791a1090a4f57b1d87a3b509ae386f49ab8207d7603792f4d477518720c88b4"
+    },
+    {
+      "path": "domains/education-learning/family-plan-authoring.json",
+      "bytes": 45121,
+      "sha256": "ecc67834eb64a8f56dc9467ce0eb5900fa7ea918ab832b4a1cbb381db4b5e8ff"
+    },
+    {
+      "path": "domains/education-learning/prior-train-candidate-inputs.json",
+      "bytes": 1053467,
+      "sha256": "e91f473ae4c0b6de85b6300a7b0a116b2689a2f90af199b1788af02ea3edde0b"
+    },
+    {
+      "path": "domains/education-learning/prior-train-candidate-host-worlds.json",
+      "bytes": 583720,
+      "sha256": "50995a87a77d7620a6b8f4f6a14ed1652b8aa213ac10e9c31a32addd81db5c38"
+    },
+    {
+      "path": "domains/customer-support/family-plan-authoring.json",
+      "bytes": 43870,
+      "sha256": "f6a84f5a64e43400b9cbbf12bd6dc97edf89ee177e5399f46c1dcdcc7013e6cb"
+    },
+    {
+      "path": "domains/customer-support/prior-train-candidate-inputs.json",
+      "bytes": 877997,
+      "sha256": "a6923bc8d605a89a6698cef1624854bcecde10b7373ffad7a7d5e04c3880607c"
+    },
+    {
+      "path": "domains/customer-support/prior-train-candidate-host-worlds.json",
+      "bytes": 571944,
+      "sha256": "b6c325db8ebe7a2e6084a09ed8683e425c6ece6c6eb5392bf24a2b3f697a89a1"
+    },
+    {
+      "path": "domains/energy-monitoring/family-plan-authoring.json",
+      "bytes": 43992,
+      "sha256": "1426565197013c6e7ef2bb9b3566a14ac1548e34438d42a36bb8247e92c1aa02"
+    },
+    {
+      "path": "domains/energy-monitoring/prior-train-candidate-inputs.json",
+      "bytes": 895227,
+      "sha256": "d2971b63b3e783936698274728848678988049f0803beceb045d787eb0907f9a"
+    },
+    {
+      "path": "domains/energy-monitoring/prior-train-candidate-host-worlds.json",
+      "bytes": 345705,
+      "sha256": "c07fe4496229905e0f663bde5a1e9aabba38b95bc77e5f4a4c1ce0a810a76222"
+    },
+    {
+      "path": "domains/document-compliance/family-plan-authoring.json",
+      "bytes": 45324,
+      "sha256": "36ce7e58e6346d12145bd4cb53beeb1547b59679f3e2a5378aaaa5a749dad285"
+    },
+    {
+      "path": "domains/document-compliance/prior-train-candidate-inputs.json",
+      "bytes": 899206,
+      "sha256": "e374beebb55343ea239df01b301accee887ecec04405299776d6fd84b4d4b561"
+    },
+    {
+      "path": "domains/document-compliance/prior-train-candidate-host-worlds.json",
+      "bytes": 673546,
+      "sha256": "1863e9de24adde7f8aa0a9126284786623aef77cf662b7311932e537fd5b4b6f"
+    },
+    {
+      "path": "catalog-effects-fix.json",
+      "bytes": 880,
+      "sha256": "cba02f6510ac7b6449cc74f5da0df45cbe5b9e29098d3f6622f235cb7f8eb705"
+    }
+  ],
+  "heldout": "EXCLUDED",
+  "calDev": "EXCLUDED",
+  "priorCandidates": "UNSEALED_DEDUP_ONLY_NOT_TRAIN_AUTHORITY"
+}

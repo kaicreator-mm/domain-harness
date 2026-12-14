@@ -1,0 +1,537 @@
+{
+  "schema": "dh-v01110-r59-simulated-business-witness-delta/v1",
+  "name": "0.11.10 FINAL_CONVERGENCE — simulated business witness amendment",
+  "ads": "4.18.0",
+  "status": "OWNER_SCOPE_DIRECTION_RECORDED_INDEPENDENT_DELTA_REVIEW_PENDING_NOT_ACTIVE",
+  "baseHead": "6e811a78f12c14432731168c9ed6ccd0cdacb289",
+  "baseTree": "52f5b3bfd0a0c38c727a4eaa444ae104421a7d6d",
+  "ownerDirection": "解除阻塞，不用真实数据，用模拟数据验证",
+  "sourcePins": {
+    "docs/product/DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md": "a9f5b909bc24e7a5feb56c13b2b81cb1e451318f",
+    "docs/architecture/DomainHarness_EVOLUTION_ARCHITECTURE.md": "c05ba9920bf4cd1dd4e238e9f39bdabaccedd925",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_FINAL_CONVERGENCE_REVIEW.json": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+    "examples/evolution/decision-model/r59-final-convergence/activation.json": "d2dc0ed49d4cdf8f6add40fdc896645382203242",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "17a39a80490614af4513f7cce14ee75aeeba8225",
+    "examples/evolution/decision-model/r58-design/research-ledger.json": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516",
+    "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+    "examples/evolution/decision-model/r4-workshop-original-witness-source-crosswalk.json": "8c026796daea326d68983c74090dfb6822ca3f0e",
+    "examples/evolution/decision-model/r59-final-convergence/a01-workshop-identity-and-witness-handoff.json": "ac98ca1adfc17d0cecc94599d1d3738c76c73921",
+    "examples/evolution/decision-model/r59-final-convergence/a03-er02-original-purpose-readiness.json": "e7f543817437492af63501933fe1c381c37a45e5",
+    "examples/evolution/decision-model/r57-design/reconciliation.json": "a5efc816bcd7d77bc43179e44c3bbe9e1c260c0a",
+    "examples/evolution/decision-model/r57-design/m04-l2/execution/admission-reconciliation.json": "7e4cb424cd031865c555be251848e67ffa4c86f0",
+    "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-03.json": "3af399714936b43bc7fe575b9f373abee417ebb7"
+  },
+  "productDelta": {
+    "replace": "Real-source business data and real-world deployment/consumption prerequisite ONLY, for remaining 0.11.10 witness scope, with independently sealed synthetic-business successor witnesses and actual sandbox consumption.",
+    "deliveryClaim": "SIMULATED_BUSINESS_VALIDATED_ENGINEERING_RELEASE only after all approved gates, actual runtime and CI; not real-world production qualification or permission to deploy with customer data.",
+    "deferred": "Retain original real-business source/field qualification and production adoption obligations as explicit unfulfilled future production qualification; do not count as actual real-business pass; no new research version prerequisite for this limited engineering release.",
+    "unchanged": "Original quality thresholds, actual model/tool execution, native safeguards, role limits, language/retention, independent testing, actual scoped adoption/rollback, exact Woodpecker CI, independent final acceptance and separate release authority."
+  },
+  "architectureDelta": {
+    "data": "Owner authorizes newly generated personal synthetic data for this research and engineering validation only. Each asset still registered with source, split, digest, contract, purpose, license/rights and no real or protected payload. Old train/cal/dev/test seals preserved; reuse exact R5.5/R5.6/R5.7/R5.8 admitted assets only with verified compatibility and purpose-specific admission; quarantined, source-only, unknown or consumed heldout not newly admitted.",
+    "execution": "Actual existing SDK/Ext/Workflow/model/solver/tool implementation operates on isolated synthetic state; no mocked model, canned tool return, fabricated receipt, or real effect. Simulation describes data/world, not the computation. Read-only shadow, actual isolated candidate adoption via existing authorization/qualification path; sandbox identity/credentials explicitly limited; real routes remain disabled.",
+    "roles": "DM0 deterministic first; DM1 structured policy/typed choices within original size and role constraints; DM2 actual residual interpretation and typed decision with actual tool results; DM3 conditional generation/teacher/diagnosis/gray/fallback under exact purpose. No role expansion or forced use.",
+    "resources": "Reuse exact qualified or development candidates first. No broad retraining campaign. CPU for small models and fixtures, V100 for necessary few-B inference or targeted fit after applicable seal/admission; resource-aware, release immediately when finished. Jump host temporary only."
+  },
+  "witnessSuccessors": [
+    {
+      "original": "catalog.preview-intent",
+      "successorScope": "r59.sim.catalog.preview-intent/v1",
+      "originalShadowIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "independentTestMinimum": 48,
+      "task": "Original preview decision and native/currentness branches, plus applicable DM2 grounded-budget advisory with actual verified quote consumption. Dynamic explanation is typed verifiable result, DM3 generation only if necessary.",
+      "environment": "Isolated synthetic catalog, actual BookCatalogElement.planIn/verifyCurrent and existing guarded tool; no fixed tool outputs. Synthetic confirmed ISBN/revision/quantity/budget and authoritative price/stock fixtures; actual result recomputed by native code.",
+      "scopeRule": "Keep exact original intent and new grounded advisory identity separately; map both to original evidence requirements, never splice candidate evidence. Native branches retained; DM2 candidate must demonstrate genuine residual and tool-result-dependent output."
+    },
+    {
+      "original": "workshop.schedule-goal",
+      "successorScope": "r59.sim.workshop.schedule-goal/v1",
+      "originalShadowIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "independentTestMinimum": 48,
+      "task": "Original current/what-if residual goal and confirmation, plus applicable DM1 structured forecast evidence-selection decision; do not classify text with DM1.",
+      "environment": "Isolated synthetic orders, calendars and durations with known provenance; actual workshop decision Workflow and native scheduling solver; independent hidden duration can be revealed only by authorized read tool. No calendar write/dispatch.",
+      "scopeRule": "Existing 52-world simulator candidate may be reused only for its exact additive contract; demonstrate successor identity and applicable actual dev/Q in sandbox. Original text residual handled by DM2 when needed, DM0 typed confirmed goal; no forcing learned decision where native sufficient."
+    }
+  ],
+  "dataProtocol": {
+    "minimumIndependentTest": 96,
+    "minimumBusinessShadows": 10,
+    "counts": "At least 48 fresh independent test inputs and all five original shadow categories per original witness; shadow evidence separate from test count. Additional applicable DM1/DM2 tool, language, retention and conditional mixed/route/DM3 panels preserved; do not reduce any applicable original frozen denominators, thresholds or per-scope requirements (e.g. Workshop simulator 52 worlds stays its own historical panel).",
+    "splits": "Independent author defines immutable family groups, train/cal/val/test disjoint by family/source/semantic near-duplicate; train only after seal of reference and data admission. Reuse applicable admitted synthetic train/dev first, no copying old independent labels. Independent-test labels and latent authoritative facts kept by independent custodian; inference sees only permitted inputs and actual tool-return facts.",
+    "evaluation": "Freeze threshold and selected candidate before independent test; use original applicable frozen policies; if metric semantics change, independently map equivalent or stricter policy before any test, explicit review. Independent native/base/tuned same information/resources; no test tuning; record failures and negative utility. Actual role-specific development/Q evidence and affected successor reference required.",
+    "authority": "No real business records required or accessed. No external provider automatically authorized by synthetic data permission; local permitted mechanisms first; optional no-use only with actual scope-specific reason; required/unknown must be resolved."
+  },
+  "gateAmendment": [
+    {
+      "nodes": [
+        "M05-B",
+        "M04-QB",
+        "M06-B"
+      ],
+      "unit": "A01",
+      "changed": "Original Workshop real-source witness becomes fresh independently sealed simulated successor; actual model/target reload, exact reference/threshold, native solver, independent Q and authorized sandbox adoption. Preserve native deterministic branch, candidate utility and exact role. No new training absent need."
+    },
+    {
+      "nodes": [
+        "M04-L2",
+        "M05-L",
+        "M04-QL",
+        "M06-L",
+        "M03-LA"
+      ],
+      "unit": "A02",
+      "changed": "Use synthetic confirmed Catalog/Workshop states; actual DM2 model proposal, native binding/eligibility/budget validation, actual existing tool invocation, actual returned result consumed by DM2, independent verification, native/base/tuned and required language/retention. Preserve M03-LA optional negative; no artificial pass. Actual target reload and sandbox adoption only after independent Q."
+    },
+    {
+      "nodes": [
+        "ER02",
+        "ER03D",
+        "ER03I",
+        "ER04T",
+        "ER04D",
+        "ER04F",
+        "ER05",
+        "ER06Q",
+        "ER06V"
+      ],
+      "unit": "A03",
+      "changed": "Resolve purpose applicability from synthetic-business residuals for both witnesses. Explicit optional/no-use disposition allowed when evidence supports it. Required teacher benefit, independent reference, provider/service/version/guard/authorization/actual results unchanged. No blanket no-use or paid API requirement."
+    },
+    {
+      "nodes": [
+        "M04-C",
+        "M04-X"
+      ],
+      "unit": "B01",
+      "changed": "Actual typed/serialized/mixed and cross-role sandbox shadow for applicable exact scopes, required route/guard/rollback/failure and zero unauthorized effects, scoped N/A with reason only; prior C/X gate order unchanged."
+    },
+    {
+      "nodes": [],
+      "unit": "B02",
+      "changed": "Actual future task execution after scoped sandbox adoption on fresh synthetic worlds, actual result, feedback, rollback and immutable receipt; distinct from pre-adoption shadow and independent test. No additional original credit."
+    },
+    {
+      "nodes": [
+        "M04-T"
+      ],
+      "unit": "C01",
+      "changed": "Existing actual third-contract independent synthetic reference and executable template; no additional model or GPU requirement. Preserve applicable M04-B2/L2 and post-adoption final method update."
+    },
+    {
+      "nodes": [
+        "M07"
+      ],
+      "unit": "Z01",
+      "changed": "Join all applicable original successor engineering obligations, simulated actual qualification/adoption/consumption/feedback/rollback, teacher-benefit disposition, method, regression, exact Woodpecker CI and independent final acceptance. Mark original real-world requirement DEFERRED_BY_EXPLICIT_REVIEWED_SCOPE_CHANGE, not real-world PASS. Separate Owner release authorization."
+    }
+  ],
+  "accounting": {
+    "units": [
+      {
+        "id": "R00",
+        "name": "资产与剩余义务核定",
+        "depends": [],
+        "owns": [],
+        "exit": "核定R5.8 11/11及全部68原始节点、精确资产/候选/参考/权限、剩余业务见证及阻塞；逐scope形成最小关闭路径及证据清单。不以研究或元数据代产品证据。"
+      },
+      {
+        "id": "A01",
+        "name": "DM0/DM1工程集成",
+        "depends": [
+          "R00"
+        ],
+        "owns": [
+          "M05-B",
+          "M04-QB",
+          "M06-B"
+        ],
+        "exit": "确定性优先；已有合格范围复用，精确部署、独立Q、授权采用及回滚。原Workshop业务见证不可用时HOLD；不强制新模型或无收益训练。"
+      },
+      {
+        "id": "A02",
+        "name": "DM2工程集成",
+        "depends": [
+          "R00"
+        ],
+        "owns": [
+          "M04-L2",
+          "M05-L",
+          "M04-QL",
+          "M06-L",
+          "M03-LA"
+        ],
+        "exit": "复用已有模型和适配器，实际目标重载；原DM2开发及独立真实工具闭环、native/base/tuned对照、资格采用；M03-LA原可选负处置保留，必要语言/保持证据不可省略。"
+      },
+      {
+        "id": "A03",
+        "name": "DM3工程集成",
+        "depends": [
+          "R00"
+        ],
+        "owns": [
+          "ER02",
+          "ER03D",
+          "ER03I",
+          "ER04T",
+          "ER04D",
+          "ER04F",
+          "ER05",
+          "ER06Q",
+          "ER06V"
+        ],
+        "exit": "四用途逐scope核定必要性、参考、guard、权限、精确服务与实际消费；已授权必需用途实际验证；可选不调用只记非资格处置，未知或必需缺证据HOLD。"
+      },
+      {
+        "id": "B01",
+        "name": "多层模型协同",
+        "depends": [
+          "R00"
+        ],
+        "owns": [
+          "M04-C",
+          "M04-X"
+        ],
+        "exit": "按实际scope验证混合适用性、路由及回退；受影响C/X收据在对应角色Q/采用前产生。独立角色不等待其他角色全部结束。"
+      },
+      {
+        "id": "B02",
+        "name": "实际Workflow验证",
+        "depends": [
+          "R00"
+        ],
+        "owns": [],
+        "exit": "在对应角色合法采用后独立采集Catalog/Workshop真实后续任务、实际结果、反馈和rollback；原十项shadow/96条独立测试及DM2工具见证适用性精确交叉核对；模拟不得冒充真实业务。属于M07子交付，不额外标记原始节点完成。"
+      },
+      {
+        "id": "C01",
+        "name": "累计工程整改与方法交付",
+        "depends": [
+          "R00"
+        ],
+        "owns": [
+          "M04-T"
+        ],
+        "exit": "复用可执行方法模板及第三不同契约配置（不改通用编译器，不强制第三GPU训练）；整改必要缺陷；采用后最终方法更新归Z01/M07。每个尝试经验化，历史原始证据复核非全局阻塞，必要资格证据必须核验。"
+      },
+      {
+        "id": "Z01",
+        "name": "版本最终验收与发布准备",
+        "depends": [
+          "A01",
+          "A02",
+          "A03",
+          "B01",
+          "B02",
+          "C01"
+        ],
+        "owns": [
+          "M07"
+        ],
+        "exit": "原M07全部强制见证、资格/采用/消费、反馈/回滚、教师收益对账、第三契约、回归与exact Woodpecker CI、独立最终验收。发布另按原合同取得明确权限；本设计不批准合并或发布。"
+      }
+    ],
+    "unitExitPrecedence": "gateAmendment supersedes only real-source wording of corresponding R5.9 unit exit. All other conditions and original static/conditional edges retained.",
+    "originalMapping": [
+      {
+        "id": "M04-L2",
+        "role": "DM2",
+        "priorStatus": "IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP",
+        "depends": [
+          "M03-L2"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M03-LA",
+        "role": "DM2",
+        "priorStatus": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE",
+        "depends": [
+          "M02-LA",
+          "M03-L2"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "PRESERVE_OPTIONAL_NEGATIVE_TERMINAL_NOT_QUALIFIED"
+      },
+      {
+        "id": "M04-C",
+        "role": "INTEGRATION",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-B2",
+          "M04-L2"
+        ],
+        "ownerUnit": "B01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M04-X",
+        "role": "INTEGRATION",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-B2",
+          "M04-L2"
+        ],
+        "ownerUnit": "B01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M04-T",
+        "role": "INTEGRATION",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-B2",
+          "M04-L2"
+        ],
+        "ownerUnit": "C01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M05-B",
+        "role": "DM1",
+        "priorStatus": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_EXACT_CAL_DEV_BRIDGE_PASS_PRODUCT_Q_PENDING",
+        "depends": [
+          "M04-B2"
+        ],
+        "ownerUnit": "A01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M05-L",
+        "role": "DM2",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-L2"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M04-QB",
+        "role": "DM1",
+        "priorStatus": "IN_PROGRESS_ORIGINAL_SIMULATOR_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED",
+        "depends": [
+          "M05-B"
+        ],
+        "ownerUnit": "A01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M04-QL",
+        "role": "DM2",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M05-L"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M06-B",
+        "role": "DM1",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-QB"
+        ],
+        "ownerUnit": "A01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M06-L",
+        "role": "DM2",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M04-QL"
+        ],
+        "ownerUnit": "A02",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "M07",
+        "role": "INTEGRATION",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "M06-B",
+          "M06-L",
+          "M04-X",
+          "M04-C",
+          "M04-T",
+          "BR05",
+          "LR05",
+          "ER06V",
+          "D1-12"
+        ],
+        "ownerUnit": "Z01",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER02",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER01"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER03D",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER02"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER03I",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER02"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER04T",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER03D",
+          "ER03I"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER04D",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER03D",
+          "ER03I"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER04F",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER03D",
+          "ER03I"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER05",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER04T",
+          "ER04D",
+          "ER04F"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER06Q",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER05"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      },
+      {
+        "id": "ER06V",
+        "role": "DM3",
+        "priorStatus": "PENDING_DEPENDENCIES",
+        "depends": [
+          "ER06Q"
+        ],
+        "ownerUnit": "A03",
+        "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+        "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+      }
+    ],
+    "legacyComplete": 47,
+    "legacyTerminal": 48,
+    "r59Delivered": 1,
+    "r58Delivered": 11,
+    "rule": "No credit on design or reference alone. Original real-world outcome never changed to COMPLETE by simulation. After independent acceptance and activation maintain separate successor engineering and deferred-original disposition per node, no fabricated 68/68; no production qualification."
+  },
+  "experience": {
+    "historicalKnownContexts": 1202,
+    "directStatusContext": 90,
+    "sourceOnly": 1112,
+    "rule": "Every actual attempt incl negative/failed/blocked/recovery recorded with exact identity and evidence. Mandatory qualification evidence verified; other historical raw recovery continues without release barrier. No reruns just to recover old logs.",
+    "newAttempts": [
+      {
+        "id": "R59-SIM-01",
+        "result": "LIVE_HEAD_AND_OWNER_SCOPE_DIRECTION_VERIFIED",
+        "lesson": "Explicit real-source substitution requires affected Product/L2/DAG delta, not silent evidence reclassification."
+      },
+      {
+        "id": "R59-SIM-02",
+        "result": "ORIGINAL_GATE_AND_WITNESS_MAPPING_READ",
+        "job": "job_01M9SJBY2E00MQP3SHBR88Y0ES",
+        "lesson": "Preserve actual execution and independent Q; only data/world source changes."
+      },
+      {
+        "id": "R59-SIM-03",
+        "result": "SOURCE_PINS_AND_ORIGINAL_EXIT_GATES_READ",
+        "job": "job_01M9SJCMJ1006W7QAJ1MMPT1P6",
+        "lesson": "Keep original identity and adoption/release boundaries separate from sandbox successor."
+      }
+    ]
+  },
+  "activation": {
+    "active": false,
+    "dispatchFormalTraining": false,
+    "reviewRequired": "Independent non-implementer exact delta review, affected successor witness and threshold mapping, P0/P1 resolved; Owner confirmation and freeze/activation under ADS 4.18.0. Independent reference author preparation may proceed without opening heldout or formal training.",
+    "qualification": false,
+    "adoption": false,
+    "release": false
+  }
+}

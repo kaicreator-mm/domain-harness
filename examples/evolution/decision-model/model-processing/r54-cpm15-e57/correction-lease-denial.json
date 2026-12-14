@@ -1,0 +1,22 @@
+{
+  "schema": "dh-r54-e57-lease-denial/v1",
+  "status": "PRE_LEASE_DENIED_NO_GPU_ATTEMPT_CONSUMED",
+  "dispatch": {
+    "head": "0e0aea44565431ccbd4f1c077e7163b65cfc5d7f",
+    "blob": "916b13a21ac5fa49364773cbb8fcba8f0ec70ea1",
+    "comment": 7517298714
+  },
+  "job": "job_01M9ATWCH6003A6KCYWKAZYND4",
+  "exit": 1,
+  "log": "Traceback (most recent call last):\n  File \"/home/cc/.cache/domain-harness/v01110/r54-cpm15-e57/run-correction.py\", line 116, in <module>\n    if __name__==\"__main__\":raise SystemExit(main())\n                                             ~~~~^^\n  File \"/home/cc/.cache/domain-harness/v01110/r54-cpm15-e57/run-correction.py\", line 95, in main\n    with rt.lease() as initial:\n         ~~~~~~~~^^\n  File \"/usr/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/home/cc/.cache/domain-harness/v01110/r54-cpm15-e57/m154_runtime.py\", line 72, in lease\n    f=s.enter_context(path.open(\"a\"));fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)\n                                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBlockingIOError: [Errno 11] Resource temporarily unavailable\n",
+  "postcheck": {
+    "job": "job_01M9ATXF9900F0TR59E5MH98HG",
+    "exit": 0,
+    "log": "Tesla V100-SXM2-16GB, 0, 16145, 0\nLOCK_BUSY\nLOCK_AVAILABLE\ntotal 12\ndrwxrwxr-x 2 cc cc 4096 Dec  8 20:43 .\ndrwx------ 5 cc cc 4096 Dec  8 20:43 ..\n-rw-rw-r-- 1 cc cc  270 Dec  8 20:43 reuse.json\n28:struct common_chat_params;\n285:struct common_chat_templates_inputs {\n327:struct common_chat_params {\n393:common_chat_templates_ptr common_chat_templates_init(const struct llama_model * model,\n404:struct common_chat_params common_chat_templates_apply(const struct common_chat_templates *        tmpls,\n405:                                                      const struct common_chat_templates_inputs & inputs);\n"
+  },
+  "gpuAttemptsConsumed": 0,
+  "gpuWallSeconds": 0,
+  "remainingCorrectionGPUAttempts": 1,
+  "remainingCorrectionWallCeiling": 120,
+  "limits": "Shared lease busy despite instantaneous idle GPU. No preemption; attempt-02 only contains reuse.json before lease. Separate readmission and new output directory required if resumed, no automatic retry."
+}

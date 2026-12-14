@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-32",
+      "version": "R5.5",
+      "topic": "ADAPT09 显式上下文绑定的轻量迁移边界",
+      "trigger": "原轻量特征未消费上下文映射，需要冻结模型验证绑定预处理",
+      "observedEvidenceSummary": "新108条作者控制，72条显式映射规范化、36条冲突或未决转交；匹配72条原始/规范化literalRole 0/63、组合0/56、additive38/34、crossKernel38/34。literalRole别名/顺序/双匹配各18/18，错误命题9/18。GPU前瞻216调用尚未执行。",
+      "method": "冻结已有模型与适配器后构造新面板，比较同坐标原始/规范化，单独统计可解析与转交及命题错配；保留负结果和信息消费差异。",
+      "applicability": "两实体、限定显式映射语法、同声明家族的合成作者研究控制",
+      "contraindications": "文本映射不是可信DM0事实；路由正确不等于语义正确；特征规范化可能损害词汇模型；作者样本非独立，后续GPU对照不称严格盲测。",
+      "action": "固定六个完整模型头和同一面板完成GPU对照，验证命题边界；另立独立校准和前瞻资格，禁止已评分样本回流训练。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3d37de0c1450149f0215e86e1d7e9c08990de8d3",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-transfer-light-disposition.json",
+          "sha256": "811dda2319fbc79f4937ef81a842c971707201479426181476bf916b81d688c1"
+        },
+        {
+          "sourceHead": "3d37de0c1450149f0215e86e1d7e9c08990de8d3",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-transfer-light-result.json",
+          "sha256": "01ce79b29d65f28555f64acdca465a54913b761926fd72b4b47a54010458a57a"
+        },
+        {
+          "sourceHead": "3d37de0c1450149f0215e86e1d7e9c08990de8d3",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-transfer-protocol.json",
+          "sha256": "e9180a06c59412549f29f1a060e9f708dbd55b30a7b724df638860a7d3761dca"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "mapping grammar, feature contract, model, domain or evaluation distribution changed"
+      ]
+    }
+  ]
+}

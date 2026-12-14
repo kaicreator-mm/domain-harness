@@ -1,0 +1,90 @@
+{
+  "schema": "dh-r57-packed-calibration-result/v1",
+  "status": "SCOPED_NUMERICAL_WEIGHT_CALIBRATION_PASS",
+  "sourceHead": "4a07d1d89f889a91f4f5179136e5c57d325f993b",
+  "jobId": "job_01M9P2JXDQ00KWYCJZVX4XGYAC",
+  "rawSHA256": "92dbddf2fccfd3ec798c518ce21aebcfafb9d2704fe045aaef59ba7977a02233",
+  "matrices": 12,
+  "weightElements": 89653248,
+  "outputElementsPerArm": 4030464,
+  "aggregate": {
+    "q4_maxabs": {
+      "weightRelativeRMSE": 0.11300694824322413,
+      "weightSSEDecreasePercent": 0.0,
+      "outputs": {
+        "isotropic": {
+          "relativeRMSE": 0.11320812985153685,
+          "sseDecreasePercent": 0.0,
+          "improvedMatrices": 0
+        },
+        "heteroskedastic": {
+          "relativeRMSE": 0.11282498928845516,
+          "sseDecreasePercent": 0.0,
+          "improvedMatrices": 0
+        }
+      }
+    },
+    "q4_scale_only": {
+      "weightRelativeRMSE": 0.11138899541771842,
+      "weightSSEDecreasePercent": 2.8429587801675593,
+      "outputs": {
+        "isotropic": {
+          "relativeRMSE": 0.11155625774639842,
+          "sseDecreasePercent": 2.897001289407408,
+          "improvedMatrices": 12
+        },
+        "heteroskedastic": {
+          "relativeRMSE": 0.11123375604593577,
+          "sseDecreasePercent": 2.8008196253549777,
+          "improvedMatrices": 12
+        }
+      }
+    },
+    "q4_alternating4": {
+      "weightRelativeRMSE": 0.10802432835899442,
+      "weightSSEDecreasePercent": 8.623850020350698,
+      "outputs": {
+        "isotropic": {
+          "relativeRMSE": 0.10811925970647157,
+          "sseDecreasePercent": 8.788227653157222,
+          "improvedMatrices": 12
+        },
+        "heteroskedastic": {
+          "relativeRMSE": 0.10781400322559835,
+          "sseDecreasePercent": 8.68550068078251,
+          "improvedMatrices": 12
+        }
+      }
+    },
+    "q8_reference": {
+      "weightRelativeRMSE": 0.0062539419725688135,
+      "weightSSEDecreasePercent": 99.69373497721314,
+      "outputs": {
+        "isotropic": {
+          "relativeRMSE": 0.006257773143890928,
+          "sseDecreasePercent": 99.69444851553621,
+          "improvedMatrices": 12
+        },
+        "heteroskedastic": {
+          "relativeRMSE": 0.006230723922483318,
+          "sseDecreasePercent": 99.69502347257257,
+          "improvedMatrices": 12
+        }
+      }
+    }
+  },
+  "selectedArtifact": {
+    "sha256": "a7bd40edc8eea1436db24c38a6e6d6dba6ac4a49722a24a2bfc9f4480819a3bb",
+    "bytes": 47630768,
+    "tensorCount": 24,
+    "reloadExact": true
+  },
+  "artifactDirectory": "r57-packed-calibration01",
+  "peakAllocatedMiB": 288.0625,
+  "gpuMemoryUsedAfterMiB": 0,
+  "reportedCalibrationAndExportSeconds": 0.6115666489931755,
+  "limitations": "Selected 12 matrices from layers 0/9/17; four rounds analytic weight-domain least squares and requantization, no gradient or domain data. Two 64-row synthetic activation probes per matrix; seeds reused by layer/shape, not independent statistical samples. Aggregate signal-weighted relative RMSE, no full-model quality, inference or model fine-tune. Timed section excludes hash verification, environment startup; no whole model export or automatic adoption.",
+  "newModelCalls": 0,
+  "newModelFitUpdates": 0,
+  "qualification": false
+}

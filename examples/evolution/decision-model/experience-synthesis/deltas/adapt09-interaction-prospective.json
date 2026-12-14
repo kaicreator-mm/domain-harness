@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-25",
+      "version": "R5.5",
+      "topic": "ADAPT09 轻量交互模型前瞻负结果与上下文信息边界",
+      "trigger": "显式编号合成训练池高分需要验证别名、指代、同编号不同命题及未决关系",
+      "observedEvidenceSummary": "四个固定核模型在108训练条目拟合后冻结；120新前瞻控制，additive/crossKernel各50，literalRole/crossAndRole各36。所有模型别名及指代配对同时正确0/12；组合歧义24/24、别名/指代/双别名0/24，错误命题12/24。原配方只消费span/claim，不读取question内的别名映射。",
+      "method": "先冻结模型与特征输入合同，再构建新机制测试，报告负结果、配对及分机制边界；将特征信息缺失与模型表达不足区分，比较架构时保持可消费信息一致。",
+      "applicability": "当前三种已知声明家族、新作者控制及固定核岭轻量模型",
+      "contraindications": "不等于独立业务资格或所有轻量模型能力上限；不能据此宣称LLM优越，未实现读取上下文映射的候选；不得用已评分新面板调参。",
+      "action": "在新训练控制上单独研究可消费上下文的绑定/交互，测试别名和指代、命题区分；冻结新前瞻集，同信息对照完整DM2。保留原GPU协议和可信DM0边界。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "87bfe7fdf87eb3c0978aa864e8d242d9c1859f15",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-prospective-receipt.json",
+          "sha256": "beb6448155b95b0469b4f830e56c2992af194a3847e5596e49738c1c470acd96"
+        },
+        {
+          "sourceHead": "87bfe7fdf87eb3c0978aa864e8d242d9c1859f15",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-prospective-result.json",
+          "sha256": "31e78c3e362418fd891a797de8b762d6c2378d3b72e20ffcdcc43dad1c0ae2a7"
+        },
+        {
+          "sourceHead": "87bfe7fdf87eb3c0978aa864e8d242d9c1859f15",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-prospective-protocol.json",
+          "sha256": "a6997b32263013cd08b3b99aa749a8d8190ad602259ab2afa64aef4822e97bb8"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "context visibility, feature contract, model recipe, claim scope or evaluation mechanism changed"
+      ]
+    }
+  ]
+}

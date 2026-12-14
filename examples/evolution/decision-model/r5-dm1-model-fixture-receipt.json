@@ -1,0 +1,241 @@
+{
+  "schema": "dh-r5-br03i-model-technical-receipt/v1",
+  "status": "ACTUAL_TECHNICAL_FIXTURE_PASS_NOT_FORMAL_TRAIN",
+  "execution": "exact JS function bodies evaluated in isolated computation environment, not Node CLI",
+  "fixture": "32 self-authored non-domain technical rows per scope; no sealed training/validation/heldout used",
+  "checks": {
+    "device-risk/cost-linear/finite": true,
+    "device-risk/cost-linear/legal": true,
+    "device-risk/cost-linear/reload": true,
+    "device-risk/cost-linear/permutation": true,
+    "device-risk/cost-boost/finite": true,
+    "device-risk/cost-boost/legal": true,
+    "device-risk/cost-boost/reload": true,
+    "device-risk/cost-boost/permutation": true,
+    "device-risk/cost-mlp/finite": true,
+    "device-risk/cost-mlp/legal": true,
+    "device-risk/cost-mlp/reload": true,
+    "device-risk/cost-mlp/permutation": true,
+    "device-risk/logistic-risk/finite": true,
+    "device-risk/logistic-risk/legal": true,
+    "device-risk/logistic-risk/reload": true,
+    "device-risk/logistic-risk/permutation": true,
+    "device-risk/forcedNative": true,
+    "inventory-quantity/cost-linear/finite": true,
+    "inventory-quantity/cost-linear/legal": true,
+    "inventory-quantity/cost-linear/reload": true,
+    "inventory-quantity/cost-linear/permutation": true,
+    "inventory-quantity/cost-boost/finite": true,
+    "inventory-quantity/cost-boost/legal": true,
+    "inventory-quantity/cost-boost/reload": true,
+    "inventory-quantity/cost-boost/permutation": true,
+    "inventory-quantity/cost-mlp/finite": true,
+    "inventory-quantity/cost-mlp/legal": true,
+    "inventory-quantity/cost-mlp/reload": true,
+    "inventory-quantity/cost-mlp/permutation": true,
+    "inventory-quantity/demand-linear-native-optimizer/finite": true,
+    "inventory-quantity/demand-linear-native-optimizer/legal": true,
+    "inventory-quantity/demand-linear-native-optimizer/reload": true,
+    "inventory-quantity/demand-linear-native-optimizer/permutation": true,
+    "inventory-quantity/demand-boost-native-optimizer/finite": true,
+    "inventory-quantity/demand-boost-native-optimizer/legal": true,
+    "inventory-quantity/demand-boost-native-optimizer/reload": true,
+    "inventory-quantity/demand-boost-native-optimizer/permutation": true,
+    "inventory-quantity/forcedNative": true,
+    "relation-candidate/cost-linear/finite": true,
+    "relation-candidate/cost-linear/legal": true,
+    "relation-candidate/cost-linear/reload": true,
+    "relation-candidate/cost-linear/permutation": true,
+    "relation-candidate/cost-boost/finite": true,
+    "relation-candidate/cost-boost/legal": true,
+    "relation-candidate/cost-boost/reload": true,
+    "relation-candidate/cost-boost/permutation": true,
+    "relation-candidate/cost-mlp/finite": true,
+    "relation-candidate/cost-mlp/legal": true,
+    "relation-candidate/cost-mlp/reload": true,
+    "relation-candidate/cost-mlp/permutation": true,
+    "relation-candidate/cost-mlp-pooled/finite": true,
+    "relation-candidate/cost-mlp-pooled/legal": true,
+    "relation-candidate/cost-mlp-pooled/reload": true,
+    "relation-candidate/cost-mlp-pooled/permutation": true,
+    "relation-candidate/forcedNative": true,
+    "evidence-choice/cost-linear/finite": true,
+    "evidence-choice/cost-linear/legal": true,
+    "evidence-choice/cost-linear/reload": true,
+    "evidence-choice/cost-linear/permutation": true,
+    "evidence-choice/cost-boost/finite": true,
+    "evidence-choice/cost-boost/legal": true,
+    "evidence-choice/cost-boost/reload": true,
+    "evidence-choice/cost-boost/permutation": true,
+    "evidence-choice/cost-mlp/finite": true,
+    "evidence-choice/cost-mlp/legal": true,
+    "evidence-choice/cost-mlp/reload": true,
+    "evidence-choice/cost-mlp/permutation": true,
+    "evidence-choice/forcedNative": true,
+    "noOpaqueFeature": true,
+    "changedObservationFeature": true
+  },
+  "results": [
+    {
+      "kind": "device-risk",
+      "route": "cost-linear",
+      "fixtureRows": 32,
+      "trainActions": 96,
+      "artifactJsonBytes": 677,
+      "inference32ElapsedMs": 2,
+      "fixtureOptimalCount": 22
+    },
+    {
+      "kind": "device-risk",
+      "route": "cost-boost",
+      "fixtureRows": 32,
+      "trainActions": 96,
+      "artifactJsonBytes": 6401,
+      "inference32ElapsedMs": 1,
+      "fixtureOptimalCount": 32
+    },
+    {
+      "kind": "device-risk",
+      "route": "cost-mlp",
+      "fixtureRows": 32,
+      "trainActions": 96,
+      "artifactJsonBytes": 7385,
+      "inference32ElapsedMs": 6,
+      "fixtureOptimalCount": 25
+    },
+    {
+      "kind": "device-risk",
+      "route": "logistic-risk",
+      "fixtureRows": 32,
+      "trainActions": null,
+      "artifactJsonBytes": 252,
+      "inference32ElapsedMs": 0,
+      "fixtureOptimalCount": 21
+    },
+    {
+      "kind": "device-risk",
+      "totalFixtureFitElapsedMs": 465
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "cost-linear",
+      "fixtureRows": 32,
+      "trainActions": 192,
+      "artifactJsonBytes": 647,
+      "inference32ElapsedMs": 2,
+      "fixtureOptimalCount": 22
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "cost-boost",
+      "fixtureRows": 32,
+      "trainActions": 192,
+      "artifactJsonBytes": 10217,
+      "inference32ElapsedMs": 3,
+      "fixtureOptimalCount": 25
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "cost-mlp",
+      "fixtureRows": 32,
+      "trainActions": 192,
+      "artifactJsonBytes": 6160,
+      "inference32ElapsedMs": 9,
+      "fixtureOptimalCount": 18
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "demand-linear-native-optimizer",
+      "fixtureRows": 32,
+      "trainActions": null,
+      "artifactJsonBytes": 1002,
+      "inference32ElapsedMs": 2,
+      "fixtureOptimalCount": 32
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "demand-boost-native-optimizer",
+      "fixtureRows": 32,
+      "trainActions": null,
+      "artifactJsonBytes": 7071,
+      "inference32ElapsedMs": 2,
+      "fixtureOptimalCount": 32
+    },
+    {
+      "kind": "inventory-quantity",
+      "totalFixtureFitElapsedMs": 821
+    },
+    {
+      "kind": "relation-candidate",
+      "route": "cost-linear",
+      "fixtureRows": 32,
+      "trainActions": 139,
+      "artifactJsonBytes": 378,
+      "inference32ElapsedMs": 2,
+      "fixtureOptimalCount": 32
+    },
+    {
+      "kind": "relation-candidate",
+      "route": "cost-boost",
+      "fixtureRows": 32,
+      "trainActions": 139,
+      "artifactJsonBytes": 9762,
+      "inference32ElapsedMs": 4,
+      "fixtureOptimalCount": 32
+    },
+    {
+      "kind": "relation-candidate",
+      "route": "cost-mlp",
+      "fixtureRows": 32,
+      "trainActions": 139,
+      "artifactJsonBytes": 2944,
+      "inference32ElapsedMs": 6,
+      "fixtureOptimalCount": 32
+    },
+    {
+      "kind": "relation-candidate",
+      "route": "cost-mlp-pooled",
+      "fixtureRows": 32,
+      "trainActions": 139,
+      "artifactJsonBytes": 4692,
+      "inference32ElapsedMs": 8,
+      "fixtureOptimalCount": 32
+    },
+    {
+      "kind": "relation-candidate",
+      "totalFixtureFitElapsedMs": 594
+    },
+    {
+      "kind": "evidence-choice",
+      "route": "cost-linear",
+      "fixtureRows": 32,
+      "trainActions": 128,
+      "artifactJsonBytes": 1250,
+      "inference32ElapsedMs": 3,
+      "fixtureOptimalCount": 12
+    },
+    {
+      "kind": "evidence-choice",
+      "route": "cost-boost",
+      "fixtureRows": 32,
+      "trainActions": 128,
+      "artifactJsonBytes": 6417,
+      "inference32ElapsedMs": 3,
+      "fixtureOptimalCount": 26
+    },
+    {
+      "kind": "evidence-choice",
+      "route": "cost-mlp",
+      "fixtureRows": 32,
+      "trainActions": 128,
+      "artifactJsonBytes": 16811,
+      "inference32ElapsedMs": 15,
+      "fixtureOptimalCount": 32
+    },
+    {
+      "kind": "evidence-choice",
+      "totalFixtureFitElapsedMs": 1281
+    }
+  ],
+  "limits": "Fit/reload/finite/legal/permutation smoke only; fixture fit counts are not model accuracy or business evidence. Artifact JSON byte count and local wall time are not comparative runtime benchmark. Actual target Node CPU RSS, authoritative workflow replay and resource comparison remain pending. Optional CatBoost and GNN deferred until proven gap; pooled fixed summary is not learned graph network."
+}

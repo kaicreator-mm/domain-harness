@@ -1,0 +1,45 @@
+{
+  "schema": "dh-targeted-proposal-intake/v1",
+  "status": "AUTHOR_INPUTS_VALIDATED_UNLABELED",
+  "proposalSha256": "9bcc264678c38613a6781deef9208e411d0cecdb55d40dac33a7029364e901bb",
+  "rows": 24,
+  "families": 8,
+  "sourceGroups": 8,
+  "supervisedLabels": 0,
+  "counts": {
+    "catalog.preview-intent": {
+      "rows": 12,
+      "byLanguage": {
+        "en": 6,
+        "zh": 6
+      },
+      "byFocus": {
+        "explicit-option-reference": 3,
+        "correction-overrides-prior": 3,
+        "grounded-conditional-intent": 3,
+        "withdrawn-or-replaced-offer": 3
+      }
+    },
+    "workshop.schedule-goal": {
+      "rows": 12,
+      "byLanguage": {
+        "zh": 6,
+        "en": 6
+      },
+      "byFocus": {
+        "explicit-option-reference": 3,
+        "correction-overrides-prior": 3,
+        "grounded-conditional-intent": 3,
+        "withdrawn-or-replaced-offer": 3
+      }
+    }
+  },
+  "checkedPriorPartitions": [
+    "train",
+    "calibration",
+    "validation"
+  ],
+  "independentTestOverlap": "PENDING_INDEPENDENT_REVIEW",
+  "semanticNearDuplicateReview": "PENDING_INDEPENDENT_REVIEW",
+  "adjudication": "PENDING_INDEPENDENT_REVIEW"
+}

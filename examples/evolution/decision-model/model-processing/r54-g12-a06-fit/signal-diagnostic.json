@@ -1,0 +1,27 @@
+{
+  "status": "EXISTING_CAPTURE_SIGNAL_DIAGNOSTIC_ONLY",
+  "splits": {
+    "T": {
+      "positions": 12,
+      "top1": 12,
+      "marginMin": 10.903160095214844,
+      "marginMedian": 12.963950157165527,
+      "marginMax": 15.32678508758545,
+      "targetProbMin": 0.9999708937589991,
+      "CE64": 1.892021046856788e-05
+    },
+    "C": {
+      "positions": 6,
+      "top1": 6,
+      "marginMin": 10.13107681274414,
+      "marginMedian": 12.643552303314209,
+      "marginMax": 15.070618629455566,
+      "targetProbMin": 0.9999350928250881,
+      "CE64": 2.874434963585336e-05
+    }
+  },
+  "fitReceiptSHA256": "75af8ab9d97d56141bc40db77a6fa5aac4fc0639bff17abbd918951dc74d9439",
+  "newFitUpdates": 0,
+  "newGPUAttempts": 0,
+  "heldout": "NOT_READ"
+}

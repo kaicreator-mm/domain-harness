@@ -1,0 +1,33 @@
+{
+  "schema": "dh-r55-d01-preregistration-receipt/v1",
+  "status": "PASS_SCOPED_PLAN_FREEZE_DATA_NOT_GENERATED",
+  "head": "213c34cf8008c46e3a7e43bd2a661a5563189946",
+  "claim": 7523706524,
+  "checks": {
+    "families": true,
+    "idsUnique": true,
+    "counts": true,
+    "pilot": true,
+    "lineageIsolation": true,
+    "nested": true,
+    "pilotContains64": true,
+    "fullLanguageBalance": true,
+    "pilotCoverage": true,
+    "independent": true
+  },
+  "actual": {
+    "plannedDevelopmentFamilies": 2250,
+    "plannedDevelopmentCases": 4500,
+    "pilotFamilies": 225,
+    "pilotCases": 450,
+    "devTierCases": [
+      64,
+      256,
+      1000
+    ],
+    "scopeFields": 14,
+    "sourcePins": 10,
+    "method": "Executed ECMAScript construction and invariant checks of family-ID plan; no actual corpus, semantic review, native or model execution."
+  },
+  "limitations": "Only slot registry and strata/lineage intent, actual semantic lineage/novel family signatures and reference generation remain to be implemented and audited. Existing host supports fixed two-book low/high worlds only, not general procurement or live data. No new SDK/model/GPU/heldout."
+}

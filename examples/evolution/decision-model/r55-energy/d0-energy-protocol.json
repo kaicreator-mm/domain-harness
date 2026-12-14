@@ -1,0 +1,17 @@
+{
+  "schema": "dh-r55-energy-d0-technical/v1",
+  "sourceHead": "cc9f72781aec6fc48b8e44f8c31a34de4ba45473",
+  "pins": {
+    "./d0-energy.mjs": "c9c7e852dff8ba86b5b291f2564db5294d272a744812838f88c9ebbaadbdb8f3",
+    "./d0-energy.test.mjs": "8c6baa6b324bec941678d2775200307e1f4c47aaefc4b96220568c7cc561c488",
+    "./pilot-03-inputs.json": "e65e817e50b183a830dc158faedd5ebcc4d6db7591b5505ed5d56d6d9d4e7d88",
+    "./pilot-03-native-check.json": "6227d23fdcb7f2b5e6323a1f75147974a8e9583eb847f1f41e59a636624009a2",
+    "./pilot-03-host-worlds.json": "99b4c8a317c1b59c396d608b9d23dc10e383c23676c07f88f1d2c9112ffa003e",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa",
+    "../r55-wave3/wave3-native.mjs": "41bb1f36434b87aeba75762ce83799db1f3594efa023673bb392218187b290d5"
+  },
+  "scope": "TRAIN_CANDIDATE_ENERGY_REPORT_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "dh-r53-m170-factorized-relations/v1",
+  "status": "FROZEN_MATCHED_DEV",
+  "sourceHead": "12cc58f51fefa6cbfa3b72c402c54898c7ca8017",
+  "families": 4,
+  "rows": 8,
+  "method": "New paired synthetic family dev, two target A/two B, two missing/two satisfied independent conditions, source order varies, role distractor. Actual same native receipts and identical source information for direct D and factorized F; base Q4 no adapter, one call each, same 256 tokens seed154 temperature0. D free implication/next+2 source IDs; F chooses target, rule/observation source, condition state, owner and free action. Native F renderer supplies deterministic ledger/rejection steps (system gain, not model skill). No answer labels in prompts. Same strict semantic rubric: correct target, evidence pair, status, independent authorization, accountable action, high rejection remediation; separate model relation accuracy from host rendering gain. No old dev fit; no general retention claim yet.",
+  "budget": {
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxNativeCalls": 16,
+    "maxModelCalls": 16,
+    "maxOutputTokens": 256,
+    "trainingUpdates": 0,
+    "downloadBytes": 0
+  },
+  "next": "M171 freeze fresh family-disjoint train/cal/dev + retention, compare direct vs factorized supervision and actual adaptation; no M170 training."
+}

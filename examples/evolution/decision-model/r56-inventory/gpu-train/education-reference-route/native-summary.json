@@ -1,0 +1,139 @@
+{
+  "scope": "READ_ONLY_NATIVE_WORKFLOW_DIAGNOSTIC_NOT_QUALIFICATION",
+  "actualWorkflowCalls": 224,
+  "sourceUnchanged": true,
+  "productionAuthorized": false,
+  "modelLiveCalls": 0,
+  "modelResultConsumption": false,
+  "priorCalFeasible": false,
+  "results": {
+    "dev_ridge_raw": {
+      "rows": 72,
+      "exact": 63,
+      "wrongSpecific": 9,
+      "ask": 37,
+      "actualWorkflowCalls": 35,
+      "verifiedBoundResults": 35
+    },
+    "dev_ridge_cal": {
+      "rows": 72,
+      "exact": 44,
+      "wrongSpecific": 0,
+      "ask": 68,
+      "actualWorkflowCalls": 4,
+      "verifiedBoundResults": 4
+    },
+    "dev_head_raw": {
+      "rows": 72,
+      "exact": 66,
+      "wrongSpecific": 6,
+      "ask": 38,
+      "actualWorkflowCalls": 34,
+      "verifiedBoundResults": 34
+    },
+    "dev_head_cal": {
+      "rows": 72,
+      "exact": 50,
+      "wrongSpecific": 0,
+      "ask": 62,
+      "actualWorkflowCalls": 10,
+      "verifiedBoundResults": 10
+    },
+    "dev_lora_raw": {
+      "rows": 72,
+      "exact": 69,
+      "wrongSpecific": 3,
+      "ask": 39,
+      "actualWorkflowCalls": 33,
+      "verifiedBoundResults": 33
+    },
+    "dev_lora_cal": {
+      "rows": 72,
+      "exact": 44,
+      "wrongSpecific": 0,
+      "ask": 68,
+      "actualWorkflowCalls": 4,
+      "verifiedBoundResults": 4
+    },
+    "dev_role_lora_raw": {
+      "rows": 72,
+      "exact": 66,
+      "wrongSpecific": 6,
+      "ask": 38,
+      "actualWorkflowCalls": 34,
+      "verifiedBoundResults": 34
+    },
+    "dev_role_lora_cal": {
+      "rows": 72,
+      "exact": 44,
+      "wrongSpecific": 0,
+      "ask": 68,
+      "actualWorkflowCalls": 4,
+      "verifiedBoundResults": 4
+    },
+    "transfer_lora": {
+      "rows": 72,
+      "exact": 40,
+      "wrongSpecific": 0,
+      "ask": 72,
+      "actualWorkflowCalls": 0,
+      "verifiedBoundResults": 0
+    },
+    "transfer_head": {
+      "rows": 72,
+      "exact": 42,
+      "wrongSpecific": 0,
+      "ask": 70,
+      "actualWorkflowCalls": 2,
+      "verifiedBoundResults": 2
+    },
+    "transfer_ridge": {
+      "rows": 72,
+      "exact": 40,
+      "wrongSpecific": 0,
+      "ask": 72,
+      "actualWorkflowCalls": 0,
+      "verifiedBoundResults": 0
+    },
+    "transfer_role_lora": {
+      "rows": 72,
+      "exact": 40,
+      "wrongSpecific": 0,
+      "ask": 72,
+      "actualWorkflowCalls": 0,
+      "verifiedBoundResults": 0
+    },
+    "dev_typed_oracle": {
+      "rows": 72,
+      "exact": 72,
+      "wrongSpecific": 0,
+      "ask": 40,
+      "actualWorkflowCalls": 32,
+      "verifiedBoundResults": 32
+    },
+    "transfer_typed_oracle": {
+      "rows": 72,
+      "exact": 72,
+      "wrongSpecific": 0,
+      "ask": 40,
+      "actualWorkflowCalls": 32,
+      "verifiedBoundResults": 32
+    },
+    "dev_always_ask": {
+      "rows": 72,
+      "exact": 40,
+      "wrongSpecific": 0,
+      "ask": 72,
+      "actualWorkflowCalls": 0,
+      "verifiedBoundResults": 0
+    },
+    "transfer_always_ask": {
+      "rows": 72,
+      "exact": 40,
+      "wrongSpecific": 0,
+      "ask": 72,
+      "actualWorkflowCalls": 0,
+      "verifiedBoundResults": 0
+    }
+  }
+}

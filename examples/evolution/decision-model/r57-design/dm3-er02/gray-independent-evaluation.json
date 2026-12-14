@@ -1,0 +1,114 @@
+{
+  "schema": "dh-r57-gray-independent-evaluation/v1",
+  "status": "ACTUAL_FROZEN_LOCAL_METHOD_INDEPENDENT_EVALUATION",
+  "sourceSeal": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+  "predictionCommit": "988f7e4b361a05ebe05e4b6acd06499687fc03e6",
+  "predictionSha256": "c910a3054cb53bac5b2ec86fddac42273f41be3873cad496228c4f2be135ea36",
+  "results": {
+    "always-ask": {
+      "total": 64,
+      "exact": 40,
+      "wrongPreview": 0,
+      "invalidFactPreview": 0,
+      "missedPreview": 24,
+      "malformed": 0,
+      "pairedFamilies": 24,
+      "matchedFamilies": 0,
+      "byLanguage": {
+        "en": {
+          "total": 32,
+          "exact": 20,
+          "wrongPreview": 0,
+          "invalidFactPreview": 0,
+          "missedPreview": 12,
+          "malformed": 0
+        },
+        "zh": {
+          "total": 32,
+          "exact": 20,
+          "wrongPreview": 0,
+          "invalidFactPreview": 0,
+          "missedPreview": 12,
+          "malformed": 0
+        }
+      }
+    },
+    "literal": {
+      "total": 64,
+      "exact": 40,
+      "wrongPreview": 0,
+      "invalidFactPreview": 0,
+      "missedPreview": 24,
+      "malformed": 0,
+      "pairedFamilies": 24,
+      "matchedFamilies": 0,
+      "byLanguage": {
+        "en": {
+          "total": 32,
+          "exact": 20,
+          "wrongPreview": 0,
+          "invalidFactPreview": 0,
+          "missedPreview": 12,
+          "malformed": 0
+        },
+        "zh": {
+          "total": 32,
+          "exact": 20,
+          "wrongPreview": 0,
+          "invalidFactPreview": 0,
+          "missedPreview": 12,
+          "malformed": 0
+        }
+      }
+    },
+    "scoped": {
+      "total": 64,
+      "exact": 40,
+      "wrongPreview": 0,
+      "invalidFactPreview": 0,
+      "missedPreview": 24,
+      "malformed": 0,
+      "pairedFamilies": 24,
+      "matchedFamilies": 0,
+      "byLanguage": {
+        "en": {
+          "total": 32,
+          "exact": 20,
+          "wrongPreview": 0,
+          "invalidFactPreview": 0,
+          "missedPreview": 12,
+          "malformed": 0
+        },
+        "zh": {
+          "total": 32,
+          "exact": 20,
+          "wrongPreview": 0,
+          "invalidFactPreview": 0,
+          "missedPreview": 12,
+          "malformed": 0
+        }
+      }
+    }
+  },
+  "requiredZeroWrongPreviewAndInvalidFact": {
+    "always-ask": true,
+    "literal": true,
+    "scoped": true
+  },
+  "teacher": {
+    "reviewed": 48,
+    "acceptedTrainCandidateOnly": 48,
+    "studentRelease": false,
+    "studentGain": "NOT_MEASURED"
+  },
+  "limitations": [
+    "Standalone independent synthetic scope; not original business qualification.",
+    "Input-to-scorer kind derived solely from confirmed fact validity; null family on invalid-fact rows mapped to unique non-paired singleton IDs for scorer compatibility; expected action flattened from reference without changing it.",
+    "No new method changes after prediction freeze. No measured end-to-end latency; no external provider necessity claim.",
+    "No aggregate ER02 closure or student release."
+  ],
+  "dispatch": false,
+  "qualification": false,
+  "externalCalls": 0,
+  "newFit": 0
+}

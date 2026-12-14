@@ -1,0 +1,15 @@
+{
+  "status": "PREFIX_CPU_TECH_PASS",
+  "rows": 8,
+  "scope": "HISTORICAL_TRAIN_FIRST_GROUP_SAME_CPU_BACKEND",
+  "block29PredictionMatch": 8,
+  "block29MinCosine": 0.9999999999999998,
+  "block29RelativeRMS": 0.0,
+  "block29ByteExact": true,
+  "full42WallSeconds": 31.82,
+  "prefix30WallSeconds": 24.39,
+  "wallReduction": 0.23350094280326839,
+  "full42MaxRSSKiB": 2071908,
+  "prefix30MaxRSSKiB": 1721024,
+  "limits": "Single bounded CPU measurement per variant, not benchmark; still executes original vocabulary projection. No early-exit GPU or fresh evaluation, no qualification. Prefix final logits not evaluated."
+}

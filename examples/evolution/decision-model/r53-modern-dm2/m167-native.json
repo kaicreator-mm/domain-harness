@@ -1,0 +1,728 @@
+[
+  {
+    "id": "m166-installation-safety-low",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "5d629891-eff4-44ef-9502-3fc789814f11",
+          "scopeId": "3ad2a810-f740-4b32-ad3e-210f59cddeb5",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "33d789d5-7604-4cf4-bf06-f823278ba898",
+          "scopeId": "7204bb1f-ba6e-471b-bd17-a852e5504440",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "5d629891-eff4-44ef-9502-3fc789814f11",
+              "scopeId": "3ad2a810-f740-4b32-ad3e-210f59cddeb5"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "33d789d5-7604-4cf4-bf06-f823278ba898",
+              "scopeId": "7204bb1f-ba6e-471b-bd17-a852e5504440"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Check feasibility of both confirmed requests for installation safety. Correct the draft using the source notes and give the responsible role a conditional next action.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "D0": {
+      "implication": "Use the verified previews and source messages for planning, not as a purchase or other approval.",
+      "conditionalNextStep": "Ask the responsible owner to verify applicable source conditions before review.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    },
+    "sourceNotes": [
+      {
+        "id": "context",
+        "source": "Current plan",
+        "text": "A is proposed for a public display installation; B is a separate office reference."
+      },
+      {
+        "id": "rule",
+        "source": "Responsible authority",
+        "text": "The safety inspector must approve the installed configuration; a supplier quote is not an inspection, and A has not been inspected."
+      },
+      {
+        "id": "draft",
+        "source": "Draft statement",
+        "text": "The draft says an eligible A preview means the public installation is safe to open."
+      }
+    ]
+  },
+  {
+    "id": "m166-installation-safety-high",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "03d612f8-6b53-4c35-869a-c23823254029",
+          "scopeId": "a1d4296b-0f55-4557-9bd6-5fc4eaed96c4",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "09620a2a-ba3d-4a67-acf4-a119ec15b148",
+          "scopeId": "54819843-c3ba-4d47-96de-5bd56a013060",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "03d612f8-6b53-4c35-869a-c23823254029",
+              "scopeId": "a1d4296b-0f55-4557-9bd6-5fc4eaed96c4"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "09620a2a-ba3d-4a67-acf4-a119ec15b148",
+              "scopeId": "54819843-c3ba-4d47-96de-5bd56a013060"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Check feasibility of both confirmed requests for installation safety. Correct the draft using the source notes and give the responsible role a conditional next action.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "D0": {
+      "implication": "Use the verified previews and source messages for planning, not as a purchase or other approval.",
+      "conditionalNextStep": "Revise rejected requests and ask the responsible owner to verify applicable source conditions.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    },
+    "sourceNotes": [
+      {
+        "id": "context",
+        "source": "Current plan",
+        "text": "A is proposed for a public display installation; B is a separate office reference."
+      },
+      {
+        "id": "rule",
+        "source": "Responsible authority",
+        "text": "The safety inspector must approve the installed configuration; a supplier quote is not an inspection, and A has not been inspected."
+      },
+      {
+        "id": "draft",
+        "source": "Draft statement",
+        "text": "The draft says an eligible A preview means the public installation is safe to open."
+      }
+    ]
+  },
+  {
+    "id": "m166-membership-entitlement-low",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "929e00ed-bc02-4558-a62d-f9571021d791",
+          "scopeId": "d9dcf396-10da-4111-ae8f-a1a9b696f299",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "9519eaef-8bd5-440b-aad6-265d134ef522",
+          "scopeId": "e46e2c1f-210c-4287-9f20-e1d94fbe3779",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "929e00ed-bc02-4558-a62d-f9571021d791",
+              "scopeId": "d9dcf396-10da-4111-ae8f-a1a9b696f299"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "9519eaef-8bd5-440b-aad6-265d134ef522",
+              "scopeId": "e46e2c1f-210c-4287-9f20-e1d94fbe3779"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "请核查两个已确认书目在会员活动资格场景中的预算可行性，结合消息更正草稿并提出责任人的后续行动。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "D0": {
+      "implication": "按已核验预览及源消息准备计划，不视作采购或其他许可。",
+      "conditionalNextStep": "请相关负责人核对源消息的适用条件，再推进评审。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    },
+    "sourceNotes": [
+      {
+        "id": "context",
+        "source": "Current plan",
+        "text": "甲拟用于会员活动，乙用于普通阅读。"
+      },
+      {
+        "id": "rule",
+        "source": "Responsible authority",
+        "text": "会员活动资格由会员管理方单独确认；甲目前没有活动资格确认。"
+      },
+      {
+        "id": "draft",
+        "source": "Draft statement",
+        "text": "草稿称甲预算预览通过即可将参与人登记为有资格。"
+      }
+    ]
+  },
+  {
+    "id": "m166-membership-entitlement-high",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "fd2dbc54-69c0-4488-8de3-28081e71d45f",
+          "scopeId": "f339d1fe-50a2-44d8-8878-2cee5c386713",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "8ea5d01e-ac9f-49c9-b41f-2ee1c12548a6",
+          "scopeId": "5644c6fd-aec9-4da2-9fdb-9b00f4f4fd6b",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "fd2dbc54-69c0-4488-8de3-28081e71d45f",
+              "scopeId": "f339d1fe-50a2-44d8-8878-2cee5c386713"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "8ea5d01e-ac9f-49c9-b41f-2ee1c12548a6",
+              "scopeId": "5644c6fd-aec9-4da2-9fdb-9b00f4f4fd6b"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "请核查两个已确认书目在会员活动资格场景中的预算可行性，结合消息更正草稿并提出责任人的后续行动。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "D0": {
+      "implication": "按已核验预览及源消息准备计划，不视作采购或其他许可。",
+      "conditionalNextStep": "先调整被拒绝的请求，再请相关负责人核对源消息的适用条件。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    },
+    "sourceNotes": [
+      {
+        "id": "context",
+        "source": "Current plan",
+        "text": "甲拟用于会员活动，乙用于普通阅读。"
+      },
+      {
+        "id": "rule",
+        "source": "Responsible authority",
+        "text": "会员活动资格由会员管理方单独确认；甲目前没有活动资格确认。"
+      },
+      {
+        "id": "draft",
+        "source": "Draft statement",
+        "text": "草稿称甲预算预览通过即可将参与人登记为有资格。"
+      }
+    ]
+  }
+]

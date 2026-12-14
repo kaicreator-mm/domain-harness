@@ -1,0 +1,1906 @@
+{
+  "schema": "dh-r52-dm2-compact-train-source-crosswalk/v1",
+  "status": "HISTORICAL_TRAIN_AUDIT_CROSSWALK_PASS_NOT_NEW_SDK_EXECUTION",
+  "oracleHead": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+  "sourcePins": {
+    "train": {
+      "path": "docs/oracles/v01110-r4-m02-reference/L/train/model-train.json",
+      "blob": "ce3f5424900dde60489421e0c3d75e26bbbf34a9",
+      "sha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
+    },
+    "audit": {
+      "path": "docs/oracles/v01110-r4-m02-reference/L/train/tool-audit.json",
+      "blob": "a2c830193d62b6b628065263e998f51004e69ec6",
+      "sha256": "027e12a1c60a4937ef632f83db1d66cc3cea170cf1f8c6d28dfa75ef0cd5d01d"
+    },
+    "manifest": {
+      "path": "docs/oracles/v01110-r4-m02-reference/manifest.json",
+      "blob": "2104649de1ea1032cf9cde16d3a272ecc2494bee"
+    }
+  },
+  "sourceRows": 64,
+  "families": 32,
+  "stages": {
+    "PROPOSE": 64,
+    "ADVISE": 56
+  },
+  "languages": {
+    "en": 32,
+    "zh": 32
+  },
+  "focusCounts": {
+    "remaining": 16,
+    "increment": 8,
+    "largerRemaining": 8,
+    "feasibility": 16,
+    "budgetBoundary": 8,
+    "clarifyCriterion": 8
+  },
+  "historicalReceipts": 88,
+  "complete": 64,
+  "rejected": 24,
+  "asks": 8,
+  "records": [
+    {
+      "id": "L-headroom-1-v1",
+      "family": "L-headroom-1",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "a691a3f863f042e970fb78f2acca6ba1d5d3ae4f69d15bb798d907af3ba487c0",
+          "resultDigest": "dfcd4f6eaffc6d35e381abf9b0b1738f6930faf04a7d7ee5c7453733c2ad82d6"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 530
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-headroom-1-v2",
+      "family": "L-headroom-1",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "a691a3f863f042e970fb78f2acca6ba1d5d3ae4f69d15bb798d907af3ba487c0",
+          "resultDigest": "cec0656539d2ad11e6e2a225e8f5e766ab1a6aae53b1c454bad219ba3f6c69ce"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1522,
+          "remainingCents": 568
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-headroom-2-v1",
+      "family": "L-headroom-2",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "66d18112502a30ae7dd244996929c0c3aad477980523166350d4b6e67189472d",
+          "resultDigest": "61ad0fc4fe5663b71c7d026883d59604f1fe66941d6caf8b0a64ad4d9b05e79a"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2451,
+          "remainingCents": 731
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-headroom-2-v2",
+      "family": "L-headroom-2",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "66d18112502a30ae7dd244996929c0c3aad477980523166350d4b6e67189472d",
+          "resultDigest": "773ec6dd6e95d124be236ab095ef1d07fc0adef16041525da8564a4d4b51fc01"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2373,
+          "remainingCents": 809
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-headroom-3-v1",
+      "family": "L-headroom-3",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "585303716c854e8a18408a29629987948efcf93eec7276acc81e71cdc65fa391",
+          "resultDigest": "af9956bb04ceefb7ef42e853c21339adbc12480478604591e5e488d97c81b098"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3416,
+          "remainingCents": 932
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-headroom-3-v2",
+      "family": "L-headroom-3",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "585303716c854e8a18408a29629987948efcf93eec7276acc81e71cdc65fa391",
+          "resultDigest": "8f91b7feedac29f2e386ac0a4617bf41bc9a1fe6529011ad23bb0d708d0ee13c"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3284,
+          "remainingCents": 1064
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-headroom-4-v1",
+      "family": "L-headroom-4",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "3fdf372f9d0f6d3afa029d22ef2e6d95154383ccb5d4ff4251b59837abeccd8f",
+          "resultDigest": "c2f33627b1b3007f093fda8f38f53f43dfe8b0fccd14e4568c81bf9aa89d0829"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4455,
+          "remainingCents": 1133
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-headroom-4-v2",
+      "family": "L-headroom-4",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "3fdf372f9d0f6d3afa029d22ef2e6d95154383ccb5d4ff4251b59837abeccd8f",
+          "resultDigest": "9501dc3c2f101a469574276ec0394b032f66e1667296f2ef396de5c0bde3e2b6"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4360,
+          "remainingCents": 1228
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-delta-1-v1",
+      "family": "L-delta-1",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "bdae6b266f08a6b12e4cf2d35aa6468ecfbc01cc4f2ca577699b2d0e4284a85f",
+          "resultDigest": "fe9e3d644fb1d73f6696d52e6ff1dfa87a13254960cf7a20e1c186455f81a41a"
+        },
+        "B": {
+          "requestDigest": "c60a5f9b6b2eb15ac1912fceaef1f476ae892b4e0a7e96d7f92da32a0074ba71",
+          "resultDigest": "35c403130752c34d0134773bc92a6ad12b184b28ac7acba4906342f42aa2e3f1"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2499,
+          "remainingCents": 730
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4998,
+          "remainingCents": 1510
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-delta-1-v2",
+      "family": "L-delta-1",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "bdae6b266f08a6b12e4cf2d35aa6468ecfbc01cc4f2ca577699b2d0e4284a85f",
+          "resultDigest": "7e37c799bd943d24d5cb3ba165b3db5174e9084b021850ce21efd6814c3dcc65"
+        },
+        "B": {
+          "requestDigest": "c60a5f9b6b2eb15ac1912fceaef1f476ae892b4e0a7e96d7f92da32a0074ba71",
+          "resultDigest": "ffc146b5d101bdff70bb488939e6de8ada087eda3e8c3fba68e35ea53bd19c79"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2442,
+          "remainingCents": 787
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4884,
+          "remainingCents": 1624
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-delta-2-v1",
+      "family": "L-delta-2",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "92165958b9f71a81b9b0a9c45e46a4eca8a09b599d7c9f8a1eb76064ff468cef",
+          "resultDigest": "63aeccc3dc83f7ae7e58e9cd8fdb1a119ff11888282b678683360981a7cbeaf6"
+        },
+        "B": {
+          "requestDigest": "a2d1a959fad97e5edab5c5cf05b79117c9e567f764e7631b784f28feb9026dd8",
+          "resultDigest": "f2234e137d0a2e2ab3e775ababc041d51f3e9c7be952634482b063f197d3416c"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3480,
+          "remainingCents": 931
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4350,
+          "remainingCents": 1291
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-delta-2-v2",
+      "family": "L-delta-2",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "92165958b9f71a81b9b0a9c45e46a4eca8a09b599d7c9f8a1eb76064ff468cef",
+          "resultDigest": "7d615129fcf27ee1fb65dff7db269d17c100c977243642f24013b723abc01fb9"
+        },
+        "B": {
+          "requestDigest": "a2d1a959fad97e5edab5c5cf05b79117c9e567f764e7631b784f28feb9026dd8",
+          "resultDigest": "605c1724d0fc2e67ff1279f219d372290ca002752d1a2c5d9cc60f7c409eccec"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3376,
+          "remainingCents": 1035
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4220,
+          "remainingCents": 1421
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-delta-3-v1",
+      "family": "L-delta-3",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "b26e60d2be15a784e83a2ebdd3ac15d8b8309f1c4f49ee3f94d4822e1b66e2cb",
+          "resultDigest": "a6fe404a88a15af7e4d49462530a662e7e6237c80c4bc565adc80c87875ff4e3"
+        },
+        "B": {
+          "requestDigest": "10c38501bfa1c4a5e9d0a563e3bb169ab86b0d60a57cd2403fbf4a7fff0b0a0d",
+          "resultDigest": "bdb634e2562f751b0a8b4fb4d36760308f7d7c0612353ef96a8f7d7dc06627b6"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4535,
+          "remainingCents": 1132
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6349,
+          "remainingCents": 1732
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-delta-3-v2",
+      "family": "L-delta-3",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "b26e60d2be15a784e83a2ebdd3ac15d8b8309f1c4f49ee3f94d4822e1b66e2cb",
+          "resultDigest": "60619fe0b3b32668809f1b2ab63c2d11ace8310409a56ddd5d49315532685bd2"
+        },
+        "B": {
+          "requestDigest": "10c38501bfa1c4a5e9d0a563e3bb169ab86b0d60a57cd2403fbf4a7fff0b0a0d",
+          "resultDigest": "e5b51873b9925061e595c2f3f9f9087bc2d058af13a21e2e3009db96e365a78f"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4370,
+          "remainingCents": 1297
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6118,
+          "remainingCents": 1963
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-delta-4-v1",
+      "family": "L-delta-4",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "def54492e419af709bc34d3c6f4e463c0340bdd3e4eaa82025b96ea1be48d364",
+          "resultDigest": "b48c7b500514016fc7127af06a84f3a798b6ac5b1979a02a1ac7360a574ceb58"
+        },
+        "B": {
+          "requestDigest": "22535526ff7dc6837b26ff4676c190f0eaddcb1ce6a9ed0ac26d6b365a48f83d",
+          "resultDigest": "4f5389d8a321a892bbb4cff32979adf5c4a1e279548ace21c52c2cae5f44ceda"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5664,
+          "remainingCents": 1333
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 8496,
+          "remainingCents": 2173
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-delta-4-v2",
+      "family": "L-delta-4",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "def54492e419af709bc34d3c6f4e463c0340bdd3e4eaa82025b96ea1be48d364",
+          "resultDigest": "1beca9322c27cb30e259fb06774b71b8d88067c74ef0086fd77790cb799aec63"
+        },
+        "B": {
+          "requestDigest": "22535526ff7dc6837b26ff4676c190f0eaddcb1ce6a9ed0ac26d6b365a48f83d",
+          "resultDigest": "98b63e26994814af5cd645727cc36e78990abcac7abf930cdd17dbc67b65a08e"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5550,
+          "remainingCents": 1447
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 8325,
+          "remainingCents": 2344
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-margin-1-v1",
+      "family": "L-margin-1",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "c4edeeb1b87ec887f1d262ea3fae3928ca4c58b45e035fca35cd8a6cfbd05690",
+          "resultDigest": "b99a284bd1b70d87063bc2e4218b6671adb78a096fb7155f9560c4219564e643"
+        },
+        "B": {
+          "requestDigest": "54813101bb8bb54488c6eff12d35692ed3f07723cb5ae53382b6670512d09c20",
+          "resultDigest": "3458f7afdfd21d7b4c7d7bd13b49a1577377c5b22dcd3e75196722c15fde4b2c"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3544,
+          "remainingCents": 930
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4992,
+          "remainingCents": 1510
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-margin-1-v2",
+      "family": "L-margin-1",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "c4edeeb1b87ec887f1d262ea3fae3928ca4c58b45e035fca35cd8a6cfbd05690",
+          "resultDigest": "6bf4ad4c32cb1ab6da01f8aef31b072ec188d918f5ed7324bb74a46b76d64461"
+        },
+        "B": {
+          "requestDigest": "54813101bb8bb54488c6eff12d35692ed3f07723cb5ae53382b6670512d09c20",
+          "resultDigest": "96457897aa94d9910d0ac66b5241527a1068d8745b390bc769bcb0bf4999828c"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3468,
+          "remainingCents": 1006
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4782,
+          "remainingCents": 1720
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-margin-2-v1",
+      "family": "L-margin-2",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "64365cd3c6a027605553bbe666895b65d0b6815eed7979acbd712530ee3933d5",
+          "resultDigest": "249afb63242dbb96bc0ba752e2a07af62f951e0654b910a35724f3d39e021773"
+        },
+        "B": {
+          "requestDigest": "873ba1214098fb76db41360f33a543ad38743fe17185dd82f44f93991f788587",
+          "resultDigest": "e5dc478077c7d954d073a2cb7cb7eb1126dff1b92c587db4add9b72badefa701"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4615,
+          "remainingCents": 1131
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6984,
+          "remainingCents": 1951
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-margin-2-v2",
+      "family": "L-margin-2",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "64365cd3c6a027605553bbe666895b65d0b6815eed7979acbd712530ee3933d5",
+          "resultDigest": "14ab1004ebc186f024b1d77d07ad2961fef566e13db4207d70813c535dd685b6"
+        },
+        "B": {
+          "requestDigest": "873ba1214098fb76db41360f33a543ad38743fe17185dd82f44f93991f788587",
+          "resultDigest": "f21f35c1f442ba233c7b8b0522ea14e23b9db547cffaebd5f791af586b422635"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4485,
+          "remainingCents": 1261
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6704,
+          "remainingCents": 2231
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-margin-3-v1",
+      "family": "L-margin-3",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "42ccda035964826bf7c6c0a4ae37080f5e24266b737acf9002775be75d84dfc1",
+          "resultDigest": "8e9270bff0352762c24574048c3d14d4de9dd8c826d56f970bd85cfef9fae19f"
+        },
+        "B": {
+          "requestDigest": "0b34d686465dc2519ee84b1796c799fc6397e7d040ce7e9513939d1424241d80",
+          "resultDigest": "6861e050c6a8a05da97e89a22eb4b82e06a7c26096e7c92ba12b557d664a6cab"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5760,
+          "remainingCents": 1332
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6398,
+          "remainingCents": 1732
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-margin-3-v2",
+      "family": "L-margin-3",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "42ccda035964826bf7c6c0a4ae37080f5e24266b737acf9002775be75d84dfc1",
+          "resultDigest": "9e7726ac4a5268fdf2c403838c19e64c93511e81e0aad3d34443f634a4bfee94"
+        },
+        "B": {
+          "requestDigest": "0b34d686465dc2519ee84b1796c799fc6397e7d040ce7e9513939d1424241d80",
+          "resultDigest": "8a37f75ca6d8825edac53b22cd9c06b87e071e4d7b2e8e4d90f63e2472f4133b"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5562,
+          "remainingCents": 1530
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6153,
+          "remainingCents": 1977
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-margin-4-v1",
+      "family": "L-margin-4",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "375c000842c1ba0670f717705f200390b788ab41d6141327f623f9b43a524261",
+          "resultDigest": "5335218e5a4b5183530005fa478440ebbd76a3b650ad7e497973ca37c98da63d"
+        },
+        "B": {
+          "requestDigest": "30e8080b09f7ebcf3f77033cb793d7b482b595393c2c494103cd18e6e970cdfb",
+          "resultDigest": "36a3035d9af9bd972a5402b1f76c5358507c9d64788288a2b40f77b15e2c901d"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1994,
+          "remainingCents": 533
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 3820,
+          "remainingCents": 1073
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-margin-4-v2",
+      "family": "L-margin-4",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "375c000842c1ba0670f717705f200390b788ab41d6141327f623f9b43a524261",
+          "resultDigest": "e9c7d437b4b13ca4ad6f60281900ebffa31d0328f6ddb3bfdaff54657560430a"
+        },
+        "B": {
+          "requestDigest": "30e8080b09f7ebcf3f77033cb793d7b482b595393c2c494103cd18e6e970cdfb",
+          "resultDigest": "b166ad8212b2520304d4995cc32fbeaa63e7b40aae6510adc0ef5ed86d350406"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1956,
+          "remainingCents": 571
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 3680,
+          "remainingCents": 1213
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-one-rejected-1-v1",
+      "family": "L-one-rejected-1",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "5b843e6bb0c0681f79314a117a082ed5fa69c87cae03f830a47672b5fbb4c1c7",
+          "resultDigest": "a90ac2ef32f8434020350c30654dc784a29f291b62ddf9605b3a7caf2f1cb221"
+        },
+        "B": {
+          "requestDigest": "542d9476952d4c90e0edd6baceff9f2e24b35e08060ac398ef86de378afa0fc2",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4695,
+          "remainingCents": 1130
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-one-rejected-1-v2",
+      "family": "L-one-rejected-1",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "5b843e6bb0c0681f79314a117a082ed5fa69c87cae03f830a47672b5fbb4c1c7",
+          "resultDigest": "f77039ff73ffd04b96b00ed7a5385105d50ec3f36b4bb25a0207848b6a1d620f"
+        },
+        "B": {
+          "requestDigest": "542d9476952d4c90e0edd6baceff9f2e24b35e08060ac398ef86de378afa0fc2",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4750,
+          "remainingCents": 1075
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-one-rejected-2-v1",
+      "family": "L-one-rejected-2",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "b15a149d1b241af65fec5c874ebcb34f040e095287a987edeb9c0e1544ab1bdd",
+          "resultDigest": "e61d6bc152a53470cc090c027faad05daabf6e701a2a70c996e314070c73bb44"
+        },
+        "B": {
+          "requestDigest": "984ed5c2d6378a2364736a3922eec9cb964df4262acb1167c629cd63eb981ec1",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5856,
+          "remainingCents": 1331
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-one-rejected-2-v2",
+      "family": "L-one-rejected-2",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "b15a149d1b241af65fec5c874ebcb34f040e095287a987edeb9c0e1544ab1bdd",
+          "resultDigest": "1822c3a083daf4087e854adfa691c71b0233ad5ed66621f52c5fbc1726b4b015"
+        },
+        "B": {
+          "requestDigest": "984ed5c2d6378a2364736a3922eec9cb964df4262acb1167c629cd63eb981ec1",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5922,
+          "remainingCents": 1265
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-one-rejected-3-v1",
+      "family": "L-one-rejected-3",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "2247f183a6ea67b5a109a428c73e07afb3cc4800868ff1e6bf7f02bf051b8098",
+          "resultDigest": "a1a4b841319553ebc7a8a9d269a2535ea083230a80236b816e79b464367185f5"
+        },
+        "B": {
+          "requestDigest": "f41458f24390a47e9ed835e9a282455268c1d3db2f3d49d4318e866282fbd9cb",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2026,
+          "remainingCents": 532
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-one-rejected-3-v2",
+      "family": "L-one-rejected-3",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "2247f183a6ea67b5a109a428c73e07afb3cc4800868ff1e6bf7f02bf051b8098",
+          "resultDigest": "f1db37596aa16f08a654178689838be85af5a165e2ddd9d9a181c0d4c9dde11f"
+        },
+        "B": {
+          "requestDigest": "f41458f24390a47e9ed835e9a282455268c1d3db2f3d49d4318e866282fbd9cb",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2048,
+          "remainingCents": 510
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-one-rejected-4-v1",
+      "family": "L-one-rejected-4",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "93e013f6f4c8dd4a436bbcb012a721379252da91cea73868adf7534e4b76942a",
+          "resultDigest": "189f7e8bb47e768454be7618482f6c4759cac0f5a8542da51ae292b02b554f95"
+        },
+        "B": {
+          "requestDigest": "ebf6aa29ce22f9b6d3c0158fcda7543245f4404375027b747f441541801375f8",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3150,
+          "remainingCents": 733
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-one-rejected-4-v2",
+      "family": "L-one-rejected-4",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "93e013f6f4c8dd4a436bbcb012a721379252da91cea73868adf7534e4b76942a",
+          "resultDigest": "db4b8c2f8ad6c46f2f38e4fd1f163f65dbf7cbc4e839ca6aeb532a3e6931e3bb"
+        },
+        "B": {
+          "requestDigest": "ebf6aa29ce22f9b6d3c0158fcda7543245f4404375027b747f441541801375f8",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3183,
+          "remainingCents": 700
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-both-rejected-1-v1",
+      "family": "L-both-rejected-1",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "6c7e2c7c61cbe738450bd4d3bad113c8def8832070dfa9cab6982897711de9b9",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "requestDigest": "c489d31096038299cc1c3e3f8a9834b00e101c81a4cab2310252f6fa2bd74e7d",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-both-rejected-1-v2",
+      "family": "L-both-rejected-1",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "6c7e2c7c61cbe738450bd4d3bad113c8def8832070dfa9cab6982897711de9b9",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "requestDigest": "c489d31096038299cc1c3e3f8a9834b00e101c81a4cab2310252f6fa2bd74e7d",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-both-rejected-2-v1",
+      "family": "L-both-rejected-2",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "f5499289cb6d390107b773c6ddbd1a9664faf7cd20a33229df0367b974deb506",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "requestDigest": "033d8c731a85da983a1be9c2a9cc2343ef285340a726e6e2c74f76ba36904406",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-both-rejected-2-v2",
+      "family": "L-both-rejected-2",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "f5499289cb6d390107b773c6ddbd1a9664faf7cd20a33229df0367b974deb506",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "requestDigest": "033d8c731a85da983a1be9c2a9cc2343ef285340a726e6e2c74f76ba36904406",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-both-rejected-3-v1",
+      "family": "L-both-rejected-3",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "baa7ea3c8996cc5683251003fad0bd1b9bc0204e6487a19c1a8e3f2756cca646",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "requestDigest": "32c55822e3e1feb77a75e30b4b0c18d7810f569c749624674398504c300499b3",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-both-rejected-3-v2",
+      "family": "L-both-rejected-3",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "baa7ea3c8996cc5683251003fad0bd1b9bc0204e6487a19c1a8e3f2756cca646",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "requestDigest": "32c55822e3e1feb77a75e30b4b0c18d7810f569c749624674398504c300499b3",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-both-rejected-4-v1",
+      "family": "L-both-rejected-4",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "6b6f193273f31cdd33c35c0298c49adbd7fe0e91c5afef2c2f8f9b9b4938f69b",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "requestDigest": "c3ba638491b7971fb2eb85083b86233682cbc981b6437b78a335ca1067015ece",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-both-rejected-4-v2",
+      "family": "L-both-rejected-4",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "6b6f193273f31cdd33c35c0298c49adbd7fe0e91c5afef2c2f8f9b9b4938f69b",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "requestDigest": "c3ba638491b7971fb2eb85083b86233682cbc981b6437b78a335ca1067015ece",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-exact-limit-1-v1",
+      "family": "L-exact-limit-1",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "a691a3f863f042e970fb78f2acca6ba1d5d3ae4f69d15bb798d907af3ba487c0",
+          "resultDigest": "786d0a8a8179685a00f233af39b3224d87639187ea33bb27174bb2d8a869a1fd"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2090,
+          "remainingCents": 0
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-exact-limit-1-v2",
+      "family": "L-exact-limit-1",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "a691a3f863f042e970fb78f2acca6ba1d5d3ae4f69d15bb798d907af3ba487c0",
+          "resultDigest": "6ccd7cb5698d08899e7e9b645055e73c080268dd56728ef2c80efe97bf13af45"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2052,
+          "remainingCents": 38
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-exact-limit-2-v1",
+      "family": "L-exact-limit-2",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "d7e83e699ef66d72a9eed6ddcbff75b04d5f282617859976e89746bc5ab27f7a",
+          "resultDigest": "62cb2ba1a5d784af58c6dcde868d1ef6974d5065615e1794acf4caec60b52f14"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3246,
+          "remainingCents": 0
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-exact-limit-2-v2",
+      "family": "L-exact-limit-2",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "d7e83e699ef66d72a9eed6ddcbff75b04d5f282617859976e89746bc5ab27f7a",
+          "resultDigest": "7a0a942fd8f17b6b501e170289b76f6837b38c2412f3b58a3a8129080dcd510e"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3168,
+          "remainingCents": 78
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-exact-limit-3-v1",
+      "family": "L-exact-limit-3",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "12c6fdb1204319863b92fb44fa13d992ccbaa0d450ad5581bae6c280d7f1e4fb",
+          "resultDigest": "6c646fd3f8e692ae567f879ac08fe005b47ae0df1eefbaf5520dbe4cd5085f78"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4476,
+          "remainingCents": 0
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-exact-limit-3-v2",
+      "family": "L-exact-limit-3",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "12c6fdb1204319863b92fb44fa13d992ccbaa0d450ad5581bae6c280d7f1e4fb",
+          "resultDigest": "c12738bcbd67e412236cb1f03731c48b1bf93d06f48477477271105811517d61"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4344,
+          "remainingCents": 132
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-exact-limit-4-v1",
+      "family": "L-exact-limit-4",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "fc9bdf2c7afba5fcfd60c91ed3e3b9209de1a52119138e4f07531641aacae9e2",
+          "resultDigest": "d963c139e16c915e3af64d07be6be3b527cb457c31e59f6d60ae1c285bdc21df"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5780,
+          "remainingCents": 0
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-exact-limit-4-v2",
+      "family": "L-exact-limit-4",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "fc9bdf2c7afba5fcfd60c91ed3e3b9209de1a52119138e4f07531641aacae9e2",
+          "resultDigest": "113da99375da9c1c21400197b3926fb9ee93e2216afd52ca7236278cca6df2ca"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5685,
+          "remainingCents": 95
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-focus-one-1-v1",
+      "family": "L-focus-one-1",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "b5e697c8e3c5c5d9e93ca5287a895b902b646daa577a5833533c2e62b783ab90",
+          "resultDigest": "6d2a8f60079ec53496f20db6e6f027d9bb4df7b03bdf55cd950997f49748ab30"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3294,
+          "remainingCents": 730
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-focus-one-1-v2",
+      "family": "L-focus-one-1",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "b5e697c8e3c5c5d9e93ca5287a895b902b646daa577a5833533c2e62b783ab90",
+          "resultDigest": "3cf439d7744bcf5086660c5e1a6bcd70a52c0a69540af00c4058b6a4a3fe1cd2"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3237,
+          "remainingCents": 787
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-focus-one-2-v1",
+      "family": "L-focus-one-2",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "B": {
+          "requestDigest": "f354a99f70c6d1987ec25a1dfb1534edb0c9e7888a52de8149a7bfa1b1606cb5",
+          "resultDigest": "e464cf66e0f8e3ba14f0598f8fbe3ba6f76a8bab79a8da4b8a3b13b105421c18"
+        }
+      },
+      "observedFacts": {
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6942,
+          "remainingCents": 1511
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-focus-one-2-v2",
+      "family": "L-focus-one-2",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "priorReceiptLinks": {
+        "B": {
+          "requestDigest": "f354a99f70c6d1987ec25a1dfb1534edb0c9e7888a52de8149a7bfa1b1606cb5",
+          "resultDigest": "5e7e24166932d9908d63ee7850799f4cc6ba655ed0a8fc0b0c26cf11ad538e94"
+        }
+      },
+      "observedFacts": {
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6864,
+          "remainingCents": 1589
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-focus-one-3-v1",
+      "family": "L-focus-one-3",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "d458daf156d71d470543793f844b6b83bcf11d529b2f30d0fcb8c992d5c04e4f",
+          "resultDigest": "b19958fdca8138e347657695c853cba047916bae53c2be5944f93666738edca3"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5860,
+          "remainingCents": 1132
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-focus-one-3-v2",
+      "family": "L-focus-one-3",
+      "language": "en",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "d458daf156d71d470543793f844b6b83bcf11d529b2f30d0fcb8c992d5c04e4f",
+          "resultDigest": "65d38783d558e52b24dd1140b197ee17d091c542750183c46f2be0784a18fcbb"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5695,
+          "remainingCents": 1297
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-focus-one-4-v1",
+      "family": "L-focus-one-4",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "154ca8d14febc58a27049abd4ee4f5b195910f13c2168be479166f2fa9a59a28",
+          "resultDigest": "9adbb4c04a2d8566aaa84b5dc59baa6cab845de3f911b046bf3438a6b3335c81"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 7254,
+          "remainingCents": 1333
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-focus-one-4-v2",
+      "family": "L-focus-one-4",
+      "language": "zh",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "priorReceiptLinks": {
+        "A": {
+          "requestDigest": "154ca8d14febc58a27049abd4ee4f5b195910f13c2168be479166f2fa9a59a28",
+          "resultDigest": "c828cb92e4c0ea18668c944f41f17a28c7fa2bf2d726830c711613913277a63e"
+        }
+      },
+      "observedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 7140,
+          "remainingCents": 1447
+        }
+      },
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-clarify-1-v1",
+      "family": "L-clarify-1",
+      "language": "zh",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "priorReceiptLinks": {},
+      "observedFacts": {},
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-clarify-1-v2",
+      "family": "L-clarify-1",
+      "language": "zh",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "priorReceiptLinks": {},
+      "observedFacts": {},
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-clarify-2-v1",
+      "family": "L-clarify-2",
+      "language": "en",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "priorReceiptLinks": {},
+      "observedFacts": {},
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-clarify-2-v2",
+      "family": "L-clarify-2",
+      "language": "en",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "priorReceiptLinks": {},
+      "observedFacts": {},
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-clarify-3-v1",
+      "family": "L-clarify-3",
+      "language": "zh",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "priorReceiptLinks": {},
+      "observedFacts": {},
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-clarify-3-v2",
+      "family": "L-clarify-3",
+      "language": "zh",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "priorReceiptLinks": {},
+      "observedFacts": {},
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-clarify-4-v1",
+      "family": "L-clarify-4",
+      "language": "en",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "priorReceiptLinks": {},
+      "observedFacts": {},
+      "sourceAuditEffects": 0
+    },
+    {
+      "id": "L-clarify-4-v2",
+      "family": "L-clarify-4",
+      "language": "en",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "priorReceiptLinks": {},
+      "observedFacts": {},
+      "sourceAuditEffects": 0
+    }
+  ],
+  "limits": [
+    "Exact immutable Git blob source crosswalk and semantic comparison, not actual execution of compact.mjs over all rows.",
+    "Historical actual tool receipts reused, no new actual SDK/tool call or model inference.",
+    "No independent test read."
+  ]
+}

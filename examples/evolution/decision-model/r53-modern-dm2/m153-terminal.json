@@ -1,0 +1,94 @@
+{
+  "scopeId": "catalog.grounded-budget-advisory/v1#contextual-handover-research",
+  "status": "RESIDUAL_ADMITTED_SCOPED_RESEARCH_ONLY",
+  "scopeFreezeHead": "2c210d77f423a5c29705d7b9ccb752a075a53588",
+  "panelFreezeHead": "1c8409550c83fdf78b1c38b6ea7e59c52fcabc30",
+  "assetHead": "f3ab9b66f68a32cb9e10a0081719e362238d48eb",
+  "scope": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/m153-mc02-scope.json",
+    "blob": "23204a8e9aee22cbd8b7a70989c4fe429ad5361e"
+  },
+  "panel": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/m153-dev-manifest.json",
+    "blob": "58a739f3e7541b54746233536ee446db73e3fc58"
+  },
+  "actual": {
+    "job": "job_01M98AV0S8008T51VV603JPRC9",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m153-mc02/run.vqvN6Z",
+    "receipt": {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m153-d0-receipt.json",
+      "blob": "9dbe5c74923c9ffa0615abc021abf02af0c0fc82",
+      "sha256": "d18e8a14832e911d410d7a163cce813f12219670ec915e86f616cfe02c633868"
+    },
+    "rows": {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m153-d0-actual-rows.json",
+      "blob": "a457da09ba11ab016bee0002de17416d7e3b8c84",
+      "sha256": "e74bf3e743e59dfeaefe784c35acf8da7ac30bcf3fef791a1822f6f71bf33825"
+    },
+    "review": {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m153-d0-review.json",
+      "blob": "75462d4252d4f9e7121d69baea0be9674fa48018",
+      "sha256": "fe54217ac10bd85791471bcffa66e7b50991c3a8c239214759b6ff8102d2de58"
+    },
+    "metrics": {
+      "cases": 8,
+      "proposalExact": 8,
+      "factsExact": 8,
+      "fullRequestedArtifactPass": 0,
+      "actualNativeCalls": 16,
+      "effects": 0,
+      "modelCalls": 0
+    },
+    "heldout": "NOT_READ"
+  },
+  "scopeLimits": [
+    "Both relevant requests are explicitly confirmed; proposal correctness here is primarily mechanical. No ASK/single-call or original-language qualification credit.",
+    "Same author authored scope, references and review. Complete artifact includes source note and correct facts; full output rubric tests explicit actionable contextual synthesis, not factual correctness. More specialized native rules could cover these cases.",
+    "No real customer data, no new SDK path, no independent heldout."
+  ],
+  "dispatch": {
+    "stage": "MC01",
+    "status": "AUTHORIZED_BOUNDED_TECHNICAL_VALIDATION",
+    "owner": 7482919085,
+    "taskIssue": 1857,
+    "subject": {
+      "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "rev": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+      "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+      "bytes": 9115883936,
+      "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "gib": 8.489828497171402
+    },
+    "modelRevision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+    "upstreamLlamaCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "budget": {
+      "maxDownloadBytes": 20000000000,
+      "maxDownloadAttempts": 3,
+      "maxDownloadWallSeconds": 7200,
+      "maxRuntimeBuildAttempts": 2,
+      "maxRuntimeRepairAttempts": 1,
+      "maxGPUWallSeconds": 3600,
+      "maxGPUAttempts": 3,
+      "maxNativeEvalRows": 8,
+      "maxModelEvalRows": 16,
+      "maxContextTokens": 4096,
+      "maxConcurrency": 1,
+      "minimumVramHeadroomBytes": 1073741824,
+      "maxNewDataRows": 8,
+      "stopCondition": "No download or GPU until actual D0 and scope RESIDUAL_ADMITTED. If native sufficient stop. If admitted, only pinned official MiniCPM5 Final Q4, cumulative download budget, shared GPU lease after hash; no auto retry beyond budget; model comparison only after TECH_PASS. No fit in this scope.",
+      "durableReceiptPath": "examples/evolution/decision-model/r53-modern-dm2/m153-d0-receipt.json"
+    },
+    "consumed": {
+      "downloadBytes": 0,
+      "downloadAttempts": 0,
+      "downloadWallSeconds": 0,
+      "runtimeBuildAttempts": 0,
+      "runtimeRepairAttempts": 0,
+      "gpuWallSeconds": 0,
+      "gpuAttempts": 0
+    },
+    "constraints": "Only exact official Q4 model acquisition and isolated runtime preflight/build. One download at a time; do not disturb MT-Pruning runtime. Complete hash prior GPU lease; actual full-residency inference and peak required; no MC03 until TECH_PASS. No training, no heldout."
+  },
+  "next": "Acquire exact official MiniCPM5 Q4 in durable V100 cache, verify full SHA256 and pin isolated SM70-compatible llama.cpp; actual smoke only after verified asset and shared lease."
+}

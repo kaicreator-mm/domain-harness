@@ -1,0 +1,209 @@
+{
+  "schema": "dh-r59-semantic-scope-registration/v1",
+  "status": "EXACT_SCOPE_CONTRACT_AND_POLICY_VIEWS_FROZEN_NO_CANDIDATE_OR_REFERENCE_ADMISSION",
+  "sourceHead": "cd811e0b8bb04923fe6303c5dfb053b630859c85",
+  "sourcePins": {
+    "examples/evolution/decision-model/domain-profile.catalog-workshop.json": "4d6572b8b6396371574363c2147b44fd2d54c254",
+    "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+    "examples/evolution/decision-model/verify-product-qualification.mjs": "1a7e102c0f9a4afd594335890d7872a78450173b",
+    "examples/evolution/decision-model/workshop-decision.ts": "5ca0df93acc7d7d2584b8cc57817ccdcc1eb3c39",
+    "examples/native-domain-app/combined/catalog-reasoning.ts": "170d1b7c95e654ef75fc193f67d6005b3071707c",
+    "examples/evolution/decision-model/r59-final-convergence/successor-gate-reconciliation.json": "f557fedb16b0f98cee4577d54c9b502e53401b1c",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "2e0165d651e241b47aec7e411928db4cb14d5465",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_RESEARCH_FIRST_EXECUTION.json": "d4d725ac645f4ddd67c645ce01c4cedd5018ec05"
+  },
+  "originalPolicy": {
+    "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+    "path": "docs/oracles/v01110-data-quality-reference/quality-policy.json",
+    "blob": "c6a20276307aa18aaeb871c0a5247cd81dd4cc4a",
+    "sha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931"
+  },
+  "contractDigestRule": "SHA256 UTF8 recursively sorted JSON keys, preserve array order",
+  "scopeRows": [
+    {
+      "scopeId": "r59.sim.catalog.preview-intent/v1",
+      "originalContract": "catalog.preview-intent",
+      "contract": {
+        "scopeId": "r59.sim.catalog.preview-intent/v1",
+        "originalContract": "catalog.preview-intent",
+        "projectionRevision": "1",
+        "contractProfile": {
+          "id": "catalog.preview-intent",
+          "contextKeys": [
+            "request",
+            "task",
+            "utterance",
+            "visiblePriorTurn"
+          ],
+          "requiredContextKeys": [
+            "utterance"
+          ],
+          "candidateIds": [
+            "not-preview",
+            "preview"
+          ],
+          "nativeBoundary": "read-only preview; native source verification, never effect authorization"
+        },
+        "languages": [
+          "en",
+          "zh"
+        ],
+        "abstainDefinition": "The visible request and context do not establish a unique eligible intent. Ask or defer.",
+        "roleBoundary": "DM0 native exact/confirmed paths; unresolved linguistic intent belongs to semantic decision integration, not DM1 structured forecast policy; no effect permission; no new model route assignment inferred",
+        "workflow": {
+          "path": "examples/native-domain-app/combined/catalog-reasoning.ts",
+          "blob": "170d1b7c95e654ef75fc193f67d6005b3071707c",
+          "projection": "Original revision 1 text/visible-prior contract; authenticated structured context route and any changed projection require exact applicability/identity, no automatic transfer."
+        },
+        "requiredShadowIds": [
+          "C-model-preview",
+          "C-model-other",
+          "C-model-ambiguous",
+          "C-native",
+          "C-stale"
+        ],
+        "referenceRequirements": {
+          "rows": 48,
+          "families": 24,
+          "unambiguous": 30,
+          "ambiguous": 18,
+          "contextPairs": 8,
+          "languages": [
+            "en",
+            "zh"
+          ],
+          "candidateOrders": [
+            "normal",
+            "reversed"
+          ]
+        }
+      },
+      "contractDigest": "35ad31a212c2f968816a1cd96fa27efcd0552f4263b9a6d906a3298ce6a335b1",
+      "scopedPolicyPath": "examples/evolution/decision-model/r59-final-convergence/catalog-semantic-scope-policy.json",
+      "scopedPolicySha256": "ec3890139c65119511bdf17c250b8b4269d2d0a59c9e1c221d693086b1a930c7",
+      "originalReference": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787"
+      },
+      "referenceStatus": "HISTORICAL_METADATA_ONLY_NO_NEW_ELIGIBILITY",
+      "candidateStatus": "NO_EXACT_SCOPED_QUALIFIED_CANDIDATE",
+      "routeBoundary": "Catalog runtime revision2 structured visible context is not automatically identical to original revision1 profile; exact input/adapter applicability required.",
+      "candidateDigest": null,
+      "referenceSealDigest": null,
+      "qualification": null,
+      "adoption": null
+    },
+    {
+      "scopeId": "r59.sim.workshop.schedule-goal/v1",
+      "originalContract": "workshop.schedule-goal",
+      "contract": {
+        "scopeId": "r59.sim.workshop.schedule-goal/v1",
+        "originalContract": "workshop.schedule-goal",
+        "projectionRevision": "1",
+        "contractProfile": {
+          "id": "workshop.schedule-goal",
+          "contextKeys": [
+            "currentPolicy",
+            "scenarioOptions",
+            "task",
+            "utterance",
+            "visiblePriorTurn"
+          ],
+          "requiredContextKeys": [
+            "utterance"
+          ],
+          "candidateIds": [
+            "current",
+            "what-if"
+          ],
+          "nativeBoundary": "native independent user confirmation and solver/verification; never create a scenario"
+        },
+        "languages": [
+          "en",
+          "zh"
+        ],
+        "abstainDefinition": "The visible request and context do not establish a unique eligible intent. Ask or defer.",
+        "roleBoundary": "DM0 native exact/confirmed paths; unresolved linguistic intent belongs to semantic decision integration, not DM1 structured forecast policy; no effect permission; no new model route assignment inferred",
+        "workflow": {
+          "path": "examples/evolution/decision-model/workshop-decision.ts",
+          "blob": "5ca0df93acc7d7d2584b8cc57817ccdcc1eb3c39",
+          "projection": "Original revision 1 text/visible-prior contract; authenticated structured context route and any changed projection require exact applicability/identity, no automatic transfer."
+        },
+        "requiredShadowIds": [
+          "W-model-current",
+          "W-model-what-if",
+          "W-model-ambiguous",
+          "W-no-confirm",
+          "W-native"
+        ],
+        "referenceRequirements": {
+          "rows": 48,
+          "families": 24,
+          "unambiguous": 30,
+          "ambiguous": 18,
+          "contextPairs": 8,
+          "languages": [
+            "en",
+            "zh"
+          ],
+          "candidateOrders": [
+            "normal",
+            "reversed"
+          ]
+        }
+      },
+      "contractDigest": "901202092c13e3bfae1672c0f5ed55ce9f8e18c5bc76b5635c85e5308f0a5cfe",
+      "scopedPolicyPath": "examples/evolution/decision-model/r59-final-convergence/workshop-semantic-scope-policy.json",
+      "scopedPolicySha256": "e13803dc422e16efb48dc648cd182133dac236809d405793e3055b1cf4a17fab",
+      "originalReference": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787"
+      },
+      "referenceStatus": "HISTORICAL_METADATA_ONLY_NO_NEW_ELIGIBILITY",
+      "candidateStatus": "NO_EXACT_SCOPED_QUALIFIED_CANDIDATE",
+      "routeBoundary": "Workshop original typed goal/currentness/confirmation native guard preserved; historical structured B52 is distinct.",
+      "candidateDigest": null,
+      "referenceSealDigest": null,
+      "qualification": null,
+      "adoption": null
+    }
+  ],
+  "cumulative": {
+    "requiredWitnessIds": [
+      "C-model-preview",
+      "C-model-other",
+      "C-model-ambiguous",
+      "C-native",
+      "C-stale",
+      "W-model-current",
+      "W-model-what-if",
+      "W-model-ambiguous",
+      "W-no-confirm",
+      "W-native"
+    ],
+    "minimum": 10,
+    "independentTestRows": 96,
+    "originalJointPolicyUnchanged": true
+  },
+  "limitations": [
+    "Scope-level policy views only restrict contract and five required business categories; all other original fields/metrics/definitions unchanged. No positive Q for historical fixtures or additive B/L from this registration.",
+    "Historical reference eligibility and current candidate lineage still need objective technical verification. No protected payload accessed. Existing runtime revision differences must be resolved for affected route.",
+    "No alternate execution of refused operation."
+  ],
+  "experience": [
+    {
+      "id": "R59-RFE-SEM-01",
+      "result": "ORIGINAL_PROFILE_POLICY_AND_CURRENT_WORKFLOW_METADATA_MATCHED",
+      "lesson": "Distinguish original semantic profile from DM1 forecast and DM2 additive advisory. Preserve full original policy definitions."
+    },
+    {
+      "id": "R59-RFE-SEM-02",
+      "result": "TWO_EXACT_SCOPE_CONTRACTS_AND_RESTRICTED_POLICY_VIEWS",
+      "lesson": "Five required categories per scope, ten cumulative; no threshold relaxation or historical candidate identity substitution."
+    }
+  ]
+}

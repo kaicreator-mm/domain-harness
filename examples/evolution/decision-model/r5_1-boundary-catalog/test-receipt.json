@@ -1,0 +1,29 @@
+{
+  "schema": "dm1-scoped-evidence-catalog-test/v1",
+  "status": "ACTUAL_PASS_PARTIAL_D1_07",
+  "sourceHead": "d520c653525fe3fd9d14b8e804b286c75bad2f60",
+  "sourceTree": "68ef30227bce8b7aa0ca511d7b6ab97ccebd9cc0",
+  "jobId": "job_01M9543Z7K00G31WXVZ5F11RAN",
+  "exitCode": 0,
+  "node": "v24.21.0",
+  "catalogBlob": "59a896284f34d19de35bfcefe9c00162f4095731",
+  "catalogSHA256": "87b0a55647e48e2bfcfe68722996e235bfbd219ab44784500e87b9b60d0067e5",
+  "tests": {
+    "status": "PASS",
+    "exactResearchQueries": 96,
+    "historicalQueries": 12,
+    "invalidQueriesRejected": 7,
+    "modeRows": 20,
+    "controlPanels": 144
+  },
+  "sourceChecks": {
+    "sourceBlobChecks": 7,
+    "sourceSHA256Checks": 6
+  },
+  "limits": [
+    "source aggregates only; no raw historical or independent test rows",
+    "P02/P06 bridge reproduction not admission",
+    "isolated resource measurement unresolved",
+    "formal feedback and generation transfer incomplete"
+  ]
+}

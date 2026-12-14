@@ -1,0 +1,13 @@
+test_admission (__main__.TestRecipe.test_admission) ... ok
+test_alternatives (__main__.TestRecipe.test_alternatives) ... ok
+test_centered (__main__.TestRecipe.test_centered) ... ok
+test_gate (__main__.TestRecipe.test_gate) ... ok
+test_generic_layout (__main__.TestRecipe.test_generic_layout) ... ok
+test_gradient (__main__.TestRecipe.test_gradient) ... ok
+test_no_shared_boundary (__main__.TestRecipe.test_no_shared_boundary) ... ok
+test_spans_prefix (__main__.TestRecipe.test_spans_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

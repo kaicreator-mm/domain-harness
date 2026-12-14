@@ -1,0 +1,50 @@
+{
+  "schema": "dh-r54-e61-neutral-execution/v1",
+  "status": "CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH",
+  "mode": "NEUTRAL_INTERFACE_ONLY",
+  "sourceHead": "7a5407bb650ed8e22173b157224daccb2b341883",
+  "ownerActivation": 7509810406,
+  "configSHA256": "3da70f56e807e95838bc051affc1a782b93ea0935f3a33cfdcf434ab821e1e98",
+  "portfolioSHA256": "11fda0d50eff963c529fee2cd3a8ec3451ec8c16402a6555735690d179e36b00",
+  "modelIds": [
+    "minicpm5-2b",
+    "gemma-4-12b",
+    "minicpm5-15b-a2.5b"
+  ],
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return a JSON object with one field named status and value ready. Do not add explanation."
+      }
+    ],
+    "temperature": 0,
+    "seed": 154,
+    "max_tokens": 64,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "budget": {
+    "gpuAttempts": 1,
+    "gpuWallSeconds": 120,
+    "serverLoads": 3,
+    "generationCalls": 3,
+    "maxTokensPerCall": 64,
+    "newFitUpdates": 0,
+    "downloadBytes": 0,
+    "builds": 0
+  },
+  "sourcePins": {
+    "native_execution.py": "07ae3d199c49dae5904ce1188d9e9747e6912f67",
+    "test_native_execution.py": "0f7a094bc52e83a1e99d283e2631214a7bbc1bfd",
+    "native-execution-profiles.json": "f00476ce6749455d72fe6e6db44cb9ad866a9268",
+    "model-profiles.json": "d2c96267583ddd45c24092f1c8a88cab3aafbe17",
+    "m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2"
+  },
+  "question": "Can one parameterized execution adapter resolve three exact native models, verify actual model/runtime hashes, use a shared dual lease, invoke neutral generation and recover exact output, token counts, residency, and release without model-specific runner code?",
+  "pass": "10 contract tests pass before GPU; actual 3 separate model loads through the same NativeSession, 3 neutral calls, native BOS/token usage exact, full GPU weights/KV and context, budget/clean release, unchanged base hash. Output shape recorded but not semantic qualification. Stop on first error, preserve receipts; no automatic retry. Distinct C01 integration test, not reopening A03.",
+  "limits": "No real domain data, business model call, fit, heldout, downloads or builds. Fixed neutral request only. Registry/dispatch hashes are local exact-source controls, not general authorization or production scheduler. Snapshot job job_01M9AXCSV000R1DGMY6HQDB2QG both locks available, not reservation."
+}

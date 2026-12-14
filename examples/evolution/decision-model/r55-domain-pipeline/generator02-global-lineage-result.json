@@ -1,0 +1,8 @@
+{
+  "rows": 4000,
+  "uniqueQuestions": 3226,
+  "questionsRepeatedAcrossRecipeTiers": 0,
+  "uniqueDomainHostTypedRequests": 994,
+  "typedRequestsRepeatedAcrossRecipeTiers": 5,
+  "uniqueIds": 4000
+}

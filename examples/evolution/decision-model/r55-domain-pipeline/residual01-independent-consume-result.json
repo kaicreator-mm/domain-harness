@@ -1,0 +1,231 @@
+{
+  "schema": "dh-r55-residual01-independent-consumption/v1",
+  "status": "INDEPENDENT_REFERENCE_RECONSTRUCTED_SOURCE_BOUND_BASELINE_DIAGNOSTIC_COMPLETE",
+  "reviewComment": 7543387948,
+  "reviewBodySHA256": "0b6a360ecdb20e5d4c09ba75aec4a6cc0e4bccce4b8ecf7c1b0dcd83dd948f28",
+  "reference": {
+    "sha256": "f8dd3fe3df3b4584482cfb7beab636abbfdf5bc668672ad24ffa52845fee6966",
+    "bytes": 529351
+  },
+  "modelInputs": {
+    "sha256": "2555a1672eab73bed1a45b232349f6eaeb88cd715672629e98cc7f7b1f24e5e5",
+    "bytes": 780697
+  },
+  "groups": 66,
+  "expressions": 264,
+  "claims": 2100,
+  "spans": 4880,
+  "labelCounts": {
+    "SUPPORT": 458,
+    "OPPOSE": 904,
+    "IRRELEVANT": 3498,
+    "UNCERTAIN": 20
+  },
+  "aggregateCounts": {
+    "CONFLICT": 64,
+    "UNRESOLVED": 730,
+    "SUPPORTED": 292,
+    "INSUFFICIENT": 1014
+  },
+  "summary": {
+    "air-quality": {
+      "expressions": 28,
+      "claims": 140,
+      "spans": 280,
+      "labels": {
+        "SUPPORT": 76,
+        "OPPOSE": 104,
+        "IRRELEVANT": 100
+      },
+      "decisions": {
+        "S": 4,
+        "R": 12,
+        "X": 2,
+        "A": 4,
+        "C": 2,
+        "V": 2,
+        "T": 2
+      }
+    },
+    "catalog": {
+      "expressions": 156,
+      "claims": 1560,
+      "spans": 3800,
+      "labels": {
+        "IRRELEVANT": 3122,
+        "OPPOSE": 518,
+        "SUPPORT": 140,
+        "UNCERTAIN": 20
+      },
+      "decisions": {
+        "E": 80,
+        "P": 28,
+        "U": 10,
+        "C": 4,
+        "G": 10,
+        "H": 16,
+        "X": 8
+      }
+    },
+    "education-learning": {
+      "expressions": 52,
+      "claims": 260,
+      "spans": 520,
+      "labels": {
+        "SUPPORT": 164,
+        "OPPOSE": 180,
+        "IRRELEVANT": 176
+      },
+      "decisions": {
+        "S": 4,
+        "R": 26,
+        "X": 4,
+        "A": 8,
+        "C": 10
+      }
+    },
+    "repair-quote": {
+      "expressions": 28,
+      "claims": 140,
+      "spans": 280,
+      "labels": {
+        "SUPPORT": 78,
+        "OPPOSE": 102,
+        "IRRELEVANT": 100
+      },
+      "decisions": {
+        "S": 4,
+        "R": 12,
+        "X": 2,
+        "A": 4,
+        "C": 2,
+        "V": 2,
+        "T": 2
+      }
+    }
+  },
+  "byComponent": {
+    "C07": {
+      "expressions": 96,
+      "claims": 480,
+      "spans": 960
+    },
+    "C08": {
+      "expressions": 12,
+      "claims": 60,
+      "spans": 120
+    },
+    "C01": {
+      "expressions": 20,
+      "claims": 200,
+      "spans": 600
+    },
+    "C02": {
+      "expressions": 20,
+      "claims": 200,
+      "spans": 600
+    },
+    "C03": {
+      "expressions": 20,
+      "claims": 200,
+      "spans": 440
+    },
+    "C04": {
+      "expressions": 20,
+      "claims": 200,
+      "spans": 500
+    },
+    "C05": {
+      "expressions": 32,
+      "claims": 320,
+      "spans": 660
+    },
+    "C06": {
+      "expressions": 44,
+      "claims": 440,
+      "spans": 1000
+    }
+  },
+  "baseline": {
+    "claims": 624,
+    "spans": 1520,
+    "matchedSpans": 1184,
+    "matchedVectors": 304,
+    "matchedAggregates": 304,
+    "substantive": 336,
+    "substantiveMatched": 0,
+    "conflicts": 2,
+    "conflictsRetained": 0,
+    "confusion": {
+      "IRRELEVANT->IRRELEVANT": 1184,
+      "OPPOSE->IRRELEVANT": 246,
+      "SUPPORT->IRRELEVANT": 78,
+      "UNCERTAIN->IRRELEVANT": 12
+    }
+  },
+  "authorAgreement": {
+    "claims": 2100,
+    "spans": 4880,
+    "matchedSpans": 4176,
+    "matchedVectors": 1464,
+    "matchedAggregates": 1572,
+    "confusion": {
+      "SUPPORT->SUPPORT": 416,
+      "OPPOSE->OPPOSE": 314,
+      "OPPOSE->IRRELEVANT": 556,
+      "OPPOSE->SUPPORT": 24,
+      "IRRELEVANT->IRRELEVANT": 3426,
+      "IRRELEVANT->SUPPORT": 26,
+      "OPPOSE->UNCERTAIN": 10,
+      "SUPPORT->IRRELEVANT": 42,
+      "IRRELEVANT->OPPOSE": 46,
+      "UNCERTAIN->UNCERTAIN": 20
+    },
+    "byDomain": {
+      "air-quality": {
+        "claims": 140,
+        "spans": 280,
+        "matchedSpans": 206,
+        "matchedVectors": 84,
+        "matchedAggregates": 108
+      },
+      "catalog": {
+        "claims": 1560,
+        "spans": 3800,
+        "matchedSpans": 3372,
+        "matchedVectors": 1148,
+        "matchedAggregates": 1166
+      },
+      "education-learning": {
+        "claims": 260,
+        "spans": 520,
+        "matchedSpans": 388,
+        "matchedVectors": 150,
+        "matchedAggregates": 194
+      },
+      "repair-quote": {
+        "claims": 140,
+        "spans": 280,
+        "matchedSpans": 210,
+        "matchedVectors": 82,
+        "matchedAggregates": 104
+      }
+    },
+    "multiDecisions": {
+      "PRE_CALL_ASK->S": 12,
+      "SUBMIT_READ_ONLY_NATIVE->R": 50,
+      "HOLD->X": 8,
+      "PRE_CALL_ASK->A": 16,
+      "PRE_CALL_ASK->C": 14,
+      "HOLD->V": 4,
+      "SUBMIT_READ_ONLY_NATIVE->T": 4
+    }
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "modelCalls": 0,
+  "newNativeCalls": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Exact durable reviewer table reconstruction with independent counts; serialization differs from reviewer temporary receipt. Author comparison post-seal only. Risk-enriched source-only panel, not fit/evaluation split or proof of model benefit; frozen baseline only four supported claims. Visible pack is research-only; no dispatch or fit."
+}

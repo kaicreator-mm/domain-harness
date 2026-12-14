@@ -1,0 +1,127 @@
+{
+  "schema": "dh-decision-probability-panel/v1",
+  "status": "INFERENCE_COMPLETED_NOT_QUALIFIED",
+  "modelSha256": "c8c69c6b47e65588ade5539cf2f5c78401de7b4927519f6df3cb46c34b1154a6",
+  "profileSha256": "b191aead3399c9f1f372205a237d5c3705556bbae9c4bac151f145812550c43e",
+  "inputSha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+  "predictionInputSha256": "63457efe70992674b01db53ba4ff5af6c30b65ca14eebbac7703c60e959bb793",
+  "split": "calibration",
+  "mode": "conditioned",
+  "rows": [
+    {
+      "id": "independent-v1-c-procurement-approval-1",
+      "normal": {
+        "not-preview": 0.43795620437956206,
+        "preview": 0.3514648535146485,
+        "abstain": 0.21057894210578942
+      },
+      "reversed": {
+        "preview": 0.2158,
+        "not-preview": 0.5599,
+        "abstain": 0.2243
+      }
+    },
+    {
+      "id": "independent-v1-c-procurement-approval-2",
+      "normal": {
+        "not-preview": 0.41100000000000003,
+        "preview": 0.44070000000000004,
+        "abstain": 0.14830000000000002
+      },
+      "reversed": {
+        "preview": 0.3629,
+        "not-preview": 0.4763,
+        "abstain": 0.1608
+      }
+    }
+  ],
+  "trace": [
+    {
+      "id": "independent-v1-c-procurement-approval-1",
+      "order": "normal",
+      "requestSha256": "addf368fe47c523b339f838e584e18567b071bc3778260e82cbd1112dd4daedf",
+      "responseSha256": "b4311f63785a950a317cb1d81b592d28b41648767f184840107a4330bcfde9b0",
+      "batchMilliseconds": 608.8086279996787,
+      "batchRows": 2,
+      "usage": {
+        "input_tokens": 199,
+        "output_tokens": 0,
+        "state_tokens": 114,
+        "state_tokens_dropped": 0,
+        "truncated": false,
+        "truncated_questions": []
+      }
+    },
+    {
+      "id": "independent-v1-c-procurement-approval-2",
+      "order": "normal",
+      "requestSha256": "37362033761f39cdea67fa68e9857a329e782afc2fcbcd144904a5895d2cbca8",
+      "responseSha256": "60f3025cda22ea10a568d418dcea75ec72c790cf4b73f6fee4d7363d35b22c79",
+      "batchMilliseconds": 608.8086279996787,
+      "batchRows": 2,
+      "usage": {
+        "input_tokens": 198,
+        "output_tokens": 0,
+        "state_tokens": 113,
+        "state_tokens_dropped": 0,
+        "truncated": false,
+        "truncated_questions": []
+      }
+    },
+    {
+      "id": "independent-v1-c-procurement-approval-1",
+      "order": "reversed",
+      "requestSha256": "d93fea4746775b4d49a907fa773c7b911a73fd59972f977af1fd199389e9ee98",
+      "responseSha256": "8c1a5b9c9911a12bf49823840842c47275af82533acade51faa171e11b74063c",
+      "batchMilliseconds": 586.4778920004028,
+      "batchRows": 2,
+      "usage": {
+        "input_tokens": 199,
+        "output_tokens": 0,
+        "state_tokens": 114,
+        "state_tokens_dropped": 0,
+        "truncated": false,
+        "truncated_questions": []
+      }
+    },
+    {
+      "id": "independent-v1-c-procurement-approval-2",
+      "order": "reversed",
+      "requestSha256": "ee88e71aede7449878a309eb3dce019a85a6164152ab6f701113f17fb13fa643",
+      "responseSha256": "803c0c9857f10bb61999c69d437f7f140b76bcc8cd1aab0171a45f2b7b652b78",
+      "batchMilliseconds": 586.4778920004028,
+      "batchRows": 2,
+      "usage": {
+        "input_tokens": 198,
+        "output_tokens": 0,
+        "state_tokens": 113,
+        "state_tokens_dropped": 0,
+        "truncated": false,
+        "truncated_questions": []
+      }
+    }
+  ],
+  "device": "cpu",
+  "threads": 2,
+  "batch": 2,
+  "maxLen": 256,
+  "headMaxLen": 128,
+  "loadSeconds": 9.555544939998072,
+  "seconds": 11.21250900800078,
+  "runtime": {
+    "baseSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+    "architecture": {
+      "schema": "dh-laya-architecture/v2",
+      "kind": "unigram-control",
+      "depth": 1,
+      "seed": 110,
+      "loopLayer": 1,
+      "buckets": 4096,
+      "embeddingDim": 64
+    },
+    "adapterSha256": "503e1ce49f0c925cef7167b16c8b9342db77d9fafb11c4966bdd7c942d0bef41",
+    "torch": "2.5.1+cu121",
+    "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+    "runnerSha256": "83a856a449441a6fbf583270552be7745b8fbd82c051cde6a5d0aafaee9831b5"
+  }
+}

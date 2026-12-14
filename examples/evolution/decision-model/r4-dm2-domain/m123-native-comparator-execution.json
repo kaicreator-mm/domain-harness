@@ -1,0 +1,87 @@
+{
+  "schema": "dh-r52-m123-original-development-comparator-execution/v1",
+  "status": "ACTUAL_ORIGINAL_DEV_NATIVE_COMPARATOR_NEGATIVE_M04_L2_OPEN",
+  "sourceHead": "58b80d0f1685476d4156bc98612747a8738f5ff1",
+  "implementationBlob": "7a83e5b498001c0f95742062af86762fd0700c85",
+  "actualJob": "job_01M97C1PXA00NPGQ9BD7XXB207",
+  "exitCode": 0,
+  "scopeId": "catalog.grounded-budget-advisory/v1",
+  "sourceReceipt": "examples/evolution/decision-model/r4-dm2-domain/m123-native-comparator-receipt.json",
+  "sourceReceiptSha256": "08f8da7c1e2291eef4cded1267ff4307f77d52d9c7929c6dc01b3114c6b88d9d",
+  "rawRows": "examples/evolution/decision-model/r4-dm2-domain/m123-native-actual-rows.json",
+  "rawRowsSha256": "6210085aace0c4f63c1c6b3a11815763dbc1192b65f008e65064aa29835f2773",
+  "preScore": "examples/evolution/decision-model/r4-dm2-domain/m123-native-pre-score.json",
+  "preScoreSha256": "0b7b4e1dbbf799d961a3172e1a46cd80076445d2fdda58cb3be00aaa9e8acd77",
+  "oldDevelopmentDiagnosticBlob": "add0a757ff162925e4dc467e875fe562d0d55706",
+  "comparison": {
+    "sameOriginalDevCaseIds": 16,
+    "uniqueVisibleInputs": 8,
+    "nativeFixedM117": {
+      "actionMatch": 2,
+      "callSetMatch": 2,
+      "focusMatch": 2,
+      "factsMatch": 2,
+      "necessaryStructural": 2,
+      "expectedAsk": 2,
+      "correctAsk": 2,
+      "correctExplicitAsk": 0,
+      "abstain": 16,
+      "cases": 16,
+      "families": 8,
+      "uniqueVisibleInputs": 8,
+      "nativeCalls": 0,
+      "effects": 0,
+      "nativeOutputs": 0
+    },
+    "historicalBase": {
+      "proposalJson": 6,
+      "validExpectedAction": 0,
+      "correctCallSet": 0,
+      "focusMatch": 0,
+      "factsMatch": 0,
+      "expectedAsk": 2,
+      "correctAsk": 0,
+      "nativeCalls": 0,
+      "postJson": 0,
+      "postSchemaAndFocus": 0,
+      "necessaryGate": 0,
+      "effects": 0,
+      "cases": 16,
+      "proposalFocusDistribution": {
+        "UNSPECIFIED": 16
+      }
+    },
+    "historicalTuned": {
+      "proposalJson": 16,
+      "validExpectedAction": 14,
+      "correctCallSet": 8,
+      "focusMatch": 4,
+      "factsMatch": 8,
+      "expectedAsk": 2,
+      "correctAsk": 0,
+      "nativeCalls": 18,
+      "postJson": 8,
+      "postSchemaAndFocus": 2,
+      "necessaryGate": 0,
+      "effects": 0,
+      "cases": 16,
+      "proposalFocusDistribution": {
+        "feasibility": 16
+      }
+    },
+    "comparability": "Identical original development IDs/native scope, historical model runs reused. M117 native route uses compact projection internally but binds original full typed calls; it is a deterministic train-only comparator, not a replacement scope. Model and native metrics retain their original definitions; structural is not necessary semantic gate. Native policy abstained on every case; no tool execution triggered."
+  },
+  "limits": [
+    "Original fixed development partition only, already known; no new model, no candidate selection or formal affected reference.",
+    "M117 preexisting same-information policy frozen; output binding uses original native contract. No gold focus/call set or future results passed to chooser.",
+    "Native abstention and explicit semantic ASK reported separately. Structural match is not full semantic/business pass. Native templates do not guarantee all original semantic requirements.",
+    "No adjustment to M117 thresholds or rules from this development evaluation; no product Q or LR04A release.",
+    "All 16 guard invocations returned ASK due to abstention, zero actual Catalog tool calls; no successful native business execution or affirmative native semantic ASK. Do not call 2/16 a quality pass.",
+    "No candidate tuning on this development output; no model-independent quality ranking from this comparison."
+  ],
+  "next": {
+    "M04-L2": "Retain negative native/base/tuned development evidence. Do not relax abstention threshold on same dev to claim success; choose further model/semantic route through sealed affected reference or separately justified original-scope design.",
+    "LR03D": "Pending independent affected reference; LR04A blocked.",
+    "M02-LA": "Pending native language reference; formal adaptation blocked."
+  }
+}

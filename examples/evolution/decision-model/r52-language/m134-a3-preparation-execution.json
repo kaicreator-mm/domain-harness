@@ -1,0 +1,65 @@
+{
+  "schema": "dh-r52-m134-a3-preparation-execution/v1",
+  "status": "ACTUAL_TRAIN_PREFLIGHT_AND_CPU_MECHANISM_PASS_A3_RECIPE_FROZEN_GPU_FIT_PENDING",
+  "sourceHead": "4cf6eacdadbf3b5f5d7fe593125829d5a3082b20",
+  "preflightJob": {
+    "id": "job_01M97VJWW00067MK3D3QX0DMEW",
+    "exitCode": 0,
+    "receiptSha256": "cbb03d8b811f2459158cc1d51ee9701eb6f9b114f5fba8428a8c0d64c73fc589"
+  },
+  "unitJob": {
+    "id": "job_01M97VQGGS00PR5PB41HNFXH6D",
+    "exitCode": 0,
+    "tests": 4,
+    "passed": 4,
+    "pyCompile": 5
+  },
+  "initialImplementationJob": {
+    "id": "job_01M97VPV8300VR1A15E3D7GVC7",
+    "exitCode": 1,
+    "reason": "Syntax error in generated receipt dictionary; corrected before successful compilation and CPU unit tests."
+  },
+  "files": {
+    "a3_train_preflight.py": {
+      "blob": "5688dc012c5f3c1d5515a0945bd054623f1df6d6",
+      "sha256": "11f22eefd689de8143331d902a639b5b3b4622a8594f5875d953d7f7944b1f6a"
+    },
+    "m134-a3-train-preflight.json": {
+      "blob": "7282632b575aceacfec74a97b60028f063f35432",
+      "sha256": "cbb03d8b811f2459158cc1d51ee9701eb6f9b114f5fba8428a8c0d64c73fc589"
+    },
+    "m134-a3-bounded-recipe.json": {
+      "blob": "69afff5e36e474f130f8083b10c2d63c64ccacf1",
+      "sha256": "03fba9f946aa16754ec7a93436dbd07570d6e978e2d60e21a166a5ce1e4f87de"
+    },
+    "append_only_vocab.py": {
+      "blob": "8df405ee750248db17942bca09b34109dd5aaca5",
+      "sha256": "0708ff0ed89ef050bfa55ca9fa82ea702b319eba298661d92f06901002f209a0"
+    },
+    "test_append_only_vocab.py": {
+      "blob": "e0ac38f45ff7d82c4c6d12da73213a52e55da11b",
+      "sha256": "7572d9a9d94ba30bd8790e099a5ab18b49c076ae69669ef966e95127e503e577"
+    },
+    "language_fit_a3.py": {
+      "blob": "4cca9382f715532f8b858c766ae3c1c120cf1166",
+      "sha256": "8df53f24bd06ffdba32cbbd0206e4feb74d486efd6655629dc7280e209d2840f"
+    },
+    "language_eval_a3.py": {
+      "blob": "6e85b86f436ba7cdc1254b8db9987d471fd51b09",
+      "sha256": "09520ba1726cbb603b09084c07ec68b45408e61ba0ee23d89590b6758e23710e"
+    }
+  },
+  "decision": "Run one bounded A3 pilot because M122 sidecar mechanism is distinct, all 128 new rows receive input and target exposure in CPT, and train-only token cost is lower. Do not infer quality from compression.",
+  "trainableParameters": 724992,
+  "plannedUpdates": 69,
+  "actualUpdates": 0,
+  "actualModelLoads": 0,
+  "actualDevEvaluations": 0,
+  "heldout": "NOT_READ",
+  "limitations": [
+    "A3 logical output masks physical padding, A2 did not; difference is not an isolated tokenizer causal experiment.",
+    "Fixed token generation caps may permit different raw-text lengths. Use unchanged semantic gates and report actual latency/memory.",
+    "CPU unit tests are a toy-model mechanism control, not proof of Olmicro fit or cached decoding. Fit and evaluation are separate actual GPU jobs."
+  ],
+  "next": "Actual A3 fit and exact adapter reload, then matched dev evaluation and semantic review; no additional epochs."
+}

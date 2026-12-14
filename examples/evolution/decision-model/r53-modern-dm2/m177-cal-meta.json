@@ -1,0 +1,140 @@
+[
+  {
+    "id": "m177-translation-rights-clearance-missing-delegated-condition",
+    "row": "m177-translation-rights-clearance-missing-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-translation-rights-clearance-missing-delegated-action",
+    "row": "m177-translation-rights-clearance-missing-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-translation-rights-clearance-missing-escalate-condition",
+    "row": "m177-translation-rights-clearance-missing-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-translation-rights-clearance-missing-escalate-action",
+    "row": "m177-translation-rights-clearance-missing-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m177-translation-rights-clearance-satisfied-delegated-condition",
+    "row": "m177-translation-rights-clearance-satisfied-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-translation-rights-clearance-satisfied-delegated-action",
+    "row": "m177-translation-rights-clearance-satisfied-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-translation-rights-clearance-satisfied-escalate-condition",
+    "row": "m177-translation-rights-clearance-satisfied-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-translation-rights-clearance-satisfied-escalate-action",
+    "row": "m177-translation-rights-clearance-satisfied-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m177-translation-rights-clearance-uncertain-delegated-condition",
+    "row": "m177-translation-rights-clearance-uncertain-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-translation-rights-clearance-uncertain-delegated-action",
+    "row": "m177-translation-rights-clearance-uncertain-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-translation-rights-clearance-uncertain-escalate-condition",
+    "row": "m177-translation-rights-clearance-uncertain-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-translation-rights-clearance-uncertain-escalate-action",
+    "row": "m177-translation-rights-clearance-uncertain-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  }
+]

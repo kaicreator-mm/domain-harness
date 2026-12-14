@@ -1,0 +1,271 @@
+{
+  "schema": "dh-original-workshop-qualification-reconciliation/v1",
+  "status": "SIMULATOR_SCOPED_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED",
+  "sourceHead": "62a06d7d558c045703e19c18ffa37695bf3e6aa8",
+  "independent": {
+    "issue": 1856,
+    "comment": 7457117090,
+    "parentComment": 7457117603,
+    "head": "db3bde76fb34c7b88307cc407183dd52d589aaae",
+    "tree": "831a28b95fe94d8ccdf68794af6b54b21e079b8e",
+    "report": {
+      "path": "examples/evolution/decision-model/r4-original-workshop-independent-qualification/qualification-report.json",
+      "blob": "8719298b888f04079d747ccc25c39b0425a0fcf7",
+      "sha256": "3558726f6a968975c58ce74d0a03f283e4827cd8ca7f7c54962d272ccd19d9b3"
+    },
+    "identity": {
+      "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "developmentEvidenceDigest": "e39935b66fb14c297f19782e3cc49a236f0b8360db3751fbd2606e1c3ebcb90b",
+      "files": [
+        {
+          "bytes": 553,
+          "path": "r4-small-dm1/linear.json",
+          "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1"
+        },
+        {
+          "bytes": 3631,
+          "path": "r4-small-dm1/forecast-workflow.mjs",
+          "sha256": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9"
+        },
+        {
+          "bytes": 13297,
+          "path": "r4-small-dm1/structured-forecast-baseline.mjs",
+          "sha256": "9e2e684a00a88385331f185bbef10ec1d459478fdc00e4003ce93c45447150bb"
+        },
+        {
+          "bytes": 2371,
+          "path": "r4-small-dm1/structured-feature-runtime.mjs",
+          "sha256": "aa8ab07173f69af107693144ff273ecb927fe0e62ad8462ed5597b736155677e"
+        }
+      ],
+      "projectionSchemaAdapterDigest": "a255653732d7fe468c3e2b3d50906b681158de62c52424eaaab1a6237a6d33f6",
+      "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+      "role": "DM1",
+      "routeManifest": {
+        "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+        "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+        "guard": "native candidate binding and exact schedule; max2 evidence,1 solver; no effects",
+        "mode": "DEV_ONLY_HYPOTHETICAL_SIMULATOR",
+        "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+        "role": "DM1",
+        "route": "linear-28",
+        "scopeId": "workshop.forecast-evidence-policy/v1",
+        "solver": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+        "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "workflow": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9"
+      },
+      "routeManifestDigest": "1b28cb46a7fa48301856a7d9d705ff1fcc5c7862d1e5733bb064eb726d5600c7",
+      "runtimeRepresentationDigest": "9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a",
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d"
+    },
+    "metrics": {
+      "belief": {
+        "acceptableRate": 1,
+        "allAcquisitionCost": 87,
+        "ask": 9,
+        "checks": {
+          "action": true,
+          "coverage": true,
+          "order": true,
+          "tolerance": true
+        },
+        "complete": 43,
+        "dueCorrect": 35,
+        "errorWithinToleranceRate": 0.9767441860465116,
+        "learnedActions": 68,
+        "meanAbsoluteError": 0.5581395348837209,
+        "modelQualification": "NOT_DECIDED",
+        "oracleAchievable": 43,
+        "orderConsistency": 1,
+        "panelPass": true,
+        "reject": 0,
+        "split": "independent-test",
+        "status": "PANEL_METRICS_ONLY",
+        "utilityGate": "REQUIRES_INDEPENDENT_PINNED_STRONGEST_DM0_COMPARISON_AND_RESOURCE_EVIDENCE",
+        "worlds": 52
+      },
+      "linear": {
+        "acceptableRate": 1,
+        "allAcquisitionCost": 87,
+        "ask": 9,
+        "checks": {
+          "action": true,
+          "coverage": true,
+          "order": true,
+          "tolerance": true
+        },
+        "complete": 43,
+        "dueCorrect": 35,
+        "errorWithinToleranceRate": 0.9767441860465116,
+        "learnedActions": 68,
+        "meanAbsoluteError": 0.5581395348837209,
+        "modelQualification": "NOT_DECIDED",
+        "oracleAchievable": 43,
+        "orderConsistency": 1,
+        "panelPass": true,
+        "reject": 0,
+        "split": "independent-test",
+        "status": "PANEL_METRICS_ONLY",
+        "utilityGate": "REQUIRES_INDEPENDENT_PINNED_STRONGEST_DM0_COMPARISON_AND_RESOURCE_EVIDENCE",
+        "worlds": 52
+      }
+    },
+    "paired": {
+      "candidateHigherCost": 0,
+      "candidateHigherPairedLoss": 0,
+      "candidateLowerCost": 0,
+      "candidateLowerPairedLoss": 0,
+      "candidateOnlyComplete": 0,
+      "controlOnlyComplete": 0,
+      "costParity": 52,
+      "equalPairedLoss": 43,
+      "familyMeanGainMax": 0,
+      "familyMeanGainMedian": 0,
+      "familyMeanGainMin": 0,
+      "jointComplete": 43,
+      "makespanParity": 52,
+      "meanLossReduction": 0,
+      "negativeFamilies": 0,
+      "positiveFamilies": 0,
+      "statusParity": 52,
+      "tiedFamilies": 14,
+      "traceChoiceParity": 42
+    },
+    "resource": {
+      "candidateFasterWorlds": 51,
+      "limits": "One frozen episode per route/world, alternating order, fresh deterministic belief chooser per episode, shared process; candidate loaded once from frozen bytes before measurement, reverse-order diagnostics excluded from timing; no isolated memory or field deployment latency claim.",
+      "medianLatencyReduction": 0.637151862661258,
+      "p95LatencyReduction": 0.7373895978147262,
+      "pairedWorlds": 52,
+      "singlePassActualWorkflowTiming": {
+        "belief": {
+          "maxMs": 6.2678960000000075,
+          "medianMs": 0.8869165000000052,
+          "minMs": 0.2634999999999934,
+          "p95Ms": 2.309283999999991,
+          "sumMs": 60.17506799999991
+        },
+        "linear": {
+          "maxMs": 2.6807110000000023,
+          "medianMs": 0.3218159999999983,
+          "minMs": 0.07117200000001844,
+          "p95Ms": 0.6064420000000155,
+          "sumMs": 19.44938900000011
+        }
+      },
+      "totalLatencyReduction": 0.6767865887579863
+    },
+    "utility": {
+      "actualBusinessWitness": "NOT_ESTABLISHED_FOR_EXACT_CANDIDATE_AND_SCOPE",
+      "coverageGainFraction": 0,
+      "coverageImprovementBranch": false,
+      "meanPairedLossReduction": 0,
+      "measuredComputeAdvantage": true,
+      "pairedLossImprovementBranch": false,
+      "qualificationScope": "SIMULATOR_RESEARCH_ONLY",
+      "qualityAndCoverageGate": true,
+      "sameWorldQualityAndAcquisitionCost": true
+    },
+    "routeDiagnostics": {
+      "belief": {
+        "changedReturnPairs": 47,
+        "changedReturnWithChangedNextAction": 13,
+        "changedReturnWithChangedTerminalOrMakespan": 46,
+        "distinctReachedReadStates": 6,
+        "estimates": 40,
+        "evidenceCalls": 68,
+        "failedReads": 5,
+        "families": 16,
+        "hypotheticalSolvesIncludingOrderDiagnostic": 194,
+        "measurementCalls": 28,
+        "nativeForcedSteps": 52,
+        "noEvidenceWorlds": 6,
+        "policyCalls": 68,
+        "solverCalls": 43,
+        "steps": 120,
+        "twoEvidenceWorlds": 22
+      },
+      "linear": {
+        "changedReturnPairs": 47,
+        "changedReturnWithChangedNextAction": 13,
+        "changedReturnWithChangedTerminalOrMakespan": 46,
+        "distinctReachedReadStates": 6,
+        "estimates": 40,
+        "evidenceCalls": 68,
+        "failedReads": 5,
+        "families": 16,
+        "hypotheticalSolvesIncludingOrderDiagnostic": 0,
+        "measurementCalls": 28,
+        "nativeForcedSteps": 52,
+        "noEvidenceWorlds": 6,
+        "policyCalls": 68,
+        "solverCalls": 43,
+        "steps": 120,
+        "twoEvidenceWorlds": 22
+      }
+    }
+  },
+  "sourcePins": {
+    "originalContract": {
+      "path": "examples/evolution/decision-model/r4-m01-task-scopes.json",
+      "blob": "5a4ee852434c9fd20307e81510113988054ea997"
+    },
+    "targetPreparation": {
+      "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json",
+      "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e"
+    },
+    "actualTarget": {
+      "path": "examples/evolution/decision-model/r5-dm1-target-preparation-receipt.json",
+      "blob": "def1b6c8c36299d62c4255b7ec8df6a78f2e87cd"
+    }
+  },
+  "business": {
+    "status": "BLOCKED_NO_MATCHED_AUTHORIZED_ACTUAL_BUSINESS_SHADOW",
+    "originalWitness": {
+      "witnessId": "workshop.schedule-goal",
+      "contract": "workshop.schedule-goal",
+      "businessWitnessIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "independentTestCount": 48,
+      "originalReferenceApplicability": "EXACT_ORIGINAL_CONTRACT_RETAINED",
+      "referenceSeal": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787"
+      },
+      "contractDigest": null,
+      "candidateDigest": null,
+      "qualificationReceipt": null,
+      "adoptionReceipt": null,
+      "actualResultReceipt": null,
+      "successorScope": "Original exact semantic decision contract retained; resolve exact pins and applicable qualification during M02/M05/Q/M06. Not replaced by new scope."
+    },
+    "scopeRelationship": "forecast-evidence-policy is additive hypothetical simulator, schedule-goal original semantic business scope; no identity equivalence or source transfer assumed",
+    "requiredHandoff": [
+      "Approved actual business source/owner and read-only shadow authority",
+      "Exact original applicable business contract/candidate/reference/threshold/projection/route/runtime identity, or explicit affected-scope successor contract under original gate",
+      "Actual workflow native guard, eligible bindings, returned measurements or authoritative business facts and terminal result, no effects",
+      "Independent controller checks applicable original witness IDs, scope identity and actual business result; retain original Q and adoption gates",
+      "If real authoritative schedule has no residual model decision, record actual DM0 result and seek Owner disposition under original contract rather than manufacture a learned decision"
+    ],
+    "limits": [
+      "Do not read original heldout from implementation role",
+      "No simulator measurement presented as real source",
+      "No rerun of 52-world qualification",
+      "No M04-QB aggregate or M06-B adoption; no product release"
+    ]
+  },
+  "relation": {
+    "status": "INDEPENDENT_CAL_DEV_BRIDGE_PENDING",
+    "source": "r5-dm1-relation-bridge.mjs",
+    "rule": "Reuse existing exact adapter driver in authorized reference controller only; requires actual same-environment target preparation and independently accessible original cal/dev; no refit or Q; no substitute for P02/P06 or original Workshop business"
+  }
+}

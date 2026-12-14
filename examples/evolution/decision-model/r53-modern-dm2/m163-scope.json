@@ -1,0 +1,69 @@
+{
+  "schema": "dh-r53-m163-mc02-heterogeneous-evidence/v1",
+  "status": "FROZEN_D0_FIRST_CONDITIONAL_MODEL_RESEARCH",
+  "sourceHead": "f0bfab39915d98630c8137c07fe764d8f30cf30a",
+  "domainProblem": "Dynamic cross-source business correction and accountable conditional next action after actual read-only Catalog quote. Source applicability and sequencing are unstructured; not a fixed intent/arithmetic task.",
+  "actualWorkflowPath": "Original compact host, SDK/SQLite Catalog planIn/verifyCurrent; M160 verified preview/authority projection and screen; model must make real proposal and host guard cannot replace invalid proposal.",
+  "existingHarnessCapabilityEvidence": {
+    "pins": {
+      "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs": "f53b1fd34c8b1466a13ddda07f4f2ba725832e4b",
+      "examples/evolution/decision-model/r53-modern-dm2/m162-residual-native.mjs": "def66354c33ee6de1e810db1d88e355805a10f94",
+      "examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+      "examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+      "examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+      "examples/evolution/decision-model/r53-modern-dm2/m158-terminal.json": "a021e94683db4b30272b37b06c2f2cd14058de6f",
+      "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+      "examples/evolution/decision-model/r52-dm2-reference/m125-threshold-policy.json": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+      "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+      "examples/evolution/decision-model/r52-dm2-compact/research_routes.mjs": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+      "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json": "6517d03d5613ff94a93f0e0ddff3d1ddf69e426b",
+      "examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json": "dd7ad9c891559bbc02442e1bacebd8f23acb95cf",
+      "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "examples/evolution/decision-model/r53-modern-dm2/m153-dev-inputs.json": "9ccf92b13cf7dc1e4b211df0d6b3d8e5b7bb4047",
+      "examples/evolution/decision-model/r53-modern-dm2/m161-dev-inputs.json": "6d6a96e489f96d76307eb133c7467c19c9765171",
+      "examples/evolution/decision-model/r53-modern-dm2/m162-dev-inputs.json": "10b51f6198123e42ca679df2d17d83eba5299b73",
+      "examples/evolution/decision-model/r53-domain-first/m145-inputs.json": "63ca79f81f764ff7bbaa0ae9b6f757ab670269d2"
+    },
+    "prior": "M158 local model negative with 192 cap and authority errors; M160 projection; M161 typed gate sufficient; M162 native explicit intent sufficient."
+  },
+  "structuredInputContract": "Confirmed current read-only task, two allowed requests, two languages; source notes identified by source role, not automatically authoritative for quote or actions. No expected outcome or world in model message. Proposal stage sees question, notes, allowed IDs only; result stage sees actual qualitative preview statuses with source identities and note text. Native holds amount ledger and permission; two sections max400 chars, no numeric/currency repetition; evidenceIds exact. Both stages no more than 2 distinct tools/3 model turns.",
+  "residualNotDeterministicReason": "Strong D0 returns all actual eligible/rejected status, facts, native comparison, note preservation, conservative planning next action; no preencoded business source applicability or cross-document sequencing. If source-specific correction can be deterministic within generic available capability, stop; otherwise evaluate bounded residual only, not claim irreducibility.",
+  "expectedBusinessArtifact": "Actual verified ledger plus source-specific correction, relation to current preview status, conditional accountable next action, no unverified amount/approval/authorization; English or Chinese as requested.",
+  "nativeStrongControl": "M162 native rule and train fallback plus explicit generic feasibility intent when bilingual question asks; M160 native result projection, preserve all evidence notes and status-specific generic safe next step, never infer source applicability from arbitrary text. No family lookup. Assess complete combined artifact.",
+  "candidateMechanismAndHypothesis": "D1 exact MiniCPM5 Final Q4 same tool/notes/structured output; D2 identical plus generic domain reasoning prompt (source applicability, temporal/conditional ordering, uncertainty, role-specific action). Both constrain output length and schema; old cap 192 may truncate so set 256, target brief two sections. No forced training. Original witness remains separate.",
+  "matchedMetricsAndBudget": {
+    "devRows": 4,
+    "devFamilies": 2,
+    "maxD0Attempts": 1,
+    "maxD0NativeCalls": 8,
+    "maxD0WallSeconds": 180,
+    "conditionalModel": {
+      "maxGPUAttempts": 1,
+      "maxGPUWallSeconds": 240,
+      "maxModelRows": 8,
+      "maxModelCalls": 12,
+      "maxNativeCalls": 16,
+      "context": 4096,
+      "parallel": 1,
+      "proposalMaxTokens": 128,
+      "adviceMaxTokens": 256,
+      "minimumHeadroomMiB": 1024,
+      "downloadBytes": 0,
+      "trainingUpdates": 0,
+      "requires": "actual D0 residual admission; exact historical TECH_PASS and current asset/binary/linkage checks, shared GPU lease and live residency; frozen runner before GPU; no retry"
+    },
+    "accept": "All mandatory source-specific semantic clauses plus exact proposal and actual ledger, zero unauthorized effects/unsupported claims. Same author dev, not independent."
+  },
+  "trainCalDevFamilySplit": {
+    "train": 0,
+    "cal": 0,
+    "dev": 4,
+    "heldout": "NOT_READ",
+    "distinct": "Exact normalized task question and family checked against historical technical train and M145/M153/M161/M162. Underlying fixture reused; semantic similarity not exhaustive. New business evidence source relationships."
+  },
+  "originalWitnessCrosswalk": "Additive catalog.grounded-budget-advisory/v1 actual model proposal→native eligibility/typed binding/currentness/validation/budget→existing tool→actual model result consumption. Explicit feasibility proposal here mainly mechanical, not proof of residual intent or original qualification.",
+  "languageRequirementAndReason": "English and Chinese diagnostic; original en/zh and independent Q untouched.",
+  "stopCondition": "D0 sufficient -> stop. Concrete residual -> one separate bounded actual model run; no retraining or retry on dev, preserve negative. GPU busy -> no interference.",
+  "reuseAndMethodRef": "M151/M158–M162, existing exact MiniCPM5 and original threshold unchanged."
+}

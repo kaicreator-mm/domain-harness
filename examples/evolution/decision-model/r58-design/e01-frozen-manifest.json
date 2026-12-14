@@ -1,0 +1,73 @@
+{
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "purpose-contract",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+      },
+      {
+        "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "purpose-contract",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "purpose-contract",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "purpose-contract",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "9ac25060547b277d3675cc3107fb27e785accfae1f3f33376e6a5704677190bd",
+    "sourceHead": "12bb4f739353119018085af5c91b2229c5edc714",
+    "unitId": "E01"
+  },
+  "manifestDigest": "59e7dabeec4088bb8379a8b6414e20615699f892e000de2705c1ecf7438e7df2",
+  "reviewReceipt": {
+    "comment": 7673765470,
+    "exactHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+    "issue": 1847,
+    "pr": 1855,
+    "reviewer": "kaicreator-mm",
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-frozen-manifest/v1",
+  "scopePairs": [
+    {
+      "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+      "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+    },
+    {
+      "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+      "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+    },
+    {
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+    },
+    {
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+    }
+  ],
+  "sourcePin": {
+    "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1",
+    "head": "12bb4f739353119018085af5c91b2229c5edc714",
+    "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-scope-register.json"
+  },
+  "status": "FROZEN_APPROVED_EXACT"
+}

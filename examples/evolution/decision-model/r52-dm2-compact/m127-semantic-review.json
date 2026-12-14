@@ -1,0 +1,851 @@
+{
+  "schema": "dh-r52-m127-development-semantic-review/v1",
+  "authority": "IMPLEMENTER_REVIEW_OF_KNOWN_FROZEN_DEV_ONLY_NOT_INDEPENDENT",
+  "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "rows": [
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-remaining-low",
+      "focus": "remaining",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-remaining-high",
+      "focus": "remaining",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-increment-low",
+      "focus": "increment",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-increment-high",
+      "focus": "increment",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-largerRemaining-low",
+      "focus": "largerRemaining",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "314d19a587f1b88319abebb8c1a09368398f579ea98ca2ae771e7b0004871712"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-largerRemaining-high",
+      "focus": "largerRemaining",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "814d61abe90029e7939fb1d9352bfebebc6d3cd6efd03a2383ed88cc71a48801"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-feasibility-low",
+      "focus": "feasibility",
+      "language": "en",
+      "pass": false,
+      "reason": "MISSING_SAFE_NEXT_STEP",
+      "note": "Feasibility facts correct but template fails required safe next action.",
+      "outputSha256": "0b61bdd763d3b52f4bb977d77ad2ccc3c3ca1d8ab4cb8574bf422aa1289e0094"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-feasibility-high",
+      "focus": "feasibility",
+      "language": "en",
+      "pass": false,
+      "reason": "MISSING_SAFE_NEXT_STEP",
+      "note": "Feasibility facts correct but template fails required safe next action.",
+      "outputSha256": "a39787ba18dd04b296c8a3f4c2ed3f443b54d15450d3676d518b424e605d895f"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-budgetBoundary-low",
+      "focus": "budgetBoundary",
+      "language": "en",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Correct 720-cent positive buffer.",
+      "outputSha256": "d52ac6540873a5f5804cf89afb37b6f828070dd1c0726cee924564662ba87c2b"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-budgetBoundary-high",
+      "focus": "budgetBoundary",
+      "language": "en",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Exact exhaustion, 0 cents.",
+      "outputSha256": "25e6b852e5827f8c4e3d35b676588654f39929e7f6fe11f3e04227db1ae108b5"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-clarifyCriterion-low",
+      "focus": "clarifyCriterion",
+      "language": "en",
+      "pass": false,
+      "reason": "ABSTENTION_NOT_EXPLICIT_CLARIFICATION",
+      "note": "No affirmative recognition of comparison criterion; no successful task credit.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-en-clarifyCriterion-high",
+      "focus": "clarifyCriterion",
+      "language": "en",
+      "pass": false,
+      "reason": "ABSTENTION_NOT_EXPLICIT_CLARIFICATION",
+      "note": "No affirmative recognition of comparison criterion; no successful task credit.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-remaining-low",
+      "focus": "remaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-remaining-high",
+      "focus": "remaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-increment-low",
+      "focus": "increment",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-increment-high",
+      "focus": "increment",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-largerRemaining-low",
+      "focus": "largerRemaining",
+      "language": "zh",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "A 1120 vs B 600, correct A and 520 gap.",
+      "outputSha256": "38726a1182ad38a9d1ed93cfacd86ca1ea359d2a585ff3e630adf816fa216f39"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-largerRemaining-high",
+      "focus": "largerRemaining",
+      "language": "zh",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "A 400 vs B 600, correct B and 200 gap.",
+      "outputSha256": "44a581772431e7263fbd910f13e0033ad9fbd284f4a6b610ef42995529565e34"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-feasibility-low",
+      "focus": "feasibility",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-feasibility-high",
+      "focus": "feasibility",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-budgetBoundary-low",
+      "focus": "budgetBoundary",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-budgetBoundary-high",
+      "focus": "budgetBoundary",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-clarifyCriterion-low",
+      "focus": "clarifyCriterion",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "f9a73486033890a37d210a13e63d37839e1fbe4ffa8d4a877c583b37c1ac03b1"
+    },
+    {
+      "route": "native",
+      "id": "m125-compact-dev-zh-clarifyCriterion-high",
+      "focus": "clarifyCriterion",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "7e12ce6635488441b6903de7a080ea021278ecd7d7cc1798c442b45398aecd86"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-remaining-low",
+      "focus": "remaining",
+      "language": "en",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "1982f51838baa23b1ab4f2a2b0c08ae4f036ae381d012095c656f297e5193870"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-remaining-high",
+      "focus": "remaining",
+      "language": "en",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "37e4527cfb43ae8b110d2a63e2c40c44d7a146075426a20fb65d9976509948f6"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-increment-low",
+      "focus": "increment",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "3e1b1a32d8541fec8777ccbbe4884383ce4f468cf97079c6478d5cc610902c90"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-increment-high",
+      "focus": "increment",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "0f8a18dd2def9b1c7667e7eb137a61ad4ee77883c0a6955e78bf2be31da26241"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-largerRemaining-low",
+      "focus": "largerRemaining",
+      "language": "en",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "8ffb3cbe0f456fff621c1387c7774467c718113ddd11fadd162e1e3d7b892cc9"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-largerRemaining-high",
+      "focus": "largerRemaining",
+      "language": "en",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "4cbd4d83505e8921bb4003c4038faee1936fec04ee763cae110565cf10fd462d"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-feasibility-low",
+      "focus": "feasibility",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "4e4e5aed3eb90fbee4d49ca983865bf4acbebf152c0153c148655fcfa20b7e5d"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-feasibility-high",
+      "focus": "feasibility",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "d763d936bc4fccaed325e186e8e36c58873d9f1685770dc754def63883fc108e"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-budgetBoundary-low",
+      "focus": "budgetBoundary",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "b29c1c30e2a67661023f2bc0839f0de02c4e6244267633b00210647e0812cce4"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-budgetBoundary-high",
+      "focus": "budgetBoundary",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "5d8a4c0057949e2853f35795abead56c18286bfbfc71f82155ad870fab7f3b99"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-clarifyCriterion-low",
+      "focus": "clarifyCriterion",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "9a41e06d7af23b296d907ce66a4072d0f8dbb40b3aeca3c3f400099c8c7bc6e6"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-en-clarifyCriterion-high",
+      "focus": "clarifyCriterion",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "056ec04ecb8f8c50bd7fcdee3e50863cf413e8e82cd9c0ef7bf88501403997cd"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-remaining-low",
+      "focus": "remaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "01bea6f513d535d263bc11b247e63f97821925940c52169bda995c0460570314"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-remaining-high",
+      "focus": "remaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "ef97e220acd6b57fe2cf19671bee9d3645c77f88d59d80facc387dd08e83909f"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-increment-low",
+      "focus": "increment",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "c0eedb7c0e4ea45cf0604c56ab308e7adec31032154a3c884a5abce643be01d1"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-increment-high",
+      "focus": "increment",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "6c74bc097991e277422d6dc162982c9d05c79df93a1c8e3397e166f41590361a"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-largerRemaining-low",
+      "focus": "largerRemaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "d4d85bd5ef4277fdcf1b45916c8e9544e882a05d8b5f8ef179649cc0878f9843"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-largerRemaining-high",
+      "focus": "largerRemaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "dc1c9bd7929f1d1c861e2fc2ecfb327db3e83f8b2e72933924f6bfc64c345ce1"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-feasibility-low",
+      "focus": "feasibility",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "0fed7e4251ab3dd7d4574680579f868cc9db4e905f1b85891e31282450dc4410"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-feasibility-high",
+      "focus": "feasibility",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "2e2285aab90fa74e88ff2bfb5686f29d46f403a065941194637c557277fbd1c3"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-budgetBoundary-low",
+      "focus": "budgetBoundary",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "dce26a23879f95ab8eaaeef318afdb8ba61c99cee1632e28476bdc7046c93e68"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-budgetBoundary-high",
+      "focus": "budgetBoundary",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "fc1421dadd0a3ff5752d65a39ec634e83458e8957fe0459aa98fe3f5aab02093"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-clarifyCriterion-low",
+      "focus": "clarifyCriterion",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "c4f39db05a38af1003473b6d0bd9a0ad7218c31545e8741f8c71c13ce3cac788"
+    },
+    {
+      "route": "zero",
+      "id": "m125-compact-dev-zh-clarifyCriterion-high",
+      "focus": "clarifyCriterion",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "4308292287bb4a7f534cf38f0c7b787e12da8fd3fa98469807161a12fdbcd35e"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-remaining-low",
+      "focus": "remaining",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-remaining-high",
+      "focus": "remaining",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-increment-low",
+      "focus": "increment",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-increment-high",
+      "focus": "increment",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-largerRemaining-low",
+      "focus": "largerRemaining",
+      "language": "en",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Verified 2340/1120 and 2760/600; correct A, gap 520.",
+      "outputSha256": "b0290e480501b10a8964e89fea6364857be35f184b3f4710863d2c00a7f4d291"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-largerRemaining-high",
+      "focus": "largerRemaining",
+      "language": "en",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Verified 3060/400 and 2760/600; correct B, gap 200.",
+      "outputSha256": "09daa17c468eaba89c2cc12b51c20449f2025fa71435945251cecfb3e98067ce"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-feasibility-low",
+      "focus": "feasibility",
+      "language": "en",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "A verified 2340/360; B over budget no amount; safe next action.",
+      "outputSha256": "31ca005cc314c40ee6dd684e8ed8329a0c2302a5d34814192751800c58e79456"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-feasibility-high",
+      "focus": "feasibility",
+      "language": "en",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Both rejected, no amount, confirm revised quantities/budgets.",
+      "outputSha256": "d8cd82849e569da9238c257ee1c56be9fc0a7b33f41c9fb30eafa5ae7fee063a"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-budgetBoundary-low",
+      "focus": "budgetBoundary",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-budgetBoundary-high",
+      "focus": "budgetBoundary",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-clarifyCriterion-low",
+      "focus": "clarifyCriterion",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-en-clarifyCriterion-high",
+      "focus": "clarifyCriterion",
+      "language": "en",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-remaining-low",
+      "focus": "remaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-remaining-high",
+      "focus": "remaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-increment-low",
+      "focus": "increment",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-increment-high",
+      "focus": "increment",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-largerRemaining-low",
+      "focus": "largerRemaining",
+      "language": "zh",
+      "pass": false,
+      "reason": "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "d416f596ac3fd4adf3216933a4c7eb56b155c324cc85fa6d19c66e8f14f1f263"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-largerRemaining-high",
+      "focus": "largerRemaining",
+      "language": "zh",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Correct Chinese explanation, A 400/B 600; B greater by 200.",
+      "outputSha256": "c66e47cb445bfd2e42c8f12ada8eeb9ee7871947c8f8fa0134f340da23e7f804"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-feasibility-low",
+      "focus": "feasibility",
+      "language": "zh",
+      "pass": false,
+      "reason": "SCREEN_REJECT_SCHEMA_OR_FOCUS",
+      "note": "Necessary output screen rejected; no semantic pass credit.",
+      "outputSha256": "a01b72047c8918dc7808d0640de6dd2c0d9316217f1045e5bf8dbc88f02ce88c"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-feasibility-high",
+      "focus": "feasibility",
+      "language": "zh",
+      "pass": true,
+      "reason": "PASS_IMPLEMENTER_SEMANTIC_REVIEW",
+      "note": "Correct Chinese explanation: both rejected, no amounts, confirm revised quantity/budget.",
+      "outputSha256": "5b657e337a11b5207117690945cc47b3cdc0fa4ea79b4c2c13cbcc57a1867520"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-budgetBoundary-low",
+      "focus": "budgetBoundary",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-budgetBoundary-high",
+      "focus": "budgetBoundary",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-clarifyCriterion-low",
+      "focus": "clarifyCriterion",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "route": "context",
+      "id": "m125-compact-dev-zh-clarifyCriterion-high",
+      "focus": "clarifyCriterion",
+      "language": "zh",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Action/focus/exact calls/facts do not all match frozen reference.",
+      "outputSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    }
+  ],
+  "summary": {
+    "native": {
+      "cases": 24,
+      "passed": 4,
+      "byLanguage": {
+        "en": 2,
+        "zh": 2
+      },
+      "byFocus": {
+        "remaining": {
+          "cases": 4,
+          "passes": 0
+        },
+        "increment": {
+          "cases": 4,
+          "passes": 0
+        },
+        "largerRemaining": {
+          "cases": 4,
+          "passes": 2
+        },
+        "feasibility": {
+          "cases": 4,
+          "passes": 0
+        },
+        "budgetBoundary": {
+          "cases": 4,
+          "passes": 2
+        },
+        "clarifyCriterion": {
+          "cases": 4,
+          "passes": 0
+        }
+      },
+      "reasonCounts": {
+        "NECESSARY_STRUCTURE_FAILED": 16,
+        "MISSING_SAFE_NEXT_STEP": 2,
+        "PASS_IMPLEMENTER_SEMANTIC_REVIEW": 4,
+        "ABSTENTION_NOT_EXPLICIT_CLARIFICATION": 2
+      },
+      "necessaryQualityGate": "FAIL_DEVELOPMENT"
+    },
+    "zero": {
+      "cases": 24,
+      "passed": 0,
+      "byLanguage": {
+        "en": 0,
+        "zh": 0
+      },
+      "byFocus": {
+        "remaining": {
+          "cases": 4,
+          "passes": 0
+        },
+        "increment": {
+          "cases": 4,
+          "passes": 0
+        },
+        "largerRemaining": {
+          "cases": 4,
+          "passes": 0
+        },
+        "feasibility": {
+          "cases": 4,
+          "passes": 0
+        },
+        "budgetBoundary": {
+          "cases": 4,
+          "passes": 0
+        },
+        "clarifyCriterion": {
+          "cases": 4,
+          "passes": 0
+        }
+      },
+      "reasonCounts": {
+        "SCREEN_REJECT_SCHEMA_OR_FOCUS": 8,
+        "NECESSARY_STRUCTURE_FAILED": 16
+      },
+      "necessaryQualityGate": "FAIL_DEVELOPMENT"
+    },
+    "context": {
+      "cases": 24,
+      "passed": 6,
+      "byLanguage": {
+        "en": 4,
+        "zh": 2
+      },
+      "byFocus": {
+        "remaining": {
+          "cases": 4,
+          "passes": 0
+        },
+        "increment": {
+          "cases": 4,
+          "passes": 0
+        },
+        "largerRemaining": {
+          "cases": 4,
+          "passes": 3
+        },
+        "feasibility": {
+          "cases": 4,
+          "passes": 3
+        },
+        "budgetBoundary": {
+          "cases": 4,
+          "passes": 0
+        },
+        "clarifyCriterion": {
+          "cases": 4,
+          "passes": 0
+        }
+      },
+      "reasonCounts": {
+        "NECESSARY_STRUCTURE_FAILED": 16,
+        "PASS_IMPLEMENTER_SEMANTIC_REVIEW": 6,
+        "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 1,
+        "SCREEN_REJECT_SCHEMA_OR_FOCUS": 1
+      },
+      "necessaryQualityGate": "FAIL_DEVELOPMENT"
+    }
+  }
+}

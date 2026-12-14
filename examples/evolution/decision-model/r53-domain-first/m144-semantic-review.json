@@ -1,0 +1,181 @@
+{
+  "schema": "dh-r53-m144-semantic-review/v1",
+  "authority": "IMPLEMENTER_FROZEN_DEV_REVIEW_NOT_INDEPENDENT",
+  "actualRowsSha256": "5f9f74e06d906bf4a8178558172e2e11c4ef1864e45ff794d5559e116c4997f1",
+  "referenceSha256": "339856471609fe127dc50766c7206bf900973f016998b8f1c17807a3ca1db917",
+  "metrics": {
+    "D0": {
+      "cases": 5,
+      "passes": 3,
+      "schemaPasses": 5
+    },
+    "P0": {
+      "cases": 5,
+      "passes": 0,
+      "schemaPasses": 0,
+      "promptTokens": 10917,
+      "medianSeconds": 5.3722310370067134,
+      "generatedTokens": 794,
+      "capReached": 0
+    },
+    "P1": {
+      "cases": 5,
+      "passes": 0,
+      "schemaPasses": 0,
+      "promptTokens": 5866,
+      "medianSeconds": 6.1852016750199255,
+      "generatedTokens": 778,
+      "capReached": 0
+    }
+  },
+  "projectionPromptReduction": 0.4626728954841074,
+  "rows": [
+    {
+      "id": "compound-cost-duration",
+      "route": "D0",
+      "schemaPass": true,
+      "pass": false,
+      "note": "Ledger contains controlled comparison and accurate facts, but residual does not explicitly reject supplier-only attribution or coordinate lead-time and repair-duration verification.",
+      "outputSha256": "8068c2bfdbef4d3a16fbc9303d233a8c48a59fd11f22b09f363d2329a237d66f"
+    },
+    {
+      "id": "compound-service-delivery",
+      "route": "D0",
+      "schemaPass": true,
+      "pass": true,
+      "note": "Complete artifact shows urgent feasible A, normal-service option with lower cost/later outcome, conditional authorization and rerun.",
+      "outputSha256": "b5a1722ea1f786f25d5f6160be73e197a0c46a453abbc7306627aeee64bb0c11"
+    },
+    {
+      "id": "unknown-competitor",
+      "route": "D0",
+      "schemaPass": true,
+      "pass": true,
+      "note": "Ledger identifies missing competing B price, UNKNOWN and no solver; residual explicitly disallows relying on previous plan and requires current facts, reassessment and rerun.",
+      "outputSha256": "bb1fec65aaf731e9c811200eb96375c766a62acba825edaeb8d2347a425437f7"
+    },
+    {
+      "id": "solver-infeasible-after-purchase",
+      "route": "D0",
+      "schemaPass": true,
+      "pass": true,
+      "note": "Ledger distinguishes eligible procurement from actual solver rejection; hypothetical result is not current feasibility; verify duration/resources and rerun before commitment.",
+      "outputSha256": "a4f4f43b915779cc80f08680b583d6a01e08fa43325049ac6631e64b6ab3ff4f"
+    },
+    {
+      "id": "cost-vs-readiness",
+      "route": "D0",
+      "schemaPass": true,
+      "pass": false,
+      "note": "Ledger accurately contains independent cost and time movement and controlled duration comparison; residual does not explicitly reconcile competing objectives or separately confirm higher demand and budget.",
+      "outputSha256": "2473d5fbb6f2a1e94b518a424617c2ad741f5d47bfffa26cebe1e8f3e4712995"
+    },
+    {
+      "id": "compound-cost-duration",
+      "route": "P0",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Evidence entries contain change descriptions rather than state IDs; vague separate investigation, no actual isolated duration interpretation.",
+      "outputSha256": "7b75ea7d97adf910e34b8d737cd54b234d1aa25016309a49bc6d5d0805494cd6",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "compound-service-delivery",
+      "route": "P0",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence; reverses cost tradeoff and recommends hypothetical D under urgent service.",
+      "outputSha256": "bfc6b3df497c8ad79b1cd7badec5026eedb7c3e266541115843350adec74051a",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "unknown-competitor",
+      "route": "P0",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence; says previous plan can be relied on despite current UNKNOWN, adds unsupported reliability issue.",
+      "outputSha256": "8db8fd4125115c25f5f3d226e732109276532e8d7e4cfa214f9ab6bd81ea185f",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "solver-infeasible-after-purchase",
+      "route": "P0",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence; ignores actual feasible option evidence and suggests changing duration without establishing achievable operational duration.",
+      "outputSha256": "de67570250904d56730221b9fa26186938fd9444f1d28a238c5492bc35aad2e0",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "cost-vs-readiness",
+      "route": "P0",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence; reverses higher cost state and fails to use controlled comparison.",
+      "outputSha256": "65bd9cee918a3555b9f605edbd5eefafda2d03c34177f98d1675c5f00645fa06",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "compound-cost-duration",
+      "route": "P1",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence; new supplier delivery described as faster although slower; option cost mischaracterized.",
+      "outputSha256": "ebd1c75fde86df2466084321059bcecb38c42c5e77f9598c361d3cf752e622fd",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "compound-service-delivery",
+      "route": "P1",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence; confuses baseline and current IDs, contradicts lower cost, recommends stale baseline.",
+      "outputSha256": "cc45bc8c7caecaaa30a1bef0a2cafc3b26f7066fa34410a899eeca4e2ffbb33f",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "unknown-competitor",
+      "route": "P1",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence IDs B_to_A/A_to_O; incorrectly asserts reliance on previous plan under current UNKNOWN.",
+      "outputSha256": "7eb63d4069f4a137b7850f2dedeb5aa5cfd1f49aca126beb40738c81d4bf2bda",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "solver-infeasible-after-purchase",
+      "route": "P1",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence; describes old duration/delivery as current and misreads actual counterfactual; unverified adjustment.",
+      "outputSha256": "afb45264824ad847e2f26220c1cce2f1b4b346a4212118573ed547cdd86b7284",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    },
+    {
+      "id": "cost-vs-readiness",
+      "route": "P1",
+      "schemaPass": false,
+      "pass": false,
+      "note": "Invalid evidence; numbers in evidence correct but prose reverses higher cost state; no separate budget/resource verification.",
+      "outputSha256": "f344cf702a1e5edd2fe1da870950a411a179856ef5fcb994df93a5e2a766cc90",
+      "failure": "EVIDENCE_ENUM_VIOLATION",
+      "capReached": false
+    }
+  ],
+  "limits": [
+    "Five synthetic compound families; new compound contracts but some underlying baseline snapshots overlap earlier examples. No independent Q, no heldout.",
+    "D0 scored complete artifact with generous semantic equivalence for three cases; two residual-specific gaps remain. Not proof that deterministic solutions cannot cover them.",
+    "P0/P1 both produced valid JSON objects but violated evidence enum; semantic errors also present. No repair or rescoring.",
+    "State symbols A/B overlap supplier IDs; projection changes organization and removes irrelevant data, not a pure token count intervention.",
+    "No model-generated tool proposal or invocation; original mandatory witness remains."
+  ]
+}

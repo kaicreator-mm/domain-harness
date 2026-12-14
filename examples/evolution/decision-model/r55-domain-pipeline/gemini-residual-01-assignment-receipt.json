@@ -1,0 +1,55 @@
+{
+  "schema": "dh-r55-auxiliary-residual-research-assignment/v1",
+  "status": "PROMPTS_AND_CONTRACT_PACK_UPLOADED_READBACK_VERIFIED_NOT_EXECUTED",
+  "sourceHead": "d0689ef43908db7d58f5dbfc242933d85ebe0073",
+  "uploadJob": "job_01M9CQC20200T30D5DDXKP3HTX",
+  "driveInputPath": "DomainHarness/0.11.10/R5.5/Gemini/INPUT/RESIDUAL-RESEARCH-01",
+  "driveOutputPath": "DomainHarness/0.11.10/R5.5/Gemini/RESIDUAL-RESEARCH-01",
+  "files": [
+    {
+      "name": "R55_Gemini_RESIDUAL_01_CATALOG_TASK.txt",
+      "driveId": "17I_u3_q-a2HIrrEfJHiTa1Cj_FDggyT1",
+      "sha256": "05d08ece4c607be71da30dbaac02d03e634176d6ffad3d4480637ac1eaa82249",
+      "bytes": 5020
+    },
+    {
+      "name": "R55_Gemini_RESIDUAL_01_MULTIDOMAIN_TASK.txt",
+      "driveId": "1H2j9A-Ftbl--xLt0WxgPjveBOChxSwkq",
+      "sha256": "38f290532903bc637229c06da0caa9662e6d4afbed4bdf59b3f2b58f3dbd87bb",
+      "bytes": 3022
+    },
+    {
+      "name": "RESIDUAL-01-contracts.zip",
+      "driveId": "1J6CNXkHP4eP4LXaPB5U5mvQDw9A-OH-X",
+      "sha256": "177d1bed4cbb5857372cf33db90e7e6d0b48790a6e0957b67eab0d66198b3f01",
+      "bytes": 8628
+    }
+  ],
+  "targets": {
+    "catalog": {
+      "causalGroups": 120,
+      "visibleExpressionFamilies": 480,
+      "caseBindings": 960
+    },
+    "repair-quote": {
+      "causalGroups": 24,
+      "visibleExpressions": 96
+    },
+    "air-quality": {
+      "causalGroups": 24,
+      "visibleExpressions": 96
+    },
+    "education-learning": {
+      "causalGroups": 24,
+      "visibleExpressions": 96
+    }
+  },
+  "formalSlotsAdded": 0,
+  "generatedCases": 0,
+  "admitted": 0,
+  "fitAuthorized": false,
+  "modelCalls": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Auxiliary train-use research candidates only; do not assume distinct mechanisms from group counts. Other domains may return NO_RESIDUAL or BLOCKED. No Gemini execution by implementer."
+}

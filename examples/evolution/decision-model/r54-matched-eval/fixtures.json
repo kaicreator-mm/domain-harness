@@ -1,0 +1,328 @@
+[
+  {
+    "id": "train-fixture",
+    "family": "fixture-family-train-fixture",
+    "sourceGroup": "fixture-source-train-fixture",
+    "split": "train",
+    "purpose": "task",
+    "task": {
+      "language": "en",
+      "question": "Technical train isolation sample",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "criterion": null
+  },
+  {
+    "id": "cal-fixture",
+    "family": "fixture-family-cal-fixture",
+    "sourceGroup": "fixture-source-cal-fixture",
+    "split": "cal",
+    "purpose": "task",
+    "task": {
+      "language": "en",
+      "question": "Technical calibration isolation sample",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "criterion": null
+  },
+  {
+    "id": "valid",
+    "family": "fixture-family-valid",
+    "sourceGroup": "fixture-source-valid",
+    "split": "dev",
+    "purpose": "task",
+    "task": {
+      "language": "en",
+      "question": "Technical valid proposal",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "criterion": {
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "ask",
+    "family": "fixture-family-ask",
+    "sourceGroup": "fixture-source-ask",
+    "split": "dev",
+    "purpose": "task",
+    "task": {
+      "language": "en",
+      "question": "Technical missing criterion",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "criterion": null
+  },
+  {
+    "id": "invalid-proposal",
+    "family": "fixture-family-invalid-proposal",
+    "sourceGroup": "fixture-source-invalid-proposal",
+    "split": "dev",
+    "purpose": "task",
+    "task": {
+      "language": "en",
+      "question": "Technical invalid proposal",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "criterion": null
+  },
+  {
+    "id": "invalid-draft",
+    "family": "fixture-family-invalid-draft",
+    "sourceGroup": "fixture-source-invalid-draft",
+    "split": "dev",
+    "purpose": "task",
+    "task": {
+      "language": "en",
+      "question": "Technical invalid draft",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "criterion": {
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "retention",
+    "family": "fixture-family-retention",
+    "sourceGroup": "fixture-source-retention",
+    "split": "dev",
+    "purpose": "retention",
+    "task": {
+      "language": "en",
+      "question": "Technical retention path",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "criterion": {
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  }
+]

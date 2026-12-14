@@ -1,0 +1,31 @@
+{
+  "schema": "dh-r54-e61-cpu-correction-receipt/v1",
+  "status": "PASS_CPU_CONTRACT_CORRECTION_GPU_PENDING",
+  "sourceHead": "19f68d9410c4090436b488717f92d464d7c8073e",
+  "job": "job_01M9AXQRJ000K42YA40H5YGFT0",
+  "exit": 0,
+  "tests": 12,
+  "sourcePins": 7,
+  "files": {
+    "native_execution.py": "252fe820c941459d6ac4d2dd1a1de49fedf78a88",
+    "test_native_execution.py": "a468acc63b35b163cdd560d37a0d9cd550010b75",
+    "native-execution-profiles.json": "096d03abcb6cda72cc33188bf0c2dcc76197eea2",
+    "execution-correction-dispatch.json": "1d70c5015ec3b901ca9fbdb2dc1a72eb9aae7b09"
+  },
+  "log": "PIN m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056\nPIN test_native_execution.py a468acc63b35b163cdd560d37a0d9cd550010b75\nPIN native_execution.py 252fe820c941459d6ac4d2dd1a1de49fedf78a88\nPIN model-profiles.json d2c96267583ddd45c24092f1c8a88cab3aafbe17\nPIN m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2\nPIN native-execution-profiles.json 096d03abcb6cda72cc33188bf0c2dcc76197eea2\nPIN execution-correction-dispatch.json 1d70c5015ec3b901ca9fbdb2dc1a72eb9aae7b09\ntest_bos (test_native_execution.Contract.test_bos) ... ok\ntest_budget (test_native_execution.Contract.test_budget) ... ok\ntest_business (test_native_execution.Contract.test_business) ... ok\ntest_explicit_bos (test_native_execution.Contract.test_explicit_bos) ... ok\ntest_path (test_native_execution.Contract.test_path) ... ok\ntest_pending_dispatch (test_native_execution.Contract.test_pending_dispatch) ... ok\ntest_pin (test_native_execution.Contract.test_pin) ... ok\ntest_real_profiles (test_native_execution.Contract.test_real_profiles) ... ok\ntest_request (test_native_execution.Contract.test_request) ... ok\ntest_response (test_native_execution.Contract.test_response) ... ok\ntest_trace (test_native_execution.Contract.test_trace) ... ok\ntest_unknown (test_native_execution.Contract.test_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.013s\n\nOK\n",
+  "prior": {
+    "receipt": "6f2c6345df9cdd2e17143a7ee62c580aeda6869b",
+    "actualGpuAttempts": 1,
+    "actualGpuWallSeconds": 1.240188838000904,
+    "actualGenerationCalls": 0,
+    "readbackFiles": 8
+  },
+  "snapshot": {
+    "job": "job_01M9AXPDHQ007N50GP3JW9XEHK",
+    "sharedLock": "BUSY",
+    "localLock": "AVAILABLE",
+    "usedMiB": 0
+  },
+  "qualification": "NOT_QUALIFIED",
+  "limits": "2B observed native explicit BOS and auto==bare; Gemma/MoE expected auto insertion based on earlier scoped actual evidence. Corrected generic interface has CPU contract evidence only, no corrected GPU call. No authorization from test fixture. Separate current readmission required. Actual business/evaluation and fit execution not implemented; no domain or heldout use."
+}

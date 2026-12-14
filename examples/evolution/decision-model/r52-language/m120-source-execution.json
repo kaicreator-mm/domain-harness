@@ -1,0 +1,99 @@
+{
+  "schema": "dh-r52-m120-language-source-execution/v1",
+  "status": "ACTUAL_BURMESE_TRAIN_CANDIDATE_TOKENIZER_EVIDENCE_M02_LA_IN_PROGRESS",
+  "sourceHead": "9d1d0af7a461f0ba28a4ab3029095b67bc621c58",
+  "implementationBlob": "040c9eb6f235776c337a5e08ba644fff2d6730ae",
+  "actualJob": "job_01M97AT86V00FWHJT8BBHH03ZD",
+  "exitCode": 0,
+  "source": {
+    "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.my/train-00000-of-00001.parquet",
+    "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "sha256": "9ff335e1683101cf70a0861fb3540772497907d423c2c6a0ae18f3555b643d18",
+    "bytes": 85497205,
+    "rows": 109310,
+    "license": {
+      "datasetCard": "https://huggingface.co/datasets/wikimedia/wikipedia/blob/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/README.md",
+      "declared": [
+        "CC-BY-SA-3.0",
+        "GFDL"
+      ],
+      "attribution": "Original Wikipedia contributors; article URL and ID retained per row; extracted/normalized paragraphs are modified. Preserve source notice and applicable license on redistribution.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "scope": "text source only; no blanket model redistribution determination"
+    }
+  },
+  "sourceReceipt": "examples/evolution/decision-model/r52-language/m120-source-receipt.json",
+  "sourceReceiptSha256": "dc714978df492381bd3bb9b19fc8f3d722e1f5ec4563afd19eda31f75cf90a03",
+  "provenance": "examples/evolution/decision-model/r52-language/m120-provenance.json",
+  "inventory": "examples/evolution/decision-model/r52-language/m120-train-grapheme-inventory.json",
+  "metadataArchiveSha256": "57d621af9df3a0e7ebc8f79e9e82675174c2ab91fe855aa4a8d9e24fd5be442e",
+  "durableTrainCandidate": {
+    "host": "V100",
+    "relativeHomePath": ".cache/domain-harness/v01110/r52-m120-language/run.5rvlya/out/train-candidate.jsonl",
+    "sha256": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "bytes": 263648,
+    "sourceParquetRelativeHomePath": ".cache/domain-harness/v01110/r52-m120-language/source.parquet",
+    "textNotPublishedToGit": true
+  },
+  "summary": {
+    "articlesScanned": 109310,
+    "candidateFamilies": 128,
+    "paragraphs": 186,
+    "utf8Bytes": 146353,
+    "graphemes": 33803,
+    "tokenizers": {
+      "Olmicro": {
+        "tokens": 101347,
+        "tokensPerGrapheme": 2.998165843268349,
+        "p95Tokens": 1155,
+        "maxTokens": 1624,
+        "over1024": 15,
+        "unknown": 0,
+        "exactRoundTrip": 186
+      },
+      "Qwen3.5": {
+        "tokens": 33959,
+        "tokensPerGrapheme": 1.0046149750022186,
+        "p95Tokens": 359,
+        "maxTokens": 576,
+        "over1024": 0,
+        "unknown": 0,
+        "exactRoundTrip": 186
+      },
+      "Gemma4": {
+        "tokens": 23216,
+        "tokensPerGrapheme": 0.6868029464840398,
+        "p95Tokens": 264,
+        "maxTokens": 433,
+        "over1024": 0,
+        "unknown": 0,
+        "exactRoundTrip": 186
+      }
+    },
+    "newModelInference": 0,
+    "formalFit": 0
+  },
+  "corrections": [
+    {
+      "job": "job_01M97ANPQ900HQSCFF8AN7KJ8N",
+      "status": "EXIT1_QWEN_PIN_TYPO",
+      "resolution": "Matched R14 immutable receipt and actual cached tokenizer; no pin relaxation."
+    },
+    {
+      "job": "job_01M97ARMK000Q2021RCMYC0JPN",
+      "status": "EXIT0_REPORT_ARTICLE_COUNT_OVERWRITTEN",
+      "resolution": "Renamed token IDs variable and preserved scanned count; final corpus/provenance/inventory byte equality and all other metrics equality checked."
+    }
+  ],
+  "next": {
+    "M02-LA": "Prepare native-reviewed source quality, source-language retention replay, matched domain training corpus and independent language/retention reference; source is candidate only.",
+    "M03-LA": "Blocked pending M02-LA; compare original-tokenizer CPT and conditional vocabulary extension only with admitted data and matched budgets.",
+    "LR03D": "Independent compact reference still pending; no effect on LR03I closure or original language obligation."
+  },
+  "limits": [
+    "Public monolingual encyclopedic train candidate, not balanced language/domain instruction corpus, no native review or independent evaluation.",
+    "No verified disjointness with pretraining of candidate foundations, not suitable as heldout.",
+    "R14 exact cached tokenizer assets only; no new model inference, vocabulary modification, adaptation or qualification.",
+    "Independent native-language/domain/retention reference, source-language replay and matched task adaptation still required. Verify Unicode/Zawgyi and linguistic quality before formal use."
+  ]
+}

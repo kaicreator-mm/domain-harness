@@ -1,0 +1,93 @@
+{
+  "schema": "dh-r59-c01-rfe-reference-receipt/v1",
+  "sourceHead": "14b12c30dcf7cf89eb680746f2a964f7b4082add",
+  "sourceTree": "40aee8083e5f23ae2d865b7b45f94ce762f239ea",
+  "status": "ACTUAL_CONFIG_REFERENCE_AND_PROJECTION_PASS_NOT_MODEL_Q_OR_M04_T_CLOSURE",
+  "sourcePins": {
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-rfe-profile.json": "aef033ae0342fb54c210e240919e7054d28374dd",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-rfe-reference-policy.json": "ed95f6547dc1ff6cd04c8ee1dd32e8aa328549a0",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-rfe-reference.mjs": "09e9930434a633c0c718f5e4cbaf114dd39baff8",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "9b44ed0b96527b72bf4dcfbd837e1e25130cf7c0"
+  },
+  "activation": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_RESEARCH_FIRST_EXECUTION.json",
+  "actual": {
+    "job": "job_01M9T75HVD00HB6F679GR2K3RP",
+    "exit": 0,
+    "node": "24.21.0",
+    "syntax": "PASS",
+    "generatorSha256": "77f078aa1182a76efb6a877dc3ba5e5656859b5beb26fd9b4010f0fee358d778",
+    "policySha256": "477c442b10b9e62ae87149ec0e00221639434d03adf9bb8a52f8478602f6e6ce",
+    "logSha256": "fb21179baa78b5d83514045a7befb23b38eec90063b47954d107f4b56fb9cfd2",
+    "status": "C01_REFERENCE_AND_PROJECTION_PASS_ONLY",
+    "families": 10,
+    "rows": 10,
+    "coverage": {
+      "inspect": 2,
+      "repair": 2,
+      "replace": 2,
+      "ambiguous": 2,
+      "unavailable": 2
+    },
+    "requests": 40,
+    "manifestSha256": "cb68d52ef0741b087cf49962c2f8c5a66bcc795ccac4860e4a636919b0aad2c8",
+    "profileSha256": "2db068e38f0b80bd46c35728af8ded052bde90c0c21675baf6cc8a4fbe55805c",
+    "inputSha256": "5aa35784edee5861cb209cd73c0f8b9663cf977200335801c61d9c0bb8ea3296",
+    "referenceSha256": "efbd7106b4970b65d70d9bba89df5b3929732b7a3b3b2d3c25052e48d7d8de90",
+    "conditionedSha256": "6903ec6cafd51ed86f918c5d695e120687fc398d7312a299ee72d94cbd931747",
+    "unconditionedSha256": "dd1affbdbdbc31dac09ff77ea80da563368f25fe50286eb169f3b3a2dcd4870e",
+    "modelCalls": 0,
+    "trainRows": 0,
+    "effects": 0,
+    "personBlind": false
+  },
+  "gapPolicy": {
+    "knownExactHistoricalDevFamilies": 6,
+    "eligibleFromThose": 0,
+    "otherHistoricalSources": [
+      {
+        "scope": "r5.3.dm2.maintenance-change-brief/v1",
+        "reason": "5 used dev families; procurement/scheduling narrative, not advisory route"
+      },
+      {
+        "scope": "repair-quote.context-handoff/v1:synthetic-r55",
+        "reason": "quote triage distinct; no established exact independent reference"
+      }
+    ],
+    "knownEligibleExactCount": 0,
+    "globalEligibleCount": "UNKNOWN",
+    "localGap": 10,
+    "localGapMeaning": "Among three located sources no verified eligible exact family; gap-only new synthetic config reference covers ten selected distinct families; not assertion no undiscovered assets."
+  },
+  "limitations": [
+    "10 newly authored synthetic cases fill the locally measured configuration coverage gap; global historical eligible count remains unknown; not a claim of global split semantic disjointness.",
+    "Reference source and policy committed before run, inputs and expected facts written to separate files; actual projection function receives only profile/manifest/inputs, not expected facts. Generator/checks are same process and author; not independent-person blind, separate-principal ACL, or a formal unseen model-evaluation panel. Source code contains expected intent facts, so these cases must not serve as blind heldout for a candidate exposed to this code.",
+    "Profile explicitly sets request-only ablation revision2; generic compiler and projection adapter unchanged. No learned model or tool inference, no new training, no effect/adoption; existing 5+5 compiler evidence inherited unchanged. Temporary output reconstructible from exact committed generator; hashes persisted, no reliance on jump-host retention.",
+    "M04-T requires applicable M04-B2/L2 predecessor receipts and actual M07 method closure; C01 not formally delivered. No alternate execution of previously refused operation."
+  ],
+  "experience": [
+    {
+      "id": "R59-RFE-C01-01",
+      "outcome": "LATEST_OWNER_AMENDMENT_AND_CUSTODIAN_RETURN_READ",
+      "lesson": "No more separate-person waiting; objective gates remain."
+    },
+    {
+      "id": "R59-RFE-C01-02",
+      "outcome": "EXISTING_MAINTENANCE_AND_REPAIR_SOURCE_CONTRACT_CHECK",
+      "lesson": "R53 maintenance change brief is five used dev families and a different contract; R55 quote triage not exact. Six known C01 fixtures not eligible as fresh independent reference. Local finite configuration gap separate from unknown global availability."
+    },
+    {
+      "id": "R59-RFE-C01-03",
+      "outcome": "EXACT_PROFILE_AND_REFERENCE_POLICY_PRECOMMITTED",
+      "lesson": "Explicit request-only ablation and frozen finite scope before execution. Avoid changing generic compiler."
+    },
+    {
+      "id": "R59-RFE-C01-04",
+      "outcome": "ACTUAL_NODE_CPU_EXIT0_10_FAMILIES_40_REQUESTS",
+      "job": "job_01M9T75HVD00HB6F679GR2K3RP",
+      "lesson": "Both candidate orders and both projection modes preserve native eligibility and reference binding; label-free projection check does not prove model quality."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

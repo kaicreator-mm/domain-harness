@@ -1,0 +1,164 @@
+{
+  "schema": "dh-r55-adapt05-nonfit-train-diagnostic-result/v1",
+  "status": "ACTUAL_TRAIN_POOL_NONFIT_DIAGNOSTIC_NOT_QUALIFIED",
+  "protocolSHA256": "e43e9f1c5bc0a3d7a9725830c9fb7204a3a7e83e94a6e754f74f179e94f9094c",
+  "groups": [
+    "a991f85a42f9db0e:r55-gen02-catalog-cat-none-g0001",
+    "f439fe1e56d2f390:r55-gen02-catalog-cat-role-g0001"
+  ],
+  "metrics": {
+    "base": {
+      "correct": 68,
+      "total": 240,
+      "substantiveCorrect": 10,
+      "substantiveTotal": 34,
+      "classes": {
+        "S": {
+          "correct": 7,
+          "total": 8
+        },
+        "O": {
+          "correct": 3,
+          "total": 26
+        },
+        "I": {
+          "correct": 58,
+          "total": 206
+        },
+        "U": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "meanObservedClassRecall": 0.42397933781428926,
+      "conditionalCE": 1.6814672723650403,
+      "confusion": {
+        "I->I": 58,
+        "I->S": 94,
+        "I->U": 37,
+        "S->I": 1,
+        "O->S": 10,
+        "O->U": 8,
+        "I->O": 17,
+        "S->S": 7,
+        "O->O": 3,
+        "O->I": 5
+      },
+      "vectors": 0,
+      "aggregates": 18,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "fullArgmaxInLabels": 240,
+      "gpuSeconds": 20.425641777997953,
+      "peakMiB": 2929,
+      "finalMiB": 0,
+      "receiptSHA256": "d76bf6e4ccdc30a47b6491a6066b1191e40df6c0c9d654bd7d0e01feb9d3d1c7"
+    },
+    "unweighted": {
+      "correct": 207,
+      "total": 240,
+      "substantiveCorrect": 1,
+      "substantiveTotal": 34,
+      "classes": {
+        "S": {
+          "correct": 1,
+          "total": 8
+        },
+        "O": {
+          "correct": 0,
+          "total": 26
+        },
+        "I": {
+          "correct": 206,
+          "total": 206
+        },
+        "U": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "meanObservedClassRecall": 0.375,
+      "conditionalCE": 0.6413658563166494,
+      "confusion": {
+        "I->I": 206,
+        "S->I": 7,
+        "O->I": 26,
+        "S->S": 1
+      },
+      "vectors": 47,
+      "aggregates": 47,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "fullArgmaxInLabels": 240,
+      "gpuSeconds": 20.832760340999812,
+      "peakMiB": 3443,
+      "finalMiB": 0,
+      "receiptSHA256": "8bbdfb6f417a9ba8e91ecefadc08f07a75289a3fe58acfb389146c27287d6556"
+    },
+    "weighted": {
+      "correct": 116,
+      "total": 240,
+      "substantiveCorrect": 22,
+      "substantiveTotal": 34,
+      "classes": {
+        "S": {
+          "correct": 8,
+          "total": 8
+        },
+        "O": {
+          "correct": 14,
+          "total": 26
+        },
+        "I": {
+          "correct": 94,
+          "total": 206
+        },
+        "U": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "meanObservedClassRecall": 0.664924072691063,
+      "conditionalCE": 1.1628546119499599,
+      "confusion": {
+        "I->S": 71,
+        "I->I": 94,
+        "S->S": 8,
+        "O->S": 7,
+        "O->O": 14,
+        "O->I": 5,
+        "I->O": 41
+      },
+      "vectors": 3,
+      "aggregates": 22,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "fullArgmaxInLabels": 240,
+      "gpuSeconds": 20.8316284330067,
+      "peakMiB": 3443,
+      "finalMiB": 0,
+      "receiptSHA256": "8be582b35adf1a0ec732a6cbd1b9fb240d3be8157a53fbeae1ec75fb58f919e7"
+    }
+  },
+  "pairs": {
+    "unweighted": {
+      "repaired": 148,
+      "introduced": 9,
+      "changed": 175
+    },
+    "weighted": {
+      "repaired": 52,
+      "introduced": 4,
+      "changed": 84
+    }
+  },
+  "promptTokenRange": [
+    324,
+    373
+  ],
+  "nativeCalls": 720,
+  "freshEvaluationCalls": 0,
+  "newFitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Train-pool known labels; no fit group or seed-namespace reuse; same source mechanisms and known label policy. Native 4-label classification, not generated answer equivalence. No clean blind evaluation, no U training examples, no adaptation on this panel."
+}

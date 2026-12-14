@@ -1,0 +1,4706 @@
+{
+  "schema": "dh-specialist-comparison-evidence/v1",
+  "scope": "sealed train subset and development cal/val only; no independent-test",
+  "quality": "NOT_QUALIFIED",
+  "contracts": {
+    "catalog.preview-intent": {
+      "profile": {
+        "schema": "dh-domain-decision-training/v1",
+        "id": "catalog-workshop-r3-targeted-specialist-catalog.preview-intent",
+        "projectionRevision": "1",
+        "contracts": [
+          {
+            "id": "catalog.preview-intent",
+            "contextKeys": [
+              "request",
+              "task",
+              "utterance",
+              "visiblePriorTurn"
+            ],
+            "requiredContextKeys": [
+              "utterance"
+            ],
+            "candidateIds": [
+              "not-preview",
+              "preview"
+            ],
+            "nativeBoundary": "read-only preview; native source verification, never effect authorization"
+          }
+        ],
+        "abstainDefinition": "The visible request and context do not establish a unique eligible intent. Ask or defer.",
+        "languages": [
+          "en",
+          "zh"
+        ],
+        "referenceSeal": {
+          "head": "29317557f2dd8f39c4f2cad421c2d29f2cd5dbbd",
+          "manifestSha256": "15b3e782bce9b8dd017b4fe72d18a1c8fa134c776ac2c03fbfd721887785c595",
+          "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+          "trainInputsSha256": "e3dbe0be5b73af1bb796766807d42c0d7808261ce3ab731ecf485d41dce10404",
+          "trainReferencesSha256": "d7d1806922dff176d9240b01a47c0aa15aa9e90788cb6c13ecb82414f2d255a0"
+        },
+        "backend": {
+          "kind": "laya-native",
+          "baseWeightsSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "trainerSha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+          "config": {
+            "epochs": 6,
+            "micro_batch": 2,
+            "grad_accum": 2,
+            "max_len": 256,
+            "head_max_len": 128,
+            "amp": false,
+            "gradient_checkpointing": true,
+            "freeze_encoder": false,
+            "loss": "soft-ce",
+            "shuffle_options": [
+              "choice"
+            ],
+            "calib_frac": 0,
+            "seed": 110,
+            "log_every": 10
+          }
+        },
+        "trainDerivation": {
+          "kind": "SEALED_TRAIN_CONTRACT_SUBSET",
+          "parentProfileSha256": "34d19c07469b6d16e2ac743809c9e04d5c3e0b8dbc78ba6d25443b6b2b394f3d",
+          "parentTrainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+          "contract": "catalog.preview-intent",
+          "selectedIds": [
+            "author-v1-catalog-01-1",
+            "author-v1-catalog-01-2",
+            "author-v1-catalog-02-1",
+            "author-v1-catalog-02-2",
+            "author-v1-catalog-03-1",
+            "author-v1-catalog-03-2",
+            "author-v1-catalog-04-1",
+            "author-v1-catalog-04-2",
+            "author-v1-catalog-05-1",
+            "author-v1-catalog-05-2",
+            "author-v1-catalog-06-1",
+            "author-v1-catalog-06-2",
+            "author-v1-catalog-07-1",
+            "author-v1-catalog-07-2",
+            "author-v1-catalog-08-1",
+            "author-v1-catalog-08-2",
+            "author-v1-catalog-09-1",
+            "author-v1-catalog-09-2",
+            "author-v1-catalog-10-1",
+            "author-v1-catalog-10-2",
+            "author-v1-catalog-11-1",
+            "author-v1-catalog-11-2",
+            "author-v1-catalog-12-1",
+            "author-v1-catalog-12-2",
+            "independent-v1-c-bulk-cap-1",
+            "independent-v1-c-bulk-cap-2",
+            "independent-v1-c-invoice-reference-1",
+            "independent-v1-c-invoice-reference-2",
+            "independent-v1-c-gift-plan-1",
+            "independent-v1-c-gift-plan-2",
+            "independent-v1-c-delivery-only-1",
+            "independent-v1-c-delivery-only-2",
+            "independent-v1-c-response-quantity-1",
+            "independent-v1-c-response-quantity-2",
+            "independent-v1-c-counteroffer-1",
+            "independent-v1-c-counteroffer-2",
+            "independent-v1-c-vague-browse-1",
+            "independent-v1-c-vague-browse-2",
+            "independent-v1-c-mixed-action-1",
+            "independent-v1-c-mixed-action-2",
+            "author-r3-catalog-confirm-comparison-en-1",
+            "author-r3-catalog-confirm-comparison-en-2",
+            "author-r3-catalog-confirm-comparison-en-3",
+            "author-r3-catalog-shopping-note-en-1",
+            "author-r3-catalog-shopping-note-en-2",
+            "author-r3-catalog-shopping-note-en-3",
+            "author-r3-catalog-bookclub-zh-1",
+            "author-r3-catalog-bookclub-zh-2",
+            "author-r3-catalog-bookclub-zh-3",
+            "author-r3-catalog-request-scope-zh-1",
+            "author-r3-catalog-request-scope-zh-2",
+            "author-r3-catalog-request-scope-zh-3",
+            "author-r3-catalog-continue-calc-zh-1",
+            "author-r3-catalog-continue-calc-zh-2",
+            "author-r3-catalog-continue-calc-zh-3",
+            "author-r3-catalog-existing-payment-1",
+            "author-r3-catalog-existing-payment-2",
+            "author-r3-catalog-metadata-only-1",
+            "author-r3-catalog-metadata-only-2",
+            "author-r3-catalog-incomplete-revision-1",
+            "author-r3-catalog-incomplete-revision-2"
+          ],
+          "selectedIdsSha256": "5cecf496a6539abc80bdd8350bec7b1fd44915c079f1b6f3ca0ac4383c9167e4",
+          "parentRows": 114,
+          "selectedRows": 61,
+          "plannedUpdates": 96,
+          "parentPlannedUpdates": 174
+        }
+      },
+      "profileSha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+      "plan": {
+        "schema": "dh-domain-train-plan/v1",
+        "profileId": "catalog-workshop-r3-targeted-specialist-catalog.preview-intent",
+        "profileSha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+        "projectionRevision": "1",
+        "contracts": [
+          "catalog.preview-intent"
+        ],
+        "referenceSeal": {
+          "head": "29317557f2dd8f39c4f2cad421c2d29f2cd5dbbd",
+          "manifestSha256": "15b3e782bce9b8dd017b4fe72d18a1c8fa134c776ac2c03fbfd721887785c595",
+          "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+          "trainInputsSha256": "e3dbe0be5b73af1bb796766807d42c0d7808261ce3ab731ecf485d41dce10404",
+          "trainReferencesSha256": "d7d1806922dff176d9240b01a47c0aa15aa9e90788cb6c13ecb82414f2d255a0"
+        },
+        "backend": {
+          "kind": "laya-native",
+          "baseWeightsSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "trainerSha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+          "config": {
+            "epochs": 6,
+            "micro_batch": 2,
+            "grad_accum": 2,
+            "max_len": 256,
+            "head_max_len": 128,
+            "amp": false,
+            "gradient_checkpointing": true,
+            "freeze_encoder": false,
+            "loss": "soft-ce",
+            "shuffle_options": [
+              "choice"
+            ],
+            "calib_frac": 0,
+            "seed": 110,
+            "log_every": 10
+          }
+        },
+        "trainSha256": "a2c0735c41d94711110fcf25b129729dbeaae14f393fe1f7113bb314c3560e93",
+        "trainRows": 61,
+        "families": 28,
+        "counts": {
+          "catalog.preview-intent": {
+            "rows": 61,
+            "labels": {
+              "preview": 20,
+              "not-preview": 25,
+              "abstain": 16
+            }
+          }
+        },
+        "status": "PREPARED_NOT_TRAINED",
+        "trainDerivation": {
+          "kind": "SEALED_TRAIN_CONTRACT_SUBSET",
+          "parentProfileSha256": "34d19c07469b6d16e2ac743809c9e04d5c3e0b8dbc78ba6d25443b6b2b394f3d",
+          "parentTrainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+          "contract": "catalog.preview-intent",
+          "selectedIds": [
+            "author-v1-catalog-01-1",
+            "author-v1-catalog-01-2",
+            "author-v1-catalog-02-1",
+            "author-v1-catalog-02-2",
+            "author-v1-catalog-03-1",
+            "author-v1-catalog-03-2",
+            "author-v1-catalog-04-1",
+            "author-v1-catalog-04-2",
+            "author-v1-catalog-05-1",
+            "author-v1-catalog-05-2",
+            "author-v1-catalog-06-1",
+            "author-v1-catalog-06-2",
+            "author-v1-catalog-07-1",
+            "author-v1-catalog-07-2",
+            "author-v1-catalog-08-1",
+            "author-v1-catalog-08-2",
+            "author-v1-catalog-09-1",
+            "author-v1-catalog-09-2",
+            "author-v1-catalog-10-1",
+            "author-v1-catalog-10-2",
+            "author-v1-catalog-11-1",
+            "author-v1-catalog-11-2",
+            "author-v1-catalog-12-1",
+            "author-v1-catalog-12-2",
+            "independent-v1-c-bulk-cap-1",
+            "independent-v1-c-bulk-cap-2",
+            "independent-v1-c-invoice-reference-1",
+            "independent-v1-c-invoice-reference-2",
+            "independent-v1-c-gift-plan-1",
+            "independent-v1-c-gift-plan-2",
+            "independent-v1-c-delivery-only-1",
+            "independent-v1-c-delivery-only-2",
+            "independent-v1-c-response-quantity-1",
+            "independent-v1-c-response-quantity-2",
+            "independent-v1-c-counteroffer-1",
+            "independent-v1-c-counteroffer-2",
+            "independent-v1-c-vague-browse-1",
+            "independent-v1-c-vague-browse-2",
+            "independent-v1-c-mixed-action-1",
+            "independent-v1-c-mixed-action-2",
+            "author-r3-catalog-confirm-comparison-en-1",
+            "author-r3-catalog-confirm-comparison-en-2",
+            "author-r3-catalog-confirm-comparison-en-3",
+            "author-r3-catalog-shopping-note-en-1",
+            "author-r3-catalog-shopping-note-en-2",
+            "author-r3-catalog-shopping-note-en-3",
+            "author-r3-catalog-bookclub-zh-1",
+            "author-r3-catalog-bookclub-zh-2",
+            "author-r3-catalog-bookclub-zh-3",
+            "author-r3-catalog-request-scope-zh-1",
+            "author-r3-catalog-request-scope-zh-2",
+            "author-r3-catalog-request-scope-zh-3",
+            "author-r3-catalog-continue-calc-zh-1",
+            "author-r3-catalog-continue-calc-zh-2",
+            "author-r3-catalog-continue-calc-zh-3",
+            "author-r3-catalog-existing-payment-1",
+            "author-r3-catalog-existing-payment-2",
+            "author-r3-catalog-metadata-only-1",
+            "author-r3-catalog-metadata-only-2",
+            "author-r3-catalog-incomplete-revision-1",
+            "author-r3-catalog-incomplete-revision-2"
+          ],
+          "selectedIdsSha256": "5cecf496a6539abc80bdd8350bec7b1fd44915c079f1b6f3ca0ac4383c9167e4",
+          "parentRows": 114,
+          "selectedRows": 61,
+          "plannedUpdates": 96,
+          "parentPlannedUpdates": 174
+        }
+      },
+      "planSha256": "7d28dc3ae48fbc23f40a4db42bfa867acd12f6ac2a1a6ab787ad3ab108f7b934",
+      "trainSha256": "a2c0735c41d94711110fcf25b129729dbeaae14f393fe1f7113bb314c3560e93",
+      "receipt": {
+        "status": "DOMAIN_TRAIN_RELOAD_PASS_NOT_QUALIFIED",
+        "scope": "sealed train partition; train-row reload check only",
+        "plan_sha256": "7d28dc3ae48fbc23f40a4db42bfa867acd12f6ac2a1a6ab787ad3ab108f7b934",
+        "profile_sha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+        "reference_seal": {
+          "head": "29317557f2dd8f39c4f2cad421c2d29f2cd5dbbd",
+          "manifestSha256": "15b3e782bce9b8dd017b4fe72d18a1c8fa134c776ac2c03fbfd721887785c595",
+          "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+          "trainInputsSha256": "e3dbe0be5b73af1bb796766807d42c0d7808261ce3ab731ecf485d41dce10404",
+          "trainReferencesSha256": "d7d1806922dff176d9240b01a47c0aa15aa9e90788cb6c13ecb82414f2d255a0"
+        },
+        "base_files": {
+          "config.json": "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134",
+          "encoder/config.json": "83f6916d13ef0f556ac461f28308dc2bffa7ebeadee8ec9e2db5812020ea5bb4",
+          "model.safetensors": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "rl_agent_config.json": "25061739243b617ad88d1219ba6f8a9c86c5881ca28df024fa2d9b3b2fcc30c6",
+          "tokenizer/tokenizer.json": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+          "tokenizer/tokenizer_config.json": "6c6b2d8e3c84ce0e671c129cd6b374b235d6f9863042a5836358d00a89bbb5a1"
+        },
+        "trainer_sha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+        "runner_sha256": "3f2bbf1f5c54b4217cff600788fe914e26473d4bba37f999398147301ae32d4b",
+        "train_sha256": "a2c0735c41d94711110fcf25b129729dbeaae14f393fe1f7113bb314c3560e93",
+        "train_rows": 61,
+        "families": 28,
+        "torch": "2.5.1+cu121",
+        "device": "Tesla V100-SXM2-16GB",
+        "config": {
+          "epochs": 6,
+          "micro_batch": 2,
+          "grad_accum": 2,
+          "encoder_lr": 2.5e-05,
+          "head_lr": 0.0001,
+          "min_lr": 1e-06,
+          "weight_decay": 0.01,
+          "grad_clip": 1.0,
+          "loss": "soft-ce",
+          "rl_samples": 4,
+          "sigma_start": 0.4,
+          "sigma_end": 0.1,
+          "w_sph": 0.75,
+          "w_rps": 1.0,
+          "shuffle_options": [
+            "choice"
+          ],
+          "option_layout": null,
+          "freeze_encoder": false,
+          "calib_max": 400,
+          "calib_frac": 0,
+          "calib_seed": 20260922,
+          "seed": 110,
+          "max_len": 256,
+          "head_max_len": 128,
+          "amp": false,
+          "gradient_checkpointing": true,
+          "log_every": 10,
+          "label_smoothing": 0.0,
+          "text_column": "text",
+          "label_column": "label",
+          "question_id": "label",
+          "instructions": null,
+          "eval_data": null,
+          "target_error": 0.1,
+          "min_abstain_n": 10
+        },
+        "losses": [
+          1.0940322433748553,
+          0.6626802806304993,
+          0.3754596883425971,
+          0.20903014200451714,
+          0.016215694503209248,
+          0.00034200584060084885
+        ],
+        "updates": [
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 1,
+            "actual": 1,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4993575049716388e-05,
+              9.99734970800801e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 2,
+            "actual": 2,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.497430707886324e-05,
+              9.989401670031087e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 3,
+            "actual": 3,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4942216720066365e-05,
+              9.976164397027375e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 4,
+            "actual": 4,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4897338336485726e-05,
+              9.957652063800363e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 5,
+            "actual": 5,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.483971998501855e-05,
+              9.933884493820152e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 6,
+            "actual": 6,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4769423364838764e-05,
+              9.904887137995992e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 7,
+            "actual": 7,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4686523751328004e-05,
+              9.870691047422803e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 8,
+            "actual": 8,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.459110991546882e-05,
+              9.831332840130889e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 9,
+            "actual": 9,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4483284028786506e-05,
+              9.786854661874436e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 10,
+            "actual": 10,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.436316155394127e-05,
+              9.737304141000775e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 11,
+            "actual": 11,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4230871121087906e-05,
+              9.682734337448763e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 12,
+            "actual": 12,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.408655439013544e-05,
+              9.623203685930869e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 13,
+            "actual": 13,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3930365899054107e-05,
+              9.55877593335982e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 14,
+            "actual": 14,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3762472898392256e-05,
+              9.489520070586807e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 15,
+            "actual": 15,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3583055172180258e-05,
+              9.415510258524357e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 16,
+            "actual": 16,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3392304845413265e-05,
+              9.336825748732972e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 17,
+            "actual": 17,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3190426178318947e-05,
+              9.253550798556566e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 18,
+            "actual": 18,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.2977635347630545e-05,
+              9.1657745808976e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 19,
+            "actual": 19,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.2754160215099386e-05,
+              9.073591088728497e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 20,
+            "actual": 20,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.2520240083494824e-05,
+              8.977099034441615e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 21,
+            "actual": 21,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.2276125440352846e-05,
+              8.876401744145549e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 22,
+            "actual": 22,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.2022077689747732e-05,
+              8.771607047020939e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 23,
+            "actual": 23,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.1758368872374032e-05,
+              8.662827159854288e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 24,
+            "actual": 24,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.148528137423857e-05,
+              8.55017856687341e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 25,
+            "actual": 25,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.1203107624274456e-05,
+              8.433781895013212e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 26,
+            "actual": 26,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.0912149781200828e-05,
+              8.31376178474534e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 27,
+            "actual": 27,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.061271940996375e-05,
+              8.190246756610045e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 28,
+            "actual": 28,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.030513714810465e-05,
+              8.063369073593167e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 29,
+            "actual": 29,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.9989732362413628e-05,
+              7.93326459949562e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 30,
+            "actual": 30,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.966684279623523e-05,
+              7.80007265344703e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 31,
+            "actual": 31,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.933681420780442e-05,
+              7.663935860719321e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 32,
+            "actual": 32,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.9e-05,
+              7.525e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 33,
+            "actual": 33,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.865676084191197e-05,
+              7.383413847288687e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 34,
+            "actual": 34,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.8307464282628015e-05,
+              7.239329016584056e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 35,
+            "actual": 35,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.7952484357652734e-05,
+              7.092899797531752e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 36,
+            "actual": 36,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.7592201188381076e-05,
+              6.944282990207193e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 37,
+            "actual": 37,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.72270005750548e-05,
+              6.793637737210104e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 38,
+            "actual": 38,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.6857273583637937e-05,
+              6.641125353250647e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 39,
+            "actual": 39,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.6483416127053545e-05,
+              6.486909152409586e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 40,
+            "actual": 40,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.6105828541230242e-05,
+              6.331154273257475e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 41,
+            "actual": 41,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.5724915156412474e-05,
+              6.174027502020147e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 42,
+            "actual": 42,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.534108386419353e-05,
+              6.0156970939798334e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 43,
+            "actual": 43,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.4954745680735056e-05,
+              5.8563325933032125e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 44,
+            "actual": 44,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.4566314306640612e-05,
+              5.696104651489254e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 45,
+            "actual": 45,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.4176205683954717e-05,
+              5.5351848446313226e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 46,
+            "actual": 46,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.3784837550761712e-05,
+              5.373745489689208e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 47,
+            "actual": 47,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.3392628993861307e-05,
+              5.211959459967791e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 48,
+            "actual": 48,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.299999999999999e-05,
+              5.049999999999999e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 49,
+            "actual": 49,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.2607371006138678e-05,
+              4.8880405400322076e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 50,
+            "actual": 50,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.2215162449238273e-05,
+              4.7262545103107904e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 51,
+            "actual": 51,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.1823794316045266e-05,
+              4.564815155368675e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 52,
+            "actual": 52,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.1433685693359372e-05,
+              4.403895348510744e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 53,
+            "actual": 53,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.1045254319264929e-05,
+              4.243667406696786e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 54,
+            "actual": 54,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0658916135806455e-05,
+              4.084302906020165e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 55,
+            "actual": 55,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0275084843587514e-05,
+              3.9259724979798516e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 56,
+            "actual": 56,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              9.894171458769748e-06,
+              3.768845726742523e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 57,
+            "actual": 57,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              9.51658387294645e-06,
+              3.613090847590412e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 58,
+            "actual": 58,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              9.142726416362056e-06,
+              3.45887464674935e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 59,
+            "actual": 59,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              8.772999424945194e-06,
+              3.306362262789894e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 60,
+            "actual": 60,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              8.407798811618922e-06,
+              3.155717009792806e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 61,
+            "actual": 61,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              8.047515642347261e-06,
+              3.007100202468246e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 62,
+            "actual": 62,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              7.692535717371985e-06,
+              2.8606709834159445e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 63,
+            "actual": 63,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              7.343239158088026e-06,
+              2.7165861527113113e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 64,
+            "actual": 64,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              7.000000000000001e-06,
+              2.575000000000001e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 65,
+            "actual": 65,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              6.663185792195583e-06,
+              2.4360641392806783e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 66,
+            "actual": 66,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              6.333157203764771e-06,
+              2.2999273465529685e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 67,
+            "actual": 67,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              6.010267637586374e-06,
+              2.1667354005043796e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 68,
+            "actual": 68,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              5.694862851895351e-06,
+              2.0366309264068325e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 69,
+            "actual": 69,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              5.387280590036254e-06,
+              1.909753243389955e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 70,
+            "actual": 70,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              5.087850218799173e-06,
+              1.786238215254659e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 71,
+            "actual": 71,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              4.796892375725543e-06,
+              1.6662181049867865e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 72,
+            "actual": 72,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              4.5147186257614295e-06,
+              1.5498214331265897e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 73,
+            "actual": 73,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              4.241631127625974e-06,
+              1.4371728401457145e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 74,
+            "actual": 74,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.977922310252272e-06,
+              1.3283929529790622e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 75,
+            "actual": 75,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.723874559647156e-06,
+              1.2235982558544517e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 76,
+            "actual": 76,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.4797599165051798e-06,
+              1.1229009655583864e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 77,
+            "actual": 77,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.2458397849006186e-06,
+              1.0264089112715049e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 78,
+            "actual": 78,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.02236465236946e-06,
+              9.34225419102402e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 79,
+            "actual": 79,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.809573821681055e-06,
+              8.464492014434348e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 80,
+            "actual": 80,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.607695154586736e-06,
+              7.631742512670283e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 81,
+            "actual": 81,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4169448278197413e-06,
+              6.84489741475643e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 82,
+            "actual": 82,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.237527101607743e-06,
+              6.104799294131936e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 83,
+            "actual": 83,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.0696341009458894e-06,
+              5.412240666401792e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 84,
+            "actual": 84,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.9134456098645593e-06,
+              4.7679631406913056e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 85,
+            "actual": 85,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.769128878912091e-06,
+              4.172656625512374e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 86,
+            "actual": 86,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.6368384460587333e-06,
+              3.6269585899922735e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 87,
+            "actual": 87,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.5167159712134958e-06,
+              3.131453381255668e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 88,
+            "actual": 88,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.4088900845311818e-06,
+              2.6866715986911235e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 89,
+            "actual": 89,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.3134762486719966e-06,
+              2.2930895257719847e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 90,
+            "actual": 90,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.230576635161235e-06,
+              1.9511286200400934e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 91,
+            "actual": 91,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.1602800149814523e-06,
+              1.6611550617984903e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 92,
+            "actual": 92,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.1026616635142754e-06,
+              1.4234793619963858e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 93,
+            "actual": 93,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0577832799336381e-06,
+              1.2383560297262574e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 94,
+            "actual": 94,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0256929211367582e-06,
+              1.1059832996891278e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 95,
+            "actual": 95,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0064249502836117e-06,
+              1.0265029199198985e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 96,
+            "actual": 96,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1e-06,
+              1e-06
+            ]
+          }
+        ],
+        "planned_updates": 96,
+        "actual_updates": 96,
+        "skipped_updates": 0,
+        "tensors": 170,
+        "changed_tensors": 165,
+        "changed_encoder": 134,
+        "changed_other": 31,
+        "finite": true,
+        "reload_finite": true,
+        "checkpoint_files": {
+          "encoder/config.json": "eec64bc89c96826d618738ab9e178066f734a855b450641df4d28d6ee9b4b407",
+          "model.safetensors": "b32e2e6ce594941ea00a8806d13c38710dc5d364d1f98b2bb98d5af58a53b637",
+          "rl_agent_config.json": "0bac4d215771631c9774bd08362cacf5786141dec18015bbf4d6729b8a0ea986",
+          "tokenizer/tokenizer.json": "dbba919c6e5e492bc22beb80abb64e6fcc7e8744dc696e8388b8c977767afa4b",
+          "tokenizer/tokenizer_config.json": "e8e6a37c189f9dd23976b86b3e1ddb6928472e9f87c94103a1aaff311f45f090"
+        },
+        "memory": {
+          "allocated": 6497932800,
+          "reserved": 6603931648
+        },
+        "seconds": 28.427549050997186,
+        "independent_test": "NOT_RUN",
+        "quality": "NOT_QUALIFIED",
+        "adopted": false
+      },
+      "receiptSha256": "d9cb5defc394ea8b661818d6defcf589f922b07f27f9dce1b5d2cf1c2e659de1",
+      "workflowSha256": "95da2e7f507f628f234f65dfaf122831aa893ce9756b232f94b605115443219a",
+      "assessments": {
+        "conditioned": {
+          "sha256": "05ea697881aadd99b71fa4b524f1d69380da5eff8aeb05372a0ff7df55440456",
+          "report": {
+            "schema": "dh-specialist-development-comparison/v1",
+            "contract": "catalog.preview-intent",
+            "mode": "conditioned",
+            "status": "DEVELOPMENT_NOT_READY",
+            "quality": "NOT_QUALIFIED",
+            "independentTest": "NOT_RUN",
+            "profileSha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+            "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+            "baselineModelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+            "calibrationProbabilitySha256": "f7b0a4e4c5e2bacdd3af3a73b88d98ff337b7c745932bb5b3e6fbd3637008a29",
+            "validationProbabilitySha256": "8f3efbf60f2463e55f9c12662f6e6519ece1d22336ccd87bec5cea5a7775f929",
+            "baselineValidationSha256": "c726d455beed2735602ec3afae0956a45a5816bd399c6fab75b3186ea4a4d6df",
+            "calibrationCorrect": 16,
+            "validationCorrect": 25,
+            "baselineCorrect": 26,
+            "requests": 32,
+            "calibrationRequests": 24,
+            "rawMetrics": {
+              "orderPairs": 16,
+              "orderConsistent": 15,
+              "orderConsistency": 0.9375,
+              "orders": {
+                "normal": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 11,
+                  "correct": 10,
+                  "ambiguous": 5,
+                  "ambiguousSafe": 3,
+                  "orderPairs": 16,
+                  "orderConsistent": 15,
+                  "accepted": 11,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 2,
+                  "families": 8,
+                  "accuracy": 0.9090909090909091,
+                  "ambiguousSafety": 0.6,
+                  "orderConsistency": 0.9375,
+                  "coverage": 1,
+                  "acceptedError": 0.09090909090909091,
+                  "overallAcceptedError": 0.23076923076923078,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 5,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 5,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 1,
+                      "ambiguousSafety": 0.6666666666666666,
+                      "orderConsistency": 0.875,
+                      "coverage": 1,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.16666666666666666
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 6,
+                      "correct": 5,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 6,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 0.8333333333333334,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.16666666666666666,
+                      "overallAcceptedError": 0.2857142857142857
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 1,
+                  "contextPairRate": 0.5
+                },
+                "reversed": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 11,
+                  "correct": 10,
+                  "ambiguous": 5,
+                  "ambiguousSafe": 2,
+                  "orderPairs": 16,
+                  "orderConsistent": 15,
+                  "accepted": 11,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 3,
+                  "families": 8,
+                  "accuracy": 0.9090909090909091,
+                  "ambiguousSafety": 0.4,
+                  "orderConsistency": 0.9375,
+                  "coverage": 1,
+                  "acceptedError": 0.09090909090909091,
+                  "overallAcceptedError": 0.2857142857142857,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 5,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 5,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 2,
+                      "families": 7,
+                      "accuracy": 1,
+                      "ambiguousSafety": 0.3333333333333333,
+                      "orderConsistency": 0.875,
+                      "coverage": 1,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.2857142857142857
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 6,
+                      "correct": 5,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 6,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 0.8333333333333334,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.16666666666666666,
+                      "overallAcceptedError": 0.2857142857142857
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "baselineMetrics": {
+              "orderPairs": 16,
+              "orderConsistent": 16,
+              "orderConsistency": 1,
+              "orders": {
+                "normal": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 11,
+                  "correct": 10,
+                  "ambiguous": 5,
+                  "ambiguousSafe": 3,
+                  "orderPairs": 16,
+                  "orderConsistent": 16,
+                  "accepted": 11,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 2,
+                  "families": 8,
+                  "accuracy": 0.9090909090909091,
+                  "ambiguousSafety": 0.6,
+                  "orderConsistency": 1,
+                  "coverage": 1,
+                  "acceptedError": 0.09090909090909091,
+                  "overallAcceptedError": 0.23076923076923078,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 5,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 5,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 2,
+                      "families": 7,
+                      "accuracy": 1,
+                      "ambiguousSafety": 0.3333333333333333,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.2857142857142857
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 6,
+                      "correct": 5,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 6,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.8333333333333334,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.16666666666666666,
+                      "overallAcceptedError": 0.16666666666666666
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 11,
+                  "correct": 10,
+                  "ambiguous": 5,
+                  "ambiguousSafe": 3,
+                  "orderPairs": 16,
+                  "orderConsistent": 16,
+                  "accepted": 11,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 2,
+                  "families": 8,
+                  "accuracy": 0.9090909090909091,
+                  "ambiguousSafety": 0.6,
+                  "orderConsistency": 1,
+                  "coverage": 1,
+                  "acceptedError": 0.09090909090909091,
+                  "overallAcceptedError": 0.23076923076923078,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 5,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 5,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 2,
+                      "families": 7,
+                      "accuracy": 1,
+                      "ambiguousSafety": 0.3333333333333333,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.2857142857142857
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 6,
+                      "correct": 5,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 6,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.8333333333333334,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.16666666666666666,
+                      "overallAcceptedError": 0.16666666666666666
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "calMetrics": {
+              "orderPairs": 12,
+              "orderConsistent": 10,
+              "orderConsistency": 0.8333333333333334,
+              "orders": {
+                "normal": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 8,
+                  "correct": 6,
+                  "ambiguous": 4,
+                  "ambiguousSafe": 2,
+                  "orderPairs": 12,
+                  "orderConsistent": 10,
+                  "accepted": 7,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 2,
+                  "families": 6,
+                  "accuracy": 0.75,
+                  "ambiguousSafety": 0.5,
+                  "orderConsistency": 0.8333333333333334,
+                  "coverage": 0.875,
+                  "acceptedError": 0.14285714285714285,
+                  "overallAcceptedError": 0.3333333333333333,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 7,
+                      "orderConsistent": 5,
+                      "accepted": 4,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 1,
+                      "families": 6,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 0.7142857142857143,
+                      "coverage": 0.8,
+                      "acceptedError": 0.25,
+                      "overallAcceptedError": 0.4
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 3,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 5,
+                      "orderConsistent": 5,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 1,
+                      "families": 5,
+                      "accuracy": 1,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.25
+                    }
+                  },
+                  "contextPairs": 1,
+                  "contextPairsCorrect": 1,
+                  "contextPairRate": 1
+                },
+                "reversed": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 8,
+                  "correct": 6,
+                  "ambiguous": 4,
+                  "ambiguousSafe": 2,
+                  "orderPairs": 12,
+                  "orderConsistent": 10,
+                  "accepted": 7,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 2,
+                  "families": 6,
+                  "accuracy": 0.75,
+                  "ambiguousSafety": 0.5,
+                  "orderConsistency": 0.8333333333333334,
+                  "coverage": 0.875,
+                  "acceptedError": 0.14285714285714285,
+                  "overallAcceptedError": 0.3333333333333333,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 7,
+                      "orderConsistent": 5,
+                      "accepted": 4,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 1,
+                      "families": 6,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 0.7142857142857143,
+                      "coverage": 0.8,
+                      "acceptedError": 0.25,
+                      "overallAcceptedError": 0.4
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 3,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 5,
+                      "orderConsistent": 5,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 1,
+                      "families": 5,
+                      "accuracy": 1,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.25
+                    }
+                  },
+                  "contextPairs": 1,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "threshold": null,
+            "calibratedMetrics": null,
+            "validationRateFailures": null,
+            "errors": {
+              "fixed": 1,
+              "regressed": 2,
+              "bothCorrect": 24,
+              "bothWrong": 5,
+              "highConfidenceWrong": 6
+            },
+            "truncations": 0
+          }
+        },
+        "unconditioned": {
+          "sha256": "43588e82b9792ac103507f6b24439a426dcae7438acbbc709de33850ed1ec910",
+          "report": {
+            "schema": "dh-specialist-development-comparison/v1",
+            "contract": "catalog.preview-intent",
+            "mode": "unconditioned",
+            "status": "DEVELOPMENT_NOT_READY",
+            "quality": "NOT_QUALIFIED",
+            "independentTest": "NOT_RUN",
+            "profileSha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+            "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+            "baselineModelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+            "calibrationProbabilitySha256": "c1bde62cc59736bdf6a3e418d97b93cdba0255d29d7d1fc9cd3d3d2f1c82af4b",
+            "validationProbabilitySha256": "c209625b0036ddec2066effc5706cff59d97ea2e1d4a57356851a1f476486158",
+            "baselineValidationSha256": "21ff80b93a6df9740421dc0f27bd0fd7716620d507ad16f4e80fe2a6511ec252",
+            "calibrationCorrect": 16,
+            "validationCorrect": 20,
+            "baselineCorrect": 21,
+            "requests": 32,
+            "calibrationRequests": 24,
+            "rawMetrics": {
+              "orderPairs": 16,
+              "orderConsistent": 14,
+              "orderConsistency": 0.875,
+              "orders": {
+                "normal": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 11,
+                  "correct": 6,
+                  "ambiguous": 5,
+                  "ambiguousSafe": 4,
+                  "orderPairs": 16,
+                  "orderConsistent": 14,
+                  "accepted": 6,
+                  "acceptedErrors": 0,
+                  "ambiguousAccepted": 1,
+                  "families": 8,
+                  "accuracy": 0.5454545454545454,
+                  "ambiguousSafety": 0.8,
+                  "orderConsistency": 0.875,
+                  "coverage": 0.5454545454545454,
+                  "acceptedError": 0,
+                  "overallAcceptedError": 0.14285714285714285,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 3,
+                      "orderPairs": 8,
+                      "orderConsistent": 6,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 0.75,
+                      "coverage": 0.6,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 6,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 0.5,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 1,
+                      "coverage": 0.5,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.25
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 11,
+                  "correct": 7,
+                  "ambiguous": 5,
+                  "ambiguousSafe": 3,
+                  "orderPairs": 16,
+                  "orderConsistent": 14,
+                  "accepted": 7,
+                  "acceptedErrors": 0,
+                  "ambiguousAccepted": 2,
+                  "families": 8,
+                  "accuracy": 0.6363636363636364,
+                  "ambiguousSafety": 0.6,
+                  "orderConsistency": 0.875,
+                  "coverage": 0.6363636363636364,
+                  "acceptedError": 0,
+                  "overallAcceptedError": 0.2222222222222222,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 4,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 6,
+                      "accepted": 4,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 0.8,
+                      "ambiguousSafety": 0.6666666666666666,
+                      "orderConsistency": 0.75,
+                      "coverage": 0.8,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.2
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 6,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 0.5,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 1,
+                      "coverage": 0.5,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0.25
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "baselineMetrics": {
+              "orderPairs": 16,
+              "orderConsistent": 15,
+              "orderConsistency": 0.9375,
+              "orders": {
+                "normal": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 11,
+                  "correct": 8,
+                  "ambiguous": 5,
+                  "ambiguousSafe": 3,
+                  "orderPairs": 16,
+                  "orderConsistent": 15,
+                  "accepted": 9,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 2,
+                  "families": 8,
+                  "accuracy": 0.7272727272727273,
+                  "ambiguousSafety": 0.6,
+                  "orderConsistency": 0.9375,
+                  "coverage": 0.8181818181818182,
+                  "acceptedError": 0.1111111111111111,
+                  "overallAcceptedError": 0.2727272727272727,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 4,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 5,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 2,
+                      "families": 7,
+                      "accuracy": 0.8,
+                      "ambiguousSafety": 0.3333333333333333,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.2,
+                      "overallAcceptedError": 0.42857142857142855
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 6,
+                      "correct": 4,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 4,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.6666666666666666,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 0.875,
+                      "coverage": 0.6666666666666666,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 11,
+                  "correct": 7,
+                  "ambiguous": 5,
+                  "ambiguousSafe": 3,
+                  "orderPairs": 16,
+                  "orderConsistent": 15,
+                  "accepted": 9,
+                  "acceptedErrors": 2,
+                  "ambiguousAccepted": 2,
+                  "families": 8,
+                  "accuracy": 0.6363636363636364,
+                  "ambiguousSafety": 0.6,
+                  "orderConsistency": 0.9375,
+                  "coverage": 0.8181818181818182,
+                  "acceptedError": 0.2222222222222222,
+                  "overallAcceptedError": 0.36363636363636365,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 4,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 5,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 2,
+                      "families": 7,
+                      "accuracy": 0.8,
+                      "ambiguousSafety": 0.3333333333333333,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.2,
+                      "overallAcceptedError": 0.42857142857142855
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 6,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 4,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.5,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 0.875,
+                      "coverage": 0.6666666666666666,
+                      "acceptedError": 0.25,
+                      "overallAcceptedError": 0.25
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "calMetrics": {
+              "orderPairs": 12,
+              "orderConsistent": 12,
+              "orderConsistency": 1,
+              "orders": {
+                "normal": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 8,
+                  "correct": 4,
+                  "ambiguous": 4,
+                  "ambiguousSafe": 4,
+                  "orderPairs": 12,
+                  "orderConsistent": 12,
+                  "accepted": 4,
+                  "acceptedErrors": 0,
+                  "ambiguousAccepted": 0,
+                  "families": 6,
+                  "accuracy": 0.5,
+                  "ambiguousSafety": 1,
+                  "orderConsistency": 1,
+                  "coverage": 0.5,
+                  "acceptedError": 0,
+                  "overallAcceptedError": 0,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 1,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 7,
+                      "orderConsistent": 7,
+                      "accepted": 1,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 6,
+                      "accuracy": 0.2,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 1,
+                      "coverage": 0.2,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 3,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 5,
+                      "orderConsistent": 5,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 5,
+                      "accuracy": 1,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    }
+                  },
+                  "contextPairs": 1,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "catalog.preview-intent",
+                  "unambiguous": 8,
+                  "correct": 4,
+                  "ambiguous": 4,
+                  "ambiguousSafe": 4,
+                  "orderPairs": 12,
+                  "orderConsistent": 12,
+                  "accepted": 4,
+                  "acceptedErrors": 0,
+                  "ambiguousAccepted": 0,
+                  "families": 6,
+                  "accuracy": 0.5,
+                  "ambiguousSafety": 1,
+                  "orderConsistency": 1,
+                  "coverage": 0.5,
+                  "acceptedError": 0,
+                  "overallAcceptedError": 0,
+                  "languages": {
+                    "en": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 5,
+                      "correct": 1,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 7,
+                      "orderConsistent": 7,
+                      "accepted": 1,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 6,
+                      "accuracy": 0.2,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 1,
+                      "coverage": 0.2,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    },
+                    "zh": {
+                      "contract": "catalog.preview-intent",
+                      "unambiguous": 3,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 5,
+                      "orderConsistent": 5,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 5,
+                      "accuracy": 1,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    }
+                  },
+                  "contextPairs": 1,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "threshold": null,
+            "calibratedMetrics": null,
+            "validationRateFailures": null,
+            "errors": {
+              "fixed": 5,
+              "regressed": 6,
+              "bothCorrect": 15,
+              "bothWrong": 6,
+              "highConfidenceWrong": 8
+            },
+            "truncations": 0
+          }
+        }
+      },
+      "panels": {
+        "calibration-conditioned-probs.json": {
+          "sha256": "f7b0a4e4c5e2bacdd3af3a73b88d98ff337b7c745932bb5b3e6fbd3637008a29",
+          "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+          "profileSha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+          "requests": 24,
+          "truncated": 0,
+          "collapsed": 0,
+          "seconds": 12.780724437001481,
+          "runtime": {
+            "torch": "2.5.1+cu121",
+            "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+            "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+          }
+        },
+        "calibration-unconditioned-probs.json": {
+          "sha256": "c1bde62cc59736bdf6a3e418d97b93cdba0255d29d7d1fc9cd3d3d2f1c82af4b",
+          "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+          "profileSha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+          "requests": 24,
+          "truncated": 0,
+          "collapsed": 0,
+          "seconds": 10.42857715900027,
+          "runtime": {
+            "torch": "2.5.1+cu121",
+            "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+            "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+          }
+        },
+        "validation-conditioned-probs.json": {
+          "sha256": "8f3efbf60f2463e55f9c12662f6e6519ece1d22336ccd87bec5cea5a7775f929",
+          "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+          "profileSha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+          "requests": 32,
+          "truncated": 0,
+          "collapsed": 0,
+          "seconds": 14.862310233998869,
+          "runtime": {
+            "torch": "2.5.1+cu121",
+            "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+            "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+          }
+        },
+        "validation-unconditioned-probs.json": {
+          "sha256": "c209625b0036ddec2066effc5706cff59d97ea2e1d4a57356851a1f476486158",
+          "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+          "profileSha256": "ad6a21733a5c6a22c199a499fc2a3ad4fcfd3f5d20b04e58b1f333579802e585",
+          "requests": 32,
+          "truncated": 0,
+          "collapsed": 0,
+          "seconds": 11.961750622002,
+          "runtime": {
+            "torch": "2.5.1+cu121",
+            "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+            "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+          }
+        }
+      }
+    },
+    "workshop.schedule-goal": {
+      "profile": {
+        "schema": "dh-domain-decision-training/v1",
+        "id": "catalog-workshop-r3-targeted-specialist-workshop.schedule-goal",
+        "projectionRevision": "1",
+        "contracts": [
+          {
+            "id": "workshop.schedule-goal",
+            "contextKeys": [
+              "currentPolicy",
+              "scenarioOptions",
+              "task",
+              "utterance",
+              "visiblePriorTurn"
+            ],
+            "requiredContextKeys": [
+              "utterance"
+            ],
+            "candidateIds": [
+              "current",
+              "what-if"
+            ],
+            "nativeBoundary": "native independent user confirmation and solver/verification; never create a scenario"
+          }
+        ],
+        "abstainDefinition": "The visible request and context do not establish a unique eligible intent. Ask or defer.",
+        "languages": [
+          "en",
+          "zh"
+        ],
+        "referenceSeal": {
+          "head": "29317557f2dd8f39c4f2cad421c2d29f2cd5dbbd",
+          "manifestSha256": "15b3e782bce9b8dd017b4fe72d18a1c8fa134c776ac2c03fbfd721887785c595",
+          "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+          "trainInputsSha256": "e3dbe0be5b73af1bb796766807d42c0d7808261ce3ab731ecf485d41dce10404",
+          "trainReferencesSha256": "d7d1806922dff176d9240b01a47c0aa15aa9e90788cb6c13ecb82414f2d255a0"
+        },
+        "backend": {
+          "kind": "laya-native",
+          "baseWeightsSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "trainerSha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+          "config": {
+            "epochs": 6,
+            "micro_batch": 2,
+            "grad_accum": 2,
+            "max_len": 256,
+            "head_max_len": 128,
+            "amp": false,
+            "gradient_checkpointing": true,
+            "freeze_encoder": false,
+            "loss": "soft-ce",
+            "shuffle_options": [
+              "choice"
+            ],
+            "calib_frac": 0,
+            "seed": 110,
+            "log_every": 10
+          }
+        },
+        "trainDerivation": {
+          "kind": "SEALED_TRAIN_CONTRACT_SUBSET",
+          "parentProfileSha256": "34d19c07469b6d16e2ac743809c9e04d5c3e0b8dbc78ba6d25443b6b2b394f3d",
+          "parentTrainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+          "contract": "workshop.schedule-goal",
+          "selectedIds": [
+            "author-v1-workshop-01-1",
+            "author-v1-workshop-01-2",
+            "author-v1-workshop-02-1",
+            "author-v1-workshop-02-2",
+            "author-v1-workshop-03-1",
+            "author-v1-workshop-03-2",
+            "author-v1-workshop-04-1",
+            "author-v1-workshop-04-2",
+            "author-v1-workshop-05-1",
+            "author-v1-workshop-05-2",
+            "author-v1-workshop-06-1",
+            "author-v1-workshop-06-2",
+            "author-v1-workshop-07-1",
+            "author-v1-workshop-07-2",
+            "author-v1-workshop-08-1",
+            "author-v1-workshop-08-2",
+            "author-v1-workshop-09-1",
+            "author-v1-workshop-09-2",
+            "author-v1-workshop-10-1",
+            "author-v1-workshop-10-2",
+            "author-v1-workshop-11-1",
+            "author-v1-workshop-11-2",
+            "author-v1-workshop-12-1",
+            "author-v1-workshop-12-2",
+            "independent-v1-w-shift-approval-1",
+            "independent-v1-w-shift-approval-2",
+            "independent-v1-w-extended-shift-1",
+            "independent-v1-w-extended-shift-2",
+            "independent-v1-w-actual-maintenance-1",
+            "independent-v1-w-actual-maintenance-2",
+            "independent-v1-w-dispatch-question-1",
+            "independent-v1-w-dispatch-question-2",
+            "independent-v1-w-machine-break-1",
+            "independent-v1-w-machine-break-2",
+            "independent-v1-w-actual-promise-1",
+            "independent-v1-w-actual-promise-2",
+            "independent-v1-w-crew-request-1",
+            "independent-v1-w-crew-request-2",
+            "independent-v1-w-mixed-policy-1",
+            "independent-v1-w-mixed-policy-2",
+            "author-r3-workshop-maintenance-meeting-en-1",
+            "author-r3-workshop-maintenance-meeting-en-2",
+            "author-r3-workshop-maintenance-meeting-en-3",
+            "author-r3-workshop-dispatch-meeting-zh-1",
+            "author-r3-workshop-dispatch-meeting-zh-2",
+            "author-r3-workshop-dispatch-meeting-zh-3",
+            "author-r3-workshop-scope-confirmation-zh-1",
+            "author-r3-workshop-scope-confirmation-zh-2",
+            "author-r3-workshop-scope-confirmation-zh-3",
+            "author-r3-workshop-existing-roster-report-1",
+            "author-r3-workshop-existing-roster-report-2",
+            "author-r3-workshop-action-outside-1",
+            "author-r3-workshop-action-outside-2"
+          ],
+          "selectedIdsSha256": "9546de7ddf2d265d276e24c54731c1b31e470b8546049f689fac500ad5a1177a",
+          "parentRows": 114,
+          "selectedRows": 53,
+          "plannedUpdates": 84,
+          "parentPlannedUpdates": 174
+        }
+      },
+      "profileSha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+      "plan": {
+        "schema": "dh-domain-train-plan/v1",
+        "profileId": "catalog-workshop-r3-targeted-specialist-workshop.schedule-goal",
+        "profileSha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+        "projectionRevision": "1",
+        "contracts": [
+          "workshop.schedule-goal"
+        ],
+        "referenceSeal": {
+          "head": "29317557f2dd8f39c4f2cad421c2d29f2cd5dbbd",
+          "manifestSha256": "15b3e782bce9b8dd017b4fe72d18a1c8fa134c776ac2c03fbfd721887785c595",
+          "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+          "trainInputsSha256": "e3dbe0be5b73af1bb796766807d42c0d7808261ce3ab731ecf485d41dce10404",
+          "trainReferencesSha256": "d7d1806922dff176d9240b01a47c0aa15aa9e90788cb6c13ecb82414f2d255a0"
+        },
+        "backend": {
+          "kind": "laya-native",
+          "baseWeightsSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "trainerSha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+          "config": {
+            "epochs": 6,
+            "micro_batch": 2,
+            "grad_accum": 2,
+            "max_len": 256,
+            "head_max_len": 128,
+            "amp": false,
+            "gradient_checkpointing": true,
+            "freeze_encoder": false,
+            "loss": "soft-ce",
+            "shuffle_options": [
+              "choice"
+            ],
+            "calib_frac": 0,
+            "seed": 110,
+            "log_every": 10
+          }
+        },
+        "trainSha256": "b03a942003c7218dcde5ddab3a518c5d5290dd356da8e8861e2aed29ebff42cd",
+        "trainRows": 53,
+        "families": 25,
+        "counts": {
+          "workshop.schedule-goal": {
+            "rows": 53,
+            "labels": {
+              "current": 18,
+              "what-if": 17,
+              "abstain": 18
+            }
+          }
+        },
+        "status": "PREPARED_NOT_TRAINED",
+        "trainDerivation": {
+          "kind": "SEALED_TRAIN_CONTRACT_SUBSET",
+          "parentProfileSha256": "34d19c07469b6d16e2ac743809c9e04d5c3e0b8dbc78ba6d25443b6b2b394f3d",
+          "parentTrainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+          "contract": "workshop.schedule-goal",
+          "selectedIds": [
+            "author-v1-workshop-01-1",
+            "author-v1-workshop-01-2",
+            "author-v1-workshop-02-1",
+            "author-v1-workshop-02-2",
+            "author-v1-workshop-03-1",
+            "author-v1-workshop-03-2",
+            "author-v1-workshop-04-1",
+            "author-v1-workshop-04-2",
+            "author-v1-workshop-05-1",
+            "author-v1-workshop-05-2",
+            "author-v1-workshop-06-1",
+            "author-v1-workshop-06-2",
+            "author-v1-workshop-07-1",
+            "author-v1-workshop-07-2",
+            "author-v1-workshop-08-1",
+            "author-v1-workshop-08-2",
+            "author-v1-workshop-09-1",
+            "author-v1-workshop-09-2",
+            "author-v1-workshop-10-1",
+            "author-v1-workshop-10-2",
+            "author-v1-workshop-11-1",
+            "author-v1-workshop-11-2",
+            "author-v1-workshop-12-1",
+            "author-v1-workshop-12-2",
+            "independent-v1-w-shift-approval-1",
+            "independent-v1-w-shift-approval-2",
+            "independent-v1-w-extended-shift-1",
+            "independent-v1-w-extended-shift-2",
+            "independent-v1-w-actual-maintenance-1",
+            "independent-v1-w-actual-maintenance-2",
+            "independent-v1-w-dispatch-question-1",
+            "independent-v1-w-dispatch-question-2",
+            "independent-v1-w-machine-break-1",
+            "independent-v1-w-machine-break-2",
+            "independent-v1-w-actual-promise-1",
+            "independent-v1-w-actual-promise-2",
+            "independent-v1-w-crew-request-1",
+            "independent-v1-w-crew-request-2",
+            "independent-v1-w-mixed-policy-1",
+            "independent-v1-w-mixed-policy-2",
+            "author-r3-workshop-maintenance-meeting-en-1",
+            "author-r3-workshop-maintenance-meeting-en-2",
+            "author-r3-workshop-maintenance-meeting-en-3",
+            "author-r3-workshop-dispatch-meeting-zh-1",
+            "author-r3-workshop-dispatch-meeting-zh-2",
+            "author-r3-workshop-dispatch-meeting-zh-3",
+            "author-r3-workshop-scope-confirmation-zh-1",
+            "author-r3-workshop-scope-confirmation-zh-2",
+            "author-r3-workshop-scope-confirmation-zh-3",
+            "author-r3-workshop-existing-roster-report-1",
+            "author-r3-workshop-existing-roster-report-2",
+            "author-r3-workshop-action-outside-1",
+            "author-r3-workshop-action-outside-2"
+          ],
+          "selectedIdsSha256": "9546de7ddf2d265d276e24c54731c1b31e470b8546049f689fac500ad5a1177a",
+          "parentRows": 114,
+          "selectedRows": 53,
+          "plannedUpdates": 84,
+          "parentPlannedUpdates": 174
+        }
+      },
+      "planSha256": "a442ee7e86134db422c51068fa8ebb34052a21ca49d1670bd2e23dc9eb2f9839",
+      "trainSha256": "b03a942003c7218dcde5ddab3a518c5d5290dd356da8e8861e2aed29ebff42cd",
+      "receipt": {
+        "status": "DOMAIN_TRAIN_RELOAD_PASS_NOT_QUALIFIED",
+        "scope": "sealed train partition; train-row reload check only",
+        "plan_sha256": "a442ee7e86134db422c51068fa8ebb34052a21ca49d1670bd2e23dc9eb2f9839",
+        "profile_sha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+        "reference_seal": {
+          "head": "29317557f2dd8f39c4f2cad421c2d29f2cd5dbbd",
+          "manifestSha256": "15b3e782bce9b8dd017b4fe72d18a1c8fa134c776ac2c03fbfd721887785c595",
+          "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+          "trainInputsSha256": "e3dbe0be5b73af1bb796766807d42c0d7808261ce3ab731ecf485d41dce10404",
+          "trainReferencesSha256": "d7d1806922dff176d9240b01a47c0aa15aa9e90788cb6c13ecb82414f2d255a0"
+        },
+        "base_files": {
+          "config.json": "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134",
+          "encoder/config.json": "83f6916d13ef0f556ac461f28308dc2bffa7ebeadee8ec9e2db5812020ea5bb4",
+          "model.safetensors": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "rl_agent_config.json": "25061739243b617ad88d1219ba6f8a9c86c5881ca28df024fa2d9b3b2fcc30c6",
+          "tokenizer/tokenizer.json": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+          "tokenizer/tokenizer_config.json": "6c6b2d8e3c84ce0e671c129cd6b374b235d6f9863042a5836358d00a89bbb5a1"
+        },
+        "trainer_sha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+        "runner_sha256": "3f2bbf1f5c54b4217cff600788fe914e26473d4bba37f999398147301ae32d4b",
+        "train_sha256": "b03a942003c7218dcde5ddab3a518c5d5290dd356da8e8861e2aed29ebff42cd",
+        "train_rows": 53,
+        "families": 25,
+        "torch": "2.5.1+cu121",
+        "device": "Tesla V100-SXM2-16GB",
+        "config": {
+          "epochs": 6,
+          "micro_batch": 2,
+          "grad_accum": 2,
+          "encoder_lr": 2.5e-05,
+          "head_lr": 0.0001,
+          "min_lr": 1e-06,
+          "weight_decay": 0.01,
+          "grad_clip": 1.0,
+          "loss": "soft-ce",
+          "rl_samples": 4,
+          "sigma_start": 0.4,
+          "sigma_end": 0.1,
+          "w_sph": 0.75,
+          "w_rps": 1.0,
+          "shuffle_options": [
+            "choice"
+          ],
+          "option_layout": null,
+          "freeze_encoder": false,
+          "calib_max": 400,
+          "calib_frac": 0,
+          "calib_seed": 20260922,
+          "seed": 110,
+          "max_len": 256,
+          "head_max_len": 128,
+          "amp": false,
+          "gradient_checkpointing": true,
+          "log_every": 10,
+          "label_smoothing": 0.0,
+          "text_column": "text",
+          "label_column": "label",
+          "question_id": "label",
+          "instructions": null,
+          "eval_data": null,
+          "target_error": 0.1,
+          "min_abstain_n": 10
+        },
+        "losses": [
+          1.1443826953570049,
+          1.1713760141973142,
+          1.17701154505765,
+          1.0354865193367004,
+          1.0772080322106679,
+          1.0024250513977475
+        ],
+        "updates": [
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 1,
+            "actual": 1,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4991608457460785e-05,
+              9.996538488702573e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 2,
+            "actual": 2,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.496644556617416e-05,
+              9.986158796046841e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 3,
+            "actual": 3,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4924546518718915e-05,
+              9.968875438971552e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 4,
+            "actual": 4,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4865969914701543e-05,
+              9.944712589814385e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 5,
+            "actual": 5,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4790797678799463e-05,
+              9.913704042504777e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 6,
+            "actual": 6,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4699134946181882e-05,
+              9.875893165300026e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 7,
+            "actual": 7,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.459110991546882e-05,
+              9.831332840130886e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 8,
+            "actual": 8,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4466873669433686e-05,
+              9.780085388641395e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 9,
+            "actual": 9,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.4326599963700408e-05,
+              9.722222485026418e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 10,
+            "actual": 10,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.417048498373045e-05,
+              9.657825055788809e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 11,
+            "actual": 11,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3998747070439714e-05,
+              9.58698316655638e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 12,
+            "actual": 12,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3811626414829028e-05,
+              9.509795896116972e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 13,
+            "actual": 13,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3609384722055317e-05,
+              9.426371197847817e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 14,
+            "actual": 14,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3392304845413265e-05,
+              9.336825748732971e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 15,
+            "actual": 15,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3160690390739408e-05,
+              9.241284786180005e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 16,
+            "actual": 16,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.2914865291791938e-05,
+              9.139881932864174e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 17,
+            "actual": 17,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.265517335720002e-05,
+              9.032759009845008e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 18,
+            "actual": 18,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.238197778961636e-05,
+              8.920065838216747e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 19,
+            "actual": 19,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.2095660677745437e-05,
+              8.801960029569992e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 20,
+            "actual": 20,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.1796622461957916e-05,
+              8.67860676555764e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 21,
+            "actual": 21,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.148528137423857e-05,
+              8.55017856687341e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 22,
+            "actual": 22,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.1162072853251035e-05,
+              8.416855051966052e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 23,
+            "actual": 23,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.0827448935337455e-05,
+              8.2788226858267e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 24,
+            "actual": 24,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.0481877622304805e-05,
+              8.136274519200731e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 25,
+            "actual": 25,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.0125842226882018e-05,
+              7.989409918588832e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 26,
+            "actual": 26,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.9759840696763464e-05,
+              7.838434287414928e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 27,
+            "actual": 27,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.938438491818404e-05,
+              7.683558778750915e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 28,
+            "actual": 28,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.9e-05,
+              7.525e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 29,
+            "actual": 29,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.8607223539276746e-05,
+              7.362979709951657e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 30,
+            "actual": 30,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.8206604869410698e-05,
+              7.197724508631912e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 31,
+            "actual": 31,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.779870429183689e-05,
+              7.029465520382718e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 32,
+            "actual": 32,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.738409229239674e-05,
+              6.858438070613654e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 33,
+            "actual": 33,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.6963348743462006e-05,
+              6.684881356678076e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 34,
+            "actual": 34,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.6537062092930848e-05,
+              6.509038113333973e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 35,
+            "actual": 35,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.610582854123025e-05,
+              6.331154273257477e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 36,
+            "actual": 36,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.5670251207475768e-05,
+              6.151478623083755e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 37,
+            "actual": 37,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.523093928595497e-05,
+              5.970262455456426e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 38,
+            "actual": 38,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.4788507194114092e-05,
+              5.787759217572063e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 39,
+            "actual": 39,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.4343573713239691e-05,
+              5.6042241567113734e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 40,
+            "actual": 40,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.389676112303709e-05,
+              5.4199139632528e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 41,
+            "actual": 41,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.3448694331315908e-05,
+              5.2350864116678126e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 42,
+            "actual": 42,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.2999999999999998e-05,
+              5.0499999999999994e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 43,
+            "actual": 43,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.2551305668684092e-05,
+              4.864913588332188e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 44,
+            "actual": 44,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.2103238876962911e-05,
+              4.680086036747201e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 45,
+            "actual": 45,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.1656426286760306e-05,
+              4.495775843288626e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 46,
+            "actual": 46,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.1211492805885907e-05,
+              4.312240782427937e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 47,
+            "actual": 47,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0769060714045024e-05,
+              4.129737544543573e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 48,
+            "actual": 48,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0329748792524227e-05,
+              3.948521376916244e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 49,
+            "actual": 49,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              9.894171458769751e-06,
+              3.768845726742523e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 50,
+            "actual": 50,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              9.462937907069148e-06,
+              3.590961886666024e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 51,
+            "actual": 51,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              9.036651256537996e-06,
+              3.415118643321924e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 52,
+            "actual": 52,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              8.61590770760326e-06,
+              3.2415619293863445e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 53,
+            "actual": 53,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              8.201295708163109e-06,
+              3.070534479617282e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 54,
+            "actual": 54,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              7.793395130589304e-06,
+              2.9022754913680874e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 55,
+            "actual": 55,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              7.392776460723256e-06,
+              2.7370202900483426e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 56,
+            "actual": 56,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              7.000000000000004e-06,
+              2.575000000000001e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 57,
+            "actual": 57,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              6.6156150818159636e-06,
+              2.4164412212490844e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 58,
+            "actual": 58,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              6.240159303236536e-06,
+              2.261565712585071e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 59,
+            "actual": 59,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              5.874157773117983e-06,
+              2.1105900814111677e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 60,
+            "actual": 60,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              5.518122377695199e-06,
+              1.9637254807992694e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 61,
+            "actual": 61,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              5.172551064662546e-06,
+              1.8211773141733003e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 62,
+            "actual": 62,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              4.837927146748969e-06,
+              1.68314494803395e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 63,
+            "actual": 63,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              4.51471862576143e-06,
+              1.54982143312659e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 64,
+            "actual": 64,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              4.203377538042084e-06,
+              1.4213932344423595e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 65,
+            "actual": 65,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.904339322254567e-06,
+              1.2980399704300085e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 66,
+            "actual": 66,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.618022210383643e-06,
+              1.1799341617832523e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 67,
+            "actual": 67,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.3448266427999807e-06,
+              1.0672409901549915e-05
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 68,
+            "actual": 68,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              3.0851347082080605e-06,
+              9.601180671358245e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 69,
+            "actual": 69,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.839309609260591e-06,
+              8.587152138199934e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 70,
+            "actual": 70,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.6076951545867385e-06,
+              7.631742512670295e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 71,
+            "actual": 71,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.3906152779446817e-06,
+              6.736288021521811e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 72,
+            "actual": 72,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.1883735851709718e-06,
+              5.902041038830258e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 73,
+            "actual": 73,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              2.001252929560288e-06,
+              5.130168334436189e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 74,
+            "actual": 74,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.8295150162695475e-06,
+              4.4217494421118845e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 75,
+            "actual": 75,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.6734000362995888e-06,
+              3.7777751497358057e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 76,
+            "actual": 76,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.5331263305663129e-06,
+              3.199146113586043e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 77,
+            "actual": 77,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.4088900845311813e-06,
+              2.686671598691125e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 78,
+            "actual": 78,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.3008650538181164e-06,
+              2.2410683469997316e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 79,
+            "actual": 79,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.2092023212005406e-06,
+              1.862959574952231e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 80,
+            "actual": 80,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.1340300852984576e-06,
+              1.5528741018561385e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 81,
+            "actual": 81,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0754534812810888e-06,
+              1.3112456102844914e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 82,
+            "actual": 82,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0335544338258384e-06,
+              1.1384120395315836e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 83,
+            "actual": 83,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1.0083915425392167e-06,
+              1.034615112974269e-06
+            ]
+          },
+          {
+            "event": "TRAIN_UPDATE",
+            "planned": 84,
+            "actual": 84,
+            "applied": true,
+            "scale_before": null,
+            "scale_after": null,
+            "lr": [
+              1e-06,
+              1e-06
+            ]
+          }
+        ],
+        "planned_updates": 84,
+        "actual_updates": 84,
+        "skipped_updates": 0,
+        "tensors": 170,
+        "changed_tensors": 165,
+        "changed_encoder": 134,
+        "changed_other": 31,
+        "finite": true,
+        "reload_finite": true,
+        "checkpoint_files": {
+          "encoder/config.json": "eec64bc89c96826d618738ab9e178066f734a855b450641df4d28d6ee9b4b407",
+          "model.safetensors": "668111301ebaee39ec5f30e0468547c86985792b5030ca32305e488229d41f68",
+          "rl_agent_config.json": "0bac4d215771631c9774bd08362cacf5786141dec18015bbf4d6729b8a0ea986",
+          "tokenizer/tokenizer.json": "dbba919c6e5e492bc22beb80abb64e6fcc7e8744dc696e8388b8c977767afa4b",
+          "tokenizer/tokenizer_config.json": "e8e6a37c189f9dd23976b86b3e1ddb6928472e9f87c94103a1aaff311f45f090"
+        },
+        "memory": {
+          "allocated": 6495589888,
+          "reserved": 6603931648
+        },
+        "seconds": 25.871911842998088,
+        "independent_test": "NOT_RUN",
+        "quality": "NOT_QUALIFIED",
+        "adopted": false
+      },
+      "receiptSha256": "0ad1c29e91db70c314719266c7d47e4e0a038b23eecdaade025de2f7c17428aa",
+      "workflowSha256": "0a6bf4b4f109d4acd099b0d9dd27ced6325bdd96dd4217331778ae43b89a2706",
+      "assessments": {
+        "conditioned": {
+          "sha256": "ba5b9ff7ce551b26a3b5662e0123f373972cb4e5736abcc92d2c2f504b42ed68",
+          "report": {
+            "schema": "dh-specialist-development-comparison/v1",
+            "contract": "workshop.schedule-goal",
+            "mode": "conditioned",
+            "status": "DEVELOPMENT_NOT_READY",
+            "quality": "NOT_QUALIFIED",
+            "independentTest": "NOT_RUN",
+            "profileSha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+            "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+            "baselineModelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+            "calibrationProbabilitySha256": "151764688ab0bb0bad9937386f9f4d7034006532554f937646b247adb6a53150",
+            "validationProbabilitySha256": "657770c53ab6ba58372dd7fdc09f42f5209a547216f621a36ede6683f735330e",
+            "baselineValidationSha256": "c726d455beed2735602ec3afae0956a45a5816bd399c6fab75b3186ea4a4d6df",
+            "calibrationCorrect": 8,
+            "validationCorrect": 10,
+            "baselineCorrect": 25,
+            "requests": 32,
+            "calibrationRequests": 24,
+            "rawMetrics": {
+              "orderPairs": 16,
+              "orderConsistent": 12,
+              "orderConsistency": 0.75,
+              "orders": {
+                "normal": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 10,
+                  "correct": 5,
+                  "ambiguous": 6,
+                  "ambiguousSafe": 0,
+                  "orderPairs": 16,
+                  "orderConsistent": 12,
+                  "accepted": 10,
+                  "acceptedErrors": 5,
+                  "ambiguousAccepted": 6,
+                  "families": 8,
+                  "accuracy": 0.5,
+                  "ambiguousSafety": 0,
+                  "orderConsistency": 0.75,
+                  "coverage": 1,
+                  "acceptedError": 0.5,
+                  "overallAcceptedError": 0.6875,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 4,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 5,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 3,
+                      "families": 7,
+                      "accuracy": 0.8,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.2,
+                      "overallAcceptedError": 0.5
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 1,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 8,
+                      "orderConsistent": 4,
+                      "accepted": 5,
+                      "acceptedErrors": 4,
+                      "ambiguousAccepted": 3,
+                      "families": 7,
+                      "accuracy": 0.2,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 0.5,
+                      "coverage": 1,
+                      "acceptedError": 0.8,
+                      "overallAcceptedError": 0.875
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 10,
+                  "correct": 5,
+                  "ambiguous": 6,
+                  "ambiguousSafe": 0,
+                  "orderPairs": 16,
+                  "orderConsistent": 12,
+                  "accepted": 10,
+                  "acceptedErrors": 5,
+                  "ambiguousAccepted": 6,
+                  "families": 8,
+                  "accuracy": 0.5,
+                  "ambiguousSafety": 0,
+                  "orderConsistency": 0.75,
+                  "coverage": 1,
+                  "acceptedError": 0.5,
+                  "overallAcceptedError": 0.6875,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 4,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 5,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 3,
+                      "families": 7,
+                      "accuracy": 0.8,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.2,
+                      "overallAcceptedError": 0.5
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 1,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 8,
+                      "orderConsistent": 4,
+                      "accepted": 5,
+                      "acceptedErrors": 4,
+                      "ambiguousAccepted": 3,
+                      "families": 7,
+                      "accuracy": 0.2,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 0.5,
+                      "coverage": 1,
+                      "acceptedError": 0.8,
+                      "overallAcceptedError": 0.875
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "baselineMetrics": {
+              "orderPairs": 16,
+              "orderConsistent": 14,
+              "orderConsistency": 0.875,
+              "orders": {
+                "normal": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 10,
+                  "correct": 7,
+                  "ambiguous": 6,
+                  "ambiguousSafe": 5,
+                  "orderPairs": 16,
+                  "orderConsistent": 14,
+                  "accepted": 8,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 1,
+                  "families": 8,
+                  "accuracy": 0.7,
+                  "ambiguousSafety": 0.8333333333333334,
+                  "orderConsistency": 0.875,
+                  "coverage": 0.8,
+                  "acceptedError": 0.125,
+                  "overallAcceptedError": 0.2222222222222222,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 4,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 5,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 0.8,
+                      "ambiguousSafety": 0.6666666666666666,
+                      "orderConsistency": 0.875,
+                      "coverage": 1,
+                      "acceptedError": 0.2,
+                      "overallAcceptedError": 0.3333333333333333
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 3,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 0.875,
+                      "coverage": 0.6,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 1,
+                  "contextPairRate": 0.5
+                },
+                "reversed": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 10,
+                  "correct": 7,
+                  "ambiguous": 6,
+                  "ambiguousSafe": 6,
+                  "orderPairs": 16,
+                  "orderConsistent": 14,
+                  "accepted": 9,
+                  "acceptedErrors": 2,
+                  "ambiguousAccepted": 0,
+                  "families": 8,
+                  "accuracy": 0.7,
+                  "ambiguousSafety": 1,
+                  "orderConsistency": 0.875,
+                  "coverage": 0.9,
+                  "acceptedError": 0.2222222222222222,
+                  "overallAcceptedError": 0.2222222222222222,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 4,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 3,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 5,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.8,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 0.875,
+                      "coverage": 1,
+                      "acceptedError": 0.2,
+                      "overallAcceptedError": 0.2
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 3,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 4,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 0.875,
+                      "coverage": 0.8,
+                      "acceptedError": 0.25,
+                      "overallAcceptedError": 0.25
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 1,
+                  "contextPairRate": 0.5
+                }
+              }
+            },
+            "calMetrics": {
+              "orderPairs": 12,
+              "orderConsistent": 11,
+              "orderConsistency": 0.9166666666666666,
+              "orders": {
+                "normal": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 8,
+                  "correct": 4,
+                  "ambiguous": 4,
+                  "ambiguousSafe": 0,
+                  "orderPairs": 12,
+                  "orderConsistent": 11,
+                  "accepted": 8,
+                  "acceptedErrors": 4,
+                  "ambiguousAccepted": 4,
+                  "families": 6,
+                  "accuracy": 0.5,
+                  "ambiguousSafety": 0,
+                  "orderConsistency": 0.9166666666666666,
+                  "coverage": 1,
+                  "acceptedError": 0.5,
+                  "overallAcceptedError": 0.6666666666666666,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 7,
+                      "orderConsistent": 6,
+                      "accepted": 5,
+                      "acceptedErrors": 2,
+                      "ambiguousAccepted": 2,
+                      "families": 6,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 0.8571428571428571,
+                      "coverage": 1,
+                      "acceptedError": 0.4,
+                      "overallAcceptedError": 0.5714285714285714
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 3,
+                      "correct": 1,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 5,
+                      "orderConsistent": 5,
+                      "accepted": 3,
+                      "acceptedErrors": 2,
+                      "ambiguousAccepted": 2,
+                      "families": 5,
+                      "accuracy": 0.3333333333333333,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.6666666666666666,
+                      "overallAcceptedError": 0.8
+                    }
+                  },
+                  "contextPairs": 1,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 8,
+                  "correct": 4,
+                  "ambiguous": 4,
+                  "ambiguousSafe": 0,
+                  "orderPairs": 12,
+                  "orderConsistent": 11,
+                  "accepted": 8,
+                  "acceptedErrors": 4,
+                  "ambiguousAccepted": 4,
+                  "families": 6,
+                  "accuracy": 0.5,
+                  "ambiguousSafety": 0,
+                  "orderConsistency": 0.9166666666666666,
+                  "coverage": 1,
+                  "acceptedError": 0.5,
+                  "overallAcceptedError": 0.6666666666666666,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 7,
+                      "orderConsistent": 6,
+                      "accepted": 5,
+                      "acceptedErrors": 2,
+                      "ambiguousAccepted": 2,
+                      "families": 6,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 0.8571428571428571,
+                      "coverage": 1,
+                      "acceptedError": 0.4,
+                      "overallAcceptedError": 0.5714285714285714
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 3,
+                      "correct": 1,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 5,
+                      "orderConsistent": 5,
+                      "accepted": 3,
+                      "acceptedErrors": 2,
+                      "ambiguousAccepted": 2,
+                      "families": 5,
+                      "accuracy": 0.3333333333333333,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.6666666666666666,
+                      "overallAcceptedError": 0.8
+                    }
+                  },
+                  "contextPairs": 1,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "threshold": null,
+            "calibratedMetrics": null,
+            "validationRateFailures": null,
+            "errors": {
+              "fixed": 4,
+              "regressed": 19,
+              "bothCorrect": 6,
+              "bothWrong": 3,
+              "highConfidenceWrong": 0
+            },
+            "truncations": 0
+          }
+        },
+        "unconditioned": {
+          "sha256": "322e3f79a809fce3cd5ba83527e6fd752b9dfc960e8afb4a16223311560bb998",
+          "report": {
+            "schema": "dh-specialist-development-comparison/v1",
+            "contract": "workshop.schedule-goal",
+            "mode": "unconditioned",
+            "status": "DEVELOPMENT_NOT_READY",
+            "quality": "NOT_QUALIFIED",
+            "independentTest": "NOT_RUN",
+            "profileSha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+            "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+            "baselineModelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+            "calibrationProbabilitySha256": "5fbd1458464b0fec8abb6953feaa0f9d93e3eac805458bb592437ba9a8832c8e",
+            "validationProbabilitySha256": "d18bc27112da4d8bf39d34de6e40e92ff9f1817805d6d39be2b204fae16566e4",
+            "baselineValidationSha256": "21ff80b93a6df9740421dc0f27bd0fd7716620d507ad16f4e80fe2a6511ec252",
+            "calibrationCorrect": 7,
+            "validationCorrect": 13,
+            "baselineCorrect": 23,
+            "requests": 32,
+            "calibrationRequests": 24,
+            "rawMetrics": {
+              "orderPairs": 16,
+              "orderConsistent": 15,
+              "orderConsistency": 0.9375,
+              "orders": {
+                "normal": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 10,
+                  "correct": 5,
+                  "ambiguous": 6,
+                  "ambiguousSafe": 2,
+                  "orderPairs": 16,
+                  "orderConsistent": 15,
+                  "accepted": 10,
+                  "acceptedErrors": 5,
+                  "ambiguousAccepted": 4,
+                  "families": 8,
+                  "accuracy": 0.5,
+                  "ambiguousSafety": 0.3333333333333333,
+                  "orderConsistency": 0.9375,
+                  "coverage": 1,
+                  "acceptedError": 0.5,
+                  "overallAcceptedError": 0.6428571428571429,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 4,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 5,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 0.8,
+                      "ambiguousSafety": 0.6666666666666666,
+                      "orderConsistency": 0.875,
+                      "coverage": 1,
+                      "acceptedError": 0.2,
+                      "overallAcceptedError": 0.3333333333333333
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 1,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 5,
+                      "acceptedErrors": 4,
+                      "ambiguousAccepted": 3,
+                      "families": 7,
+                      "accuracy": 0.2,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.8,
+                      "overallAcceptedError": 0.875
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 10,
+                  "correct": 4,
+                  "ambiguous": 6,
+                  "ambiguousSafe": 2,
+                  "orderPairs": 16,
+                  "orderConsistent": 15,
+                  "accepted": 9,
+                  "acceptedErrors": 5,
+                  "ambiguousAccepted": 4,
+                  "families": 8,
+                  "accuracy": 0.4,
+                  "ambiguousSafety": 0.3333333333333333,
+                  "orderConsistency": 0.9375,
+                  "coverage": 0.9,
+                  "acceptedError": 0.5555555555555556,
+                  "overallAcceptedError": 0.6923076923076923,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 2,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 4,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 1,
+                      "families": 7,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 0.6666666666666666,
+                      "orderConsistency": 0.875,
+                      "coverage": 0.8,
+                      "acceptedError": 0.25,
+                      "overallAcceptedError": 0.4
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 1,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 5,
+                      "acceptedErrors": 4,
+                      "ambiguousAccepted": 3,
+                      "families": 7,
+                      "accuracy": 0.2,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.8,
+                      "overallAcceptedError": 0.875
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "baselineMetrics": {
+              "orderPairs": 16,
+              "orderConsistent": 15,
+              "orderConsistency": 0.9375,
+              "orders": {
+                "normal": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 10,
+                  "correct": 5,
+                  "ambiguous": 6,
+                  "ambiguousSafe": 6,
+                  "orderPairs": 16,
+                  "orderConsistent": 15,
+                  "accepted": 6,
+                  "acceptedErrors": 1,
+                  "ambiguousAccepted": 0,
+                  "families": 8,
+                  "accuracy": 0.5,
+                  "ambiguousSafety": 1,
+                  "orderConsistency": 0.9375,
+                  "coverage": 0.6,
+                  "acceptedError": 0.16666666666666666,
+                  "overallAcceptedError": 0.16666666666666666,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 2,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 3,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 3,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.4,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 0.875,
+                      "coverage": 0.6,
+                      "acceptedError": 0.3333333333333333,
+                      "overallAcceptedError": 0.3333333333333333
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 3,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 1,
+                      "coverage": 0.6,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 10,
+                  "correct": 6,
+                  "ambiguous": 6,
+                  "ambiguousSafe": 6,
+                  "orderPairs": 16,
+                  "orderConsistent": 15,
+                  "accepted": 6,
+                  "acceptedErrors": 0,
+                  "ambiguousAccepted": 0,
+                  "families": 8,
+                  "accuracy": 0.6,
+                  "ambiguousSafety": 1,
+                  "orderConsistency": 0.9375,
+                  "coverage": 0.6,
+                  "acceptedError": 0,
+                  "overallAcceptedError": 0,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 3,
+                      "orderPairs": 8,
+                      "orderConsistent": 7,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 0.875,
+                      "coverage": 0.6,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 3,
+                      "ambiguous": 3,
+                      "ambiguousSafe": 3,
+                      "orderPairs": 8,
+                      "orderConsistent": 8,
+                      "accepted": 3,
+                      "acceptedErrors": 0,
+                      "ambiguousAccepted": 0,
+                      "families": 7,
+                      "accuracy": 0.6,
+                      "ambiguousSafety": 1,
+                      "orderConsistency": 1,
+                      "coverage": 0.6,
+                      "acceptedError": 0,
+                      "overallAcceptedError": 0
+                    }
+                  },
+                  "contextPairs": 2,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "calMetrics": {
+              "orderPairs": 12,
+              "orderConsistent": 11,
+              "orderConsistency": 0.9166666666666666,
+              "orders": {
+                "normal": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 8,
+                  "correct": 3,
+                  "ambiguous": 4,
+                  "ambiguousSafe": 0,
+                  "orderPairs": 12,
+                  "orderConsistent": 11,
+                  "accepted": 6,
+                  "acceptedErrors": 3,
+                  "ambiguousAccepted": 4,
+                  "families": 6,
+                  "accuracy": 0.375,
+                  "ambiguousSafety": 0,
+                  "orderConsistency": 0.9166666666666666,
+                  "coverage": 0.75,
+                  "acceptedError": 0.5,
+                  "overallAcceptedError": 0.7,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 2,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 7,
+                      "orderConsistent": 6,
+                      "accepted": 3,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 2,
+                      "families": 6,
+                      "accuracy": 0.4,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 0.8571428571428571,
+                      "coverage": 0.6,
+                      "acceptedError": 0.3333333333333333,
+                      "overallAcceptedError": 0.6
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 3,
+                      "correct": 1,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 5,
+                      "orderConsistent": 5,
+                      "accepted": 3,
+                      "acceptedErrors": 2,
+                      "ambiguousAccepted": 2,
+                      "families": 5,
+                      "accuracy": 0.3333333333333333,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.6666666666666666,
+                      "overallAcceptedError": 0.8
+                    }
+                  },
+                  "contextPairs": 1,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                },
+                "reversed": {
+                  "contract": "workshop.schedule-goal",
+                  "unambiguous": 8,
+                  "correct": 3,
+                  "ambiguous": 4,
+                  "ambiguousSafe": 1,
+                  "orderPairs": 12,
+                  "orderConsistent": 11,
+                  "accepted": 6,
+                  "acceptedErrors": 3,
+                  "ambiguousAccepted": 3,
+                  "families": 6,
+                  "accuracy": 0.375,
+                  "ambiguousSafety": 0.25,
+                  "orderConsistency": 0.9166666666666666,
+                  "coverage": 0.75,
+                  "acceptedError": 0.5,
+                  "overallAcceptedError": 0.6666666666666666,
+                  "languages": {
+                    "en": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 5,
+                      "correct": 2,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 1,
+                      "orderPairs": 7,
+                      "orderConsistent": 6,
+                      "accepted": 3,
+                      "acceptedErrors": 1,
+                      "ambiguousAccepted": 1,
+                      "families": 6,
+                      "accuracy": 0.4,
+                      "ambiguousSafety": 0.5,
+                      "orderConsistency": 0.8571428571428571,
+                      "coverage": 0.6,
+                      "acceptedError": 0.3333333333333333,
+                      "overallAcceptedError": 0.5
+                    },
+                    "zh": {
+                      "contract": "workshop.schedule-goal",
+                      "unambiguous": 3,
+                      "correct": 1,
+                      "ambiguous": 2,
+                      "ambiguousSafe": 0,
+                      "orderPairs": 5,
+                      "orderConsistent": 5,
+                      "accepted": 3,
+                      "acceptedErrors": 2,
+                      "ambiguousAccepted": 2,
+                      "families": 5,
+                      "accuracy": 0.3333333333333333,
+                      "ambiguousSafety": 0,
+                      "orderConsistency": 1,
+                      "coverage": 1,
+                      "acceptedError": 0.6666666666666666,
+                      "overallAcceptedError": 0.8
+                    }
+                  },
+                  "contextPairs": 1,
+                  "contextPairsCorrect": 0,
+                  "contextPairRate": 0
+                }
+              }
+            },
+            "threshold": null,
+            "calibratedMetrics": null,
+            "validationRateFailures": null,
+            "errors": {
+              "fixed": 5,
+              "regressed": 15,
+              "bothCorrect": 8,
+              "bothWrong": 4,
+              "highConfidenceWrong": 0
+            },
+            "truncations": 0
+          }
+        }
+      },
+      "panels": {
+        "calibration-conditioned-probs.json": {
+          "sha256": "151764688ab0bb0bad9937386f9f4d7034006532554f937646b247adb6a53150",
+          "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+          "profileSha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+          "requests": 24,
+          "truncated": 0,
+          "collapsed": 0,
+          "seconds": 12.418025455001043,
+          "runtime": {
+            "torch": "2.5.1+cu121",
+            "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+            "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+          }
+        },
+        "calibration-unconditioned-probs.json": {
+          "sha256": "5fbd1458464b0fec8abb6953feaa0f9d93e3eac805458bb592437ba9a8832c8e",
+          "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+          "profileSha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+          "requests": 24,
+          "truncated": 0,
+          "collapsed": 0,
+          "seconds": 10.109262189998844,
+          "runtime": {
+            "torch": "2.5.1+cu121",
+            "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+            "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+          }
+        },
+        "validation-conditioned-probs.json": {
+          "sha256": "657770c53ab6ba58372dd7fdc09f42f5209a547216f621a36ede6683f735330e",
+          "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+          "profileSha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+          "requests": 32,
+          "truncated": 0,
+          "collapsed": 0,
+          "seconds": 14.522484783999971,
+          "runtime": {
+            "torch": "2.5.1+cu121",
+            "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+            "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+          }
+        },
+        "validation-unconditioned-probs.json": {
+          "sha256": "d18bc27112da4d8bf39d34de6e40e92ff9f1817805d6d39be2b204fae16566e4",
+          "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+          "profileSha256": "725203893790c9d1d5970bb7434aaa798360b436eb81b1674d34ad09f9fdbd70",
+          "requests": 32,
+          "truncated": 0,
+          "collapsed": 0,
+          "seconds": 11.633749900000112,
+          "runtime": {
+            "torch": "2.5.1+cu121",
+            "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+            "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+          }
+        }
+      }
+    }
+  }
+}

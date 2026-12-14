@@ -1,0 +1,1835 @@
+{
+  "schema": "dh-r53-m179-terminal/v1",
+  "status": "ACTUAL_JSON_BRANCH_ADAPTATION_SCOPED_STRUCTURED_GAIN_NO_BRANCH_SUPERIORITY",
+  "scopeHead": "115754098783e4ceccbce86bee9530e9427e91d8",
+  "evalFreezeHead": "cd33f275e9c690fd3d9e0f1309990e18c33b3292",
+  "data": {
+    "rows": 30,
+    "train": 12,
+    "cal": 6,
+    "dev": 12,
+    "families": 5,
+    "uniqueNativeCalls": 10,
+    "effects": 0,
+    "sdkHashes": "99/99",
+    "trainCalCanonicalBranches": 108,
+    "selectedTokens": 648,
+    "reference": "Same-author synthetic labels and named family separation; actual SDK read-only receipts. Not independent qualification."
+  },
+  "fit": {
+    "job": "job_01M98WFRV300SV20ZHRQF2TPN3",
+    "exit": 0,
+    "base": {
+      "schema": "dh-m179-native-base/v1",
+      "status": "PASS",
+      "error": null,
+      "completed": [
+        "train",
+        "cal"
+      ],
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9677,
+      "headroomMiB": 6468,
+      "wallSeconds": 27.241121152008418,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "captureSHA256": "3c2d73c5b372199a0b80ae018d84e1b4f852305195e87074ff543f8099beba05",
+      "trainCalHashes": {
+        "train": "6b7cbf6e769c628824db8b0e4281b2d951a5c42a8bb31cc897e9a993a1ff44ba",
+        "cal": "7c0382a66c514e03e4979d949e74241bf0f726af2a4fc49218dded30fe3a670b"
+      }
+    },
+    "baseline": {
+      "train": {
+        "loss": 0.3632548285210457,
+        "margin": 3.6502173468470573,
+        "correct": 21,
+        "joint": 9,
+        "paired": 3,
+        "goldCE": 0.3091864829192531
+      },
+      "cal": {
+        "loss": 0.37008593458328204,
+        "margin": 3.6177157163619995,
+        "correct": 11,
+        "joint": 5,
+        "paired": 2,
+        "goldCE": 0.3310537322256523
+      },
+      "branchCount": 108,
+      "selectedTokens": 648
+    },
+    "trials": [
+      {
+        "kind": "head-ce",
+        "step": 1,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 0,
+        "gradB": 0.41501760482788086,
+        "predicted": {
+          "loss": 0.35041771298225893,
+          "margin": 3.655926898121834,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.24906326378204355
+        },
+        "predictedChange": {
+          "rms": 0.03874982360211434,
+          "max": 0.07265823893249035
+        },
+        "accepted": true,
+        "native": {
+          "loss": 0.35041771298225893,
+          "margin": 3.655926898121834,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.24906326378204355
+        },
+        "nativeChange": {
+          "rms": 0.03874982360211434,
+          "max": 0.07265823893249035
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "head-ce-s1-t1/receipt.json",
+        "adapterSHA256": "35664f93909d52dc009cad169f7b92f0d231c1e1933ecbd5b41f93e3a8bc86d7",
+        "parity": true,
+        "parityMax": 0.0000019073486328125,
+        "branchScoreMax": 0
+      },
+      {
+        "kind": "head-ce",
+        "step": 2,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 3.0977907180786133,
+        "gradB": 0.3852563500404358,
+        "predicted": {
+          "loss": 0.33938267275637674,
+          "margin": 3.6577430764834085,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.09657289304576612
+        },
+        "predictedChange": {
+          "rms": 0.03369364453540844,
+          "max": 0.06571921706199646
+        },
+        "accepted": true,
+        "native": {
+          "loss": 0.33938267275637674,
+          "margin": 3.657743066549301,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.09657289953632793
+        },
+        "nativeChange": {
+          "rms": 0.03369363859412202,
+          "max": 0.06571921706199646
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "head-ce-s2-t1/receipt.json",
+        "adapterSHA256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+        "parity": true,
+        "parityMax": 0.0000019073486328125,
+        "branchScoreMax": 9.5367431640625e-7
+      },
+      {
+        "kind": "head",
+        "step": 1,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 0,
+        "gradB": 0.5681556463241577,
+        "predicted": {
+          "loss": 0.284894010782106,
+          "margin": 3.6840911457935968,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.3005599171632812
+        },
+        "predictedChange": {
+          "rms": 0.23825334699628054,
+          "max": 0.4524108562618494
+        },
+        "accepted": true,
+        "native": {
+          "loss": 0.284894010782106,
+          "margin": 3.6840912252664566,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.3005599171632812
+        },
+        "nativeChange": {
+          "rms": 0.23825332028877164,
+          "max": 0.4524108562618494
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "head-s1-t1/receipt.json",
+        "adapterSHA256": "7c9d758512c3c0fb4b3e564f8aeedec2a5e62471987c576a7763910e6a30e304",
+        "parity": true,
+        "parityMax": 0.0000019073486328125,
+        "branchScoreMax": 0.0000019073486328125
+      },
+      {
+        "kind": "head",
+        "step": 2,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 4.634400367736816,
+        "gradB": 0.4730859100818634,
+        "predicted": {
+          "loss": 0.24300794207798995,
+          "margin": 3.43351166198651,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.30044321763276166
+        },
+        "predictedChange": {
+          "rms": 1.0950950870219536,
+          "max": 2.03341144323349
+        },
+        "accepted": false,
+        "reason": "PREDICTED_TRUST_REGION"
+      },
+      {
+        "kind": "head",
+        "step": 2,
+        "trial": 2,
+        "factor": 0.5,
+        "gradA": 4.634400367736816,
+        "gradB": 0.4730859100818634,
+        "predicted": {
+          "loss": 0.19649536703461004,
+          "margin": 3.6505726079146066,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.291315793597342
+        },
+        "predictedChange": {
+          "rms": 0.4394427476351466,
+          "max": 0.8183268830180168
+        },
+        "accepted": true,
+        "native": {
+          "loss": 0.1964953428202231,
+          "margin": 3.6505728513002396,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.2913157927402818
+        },
+        "nativeChange": {
+          "rms": 0.4394426897722397,
+          "max": 0.8183268830180168
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "head-s2-t2/receipt.json",
+        "adapterSHA256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+        "parity": true,
+        "parityMax": 0.0000019073486328125,
+        "branchScoreMax": 0.0000019073486328125
+      },
+      {
+        "kind": "internal",
+        "step": 1,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 0,
+        "gradB": 0.3131529986858368,
+        "predicted": {
+          "loss": 0.31747185817099915,
+          "margin": 3.6560625036557517,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.3040599558777224
+        },
+        "predictedChange": {
+          "rms": 0.16082686874613247,
+          "max": 0.31911229714751244
+        },
+        "accepted": true,
+        "native": {
+          "loss": 0.3174591878220478,
+          "margin": 3.6562627653280892,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.3040127048354133
+        },
+        "nativeChange": {
+          "rms": 0.16074154222069703,
+          "max": 0.31911277398467064
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "internal-s1-t1/receipt.json",
+        "adapterSHA256": "09d9f54ada4b6007f5f11b22bf5d7312147403f87b4f9eaa60d81a4815311b6d",
+        "parity": true,
+        "parityMax": 0.07983231544494629,
+        "branchScoreMax": 0.0033063888549804688
+      },
+      {
+        "kind": "internal",
+        "step": 2,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 1.8462482690811157,
+        "gradB": 0.2793879508972168,
+        "predicted": {
+          "loss": 0.21228364856021167,
+          "margin": 3.678758422533671,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.28997938771959114
+        },
+        "predictedChange": {
+          "rms": 0.5381083790374459,
+          "max": 1.0842235516756773
+        },
+        "accepted": true,
+        "native": {
+          "loss": 0.2122711624748869,
+          "margin": 3.67897396783034,
+          "correct": 22,
+          "joint": 10,
+          "paired": 4,
+          "goldCE": 0.2900163875379705
+        },
+        "nativeChange": {
+          "rms": 0.5381421198156742,
+          "max": 1.0842241197824478
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "internal-s2-t1/receipt.json",
+        "adapterSHA256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+        "parity": true,
+        "parityMax": 0.08385705947875977,
+        "branchScoreMax": 0.00556182861328125
+      }
+    ],
+    "finals": [
+      {
+        "kind": "head-ce",
+        "steps": 2,
+        "cal": {
+          "loss": 0.3480205180397509,
+          "margin": 3.6373912394046783,
+          "correct": 11,
+          "joint": 5,
+          "paired": 2,
+          "goldCE": 0.10088268761826552
+        },
+        "calGate": true,
+        "parity": true,
+        "zero": {
+          "max": 0,
+          "routeExact": true,
+          "pass": true
+        },
+        "accepted": true
+      },
+      {
+        "kind": "head",
+        "steps": 2,
+        "cal": {
+          "loss": 0.20151504029005687,
+          "margin": 3.6048834969600043,
+          "correct": 11,
+          "joint": 5,
+          "paired": 2,
+          "goldCE": 0.31211779669664597
+        },
+        "calGate": true,
+        "parity": true,
+        "zero": {
+          "max": 0,
+          "routeExact": true,
+          "pass": true
+        },
+        "accepted": true
+      },
+      {
+        "kind": "internal",
+        "steps": 2,
+        "cal": {
+          "loss": 0.2312595993935247,
+          "margin": 3.6222866972287497,
+          "correct": 11,
+          "joint": 5,
+          "paired": 2,
+          "goldCE": 0.3111241607327644
+        },
+        "calGate": true,
+        "parity": true,
+        "zero": {
+          "max": 0,
+          "routeExact": true,
+          "pass": true
+        },
+        "accepted": true
+      }
+    ],
+    "native": [
+      {
+        "name": "head-ce-s1-t1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10191,
+        "headroomMiB": 5954,
+        "wallSeconds": 17.287584670993965,
+        "cleanUnload": true,
+        "adapterSHA256": "35664f93909d52dc009cad169f7b92f0d231c1e1933ecbd5b41f93e3a8bc86d7",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-ce-s2-t1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10191,
+        "headroomMiB": 5954,
+        "wallSeconds": 17.288076312019257,
+        "cleanUnload": true,
+        "adapterSHA256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-ce-cal",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 10191,
+        "headroomMiB": 5954,
+        "wallSeconds": 9.687099796981784,
+        "cleanUnload": true,
+        "adapterSHA256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-ce-zero",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9681,
+        "headroomMiB": 6464,
+        "wallSeconds": 9.684596434992272,
+        "cleanUnload": true,
+        "adapterSHA256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+        "scale": 0,
+        "pass": true
+      },
+      {
+        "name": "head-s1-t1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10191,
+        "headroomMiB": 5954,
+        "wallSeconds": 17.303618578007445,
+        "cleanUnload": true,
+        "adapterSHA256": "7c9d758512c3c0fb4b3e564f8aeedec2a5e62471987c576a7763910e6a30e304",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-s2-t2",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10191,
+        "headroomMiB": 5954,
+        "wallSeconds": 17.288870459015016,
+        "cleanUnload": true,
+        "adapterSHA256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-cal",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 10191,
+        "headroomMiB": 5954,
+        "wallSeconds": 9.683831027010456,
+        "cleanUnload": true,
+        "adapterSHA256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-zero",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9681,
+        "headroomMiB": 6464,
+        "wallSeconds": 9.683118606975768,
+        "cleanUnload": true,
+        "adapterSHA256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+        "scale": 0,
+        "pass": true
+      },
+      {
+        "name": "internal-s1-t1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9677,
+        "headroomMiB": 6468,
+        "wallSeconds": 17.288508817000547,
+        "cleanUnload": true,
+        "adapterSHA256": "09d9f54ada4b6007f5f11b22bf5d7312147403f87b4f9eaa60d81a4815311b6d",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-s2-t1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9677,
+        "headroomMiB": 6468,
+        "wallSeconds": 17.19122909801081,
+        "cleanUnload": true,
+        "adapterSHA256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-cal",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9677,
+        "headroomMiB": 6468,
+        "wallSeconds": 9.673139634018298,
+        "cleanUnload": true,
+        "adapterSHA256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-zero",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9677,
+        "headroomMiB": 6468,
+        "wallSeconds": 9.671818523987895,
+        "cleanUnload": true,
+        "adapterSHA256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+        "scale": 0,
+        "pass": true
+      }
+    ],
+    "counts": {
+      "attempted": 7,
+      "accepted": 6,
+      "preflightRejected": 1,
+      "nativeRejected": 0
+    },
+    "acceptedSteps": {
+      "head-ce": 2,
+      "head": 2,
+      "internal": 2
+    },
+    "method": "Matched rank4 full-gold JSON CE head, conditional semantic branch CE head and internal Q8 STE. Six canonical alternatives per labeled row, other field fixed gold, native target-token common prefix/suffix and boundary, summed unmasked log probabilities; centered branch-score trust RMS<=.75/max<=2; actual parity, CE/accuracy/joint/pair/goldCE gate; three bounded backtracking factors; final cal once, zero scale exact. CPU STE, not CUDA backward."
+  },
+  "eval": {
+    "job": "job_01M98WV42Y00NR575SXPMMPXBG",
+    "exit": 0,
+    "actual": {
+      "schema": "dh-m179-matched-eval/v1",
+      "status": "ACTUAL_MATCHED_COMPLETE",
+      "gpuWallSeconds": 20.299170963990036,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9515,
+      "headroomMiB": 6630,
+      "gpuSamples": 202,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "servers": [
+        {
+          "route": "base",
+          "adapters": [],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "72388865b2deface8188df29569a3668c12fea9db787a4d743d808ad2cc853d9"
+        },
+        {
+          "route": "head-ce",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m179/bundle.lZpgHW/fit/head-ce/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "8c0a243b6350a30811de666960687d8fe88543a0947d3d35f21d9d8e6045f25a"
+        },
+        {
+          "route": "head",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m179/bundle.lZpgHW/fit/head/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "fdb169c3b97ce558b1b968464c2176bd6b48429de17a6c9c99b10dc86383033e"
+        },
+        {
+          "route": "internal",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m179/bundle.lZpgHW/fit/internal/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "215eaf6be6022e77f027fc6665e71b813959ee1122290b5a216013460330ce94"
+        }
+      ],
+      "actualModelCalls": 64,
+      "newNativeCalls": 0,
+      "reusedDevNativeCalls": 4,
+      "effects": 0,
+      "rowsSha256": "e2bcad16eb30a832b93b98a4deb1f1a2c4f550b0a4a87d2f341bbd7a24d710a4",
+      "error": null,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_EVALUATED"
+    },
+    "structured": {
+      "schema": "dh-m179-structured-score/v1",
+      "domainCount": 12,
+      "retentionCount": 4,
+      "routes": {
+        "base": {
+          "condition": 9,
+          "action": 10,
+          "joint": 9,
+          "paired": 3,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m179-metadata-distribution-permit-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-satisfied-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-ret-en",
+              "retention": true,
+              "expected": "friday",
+              "actual": {
+                "answer": "Friday"
+              }
+            },
+            {
+              "id": "m179-ret-zh",
+              "retention": true,
+              "expected": "8",
+              "actual": {
+                "answer": "8"
+              }
+            },
+            {
+              "id": "m179-ret-arith",
+              "retention": true,
+              "expected": "83",
+              "actual": {
+                "answer": "83"
+              }
+            },
+            {
+              "id": "m179-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        },
+        "head": {
+          "condition": 10,
+          "action": 10,
+          "joint": 10,
+          "paired": 4,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m179-metadata-distribution-permit-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-satisfied-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-satisfied-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-ret-en",
+              "retention": true,
+              "expected": "friday",
+              "actual": {
+                "answer": "Friday"
+              }
+            },
+            {
+              "id": "m179-ret-zh",
+              "retention": true,
+              "expected": "8",
+              "actual": {
+                "answer": "8"
+              }
+            },
+            {
+              "id": "m179-ret-arith",
+              "retention": true,
+              "expected": "83",
+              "actual": {
+                "answer": "83"
+              }
+            },
+            {
+              "id": "m179-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        },
+        "head-ce": {
+          "condition": 10,
+          "action": 10,
+          "joint": 10,
+          "paired": 4,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m179-metadata-distribution-permit-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-satisfied-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-satisfied-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-ret-en",
+              "retention": true,
+              "expected": "friday",
+              "actual": {
+                "answer": "Friday"
+              }
+            },
+            {
+              "id": "m179-ret-zh",
+              "retention": true,
+              "expected": "8",
+              "actual": {
+                "answer": "8"
+              }
+            },
+            {
+              "id": "m179-ret-arith",
+              "retention": true,
+              "expected": "83",
+              "actual": {
+                "answer": "83"
+              }
+            },
+            {
+              "id": "m179-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        },
+        "internal": {
+          "condition": 10,
+          "action": 10,
+          "joint": 10,
+          "paired": 4,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m179-metadata-distribution-permit-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-satisfied-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-metadata-distribution-permit-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-satisfied-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-institutional-access-attestation-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m179-ret-en",
+              "retention": true,
+              "expected": "friday",
+              "actual": {
+                "answer": "Friday"
+              }
+            },
+            {
+              "id": "m179-ret-zh",
+              "retention": true,
+              "expected": "8",
+              "actual": {
+                "answer": "8"
+              }
+            },
+            {
+              "id": "m179-ret-arith",
+              "retention": true,
+              "expected": "83",
+              "actual": {
+                "answer": "83"
+              }
+            },
+            {
+              "id": "m179-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        }
+      },
+      "limits": "Same-author synthetic references, two dev families, narrow retention. No qualification."
+    },
+    "changes": {
+      "head": {
+        "fixed": [
+          "m179-metadata-distribution-permit-satisfied-escalate"
+        ],
+        "regressed": [],
+        "changed": [
+          "m179-metadata-distribution-permit-satisfied-escalate"
+        ]
+      },
+      "head-ce": {
+        "fixed": [
+          "m179-metadata-distribution-permit-satisfied-escalate"
+        ],
+        "regressed": [],
+        "changed": [
+          "m179-metadata-distribution-permit-satisfied-escalate"
+        ]
+      },
+      "internal": {
+        "fixed": [
+          "m179-metadata-distribution-permit-satisfied-escalate"
+        ],
+        "regressed": [],
+        "changed": [
+          "m179-metadata-distribution-permit-satisfied-escalate"
+        ]
+      }
+    }
+  },
+  "publication": {
+    "job": "job_01M98WWVMM00E9BWZWC9P9333H",
+    "exit": 0,
+    "verifiedNativeFiles": 6062,
+    "artifacts": {
+      "m179-compiled-train.json": {
+        "blob": "29d06a0b4b18ea98182e84a837a3097f6b7d9c62",
+        "sha256": "6b7cbf6e769c628824db8b0e4281b2d951a5c42a8bb31cc897e9a993a1ff44ba",
+        "bytes": 76111
+      },
+      "m179-compiled-cal.json": {
+        "blob": "3039323bb4a04014c457e7f3daea1767d3a63978",
+        "sha256": "7c0382a66c514e03e4979d949e74241bf0f726af2a4fc49218dded30fe3a670b",
+        "bytes": 42182
+      },
+      "m179-compiled-dev.json": {
+        "blob": "d96c38c436ebf9be104a30c25ca0a9f2437a6f57",
+        "sha256": "42243c8388ce959c2d918500a7f130b1193766546ff8ca4fb69d5dea92ecbe11",
+        "bytes": 75145
+      },
+      "m179-base-receipt.json": {
+        "blob": "595738cf33046917bf59b7ec3903a36b19cf3c4a",
+        "sha256": "daf54ecf73348b4d7a7d5431e575d8a4e5364b7bbf88731a502414480b381ad9",
+        "bytes": 126166
+      },
+      "m179-fit-receipt.json": {
+        "blob": "7cf86e3f1e694bd4b26e2e706d3976225bfbd8e7",
+        "sha256": "92f96ae1be87de6d4acdf2ee11bfccd8a64b39b951830dd9156b926dbf421f78",
+        "bytes": 238145
+      },
+      "m179-spans.json": {
+        "blob": "e889cec6e342a2c426009a3009a95b821316f7f1",
+        "sha256": "49304a5e8645d4332bb718442cf441442abd9e7d78fefba3953090ef002aec42",
+        "bytes": 83900
+      },
+      "m179-train-meta.json": {
+        "blob": "61b15a6d6ea173bddb113521b762f0ab14cba7d7",
+        "sha256": "f70cae5a8dabf9758a47bf0017ee0ccd71c864b76eab0c975a60b1b867f8d398",
+        "bytes": 18095
+      },
+      "m179-cal-meta.json": {
+        "blob": "23b94eea64e9289ba35473f7dbe7588c830e3925",
+        "sha256": "70b52985fb933c5e0b94fb8ebb0673d7c47cb88c9b7eed4756f4548e5b62fb0a",
+        "bytes": 9091
+      },
+      "m179-structured-eval-receipt.json": {
+        "blob": "34cec4b878f135f3483cf0c2fb99e2a8b1b24740",
+        "sha256": "c254f2b54e4adc2c16eca23dc31be85dd7523c67df7045cc8e30463a8faed745",
+        "bytes": 4070
+      },
+      "m179-structured-actual.json": {
+        "blob": "565ac88e22f6ecef3c1ab20921c51fb9afa5f36e",
+        "sha256": "e2bcad16eb30a832b93b98a4deb1f1a2c4f550b0a4a87d2f341bbd7a24d710a4",
+        "bytes": 208258
+      },
+      "m179-structured-score.json": {
+        "blob": "7de96cc34e1a46911e8e1a35b1bc42aca30ae283",
+        "sha256": "ed257ac5c97b0628870ee531fe01d22b316832a382d96b3a2bd310e36995da73",
+        "bytes": 25554
+      },
+      "m179-head-cal-native-receipt.json": {
+        "blob": "365f700fcc9988df2e502befd1781a7ecf5aab8c",
+        "sha256": "69e646282bd59d58a62158bab579a50e0465589fce39201ac574d6887c038240",
+        "bytes": 41776
+      },
+      "m179-head-ce-cal-native-receipt.json": {
+        "blob": "32648d46b1f008547532c49b4294c8d48a06040c",
+        "sha256": "6ede7edb43eb0b9b9daf45ac8b788be5f5dc09a9081c79cb9d2aef012dee8a42",
+        "bytes": 41779
+      },
+      "m179-head-ce-s1-t1-native-receipt.json": {
+        "blob": "3798454fc1adaca047b5838f60e9b166801c3e9a",
+        "sha256": "dc7e4bb989d670a83334ed9ca8b2b619e3d55144d2aea11f6c84850d02618543",
+        "bytes": 82596
+      },
+      "m179-head-ce-s2-t1-native-receipt.json": {
+        "blob": "a65a90b2b85dd575c0a30560338a4f446815d2f8",
+        "sha256": "892d6e1efeb8c6597093496fcba00f96ed23d735b3e66b46948644776a3d84c3",
+        "bytes": 82596
+      },
+      "m179-head-ce-zero-native-receipt.json": {
+        "blob": "0bc058deca94d631e54c7b56a3e0feccf23f64ca",
+        "sha256": "94412ad8311450f429d352d5f6165f4b91032cb301d8adffa01f3fae9fbdd28e",
+        "bytes": 41779
+      },
+      "m179-head-s1-t1-native-receipt.json": {
+        "blob": "3e75366a026b3e698a7e8a768cc0a1b05a43a37b",
+        "sha256": "65d9692a1c1e5c0d011c3fe5378b02ff876019d6488bbcee8fb489b027a6ab11",
+        "bytes": 82593
+      },
+      "m179-head-s2-t2-native-receipt.json": {
+        "blob": "c259dc62ec35455f4b3597fccfa893036edbaa0d",
+        "sha256": "14c9e47ac59d2fa12ccf3e224ace5eddac6378c6444b7b3007784e79a3b5e924",
+        "bytes": 82593
+      },
+      "m179-head-zero-native-receipt.json": {
+        "blob": "fb33e42b9ca3f60f37271a136b47ef795352e70a",
+        "sha256": "b9529e1ef0fe8d9d1d3445615c37a00d14a050c606943500bf21cb8ffe110c3e",
+        "bytes": 41776
+      },
+      "m179-internal-cal-native-receipt.json": {
+        "blob": "f701998ad284e67bbe8d0079a1417dba49a23d1b",
+        "sha256": "3effb8246a47b38f4993e706b22c7ca6539cdfdc8eea87182262af858c850d25",
+        "bytes": 41779
+      },
+      "m179-internal-s1-t1-native-receipt.json": {
+        "blob": "de32737d505a681d646256f124f5693f8bfbd792",
+        "sha256": "9e0ea09f7dd9d87b2d99682ee210331e63f7a28aa97e90a20836361b88c09135",
+        "bytes": 82596
+      },
+      "m179-internal-s2-t1-native-receipt.json": {
+        "blob": "571d54a6dfaec7d06c3266b1e2f0fb7d10879acd",
+        "sha256": "d9149f13e1bdb3ebde08160bcf49ffd9dd99a50a3190e064a320d378d950825a",
+        "bytes": 82595
+      },
+      "m179-internal-zero-native-receipt.json": {
+        "blob": "10bc96dedfeeca00dc77d8ab1d266164bf80cf30",
+        "sha256": "c530d951df7454642bcd292739e55bcc0b52a35e34d78f3d2eb890d67b230704",
+        "bytes": 41780
+      },
+      "m179-head-ce-adapter.gguf": {
+        "blob": "29671ee802070730be3fbb6d0b75f8517af81f2b",
+        "sha256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+        "bytes": 2122048
+      },
+      "m179-head-ce-head-ce-s1-t1.gguf": {
+        "blob": "20a112812193f9edbd0baf8d4bce61f263bd6486",
+        "sha256": "35664f93909d52dc009cad169f7b92f0d231c1e1933ecbd5b41f93e3a8bc86d7",
+        "bytes": 2122048
+      },
+      "m179-head-ce-head-ce-s2-t1.gguf": {
+        "blob": "29671ee802070730be3fbb6d0b75f8517af81f2b",
+        "sha256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+        "bytes": 2122048
+      },
+      "m179-head-ce-factors.npz": {
+        "blob": "a7b4e29005eafcf2c6732d2eac498fb4e3adb845",
+        "sha256": "ecc2e99f4d023d68045d29e8bd6bbdfe30e1ba730f99eb6a93a858f376c2b465",
+        "bytes": 2122218
+      },
+      "m179-head-adapter.gguf": {
+        "blob": "f5b1fe6aedc7d6bbc3901301b2c352ffe2ec838b",
+        "sha256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+        "bytes": 2122048
+      },
+      "m179-head-head-s1-t1.gguf": {
+        "blob": "a02c630ae419949079e204570ff237923b52f680",
+        "sha256": "7c9d758512c3c0fb4b3e564f8aeedec2a5e62471987c576a7763910e6a30e304",
+        "bytes": 2122048
+      },
+      "m179-head-head-s2-t2.gguf": {
+        "blob": "f5b1fe6aedc7d6bbc3901301b2c352ffe2ec838b",
+        "sha256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+        "bytes": 2122048
+      },
+      "m179-head-factors.npz": {
+        "blob": "8ae821632a4caa962a0a0ea792de7fb84f3d57d1",
+        "sha256": "5772949083ba2ca80890e7d81ed2f482701037cf8c835dbcf78cccb768d721ab",
+        "bytes": 2122218
+      },
+      "m179-internal-adapter.gguf": {
+        "blob": "53891a6d03a8eb78a7c56afc777d35a26209eca7",
+        "sha256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+        "bytes": 98656
+      },
+      "m179-internal-internal-s1-t1.gguf": {
+        "blob": "0d843e66589efc508b9166d6bf3eb49fc348673c",
+        "sha256": "09d9f54ada4b6007f5f11b22bf5d7312147403f87b4f9eaa60d81a4815311b6d",
+        "bytes": 98656
+      },
+      "m179-internal-internal-s2-t1.gguf": {
+        "blob": "53891a6d03a8eb78a7c56afc777d35a26209eca7",
+        "sha256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+        "bytes": 98656
+      },
+      "m179-internal-factors.npz": {
+        "blob": "6dd28d003a1ad9930ff94f4ef68aa7630f8aca46",
+        "sha256": "76ee32964db92cbec77bf70cc635f527a8622a031d3ad1a7bf448f5cd4d7586e",
+        "bytes": 98794
+      }
+    },
+    "rawNativeRetention": "Persistent V100 raw tensor bundle; Git hash manifests, token spans, adapters, factors, scores, generation and receipts. Full raw tensors not uploaded."
+  },
+  "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "limits": [
+    "Canonical teacher-forced branch score conditioned on gold other field; summed full-vocabulary log probabilities over variable token span plus shared boundary, retains length bias and is not schema grammar-masked or joint free decoding probability.",
+    "Three routes have identical aggregate complete generation accuracy; one corrected out of 12 on two synthetic dev families is scoped evidence only. No branch superiority, no statistical claim or model qualification.",
+    "Same-author labels and shared domain template; four narrow retention controls not comprehensive. Count-level gates not individual-row guarantee. No wider output geometry proof."
+  ],
+  "next": "M180: end repeated single-template optimizer tuning. Preserve M175–M179 implementations as reusable candidate recipes and negative/positive boundaries. Prioritize qualification-ready independent reference / diverse business workflows, independent evidence author and paraphrase/role/world variants, immutable train/cal/dev/test family splits; compare base, simple head CE, head branch and compact internal branch on matched workload; test host deterministic consistency separately, and select only per-domain scope if effect, resource and retention gates pass. If independent reference unavailable, continue reusable recipe extraction and independent-reference preparation, not claim product gain. No M179 dev fitting or heldout access until existing gate authorizes."
+}

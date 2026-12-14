@@ -1,0 +1,53 @@
+{
+  "status": "CAPTURE_RESOURCE_PASS_SIGNAL_PENDING",
+  "error": null,
+  "attempts": 1,
+  "gpuWallSeconds": 7.848488064002595,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 10391,
+  "headroomMiB": 5754,
+  "metrics": {
+    "layers": 49,
+    "context": 1024,
+    "modelBuffersMiB": [
+      [
+        "CUDA0",
+        6637.69
+      ]
+    ],
+    "kvBuffersMiB": [
+      [
+        "CUDA0",
+        40.0
+      ],
+      [
+        "CUDA0",
+        320.0
+      ]
+    ]
+  },
+  "baseAfter": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+  "proposalSHA256": "f3c729a32a1c4d72ce50746f8f30713ac91f192ce5844a987ae4d11871357bf8",
+  "files": {
+    "capture.log": "20b0e9df950be6f033897b681fc25ff2c81e83c6ad3970a74259ee58b9b3f6a8",
+    "capture.tsv": "86ec586c6ed49a871845ce5cb8777a53397f95bc29473e611b97d57a28085e6b",
+    "start.json": "433c7d1bbf4df75511b763236dfead9cab22973a131dd9ac33ccd38d105c4e2c",
+    "capture.bin": "99d02b0fed009c50dcf6f43f05e7b2df1aab2f9450daddc4c1280eeb747cdd0d",
+    "internal.bin": "75c594b524c83406d3ac9dd8260ffa604930fe0b58610c75aa4d00504b44d9dd",
+    "gpu.csv": "b5c42a918ab36b1cf679f0812f1f75647ece10f9b216e309272c049413ea1ad4",
+    "tokens.tsv": "ef6ae0b656cdfe7b74390097b3de1b6a2ffbf9ca23e28acef70ca127fa110025"
+  },
+  "fitUpdates": 0,
+  "evaluationLabelsRead": false
+}

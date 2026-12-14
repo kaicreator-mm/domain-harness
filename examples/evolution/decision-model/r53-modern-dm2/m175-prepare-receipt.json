@@ -1,0 +1,119 @@
+{
+  "schema": "dh-m175-prepare/v1",
+  "parity": {
+    "fp32": [
+      {
+        "ffn": {
+          "max": 0.0965576171875,
+          "rms": 0.012154616415500641
+        },
+        "norm": {
+          "max": 0.6549606323242188,
+          "rms": 0.04676260054111481
+        },
+        "isolatedNativeNorm": {
+          "max": 0.0,
+          "rms": 0.0
+        },
+        "isolatedHead": {
+          "max": 0.1120157241821289,
+          "rms": 0.024576479569077492
+        },
+        "logits": {
+          "max": 0.1580038070678711,
+          "rms": 0.033280931413173676
+        },
+        "nativeCE": 6.4497575759887695,
+        "replayCE": 6.497697353363037,
+        "routingSetExact": true,
+        "pass": false
+      },
+      {
+        "ffn": {
+          "max": 0.09409904479980469,
+          "rms": 0.012903244234621525
+        },
+        "norm": {
+          "max": 0.5799560546875,
+          "rms": 0.046859171241521835
+        },
+        "isolatedNativeNorm": {
+          "max": 1.52587890625e-05,
+          "rms": 5.587990585809166e-07
+        },
+        "isolatedHead": {
+          "max": 0.13928484916687012,
+          "rms": 0.03091403655707836
+        },
+        "logits": {
+          "max": 0.16100120544433594,
+          "rms": 0.031536765396595
+        },
+        "nativeCE": 4.894714832305908,
+        "replayCE": 4.82809591293335,
+        "routingSetExact": true,
+        "pass": false
+      }
+    ],
+    "q8_ste": [
+      {
+        "ffn": {
+          "max": 3.814697265625e-06,
+          "rms": 2.0845152448600857e-07
+        },
+        "norm": {
+          "max": 1.9073486328125e-05,
+          "rms": 1.0719586498453282e-06
+        },
+        "isolatedNativeNorm": {
+          "max": 0.0,
+          "rms": 0.0
+        },
+        "isolatedHead": {
+          "max": 8.58306884765625e-06,
+          "rms": 8.775499509283691e-07
+        },
+        "logits": {
+          "max": 8.58306884765625e-06,
+          "rms": 8.775499509283691e-07
+        },
+        "nativeCE": 6.4497575759887695,
+        "replayCE": 6.4497575759887695,
+        "routingSetExact": true,
+        "pass": true
+      },
+      {
+        "ffn": {
+          "max": 5.1021575927734375e-05,
+          "rms": 9.635034984967206e-06
+        },
+        "norm": {
+          "max": 0.000186920166015625,
+          "rms": 3.177606777171604e-05
+        },
+        "isolatedNativeNorm": {
+          "max": 1.52587890625e-05,
+          "rms": 5.587990585809166e-07
+        },
+        "isolatedHead": {
+          "max": 7.62939453125e-06,
+          "rms": 9.456263683205179e-07
+        },
+        "logits": {
+          "max": 0.0035042762756347656,
+          "rms": 0.0004627680464182049
+        },
+        "nativeCE": 4.894714832305908,
+        "replayCE": 4.895379066467285,
+        "routingSetExact": true,
+        "pass": true
+      }
+    ]
+  },
+  "steGradient": {
+    "nonzero": 8192,
+    "norm": 1.1032592058181763,
+    "note": "STE surrogate gradient, no finite-difference exact gradient claim"
+  },
+  "peakRSSMiB": 3802.91015625
+}

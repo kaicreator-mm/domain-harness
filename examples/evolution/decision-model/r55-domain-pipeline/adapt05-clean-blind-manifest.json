@@ -1,0 +1,17 @@
+{
+  "files": {
+    "evaluation-visible-panel.json": {
+      "bytes": 220050,
+      "sha256": "0f9198fd70146d656da8dc19b7de07f8d1fc13e4779829520ab51a55d92b22a6"
+    },
+    "evaluation-lineage.json": {
+      "bytes": 5095,
+      "sha256": "a0cafdfdb5306f616738554178508262a025621c2d2968c93d4215f0da793d25"
+    },
+    "task.md": {
+      "bytes": 1569,
+      "sha256": "c4d5e9496bbbc6d64036ff43278e81a88bb09cfbe2dabe5cca2dc22c10347075"
+    }
+  },
+  "scope": "SOURCE_ONLY_NO_EXTERNAL_LOOKUP"
+}

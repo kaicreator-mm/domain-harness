@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {inspectCandidates,requireCandidatePurpose} from './candidate-admission.mjs';
+const read=n=>JSON.parse(readFileSync(new URL(n,import.meta.url)));
+const plan=read('family-plan.json'),adj=read('semantic-adjudication-01.json'),rows=['pilot-01-inputs.json','pilot-02-cal-inputs.json','pilot-02-dev-inputs.json'].flatMap(read);
+const checks=[];function check(n,fn){fn();checks.push(n)}
+const run=(r=rows,a=adj,p=plan)=>inspectCandidates(p,r,a);
+const x=run();
+check('154 source / 152 candidate / 2 excluded',()=>{assert.equal(rows.length,154);assert.equal(x.candidateIds.length,152);assert.deepEqual(x.excludedIds,['r55-cat-cal-0009-low','r55-cat-cal-0009-high']);assert.deepEqual(x.counts,{train:40,cal:48,dev:64})});
+check('dev64 unchanged',()=>assert.deepEqual(x.dev64,plan.splits.dev.tiers['64'].flatMap(f=>[f+'-low',f+'-high'])));
+check('one quarantined variant excludes family',()=>{const a=structuredClone(adj);a.decisions[1].quarantined.pop();assert.equal(run(rows,a).excludedIds.length,2)});
+check('unknown quarantine fails',()=>{const a=structuredClone(adj);a.decisions[1].quarantined.push('unknown');assert.throws(()=>run(rows,a),/UNKNOWN_QUARANTINE/)});
+check('missing pair fails',()=>assert.throws(()=>run(rows.slice(1)),/PAIR_INCOMPLETE/));
+check('duplicate ID fails',()=>assert.throws(()=>run([...rows,rows[0]]),/CASE_ID/));
+check('split mismatch fails',()=>{const r=structuredClone(rows);r[0].split='dev';assert.throws(()=>run(r),/SLOT_BINDING/)});
+check('task drift fails',()=>{const r=structuredClone(rows);r[0].task.question+=' changed';assert.throws(()=>run(r),/PAIR_INCOMPLETE/)});
+check('world mismatch fails',()=>{const r=structuredClone(rows);r[0].hostWorld='high';assert.throws(()=>run(r),/CASE_ID/)});
+check('quarantined dev not silently replaced',()=>{const a=structuredClone(adj);a.decisions[1].quarantined.push(x.dev64[0]);assert.throws(()=>run(rows,a),/FROZEN_DEV_SELECTION/)});
+check('missing dev family fails',()=>assert.throws(()=>run(rows.filter(r=>r.family!==plan.splits.dev.tiers['64'][0])),/FROZEN_DEV_SELECTION/));
+check('candidate-only authority',()=>{requireCandidatePurpose('INSPECT_CANDIDATE');for(const p of ['SEAL','FIT','SCORE','DISPATCH'])assert.throws(()=>requireCandidatePurpose(p));assert.equal(x.scoreAuthorized,false);assert.equal(x.fitAuthorized,false)});
+console.log(JSON.stringify({schema:'dh-r55-candidate-admission-technical/v1',status:'CANDIDATE_ONLY_NOT_SEALED',checks,sourceCases:rows.length,...x,actualModelCalls:0,heldout:'NOT_READ'},null,2));

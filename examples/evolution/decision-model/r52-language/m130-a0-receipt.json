@@ -1,0 +1,45 @@
+{
+  "schema": "dh-r52-m130-language-a0/v1",
+  "status": "ACTUAL_LANGUAGE_BASELINE_NOT_QUALIFIED",
+  "baseRevision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+  "basePins": {
+    "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "runnerSha256": "3aae30c8cb486a8476140ba6e018cab64d8bd79983ac96a26f1c01ba9047d44c",
+  "split": "dev",
+  "counts": {
+    "action": 8,
+    "focus": 0,
+    "callSet": 8,
+    "facts": 8,
+    "structural": 0,
+    "explicitCorrectAsk": 0,
+    "domainCases": 12,
+    "families": 6,
+    "generalCases": 6,
+    "preGenerations": 6,
+    "postGenerations": 10,
+    "nativeCalls": 18,
+    "screenRejected": 10,
+    "effects": 0
+  },
+  "preScoreSha256": "7de7616a9fd141f014cf18d8186cf18f81748cd7b7f7f6eb8228c4ba437e33de",
+  "rowsSha256": "db9f3f011752a5d12decd7fb04db1ff37d31d451ba9da390376f943a33bf9879",
+  "peakAllocatedBytes": 10914698240,
+  "seconds": 259.42441443901043,
+  "training": 0,
+  "heldout": "NOT_READ",
+  "semanticGate": "PENDING_IMPLEMENTER_REVIEW",
+  "limits": [
+    "Burmese model inputs unchanged; en envelope only for existing language-independent binding and numeric screen. Does not establish native Burmese host support.",
+    "Known self-authored six general probes and six domain families; no broad language or independent claim.",
+    "General answer prompt fixed before execution, no reference in prompt. Source retention comparator reuses exact M127 zero en/zh baseline."
+  ]
+}

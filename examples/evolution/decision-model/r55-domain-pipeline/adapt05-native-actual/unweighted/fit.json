@@ -1,0 +1,519 @@
+{
+  "status": "CPU_FIT_PASS_NATIVE_PENDING",
+  "arm": "unweighted",
+  "seed": 165,
+  "updates": 12,
+  "rank": 4,
+  "storedParameters": 530432,
+  "activeParameters": 8208,
+  "trainPositions": 240,
+  "objective": "conditionalCE",
+  "initial": {
+    "conditionalCE": 1.7102369888880147,
+    "weightedConditionalCE": 1.6162303950730676,
+    "correct": 46,
+    "classes": {
+      "S": {
+        "total": 8,
+        "correct": 6
+      },
+      "O": {
+        "total": 16,
+        "correct": 5
+      },
+      "I": {
+        "total": 216,
+        "correct": 35
+      },
+      "U": {
+        "total": 0,
+        "correct": 0
+      }
+    },
+    "confusion": {
+      "I->S": 83,
+      "I->U": 84,
+      "S->S": 6,
+      "O->O": 5,
+      "I->O": 14,
+      "O->S": 7,
+      "I->I": 35,
+      "S->I": 1,
+      "O->I": 1,
+      "O->U": 3,
+      "S->U": 1
+    }
+  },
+  "final": {
+    "conditionalCE": 0.42296803353982426,
+    "weightedConditionalCE": 2.2514410735601356,
+    "correct": 216,
+    "classes": {
+      "S": {
+        "total": 8,
+        "correct": 2
+      },
+      "O": {
+        "total": 16,
+        "correct": 0
+      },
+      "I": {
+        "total": 216,
+        "correct": 214
+      },
+      "U": {
+        "total": 0,
+        "correct": 0
+      }
+    },
+    "confusion": {
+      "I->I": 214,
+      "S->I": 6,
+      "O->I": 16,
+      "I->O": 2,
+      "S->S": 2
+    }
+  },
+  "curve": [
+    {
+      "conditionalCE": 1.413158108720969,
+      "weightedConditionalCE": 1.5234910907199428,
+      "correct": 84,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 5
+        },
+        "O": {
+          "total": 16,
+          "correct": 6
+        },
+        "I": {
+          "total": 216,
+          "correct": 73
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 73,
+        "I->S": 71,
+        "I->U": 58,
+        "S->I": 2,
+        "O->O": 6,
+        "I->O": 14,
+        "O->S": 2,
+        "O->I": 6,
+        "S->S": 5,
+        "O->U": 2,
+        "S->U": 1
+      }
+    },
+    {
+      "conditionalCE": 0.873940064147566,
+      "weightedConditionalCE": 1.443458090814904,
+      "correct": 181,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 5
+        },
+        "O": {
+          "total": 16,
+          "correct": 5
+        },
+        "I": {
+          "total": 216,
+          "correct": 171
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 171,
+        "I->U": 11,
+        "I->S": 24,
+        "S->I": 2,
+        "O->O": 5,
+        "I->O": 10,
+        "O->S": 1,
+        "O->I": 8,
+        "S->S": 5,
+        "O->U": 2,
+        "S->U": 1
+      }
+    },
+    {
+      "conditionalCE": 0.4924329016661953,
+      "weightedConditionalCE": 1.7288387338982218,
+      "correct": 215,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 1
+        },
+        "I": {
+          "total": 216,
+          "correct": 212
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 212,
+        "S->I": 6,
+        "O->O": 1,
+        "O->I": 15,
+        "I->O": 4,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.46323078058090617,
+      "weightedConditionalCE": 2.4076646936316766,
+      "correct": 218,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 0
+        },
+        "I": {
+          "total": 216,
+          "correct": 216
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 216,
+        "S->I": 6,
+        "O->I": 16,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.45671338850307763,
+      "weightedConditionalCE": 1.6992611838432936,
+      "correct": 215,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 1
+        },
+        "I": {
+          "total": 216,
+          "correct": 212
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 212,
+        "S->I": 6,
+        "O->O": 1,
+        "O->I": 15,
+        "I->O": 4,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.44516230192603895,
+      "weightedConditionalCE": 2.336928147436916,
+      "correct": 216,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 0
+        },
+        "I": {
+          "total": 216,
+          "correct": 214
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 214,
+        "S->I": 6,
+        "O->I": 16,
+        "I->O": 2,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.4424591065992408,
+      "weightedConditionalCE": 1.6607372527011213,
+      "correct": 217,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 3
+        },
+        "I": {
+          "total": 216,
+          "correct": 212
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 212,
+        "S->I": 6,
+        "O->O": 3,
+        "O->I": 13,
+        "I->O": 4,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.4354618507532442,
+      "weightedConditionalCE": 2.3014089934231468,
+      "correct": 216,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 0
+        },
+        "I": {
+          "total": 216,
+          "correct": 214
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 214,
+        "S->I": 6,
+        "O->I": 16,
+        "I->O": 2,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.4320390333319503,
+      "weightedConditionalCE": 1.6357397391439639,
+      "correct": 217,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 3
+        },
+        "I": {
+          "total": 216,
+          "correct": 212
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 212,
+        "S->I": 6,
+        "O->O": 3,
+        "O->I": 13,
+        "I->O": 4,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.4286928202998321,
+      "weightedConditionalCE": 2.2756386292711497,
+      "correct": 216,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 0
+        },
+        "I": {
+          "total": 216,
+          "correct": 214
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 214,
+        "S->I": 6,
+        "O->I": 16,
+        "I->O": 2,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.423538693850348,
+      "weightedConditionalCE": 1.612356363612089,
+      "correct": 217,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 3
+        },
+        "I": {
+          "total": 216,
+          "correct": 212
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 212,
+        "S->I": 6,
+        "O->O": 3,
+        "O->I": 13,
+        "I->O": 4,
+        "S->S": 2
+      }
+    },
+    {
+      "conditionalCE": 0.42296803353982426,
+      "weightedConditionalCE": 2.2514410735601356,
+      "correct": 216,
+      "classes": {
+        "S": {
+          "total": 8,
+          "correct": 2
+        },
+        "O": {
+          "total": 16,
+          "correct": 0
+        },
+        "I": {
+          "total": 216,
+          "correct": 214
+        },
+        "U": {
+          "total": 0,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "I->I": 214,
+        "S->I": 6,
+        "O->I": 16,
+        "I->O": 2,
+        "S->S": 2
+      }
+    }
+  ],
+  "gradientNorms": [
+    [
+      0.0,
+      2.111077070236206
+    ],
+    [
+      19.336977005004883,
+      1.8438575267791748
+    ],
+    [
+      24.190746307373047,
+      1.9491318464279175
+    ],
+    [
+      8.58430004119873,
+      0.6631065607070923
+    ],
+    [
+      4.711032867431641,
+      0.5269657969474792
+    ],
+    [
+      6.812319755554199,
+      0.48759305477142334
+    ],
+    [
+      4.419775009155273,
+      0.4726994037628174
+    ],
+    [
+      6.175745487213135,
+      0.46504610776901245
+    ],
+    [
+      4.421974182128906,
+      0.44716718792915344
+    ],
+    [
+      5.618982315063477,
+      0.4525546431541443
+    ],
+    [
+      4.527425289154053,
+      0.4367491602897644
+    ],
+    [
+      5.220863342285156,
+      0.44650307297706604
+    ]
+  ],
+  "deltaANorm": 0.035940706729888916,
+  "deltaBNorm": 0.629381000995636,
+  "deltaMaxAbs": 4.531511306762695,
+  "fullVocabularyCE": [
+    1.7136693267546255,
+    0.42329309784622837
+  ],
+  "adapterSHA256": "9ad87ad584b307940bfd22f804b52e15713c7eceeeee5d394f7a1ddd72ecd8d6",
+  "weightsSHA256": "90589557006ebe1051cb924b081112477a76f2a06ba4d92ff2428e479e8b5536",
+  "baseSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "captureReceiptSHA256": "8ffa0ba0b23ba3763c80766193d4201be3cf33c78a414214eb20c8016033a24a",
+  "seconds": 1.718961008999031,
+  "evaluationLabelsRead": false,
+  "qualification": "NOT_QUALIFIED"
+}

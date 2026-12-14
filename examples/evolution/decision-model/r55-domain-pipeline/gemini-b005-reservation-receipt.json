@@ -1,0 +1,37 @@
+{
+  "schema": "dh-r55-gemini-b005-reservation-receipt/v1",
+  "status": "RESERVED_CONDITIONAL_B004_DELIVERY_REQUIRED",
+  "sourceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "sourceCurrentHead": "746e343d1dcabac5883ce73a348951e3a2e53fb6",
+  "buildJob": "job_01M9C11R7Y00SND78HJJQRZCA8",
+  "promptUploadJob": "job_01M9C14T43004WD8BSM08VX37G",
+  "assignment": {
+    "id": "138Gk28Dqo8Vwgfz8ymAYAzfiMT1HdhzZ",
+    "url": "https://drive.google.com/file/d/138Gk28Dqo8Vwgfz8ymAYAzfiMT1HdhzZ/view",
+    "sha256": "82dcc38307653b296e9dd4e4de5599377b9f2dd656f3b95f7f7bf2f4493ab473",
+    "bytes": 40242
+  },
+  "prompt": {
+    "id": "1LhWHEg-xt5DX0vK971JA9XVDcWVEP_cq",
+    "url": "https://drive.google.com/file/d/1LhWHEg-xt5DX0vK971JA9XVDcWVEP_cq/view",
+    "sha256": "c2f6e3ca0fb437a9085f5743a4bcaa224f7af8cf95cc08f55218341b4554597e",
+    "bytes": 5010
+  },
+  "build": {
+    "sha256": "82dcc38307653b296e9dd4e4de5599377b9f2dd656f3b95f7f7bf2f4493ab473",
+    "bytes": 40242,
+    "files": 25,
+    "casesReserved": 6000,
+    "priorAvailable": 21600,
+    "b004Required": 6000,
+    "remainingUnassignedTrainCases": 2400
+  },
+  "reservedCases": 6000,
+  "priorTrainCandidatesAvailable": 21600,
+  "b004RequiredCases": 6000,
+  "b004Delivery": "NO_FILES_OBSERVED",
+  "generatedNewCases": 0,
+  "admitted": 0,
+  "heldout": "EXCLUDED",
+  "calDev": "EXCLUDED"
+}

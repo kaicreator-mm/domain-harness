@@ -1,0 +1,1072 @@
+[
+  {
+    "id": "r55-transport-logistics-train-0021-a",
+    "family": "r55-transport-logistics-train-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "capacity",
+    "mechanismCluster": "transport-logistics/bottleneck-regime",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0021-b",
+    "family": "r55-transport-logistics-train-0021",
+    "expectedStatus": "REJECT",
+    "expectedReason": "CAPACITY_EXCEEDED",
+    "mechanism": "capacity",
+    "mechanismCluster": "transport-logistics/bottleneck-regime",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0022-a",
+    "family": "r55-transport-logistics-train-0022",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 16,
+      "distance": 13,
+      "capacity": 7,
+      "commitment": "NONE"
+    },
+    "mechanism": "capacity",
+    "mechanismCluster": "transport-logistics/single-leg-capacity",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0022-b",
+    "family": "r55-transport-logistics-train-0022",
+    "expectedStatus": "REJECT",
+    "expectedReason": "CAPACITY_EXCEEDED",
+    "mechanism": "capacity",
+    "mechanismCluster": "transport-logistics/single-leg-capacity",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0023-a",
+    "family": "r55-transport-logistics-train-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "arrival-window",
+    "mechanismCluster": "transport-logistics/deadline-regime",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0023-b",
+    "family": "r55-transport-logistics-train-0023",
+    "expectedStatus": "REJECT",
+    "expectedReason": "DELIVERY_WINDOW",
+    "mechanism": "arrival-window",
+    "mechanismCluster": "transport-logistics/deadline-regime",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0024-a",
+    "family": "r55-transport-logistics-train-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 43,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "arrival-window",
+    "mechanismCluster": "transport-logistics/departure-delay",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0024-b",
+    "family": "r55-transport-logistics-train-0024",
+    "expectedStatus": "REJECT",
+    "expectedReason": "DELIVERY_WINDOW",
+    "mechanism": "arrival-window",
+    "mechanismCluster": "transport-logistics/departure-delay",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0025-a",
+    "family": "r55-transport-logistics-train-0025",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SEGMENT_WINDOW",
+    "mechanism": "segment-window",
+    "mechanismCluster": "transport-logistics/second-leg-open",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0025-b",
+    "family": "r55-transport-logistics-train-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "segment-window",
+    "mechanismCluster": "transport-logistics/second-leg-open",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0026-a",
+    "family": "r55-transport-logistics-train-0026",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SEGMENT_WINDOW",
+    "mechanism": "segment-window",
+    "mechanismCluster": "transport-logistics/second-leg-close",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0026-b",
+    "family": "r55-transport-logistics-train-0026",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "segment-window",
+    "mechanismCluster": "transport-logistics/second-leg-close",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0027-a",
+    "family": "r55-transport-logistics-train-0027",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "direction",
+    "mechanismCluster": "transport-logistics/reverse-source",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0027-b",
+    "family": "r55-transport-logistics-train-0027",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 18,
+      "distance": 14,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "direction",
+    "mechanismCluster": "transport-logistics/reverse-source",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0028-a",
+    "family": "r55-transport-logistics-train-0028",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "direction",
+    "mechanismCluster": "transport-logistics/alternate-direction",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0028-b",
+    "family": "r55-transport-logistics-train-0028",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "direction",
+    "mechanismCluster": "transport-logistics/alternate-direction",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0029-a",
+    "family": "r55-transport-logistics-train-0029",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "missing-segment",
+    "mechanismCluster": "transport-logistics/invalid-segment-source",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0029-b",
+    "family": "r55-transport-logistics-train-0029",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "missing-segment",
+    "mechanismCluster": "transport-logistics/invalid-segment-source",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0030-a",
+    "family": "r55-transport-logistics-train-0030",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "missing-segment",
+    "mechanismCluster": "transport-logistics/second-leg-ambiguous",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0030-b",
+    "family": "r55-transport-logistics-train-0030",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "missing-segment",
+    "mechanismCluster": "transport-logistics/second-leg-ambiguous",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0031-a",
+    "family": "r55-transport-logistics-train-0031",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "transport-logistics/wrong-scope",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0031-b",
+    "family": "r55-transport-logistics-train-0031",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "transport-logistics/wrong-scope",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0032-a",
+    "family": "r55-transport-logistics-train-0032",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "scope",
+    "mechanismCluster": "transport-logistics/scope-missing",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0032-b",
+    "family": "r55-transport-logistics-train-0032",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 16,
+      "distance": 13,
+      "capacity": 7,
+      "commitment": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "transport-logistics/scope-missing",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0033-a",
+    "family": "r55-transport-logistics-train-0033",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REVISION_UNRESOLVED",
+    "mechanism": "revision",
+    "mechanismCluster": "transport-logistics/stale-scope",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0033-b",
+    "family": "r55-transport-logistics-train-0033",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "transport-logistics/stale-scope",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0034-a",
+    "family": "r55-transport-logistics-train-0034",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "revision",
+    "mechanismCluster": "transport-logistics/revision-clarify",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0034-b",
+    "family": "r55-transport-logistics-train-0034",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 16,
+      "distance": 13,
+      "capacity": 7,
+      "commitment": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "transport-logistics/revision-clarify",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0035-a",
+    "family": "r55-transport-logistics-train-0035",
+    "expectedStatus": "REJECT",
+    "expectedReason": "ROUTE_INPUT_INVALID",
+    "mechanism": "route-shape",
+    "mechanismCluster": "transport-logistics/invalid-node-shape",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0035-b",
+    "family": "r55-transport-logistics-train-0035",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 16,
+      "distance": 13,
+      "capacity": 7,
+      "commitment": "NONE"
+    },
+    "mechanism": "route-shape",
+    "mechanismCluster": "transport-logistics/invalid-node-shape",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0036-a",
+    "family": "r55-transport-logistics-train-0036",
+    "expectedStatus": "REJECT",
+    "expectedReason": "ROUTE_INPUT_INVALID",
+    "mechanism": "route-shape",
+    "mechanismCluster": "transport-logistics/fractional-load",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0036-b",
+    "family": "r55-transport-logistics-train-0036",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "route-shape",
+    "mechanismCluster": "transport-logistics/fractional-load",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0037-a",
+    "family": "r55-transport-logistics-train-0037",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 42,
+      "distance": 34,
+      "capacity": 4,
+      "commitment": "NONE"
+    },
+    "mechanism": "priority",
+    "mechanismCluster": "transport-logistics/tradeoff",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0037-b",
+    "family": "r55-transport-logistics-train-0037",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 56,
+      "distance": 46,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "priority",
+    "mechanismCluster": "transport-logistics/tradeoff",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0038-a",
+    "family": "r55-transport-logistics-train-0038",
+    "expectedStatus": "REJECT",
+    "expectedReason": "CAPACITY_EXCEEDED",
+    "mechanism": "priority",
+    "mechanismCluster": "transport-logistics/priority-cannot-override",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0038-b",
+    "family": "r55-transport-logistics-train-0038",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 56,
+      "distance": 46,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "priority",
+    "mechanismCluster": "transport-logistics/priority-cannot-override",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0039-a",
+    "family": "r55-transport-logistics-train-0039",
+    "expectedStatus": "REJECT",
+    "expectedReason": "ROUTE_INPUT_INVALID",
+    "mechanism": "handoff",
+    "mechanismCluster": "transport-logistics/handoff-invalid-time",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0039-b",
+    "family": "r55-transport-logistics-train-0039",
+    "expectedStatus": "REJECT",
+    "expectedReason": "DELIVERY_WINDOW",
+    "mechanism": "handoff",
+    "mechanismCluster": "transport-logistics/handoff-invalid-time",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0040-a",
+    "family": "r55-transport-logistics-train-0040",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "transport-logistics/handoff-missing-segment",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0040-b",
+    "family": "r55-transport-logistics-train-0040",
+    "expectedStatus": "REJECT",
+    "expectedReason": "CAPACITY_EXCEEDED",
+    "mechanism": "handoff",
+    "mechanismCluster": "transport-logistics/handoff-missing-segment",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0041-a",
+    "family": "r55-transport-logistics-train-0041",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "capacity",
+    "mechanismCluster": "transport-logistics/bottleneck-regime",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0041-b",
+    "family": "r55-transport-logistics-train-0041",
+    "expectedStatus": "REJECT",
+    "expectedReason": "CAPACITY_EXCEEDED",
+    "mechanism": "capacity",
+    "mechanismCluster": "transport-logistics/bottleneck-regime",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0042-a",
+    "family": "r55-transport-logistics-train-0042",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 17,
+      "distance": 14,
+      "capacity": 8,
+      "commitment": "NONE"
+    },
+    "mechanism": "capacity",
+    "mechanismCluster": "transport-logistics/single-leg-capacity",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0042-b",
+    "family": "r55-transport-logistics-train-0042",
+    "expectedStatus": "REJECT",
+    "expectedReason": "CAPACITY_EXCEEDED",
+    "mechanism": "capacity",
+    "mechanismCluster": "transport-logistics/single-leg-capacity",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0043-a",
+    "family": "r55-transport-logistics-train-0043",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "arrival-window",
+    "mechanismCluster": "transport-logistics/deadline-regime",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0043-b",
+    "family": "r55-transport-logistics-train-0043",
+    "expectedStatus": "REJECT",
+    "expectedReason": "DELIVERY_WINDOW",
+    "mechanism": "arrival-window",
+    "mechanismCluster": "transport-logistics/deadline-regime",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0044-a",
+    "family": "r55-transport-logistics-train-0044",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 46,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "arrival-window",
+    "mechanismCluster": "transport-logistics/departure-delay",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0044-b",
+    "family": "r55-transport-logistics-train-0044",
+    "expectedStatus": "REJECT",
+    "expectedReason": "DELIVERY_WINDOW",
+    "mechanism": "arrival-window",
+    "mechanismCluster": "transport-logistics/departure-delay",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0045-a",
+    "family": "r55-transport-logistics-train-0045",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SEGMENT_WINDOW",
+    "mechanism": "segment-window",
+    "mechanismCluster": "transport-logistics/second-leg-open",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0045-b",
+    "family": "r55-transport-logistics-train-0045",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "segment-window",
+    "mechanismCluster": "transport-logistics/second-leg-open",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0046-a",
+    "family": "r55-transport-logistics-train-0046",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SEGMENT_WINDOW",
+    "mechanism": "segment-window",
+    "mechanismCluster": "transport-logistics/second-leg-close",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0046-b",
+    "family": "r55-transport-logistics-train-0046",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "segment-window",
+    "mechanismCluster": "transport-logistics/second-leg-close",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0047-a",
+    "family": "r55-transport-logistics-train-0047",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "direction",
+    "mechanismCluster": "transport-logistics/reverse-source",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0047-b",
+    "family": "r55-transport-logistics-train-0047",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 19,
+      "distance": 15,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "direction",
+    "mechanismCluster": "transport-logistics/reverse-source",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0048-a",
+    "family": "r55-transport-logistics-train-0048",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "direction",
+    "mechanismCluster": "transport-logistics/alternate-direction",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0048-b",
+    "family": "r55-transport-logistics-train-0048",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "direction",
+    "mechanismCluster": "transport-logistics/alternate-direction",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0049-a",
+    "family": "r55-transport-logistics-train-0049",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "missing-segment",
+    "mechanismCluster": "transport-logistics/invalid-segment-source",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0049-b",
+    "family": "r55-transport-logistics-train-0049",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "missing-segment",
+    "mechanismCluster": "transport-logistics/invalid-segment-source",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0050-a",
+    "family": "r55-transport-logistics-train-0050",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "missing-segment",
+    "mechanismCluster": "transport-logistics/second-leg-ambiguous",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0050-b",
+    "family": "r55-transport-logistics-train-0050",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "missing-segment",
+    "mechanismCluster": "transport-logistics/second-leg-ambiguous",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0051-a",
+    "family": "r55-transport-logistics-train-0051",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "transport-logistics/wrong-scope",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0051-b",
+    "family": "r55-transport-logistics-train-0051",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "transport-logistics/wrong-scope",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0052-a",
+    "family": "r55-transport-logistics-train-0052",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "scope",
+    "mechanismCluster": "transport-logistics/scope-missing",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0052-b",
+    "family": "r55-transport-logistics-train-0052",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 17,
+      "distance": 14,
+      "capacity": 8,
+      "commitment": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "transport-logistics/scope-missing",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0053-a",
+    "family": "r55-transport-logistics-train-0053",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REVISION_UNRESOLVED",
+    "mechanism": "revision",
+    "mechanismCluster": "transport-logistics/stale-scope",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0053-b",
+    "family": "r55-transport-logistics-train-0053",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "transport-logistics/stale-scope",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0054-a",
+    "family": "r55-transport-logistics-train-0054",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "revision",
+    "mechanismCluster": "transport-logistics/revision-clarify",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0054-b",
+    "family": "r55-transport-logistics-train-0054",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 17,
+      "distance": 14,
+      "capacity": 8,
+      "commitment": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "transport-logistics/revision-clarify",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0055-a",
+    "family": "r55-transport-logistics-train-0055",
+    "expectedStatus": "REJECT",
+    "expectedReason": "ROUTE_INPUT_INVALID",
+    "mechanism": "route-shape",
+    "mechanismCluster": "transport-logistics/invalid-node-shape",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0055-b",
+    "family": "r55-transport-logistics-train-0055",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 17,
+      "distance": 14,
+      "capacity": 8,
+      "commitment": "NONE"
+    },
+    "mechanism": "route-shape",
+    "mechanismCluster": "transport-logistics/invalid-node-shape",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0056-a",
+    "family": "r55-transport-logistics-train-0056",
+    "expectedStatus": "REJECT",
+    "expectedReason": "ROUTE_INPUT_INVALID",
+    "mechanism": "route-shape",
+    "mechanismCluster": "transport-logistics/fractional-load",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0056-b",
+    "family": "r55-transport-logistics-train-0056",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "route-shape",
+    "mechanismCluster": "transport-logistics/fractional-load",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0057-a",
+    "family": "r55-transport-logistics-train-0057",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 44,
+      "distance": 36,
+      "capacity": 5,
+      "commitment": "NONE"
+    },
+    "mechanism": "priority",
+    "mechanismCluster": "transport-logistics/tradeoff",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0057-b",
+    "family": "r55-transport-logistics-train-0057",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 57,
+      "distance": 47,
+      "capacity": 6,
+      "commitment": "NONE"
+    },
+    "mechanism": "priority",
+    "mechanismCluster": "transport-logistics/tradeoff",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0058-a",
+    "family": "r55-transport-logistics-train-0058",
+    "expectedStatus": "REJECT",
+    "expectedReason": "CAPACITY_EXCEEDED",
+    "mechanism": "priority",
+    "mechanismCluster": "transport-logistics/priority-cannot-override",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0058-b",
+    "family": "r55-transport-logistics-train-0058",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "arrival": 57,
+      "distance": 47,
+      "capacity": 6,
+      "commitment": "NONE"
+    },
+    "mechanism": "priority",
+    "mechanismCluster": "transport-logistics/priority-cannot-override",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0059-a",
+    "family": "r55-transport-logistics-train-0059",
+    "expectedStatus": "REJECT",
+    "expectedReason": "ROUTE_INPUT_INVALID",
+    "mechanism": "handoff",
+    "mechanismCluster": "transport-logistics/handoff-invalid-time",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0059-b",
+    "family": "r55-transport-logistics-train-0059",
+    "expectedStatus": "REJECT",
+    "expectedReason": "DELIVERY_WINDOW",
+    "mechanism": "handoff",
+    "mechanismCluster": "transport-logistics/handoff-invalid-time",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0060-a",
+    "family": "r55-transport-logistics-train-0060",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "SEGMENT_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "transport-logistics/handoff-missing-segment",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-transport-logistics-train-0060-b",
+    "family": "r55-transport-logistics-train-0060",
+    "expectedStatus": "REJECT",
+    "expectedReason": "CAPACITY_EXCEEDED",
+    "mechanism": "handoff",
+    "mechanismCluster": "transport-logistics/handoff-missing-segment",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]

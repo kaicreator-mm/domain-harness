@@ -1,0 +1,25 @@
+{
+  "schema": "dh-r58-attempt-experience/v1",
+  "id": "R58-Z01-CANDIDATE-32",
+  "attempts": [
+    {
+      "attempt": "historical-context-publish-readback",
+      "outcome": "SUCCEEDED",
+      "commit": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "9027a318fd6dfd24b0a2899ed0115d89fb53214e",
+      "lesson": "Retain individual source observations, unknown outcomes and separate transport errors; dedupe against existing compact and object rows."
+    },
+    {
+      "attempt": "ten-unit-canonical-verification",
+      "outcome": "SUCCEEDED",
+      "job": "job_01M9RJTMK300HQSYV2BXPPRXDT",
+      "exit": 0,
+      "lesson": "Recompute all ten unit hashes and bind A02/X01 dependencies; verify 68 original IDs, eleven research IDs and experience partition before building final candidate."
+    },
+    {
+      "attempt": "dossier-refresh",
+      "outcome": "SUCCEEDED",
+      "lesson": "Refresh stale nine-unit preparation with actual X01 closure; keep independent-final-review and Owner disposition pending."
+    }
+  ]
+}

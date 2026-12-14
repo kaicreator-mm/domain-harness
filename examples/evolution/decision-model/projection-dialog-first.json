@@ -1,0 +1,6 @@
+{
+  "schema": "dh-domain-projection-experiment/v1",
+  "id": "dialog-first-v1",
+  "kind": "dialog-first",
+  "hypothesis": "Place visible preceding dialogue immediately before user utterance, preserving all facts, goal and candidates. Test whether serialization order alone affects contextual decisions."
+}

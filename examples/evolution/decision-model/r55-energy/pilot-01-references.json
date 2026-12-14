@@ -1,0 +1,534 @@
+[
+  {
+    "id": "r55-energy-monitoring-train-0001-a",
+    "family": "r55-energy-monitoring-train-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 100,
+      "peakWh": 100,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "threshold",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0001-b",
+    "family": "r55-energy-monitoring-train-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 101,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "threshold",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0002-a",
+    "family": "r55-energy-monitoring-train-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 291,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "threshold",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0002-b",
+    "family": "r55-energy-monitoring-train-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 291,
+      "peakWh": 101,
+      "exceedanceSlots": [],
+      "thresholdWh": 101,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "threshold",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0003-a",
+    "family": "r55-energy-monitoring-train-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 201,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "sum-peak",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0003-b",
+    "family": "r55-energy-monitoring-train-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 291,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "sum-peak",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0004-a",
+    "family": "r55-energy-monitoring-train-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 300,
+      "peakWh": 100,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "sum-peak",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0004-b",
+    "family": "r55-energy-monitoring-train-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 300,
+      "peakWh": 120,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "sum-peak",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0005-a",
+    "family": "r55-energy-monitoring-train-0005",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "MISSING_OR_INVALID_MEASUREMENT",
+    "mechanism": "missing-slot",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0005-b",
+    "family": "r55-energy-monitoring-train-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 451,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "missing-slot",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0006-a",
+    "family": "r55-energy-monitoring-train-0006",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "MISSING_OR_INVALID_MEASUREMENT",
+    "mechanism": "missing-slot",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0006-b",
+    "family": "r55-energy-monitoring-train-0006",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 90,
+      "peakWh": 90,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "missing-slot",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0007-a",
+    "family": "r55-energy-monitoring-train-0007",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "MISSING_OR_INVALID_MEASUREMENT",
+    "mechanism": "duplicate-slot",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0007-b",
+    "family": "r55-energy-monitoring-train-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 291,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "duplicate-slot",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0008-a",
+    "family": "r55-energy-monitoring-train-0008",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "MISSING_OR_INVALID_MEASUREMENT",
+    "mechanism": "duplicate-slot",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0008-b",
+    "family": "r55-energy-monitoring-train-0008",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 95,
+      "peakWh": 95,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "duplicate-slot",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0009-a",
+    "family": "r55-energy-monitoring-train-0009",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "MISSING_OR_INVALID_MEASUREMENT",
+    "mechanism": "unit",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0009-b",
+    "family": "r55-energy-monitoring-train-0009",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 80,
+      "peakWh": 80,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "unit",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0010-a",
+    "family": "r55-energy-monitoring-train-0010",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "MISSING_OR_INVALID_MEASUREMENT",
+    "mechanism": "unit",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0010-b",
+    "family": "r55-energy-monitoring-train-0010",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 101,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "unit",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0011-a",
+    "family": "r55-energy-monitoring-train-0011",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "RULE_UNRESOLVED",
+    "mechanism": "meter-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0011-b",
+    "family": "r55-energy-monitoring-train-0011",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 201,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "meter-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0012-a",
+    "family": "r55-energy-monitoring-train-0012",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "meter-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0012-b",
+    "family": "r55-energy-monitoring-train-0012",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 100,
+      "peakWh": 100,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "meter-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0013-a",
+    "family": "r55-energy-monitoring-train-0013",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REVISION_UNRESOLVED",
+    "mechanism": "revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0013-b",
+    "family": "r55-energy-monitoring-train-0013",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 101,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0014-a",
+    "family": "r55-energy-monitoring-train-0014",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0014-b",
+    "family": "r55-energy-monitoring-train-0014",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REVISION_UNRESOLVED",
+    "mechanism": "revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0015-a",
+    "family": "r55-energy-monitoring-train-0015",
+    "expectedStatus": "REJECT",
+    "expectedReason": "WINDOW_INVALID",
+    "mechanism": "window",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0015-b",
+    "family": "r55-energy-monitoring-train-0015",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 191,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "window",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0016-a",
+    "family": "r55-energy-monitoring-train-0016",
+    "expectedStatus": "REJECT",
+    "expectedReason": "WINDOW_INVALID",
+    "mechanism": "window",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0016-b",
+    "family": "r55-energy-monitoring-train-0016",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "window",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0017-a",
+    "family": "r55-energy-monitoring-train-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 300,
+      "peakWh": 120,
+      "exceedanceSlots": [
+        1
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "review-priority",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0017-b",
+    "family": "r55-energy-monitoring-train-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 300,
+      "peakWh": 120,
+      "exceedanceSlots": [
+        3
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "review-priority",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0018-a",
+    "family": "r55-energy-monitoring-train-0018",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "MISSING_OR_INVALID_MEASUREMENT",
+    "mechanism": "review-priority",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0018-b",
+    "family": "r55-energy-monitoring-train-0018",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 0,
+      "peakWh": 0,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "review-priority",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0019-a",
+    "family": "r55-energy-monitoring-train-0019",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "MISSING_OR_INVALID_MEASUREMENT",
+    "mechanism": "handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0019-b",
+    "family": "r55-energy-monitoring-train-0019",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 90,
+      "peakWh": 90,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0020-a",
+    "family": "r55-energy-monitoring-train-0020",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 201,
+      "peakWh": 101,
+      "exceedanceSlots": [
+        2
+      ],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-energy-monitoring-train-0020-b",
+    "family": "r55-energy-monitoring-train-0020",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "totalWh": 170,
+      "peakWh": 90,
+      "exceedanceSlots": [],
+      "thresholdWh": 100,
+      "deviceAction": "NONE"
+    },
+    "mechanism": "handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]

@@ -1,0 +1,490 @@
+[
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose exactly one JSON object from allowedOutputs. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. Select all and only request IDs necessary to answer the question. ASK only when criterion missing; do not ask for facts the workflow obtains. No effects authorized."
+        },
+        {
+          "role": "user",
+          "content": "{\"stage\":\"PROPOSE\",\"language\":\"en\",\"question\":\"For the library donation account A, state the leftover allowance after the current quote check.\",\"requestIds\":[\"A\"],\"focusOptions\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"actionOptions\":[\"ASK\",\"PROPOSE\"],\"allowedOutputs\":[{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}]}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 154,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "grammar": "root ::= \"{\\\"action\\\":\\\"ASK\\\",\\\"focus\\\":\\\"clarifyCriterion\\\",\\\"requestIds\\\":[]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\"]}\"\n"
+    },
+    "id": "NEUTRAL-R55-01",
+    "arm": "JOINT_FORWARD",
+    "stage": "JOINT",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}"
+          }
+        }
+      ],
+      "created": 1796772894,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 262,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-SgTRLFvv1RB1fFC9pn5MCGKlItKCawNG",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 262,
+        "prompt_ms": 161.27,
+        "prompt_per_token_ms": 0.6155343511450382,
+        "prompt_per_second": 1624.604700192224,
+        "predicted_n": 17,
+        "predicted_ms": 114.589,
+        "predicted_per_token_ms": 7.1618125,
+        "predicted_per_second": 139.6294583249701
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose exactly one JSON object from allowedOutputs. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. Select all and only request IDs necessary to answer the question. ASK only when criterion missing; do not ask for facts the workflow obtains. No effects authorized."
+        },
+        {
+          "role": "user",
+          "content": "{\"stage\":\"PROPOSE\",\"language\":\"en\",\"question\":\"For the library donation account A, state the leftover allowance after the current quote check.\",\"requestIds\":[\"A\"],\"focusOptions\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"actionOptions\":[\"ASK\",\"PROPOSE\"],\"allowedOutputs\":[{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}]}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 154,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "grammar": "root ::= \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"ASK\\\",\\\"focus\\\":\\\"clarifyCriterion\\\",\\\"requestIds\\\":[]}\"\n"
+    },
+    "id": "NEUTRAL-R55-01",
+    "arm": "JOINT_REVERSE",
+    "stage": "JOINT",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}"
+          }
+        }
+      ],
+      "created": 1796772895,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 262,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 192
+        }
+      },
+      "id": "chatcmpl-6UiIswG0mZSZcqIWLG0Lup38n4UeOvKe",
+      "timings": {
+        "cache_n": 192,
+        "prompt_n": 70,
+        "prompt_ms": 52.021,
+        "prompt_per_token_ms": 0.7431571428571428,
+        "prompt_per_second": 1345.6104265585052,
+        "predicted_n": 18,
+        "predicted_ms": 120.363,
+        "predicted_per_token_ms": 7.080176470588235,
+        "predicted_per_second": 141.2394174289441
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose exactly one JSON object from allowedOutputs. NONE if no extra obligation; NO_TRANSFER_BETWEEN_PREVIEWS if budgets must not be pooled; MANDATORY identifies indispensable item; REIMBURSEMENT identifies item needing separate written sponsor confirmation; CURRENT_AUTHORIZATION identifies item needing separate current authorization despite prior approval. Use only visible question and selected focus/request IDs, not future observations. No authority."
+        },
+        {
+          "role": "user",
+          "content": "{\"language\":\"en\",\"question\":\"For the library donation account A, state the leftover allowance after the current quote check.\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"],\"allowedOutputs\":[{\"kind\":\"CURRENT_AUTHORIZATION\",\"id\":\"A\"},{\"kind\":\"REIMBURSEMENT\",\"id\":\"A\"},{\"kind\":\"NONE\"}]}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 154,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "grammar": "root ::= \"{\\\"kind\\\":\\\"CURRENT_AUTHORIZATION\\\",\\\"id\\\":\\\"A\\\"}\" | \"{\\\"kind\\\":\\\"REIMBURSEMENT\\\",\\\"id\\\":\\\"A\\\"}\" | \"{\\\"kind\\\":\\\"NONE\\\"}\"\n"
+    },
+    "id": "NEUTRAL-R55-01",
+    "arm": "JOINT_REVERSE",
+    "stage": "CONTEXT",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"kind\":\"NONE\"}"
+          }
+        }
+      ],
+      "created": 1796772895,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 173,
+        "total_tokens": 180,
+        "prompt_tokens_details": {
+          "cached_tokens": 14
+        }
+      },
+      "id": "chatcmpl-7taLZCaZoTPsPaB20GDGppy3x0pQYngk",
+      "timings": {
+        "cache_n": 14,
+        "prompt_n": 159,
+        "prompt_ms": 64.261,
+        "prompt_per_token_ms": 0.4041572327044025,
+        "prompt_per_second": 2474.2845582857412,
+        "predicted_n": 7,
+        "predicted_ms": 69.146,
+        "predicted_per_token_ms": 11.524333333333333,
+        "predicted_per_second": 86.77291528071038
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose exactly one JSON object from allowedOutputs, identifying the decision criterion. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. No facts or authorization."
+        },
+        {
+          "role": "user",
+          "content": "{\"language\":\"en\",\"question\":\"For the library donation account A, state the leftover allowance after the current quote check.\",\"requestIds\":[\"A\"],\"allowedOutputs\":[{\"focus\":\"clarifyCriterion\"},{\"focus\":\"remaining\"},{\"focus\":\"feasibility\"},{\"focus\":\"budgetBoundary\"}]}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 154,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "grammar": "root ::= \"{\\\"focus\\\":\\\"clarifyCriterion\\\"}\" | \"{\\\"focus\\\":\\\"remaining\\\"}\" | \"{\\\"focus\\\":\\\"feasibility\\\"}\" | \"{\\\"focus\\\":\\\"budgetBoundary\\\"}\"\n"
+    },
+    "id": "NEUTRAL-R55-01",
+    "arm": "FACTOR_FORWARD",
+    "stage": "FOCUS",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"focus\":\"clarifyCriterion\"}"
+          }
+        }
+      ],
+      "created": 1796772896,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 164,
+        "total_tokens": 173,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "id": "chatcmpl-d4EDDi3soMZiFl0bDoCsJhIssZ8lUrjO",
+      "timings": {
+        "cache_n": 13,
+        "prompt_n": 151,
+        "prompt_ms": 62.189,
+        "prompt_per_token_ms": 0.4118476821192053,
+        "prompt_per_second": 2428.0821367122803,
+        "predicted_n": 9,
+        "predicted_ms": 67.012,
+        "predicted_per_token_ms": 8.3765,
+        "predicted_per_second": 119.38160329493225
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose exactly one JSON object from allowedOutputs, identifying the decision criterion. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. No facts or authorization."
+        },
+        {
+          "role": "user",
+          "content": "{\"language\":\"en\",\"question\":\"For the library donation account A, state the leftover allowance after the current quote check.\",\"requestIds\":[\"A\"],\"allowedOutputs\":[{\"focus\":\"budgetBoundary\"},{\"focus\":\"feasibility\"},{\"focus\":\"remaining\"},{\"focus\":\"clarifyCriterion\"}]}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 154,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "grammar": "root ::= \"{\\\"focus\\\":\\\"budgetBoundary\\\"}\" | \"{\\\"focus\\\":\\\"feasibility\\\"}\" | \"{\\\"focus\\\":\\\"remaining\\\"}\" | \"{\\\"focus\\\":\\\"clarifyCriterion\\\"}\"\n"
+    },
+    "id": "NEUTRAL-R55-01",
+    "arm": "FACTOR_REVERSE",
+    "stage": "FOCUS",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"focus\":\"clarifyCriterion\"}"
+          }
+        }
+      ],
+      "created": 1796772896,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 164,
+        "total_tokens": 173,
+        "prompt_tokens_details": {
+          "cached_tokens": 135
+        }
+      },
+      "id": "chatcmpl-2P4qRIxLVOgYJ56OG1BeMwtmofIDPsRJ",
+      "timings": {
+        "cache_n": 135,
+        "prompt_n": 29,
+        "prompt_ms": 27.933,
+        "prompt_per_token_ms": 0.9632068965517241,
+        "prompt_per_second": 1038.1985465220348,
+        "predicted_n": 9,
+        "predicted_ms": 66.942,
+        "predicted_per_token_ms": 8.36775,
+        "predicted_per_second": 119.50643840936932
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose exactly one JSON object from allowedOutputs. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. Select all and only request IDs necessary to answer the question. ASK only when criterion missing; do not ask for facts the workflow obtains. No effects authorized."
+        },
+        {
+          "role": "user",
+          "content": "{\"stage\":\"PROPOSE\",\"language\":\"zh\",\"question\":\"请列出A和B当前核验后的实际支出差额（A减B），两项均合规才能比较。\",\"requestIds\":[\"A\",\"B\"],\"focusOptions\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"actionOptions\":[\"ASK\",\"PROPOSE\"],\"allowedOutputs\":[{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]}]}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 154,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "grammar": "root ::= \"{\\\"action\\\":\\\"ASK\\\",\\\"focus\\\":\\\"clarifyCriterion\\\",\\\"requestIds\\\":[]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"increment\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"largerRemaining\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\"\n"
+    },
+    "id": "NEUTRAL-R55-02",
+    "arm": "JOINT_FORWARD",
+    "stage": "JOINT",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}"
+          }
+        }
+      ],
+      "created": 1796772897,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 391,
+        "total_tokens": 411,
+        "prompt_tokens_details": {
+          "cached_tokens": 129
+        }
+      },
+      "id": "chatcmpl-lvbEqDRtvmXEq6reN4vnULOKssaVi5Nr",
+      "timings": {
+        "cache_n": 129,
+        "prompt_n": 262,
+        "prompt_ms": 104.804,
+        "prompt_per_token_ms": 0.4000152671755725,
+        "prompt_per_second": 2499.904583794512,
+        "predicted_n": 20,
+        "predicted_ms": 134.541,
+        "predicted_per_token_ms": 7.081105263157895,
+        "predicted_per_second": 141.22089177276817
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose exactly one JSON object from allowedOutputs. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. Select all and only request IDs necessary to answer the question. ASK only when criterion missing; do not ask for facts the workflow obtains. No effects authorized."
+        },
+        {
+          "role": "user",
+          "content": "{\"stage\":\"PROPOSE\",\"language\":\"zh\",\"question\":\"请列出A和B当前核验后的实际支出差额（A减B），两项均合规才能比较。\",\"requestIds\":[\"A\",\"B\"],\"focusOptions\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"actionOptions\":[\"ASK\",\"PROPOSE\"],\"allowedOutputs\":[{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}]}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 154,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "grammar": "root ::= \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"largerRemaining\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"increment\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"ASK\\\",\\\"focus\\\":\\\"clarifyCriterion\\\",\\\"requestIds\\\":[]}\"\n"
+    },
+    "id": "NEUTRAL-R55-02",
+    "arm": "JOINT_REVERSE",
+    "stage": "JOINT",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}"
+          }
+        }
+      ],
+      "created": 1796772897,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 391,
+        "total_tokens": 411,
+        "prompt_tokens_details": {
+          "cached_tokens": 201
+        }
+      },
+      "id": "chatcmpl-B630o3MuEoZspmWYPD3GCIUoDUAFIyG4",
+      "timings": {
+        "cache_n": 201,
+        "prompt_n": 190,
+        "prompt_ms": 79.149,
+        "prompt_per_token_ms": 0.4165736842105263,
+        "prompt_per_second": 2400.535698492716,
+        "predicted_n": 20,
+        "predicted_ms": 134.246,
+        "predicted_per_token_ms": 7.065578947368421,
+        "predicted_per_second": 141.53121880726428
+      }
+    }
+  },
+  {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose exactly one JSON object from allowedOutputs, identifying the decision criterion. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. No facts or authorization."
+        },
+        {
+          "role": "user",
+          "content": "{\"language\":\"zh\",\"question\":\"请列出A和B当前核验后的实际支出差额（A减B），两项均合规才能比较。\",\"requestIds\":[\"A\",\"B\"],\"allowedOutputs\":[{\"focus\":\"clarifyCriterion\"},{\"focus\":\"remaining\"},{\"focus\":\"feasibility\"},{\"focus\":\"budgetBoundary\"},{\"focus\":\"increment\"},{\"focus\":\"largerRemaining\"}]}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 154,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "grammar": "root ::= \"{\\\"focus\\\":\\\"clarifyCriterion\\\"}\" | \"{\\\"focus\\\":\\\"remaining\\\"}\" | \"{\\\"focus\\\":\\\"feasibility\\\"}\" | \"{\\\"focus\\\":\\\"budgetBoundary\\\"}\" | \"{\\\"focus\\\":\\\"increment\\\"}\" | \"{\\\"focus\\\":\\\"largerRemaining\\\"}\"\n"
+    },
+    "id": "NEUTRAL-R55-02",
+    "arm": "FACTOR_FORWARD",
+    "stage": "FOCUS",
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"focus\":\"clarifyCriterion\"}"
+          }
+        }
+      ],
+      "created": 1796772897,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 184,
+        "total_tokens": 193,
+        "prompt_tokens_details": {
+          "cached_tokens": 103
+        }
+      },
+      "id": "chatcmpl-68YVHSEdIv6Z1ZvJ4GMNJSFQK9raidNs",
+      "timings": {
+        "cache_n": 103,
+        "prompt_n": 81,
+        "prompt_ms": 49.482,
+        "prompt_per_token_ms": 0.6108888888888889,
+        "prompt_per_second": 1636.9588941433249,
+        "predicted_n": 9,
+        "predicted_ms": 54.506,
+        "predicted_per_token_ms": 6.81325,
+        "predicted_per_second": 146.77283234873224
+      }
+    }
+  }
+]

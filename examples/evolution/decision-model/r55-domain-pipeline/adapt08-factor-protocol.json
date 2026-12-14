@@ -1,0 +1,24 @@
+{
+  "schema": "dh-r55-adapt08-factor-no-fit/v1",
+  "scope": "AUTHOR_FACTOR_CONTROL",
+  "sourceHead": "2365a38d57d2d88d692843037bb8e57976288400",
+  "pins": {
+    "adapt08-factor-native.cpp": "d5c3efaebc276c73e2989d6a0b1660e0bb37e15dd6b3cc99840e56890a9e3dec",
+    "adapt08-factor-render.py": "a74cfc54bb8aeaa317c88b9d7879913a303d6e2291f3cbf785928bdff7a9e3c2",
+    "adapt08-factor-run.py": "d20492e632923582c0947fa8830c09dc1d5382ed271a0d12977adb0f8c593aef",
+    "adapt08-factor-visible.json": "da48f6449d0ecf94a20cfd378bb37946aacac640a5b33c5b77b740f541bdd08d",
+    "adapt08-factor-assess.py": "b66bff48b5689883f889327b71d697530bef49ce3d3d311a938328b9ca388599",
+    "adapt08-factor-panel.py": "289d039e3d9ce2baf623f8a0dd475334d37c64f433819a5f164c4c3a83c38ce5"
+  },
+  "referenceSHA256": "4f8986016f34fc50487c2440c2bd580a1569bec55ba86adde128b0a7db567aae",
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "arms": [
+    "base"
+  ],
+  "coordinates": 96,
+  "rows": 384,
+  "fitAuthorized": false,
+  "retry": 0,
+  "referenceStagedOnGPU": false,
+  "limits": "New author controls, no fit, direct vs relevance/authority/polarity with conservative composition; U represents unresolved polarity. All four prompts independently executed on same model; no equal compute claim; no formal independent evaluation."
+}

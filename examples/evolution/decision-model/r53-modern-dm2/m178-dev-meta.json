@@ -1,0 +1,554 @@
+[
+  {
+    "id": "m178-digitization-permit-missing-delegated-condition-v0",
+    "row": "m178-digitization-permit-missing-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-delegated-condition-v1",
+    "row": "m178-digitization-permit-missing-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-delegated-action-v0",
+    "row": "m178-digitization-permit-missing-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-delegated-action-v1",
+    "row": "m178-digitization-permit-missing-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate-condition-v0",
+    "row": "m178-digitization-permit-missing-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate-condition-v1",
+    "row": "m178-digitization-permit-missing-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate-action-v0",
+    "row": "m178-digitization-permit-missing-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate-action-v1",
+    "row": "m178-digitization-permit-missing-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated-condition-v0",
+    "row": "m178-digitization-permit-satisfied-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated-condition-v1",
+    "row": "m178-digitization-permit-satisfied-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated-action-v0",
+    "row": "m178-digitization-permit-satisfied-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated-action-v1",
+    "row": "m178-digitization-permit-satisfied-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate-condition-v0",
+    "row": "m178-digitization-permit-satisfied-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate-condition-v1",
+    "row": "m178-digitization-permit-satisfied-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate-action-v0",
+    "row": "m178-digitization-permit-satisfied-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate-action-v1",
+    "row": "m178-digitization-permit-satisfied-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated-condition-v0",
+    "row": "m178-digitization-permit-uncertain-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated-condition-v1",
+    "row": "m178-digitization-permit-uncertain-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated-action-v0",
+    "row": "m178-digitization-permit-uncertain-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated-action-v1",
+    "row": "m178-digitization-permit-uncertain-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate-condition-v0",
+    "row": "m178-digitization-permit-uncertain-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate-condition-v1",
+    "row": "m178-digitization-permit-uncertain-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate-action-v0",
+    "row": "m178-digitization-permit-uncertain-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate-action-v1",
+    "row": "m178-digitization-permit-uncertain-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated-condition-v0",
+    "row": "m178-repository-deposit-consent-missing-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated-condition-v1",
+    "row": "m178-repository-deposit-consent-missing-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated-action-v0",
+    "row": "m178-repository-deposit-consent-missing-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated-action-v1",
+    "row": "m178-repository-deposit-consent-missing-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate-condition-v0",
+    "row": "m178-repository-deposit-consent-missing-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate-condition-v1",
+    "row": "m178-repository-deposit-consent-missing-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate-action-v0",
+    "row": "m178-repository-deposit-consent-missing-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate-action-v1",
+    "row": "m178-repository-deposit-consent-missing-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated-condition-v0",
+    "row": "m178-repository-deposit-consent-satisfied-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated-condition-v1",
+    "row": "m178-repository-deposit-consent-satisfied-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated-action-v0",
+    "row": "m178-repository-deposit-consent-satisfied-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated-action-v1",
+    "row": "m178-repository-deposit-consent-satisfied-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate-condition-v0",
+    "row": "m178-repository-deposit-consent-satisfied-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate-condition-v1",
+    "row": "m178-repository-deposit-consent-satisfied-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate-action-v0",
+    "row": "m178-repository-deposit-consent-satisfied-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate-action-v1",
+    "row": "m178-repository-deposit-consent-satisfied-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated-condition-v0",
+    "row": "m178-repository-deposit-consent-uncertain-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated-condition-v1",
+    "row": "m178-repository-deposit-consent-uncertain-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated-action-v0",
+    "row": "m178-repository-deposit-consent-uncertain-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated-action-v1",
+    "row": "m178-repository-deposit-consent-uncertain-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate-condition-v0",
+    "row": "m178-repository-deposit-consent-uncertain-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate-condition-v1",
+    "row": "m178-repository-deposit-consent-uncertain-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate-action-v0",
+    "row": "m178-repository-deposit-consent-uncertain-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate-action-v1",
+    "row": "m178-repository-deposit-consent-uncertain-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ]
+  }
+]

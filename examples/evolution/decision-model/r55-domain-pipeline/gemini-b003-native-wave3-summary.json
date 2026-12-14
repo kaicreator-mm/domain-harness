@@ -1,0 +1,67 @@
+{
+  "schema": "dh-r55-gemini-native-summary/v1",
+  "status": "ACTUAL_NATIVE_REPLAY_NOT_SEALED",
+  "batch": "b003",
+  "rootSHA256": "74641d99323e0a6b8e53e5e5b715eb2e8e0da17762a2e465f20edc62e324c26c",
+  "results": [
+    {
+      "domain": "transport-logistics",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500
+    },
+    {
+      "domain": "energy-monitoring",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500
+    },
+    {
+      "domain": "education-learning",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500
+    },
+    {
+      "domain": "customer-support",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500
+    },
+    {
+      "domain": "document-compliance",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500
+    }
+  ],
+  "admitted": 0,
+  "dispatch": false,
+  "modelCalls": 0,
+  "heldout": "NOT_READ"
+}

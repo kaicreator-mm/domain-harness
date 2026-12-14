@@ -1,0 +1,179 @@
+{
+  "schema": "dh-m176-fit/v1",
+  "baseTrain": {
+    "tokens": 192,
+    "nativeCE": 0.35227445761362713,
+    "replayCE": 0.3522386873761813,
+    "rows": [
+      {
+        "id": "m176-accessibility-format-attestation-missing-delegated",
+        "max": 0.01503300666809082,
+        "rms": 0.001088285120204091,
+        "ceAbs": 1.5803745814732144e-05,
+        "routeExact": true
+      },
+      {
+        "id": "m176-accessibility-format-attestation-missing-escalate",
+        "max": 0.007769346237182617,
+        "rms": 0.00043273880146443844,
+        "ceAbs": 9.5367431640625e-08,
+        "routeExact": true
+      },
+      {
+        "id": "m176-accessibility-format-attestation-satisfied-delegated",
+        "max": 0.016607284545898438,
+        "rms": 0.0007833486888557673,
+        "ceAbs": 1.1219697840073529e-07,
+        "routeExact": true
+      },
+      {
+        "id": "m176-accessibility-format-attestation-satisfied-escalate",
+        "max": 0.013781189918518066,
+        "rms": 0.000798314344137907,
+        "ceAbs": 1.0939205394071691e-05,
+        "routeExact": true
+      },
+      {
+        "id": "m176-accessibility-format-attestation-uncertain-delegated",
+        "max": 0.020138025283813477,
+        "rms": 0.0009466984192840755,
+        "ceAbs": 1.9634471220128676e-07,
+        "routeExact": true
+      },
+      {
+        "id": "m176-accessibility-format-attestation-uncertain-escalate",
+        "max": 0.007008790969848633,
+        "rms": 0.000375819974578917,
+        "ceAbs": 7.450580596923828e-07,
+        "routeExact": true
+      },
+      {
+        "id": "m176-archival-reproduction-consent-missing-delegated",
+        "max": 0.032328248023986816,
+        "rms": 0.001842453726567328,
+        "ceAbs": 8.514949253627233e-07,
+        "routeExact": true
+      },
+      {
+        "id": "m176-archival-reproduction-consent-missing-escalate",
+        "max": 0.01087808609008789,
+        "rms": 0.0005932284402661026,
+        "ceAbs": 3.8623809814453125e-05,
+        "routeExact": true
+      },
+      {
+        "id": "m176-archival-reproduction-consent-satisfied-delegated",
+        "max": 0.017940521240234375,
+        "rms": 0.001321015995927155,
+        "ceAbs": 0.000295106102438534,
+        "routeExact": true
+      },
+      {
+        "id": "m176-archival-reproduction-consent-satisfied-escalate",
+        "max": 0.0049440860748291016,
+        "rms": 0.00023086881265044212,
+        "ceAbs": 2.2439395680147059e-07,
+        "routeExact": true
+      },
+      {
+        "id": "m176-archival-reproduction-consent-uncertain-delegated",
+        "max": 0.011399269104003906,
+        "rms": 0.000823681999463588,
+        "ceAbs": 0.00011901294483857997,
+        "routeExact": true
+      },
+      {
+        "id": "m176-archival-reproduction-consent-uncertain-escalate",
+        "max": 0.007174015045166016,
+        "rms": 0.00046603340888395905,
+        "ceAbs": 5.960464477539063e-08,
+        "routeExact": true
+      }
+    ]
+  },
+  "baseCal": {
+    "tokens": 96,
+    "nativeCE": 0.40447503825028736,
+    "replayCE": 0.4044584234555562,
+    "rows": [
+      {
+        "id": "m176-binding-durability-assessment-missing-delegated",
+        "max": 0.00445401668548584,
+        "rms": 0.0001771290844772011,
+        "ceAbs": 1.362391880580357e-07,
+        "routeExact": true
+      },
+      {
+        "id": "m176-binding-durability-assessment-missing-escalate",
+        "max": 0.045972347259521484,
+        "rms": 0.002122357254847884,
+        "ceAbs": 0.00011199315388997396,
+        "routeExact": true
+      },
+      {
+        "id": "m176-binding-durability-assessment-satisfied-delegated",
+        "max": 0.0038433074951171875,
+        "rms": 0.00020467773720156401,
+        "ceAbs": 3.842746510225184e-06,
+        "routeExact": true
+      },
+      {
+        "id": "m176-binding-durability-assessment-satisfied-escalate",
+        "max": 0.004158496856689453,
+        "rms": 0.000175110311829485,
+        "ceAbs": 5.6098489200367646e-08,
+        "routeExact": true
+      },
+      {
+        "id": "m176-binding-durability-assessment-uncertain-delegated",
+        "max": 0.018436551094055176,
+        "rms": 0.000778423564042896,
+        "ceAbs": 1.9634471220128676e-07,
+        "routeExact": true
+      },
+      {
+        "id": "m176-binding-durability-assessment-uncertain-escalate",
+        "max": 0.013870477676391602,
+        "rms": 0.0005768586997874081,
+        "ceAbs": 1.2516975402832031e-06,
+        "routeExact": true
+      }
+    ]
+  },
+  "internalAdmission": true,
+  "routes": {
+    "head": {
+      "updates": 1,
+      "gradNorm": 0.5109396576881409,
+      "nonzeroGradient": 522240,
+      "updateNorm": 0.20000000298023224,
+      "train": {
+        "tokens": 192,
+        "nativeCE": 0.35227445761362713,
+        "replayCE": 0.25608327488104504
+      },
+      "cal": {
+        "tokens": 96,
+        "nativeCE": 0.40447503825028736,
+        "replayCE": 0.2967815026640892
+      }
+    },
+    "internal": {
+      "updates": 1,
+      "gradNorm": 0.11082260310649872,
+      "nonzeroGradient": 8192,
+      "updateNorm": 0.20000001788139343,
+      "train": {
+        "tokens": 192,
+        "nativeCE": 0.35227445761362713,
+        "replayCE": 0.3304174331327279
+      },
+      "cal": {
+        "tokens": 96,
+        "nativeCE": 0.40447503825028736,
+        "replayCE": 0.3844041774670283
+      }
+    }
+  },
+  "peakRSSMiB": 3803.33984375
+}

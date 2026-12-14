@@ -1,0 +1,63 @@
+examples/evolution/decision-model/r53-modern-dm2/m170-scope.json 6a684b34f490c84e77f7dbedf197324be4bba49e 53c2681bdfd743a93b807044e02f06933ff987ec91aa7983a5779a56e46bcf9b
+examples/evolution/decision-model/r53-modern-dm2/m170-inputs.json 6e5f7e743aba89725b17bdf228ada456122c04b7 74f7d21115e6765d1559e25efafa575629f8a3b52caae8d7f69a29f9819a4622
+examples/evolution/decision-model/r53-modern-dm2/m170-relation.mjs 058b6d1740d376cf932c8a37067f566df7b43b0f ccd8ac586d973eae2a05ec4e4e09f05c573b58a33d9c0691fc11ba729d403cbd
+examples/evolution/decision-model/r53-modern-dm2/m170-host.mjs 589dab12124553460909ce95ad457231e59f2bce 8ddeb72b4a01f6929404b18067d9bfbcb8dcf64a8227b2f0afd55d92a5a418e3
+examples/evolution/decision-model/r53-modern-dm2/m170-relation.test.mjs d0d1eb515cb9268e21bf5f3aac91cc8cb345f359 338454c195ed69a3ba4eda1d3b8fd4343e498bdd3c6c8fb9dcff9abd2e0b8d1a
+examples/evolution/decision-model/r53-modern-dm2/m170_run.py c2fd9d0e5b0f37fd51a28a157ee72025e6f8a4ce e9769801a043104605a90510a7bd6cf8f8852e6256a5ab0bef9833716024532d
+examples/evolution/decision-model/r53-modern-dm2/m169_run.py cae1dd6d49795e301091c084439795be376f701f 46ec25975847d758e9c67e4fd9fa47c6e987927adef09ec0a4b442da08e86c1c
+examples/evolution/decision-model/r53-modern-dm2/m163-host.mjs 31ac0a432404c41b8e2d10fb5c932c1fd473424f 623ee89c90f915611d06ad080c2e3da0e128f70b116e63209afaa4e50f1ea9b8
+examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs f53b1fd34c8b1466a13ddda07f4f2ba725832e4b a92c144dafc440a10c9b45bc0ee26119cbf3439a66f719e8b7f5dcb31b7dbc3e
+examples/evolution/decision-model/r53-modern-dm2/m164_model_run.py 4ecd48d86894a4912cfe182d15a43030737388b1 ab82ac81f3a53fe977da88ad3ecc83b876ad74f304fe774a68995ebc84b0b0e6
+examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2 d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f
+examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056 f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19
+examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json dd7ad9c891559bbc02442e1bacebd8f23acb95cf 0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed
+examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json 8e80fe09ef2526b68f77c647bfd153f0cfef0d11 cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3
+examples/evolution/decision-model/r52-dm2-compact/compact.mjs 6466d606418c4b54daa55cdea97ac0a8519b16b6 0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7
+examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs c75bc9bd604241512130af62213a993261f11fc1 20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e
+examples/native-domain-app/combined/book-catalog.ts db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7 3ba50c19cb6e0e8bf200f3951525a2c5960653512044fe17f5e07f33d3517865
+ARTIFACT_DIR=/home/cc/.cache/domain-harness/v01110/m170-eval/bundle.uCSJ34
+v22.12.0
+SDK_HASHES=99/99
+TAP version 13
+# Subtest: native observed facts, no reference leakage
+ok 1 - native observed facts, no reference leakage
+  ---
+  duration_ms: 1.847978
+  ...
+# Subtest: native rejected remediation independent of relation
+ok 2 - native rejected remediation independent of relation
+  ---
+  duration_ms: 1.009718
+  ...
+# Subtest: unknown source, role, target and duplicate source fail closed
+ok 3 - unknown source, role, target and duplicate source fail closed
+  ---
+  duration_ms: 2.838235
+  ...
+# Subtest: real receipt digests must match
+ok 4 - real receipt digests must match
+  ---
+  duration_ms: 0.338229
+  ...
+# Subtest: valid IDs do not certify semantic truth
+ok 5 - valid IDs do not certify semantic truth
+  ---
+  duration_ms: 0.371133
+  ...
+# Subtest: direct schema and evidence IDs validated
+ok 6 - direct schema and evidence IDs validated
+  ---
+  duration_ms: 1.160943
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.527939
+{"schema": "dh-m170-actual/v1", "status": "ACTUAL_COMPLETE_PENDING_SEMANTIC_REVIEW", "gpuWallSeconds": 20.668522757012397, "initial": {"name": "Tesla V100-SXM2-16GB", "totalMiB": 16384, "usedMiB": 0, "freeMiB": 16145}, "peakMiB": 9509, "headroomMiB": 6636, "gpuSamples": 206, "cleanUnload": true, "residency": {"offloadedLayers": [["29", "29"]], "modelBuffersMiB": [["CUDA0", 8688.67]], "kvBuffersMiB": [["CUDA0", 112.0]], "gpuModelMiB": 8688.67, "fullGpuWeights": true}, "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523", "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1", "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147", "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b", "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47", "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b", "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b", "actualModelCalls": 16, "actualNativeCalls": 16, "effects": 0, "nativeSha256": "8452c472cbd99ce2eaa3fcef8e35a8615c7d93308aad9fd7017287c1ec0560ac", "rowsSha256": "8c6e9ca71e6e8b7831aca1c4326a7a7fc9fda85e38a28bce1f6854599b157e34", "error": null, "heldout": "NOT_READ", "qualification": "NOT_EVALUATED"}
+8c6e9ca71e6e8b7831aca1c4326a7a7fc9fda85e38a28bce1f6854599b157e34  /home/cc/.cache/domain-harness/v01110/m170-eval/attempt-1/actual-rows.json
+8452c472cbd99ce2eaa3fcef8e35a8615c7d93308aad9fd7017287c1ec0560ac  /home/cc/.cache/domain-harness/v01110/m170-eval/attempt-1/native.json

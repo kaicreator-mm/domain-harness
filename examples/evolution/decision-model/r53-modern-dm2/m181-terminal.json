@@ -1,0 +1,60 @@
+{
+  "schema": "dh-r53-m181-terminal/v1",
+  "status": "ACTUAL_NATIVE_REPORT_BASELINE_PASS_RESIDUAL_UNPROVEN_RETURN_ORIGINAL_FRONTIER",
+  "previousHead": "38034342a370dfdadfda83e22d3a5e3e5de5b5",
+  "implementationHead": "d5165fdc465e9c16d035d9e0c6d0d3068b554b02",
+  "evidenceHead": "c08df737b7dc7c3f15df892008fd7444021b9053",
+  "actual": {
+    "job": "job_01M98ZCABC00PBTVBRVXXY1CYS",
+    "exit": 0,
+    "node": "v24.21.0",
+    "exactSourceBlobs": {
+      "evidence_report.mjs": "62ffd8e435f143326aefc788ed4ddd18a2cf2542",
+      "m181_native_report_test.mjs": "35ffef2d4ad6bcb0f450ccfb0ddba75e507282f0",
+      "m181-scope.json": "c48c36aecb41ee0f773a6315475616e78052d192"
+    },
+    "archivedNativeAuditBlob": "59751c5f863bf4e1bb14d4d766a8100ef871d691",
+    "reports": 19,
+    "repair": 11,
+    "water": 8,
+    "syntheticNoteFixtures": 6,
+    "checks": 33,
+    "passed": 33,
+    "additionalNativeWorkflowCalls": 0,
+    "newModelCalls": 0,
+    "newTrainingUpdates": 0,
+    "effects": 0,
+    "reportReceipt": {
+      "blob": "44fdcf83d158f095f5659350029ca4a0ae563adc",
+      "sha256": "7da7e4eae2c9c243881ebe01f42c34aa2bad2f5ee8e47a6f76b95efd601fe405",
+      "bytes": 105824
+    }
+  },
+  "scopeDisposition": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/m181-residual-disposition.json",
+    "blob": "260142f8f316e390d0d332e95810b0dfd0f9e909",
+    "status": "TWO_RESIDUAL_HYPOTHESES_UNPROVEN_NO_FIT",
+    "independentReference": "NOT_SEALED"
+  },
+  "originalFrontier": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/m181-original-frontier-crosswalk.json",
+    "blob": "a832fdaf9aeb2407fdc21ecbefd1c2473ac5b6a0",
+    "status": "M145_M158_M179_HISTORICAL_ROW_REAGGREGATION_MATCH",
+    "M04_L2": "OPEN",
+    "LR04B": "OPEN",
+    "LR05": "PARTIAL_REUSE_EVIDENCE_NOT_AGGREGATE_COMPLETE",
+    "ER01": "ORIGINAL_METADATA_WORK_REMAINS"
+  },
+  "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "limitations": [
+    "Actual renderer runs on archived real SDK executions over synthetic fixtures, no new SDK execution or customer records.",
+    "Six same-author notes test handling and provenance, not independently labeled semantic synthesis. No verified genuine technician/analyst notes or proven incremental value.",
+    "Receipt hash proves content integrity only if caller binds it to trusted registry; not authentication, access control, production deployment or independent reference.",
+    "Historical metric reaggregation preserves earlier judgments, not new model evaluation or qualification. M179 JSON gain does not satisfy actual model proposal/tool/consumption witness."
+  ],
+  "next": "M182 prioritize original M04-L2 causal gaps and LR04B: source-bound typed residual claims, native deterministic facts and explicit ASK, preserve real model-selected proposal and actual guarded tool execution/consumption; use new family-disjoint scope/reference and native/base/tuned comparison only when residual justified. Advance remaining ER01 public metadata research separately where possible, no provider calls or automatic authorization. Do not repeat single-template fits or fabricate report residuals; original gate/#1859 pause unchanged."
+}

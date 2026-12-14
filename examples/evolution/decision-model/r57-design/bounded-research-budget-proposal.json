@@ -1,0 +1,41 @@
+{
+  "schema": "dh-r57-bounded-research-budget-proposal/v1",
+  "status": "CANDIDATE_NOT_ACTIVE",
+  "baseHead": "b34647587a2b416ffcf471da8475fd689a14aea6",
+  "canonicalDagBlob": "c7d6c80e62df2df76bfdb5fcfabc58b6c37515de",
+  "scope": "Future separately eligible personal synthetic research only",
+  "proposedChange": {
+    "historicalAccounting": "Preserve all existing reservations, charges, caps, unknowns and refusals. Never reset or replace an old ledger.",
+    "futureAccounting": "For genuinely new independently permitted operations not dependent on unresolved cumulative caps, use explicit finite batch allocation and actual per-batch records. Retain applicable existing caps. No new allocation to continue exhausted or denied operations.",
+    "authorization": "Explicit Owner acceptance of affected budget-policy change and separately valid exact operation admission required. Proposal is not authorization.",
+    "minimumRecords": [
+      "exact operation scope and identity",
+      "applicable inherited restrictions",
+      "explicit numerical allocation",
+      "source/model/data split pins",
+      "actual resource usage and peak",
+      "terminal result and release"
+    ],
+    "resourceLimits": "Use numerical caps already declared for the exact independently eligible scope or smaller explicitly approved caps. Record fit steps, model calls/input tokens, cases, time and peak resources. No automatic retries, top-ups or scope expansion.",
+    "schedule": "Existing controller only; one GPU focus; finite queue of independently admitted operations; CPU parallel; release immediately upon terminal; no idle reservation.",
+    "review": "One affected policy decision with coordinated exact activation; no repeated independent review of ordinary permitted research batches."
+  },
+  "exclusions": {
+    "M04-L2RefusedImplementation": "HOLD_UNCHANGED_NO_RETRY_OR_CIRCUMVENTION",
+    "ADAPT10": "HOLD_NO_RETRY_OR_CIRCUMVENTION",
+    "E67": "BLOCKED_NOT_RUN",
+    "DM3Issue1859": "UNCHANGED",
+    "unknownApplicableCumulativeCaps": "HOLD",
+    "production": "UNCHANGED_NO_QUALIFICATION_NO_ADOPTION_NO_RELEASE"
+  },
+  "activationRequirements": [
+    "Explicit Owner acceptance",
+    "Exact applicable historical constraints and independently eligible scope",
+    "Coordinated existing controller validation and canonical identity",
+    "No alteration of platform refusal, safety, split, quality gates or dependencies"
+  ],
+  "dispatch": false,
+  "qualification": false,
+  "activeDagMutation": false,
+  "newFitUpdates": 0
+}

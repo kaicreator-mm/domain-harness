@@ -1,0 +1,37 @@
+{
+  "schema": "dm1-feedback-collector-technical-receipt/v1",
+  "status": "ACTUAL_TECHNICAL_PASS_NOT_FORMAL_SOURCE_ADMISSION",
+  "sourceHead": "928532d219438ac0e39d1a6014d630225dec2b00",
+  "sourceTree": "bdfed1a13d99d39e391e1b88ae4c41036f996d1c",
+  "jobId": "job_01M954P90000PBZZAGAZJV7S8X",
+  "exitCode": 0,
+  "priorCandidateSHA256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+  "results": {
+    "status": "ACTUAL_TECHNICAL_COLLECTOR_PASS",
+    "nativeCalls": 60,
+    "events": 60,
+    "observed": 27,
+    "excluded": 33,
+    "observedFamilies": 6,
+    "labels": [
+      18,
+      9
+    ],
+    "rejects": 5,
+    "formalSource": "NOT_ADMITTED",
+    "training": "NOT_RUN"
+  },
+  "sdk": {
+    "version": "0.11.9",
+    "node": "22.12.0",
+    "entrySha256": "2cef5467f734349a7f7d7a8f3cf12793fd25458efa8705bdedbb43c4a091299e",
+    "packageSha256": "a1d4ac4be49d12d165e14d51f2bb1177aafe73e526365990aefe78ab2d9d286f",
+    "provenance": "existing cache"
+  },
+  "limits": [
+    "implementer-authored technical labels, not authorized independent source",
+    "27 observed labels from 6 families not evidence of formal sufficiency or population prevalence",
+    "D1-07 dependency and independent source/retention gate remain open",
+    "no update, no independent research or product qualification"
+  ]
+}

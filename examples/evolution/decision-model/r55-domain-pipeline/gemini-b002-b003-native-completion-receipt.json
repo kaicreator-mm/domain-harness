@@ -1,0 +1,75 @@
+{
+  "schema": "dh-r55-early-batches-native-completion/v1",
+  "status": "ACTUAL_B002_B003_NATIVE_REPLAY_COMPLETE_NOT_SEALED",
+  "executionHead": "7bfbd6ec07fbfcfdedab93a7ce39d24fbb9f7218",
+  "executionJob": "job_01M9CAPAGH00QEAVY9Y5EACKKQ",
+  "executionExitCode": 0,
+  "additionalCompleted": [
+    {
+      "batch": "b002",
+      "domain": "workshop-planning",
+      "cases": 500,
+      "matched": 500,
+      "solverCalls": 348,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-native-workshop-planning.json",
+      "receiptSHA256": "91cdd252c8ba50f6cb6967193cc038b33fa40716e962b204d68b01c7c4e02324"
+    },
+    {
+      "batch": "b003",
+      "domain": "air-quality",
+      "cases": 500,
+      "matched": 500,
+      "solverCalls": 0,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-air-quality.json",
+      "receiptSHA256": "a56dd41a179fd7504b4c098c7b33a9ece260ab7aaea792bffde803a003a187a5"
+    },
+    {
+      "batch": "b003",
+      "domain": "water-hardness",
+      "cases": 500,
+      "matched": 500,
+      "solverCalls": 0,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-water-hardness.json",
+      "receiptSHA256": "ad3aac5ba67465aa5def40f288428e9cb3f09ff20940c3f0c64bb57d98123141"
+    },
+    {
+      "batch": "b003",
+      "domain": "commercial-order",
+      "cases": 500,
+      "matched": 500,
+      "solverCalls": 0,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-commercial-order.json",
+      "receiptSHA256": "81f9d9f7f858ab9259e9c402722571d0a204c959d13fa660e49a54a0b78f66fc"
+    },
+    {
+      "batch": "b003",
+      "domain": "inventory-fulfillment",
+      "cases": 500,
+      "matched": 500,
+      "solverCalls": 0,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-inventory-fulfillment.json",
+      "receiptSHA256": "62bbff80c73342d1754b82a50f15bf26f073525bc844791a18aaa89e669a62f6"
+    },
+    {
+      "batch": "b003",
+      "domain": "workshop-planning",
+      "cases": 500,
+      "matched": 500,
+      "solverCalls": 352,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-workshop-planning.json",
+      "receiptSHA256": "1c91a0267a99d9ae864027978e38f08047ae77ce5719760f18731a0af3c1dca8"
+    }
+  ],
+  "additionalActualCases": 3000,
+  "additionalMatchedCases": 3000,
+  "additionalSolverCalls": 700,
+  "cumulativeB002B003NativeCases": 12000,
+  "cumulativeB002B003Matched": 12000,
+  "cumulativeB002ThroughB006NativeCases": 26400,
+  "cumulativeB002ThroughB006Matched": 26400,
+  "admitted": 0,
+  "semanticCertified": false,
+  "modelCalls": 0,
+  "fitUpdates": 0,
+  "heldout": "NOT_READ"
+}

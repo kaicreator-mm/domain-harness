@@ -1,0 +1,32 @@
+s01|single|tenant_scope|Which branch is accountable for this intake?|这份受理由哪个分店负责？
+s02|single|service_identity|What kind of work does the customer name?|客户说的是哪类作业？
+s03|single|quote_amount|What total was written on the estimate?|估价单上写的总额是多少？
+s04|single|inspection_status|Has the inspection record arrived yet?|检查记录已经到齐了吗？
+s05|single|rule_source|Identify the policy document and its edition.|指出政策文档及其版次。
+s06|single|rule_validity|Does the rule cover the date of this case?|规则是否覆盖这次案例的日期？
+n01|negation|tenant_scope|I do not need the amount; identify the responsible branch.|不用告诉我金额，指出负责的分店。
+n02|negation|service_identity|Leave the branch name aside. Which job is being requested?|先不谈分店名称，要求的是哪项作业？
+n03|negation|quote_amount|Do not report the inspection stage; I want the stated estimate.|不要报告检查阶段，我要的是所报估价。
+n04|negation|inspection_status|The price can wait; has the inspection been completed?|价格先不谈，检查完成了吗？
+n05|negation|rule_source|Don't give the dates of applicability; name the source and edition.|不要提供适用日期，指出依据来源及版次。
+n06|negation|rule_validity|The document version is not requested; when is the rule applicable?|不询问文档版本，规则何时适用？
+m01|multi|tenant_scope,service_identity|Tell me the responsible location and the work category.|告诉我负责地点及工作类别。
+m02|multi|quote_amount,inspection_status|For review, I need the stated total and whether inspection is done.|复核时我需要报价总额及检查是否完成。
+m03|multi|rule_source,rule_validity|Which edition of which rule applies, and on what dates?|哪份规则的哪个版次适用，以及在哪些日期适用？
+m04|multi|tenant_scope,quote_amount|Give the branch accountable and the total on its estimate.|提供负责分店和估价单上的总额。
+m05|multi|service_identity,inspection_status|Identify the requested work and whether its inspection is outstanding.|指出所请求作业及其检查是否尚未完成。
+m06|multi|quote_amount,rule_source|I need the price figure and the cited policy identifier with revision.|我要价格数字及所引用政策的编号和修订版。
+m07|multi|tenant_scope,rule_validity|Which location owns this intake and when is the rule effective?|哪个地点负责本次受理，规则何时有效？
+m08|multi|inspection_status,rule_source|Check whether the inspection record exists and identify the policy version.|核对检查记录是否齐备并指出政策版本。
+m09|multi|tenant_scope,service_identity,quote_amount|For the summary, list location, requested job, and estimate total.|摘要列出地点、请求作业及估价总额。
+m10|multi|quote_amount,inspection_status,rule_validity|Supply the quoted total, inspection completion status and applicable date range.|提供报价总额、检查完成状态及适用日期范围。
+m11|multi|service_identity,rule_source,rule_validity|I need the type of work, the rule's provenance and its effective period.|我要工作类型、规则出处及有效期间。
+m12|multi|tenant_scope,inspection_status,rule_source|Identify the branch, whether inspection is ready and the source revision.|指出分店、检查是否就绪及来源修订版本。
+m13|multi|quote_amount,inspection_status|Omit the shop; include both the price and inspection completion.|省略维修点，包含价格及检查完成情况两项。
+m14|multi|service_identity,rule_validity|Without the document identifier, report work category and effective dates.|不要文档编号，报告工作类别及有效日期。
+m15|multi|tenant_scope,service_identity,quote_amount,inspection_status|Fill four entries: responsible branch, service category, estimate and inspection stage.|填写四项：负责分店、服务类别、估价、检查阶段。
+m16|multi|tenant_scope,service_identity,rule_source,rule_validity|Specify location, requested work, governing document edition and its period of validity.|明确地点、请求作业、适用文档版次及有效期间。
+a01|ask|ASK|Please tell me what belongs in the unnamed box on the form.|请告诉我表单未命名栏中该填什么。
+a02|ask|ASK|Could you confirm that thing from our earlier discussion? I have not named it.|能确认我们之前讨论的那个事项吗？我没有指出是什么。
+a03|ask|ASK|I need the entry for the file, but the entry has not been identified.|我要档案中的那个条目，但没有指明条目。
+a04|ask|ASK|Report the relevant detail; there is no indication which detail is wanted.|报告相关细节，但没有说明需要哪项细节。

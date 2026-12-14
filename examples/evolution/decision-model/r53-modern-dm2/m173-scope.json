@@ -1,0 +1,27 @@
+{
+  "schema": "dh-r53-m173/v1",
+  "status": "FROZEN_SCOPED_RESEARCH_NOT_QUALIFICATION",
+  "parent": "8ea8194fda5888e917c0e5fbc12a95a3ffa57f09",
+  "method": "16 fixed rank-one directions in block 27 attention output; six deterministic simultaneous perturbation training steps, full Q4 model assistant-only CE, accept training improvement only; no gradient/backprop claim. Split by six new named synthetic families, authority varies independently within each state. No dev targets in fit or model evaluation. Reuse pinned runtime, base and prior M171 head for matched comparison; no effects, no heldout. No new download.",
+  "counts": {
+    "train": 18,
+    "cal": 6,
+    "dev": 12,
+    "nativeCalls": 12,
+    "steps": 6,
+    "coordinates": 16,
+    "fitPanels": 21,
+    "reloadPanels": 8
+  },
+  "limits": {
+    "maxFitAttempts": 1,
+    "maxGPUSeconds": 240,
+    "maxAbsCoefficient": 3,
+    "zeroLogitError": 0.02,
+    "zeroCEError": 0.005,
+    "mergedLogitError": 0.1,
+    "mergedCEError": 0.02,
+    "minLogitDelta": 0.0001
+  },
+  "business": "Strict paired condition/action/joint; per-delegation subgroup and paired action switches; four inherited narrow retention controls. No qualification even if positive. Negative results retained."
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "dh-m153-minicpm5-acquisition-checkpoint/v1",
+  "status": "MC01_PARTIAL_ACQUISITION_HEADER_VERIFIED",
+  "admissionHead": "7361ba34c598f12c46f7a7b8255c59cc2b7b249f",
+  "job": "job_01M98B128Y0013JZ56R64JDWMQ",
+  "exitCode": 0,
+  "artifactDir": "/home/cc/.cache/domain-harness/v01110/m153-minicpm5-q4",
+  "subject": {
+    "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "rev": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+    "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+    "bytes": 9115883936,
+    "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "gib": 8.489828497171402
+  },
+  "metadataVerified": true,
+  "range": {
+    "http": 206,
+    "contentRange": "bytes 0-67108863/9115883936",
+    "receivedBytes": 67108864,
+    "persistedBytes": 67108864,
+    "partialSha256": "79350e78fa4e5fba86ed0bdc99b56e5146123250c8e2098799cf99d4e2f03105"
+  },
+  "receiptSha256": "0f3a991227b382a491b6da796fd8f9ecd8d3bc3567b5ed36015df393f0d08ec4",
+  "header": {
+    "job": "job_01M98B2YF800W8W7HV8B11YPXZ",
+    "exitCode": 0,
+    "receiptSha256": "16429cc2249ef0694c987f0e994c34d36cdd20d40a9af15b047bee5484433618",
+    "headerSha256": "2cb51683fa090efa1301affb5cc13ddde01faa27a4e59c162002f5821f72774f",
+    "bytes": 5150240,
+    "architecture": "minicpm5_moe",
+    "tensors": 418,
+    "layers": 28,
+    "embedding": 2048,
+    "attentionHeads": 32,
+    "kvHeads": 2,
+    "keyLength": 128,
+    "valueLength": 128,
+    "experts": 160,
+    "usedExperts": 16,
+    "sharedExperts": 1,
+    "leadingDenseBlocks": 1,
+    "expertFFN": 512,
+    "contextDeclared": 524288,
+    "tensorRegionBytesByType": {
+      "0": 35873664,
+      "12": 7035420672,
+      "14": 2039439360
+    }
+  },
+  "budget": {
+    "downloadAttemptsConsumed": 1,
+    "downloadAttemptsRemaining": 2,
+    "downloadBytesConsumed": 67108864,
+    "downloadWallSecondsConsumed": 28.062450311001157,
+    "downloadWallSecondsRemaining": 7171.937549688999,
+    "runtimeBuildAttempts": 0,
+    "gpuAttempts": 0
+  },
+  "next": "Continue exact pinned file from offset 67108864 under remaining cumulative budget; validate HTTP range and partial SHA, full size/SHA before any GPU work. Isolated runtime at exact upstream support commit with SM70 build; verify real load and representative inference. Do not restart existing download or rerun native panel.",
+  "limits": "Only first 64MiB and actual GGUF header parsed; full model SHA not verified, no runtime compatibility or actual inference/fit/quality claim. Header-declared context is not deployment capacity. GPU observed idle 0MiB, no lease acquired."
+}

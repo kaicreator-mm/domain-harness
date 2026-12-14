@@ -1,0 +1,397 @@
+{
+  "schema": "dh-r52-owner-approved-research-compatibility-closure/v1",
+  "status": "IMPLEMENTER_SCOPED_RESEARCH_DELIVERY_READY_INDEPENDENT_D1_12_PENDING",
+  "sourceHead": "7552240ece197c3b665456a3d51f08cb937472ce",
+  "ownerAuthorization": {
+    "issue": 1847,
+    "proposalComment": 7462915635,
+    "approvalComment": 7463935550,
+    "ownerText": "批准 主 Issue 中的研究限定范围处置方案"
+  },
+  "parts": {
+    "families": {
+      "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+      "checks": 133
+    },
+    "modes": {
+      "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+      "checks": 36
+    },
+    "transfer": {
+      "blob": "c337f8b73d7e08bb7cf966776c37216cb6128df5",
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-transfer-reconciliation.json",
+      "checks": 11
+    }
+  },
+  "checks": [
+    "active topology",
+    "receipt identity families",
+    "receipt identity modes",
+    "receipt identity transfer",
+    "family scope",
+    "mode scope",
+    "transfer scope",
+    "dependency D1-03",
+    "dependency D1-04",
+    "dependency D1-05",
+    "dependency D1-F01",
+    "dependency D1-F02",
+    "dependency D1-F03",
+    "dependency D1-F04",
+    "dependency D1-F05",
+    "dependency D1-F06",
+    "dependency D1-F07",
+    "dependency D1-F08",
+    "dependency D1-07",
+    "dependency D1-08",
+    "dependency D1-09",
+    "dependency D1-10",
+    "dependency D1-11",
+    "scope count",
+    "original gates and non-D1 nodes unchanged",
+    "static topology and ready"
+  ],
+  "nodeReconciliation": [
+    {
+      "id": "D1-03",
+      "previousStatus": "IN_PROGRESS_16_REGISTERED_RECIPES_HISTORICAL_AND_FEEDBACK_REMAIN",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-01",
+        "D1-02"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        },
+        {
+          "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+          "checks": 36
+        },
+        {
+          "blob": "c337f8b73d7e08bb7cf966776c37216cb6128df5",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-transfer-reconciliation.json",
+          "checks": 11
+        }
+      ],
+      "boundary": "16 immutable recipe registrations, 20 DP/TM dispositions; P07 and queue exact scoped compatibility approved now, original timing unchanged."
+    },
+    {
+      "id": "D1-04",
+      "previousStatus": "IN_PROGRESS_REGISTERED_TRAINING_AND_WORKFLOW_ENGINEERING_COMPLETE_FORMAL_DEPENDENCIES_OPEN",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-03",
+        "BR03I"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        },
+        {
+          "blob": "c337f8b73d7e08bb7cf966776c37216cb6128df5",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-transfer-reconciliation.json",
+          "checks": 11
+        },
+        {
+          "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+          "checks": 36
+        }
+      ],
+      "boundary": "32 exact train reproductions, executable registry/workflow/generator, actual feedback update and two-domain implementation; v2 no fit."
+    },
+    {
+      "id": "D1-05",
+      "previousStatus": "IN_PROGRESS_SIX_SCOPES_SEALED_FEEDBACK_REFERENCE_PENDING",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-03",
+        "BR03D"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        },
+        {
+          "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+          "checks": 36
+        },
+        {
+          "blob": "c337f8b73d7e08bb7cf966776c37216cb6128df5",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-transfer-reconciliation.json",
+          "checks": 11
+        }
+      ],
+      "boundary": "Four original sealed scopes, authorized distinct successor, frozen P07/queue scoped references; fresh exact conditional law not original private family distribution."
+    },
+    {
+      "id": "D1-F01",
+      "previousStatus": "IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        }
+      ],
+      "boundary": "4 actual models and 12 research panels; exact registration, asset, consumption, reference and resource match; retain all limits."
+    },
+    {
+      "id": "D1-F02",
+      "previousStatus": "IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        }
+      ],
+      "boundary": "4 actual models and 12 research panels; exact registration, asset, consumption, reference and resource match; retain all limits."
+    },
+    {
+      "id": "D1-F03",
+      "previousStatus": "IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        }
+      ],
+      "boundary": "4 actual models and 12 research panels; exact registration, asset, consumption, reference and resource match; retain all limits."
+    },
+    {
+      "id": "D1-F04",
+      "previousStatus": "IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        }
+      ],
+      "boundary": "4 actual models and 12 research panels; exact registration, asset, consumption, reference and resource match; retain all limits."
+    },
+    {
+      "id": "D1-F05",
+      "previousStatus": "IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        }
+      ],
+      "boundary": "6 actual models and 18 research panels; exact registration, asset, consumption, reference and resource match; retain all limits."
+    },
+    {
+      "id": "D1-F06",
+      "previousStatus": "IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        }
+      ],
+      "boundary": "4 actual models and 12 research panels; exact registration, asset, consumption, reference and resource match; retain all limits."
+    },
+    {
+      "id": "D1-F07",
+      "previousStatus": "IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        }
+      ],
+      "boundary": "4 actual models and 12 research panels; exact registration, asset, consumption, reference and resource match; retain all limits."
+    },
+    {
+      "id": "D1-F08",
+      "previousStatus": "IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        }
+      ],
+      "boundary": "2 actual models and 6 research panels; exact registration, asset, consumption, reference and resource match; retain all limits."
+    },
+    {
+      "id": "D1-07",
+      "previousStatus": "IN_PROGRESS_SCOPED_CATALOG_RESOURCE_COMPLETE_AGGREGATE_DEPENDENCIES_OPEN",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-F01",
+        "D1-F02",
+        "D1-F03",
+        "D1-F04",
+        "D1-F05",
+        "D1-F06",
+        "D1-F07",
+        "D1-F08"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        },
+        {
+          "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+          "checks": 36
+        }
+      ],
+      "boundary": "Two nested training sizes per recipe, 96 panels, 44 matched resource pairs; no isolated production advantage claimed."
+    },
+    {
+      "id": "D1-08",
+      "previousStatus": "PREPARED_OPTIONAL_DISPOSITIONS_REQUIRED_ANCHOR_OPEN",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-07"
+      ],
+      "evidence": [
+        {
+          "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+          "checks": 36
+        }
+      ],
+      "boundary": "Four optional NOT_VALIDATED; necessary bounded prediction plus native quantity optimizer, 480 checks; not generalized solver."
+    },
+    {
+      "id": "D1-09",
+      "previousStatus": "IN_PROGRESS_ACTUAL_FRESH_EXACT_CONDITIONAL_LAW_NEGATIVE_AGGREGATE_DEPENDENCIES_OPEN",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-07"
+      ],
+      "evidence": [
+        {
+          "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+          "checks": 36
+        }
+      ],
+      "boundary": "47 actual feedback rows and 224 old rows, fixed update, 480+160+320 actual evaluations; negative retention; v2 NOT_ESTIMABLE preserved."
+    },
+    {
+      "id": "D1-10",
+      "previousStatus": "PREPARED_EXECUTABLE_SCOPED_DOMAIN_PLAN_AND_CATALOG_FORMAL_DEPENDENCIES_OPEN",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-07",
+        "D1-08",
+        "D1-09"
+      ],
+      "evidence": [
+        {
+          "blob": "6c8946c37081e76b0f04fe0609bd403c59d3e4a1",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-family-reconciliation.json",
+          "checks": 133
+        },
+        {
+          "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+          "checks": 36
+        },
+        {
+          "blob": "c337f8b73d7e08bb7cf966776c37216cb6128df5",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-transfer-reconciliation.json",
+          "checks": 11
+        }
+      ],
+      "boundary": "Evidence-bound 16 recipes/32 assets, eight profiles/25 options, executable plan/catalog; no new BR05 product receipt."
+    },
+    {
+      "id": "D1-11",
+      "previousStatus": "IN_PROGRESS_ACTUAL_TWO_DOMAIN_COMMON_CORE_EVIDENCE_RECONCILED_FORMAL_SCOPE_DISPOSITION_PENDING",
+      "status": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "depends": [
+        "D1-10"
+      ],
+      "evidence": [
+        {
+          "blob": "c337f8b73d7e08bb7cf966776c37216cb6128df5",
+          "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-transfer-reconciliation.json",
+          "checks": 11
+        }
+      ],
+      "boundary": "Two distinct domains share nine-file historical core; 3 actual fits, 1016 reloads and 80 actual semantic parity calls; no retroactive prefit or new blind test."
+    }
+  ],
+  "completion": {
+    "previous": 22,
+    "new": 16,
+    "overall": 38,
+    "dm1": 32,
+    "total": 68,
+    "dm1Total": 36,
+    "staticEdges": 116,
+    "next": "D1-12"
+  },
+  "limits": [
+    "Owner-authorized compatibility now, no backdating historical formal registration or new independent blind test.",
+    "P07 v2 NOT_ESTIMABLE preserved; no budget/seed/floor change or further fit.",
+    "Original P02/P06 raw verification 0/24 and original frozen research unexecuted; successor distinct actual 11280.",
+    "Original private family sampling distribution not established; no inaccessible holdout access.",
+    "Product Q, actual Workshop witness, Relation qualification, adoption, cross-role and M07 unchanged. D1-12 independent acceptance pending.",
+    "No new training or Workflow. Exact receipts reconciled in three batches; previous gateway attempt failed before any write. Correctly distinguish scenario count and Workflow call count in set ranking."
+  ]
+}

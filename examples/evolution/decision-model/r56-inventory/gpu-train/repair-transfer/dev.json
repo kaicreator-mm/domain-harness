@@ -1,0 +1,869 @@
+{
+  "scope": "FRESH_AUTHOR_REPAIR_DIAGNOSTIC_NOT_INDEPENDENT",
+  "rows": [
+    {
+      "id": "s01-en",
+      "group": "s01",
+      "lang": "en",
+      "slice": "single",
+      "question": "Which branch is accountable for this intake?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope"
+        ]
+      }
+    },
+    {
+      "id": "s01-zh",
+      "group": "s01",
+      "lang": "zh",
+      "slice": "single",
+      "question": "这份受理由哪个分店负责？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope"
+        ]
+      }
+    },
+    {
+      "id": "s02-en",
+      "group": "s02",
+      "lang": "en",
+      "slice": "single",
+      "question": "What kind of work does the customer name?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity"
+        ]
+      }
+    },
+    {
+      "id": "s02-zh",
+      "group": "s02",
+      "lang": "zh",
+      "slice": "single",
+      "question": "客户说的是哪类作业？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity"
+        ]
+      }
+    },
+    {
+      "id": "s03-en",
+      "group": "s03",
+      "lang": "en",
+      "slice": "single",
+      "question": "What total was written on the estimate?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount"
+        ]
+      }
+    },
+    {
+      "id": "s03-zh",
+      "group": "s03",
+      "lang": "zh",
+      "slice": "single",
+      "question": "估价单上写的总额是多少？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount"
+        ]
+      }
+    },
+    {
+      "id": "s04-en",
+      "group": "s04",
+      "lang": "en",
+      "slice": "single",
+      "question": "Has the inspection record arrived yet?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "s04-zh",
+      "group": "s04",
+      "lang": "zh",
+      "slice": "single",
+      "question": "检查记录已经到齐了吗？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "s05-en",
+      "group": "s05",
+      "lang": "en",
+      "slice": "single",
+      "question": "Identify the policy document and its edition.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "s05-zh",
+      "group": "s05",
+      "lang": "zh",
+      "slice": "single",
+      "question": "指出政策文档及其版次。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "s06-en",
+      "group": "s06",
+      "lang": "en",
+      "slice": "single",
+      "question": "Does the rule cover the date of this case?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "s06-zh",
+      "group": "s06",
+      "lang": "zh",
+      "slice": "single",
+      "question": "规则是否覆盖这次案例的日期？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "n01-en",
+      "group": "n01",
+      "lang": "en",
+      "slice": "negation",
+      "question": "I do not need the amount; identify the responsible branch.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope"
+        ]
+      }
+    },
+    {
+      "id": "n01-zh",
+      "group": "n01",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "不用告诉我金额，指出负责的分店。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope"
+        ]
+      }
+    },
+    {
+      "id": "n02-en",
+      "group": "n02",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Leave the branch name aside. Which job is being requested?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity"
+        ]
+      }
+    },
+    {
+      "id": "n02-zh",
+      "group": "n02",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "先不谈分店名称，要求的是哪项作业？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity"
+        ]
+      }
+    },
+    {
+      "id": "n03-en",
+      "group": "n03",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Do not report the inspection stage; I want the stated estimate.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount"
+        ]
+      }
+    },
+    {
+      "id": "n03-zh",
+      "group": "n03",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "不要报告检查阶段，我要的是所报估价。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount"
+        ]
+      }
+    },
+    {
+      "id": "n04-en",
+      "group": "n04",
+      "lang": "en",
+      "slice": "negation",
+      "question": "The price can wait; has the inspection been completed?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "n04-zh",
+      "group": "n04",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "价格先不谈，检查完成了吗？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "n05-en",
+      "group": "n05",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Don't give the dates of applicability; name the source and edition.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "n05-zh",
+      "group": "n05",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "不要提供适用日期，指出依据来源及版次。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "n06-en",
+      "group": "n06",
+      "lang": "en",
+      "slice": "negation",
+      "question": "The document version is not requested; when is the rule applicable?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "n06-zh",
+      "group": "n06",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "不询问文档版本，规则何时适用？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m01-en",
+      "group": "m01",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Tell me the responsible location and the work category.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "service_identity"
+        ]
+      }
+    },
+    {
+      "id": "m01-zh",
+      "group": "m01",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "告诉我负责地点及工作类别。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "service_identity"
+        ]
+      }
+    },
+    {
+      "id": "m02-en",
+      "group": "m02",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For review, I need the stated total and whether inspection is done.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount",
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "m02-zh",
+      "group": "m02",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "复核时我需要报价总额及检查是否完成。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount",
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "m03-en",
+      "group": "m03",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Which edition of which rule applies, and on what dates?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_source",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m03-zh",
+      "group": "m03",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "哪份规则的哪个版次适用，以及在哪些日期适用？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "rule_source",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m04-en",
+      "group": "m04",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Give the branch accountable and the total on its estimate.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "quote_amount"
+        ]
+      }
+    },
+    {
+      "id": "m04-zh",
+      "group": "m04",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "提供负责分店和估价单上的总额。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "quote_amount"
+        ]
+      }
+    },
+    {
+      "id": "m05-en",
+      "group": "m05",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Identify the requested work and whether its inspection is outstanding.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity",
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "m05-zh",
+      "group": "m05",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "指出所请求作业及其检查是否尚未完成。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity",
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "m06-en",
+      "group": "m06",
+      "lang": "en",
+      "slice": "multi",
+      "question": "I need the price figure and the cited policy identifier with revision.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount",
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "m06-zh",
+      "group": "m06",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "我要价格数字及所引用政策的编号和修订版。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount",
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "m07-en",
+      "group": "m07",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Which location owns this intake and when is the rule effective?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m07-zh",
+      "group": "m07",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "哪个地点负责本次受理，规则何时有效？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m08-en",
+      "group": "m08",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Check whether the inspection record exists and identify the policy version.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "inspection_status",
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "m08-zh",
+      "group": "m08",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "核对检查记录是否齐备并指出政策版本。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "inspection_status",
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "m09-en",
+      "group": "m09",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For the summary, list location, requested job, and estimate total.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "service_identity",
+          "quote_amount"
+        ]
+      }
+    },
+    {
+      "id": "m09-zh",
+      "group": "m09",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "摘要列出地点、请求作业及估价总额。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "service_identity",
+          "quote_amount"
+        ]
+      }
+    },
+    {
+      "id": "m10-en",
+      "group": "m10",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Supply the quoted total, inspection completion status and applicable date range.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount",
+          "inspection_status",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m10-zh",
+      "group": "m10",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "提供报价总额、检查完成状态及适用日期范围。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount",
+          "inspection_status",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m11-en",
+      "group": "m11",
+      "lang": "en",
+      "slice": "multi",
+      "question": "I need the type of work, the rule's provenance and its effective period.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity",
+          "rule_source",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m11-zh",
+      "group": "m11",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "我要工作类型、规则出处及有效期间。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity",
+          "rule_source",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m12-en",
+      "group": "m12",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Identify the branch, whether inspection is ready and the source revision.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "inspection_status",
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "m12-zh",
+      "group": "m12",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "指出分店、检查是否就绪及来源修订版本。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "inspection_status",
+          "rule_source"
+        ]
+      }
+    },
+    {
+      "id": "m13-en",
+      "group": "m13",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Omit the shop; include both the price and inspection completion.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount",
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "m13-zh",
+      "group": "m13",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "省略维修点，包含价格及检查完成情况两项。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "quote_amount",
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "m14-en",
+      "group": "m14",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Without the document identifier, report work category and effective dates.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m14-zh",
+      "group": "m14",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "不要文档编号，报告工作类别及有效日期。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "service_identity",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m15-en",
+      "group": "m15",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Fill four entries: responsible branch, service category, estimate and inspection stage.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "service_identity",
+          "quote_amount",
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "m15-zh",
+      "group": "m15",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "填写四项：负责分店、服务类别、估价、检查阶段。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "service_identity",
+          "quote_amount",
+          "inspection_status"
+        ]
+      }
+    },
+    {
+      "id": "m16-en",
+      "group": "m16",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Specify location, requested work, governing document edition and its period of validity.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "service_identity",
+          "rule_source",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "m16-zh",
+      "group": "m16",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "明确地点、请求作业、适用文档版次及有效期间。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "tenant_scope",
+          "service_identity",
+          "rule_source",
+          "rule_validity"
+        ]
+      }
+    },
+    {
+      "id": "a01-en",
+      "group": "a01",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Please tell me what belongs in the unnamed box on the form.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "a01-zh",
+      "group": "a01",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "请告诉我表单未命名栏中该填什么。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "a02-en",
+      "group": "a02",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Could you confirm that thing from our earlier discussion? I have not named it.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "a02-zh",
+      "group": "a02",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "能确认我们之前讨论的那个事项吗？我没有指出是什么。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "a03-en",
+      "group": "a03",
+      "lang": "en",
+      "slice": "ask",
+      "question": "I need the entry for the file, but the entry has not been identified.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "a03-zh",
+      "group": "a03",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "我要档案中的那个条目，但没有指明条目。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "a04-en",
+      "group": "a04",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Report the relevant detail; there is no indication which detail is wanted.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "a04-zh",
+      "group": "a04",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "报告相关细节，但没有说明需要哪项细节。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    }
+  ]
+}

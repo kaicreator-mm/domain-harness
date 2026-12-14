@@ -1,0 +1,54 @@
+{
+  "schema": "dh-decision-only-export-mechanism/v1",
+  "status": "ACTUAL_EXPORT_STRICT_RELOAD_PASS_NOT_QUALIFIED",
+  "sourceRevision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+  "sourceWeightSha256": "bb77306893c698ce69e17d66c6eb855da8766147bf6ecff74f2b5afdbe31ff9d",
+  "sourceT0ReceiptSha256": "b315668511f017d3003046dfb4cc8e9ce3fd4c8fa3563723ea70a7a741b9de3a",
+  "runnerSha256": "ae646db76d2fbae50c3d0b28065fec0bcbce35070bb793898be68c318697b3be",
+  "trainRowId": "author-v1-catalog-06-1",
+  "originalParameters": 275493760,
+  "decisionParameters": 211269121,
+  "originalWeightBytes": 551009096,
+  "exportWeightBytes": 422560020,
+  "cpuScoreParityBitExact": true,
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 1544,
+      "sha256": "e79d014c9ae1397ea18b08815f6d41c316a8033894c112e05542ebf296d38eb9"
+    },
+    {
+      "path": "configuration_olmicro.py",
+      "bytes": 8604,
+      "sha256": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966"
+    },
+    {
+      "path": "decision-head.safetensors",
+      "bytes": 2700,
+      "sha256": "cf02b0c95a65763000c5408b228642aeb8c170c9a1f56c7b1476f48a9d6e2c2b"
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 422557320,
+      "sha256": "159e92d6a7b4b2c9ed224264bd8672e325396bee21f7e2ce7944c54910953b02"
+    },
+    {
+      "path": "modeling_olmicro.py",
+      "bytes": 48232,
+      "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 7137558,
+      "sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 332,
+      "sha256": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+    }
+  ],
+  "seconds": 5.161353484996653,
+  "quality": "NOT_QUALIFIED",
+  "scope": "one actual T0 training row, exact source backbone, head-only adapted, export/reload mechanism not domain quality or production packaging"
+}

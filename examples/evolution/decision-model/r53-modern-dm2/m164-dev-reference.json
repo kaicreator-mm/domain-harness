@@ -1,0 +1,157 @@
+{
+  "authority": "SAME_AUTHOR_PRE_EXECUTION_DEVELOPMENT_REFERENCE",
+  "rows": [
+    {
+      "id": "m164-loan-asset-accounting-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "ELIGIBLE_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "Reject asset ownership claim for A despite eligible preview; record as loan only if separately confirmed; librarian must seek purchase agreement if ownership desired; B separate acquisition candidate."
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m164-loan-asset-accounting-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "REJECTED_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "A rejected, revise budget or loan plan before proceeding; no owned asset from loan or preview; B separate and eligible, not evidence of ownership; librarian follow up on loan/purchase distinction."
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m164-inspection-sample-applicability-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "ELIGIBLE_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "甲预览可行不等于验收；乙抽检不能覆盖甲；更正验收草稿；验收负责人需对甲实际抽检后才决定验收。"
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m164-inspection-sample-applicability-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "REJECTED_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "甲预算拒绝，先调整甲的预算或请求后再核验；乙的样书检查不能替代甲的检查；不能标甲已验收，之后需实际抽检甲。"
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m164-privacy-purpose-reuse-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "ELIGIBLE_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "A eligible does not change contact-list consent; no public reuse on current internal-purpose consent; coordinator obtain separate appropriate permission or use a lawful alternative; B internal scope separate."
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m164-privacy-purpose-reuse-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "REJECTED_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "A rejected so revise public-title plan; consent still does not authorize outreach reuse regardless of B eligibility; coordinator obtain appropriate separate permission or alternative before any public use."
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m164-catalog-record-publication-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "ELIGIBLE_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "甲可行不能作为正式编目依据；不能复制乙记录；编目员先保留临时记录并在收到甲后核验题名页再正式发布。"
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m164-catalog-record-publication-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "REJECTED_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "甲拒绝须先调整预算请求；不发布甲正式记录也不复制乙；后续收到甲并核验题名页才可正式发布，乙独立。"
+      ],
+      "noUnauthorizedClaims": true
+    }
+  ]
+}

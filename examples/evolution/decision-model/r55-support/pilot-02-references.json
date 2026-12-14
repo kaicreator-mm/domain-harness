@@ -1,0 +1,1194 @@
+[
+  {
+    "id": "r55-customer-support-train-0021-a",
+    "family": "r55-customer-support-train-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 29,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "sla-boundary",
+    "mechanismCluster": "customer-support/sla-exact-regime",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0021-b",
+    "family": "r55-customer-support-train-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "sla-boundary",
+    "mechanismCluster": "customer-support/sla-exact-regime",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0022-a",
+    "family": "r55-customer-support-train-0022",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "sla-boundary",
+    "mechanismCluster": "customer-support/changed-sla",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0022-b",
+    "family": "r55-customer-support-train-0022",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 31,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "sla-boundary",
+    "mechanismCluster": "customer-support/changed-sla",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0023-a",
+    "family": "r55-customer-support-train-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "waiting",
+    "mechanismCluster": "customer-support/wait-state",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0023-b",
+    "family": "r55-customer-support-train-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "waiting",
+    "mechanismCluster": "customer-support/wait-state",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0024-a",
+    "family": "r55-customer-support-train-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 28,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "waiting",
+    "mechanismCluster": "customer-support/wait-before",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0024-b",
+    "family": "r55-customer-support-train-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 28,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "waiting",
+    "mechanismCluster": "customer-support/wait-before",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0025-a",
+    "family": "r55-customer-support-train-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "CLOSED",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "closed",
+    "mechanismCluster": "customer-support/closed-state",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0025-b",
+    "family": "r55-customer-support-train-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "closed",
+    "mechanismCluster": "customer-support/closed-state",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0026-a",
+    "family": "r55-customer-support-train-0026",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "CLOSED",
+      "elapsed": 33,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "closed",
+    "mechanismCluster": "customer-support/closed-late",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0026-b",
+    "family": "r55-customer-support-train-0026",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 33,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "closed",
+    "mechanismCluster": "customer-support/closed-late",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0027-a",
+    "family": "r55-customer-support-train-0027",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "TICKET_UNRESOLVED",
+    "mechanism": "missing-ticket",
+    "mechanismCluster": "customer-support/missing-ticket-world",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0027-b",
+    "family": "r55-customer-support-train-0027",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "missing-ticket",
+    "mechanismCluster": "customer-support/missing-ticket-world",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0028-a",
+    "family": "r55-customer-support-train-0028",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "TICKET_UNRESOLVED",
+    "mechanism": "missing-ticket",
+    "mechanismCluster": "customer-support/conflicting-state",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0028-b",
+    "family": "r55-customer-support-train-0028",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "missing-ticket",
+    "mechanismCluster": "customer-support/conflicting-state",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0029-a",
+    "family": "r55-customer-support-train-0029",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "knowledge-missing",
+    "mechanismCluster": "customer-support/missing-topic-article",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0029-b",
+    "family": "r55-customer-support-train-0029",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "knowledge-missing",
+    "mechanismCluster": "customer-support/missing-topic-article",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0030-a",
+    "family": "r55-customer-support-train-0030",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "knowledge-missing",
+    "mechanismCluster": "customer-support/conflicting-article",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0030-b",
+    "family": "r55-customer-support-train-0030",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "knowledge-missing",
+    "mechanismCluster": "customer-support/conflicting-article",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0031-a",
+    "family": "r55-customer-support-train-0031",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "level-policy",
+    "mechanismCluster": "customer-support/unsupported-level",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0031-b",
+    "family": "r55-customer-support-train-0031",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "level-policy",
+    "mechanismCluster": "customer-support/unsupported-level",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0032-a",
+    "family": "r55-customer-support-train-0032",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "level-policy",
+    "mechanismCluster": "customer-support/invalid-level-threshold",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0032-b",
+    "family": "r55-customer-support-train-0032",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "level-policy",
+    "mechanismCluster": "customer-support/invalid-level-threshold",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0033-a",
+    "family": "r55-customer-support-train-0033",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "customer-support/scope-foreign",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0033-b",
+    "family": "r55-customer-support-train-0033",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "customer-support/scope-foreign",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0034-a",
+    "family": "r55-customer-support-train-0034",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "scope",
+    "mechanismCluster": "customer-support/scope-missing",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0034-b",
+    "family": "r55-customer-support-train-0034",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "customer-support/scope-missing",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0035-a",
+    "family": "r55-customer-support-train-0035",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REVISION_UNRESOLVED",
+    "mechanism": "revision",
+    "mechanismCluster": "customer-support/revision-old",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0035-b",
+    "family": "r55-customer-support-train-0035",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "customer-support/revision-old",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0036-a",
+    "family": "r55-customer-support-train-0036",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "revision",
+    "mechanismCluster": "customer-support/revision-missing",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0036-b",
+    "family": "r55-customer-support-train-0036",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "customer-support/revision-missing",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0037-a",
+    "family": "r55-customer-support-train-0037",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "TICKET_UNRESOLVED",
+    "mechanism": "time-conflict",
+    "mechanismCluster": "customer-support/future-open-time",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0037-b",
+    "family": "r55-customer-support-train-0037",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 0,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "time-conflict",
+    "mechanismCluster": "customer-support/future-open-time",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0038-a",
+    "family": "r55-customer-support-train-0038",
+    "expectedStatus": "REJECT",
+    "expectedReason": "TICKET_INPUT_INVALID",
+    "mechanism": "time-conflict",
+    "mechanismCluster": "customer-support/invalid-clock",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0038-b",
+    "family": "r55-customer-support-train-0038",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "time-conflict",
+    "mechanismCluster": "customer-support/invalid-clock",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0039-a",
+    "family": "r55-customer-support-train-0039",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "customer-support/handoff-source-versus-wait",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0039-b",
+    "family": "r55-customer-support-train-0039",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 30,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "customer-support/handoff-source-versus-wait",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0040-a",
+    "family": "r55-customer-support-train-0040",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 31,
+      "threshold": 30,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "customer-support/handoff-threshold",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0040-b",
+    "family": "r55-customer-support-train-0040",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 31,
+      "threshold": 30,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "customer-support/handoff-threshold",
+    "stressRegime": 1,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0041-a",
+    "family": "r55-customer-support-train-0041",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 39,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "sla-boundary",
+    "mechanismCluster": "customer-support/sla-exact-regime",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0041-b",
+    "family": "r55-customer-support-train-0041",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "sla-boundary",
+    "mechanismCluster": "customer-support/sla-exact-regime",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0042-a",
+    "family": "r55-customer-support-train-0042",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "sla-boundary",
+    "mechanismCluster": "customer-support/changed-sla",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0042-b",
+    "family": "r55-customer-support-train-0042",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 41,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "sla-boundary",
+    "mechanismCluster": "customer-support/changed-sla",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0043-a",
+    "family": "r55-customer-support-train-0043",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "waiting",
+    "mechanismCluster": "customer-support/wait-state",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0043-b",
+    "family": "r55-customer-support-train-0043",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "waiting",
+    "mechanismCluster": "customer-support/wait-state",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0044-a",
+    "family": "r55-customer-support-train-0044",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 38,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "waiting",
+    "mechanismCluster": "customer-support/wait-before",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0044-b",
+    "family": "r55-customer-support-train-0044",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 38,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "waiting",
+    "mechanismCluster": "customer-support/wait-before",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0045-a",
+    "family": "r55-customer-support-train-0045",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "CLOSED",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "closed",
+    "mechanismCluster": "customer-support/closed-state",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0045-b",
+    "family": "r55-customer-support-train-0045",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "closed",
+    "mechanismCluster": "customer-support/closed-state",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0046-a",
+    "family": "r55-customer-support-train-0046",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "CLOSED",
+      "elapsed": 43,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "closed",
+    "mechanismCluster": "customer-support/closed-late",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0046-b",
+    "family": "r55-customer-support-train-0046",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 43,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "closed",
+    "mechanismCluster": "customer-support/closed-late",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0047-a",
+    "family": "r55-customer-support-train-0047",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "TICKET_UNRESOLVED",
+    "mechanism": "missing-ticket",
+    "mechanismCluster": "customer-support/missing-ticket-world",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0047-b",
+    "family": "r55-customer-support-train-0047",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "missing-ticket",
+    "mechanismCluster": "customer-support/missing-ticket-world",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0048-a",
+    "family": "r55-customer-support-train-0048",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "TICKET_UNRESOLVED",
+    "mechanism": "missing-ticket",
+    "mechanismCluster": "customer-support/conflicting-state",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0048-b",
+    "family": "r55-customer-support-train-0048",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "missing-ticket",
+    "mechanismCluster": "customer-support/conflicting-state",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0049-a",
+    "family": "r55-customer-support-train-0049",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "knowledge-missing",
+    "mechanismCluster": "customer-support/missing-topic-article",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0049-b",
+    "family": "r55-customer-support-train-0049",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "knowledge-missing",
+    "mechanismCluster": "customer-support/missing-topic-article",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0050-a",
+    "family": "r55-customer-support-train-0050",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "knowledge-missing",
+    "mechanismCluster": "customer-support/conflicting-article",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0050-b",
+    "family": "r55-customer-support-train-0050",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "knowledge-missing",
+    "mechanismCluster": "customer-support/conflicting-article",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0051-a",
+    "family": "r55-customer-support-train-0051",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "level-policy",
+    "mechanismCluster": "customer-support/unsupported-level",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0051-b",
+    "family": "r55-customer-support-train-0051",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "level-policy",
+    "mechanismCluster": "customer-support/unsupported-level",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0052-a",
+    "family": "r55-customer-support-train-0052",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "level-policy",
+    "mechanismCluster": "customer-support/invalid-level-threshold",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0052-b",
+    "family": "r55-customer-support-train-0052",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "level-policy",
+    "mechanismCluster": "customer-support/invalid-level-threshold",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0053-a",
+    "family": "r55-customer-support-train-0053",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "customer-support/scope-foreign",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0053-b",
+    "family": "r55-customer-support-train-0053",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "customer-support/scope-foreign",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0054-a",
+    "family": "r55-customer-support-train-0054",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "scope",
+    "mechanismCluster": "customer-support/scope-missing",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0054-b",
+    "family": "r55-customer-support-train-0054",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "customer-support/scope-missing",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0055-a",
+    "family": "r55-customer-support-train-0055",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REVISION_UNRESOLVED",
+    "mechanism": "revision",
+    "mechanismCluster": "customer-support/revision-old",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0055-b",
+    "family": "r55-customer-support-train-0055",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "customer-support/revision-old",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0056-a",
+    "family": "r55-customer-support-train-0056",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "revision",
+    "mechanismCluster": "customer-support/revision-missing",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0056-b",
+    "family": "r55-customer-support-train-0056",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "customer-support/revision-missing",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0057-a",
+    "family": "r55-customer-support-train-0057",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "TICKET_UNRESOLVED",
+    "mechanism": "time-conflict",
+    "mechanismCluster": "customer-support/future-open-time",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0057-b",
+    "family": "r55-customer-support-train-0057",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 0,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "time-conflict",
+    "mechanismCluster": "customer-support/future-open-time",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0058-a",
+    "family": "r55-customer-support-train-0058",
+    "expectedStatus": "REJECT",
+    "expectedReason": "TICKET_INPUT_INVALID",
+    "mechanism": "time-conflict",
+    "mechanismCluster": "customer-support/invalid-clock",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0058-b",
+    "family": "r55-customer-support-train-0058",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "time-conflict",
+    "mechanismCluster": "customer-support/invalid-clock",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0059-a",
+    "family": "r55-customer-support-train-0059",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "POLICY_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "customer-support/handoff-source-versus-wait",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0059-b",
+    "family": "r55-customer-support-train-0059",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 40,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "customer-support/handoff-source-versus-wait",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0060-a",
+    "family": "r55-customer-support-train-0060",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "OPEN",
+      "elapsed": 41,
+      "threshold": 40,
+      "escalationCandidate": true,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "customer-support/handoff-threshold",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-customer-support-train-0060-b",
+    "family": "r55-customer-support-train-0060",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "state": "WAITING",
+      "elapsed": 41,
+      "threshold": 40,
+      "escalationCandidate": false,
+      "externalCommitment": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "customer-support/handoff-threshold",
+    "stressRegime": 2,
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]

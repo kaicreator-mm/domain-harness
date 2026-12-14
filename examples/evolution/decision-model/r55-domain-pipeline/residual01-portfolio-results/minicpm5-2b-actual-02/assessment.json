@@ -1,0 +1,424 @@
+{
+  "schema": "dh-r55-residual01-portfolio-assessment/v1",
+  "status": "DIAGNOSTIC_NOT_QUALIFIED",
+  "modelId": "minicpm5-2b",
+  "protocolSHA256": "88d01d0dcb061cc29df7e23adb7e21ba36536fc786cd6c48140774ab298ace05",
+  "journalSHA256": "0a73b0b74adcac447b5359c627093f3135347462b83fdd6f37c2e43c533c7125",
+  "chainHead": "55f13341c638b52a111756d0a470c0beaa9ab8edf53824b3e0e941d5223d9beb",
+  "resourcePass": true,
+  "spent": {
+    "endpointCalls": 192,
+    "modelCalls": 48,
+    "completionTokens": 7680,
+    "promptTokens": 28563,
+    "exposures": 48
+  },
+  "gpu": {
+    "wallSeconds": 17.720802959011053,
+    "peakMiB": 2229,
+    "finalMiB": 0
+  },
+  "attempts": 48,
+  "responses": 48,
+  "valid": 48,
+  "stop": null,
+  "total": {
+    "expressions": 48,
+    "validExpressions": 48,
+    "claims": 360,
+    "spans": 820,
+    "vectorMatched": 88,
+    "aggregateMatched": 143,
+    "conflicts": 12,
+    "conflictsRetained": 0,
+    "spanMatched": 323,
+    "substantive": 234,
+    "substantiveMatched": 105,
+    "nullMatched": 586
+  },
+  "observedOnly": {
+    "expressions": 48,
+    "validExpressions": 48,
+    "claims": 360,
+    "spans": 820,
+    "vectorMatched": 88,
+    "aggregateMatched": 143,
+    "conflicts": 12,
+    "conflictsRetained": 0,
+    "spanMatched": 323,
+    "substantive": 234,
+    "substantiveMatched": 105,
+    "nullMatched": 586
+  },
+  "domains": {
+    "catalog": {
+      "expressions": 24,
+      "validExpressions": 24,
+      "claims": 240,
+      "spans": 580,
+      "vectorMatched": 53,
+      "aggregateMatched": 94,
+      "conflicts": 0,
+      "conflictsRetained": 0,
+      "spanMatched": 201,
+      "substantive": 90,
+      "substantiveMatched": 37,
+      "nullMatched": 490
+    },
+    "air-quality": {
+      "expressions": 8,
+      "validExpressions": 8,
+      "claims": 40,
+      "spans": 80,
+      "vectorMatched": 11,
+      "aggregateMatched": 16,
+      "conflicts": 2,
+      "conflictsRetained": 0,
+      "spanMatched": 35,
+      "substantive": 48,
+      "substantiveMatched": 22,
+      "nullMatched": 32
+    },
+    "education-learning": {
+      "expressions": 8,
+      "validExpressions": 8,
+      "claims": 40,
+      "spans": 80,
+      "vectorMatched": 14,
+      "aggregateMatched": 18,
+      "conflicts": 2,
+      "conflictsRetained": 0,
+      "spanMatched": 44,
+      "substantive": 48,
+      "substantiveMatched": 22,
+      "nullMatched": 32
+    },
+    "repair-quote": {
+      "expressions": 8,
+      "validExpressions": 8,
+      "claims": 40,
+      "spans": 80,
+      "vectorMatched": 10,
+      "aggregateMatched": 15,
+      "conflicts": 8,
+      "conflictsRetained": 0,
+      "spanMatched": 43,
+      "substantive": 48,
+      "substantiveMatched": 24,
+      "nullMatched": 32
+    }
+  },
+  "wholeGroupsExact": 0,
+  "confusion": {
+    "IRRELEVANT->SUPPORT": 46,
+    "OPPOSE->SUPPORT": 30,
+    "IRRELEVANT->OPPOSE": 292,
+    "SUPPORT->OPPOSE": 41,
+    "OPPOSE->OPPOSE": 73,
+    "IRRELEVANT->IRRELEVANT": 218,
+    "SUPPORT->SUPPORT": 32,
+    "OPPOSE->IRRELEVANT": 39,
+    "SUPPORT->IRRELEVANT": 6,
+    "UNCERTAIN->SUPPORT": 2,
+    "UNCERTAIN->OPPOSE": 2,
+    "IRRELEVANT->UNCERTAIN": 30,
+    "OPPOSE->UNCERTAIN": 6,
+    "SUPPORT->UNCERTAIN": 3
+  },
+  "rows": [
+    {
+      "id": "r55-residual01-cat-g001-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g001-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g001-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g001-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g021-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g021-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g021-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g021-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g041-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g041-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g041-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g041-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "minicpm5-2b"
+    }
+  ],
+  "fitAuthorized": false,
+  "admitted": 0,
+  "nativeCalls": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Same fixed source-only selected diagnostic panel, model-specific templates/tokenizers/quantization; not formal evaluation or parameter effect."
+}

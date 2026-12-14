@@ -1,0 +1,321 @@
+{
+  "schema": "dh-r58-experience-recovery-delta/v1",
+  "sourceHead": "2c73c9161b5293e00a5b34fd587c0a61624e309c",
+  "previousIndex": "examples/evolution/decision-model/r58-design/attempt-experience-backfill.json",
+  "scans": {
+    "issueCounts": [
+      {
+        "issue": 1847,
+        "comments": 350
+      },
+      {
+        "issue": 1856,
+        "comments": 104
+      },
+      {
+        "issue": 1857,
+        "comments": 478
+      },
+      {
+        "issue": 1858,
+        "comments": 29
+      }
+    ],
+    "uniqueJobReferences": 1254,
+    "alreadyIndexed": 43,
+    "sourceOnlyPendingDetails": 1202,
+    "gatewayPages": 5,
+    "gatewayOldestTimestamp": 1797157907,
+    "knownMatchedInWindow": 42,
+    "priorIndexedJobs": 43,
+    "directRecovered": 16
+  },
+  "directRecovered": [
+    {
+      "jobId": "job_01M9QHN11E00S6135FSMB5QGX2",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Comparator wrapper exit0; flock prevents duplicate launch.",
+      "lesson": "Shell success is not quality evidence; bind actual comparator receipt.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7671150179
+        ],
+        [
+          1858,
+          7671207492
+        ]
+      ],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QHM0NA00D1PMB7K2ZZ7RNZ",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Revision/license and LFS hash verification exit0.",
+      "lesson": "Pin revision, license, and verified byte hash before evaluation.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7671150179
+        ],
+        [
+          1858,
+          7671207492
+        ]
+      ],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QHHSRT00RDRG3A1K2GM2P1",
+      "stage": "R5.7 inherited",
+      "status": "failed",
+      "observation": "Exit1; HTTPX ConnectTimeout TLS handshake; actual stderr read.",
+      "lesson": "Transport failure is not model infeasibility; retry exact acquisition and verify identity.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7671150179
+        ]
+      ],
+      "subsequentSuccessfulAcquisitionCheck": "job_01M9QHM0NA00D1PMB7K2ZZ7RNZ",
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QHHA8300Y39WEJNK6DNB1A",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Python environment inventory exit0.",
+      "lesson": "Record concrete interpreter/dependencies before dispatch.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QHD4TR0066VE94A739WF2V",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Model-cache inventory exit0.",
+      "lesson": "Cache existence is not verified identity; avoid duplicate downloads.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7671090945
+        ]
+      ],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QHCS2A00VCCMTJZEEK26D5",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "GPU/project directory query exit0.",
+      "lesson": "Measure resources before scheduling; exit0 alone does not show resource availability.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7671090945
+        ]
+      ],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QGVSWD00VAQ80Y05XXHCZM",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Git persistence of distinct local semantic baseline artifacts exit0.",
+      "lesson": "Retain distinct dev fit receipts without claiming independent generalization.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7670963781
+        ]
+      ],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QGS3DS00SW27RDKK0D9RKE",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Sparse checkout DM3 ER02 exit0.",
+      "lesson": "Use narrow isolated source checkout.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QGNDRV00KD524M1QZHST2C",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Git persistence of independent negative utility evidence exit0.",
+      "lesson": "Keep negative results without retuning the consumed panel.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7670919157
+        ]
+      ],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QGM5WM00DMQDSNA0P5TZHX",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "DM3 ER02 sealed workdir command exit0; output not re-audited.",
+      "lesson": "Respect custody; no quality inference from exit code.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QGK3DY00N5KKP45M3H7ADG",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "DM3 ER02 source operation exit0; details not re-audited.",
+      "lesson": "Record source identity; no inferred semantic success.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QGJEMJ00ZKGKVZF7VVRZXB",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Git persistence of input-only frozen predictions exit0.",
+      "lesson": "Freeze predictions before reference evaluation.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7670919157
+        ]
+      ],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QGHT6S001V50TARFF48TMZ",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Sparse checkout DM3 ER02 and product docs exit0.",
+      "lesson": "Bound checkout; no evaluation credit.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QFE8M500KN6CZD7DT8V6X8",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "GPU status query exit0.",
+      "lesson": "Use actual resource measurement, not exit status.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QFE2M700TBM6HBCF93HAVX",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Git persistence of gray method and independent scorer pin exit0.",
+      "lesson": "Pin method and evaluator before independent evaluation.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [
+        [
+          1858,
+          7670638600
+        ]
+      ],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    },
+    {
+      "jobId": "job_01M9QFCEVW006APA1R3DGNV7J8",
+      "stage": "R5.7 inherited",
+      "status": "succeeded",
+      "observation": "Sparse checkout R5.7 design and product docs exit0.",
+      "lesson": "Use exact narrow source scope; no experiment credit.",
+      "source": "Gateway list_jobs exact ID/status; failed job stderr verified",
+      "sourceRefs": [],
+      "coverage": "STATUS_AND_COMMAND_METADATA; not full raw output audit"
+    }
+  ],
+  "currentAttempts": [
+    {
+      "attemptId": "R58-X01-COMBINED-INPUT",
+      "status": "REJECTED_NO_JOB",
+      "observation": "Combined input exceeded Gateway stdin limit; no execution.",
+      "lesson": "Preflight serialized size; split receipt projection and exact source hashing.",
+      "recovery": [
+        "job_01M9RGT4KT00DV1SYV7CTQX4Q2",
+        "job_01M9RGTGNC009FZVSV48706KJ2"
+      ]
+    },
+    {
+      "jobId": "job_01M9RGT4KT00DV1SYV7CTQX4Q2",
+      "status": "succeeded",
+      "observation": "32/32 historical candidate/consumption identities across 5 batches/4 exact contracts; 128 separate historical fixture calls; zero new config runs.",
+      "lesson": "Match actual historical distinct contract digests and exact source receipts; do not count duplicate contract batches."
+    },
+    {
+      "jobId": "job_01M9RGTGNC009FZVSV48706KJ2",
+      "status": "succeeded",
+      "observation": "Raw entry and registry UTF-8 SHA256 match all five historical execution receipts.",
+      "lesson": "Split large exact byte checks from compact projection checks."
+    },
+    {
+      "attemptId": "R58-RECOVERY-BULK-TREE",
+      "status": "FAILED_WRITE_NO_REF_UPDATE",
+      "observation": "Combined eight-file Git tree write returned UNKNOWN Action failed; 484K proposed payload; cause not confirmed.",
+      "lesson": "Keep bounded write batches, verify branch head after failure; use separate blobs and a compact atomic tree. Do not assume remote state changed.",
+      "recovery": "2c73c9161b5293e00a5b34fd587c0a61624e309c"
+    },
+    {
+      "attemptId": "R58-X01-ARTIFACT-PERSIST",
+      "status": "SUCCEEDED",
+      "observation": "Two exact files persisted at 2c73c9161b5293e00a5b34fd587c0a61624e309c; 2/2 exact readback; candidate manifest unchanged.",
+      "lesson": "Split deliverable persistence from historical recovery; preserve exact review identity."
+    }
+  ],
+  "referenceParts": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-reference-01.json",
+      "records": 200
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-reference-02.json",
+      "records": 200
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-reference-03.json",
+      "records": 200
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-reference-04.json",
+      "records": 200
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-reference-05.json",
+      "records": 200
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-reference-06.json",
+      "records": 200
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-reference-07.json",
+      "records": 2
+    }
+  ],
+  "limits": [
+    "Reference index is not individual complete experience; historical unreferenced local-agent logs and out-of-retention jobs still require recovery.",
+    "The 16 direct jobs were recovered from recent Gateway metadata; most outputs were not re-audited. A failed job and subsequent successful check are distinct.",
+    "No protected payload or new training/qualification; no DAG credit for experience recovery."
+  ]
+}

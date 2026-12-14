@@ -1,0 +1,180 @@
+{
+  "schema": "dh-r55-polarity-template-baseline/v1",
+  "status": "RETROSPECTIVE_TRAIN_SOURCE_DIAGNOSTIC_NO_FIT",
+  "sourceSHA256": {
+    "candidate": "0d9b9153cc53c118cbca91384de5b2e7548fd6dfdba4f3e4350a6c8c0095d042",
+    "review": "eb88912e266323fed2821de86c5d33385376abab7d02766ef73f390ec5eef41e",
+    "none": "3faddd221962f679fc63e447846ce5c44a075c853e41de136090ec13f8183725",
+    "inventory": "580d3fdc0d2da91c626507a8887bc877819e68f13d0c6c5ca2d4311ed432bce7"
+  },
+  "technicalControls": 6,
+  "independentAnnotation": {
+    "claims": 240,
+    "spans": 866,
+    "spanMatched": 866,
+    "claimMatched": 240,
+    "aggregateMatched": 240,
+    "conflictExpected": 32,
+    "conflictRetained": 32,
+    "confusion": {
+      "IRRELEVANT->IRRELEVANT": 490,
+      "SUPPORT->SUPPORT": 188,
+      "OPPOSE->OPPOSE": 188
+    },
+    "mismatches": [],
+    "groups": {
+      "mandatoryDependency|en|earlyRequired": {
+        "claims": 12,
+        "spans": 40,
+        "spanMatched": 40,
+        "aggregateMatched": 12
+      },
+      "mandatoryDependency|zh|earlyRequired": {
+        "claims": 12,
+        "spans": 36,
+        "spanMatched": 36,
+        "aggregateMatched": 12
+      },
+      "priorClearance|en|archived": {
+        "claims": 32,
+        "spans": 106,
+        "spanMatched": 106,
+        "aggregateMatched": 32
+      },
+      "priorClearance|zh|archived": {
+        "claims": 32,
+        "spans": 94,
+        "spanMatched": 94,
+        "aggregateMatched": 32
+      },
+      "mandatoryDependency|en|earlyMandatory": {
+        "claims": 12,
+        "spans": 36,
+        "spanMatched": 36,
+        "aggregateMatched": 12
+      },
+      "mandatoryDependency|zh|earlyMandatory": {
+        "claims": 12,
+        "spans": 48,
+        "spanMatched": 48,
+        "aggregateMatched": 12
+      },
+      "priorClearance|en|expired": {
+        "claims": 28,
+        "spans": 84,
+        "spanMatched": 84,
+        "aggregateMatched": 28
+      },
+      "priorClearance|zh|expired": {
+        "claims": 28,
+        "spans": 112,
+        "spanMatched": 112,
+        "aggregateMatched": 28
+      },
+      "mandatoryDependency|en|earlyRequired|reinforce": {
+        "claims": 20,
+        "spans": 88,
+        "spanMatched": 88,
+        "aggregateMatched": 20
+      },
+      "mandatoryDependency|zh|earlyRequired|reinforce": {
+        "claims": 20,
+        "spans": 78,
+        "spanMatched": 78,
+        "aggregateMatched": 20
+      },
+      "mandatoryDependency|en|earlyMandatory|reverse": {
+        "claims": 16,
+        "spans": 64,
+        "spanMatched": 64,
+        "aggregateMatched": 16
+      },
+      "mandatoryDependency|zh|earlyMandatory|reverse": {
+        "claims": 16,
+        "spans": 80,
+        "spanMatched": 80,
+        "aggregateMatched": 16
+      }
+    },
+    "referenceStatus": "INDEPENDENT_SOURCE_ANNOTATION_ONLY"
+  },
+  "unsealedNoneCandidate": {
+    "claims": 24,
+    "spans": 102,
+    "spanMatched": 102,
+    "claimMatched": 24,
+    "aggregateMatched": 24,
+    "conflictExpected": 0,
+    "conflictRetained": 0,
+    "confusion": {
+      "IRRELEVANT->IRRELEVANT": 78,
+      "SUPPORT->SUPPORT": 24
+    },
+    "mismatches": [],
+    "groups": {
+      "ORDINARY_EXCLUSION|remaining|en": {
+        "claims": 3,
+        "spans": 10,
+        "spanMatched": 10,
+        "aggregateMatched": 3
+      },
+      "ORDINARY_EXCLUSION|remaining|zh": {
+        "claims": 3,
+        "spans": 15,
+        "spanMatched": 15,
+        "aggregateMatched": 3
+      },
+      "ORDINARY_EXCLUSION|increment|en": {
+        "claims": 3,
+        "spans": 13,
+        "spanMatched": 13,
+        "aggregateMatched": 3
+      },
+      "ORDINARY_EXCLUSION|increment|zh": {
+        "claims": 3,
+        "spans": 14,
+        "spanMatched": 14,
+        "aggregateMatched": 3
+      },
+      "ORDINARY_EXCLUSION|feasibility|en": {
+        "claims": 3,
+        "spans": 11,
+        "spanMatched": 11,
+        "aggregateMatched": 3
+      },
+      "ORDINARY_EXCLUSION|feasibility|zh": {
+        "claims": 3,
+        "spans": 15,
+        "spanMatched": 15,
+        "aggregateMatched": 3
+      },
+      "ORDINARY_EXCLUSION|budgetBoundary|en": {
+        "claims": 3,
+        "spans": 10,
+        "spanMatched": 10,
+        "aggregateMatched": 3
+      },
+      "ORDINARY_EXCLUSION|budgetBoundary|zh": {
+        "claims": 3,
+        "spans": 14,
+        "spanMatched": 14,
+        "aggregateMatched": 3
+      }
+    },
+    "referenceStatus": "AUTHOR_CANDIDATE_NOT_INDEPENDENT"
+  },
+  "roleCoverage": {
+    "families": 86,
+    "AOnly": 70,
+    "BOnly": 0,
+    "both": 16,
+    "unrecognized": 0
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "modelCalls": 0,
+  "fitUpdates": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Rules constructed after reading these exact train-source patterns and labels. No independent generalization evidence, causal parameter gap, source split seal, business authority or new source rows. Mixed/novel phrasing coverage not established. NONE author candidates are not qualified references. Keep bilingual and repeated latent patterns grouped."
+}

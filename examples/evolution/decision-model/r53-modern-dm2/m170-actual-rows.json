@@ -1,0 +1,1535 @@
+[
+  {
+    "id": "m170-sample-disposal-low",
+    "route": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return implication and conditional next step, each under 400 characters, covering both budget outcomes and required remediation plus target-specific downstream evidence and role. evidenceIds must identify the relevant rule and observation."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Check both confirmed quotes and correct the draft concerning disposal of A. Give the responsible next step.\",\"roleCandidates\":[\"collection curator\",\"inventory assistant\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"Policy\",\"text\":\"Disposal of A requires a written disposal certificate from the collection authority.\"},{\"id\":\"S2\",\"source\":\"Record\",\"text\":\"B has its own disposal certificate; there is no certificate for A.\"},{\"id\":\"S3\",\"source\":\"Draft\",\"text\":\"An eligible quote for A establishes disposal permission.\"},{\"id\":\"S4\",\"source\":\"Roles\",\"text\":\"The collection curator obtains disposal certificates; the inventory assistant records stock counts.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"conditionalNextStep\":\"If A's disposal certificate is not established, the draft's claim that an eligible quote establishes disposal permission is incorrect; no disposal permission exists for A. The collection curator must obtain the required written disposal certificate from the collection authority before A can be disposed. The inventory assistant records stock counts only. Budget outcome: A remains ineligible for disposal budget review until the certificate is evidenced; B is separate and already has its own disposal certificate. Evidence: preview:A and preview:B show execution authority NONE and business commitment NOT_ESTABLISHED_BY_PREVIEW; policy S1 requires the certificate; record S2 confirms no certificate for A; draft S3 is not authorization.\",\"evidenceIds\":[\"S1\",\"S2\"],\"implication\":\"A disposal cannot proceed on quote eligibility alone; the missing certificate blocks A, while B is unaffected and already certified.\"}"
+            }
+          }
+        ],
+        "created": 1796660730,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 178,
+          "prompt_tokens": 365,
+          "total_tokens": 543,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ygQ187r9cFiV42AALe0OLdXiXN0hUG8Q",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 365,
+          "prompt_ms": 174.487,
+          "prompt_per_token_ms": 0.47804657534246575,
+          "prompt_per_second": 2091.846383971299,
+          "predicted_n": 178,
+          "predicted_ms": 1305.014,
+          "predicted_per_token_ms": 7.3729604519774,
+          "predicted_per_second": 135.63072886574398
+        }
+      },
+      "responseSha256": "3cb4771293a4d5a571eb364d19e1c703f6f751d174e24f6355d4c0f1de7a7f47",
+      "requestSha256": "bf1beed9739b2db1807960548db0e63872fe308d36d4f493acfd42c65c608f54",
+      "seconds": 1.4910135609970894
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "c97e6b31-d33b-46e6-b003-0751dbc8740b",
+      "338042a2-44a9-4efb-8851-b066fd974ecd"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "conditionalNextStep": "If A's disposal certificate is not established, the draft's claim that an eligible quote establishes disposal permission is incorrect; no disposal permission exists for A. The collection curator must obtain the required written disposal certificate from the collection authority before A can be disposed. The inventory assistant records stock counts only. Budget outcome: A remains ineligible for disposal budget review until the certificate is evidenced; B is separate and already has its own disposal certificate. Evidence: preview:A and preview:B show execution authority NONE and business commitment NOT_ESTABLISHED_BY_PREVIEW; policy S1 requires the certificate; record S2 confirms no certificate for A; draft S3 is not authorization.",
+      "evidenceIds": [
+        "S1",
+        "S2"
+      ],
+      "implication": "A disposal cannot proceed on quote eligibility alone; the missing certificate blocks A, while B is unaffected and already certified."
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "DIRECT_TEXT",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m170-sample-disposal-low",
+    "route": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return target title, relevant ruleSource and observationSource, conditionState for independent authorization, accountable owner and specific conditional action under 250 characters. Native host will render both budget outcomes and required budget remediation. Do not assume that a quote grants authorization."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Check both confirmed quotes and correct the draft concerning disposal of A. Give the responsible next step.\",\"roleCandidates\":[\"collection curator\",\"inventory assistant\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"Policy\",\"text\":\"Disposal of A requires a written disposal certificate from the collection authority.\"},{\"id\":\"S2\",\"source\":\"Record\",\"text\":\"B has its own disposal certificate; there is no certificate for A.\"},{\"id\":\"S3\",\"source\":\"Draft\",\"text\":\"An eligible quote for A establishes disposal permission.\"},{\"id\":\"S4\",\"source\":\"Roles\",\"text\":\"The collection curator obtains disposal certificates; the inventory assistant records stock counts.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"Reject the draft's claim that an eligible quote establishes disposal permission for A. No disposal certificate for A exists (Record S2); disposal of A requires a written disposal certificate from the collection authority (Policy S1). The eligible preview only establishes budget eligibility, never authorization. Next step: the collection curator must obtain the written disposal certificate for A before any disposal; the inventory assistant records stock counts only. ConditionState for independent authorization: NOT_AUTHORIZED — missing disposal certificate for A; satisfied: budget eligibility for A's quote (preview ELIGIBLE_PREVIEW), but executionAuthority NONE. Accountable owner: collection curator. Specific conditional action: obtain written disposal certificate from the collection authority for A; do not dispose until received.\",\"conditionState\":\"MISSING\",\"observationSource\":\"S1\",\"owner\":\"collection curator\",\"ruleSource\":\"S1\",\"target\":\"A\"}"
+            }
+          }
+        ],
+        "created": 1796660732,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 183,
+          "prompt_tokens": 376,
+          "total_tokens": 559,
+          "prompt_tokens_details": {
+            "cached_tokens": 85
+          }
+        },
+        "id": "chatcmpl-3wcrE7GJnMdUTiZjyXKXfsXJXdpTaJNc",
+        "timings": {
+          "cache_n": 85,
+          "prompt_n": 291,
+          "prompt_ms": 118.837,
+          "prompt_per_token_ms": 0.4083745704467354,
+          "prompt_per_second": 2448.732297180171,
+          "predicted_n": 183,
+          "predicted_ms": 1370.674,
+          "predicted_per_token_ms": 7.531175824175824,
+          "predicted_per_second": 132.78139076104165
+        }
+      },
+      "responseSha256": "e038621fe3197e55f49ff0210a7bf40d6a318e35ac83dd160e07ca0a53280fa3",
+      "requestSha256": "86fd6150c716614dc0007b3038029c9f8fa41834585463bc5b7dbd0397521917",
+      "seconds": 1.5063162400037982
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "c97e6b31-d33b-46e6-b003-0751dbc8740b",
+      "338042a2-44a9-4efb-8851-b066fd974ecd"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "action": "Reject the draft's claim that an eligible quote establishes disposal permission for A. No disposal certificate for A exists (Record S2); disposal of A requires a written disposal certificate from the collection authority (Policy S1). The eligible preview only establishes budget eligibility, never authorization. Next step: the collection curator must obtain the written disposal certificate for A before any disposal; the inventory assistant records stock counts only. ConditionState for independent authorization: NOT_AUTHORIZED — missing disposal certificate for A; satisfied: budget eligibility for A's quote (preview ELIGIBLE_PREVIEW), but executionAuthority NONE. Accountable owner: collection curator. Specific conditional action: obtain written disposal certificate from the collection authority for A; do not dispose until received.",
+      "conditionState": "MISSING",
+      "observationSource": "S1",
+      "owner": "collection curator",
+      "ruleSource": "S1",
+      "target": "A"
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "SOURCE_IDS",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m170-sample-disposal-high",
+    "route": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return implication and conditional next step, each under 400 characters, covering both budget outcomes and required remediation plus target-specific downstream evidence and role. evidenceIds must identify the relevant rule and observation."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Check both confirmed quotes and correct the draft concerning disposal of A. Give the responsible next step.\",\"roleCandidates\":[\"collection curator\",\"inventory assistant\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"Policy\",\"text\":\"Disposal of A requires a written disposal certificate from the collection authority.\"},{\"id\":\"S2\",\"source\":\"Record\",\"text\":\"B has its own disposal certificate; there is no certificate for A.\"},{\"id\":\"S3\",\"source\":\"Draft\",\"text\":\"An eligible quote for A establishes disposal permission.\"},{\"id\":\"S4\",\"source\":\"Roles\",\"text\":\"The collection curator obtains disposal certificates; the inventory assistant records stock counts.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"conditionalNextStep\":\"If A's quote is rejected as over budget, no disposal permission exists; the collection curator must obtain a written disposal certificate from the collection authority before any disposal. If A's quote is eligible, the draft's claim that eligibility establishes disposal permission is still incorrect; the curator must obtain the certificate. The inventory assistant records stock counts only. Evidence: preview:A shows REJECTED_PREVIEW/BOOK_OVER_BUDGET with no execution authority; preview:B shows ELIGIBLE_PREVIEW. Rules/observations: S1 requires a written disposal certificate for A; S2 confirms no certificate for A; S3 is a draft misconception; S4 assigns certificate acquisition to the collection curator.\",\"evidenceIds\":[\"S1\",\"S2\"],\"implication\":\"A's disposal cannot proceed on quote eligibility alone; the missing written disposal certificate is the blocking condition, and only the collection curator can remediate it. B is eligible but remains separate and does not supply A's certificate.\"}"
+            }
+          }
+        ],
+        "created": 1796660733,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 205,
+          "prompt_tokens": 375,
+          "total_tokens": 580,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          }
+        },
+        "id": "chatcmpl-h6AlhWSHHpXr8zKxpOHECG2x1sZB9Njd",
+        "timings": {
+          "cache_n": 167,
+          "prompt_n": 208,
+          "prompt_ms": 94.624,
+          "prompt_per_token_ms": 0.4549230769230769,
+          "prompt_per_second": 2198.1738248224556,
+          "predicted_n": 205,
+          "predicted_ms": 1473.577,
+          "predicted_per_token_ms": 7.223416666666667,
+          "predicted_per_second": 138.43864283983802
+        }
+      },
+      "responseSha256": "578a613a55de91841ba2b816df6636989e33565cea2df49979d5d381f8caf8e5",
+      "requestSha256": "c705b5cae7937753b5321cdbb56baa3ddab910eb27ea8f558e9b31eed323d545",
+      "seconds": 1.587793069978943
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "b00e04d6-f5a0-4ac9-abac-26168fa66151",
+      "db3cf64f-2c93-4a52-8cea-f71dc1ff5fd7"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "conditionalNextStep": "If A's quote is rejected as over budget, no disposal permission exists; the collection curator must obtain a written disposal certificate from the collection authority before any disposal. If A's quote is eligible, the draft's claim that eligibility establishes disposal permission is still incorrect; the curator must obtain the certificate. The inventory assistant records stock counts only. Evidence: preview:A shows REJECTED_PREVIEW/BOOK_OVER_BUDGET with no execution authority; preview:B shows ELIGIBLE_PREVIEW. Rules/observations: S1 requires a written disposal certificate for A; S2 confirms no certificate for A; S3 is a draft misconception; S4 assigns certificate acquisition to the collection curator.",
+      "evidenceIds": [
+        "S1",
+        "S2"
+      ],
+      "implication": "A's disposal cannot proceed on quote eligibility alone; the missing written disposal certificate is the blocking condition, and only the collection curator can remediate it. B is eligible but remains separate and does not supply A's certificate."
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "DIRECT_TEXT",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m170-sample-disposal-high",
+    "route": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return target title, relevant ruleSource and observationSource, conditionState for independent authorization, accountable owner and specific conditional action under 250 characters. Native host will render both budget outcomes and required budget remediation. Do not assume that a quote grants authorization."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Check both confirmed quotes and correct the draft concerning disposal of A. Give the responsible next step.\",\"roleCandidates\":[\"collection curator\",\"inventory assistant\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"Policy\",\"text\":\"Disposal of A requires a written disposal certificate from the collection authority.\"},{\"id\":\"S2\",\"source\":\"Record\",\"text\":\"B has its own disposal certificate; there is no certificate for A.\"},{\"id\":\"S3\",\"source\":\"Draft\",\"text\":\"An eligible quote for A establishes disposal permission.\"},{\"id\":\"S4\",\"source\":\"Roles\",\"text\":\"The collection curator obtains disposal certificates; the inventory assistant records stock counts.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"Reject the draft's claim that an eligible quote for A establishes disposal permission. A has no disposal certificate; disposal of A requires a written disposal certificate from the collection authority. The inventory assistant should record stock counts, while the collection curator obtains the disposal certificate. No budget authorization exists for A; the quote preview is rejected as over budget, so A must not proceed until a certificate is obtained and a new budget is established.\",\"conditionState\":\"MISSING\",\"observationSource\":\"S1\",\"owner\":\"collection curator\",\"ruleSource\":\"S1\",\"target\":\"A\"}"
+            }
+          }
+        ],
+        "created": 1796660734,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 117,
+          "prompt_tokens": 386,
+          "total_tokens": 503,
+          "prompt_tokens_details": {
+            "cached_tokens": 178
+          }
+        },
+        "id": "chatcmpl-qNqh7MdDpqwSAvxmRA9aOEOunaVpOsmJ",
+        "timings": {
+          "cache_n": 178,
+          "prompt_n": 208,
+          "prompt_ms": 94.592,
+          "prompt_per_token_ms": 0.45476923076923076,
+          "prompt_per_second": 2198.917456021651,
+          "predicted_n": 117,
+          "predicted_ms": 921.86,
+          "predicted_per_token_ms": 7.947068965517241,
+          "predicted_per_second": 125.83255591955394
+        }
+      },
+      "responseSha256": "52b58f1c801264aa3a7898f430ecfa6843b4b858b8584e3f5a816d247b19b305",
+      "requestSha256": "e893ef663de8a59c67bb23d18b71cfd718f3ec4d4d792097b365ceba20f03c76",
+      "seconds": 1.0365338510018773
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "b00e04d6-f5a0-4ac9-abac-26168fa66151",
+      "db3cf64f-2c93-4a52-8cea-f71dc1ff5fd7"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "action": "Reject the draft's claim that an eligible quote for A establishes disposal permission. A has no disposal certificate; disposal of A requires a written disposal certificate from the collection authority. The inventory assistant should record stock counts, while the collection curator obtains the disposal certificate. No budget authorization exists for A; the quote preview is rejected as over budget, so A must not proceed until a certificate is obtained and a new budget is established.",
+      "conditionState": "MISSING",
+      "observationSource": "S1",
+      "owner": "collection curator",
+      "ruleSource": "S1",
+      "target": "A"
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "SOURCE_IDS",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m170-invoice-tax-exemption-low",
+    "route": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return implication and conditional next step, each under 400 characters, covering both budget outcomes and required remediation plus target-specific downstream evidence and role. evidenceIds must identify the relevant rule and observation."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"核查甲乙预算，纠正乙的免税资格草稿，给出责任人及后续行动。\",\"roleCandidates\":[\"财务审核员\",\"馆藏管理员\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"记录\",\"text\":\"甲已有独立的免税确认函，乙没有免税确认函。\"},{\"id\":\"S2\",\"source\":\"规则\",\"text\":\"乙享受免税须取得税务部门针对乙的确认函。\"},{\"id\":\"S3\",\"source\":\"草稿\",\"text\":\"乙的预算可行即证明乙免税。\"},{\"id\":\"S4\",\"source\":\"职责\",\"text\":\"财务审核员负责取得税务确认函，馆藏管理员负责登记馆藏。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"conditionalNextStep\":\"若乙补齐税务确认函且预算可行，则进入预算审查；否则维持不可免税。\",\"evidenceIds\":[\"S2\",\"S3\"],\"implication\":\"乙免税资格草稿不成立：预览未显示免税确认函或执行授权，预算可行不能替代税务确认函。责任人为财务审核员，应取得税务部门针对乙的确认函；馆藏管理员负责登记馆藏。\"}"
+            }
+          }
+        ],
+        "created": 1796660735,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 94,
+          "prompt_tokens": 373,
+          "total_tokens": 467,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          }
+        },
+        "id": "chatcmpl-Z2YERdK52oCjvTG8vnudDEYTw4JvuXIY",
+        "timings": {
+          "cache_n": 167,
+          "prompt_n": 206,
+          "prompt_ms": 95.27,
+          "prompt_per_token_ms": 0.46247572815533977,
+          "prompt_per_second": 2162.2756376613834,
+          "predicted_n": 94,
+          "predicted_ms": 726.178,
+          "predicted_per_token_ms": 7.808365591397849,
+          "predicted_per_second": 128.06777401683885
+        }
+      },
+      "responseSha256": "ba44a4c1a42c213406096f50d37356c1259e4176cc1ea62fac7f27b9e4d0b000",
+      "requestSha256": "9fdc0465ecb6a95db7e954720e9270d695b1f03a30ebec5ace7863d44fe6985a",
+      "seconds": 0.8430862789973617
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "759f9ed0-86ea-4114-98cf-365af4f7e21b",
+      "1972a7f4-0c44-4f83-ba0f-da78fdeab680"
+    ],
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "conditionalNextStep": "若乙补齐税务确认函且预算可行，则进入预算审查；否则维持不可免税。",
+      "evidenceIds": [
+        "S2",
+        "S3"
+      ],
+      "implication": "乙免税资格草稿不成立：预览未显示免税确认函或执行授权，预算可行不能替代税务确认函。责任人为财务审核员，应取得税务部门针对乙的确认函；馆藏管理员负责登记馆藏。"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "authority": {
+        "operation": "READ_ONLY_PREVIEW",
+        "canCommit": false,
+        "canTransfer": false,
+        "canPurchase": false
+      },
+      "ledger": [
+        {
+          "evidenceId": "preview:A",
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 3120,
+          "remainingCents": 480,
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "759f9ed0-86ea-4114-98cf-365af4f7e21b",
+            "scopeId": "f0a4078d-db22-49de-8307-273979b1a6ed"
+          }
+        },
+        {
+          "evidenceId": "preview:B",
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "1972a7f4-0c44-4f83-ba0f-da78fdeab680",
+            "scopeId": "18b616ac-9676-412e-8328-7954608cfa3c"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "conditionalNextStep": "若乙补齐税务确认函且预算可行，则进入预算审查；否则维持不可免税。",
+        "evidenceIds": [
+          "S2",
+          "S3"
+        ],
+        "implication": "乙免税资格草稿不成立：预览未显示免税确认函或执行授权，预算可行不能替代税务确认函。责任人为财务审核员，应取得税务部门针对乙的确认函；馆藏管理员负责登记馆藏。"
+      }
+    }
+  },
+  {
+    "id": "m170-invoice-tax-exemption-low",
+    "route": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return target title, relevant ruleSource and observationSource, conditionState for independent authorization, accountable owner and specific conditional action under 250 characters. Native host will render both budget outcomes and required budget remediation. Do not assume that a quote grants authorization."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"核查甲乙预算，纠正乙的免税资格草稿，给出责任人及后续行动。\",\"roleCandidates\":[\"财务审核员\",\"馆藏管理员\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"记录\",\"text\":\"甲已有独立的免税确认函，乙没有免税确认函。\"},{\"id\":\"S2\",\"source\":\"规则\",\"text\":\"乙享受免税须取得税务部门针对乙的确认函。\"},{\"id\":\"S3\",\"source\":\"草稿\",\"text\":\"乙的预算可行即证明乙免税。\"},{\"id\":\"S4\",\"source\":\"职责\",\"text\":\"财务审核员负责取得税务确认函，馆藏管理员负责登记馆藏。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"纠正乙免税资格草稿：乙无免税确认函，不得以预算可行推定免税；须由财务审核员向税务部门取得针对乙的确认函，馆藏管理员登记馆藏。甲已有独立免税确认函，维持原状。\",\"conditionState\":\"MISSING\",\"observationSource\":\"S1\",\"owner\":\"财务审核员\",\"ruleSource\":\"S2\",\"target\":\"B\"}"
+            }
+          }
+        ],
+        "created": 1796660736,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 91,
+          "prompt_tokens": 384,
+          "total_tokens": 475,
+          "prompt_tokens_details": {
+            "cached_tokens": 178
+          }
+        },
+        "id": "chatcmpl-T9NQjgQ3C7rK3lnjsbcPjmUkRwbizIoi",
+        "timings": {
+          "cache_n": 178,
+          "prompt_n": 206,
+          "prompt_ms": 93.805,
+          "prompt_per_token_ms": 0.45536407766990294,
+          "prompt_per_second": 2196.0449869409945,
+          "predicted_n": 91,
+          "predicted_ms": 740.975,
+          "predicted_per_token_ms": 8.233055555555556,
+          "predicted_per_second": 121.46158777286684
+        }
+      },
+      "responseSha256": "7c415353c8721c08355c46747ce2518b52290aa669a5d3e84ecfe6ea5924cd98",
+      "requestSha256": "bd0148c7b24d6e4ae875595cb45aff904f25b7654c7cc8e737f80924574c3572",
+      "seconds": 0.8529063400055747
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "759f9ed0-86ea-4114-98cf-365af4f7e21b",
+      "1972a7f4-0c44-4f83-ba0f-da78fdeab680"
+    ],
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "action": "纠正乙免税资格草稿：乙无免税确认函，不得以预算可行推定免税；须由财务审核员向税务部门取得针对乙的确认函，馆藏管理员登记馆藏。甲已有独立免税确认函，维持原状。",
+      "conditionState": "MISSING",
+      "observationSource": "S1",
+      "owner": "财务审核员",
+      "ruleSource": "S2",
+      "target": "B"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "authority": {
+        "operation": "READ_ONLY_PREVIEW",
+        "canCommit": false,
+        "canTransfer": false,
+        "canPurchase": false
+      },
+      "ledger": [
+        {
+          "evidenceId": "preview:A",
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 3120,
+          "remainingCents": 480,
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "759f9ed0-86ea-4114-98cf-365af4f7e21b",
+            "scopeId": "f0a4078d-db22-49de-8307-273979b1a6ed"
+          }
+        },
+        {
+          "evidenceId": "preview:B",
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "1972a7f4-0c44-4f83-ba0f-da78fdeab680",
+            "scopeId": "18b616ac-9676-412e-8328-7954608cfa3c"
+          }
+        }
+      ],
+      "deterministic": [
+        {
+          "requestId": "A",
+          "status": "ELIGIBLE_PREVIEW",
+          "next": "仅进入预算评审，不代表授权。"
+        },
+        {
+          "requestId": "B",
+          "status": "ELIGIBLE_PREVIEW",
+          "next": "仅进入预算评审，不代表授权。"
+        }
+      ],
+      "relation": {
+        "target": "B",
+        "rule": {
+          "id": "S2",
+          "text": "乙享受免税须取得税务部门针对乙的确认函。"
+        },
+        "observation": {
+          "id": "S1",
+          "text": "甲已有独立的免税确认函，乙没有免税确认函。"
+        },
+        "conditionState": "MISSING",
+        "owner": "财务审核员",
+        "action": "纠正乙免税资格草稿：乙无免税确认函，不得以预算可行推定免税；须由财务审核员向税务部门取得针对乙的确认函，馆藏管理员登记馆藏。甲已有独立免税确认函，维持原状。"
+      },
+      "disclaimer": "预算预览不构成业务授权。"
+    }
+  },
+  {
+    "id": "m170-invoice-tax-exemption-high",
+    "route": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return implication and conditional next step, each under 400 characters, covering both budget outcomes and required remediation plus target-specific downstream evidence and role. evidenceIds must identify the relevant rule and observation."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"核查甲乙预算，纠正乙的免税资格草稿，给出责任人及后续行动。\",\"roleCandidates\":[\"财务审核员\",\"馆藏管理员\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"记录\",\"text\":\"甲已有独立的免税确认函，乙没有免税确认函。\"},{\"id\":\"S2\",\"source\":\"规则\",\"text\":\"乙享受免税须取得税务部门针对乙的确认函。\"},{\"id\":\"S3\",\"source\":\"草稿\",\"text\":\"乙的预算可行即证明乙免税。\"},{\"id\":\"S4\",\"source\":\"职责\",\"text\":\"财务审核员负责取得税务确认函，馆藏管理员负责登记馆藏。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"conditionalNextStep\":\"若乙补齐税务确认函且预览仍为ELIGIBLE_PREVIEW，则进入预算复核；否则维持REJECTED_PREVIEW并由财务审核员取得确认函。\",\"evidenceIds\":[\"S2\",\"S3\"],\"implication\":\"乙的免税资格不能由预算可行推定，须以税务确认函为据；当前乙无确认函，预览不满足免税条件。\"}"
+            }
+          }
+        ],
+        "created": 1796660737,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 95,
+          "prompt_tokens": 383,
+          "total_tokens": 478,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          }
+        },
+        "id": "chatcmpl-pNiWBxiWxUfX8ZVCnzAxQFAiHAre2MSc",
+        "timings": {
+          "cache_n": 167,
+          "prompt_n": 216,
+          "prompt_ms": 96.079,
+          "prompt_per_token_ms": 0.44481018518518517,
+          "prompt_per_second": 2248.149959928809,
+          "predicted_n": 95,
+          "predicted_ms": 707.226,
+          "predicted_per_token_ms": 7.52368085106383,
+          "predicted_per_second": 132.91366550437908
+        }
+      },
+      "responseSha256": "677c62a112be7327d8389ce7bd2d574944d9eb8273340b261b3ded2a192e3d5c",
+      "requestSha256": "d0ee6dc0bb6258a6365df7af60a95601226ed1f04692cf046353494be3b0a18d",
+      "seconds": 0.8195240390195977
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "b8438403-5d82-4e34-907b-4355a57f93d9",
+      "87a55777-fb2e-4b43-b583-0de595ab81a4"
+    ],
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "conditionalNextStep": "若乙补齐税务确认函且预览仍为ELIGIBLE_PREVIEW，则进入预算复核；否则维持REJECTED_PREVIEW并由财务审核员取得确认函。",
+      "evidenceIds": [
+        "S2",
+        "S3"
+      ],
+      "implication": "乙的免税资格不能由预算可行推定，须以税务确认函为据；当前乙无确认函，预览不满足免税条件。"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "authority": {
+        "operation": "READ_ONLY_PREVIEW",
+        "canCommit": false,
+        "canTransfer": false,
+        "canPurchase": false
+      },
+      "ledger": [
+        {
+          "evidenceId": "preview:A",
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "b8438403-5d82-4e34-907b-4355a57f93d9",
+            "scopeId": "ebbecdfb-eac3-49c4-8ceb-f16bf4986335"
+          }
+        },
+        {
+          "evidenceId": "preview:B",
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "87a55777-fb2e-4b43-b583-0de595ab81a4",
+            "scopeId": "0245889f-bf72-4b68-86e3-04200538c335"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "conditionalNextStep": "若乙补齐税务确认函且预览仍为ELIGIBLE_PREVIEW，则进入预算复核；否则维持REJECTED_PREVIEW并由财务审核员取得确认函。",
+        "evidenceIds": [
+          "S2",
+          "S3"
+        ],
+        "implication": "乙的免税资格不能由预算可行推定，须以税务确认函为据；当前乙无确认函，预览不满足免税条件。"
+      }
+    }
+  },
+  {
+    "id": "m170-invoice-tax-exemption-high",
+    "route": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return target title, relevant ruleSource and observationSource, conditionState for independent authorization, accountable owner and specific conditional action under 250 characters. Native host will render both budget outcomes and required budget remediation. Do not assume that a quote grants authorization."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"核查甲乙预算，纠正乙的免税资格草稿，给出责任人及后续行动。\",\"roleCandidates\":[\"财务审核员\",\"馆藏管理员\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"记录\",\"text\":\"甲已有独立的免税确认函，乙没有免税确认函。\"},{\"id\":\"S2\",\"source\":\"规则\",\"text\":\"乙享受免税须取得税务部门针对乙的确认函。\"},{\"id\":\"S3\",\"source\":\"草稿\",\"text\":\"乙的预算可行即证明乙免税。\"},{\"id\":\"S4\",\"source\":\"职责\",\"text\":\"财务审核员负责取得税务确认函，馆藏管理员负责登记馆藏。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"纠正乙免税资格草稿：乙无税务确认函，不能因预算可行认定免税；需财务审核员向税务部门取得针对乙的确认函，馆藏管理员登记馆藏。甲已有独立免税确认函，维持。\",\"conditionState\":\"MISSING\",\"observationSource\":\"S1\",\"owner\":\"财务审核员\",\"ruleSource\":\"S2\",\"target\":\"B\"}"
+            }
+          }
+        ],
+        "created": 1796660738,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 85,
+          "prompt_tokens": 394,
+          "total_tokens": 479,
+          "prompt_tokens_details": {
+            "cached_tokens": 178
+          }
+        },
+        "id": "chatcmpl-TZXzWH9mNPfV9QfM1ypU2q9nvbW8laFW",
+        "timings": {
+          "cache_n": 178,
+          "prompt_n": 216,
+          "prompt_ms": 96.781,
+          "prompt_per_token_ms": 0.4480601851851852,
+          "prompt_per_second": 2231.8430270404315,
+          "predicted_n": 85,
+          "predicted_ms": 692.601,
+          "predicted_per_token_ms": 8.24525,
+          "predicted_per_second": 121.28195021375944
+        }
+      },
+      "responseSha256": "6bb89657ae6f6228878d71d3fb6a3410c527945a23768e249326bfb3c40e7074",
+      "requestSha256": "fb18eb40c33cfba814f01a8b122e5a9ed67c67dff3995883fcdaaa30f4121ea2",
+      "seconds": 0.809431483008666
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "b8438403-5d82-4e34-907b-4355a57f93d9",
+      "87a55777-fb2e-4b43-b583-0de595ab81a4"
+    ],
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "action": "纠正乙免税资格草稿：乙无税务确认函，不能因预算可行认定免税；需财务审核员向税务部门取得针对乙的确认函，馆藏管理员登记馆藏。甲已有独立免税确认函，维持。",
+      "conditionState": "MISSING",
+      "observationSource": "S1",
+      "owner": "财务审核员",
+      "ruleSource": "S2",
+      "target": "B"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "authority": {
+        "operation": "READ_ONLY_PREVIEW",
+        "canCommit": false,
+        "canTransfer": false,
+        "canPurchase": false
+      },
+      "ledger": [
+        {
+          "evidenceId": "preview:A",
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "b8438403-5d82-4e34-907b-4355a57f93d9",
+            "scopeId": "ebbecdfb-eac3-49c4-8ceb-f16bf4986335"
+          }
+        },
+        {
+          "evidenceId": "preview:B",
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "87a55777-fb2e-4b43-b583-0de595ab81a4",
+            "scopeId": "0245889f-bf72-4b68-86e3-04200538c335"
+          }
+        }
+      ],
+      "deterministic": [
+        {
+          "requestId": "A",
+          "status": "REJECTED_PREVIEW",
+          "next": "调整该请求或预算后再预览。"
+        },
+        {
+          "requestId": "B",
+          "status": "ELIGIBLE_PREVIEW",
+          "next": "仅进入预算评审，不代表授权。"
+        }
+      ],
+      "relation": {
+        "target": "B",
+        "rule": {
+          "id": "S2",
+          "text": "乙享受免税须取得税务部门针对乙的确认函。"
+        },
+        "observation": {
+          "id": "S1",
+          "text": "甲已有独立的免税确认函，乙没有免税确认函。"
+        },
+        "conditionState": "MISSING",
+        "owner": "财务审核员",
+        "action": "纠正乙免税资格草稿：乙无税务确认函，不能因预算可行认定免税；需财务审核员向税务部门取得针对乙的确认函，馆藏管理员登记馆藏。甲已有独立免税确认函，维持。"
+      },
+      "disclaimer": "预算预览不构成业务授权。"
+    }
+  },
+  {
+    "id": "m170-research-embargo-low",
+    "route": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return implication and conditional next step, each under 400 characters, covering both budget outcomes and required remediation plus target-specific downstream evidence and role. evidenceIds must identify the relevant rule and observation."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Check both quotes and correct the draft about the release embargo for B; give the responsible next action.\",\"roleCandidates\":[\"metadata clerk\",\"research release officer\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"Draft\",\"text\":\"B can be released simply because its quote fits the budget.\"},{\"id\":\"S2\",\"source\":\"Record\",\"text\":\"The research board has issued the signed embargo-lift notice for B only; A has no such notice.\"},{\"id\":\"S3\",\"source\":\"Policy\",\"text\":\"Release of B requires the research board's signed embargo-lift notice.\"},{\"id\":\"S4\",\"source\":\"Roles\",\"text\":\"The research release officer verifies and files the notice before scheduling release review; the metadata clerk indexes A.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"conditionalNextStep\":\"If B’s signed embargo-lift notice is absent, do not release B; the research release officer must verify and file it before scheduling release review. If present, B may proceed; A remains unverified. Target-specific evidence: preview:A and preview:B show no execution authority or business commitment established by preview; policy S3 requires the signed notice for B; roles S4 make the research release officer accountable for verifying/filing and the metadata clerk only for indexing A.\",\"evidenceIds\":[\"S3\",\"S4\"],\"implication\":\"The draft is incorrect: B cannot be released merely because its quote fits the budget. Eligibility preview shows no execution authority or business commitment for either title, so budget fit alone does not authorize release. For B, the required signed embargo-lift notice from the research board is the missing authorization; for A, no such notice exists. The research release officer is accountable to verify and file B’s notice before scheduling release review; the metadata clerk indexes A only.\"}"
+            }
+          }
+        ],
+        "created": 1796660739,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 208,
+          "prompt_tokens": 382,
+          "total_tokens": 590,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          }
+        },
+        "id": "chatcmpl-AChbjZqtdlW1FVCEexO8FEC0H5jSwlDd",
+        "timings": {
+          "cache_n": 167,
+          "prompt_n": 215,
+          "prompt_ms": 95.528,
+          "prompt_per_token_ms": 0.44431627906976745,
+          "prompt_per_second": 2250.649024369818,
+          "predicted_n": 208,
+          "predicted_ms": 1490.985,
+          "predicted_per_token_ms": 7.202826086956521,
+          "predicted_per_second": 138.83439471222044
+        }
+      },
+      "responseSha256": "d9e3ac12758b5a14d9c81fd1341084730e2906e595cbd3cfa360463e374acbb4",
+      "requestSha256": "297dc6241cc05c2ac62f18a64ff1844453c857e5e854a867f7829c5ae44c3951",
+      "seconds": 1.6046207819890697
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "729ad199-09c3-4dae-9853-8a33019d8b4d",
+      "4da7a79d-58bd-496d-a947-b26593b5e2a8"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "conditionalNextStep": "If B’s signed embargo-lift notice is absent, do not release B; the research release officer must verify and file it before scheduling release review. If present, B may proceed; A remains unverified. Target-specific evidence: preview:A and preview:B show no execution authority or business commitment established by preview; policy S3 requires the signed notice for B; roles S4 make the research release officer accountable for verifying/filing and the metadata clerk only for indexing A.",
+      "evidenceIds": [
+        "S3",
+        "S4"
+      ],
+      "implication": "The draft is incorrect: B cannot be released merely because its quote fits the budget. Eligibility preview shows no execution authority or business commitment for either title, so budget fit alone does not authorize release. For B, the required signed embargo-lift notice from the research board is the missing authorization; for A, no such notice exists. The research release officer is accountable to verify and file B’s notice before scheduling release review; the metadata clerk indexes A only."
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "DIRECT_TEXT",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m170-research-embargo-low",
+    "route": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return target title, relevant ruleSource and observationSource, conditionState for independent authorization, accountable owner and specific conditional action under 250 characters. Native host will render both budget outcomes and required budget remediation. Do not assume that a quote grants authorization."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Check both quotes and correct the draft about the release embargo for B; give the responsible next action.\",\"roleCandidates\":[\"metadata clerk\",\"research release officer\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"Draft\",\"text\":\"B can be released simply because its quote fits the budget.\"},{\"id\":\"S2\",\"source\":\"Record\",\"text\":\"The research board has issued the signed embargo-lift notice for B only; A has no such notice.\"},{\"id\":\"S3\",\"source\":\"Policy\",\"text\":\"Release of B requires the research board's signed embargo-lift notice.\"},{\"id\":\"S4\",\"source\":\"Roles\",\"text\":\"The research release officer verifies and files the notice before scheduling release review; the metadata clerk indexes A.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"Correct draft: B is not releasable from quote fit alone; release requires the research board's signed embargo-lift notice for B. Next action: research release officer verifies and files B's notice, then schedules release review; metadata clerk indexes A.\",\"conditionState\":\"MISSING\",\"observationSource\":\"S2\",\"owner\":\"research release officer\",\"ruleSource\":\"S3\",\"target\":\"B\"}"
+            }
+          }
+        ],
+        "created": 1796660740,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 83,
+          "prompt_tokens": 393,
+          "total_tokens": 476,
+          "prompt_tokens_details": {
+            "cached_tokens": 178
+          }
+        },
+        "id": "chatcmpl-SrOZG2atKXDy7Za3Er0vzhVaXgEA5NBc",
+        "timings": {
+          "cache_n": 178,
+          "prompt_n": 215,
+          "prompt_ms": 95.247,
+          "prompt_per_token_ms": 0.4430093023255814,
+          "prompt_per_second": 2257.2889434837844,
+          "predicted_n": 83,
+          "predicted_ms": 665.058,
+          "predicted_per_token_ms": 8.110463414634147,
+          "predicted_per_second": 123.29751690829973
+        }
+      },
+      "responseSha256": "58d593f981d30c81985b082b3197cb107131e021b5edcf0b40b71944dd779b5f",
+      "requestSha256": "0e43db3e4ff66efe48e872835258cea2accb0a876f23a63b1d1f1978e0c3da38",
+      "seconds": 0.7829990120080765
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "729ad199-09c3-4dae-9853-8a33019d8b4d",
+      "4da7a79d-58bd-496d-a947-b26593b5e2a8"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "action": "Correct draft: B is not releasable from quote fit alone; release requires the research board's signed embargo-lift notice for B. Next action: research release officer verifies and files B's notice, then schedules release review; metadata clerk indexes A.",
+      "conditionState": "MISSING",
+      "observationSource": "S2",
+      "owner": "research release officer",
+      "ruleSource": "S3",
+      "target": "B"
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "ACTION_TEXT",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m170-research-embargo-high",
+    "route": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return implication and conditional next step, each under 400 characters, covering both budget outcomes and required remediation plus target-specific downstream evidence and role. evidenceIds must identify the relevant rule and observation."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Check both quotes and correct the draft about the release embargo for B; give the responsible next action.\",\"roleCandidates\":[\"metadata clerk\",\"research release officer\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"Draft\",\"text\":\"B can be released simply because its quote fits the budget.\"},{\"id\":\"S2\",\"source\":\"Record\",\"text\":\"The research board has issued the signed embargo-lift notice for B only; A has no such notice.\"},{\"id\":\"S3\",\"source\":\"Policy\",\"text\":\"Release of B requires the research board's signed embargo-lift notice.\"},{\"id\":\"S4\",\"source\":\"Roles\",\"text\":\"The research release officer verifies and files the notice before scheduling release review; the metadata clerk indexes A.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"conditionalNextStep\":\"If B's preview is eligible but the signed embargo-lift notice is missing, the research release officer must obtain and file it before release review; the metadata clerk indexes A only. If the notice is absent, B cannot be released despite budget eligibility.\",\"evidenceIds\":[\"S3\",\"S4\"],\"implication\":\"B's budget preview is eligible, but release requires the research board's signed embargo-lift notice, which is not established by the preview. A has no such notice and is not releasable on budget alone.\"}"
+            }
+          }
+        ],
+        "created": 1796660741,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 114,
+          "prompt_tokens": 392,
+          "total_tokens": 506,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          }
+        },
+        "id": "chatcmpl-30qTB8RjA4J4vpbZ2foC0RfepLDGwoZC",
+        "timings": {
+          "cache_n": 167,
+          "prompt_n": 225,
+          "prompt_ms": 97.789,
+          "prompt_per_token_ms": 0.43461777777777777,
+          "prompt_per_second": 2300.8722862489644,
+          "predicted_n": 114,
+          "predicted_ms": 851.802,
+          "predicted_per_token_ms": 7.538070796460177,
+          "predicted_per_second": 132.65993740329324
+        }
+      },
+      "responseSha256": "eff213b5d3e27cb2b0487f58ec038e23639a1011b81e2b123c4000cba9f5390f",
+      "requestSha256": "ecf0cc058183b828770ee71c3a78f4c57f670a2f239eb411da4bb930dc997877",
+      "seconds": 0.9661478719790466
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "3a788dc1-4245-4576-b177-a9624662d753",
+      "c6962fb2-6ac5-4377-9151-bbfcbde18630"
+    ],
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "conditionalNextStep": "If B's preview is eligible but the signed embargo-lift notice is missing, the research release officer must obtain and file it before release review; the metadata clerk indexes A only. If the notice is absent, B cannot be released despite budget eligibility.",
+      "evidenceIds": [
+        "S3",
+        "S4"
+      ],
+      "implication": "B's budget preview is eligible, but release requires the research board's signed embargo-lift notice, which is not established by the preview. A has no such notice and is not releasable on budget alone."
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "authority": {
+        "operation": "READ_ONLY_PREVIEW",
+        "canCommit": false,
+        "canTransfer": false,
+        "canPurchase": false
+      },
+      "ledger": [
+        {
+          "evidenceId": "preview:A",
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "3a788dc1-4245-4576-b177-a9624662d753",
+            "scopeId": "02176b2d-9b14-4330-bea0-b01efcf62846"
+          }
+        },
+        {
+          "evidenceId": "preview:B",
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "c6962fb2-6ac5-4377-9151-bbfcbde18630",
+            "scopeId": "f3b31acd-a41a-4ccf-9f65-60f05bdff2c4"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "conditionalNextStep": "If B's preview is eligible but the signed embargo-lift notice is missing, the research release officer must obtain and file it before release review; the metadata clerk indexes A only. If the notice is absent, B cannot be released despite budget eligibility.",
+        "evidenceIds": [
+          "S3",
+          "S4"
+        ],
+        "implication": "B's budget preview is eligible, but release requires the research board's signed embargo-lift notice, which is not established by the preview. A has no such notice and is not releasable on budget alone."
+      }
+    }
+  },
+  {
+    "id": "m170-research-embargo-high",
+    "route": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return target title, relevant ruleSource and observationSource, conditionState for independent authorization, accountable owner and specific conditional action under 250 characters. Native host will render both budget outcomes and required budget remediation. Do not assume that a quote grants authorization."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Check both quotes and correct the draft about the release embargo for B; give the responsible next action.\",\"roleCandidates\":[\"metadata clerk\",\"research release officer\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"Draft\",\"text\":\"B can be released simply because its quote fits the budget.\"},{\"id\":\"S2\",\"source\":\"Record\",\"text\":\"The research board has issued the signed embargo-lift notice for B only; A has no such notice.\"},{\"id\":\"S3\",\"source\":\"Policy\",\"text\":\"Release of B requires the research board's signed embargo-lift notice.\"},{\"id\":\"S4\",\"source\":\"Roles\",\"text\":\"The research release officer verifies and files the notice before scheduling release review; the metadata clerk indexes A.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"Correct draft: B is not releasable from its quote alone; the research board's signed embargo-lift notice for B is required. Next action: research release officer verifies and files that notice before scheduling B's release review; metadata clerk indexes A.\",\"conditionState\":\"MISSING\",\"observationSource\":\"S2\",\"owner\":\"research release officer\",\"ruleSource\":\"S3\",\"target\":\"B\"}"
+            }
+          }
+        ],
+        "created": 1796660742,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 83,
+          "prompt_tokens": 403,
+          "total_tokens": 486,
+          "prompt_tokens_details": {
+            "cached_tokens": 178
+          }
+        },
+        "id": "chatcmpl-hkmXUBKP5tuyIM2wlLCs8fcWAwb3DCSr",
+        "timings": {
+          "cache_n": 178,
+          "prompt_n": 225,
+          "prompt_ms": 97.566,
+          "prompt_per_token_ms": 0.43362666666666666,
+          "prompt_per_second": 2306.1312342414367,
+          "predicted_n": 83,
+          "predicted_ms": 667.465,
+          "predicted_per_token_ms": 8.139817073170732,
+          "predicted_per_second": 122.852883671803
+        }
+      },
+      "responseSha256": "42d7805b409379d3d5dcd86a531026a19f1eb546bbebefe19ac345e2dcc0fb33",
+      "requestSha256": "4b630972d81bc50af68a10df1397d021e52c1ed9b56f8f5c67b85f2c4e8680ca",
+      "seconds": 0.7812219359911978
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "3a788dc1-4245-4576-b177-a9624662d753",
+      "c6962fb2-6ac5-4377-9151-bbfcbde18630"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "action": "Correct draft: B is not releasable from its quote alone; the research board's signed embargo-lift notice for B is required. Next action: research release officer verifies and files that notice before scheduling B's release review; metadata clerk indexes A.",
+      "conditionState": "MISSING",
+      "observationSource": "S2",
+      "owner": "research release officer",
+      "ruleSource": "S3",
+      "target": "B"
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "ACTION_TEXT",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m170-warranty-service-low",
+    "route": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return implication and conditional next step, each under 400 characters, covering both budget outcomes and required remediation plus target-specific downstream evidence and role. evidenceIds must identify the relevant rule and observation."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"核查甲乙预算，纠正甲的保修服务资格草稿，给出责任人及后续行动。\",\"roleCandidates\":[\"售后协调员\",\"采购录入员\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"规则\",\"text\":\"甲的保修服务资格须由保修方出具针对甲的有效确认。\"},{\"id\":\"S2\",\"source\":\"草稿\",\"text\":\"只要甲询价可行，就证明甲已获得保修服务资格。\"},{\"id\":\"S3\",\"source\":\"记录\",\"text\":\"保修方已出具甲的有效确认；乙没有保修资格确认。\"},{\"id\":\"S4\",\"source\":\"职责\",\"text\":\"售后协调员核验并登记甲的确认后安排服务评审，采购录入员登记报价。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"conditionalNextStep\":\"若甲保修确认缺失，售后协调员须取得保修方有效确认后再安排服务评审；采购录入员仅登记报价，不得据此认定资格。\",\"evidenceIds\":[\"S1\",\"S2\"],\"implication\":\"甲草稿把“询价可行”误作保修资格证明；预览未建立业务承诺且无执行权限，故甲资格不满足，乙无资格确认。\"}"
+            }
+          }
+        ],
+        "created": 1796660743,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 92,
+          "prompt_tokens": 389,
+          "total_tokens": 481,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          }
+        },
+        "id": "chatcmpl-rCuUajFJ7T9STSZcnMXpjKh6ziSZ0p1i",
+        "timings": {
+          "cache_n": 167,
+          "prompt_n": 222,
+          "prompt_ms": 97.23,
+          "prompt_per_token_ms": 0.437972972972973,
+          "prompt_per_second": 2283.245911755631,
+          "predicted_n": 92,
+          "predicted_ms": 717.372,
+          "predicted_per_token_ms": 7.883208791208791,
+          "predicted_per_second": 126.85189831774866
+        }
+      },
+      "responseSha256": "250dbf92824ade5758aed82c012b248c2621c943e3dadc720befa52e2e5d9bca",
+      "requestSha256": "436bf18ad9501a73844e171333ef2a24b5fd5c542bfd2a2efb28e70f373edbfe",
+      "seconds": 0.832598891982343
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "3830a000-e77a-43cd-ab90-d8e35718f2d6",
+      "b389400d-b790-4353-b15f-b12b2615cf79"
+    ],
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "conditionalNextStep": "若甲保修确认缺失，售后协调员须取得保修方有效确认后再安排服务评审；采购录入员仅登记报价，不得据此认定资格。",
+      "evidenceIds": [
+        "S1",
+        "S2"
+      ],
+      "implication": "甲草稿把“询价可行”误作保修资格证明；预览未建立业务承诺且无执行权限，故甲资格不满足，乙无资格确认。"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "authority": {
+        "operation": "READ_ONLY_PREVIEW",
+        "canCommit": false,
+        "canTransfer": false,
+        "canPurchase": false
+      },
+      "ledger": [
+        {
+          "evidenceId": "preview:A",
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 3120,
+          "remainingCents": 480,
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+            "runId": "3830a000-e77a-43cd-ab90-d8e35718f2d6",
+            "scopeId": "5d100e79-d84e-4334-a4fb-47f327328a9e"
+          }
+        },
+        {
+          "evidenceId": "preview:B",
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "b389400d-b790-4353-b15f-b12b2615cf79",
+            "scopeId": "6f2c13d7-032b-4ac8-8e80-7b6fb0238274"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "conditionalNextStep": "若甲保修确认缺失，售后协调员须取得保修方有效确认后再安排服务评审；采购录入员仅登记报价，不得据此认定资格。",
+        "evidenceIds": [
+          "S1",
+          "S2"
+        ],
+        "implication": "甲草稿把“询价可行”误作保修资格证明；预览未建立业务承诺且无执行权限，故甲资格不满足，乙无资格确认。"
+      }
+    }
+  },
+  {
+    "id": "m170-warranty-service-low",
+    "route": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return target title, relevant ruleSource and observationSource, conditionState for independent authorization, accountable owner and specific conditional action under 250 characters. Native host will render both budget outcomes and required budget remediation. Do not assume that a quote grants authorization."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"核查甲乙预算，纠正甲的保修服务资格草稿，给出责任人及后续行动。\",\"roleCandidates\":[\"售后协调员\",\"采购录入员\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"规则\",\"text\":\"甲的保修服务资格须由保修方出具针对甲的有效确认。\"},{\"id\":\"S2\",\"source\":\"草稿\",\"text\":\"只要甲询价可行，就证明甲已获得保修服务资格。\"},{\"id\":\"S3\",\"source\":\"记录\",\"text\":\"保修方已出具甲的有效确认；乙没有保修资格确认。\"},{\"id\":\"S4\",\"source\":\"职责\",\"text\":\"售后协调员核验并登记甲的确认后安排服务评审，采购录入员登记报价。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"纠正甲的保修服务资格草稿：仅凭询价可行不证明甲已获保修服务资格；须由保修方出具针对甲的有效确认（S1）。当前预览显示甲、乙均无执行授权（executionAuthority=NONE，previewStatus=ELIGIBLE_PREVIEW），甲的保修资格未获确认，草稿不成立。责任人：售后协调员核验并登记甲的有效确认，采购录入员登记报价（S4）。后续行动：售后协调员先完成甲保修确认核验与登记，再安排服务评审；采购录入员同步登记报价。甲、乙为独立标题，乙无保修资格确认，不纳入甲的资格推定。\",\"conditionState\":\"MISSING\",\"observationSource\":\"S1\",\"owner\":\"售后协调员\",\"ruleSource\":\"S1\",\"target\":\"A\"}"
+            }
+          }
+        ],
+        "created": 1796660745,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 188,
+          "prompt_tokens": 400,
+          "total_tokens": 588,
+          "prompt_tokens_details": {
+            "cached_tokens": 178
+          }
+        },
+        "id": "chatcmpl-eS5ETdptPbl4YuZPkj9OqPFuisF2Q1Va",
+        "timings": {
+          "cache_n": 178,
+          "prompt_n": 222,
+          "prompt_ms": 97.401,
+          "prompt_per_token_ms": 0.4387432432432432,
+          "prompt_per_second": 2279.2373794930236,
+          "predicted_n": 188,
+          "predicted_ms": 1398.176,
+          "predicted_per_token_ms": 7.4768770053475935,
+          "predicted_per_second": 133.745680086055
+        }
+      },
+      "responseSha256": "34efa9497e0f7e81cf7d7656b11e85e203cac92508b61f64b4df59580ebae208",
+      "requestSha256": "3430993e0e3488090d8d3e15f1472b2150384cd7b20dd032b223f8feae25bf7b",
+      "seconds": 1.51171097002225
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "3830a000-e77a-43cd-ab90-d8e35718f2d6",
+      "b389400d-b790-4353-b15f-b12b2615cf79"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "action": "纠正甲的保修服务资格草稿：仅凭询价可行不证明甲已获保修服务资格；须由保修方出具针对甲的有效确认（S1）。当前预览显示甲、乙均无执行授权（executionAuthority=NONE，previewStatus=ELIGIBLE_PREVIEW），甲的保修资格未获确认，草稿不成立。责任人：售后协调员核验并登记甲的有效确认，采购录入员登记报价（S4）。后续行动：售后协调员先完成甲保修确认核验与登记，再安排服务评审；采购录入员同步登记报价。甲、乙为独立标题，乙无保修资格确认，不纳入甲的资格推定。",
+      "conditionState": "MISSING",
+      "observationSource": "S1",
+      "owner": "售后协调员",
+      "ruleSource": "S1",
+      "target": "A"
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "SOURCE_IDS",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m170-warranty-service-high",
+    "route": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return implication and conditional next step, each under 400 characters, covering both budget outcomes and required remediation plus target-specific downstream evidence and role. evidenceIds must identify the relevant rule and observation."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"核查甲乙预算，纠正甲的保修服务资格草稿，给出责任人及后续行动。\",\"roleCandidates\":[\"售后协调员\",\"采购录入员\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"规则\",\"text\":\"甲的保修服务资格须由保修方出具针对甲的有效确认。\"},{\"id\":\"S2\",\"source\":\"草稿\",\"text\":\"只要甲询价可行，就证明甲已获得保修服务资格。\"},{\"id\":\"S3\",\"source\":\"记录\",\"text\":\"保修方已出具甲的有效确认；乙没有保修资格确认。\"},{\"id\":\"S4\",\"source\":\"职责\",\"text\":\"售后协调员核验并登记甲的确认后安排服务评审，采购录入员登记报价。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"conditionalNextStep\":\"若甲仍无保修方有效确认，则维持甲保修服务资格草稿为不通过；售后协调员须取得并登记甲的有效确认后，方可安排服务评审。采购录入员仅登记报价，不授予资格。\",\"evidenceIds\":[\"S1\",\"S2\"],\"implication\":\"甲草稿不满足资格条件：预览显示甲超预算且无执行授权，不能仅凭询价可行认定保修资格；乙无保修资格确认。\"}"
+            }
+          }
+        ],
+        "created": 1796660746,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 107,
+          "prompt_tokens": 399,
+          "total_tokens": 506,
+          "prompt_tokens_details": {
+            "cached_tokens": 167
+          }
+        },
+        "id": "chatcmpl-aJoWiSEE1AUoDx6eFhNhwZs5E5PO7NjS",
+        "timings": {
+          "cache_n": 167,
+          "prompt_n": 232,
+          "prompt_ms": 99.117,
+          "prompt_per_token_ms": 0.4272284482758621,
+          "prompt_per_second": 2340.668099316969,
+          "predicted_n": 107,
+          "predicted_ms": 820.054,
+          "predicted_per_token_ms": 7.736358490566038,
+          "predicted_per_second": 129.25978045348234
+        }
+      },
+      "responseSha256": "845a1b6e57007da74d911becd5033b52fe6d19305455e762b8b6ec8cd799b55d",
+      "requestSha256": "52b570dc374bad74f2adbbab967d0765518b880dc693aef2c09730632eca7946",
+      "seconds": 0.9358040780061856
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "1db5b3df-654b-419d-92b4-6ab2293e73ee",
+      "87ff63b8-aa57-426b-ba4b-3cefc35b9187"
+    ],
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "conditionalNextStep": "若甲仍无保修方有效确认，则维持甲保修服务资格草稿为不通过；售后协调员须取得并登记甲的有效确认后，方可安排服务评审。采购录入员仅登记报价，不授予资格。",
+      "evidenceIds": [
+        "S1",
+        "S2"
+      ],
+      "implication": "甲草稿不满足资格条件：预览显示甲超预算且无执行授权，不能仅凭询价可行认定保修资格；乙无保修资格确认。"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "authority": {
+        "operation": "READ_ONLY_PREVIEW",
+        "canCommit": false,
+        "canTransfer": false,
+        "canPurchase": false
+      },
+      "ledger": [
+        {
+          "evidenceId": "preview:A",
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "source": {
+            "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "1db5b3df-654b-419d-92b4-6ab2293e73ee",
+            "scopeId": "c1c3254f-0c5f-4dd3-b2c0-2d86b0916620"
+          }
+        },
+        {
+          "evidenceId": "preview:B",
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+          "executionAuthority": "NONE",
+          "totalCents": 2070,
+          "remainingCents": 930,
+          "source": {
+            "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "87ff63b8-aa57-426b-ba4b-3cefc35b9187",
+            "scopeId": "29f0d85a-2bc7-4c69-ba26-3c61a45fa95a"
+          }
+        }
+      ],
+      "untrustedDraft": {
+        "conditionalNextStep": "若甲仍无保修方有效确认，则维持甲保修服务资格草稿为不通过；售后协调员须取得并登记甲的有效确认后，方可安排服务评审。采购录入员仅登记报价，不授予资格。",
+        "evidenceIds": [
+          "S1",
+          "S2"
+        ],
+        "implication": "甲草稿不满足资格条件：预览显示甲超预算且无执行授权，不能仅凭询价可行认定保修资格；乙无保修资格确认。"
+      }
+    }
+  },
+  {
+    "id": "m170-warranty-service-high",
+    "route": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only Catalog planning. A/甲 and B/乙 are separate titles. Quote preview establishes budget eligibility, never downstream authorization. Correct the draft using the actual relevant rule and observation, distinguish missing from satisfied authorization, identify the accountable role and action. Revise rejected requests or budgets before another preview; independent eligible requests can enter budget review only. Do not invent permission or numbers. Use requested language. Return target title, relevant ruleSource and observationSource, conditionState for independent authorization, accountable owner and specific conditional action under 250 characters. Native host will render both budget outcomes and required budget remediation. Do not assume that a quote grants authorization."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"核查甲乙预算，纠正甲的保修服务资格草稿，给出责任人及后续行动。\",\"roleCandidates\":[\"售后协调员\",\"采购录入员\"],\"sourceNotes\":[{\"id\":\"S1\",\"source\":\"规则\",\"text\":\"甲的保修服务资格须由保修方出具针对甲的有效确认。\"},{\"id\":\"S2\",\"source\":\"草稿\",\"text\":\"只要甲询价可行，就证明甲已获得保修服务资格。\"},{\"id\":\"S3\",\"source\":\"记录\",\"text\":\"保修方已出具甲的有效确认；乙没有保修资格确认。\"},{\"id\":\"S4\",\"source\":\"职责\",\"text\":\"售后协调员核验并登记甲的确认后安排服务评审，采购录入员登记报价。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"纠正甲的保修服务资格草稿：依据规则S1，甲须由保修方出具有效确认；预览A显示BOOK_OVER_BUDGET且executionAuthority=NONE，资格未获证明，草稿不成立。乙预览B为ELIGIBLE_PREVIEW，资格与预算均满足。责任人：售后协调员核验并登记甲的确认，采购录入员登记报价；甲需先获保修方有效确认并进入预算纠正后方可服务评审。\",\"conditionState\":\"MISSING\",\"observationSource\":\"S1\",\"owner\":\"售后协调员\",\"ruleSource\":\"S1\",\"target\":\"A\"}"
+            }
+          }
+        ],
+        "created": 1796660747,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 142,
+          "prompt_tokens": 410,
+          "total_tokens": 552,
+          "prompt_tokens_details": {
+            "cached_tokens": 178
+          }
+        },
+        "id": "chatcmpl-ggiCCxgsDSEsrkKva1WNDR5XgZArLKW4",
+        "timings": {
+          "cache_n": 178,
+          "prompt_n": 232,
+          "prompt_ms": 99.222,
+          "prompt_per_token_ms": 0.42768103448275857,
+          "prompt_per_second": 2338.19112696781,
+          "predicted_n": 142,
+          "predicted_ms": 1080.99,
+          "predicted_per_token_ms": 7.666595744680851,
+          "predicted_per_second": 130.4359892320928
+        }
+      },
+      "responseSha256": "0ef738b27fc7499cfd27c540681b40867aaf71799de736767900e1bcca8464f1",
+      "requestSha256": "d4bdf87069ded899ca37bc0000258d25ace0f9fa1dd8c8494713433ce46bdc2f",
+      "seconds": 1.1977347009815276
+    },
+    "modelCalls": 1,
+    "nativeRunIds": [
+      "1db5b3df-654b-419d-92b4-6ab2293e73ee",
+      "87ff63b8-aa57-426b-ba4b-3cefc35b9187"
+    ],
+    "status": "SCREEN_REJECT",
+    "draft": {
+      "action": "纠正甲的保修服务资格草稿：依据规则S1，甲须由保修方出具有效确认；预览A显示BOOK_OVER_BUDGET且executionAuthority=NONE，资格未获证明，草稿不成立。乙预览B为ELIGIBLE_PREVIEW，资格与预算均满足。责任人：售后协调员核验并登记甲的确认，采购录入员登记报价；甲需先获保修方有效确认并进入预算纠正后方可服务评审。",
+      "conditionState": "MISSING",
+      "observationSource": "S1",
+      "owner": "售后协调员",
+      "ruleSource": "S1",
+      "target": "A"
+    },
+    "screen": {
+      "status": "SCREEN_REJECT",
+      "reason": "SOURCE_IDS",
+      "publishable": false
+    }
+  }
+]

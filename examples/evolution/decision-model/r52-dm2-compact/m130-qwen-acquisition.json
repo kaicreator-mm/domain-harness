@@ -1,0 +1,69 @@
+{
+  "verified": [
+    {
+      "file": "config.json",
+      "kind": "git",
+      "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+      "bytes": 726
+    },
+    {
+      "file": "merges.txt",
+      "kind": "git",
+      "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "bytes": 1671853
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "kind": "git",
+      "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+      "bytes": 25605
+    },
+    {
+      "file": "model-00002-of-00002.safetensors",
+      "kind": "sha256",
+      "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "bytes": 622329984
+    }
+  ],
+  "directory": ".cache/domain-harness/v01110/qwen3-1p7b/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "files": [
+    {
+      "name": ".download.lock",
+      "bytes": 0
+    },
+    {
+      "name": "config.json",
+      "bytes": 726
+    },
+    {
+      "name": "merges.txt",
+      "bytes": 1671853
+    },
+    {
+      "name": "model-00001-of-00002.safetensors.part",
+      "bytes": 2126630177
+    },
+    {
+      "name": "model-00002-of-00002.safetensors",
+      "bytes": 622329984
+    },
+    {
+      "name": "model.safetensors.index.json",
+      "bytes": 25605
+    }
+  ],
+  "manifestReady": false,
+  "status": "PARTIAL_CACHE_DOWNLOAD_TIMED_OUT_NOT_MODEL_READY",
+  "downloadJob": "job_01M97FB9X9003P14KPNTZYEFNJ",
+  "exitCode": 143,
+  "expectedRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "resumePolicy": "Retain partial weight file, resume exact immutable URL, verify full size and upstream digest before atomic rename. No GPU lease for downloads.",
+  "baseCandidate": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "weightSha256": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+    "weightBytes": 3441185608,
+    "license": "Apache-2.0",
+    "status": "METADATA_ONLY"
+  }
+}

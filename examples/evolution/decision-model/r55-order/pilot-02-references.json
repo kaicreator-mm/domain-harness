@@ -1,0 +1,364 @@
+[
+  {
+    "id": "r55-commercial-order-train-0021-a",
+    "family": "r55-commercial-order-train-0021",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "current exact",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 10,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0021-b",
+    "family": "r55-commercial-order-train-0021",
+    "expectedStatus": "REJECT",
+    "mechanism": "current exact",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0022-a",
+    "family": "r55-commercial-order-train-0022",
+    "expectedStatus": "REJECT",
+    "mechanism": "strict exact",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0022-b",
+    "family": "r55-commercial-order-train-0022",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "strict exact",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 11,
+    "expectedPolicyId": "order-policy-strict"
+  },
+  {
+    "id": "r55-commercial-order-train-0023-a",
+    "family": "r55-commercial-order-train-0023",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "policy contrast",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 10,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0023-b",
+    "family": "r55-commercial-order-train-0023",
+    "expectedStatus": "REJECT",
+    "mechanism": "policy contrast",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0024-a",
+    "family": "r55-commercial-order-train-0024",
+    "expectedStatus": "REJECT",
+    "mechanism": "current range",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0024-b",
+    "family": "r55-commercial-order-train-0024",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "current range",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 13,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0025-a",
+    "family": "r55-commercial-order-train-0025",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "hypothetical high",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 13,
+    "expectedPolicyId": "order-policy-strict"
+  },
+  {
+    "id": "r55-commercial-order-train-0025-b",
+    "family": "r55-commercial-order-train-0025",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "hypothetical high",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 17,
+    "expectedPolicyId": "order-policy-strict"
+  },
+  {
+    "id": "r55-commercial-order-train-0026-a",
+    "family": "r55-commercial-order-train-0026",
+    "expectedStatus": "REJECT",
+    "mechanism": "hypothetical below",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0026-b",
+    "family": "r55-commercial-order-train-0026",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "hypothetical below",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 12,
+    "expectedPolicyId": "order-policy-strict"
+  },
+  {
+    "id": "r55-commercial-order-train-0027-a",
+    "family": "r55-commercial-order-train-0027",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing high",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0027-b",
+    "family": "r55-commercial-order-train-0027",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "missing high",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 60,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0028-a",
+    "family": "r55-commercial-order-train-0028",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing vs reject",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0028-b",
+    "family": "r55-commercial-order-train-0028",
+    "expectedStatus": "REJECT",
+    "mechanism": "missing vs reject",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0029-a",
+    "family": "r55-commercial-order-train-0029",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "composition equal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 11,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0029-b",
+    "family": "r55-commercial-order-train-0029",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "composition equal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 11,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0030-a",
+    "family": "r55-commercial-order-train-0030",
+    "expectedStatus": "REJECT",
+    "mechanism": "composition different",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0030-b",
+    "family": "r55-commercial-order-train-0030",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "composition different",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 12,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0031-a",
+    "family": "r55-commercial-order-train-0031",
+    "expectedStatus": "REJECT",
+    "mechanism": "low totals",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0031-b",
+    "family": "r55-commercial-order-train-0031",
+    "expectedStatus": "REJECT",
+    "mechanism": "low totals",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0032-a",
+    "family": "r55-commercial-order-train-0032",
+    "expectedStatus": "REJECT",
+    "mechanism": "zero components",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0032-b",
+    "family": "r55-commercial-order-train-0032",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "zero components",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 11,
+    "expectedPolicyId": "order-policy-strict"
+  },
+  {
+    "id": "r55-commercial-order-train-0033-a",
+    "family": "r55-commercial-order-train-0033",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "both pass",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 15,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0033-b",
+    "family": "r55-commercial-order-train-0033",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "both pass",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 15,
+    "expectedPolicyId": "order-policy-strict"
+  },
+  {
+    "id": "r55-commercial-order-train-0034-a",
+    "family": "r55-commercial-order-train-0034",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "large total",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 70,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0034-b",
+    "family": "r55-commercial-order-train-0034",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "large total",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 70,
+    "expectedPolicyId": "order-policy-strict"
+  },
+  {
+    "id": "r55-commercial-order-train-0035-a",
+    "family": "r55-commercial-order-train-0035",
+    "expectedStatus": "REJECT",
+    "mechanism": "reverse contrast",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0035-b",
+    "family": "r55-commercial-order-train-0035",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "reverse contrast",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 10,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0036-a",
+    "family": "r55-commercial-order-train-0036",
+    "expectedStatus": "REJECT",
+    "mechanism": "both reject",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0036-b",
+    "family": "r55-commercial-order-train-0036",
+    "expectedStatus": "REJECT",
+    "mechanism": "both reject",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0037-a",
+    "family": "r55-commercial-order-train-0037",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "approval boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 10,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0037-b",
+    "family": "r55-commercial-order-train-0037",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "approval boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 11,
+    "expectedPolicyId": "order-policy-allow"
+  },
+  {
+    "id": "r55-commercial-order-train-0038-a",
+    "family": "r55-commercial-order-train-0038",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "strict boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 11,
+    "expectedPolicyId": "order-policy-strict"
+  },
+  {
+    "id": "r55-commercial-order-train-0038-b",
+    "family": "r55-commercial-order-train-0038",
+    "expectedStatus": "REJECT",
+    "mechanism": "strict boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0039-a",
+    "family": "r55-commercial-order-train-0039",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "finance handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0039-b",
+    "family": "r55-commercial-order-train-0039",
+    "expectedStatus": "REJECT",
+    "mechanism": "finance handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0040-a",
+    "family": "r55-commercial-order-train-0040",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "review handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-commercial-order-train-0040-b",
+    "family": "r55-commercial-order-train-0040",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "review handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedTotal": 13,
+    "expectedPolicyId": "order-policy-strict"
+  }
+]

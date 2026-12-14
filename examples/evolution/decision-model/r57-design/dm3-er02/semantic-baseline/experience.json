@@ -1,0 +1,14 @@
+{
+  "id": "R57-DM3-11",
+  "status": "ACTUAL_LOCAL_CPU_FIT_SMALL_POSITIVE_DEVELOPMENT_COVERAGE_NOT_QUALIFIED",
+  "sourceHead": "f1418bc2ec158907b1a9a7227f73ed6f5c2a4d69",
+  "execution": "job_01M9QGV2FQ009AH64DGP635JJK",
+  "exit": 0,
+  "resultSha256": "5dc40fecf44ad782e2c6d93f03f5ec8a42c457446c57e36af6cdf0eedd1b985e",
+  "assetSha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d",
+  "result": "New bilingual authored train80/cal24/dev40, distinct exact normalized text forms144; 2 actual fits, 1450 parameters per model, logistic120 updates and loss0.693147->0.297321. Frozen calibration zero wrong preview. Dev always ASK/native20/40, logistic23/40 (3/20 correct preview,0 wrong), Bernoulli NB21/40 (1/20 correct preview,0 wrong). Eight invalid fact controls per method; actual model serialization/reload score parity. Weak positive coverage, not sufficient for adoption.",
+  "method": "When native rule development saturation fails on an independent panel, compare genuinely different trainable mechanisms on a separately authored dataset. Calibrate abstention on calibration only, preserve paired intent families, and measure useful correct preview against the ASK control. Do not maximize accuracy by relaxing wrong-preview limits, tune on consumed independent references or count repeated fact variants as distinct text forms.",
+  "scope": "Standalone additive local CPU research comparator, not the blocked DM2 two-stage operation, not consumption of unreleased teacher assets, not a formal registered successor/adoption contract.",
+  "limitations": "Small same-author train/cal/dev panel, not an independent qualification; no semantic disjointness guarantee beyond authored family split and exact normalized text uniqueness within new data. No old independent references or teacher candidate data loaded. No provider call, GPU dispatch, production qualification or ER02 aggregate closure.",
+  "next": "Stop repeating this tiny lexical recipe to force a result. A distinct pretrained semantic representation is a more relevant future comparison; require its own permitted scope, fit/cal/dev separation and new independent evaluation."
+}

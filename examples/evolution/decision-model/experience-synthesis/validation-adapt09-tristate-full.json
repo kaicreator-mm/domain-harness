@@ -1,0 +1,15 @@
+{
+  "totalCuratedRecords": 45,
+  "deltaRecords": 15,
+  "totalCuratedRefs": 99,
+  "status": "SOURCE_IDENTITY_AND_STRUCTURE_PASS_NOT_SEMANTIC_QUALIFICATION",
+  "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be",
+  "versions": 7,
+  "documents": 73,
+  "sections": 713,
+  "steps": 659,
+  "assets": 582,
+  "curatedRecords": 30,
+  "curatedRefs": 57,
+  "executionAuthorized": false
+}

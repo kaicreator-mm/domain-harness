@@ -1,0 +1,4789 @@
+{
+  "status": "TRAIN_CANDIDATE_D0_FULFILLMENT_TECHNICAL_PASS",
+  "trainCases": 220,
+  "heldTrainCases": 0,
+  "counts": {
+    "COMPLETE": 162,
+    "UNKNOWN": 46,
+    "REJECT": 12
+  },
+  "actions": {
+    "REPORT_FULL_QUANTITY_POSSIBLE": 88,
+    "REPORT_PARTIAL_POSSIBLE": 52,
+    "REPORT_NO_STOCK": 22,
+    "VERIFY_STOCK": 34,
+    "CORRECT_INPUT": 12,
+    "VERIFY_RULE": 12
+  },
+  "languages": {
+    "en": 110,
+    "zh": 110
+  },
+  "negativeFixtures": 9,
+  "newNativeCalls": 0,
+  "modelCalls": 0,
+  "semanticScored": 0,
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Existing synthetic stock receipts; quantities independently recomputed from snapshot, no fresh stock lookup or reservation. Host supplies verified world digest; not source authentication or independent semantic evaluation.",
+  "artifacts": [
+    {
+      "caseId": "r55-inventory-fulfillment-train-0041-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a3d3989748295b28d8fec1aef63c0b24a933cd76085d2361c36ae85ffb9f16bd",
+        "worldDigest": "392a331351191434eaa7e5a5c5a3f82d8a430b79b4552e3ba1a3049955bf053c",
+        "resultDigest": "6db1c84b1c112faff51b2fbc061a46fcbf034929c7e1ed6230ccb5746fc00283"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 223,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 223,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 223,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 223, stock 223, possible quantity 223, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0041-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a3d3989748295b28d8fec1aef63c0b24a933cd76085d2361c36ae85ffb9f16bd",
+        "worldDigest": "d48d196d6b0e8378a1093dc02cb8884d5e03d77fa8299f976447ed0851c4a009",
+        "resultDigest": "04a8aa2312693c5f56f6ef93181f7477d2a94718d225c733b69832e90c79e0fe"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 222,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 222,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 223,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 223, stock 222, possible quantity 222, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0042-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8a2848f5883fa469ae97750da5fc230b60193575d45e4a50ae72ca63cb0685d4",
+        "worldDigest": "1b342b499f1aaf409144930119f63ab46886bcd05dd57cd154f4a23ed0cf1b01",
+        "resultDigest": "e427b61211a7960004715bfe480b98ae1de4e0f207b96e97ffac53d4eec4e31a"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 226,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 226,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 226,
+      "text": "模拟库存快照：9781861972712，需求 226，库存 226，可满足 226，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0042-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8a2848f5883fa469ae97750da5fc230b60193575d45e4a50ae72ca63cb0685d4",
+        "worldDigest": "da008748d6d60d671da9084b89bb820b3ebfcbee9dcf338113ffdcebc4ff6583",
+        "resultDigest": "17044a131292a3fd803f3483632814467bc8b4bd7a84b84144a69716268f136b"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 225,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 225,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 226,
+      "text": "模拟库存快照：9781861972712，需求 226，库存 225，可满足 225，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0043-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "76278907e630752862ff4b4215e619de5e088db2ab094d279f25826a5f9c7f36",
+        "worldDigest": "62fa5845388b4a54b78c4c1a3fb871c2b8f8c45ff19dc4c750fbf161a02bfd15",
+        "resultDigest": "163878891bffcfc7c354b49a3cc435ba0774cc0636d6708d4f25afa39c4582b2"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 0,
+        "version": 0,
+        "shortage": 229,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 229,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 229, stock 0, possible quantity 0, shortage 229. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0043-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "76278907e630752862ff4b4215e619de5e088db2ab094d279f25826a5f9c7f36",
+        "worldDigest": "9258594ca1822011b19e5f15eb44fca40159160b0380a6339a9e5fd9c625612f",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0044-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "28b51fdfa2f70ec0469e87467616b5e7909c5141a9fd4d3b75cde3222bb51dba",
+        "worldDigest": "93d6fdabcc07c2c4308a7f639008803365eed1b7ae1f864caf31294bcd4f0fad",
+        "resultDigest": "163878891bffcfc7c354b49a3cc435ba0774cc0636d6708d4f25afa39c4582b2"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 0,
+        "version": 0,
+        "shortage": 232,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 232,
+      "text": "模拟库存快照：9780306406157，需求 232，库存 0，可满足 0，缺口 232。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0044-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "28b51fdfa2f70ec0469e87467616b5e7909c5141a9fd4d3b75cde3222bb51dba",
+        "worldDigest": "f7f9990ea7ecb62a96ddbc8d3f31ede29e820aa2e238f12e1a3790287dca907b",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0045-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d829f232e91aa081917854aad8733bdd33bd5eda71c9f25b0c702b1b5265d029",
+        "worldDigest": "085e292d3ae8d7dba1c3570b707afee5416bba4333dd79f0882b2be035501353",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0045-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d829f232e91aa081917854aad8733bdd33bd5eda71c9f25b0c702b1b5265d029",
+        "worldDigest": "4090d76781b865a9baf9392f73c353ae3fe77b9b358de5a2ebbd75a59ec0cfad",
+        "resultDigest": "0f7fc50cacf3fdc02e748c770c6473af6de8626dbaf85573b407dcd57ceac114"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 235,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 235,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 235,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 235, stock 235, possible quantity 235, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0046-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f6dc826cd8cbd91e5c2b6731c3b57a788946e04da2451ad826fc6345d7d14154",
+        "worldDigest": "197955ffee9376e6038d8dcc3229337e8cde5c6685265168a77deaed9de1c012",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0046-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f6dc826cd8cbd91e5c2b6731c3b57a788946e04da2451ad826fc6345d7d14154",
+        "worldDigest": "f2d7b73afc5b6d164a67a120302775610835ed064d215d39a4328385152a20e0",
+        "resultDigest": "656ded690dc4582b36a1aa6fb3f1fb54ebd91e9c5818bed7687d518cd4f0057b"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 238,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 238,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 238,
+      "text": "模拟库存快照：9780131103627，需求 238，库存 238，可满足 238，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0047-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "adcd37cf71235617d0e91f2f27b172e7912838d69a066cf8f2d4183f9e90adc9",
+        "worldDigest": "56018a7b7f99cb53f70130ff15b104cc82df0d25c73178f42d94663dda76fe26",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "Correct the invalid item or requested quantity."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0047-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "32a059c836e982e38a728274a9ffdcf5ec886090e2451a12feb76643b26bd59f",
+        "worldDigest": "56018a7b7f99cb53f70130ff15b104cc82df0d25c73178f42d94663dda76fe26",
+        "resultDigest": "fd23b41b5695d3a196e4abdebf9029f6384b3875284e79474417d56f56aba9fb"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 241,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 241,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 241,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 241, stock 241, possible quantity 241, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0048-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b1e0229837b2ee2b49360e49542cd22f5fa5a3107eddd7f6ea044f11f7327fe8",
+        "worldDigest": "1d30a5a54eac75883a18226b22b81963858ca97275a9e312690380e50a1ab7d1",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "纠正无效商品或请求数量。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0048-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "66ca0032631d9a1010a9efe5faa266fa371a7f6f06407c5f179759e536a47213",
+        "worldDigest": "1d30a5a54eac75883a18226b22b81963858ca97275a9e312690380e50a1ab7d1",
+        "resultDigest": "88d58bc21420540b1a2dddf52dceb0c3cc2bfb63cd495bd3ef28dadcd69b68f9"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 244,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 244,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 244,
+      "text": "模拟库存快照：9781861972712，需求 244，库存 244，可满足 244，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0049-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cf3459a3a48cdca0c5a1699ef04c7e25595147b341ec75a29e1958d641970846",
+        "worldDigest": "8aa4316a25ee51bfe49bc2a72ba7501fd14f48aa0caf4e24c9ff6b1714658310",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "en",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "Verify the applicable ISBN rule revision."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0049-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2da46462fb7343a9da87b5d727b7bd9cbb0386aedfa29e182d9c6b567db36856",
+        "worldDigest": "8aa4316a25ee51bfe49bc2a72ba7501fd14f48aa0caf4e24c9ff6b1714658310",
+        "resultDigest": "0801c22c767566fadfd43c73f17ff81d65ac080bd01e63a38ebbf3d5da998584"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 247,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 247,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 247,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 247, stock 247, possible quantity 247, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0050-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e9a057200319294c282d960bd3331643dc3123dcda1807f8624a1f17d7279bf0",
+        "worldDigest": "b21a23e5c45832fa8a20133defd54f8e76c7f46abf0efd06b1d5b0b31430042c",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "zh",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "核实适用ISBN规则版本。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0050-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e5ba548505e89af7083c7641faa8a94cefd572ea6952fdafa67c7ca73964696f",
+        "worldDigest": "b21a23e5c45832fa8a20133defd54f8e76c7f46abf0efd06b1d5b0b31430042c",
+        "resultDigest": "e534043f4b888447614f0d6da69bdcbb434eda7fff2f27dda546db6c7040fb97"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 250,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 250,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 250,
+      "text": "模拟库存快照：9780306406157，需求 250，库存 250，可满足 250，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0051-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1f3932c56f9d3984cf515726ab5d354208838aadddad2ef29fb1155331a5df94",
+        "worldDigest": "9a43e7395995b2b100057af8a65d244f4359be0e27dfb8a82bbb9385b275bc3d",
+        "resultDigest": "344e5382fbaae3941557fe69c21faae8cd3c853919694d187e3b8387044ec47d"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 0,
+        "version": 0,
+        "shortage": 253,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 253,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 253, stock 0, possible quantity 0, shortage 253. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0051-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1f3932c56f9d3984cf515726ab5d354208838aadddad2ef29fb1155331a5df94",
+        "worldDigest": "def15412ee55e213f8385d27f57708ce7ec549da2db6d47e174b82784f3a72d4",
+        "resultDigest": "edee7831cae8a1b2b44cbb8441675ce5367003470f4472a8e6154277066b6fa0"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 253,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 253,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 253,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 253, stock 253, possible quantity 253, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0052-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d816ae535bfca6fa037db4fe08b8365a9fcd701cddc6900173fa2c1194b41ffa",
+        "worldDigest": "a0af081bb43cc7287de3fddfc7093854469da317b2dd15702998bc5ed43884a9",
+        "resultDigest": "344e5382fbaae3941557fe69c21faae8cd3c853919694d187e3b8387044ec47d"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 0,
+        "version": 0,
+        "shortage": 256,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 256,
+      "text": "模拟库存快照：9780131103627，需求 256，库存 0，可满足 0，缺口 256。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0052-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d816ae535bfca6fa037db4fe08b8365a9fcd701cddc6900173fa2c1194b41ffa",
+        "worldDigest": "01c7e415e932ee8470326fa125cd904ff574052a439fcbe68c6b39d0a3fea5b9",
+        "resultDigest": "12d2e637ff1e66c60bbe5aa4975d53725e089f8eaf04ca0961387e50284c7014"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 256,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 256,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 256,
+      "text": "模拟库存快照：9780131103627，需求 256，库存 256，可满足 256，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0053-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2208c003acd632e7b76082f0ed908d9cf700c759366e0ccbbdf508f51d459552",
+        "worldDigest": "d9ef1a699b8a64ff9948e9340f83dfaa05414cc75caabf7e8b9e568a7608a1a0",
+        "resultDigest": "589aca8c7ca713c9d2e8a35f942a6fb9a13e1ced9a6f9fde4602984ec3fe8fdb"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 129,
+        "version": 0,
+        "shortage": 130,
+        "possiblePartial": 129,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 259,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 259, stock 129, possible quantity 129, shortage 130. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0053-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2208c003acd632e7b76082f0ed908d9cf700c759366e0ccbbdf508f51d459552",
+        "worldDigest": "05cbf80b6ebb67b344d83d99584434dce8c61892712c3a080a2a779397f5e236",
+        "resultDigest": "d0eed4b848a3292c75775cda74db078cc2558184b376d39b49b4d39823e085ee"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 259,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 259,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 259,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 259, stock 259, possible quantity 259, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0054-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0b2358bed5428671a3014aa5a543a69e5458d273c77baa2815eac97d83837a5d",
+        "worldDigest": "009380ef08c56d9da532543d3dcf3360299f550f7c28afb5fda9673b11354688",
+        "resultDigest": "be2ce4c217694dd50c0c463b290e83f59e52a793413fe21389e23e6cc433d713"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 131,
+        "version": 0,
+        "shortage": 131,
+        "possiblePartial": 131,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 262,
+      "text": "模拟库存快照：9781861972712，需求 262，库存 131，可满足 131，缺口 131。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0054-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0b2358bed5428671a3014aa5a543a69e5458d273c77baa2815eac97d83837a5d",
+        "worldDigest": "fd6106cd1aada7fadc5b3e526c893b251a1675c66ff2ec900acc5f7a74757ea5",
+        "resultDigest": "aa606f3cc2a02c51c5239f79950fb0e2185f9f4f0f9002fd54e3ec4621ab1175"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 262,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 262,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 262,
+      "text": "模拟库存快照：9781861972712，需求 262，库存 262，可满足 262，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0055-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1e561bbae39ceb4dcdb2542798b9b3cad45bbf9c46359b512042a243df3e2628",
+        "worldDigest": "252886364f49a1e5bfd056f5f6aa3e3d04701a7a8db7b12cfb2caaeeabdbe7fc",
+        "resultDigest": "bf3396e9b7d5101ac164cfcdd969f7fca6bdfa2a7cb5362266b6f5ef54921df8"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 265,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 265,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 266,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 266, stock 265, possible quantity 265, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0055-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "77300931841dec2f1c80ceb6860cc0f9e56ab0213a91d723478ecd3d8f4c2ddc",
+        "worldDigest": "252886364f49a1e5bfd056f5f6aa3e3d04701a7a8db7b12cfb2caaeeabdbe7fc",
+        "resultDigest": "bf3396e9b7d5101ac164cfcdd969f7fca6bdfa2a7cb5362266b6f5ef54921df8"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 265,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 265,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 272,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 272, stock 265, possible quantity 265, shortage 7. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0056-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "450a3ebfa46ebded14a8802348533484b21f1efb51ab481574953e32bd138c99",
+        "worldDigest": "565df2866e5062a4fffb0bbd29b646cc66245188f0aa5b2933ecd2c94af1e984",
+        "resultDigest": "ef8b178b52990ec1043b04c6c1af8e18b872877f566fe010543f2beb616cdae7"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 268,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 268,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 269,
+      "text": "模拟库存快照：9780306406157，需求 269，库存 268，可满足 268，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0056-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d1f0fa704b1e7da0a2d943b25abe6c0527da6e138ef6781555554c676e82b0a6",
+        "worldDigest": "565df2866e5062a4fffb0bbd29b646cc66245188f0aa5b2933ecd2c94af1e984",
+        "resultDigest": "ef8b178b52990ec1043b04c6c1af8e18b872877f566fe010543f2beb616cdae7"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 268,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 268,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 275,
+      "text": "模拟库存快照：9780306406157，需求 275，库存 268，可满足 268，缺口 7。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0057-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c02b22f5c1802e94afc64f43a492d61c9ba52a322508d0decaac74fefd91f76e",
+        "worldDigest": "ec3edef16e5dcbd69a2689e1e61b0723cb063c518f8ff123af38cb2353553c88",
+        "resultDigest": "abc3c5b498e6789ac79f0820276a000f5ac787e305033a3bd0753bcef58f671f"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 271,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 271,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 271,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 271, stock 271, possible quantity 271, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0057-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c02b22f5c1802e94afc64f43a492d61c9ba52a322508d0decaac74fefd91f76e",
+        "worldDigest": "dd2f69d9d257e1ead01ac4f56ad2e6cc80f1d515ccce291c9b47c75fdb3c28b4",
+        "resultDigest": "abc3c5b498e6789ac79f0820276a000f5ac787e305033a3bd0753bcef58f671f"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 271,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 271,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 271,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 271, stock 271, possible quantity 271, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0058-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5f9d23136ad2cdf7222d897f3a26e561cc27ddb8fc58c7915de075b439ae70b3",
+        "worldDigest": "c1956358456b77fa012d0177d42f8befafdc694e8fe532aa5d0271d6ecb6410c",
+        "resultDigest": "69918a4a36cc6b0b749e3c23d6ca96feffaba6543532c0e674076ff2d7632148"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 274,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 274,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 274,
+      "text": "模拟库存快照：9780131103627，需求 274，库存 274，可满足 274，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0058-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5f9d23136ad2cdf7222d897f3a26e561cc27ddb8fc58c7915de075b439ae70b3",
+        "worldDigest": "4aec5addc54b465550487073804480ec02423e83ecc1efc9fac71d9ca43beec5",
+        "resultDigest": "69918a4a36cc6b0b749e3c23d6ca96feffaba6543532c0e674076ff2d7632148"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 274,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 274,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 274,
+      "text": "模拟库存快照：9780131103627，需求 274，库存 274，可满足 274，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0059-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3cf72e506697df5f606a9a7456c82fca9aa98523b4e2c15d5bd6a96eff0a0d08",
+        "worldDigest": "0dcbfc1c7a652e9e18c06f2859118d07d82c4147eb88d7960ed267a5a4974e8d",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0059-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3cf72e506697df5f606a9a7456c82fca9aa98523b4e2c15d5bd6a96eff0a0d08",
+        "worldDigest": "47d2595a9c51f7beb47fed2c5a1b36d172d77e461b7bfb2c5cb539193c851f69",
+        "resultDigest": "cb63e9c662b3f13184fbd3d533c1a9486a78c280e4160f877d743d404d1e1b76"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 92,
+        "version": 0,
+        "shortage": 185,
+        "possiblePartial": 92,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 277,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 277, stock 92, possible quantity 92, shortage 185. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0060-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3fe6a5cecedbd6593e1ae982abef6d2e74d11fb3187416696f0dabdac82288c3",
+        "worldDigest": "01b84d015d3a664bb55f2776494173db7b254a49ecb579c4d0eaa6c732de6181",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0060-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3fe6a5cecedbd6593e1ae982abef6d2e74d11fb3187416696f0dabdac82288c3",
+        "worldDigest": "36976c8ce017e55086d137aa5b5be02bd6855ee81cfd4e8dedf0dd64f8d76810",
+        "resultDigest": "2f6bcedab1ba5b4945546a492956349ea7d0967e14aea631be54bc5b5fa97373"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 93,
+        "version": 0,
+        "shortage": 187,
+        "possiblePartial": 93,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 280,
+      "text": "模拟库存快照：9781861972712，需求 280，库存 93，可满足 93，缺口 187。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0061-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2e4ffead4b6f582b50f8c9fb96d7fe91b499de567d78810830e400c8888b4bd9",
+        "worldDigest": "4e8ea36c0809bbe41ed8964e8b8011fcf17c959d50217650d28ca1a3f33800cb",
+        "resultDigest": "27d617dd7cc77d7ab8b9dcad90587671fc1c90bbf6ca9a32b32250bfa0fcf7ce"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 283,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 283,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 283,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 283, stock 283, possible quantity 283, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0061-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2e4ffead4b6f582b50f8c9fb96d7fe91b499de567d78810830e400c8888b4bd9",
+        "worldDigest": "6a0771d3ba4ad846c3c2371f670b6dfe76f43ab8902be85d95e7b7f1a7319d50",
+        "resultDigest": "d57b74e4029868ee741121c524b34d6a0a851294a0f10e0e77833796ec5b5fc6"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 282,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 282,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 283,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 283, stock 282, possible quantity 282, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0062-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64e54cadc664af926a3ada8e128b26c623749c65b12c2d8d911c80e4874a38c3",
+        "worldDigest": "28d9133bc6fa6d2e900eae5267d88d4c869dd3b5064e29dd0e777b1009a1611b",
+        "resultDigest": "56f2018e5616fd57adb4c17d8890d63b7b19299e17fda930b8368f8685f57ff7"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 286,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 286,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 286,
+      "text": "模拟库存快照：9780306406157，需求 286，库存 286，可满足 286，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0062-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64e54cadc664af926a3ada8e128b26c623749c65b12c2d8d911c80e4874a38c3",
+        "worldDigest": "15419b4cbfd6957b9cf1e9dbceecb17173b8b18003c193e2259c40383d98b9ce",
+        "resultDigest": "382d653de1deb42c7656c986803edd3e50ab42ce9cee612d8fba0139a87a17b9"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 285,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 285,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 286,
+      "text": "模拟库存快照：9780306406157，需求 286，库存 285，可满足 285，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0063-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "73c12b4be39a0ee1355b711e28cb249e2cc19ecf6eae141d65ad0e82ddeee3bf",
+        "worldDigest": "8a29effd830d0193dc296b5e6e0111159c6f50969b447785829e10dda9e49df0",
+        "resultDigest": "344e5382fbaae3941557fe69c21faae8cd3c853919694d187e3b8387044ec47d"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 0,
+        "version": 0,
+        "shortage": 289,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 289,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 289, stock 0, possible quantity 0, shortage 289. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0063-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "73c12b4be39a0ee1355b711e28cb249e2cc19ecf6eae141d65ad0e82ddeee3bf",
+        "worldDigest": "a392ceceffcafe5b4ea69c299a1e4bdb0c3a9f839e9287f06e05617de6f29940",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0064-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e0bdb9f3106b2bdb0e96161526b7872324a68cad0709098c34ecfcaf76648f54",
+        "worldDigest": "a4c421bbd347507fe96e0a547842207e11f751caf9b2ccbf4b6597be1a8b12da",
+        "resultDigest": "344e5382fbaae3941557fe69c21faae8cd3c853919694d187e3b8387044ec47d"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 0,
+        "version": 0,
+        "shortage": 292,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 292,
+      "text": "模拟库存快照：9780131103627，需求 292，库存 0，可满足 0，缺口 292。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0064-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e0bdb9f3106b2bdb0e96161526b7872324a68cad0709098c34ecfcaf76648f54",
+        "worldDigest": "3066139dcb4eb347ecf903d639247b84b4c6504601849a843e352f3fee83081f",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0065-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "713a4438ffbc957b5d25d2af529a359a4c05145342b57a64355ddafa924e6ff3",
+        "worldDigest": "b213895e32fe8468a97795afd213f45049f6a5207354faa4e28a666be9c51017",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0065-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "713a4438ffbc957b5d25d2af529a359a4c05145342b57a64355ddafa924e6ff3",
+        "worldDigest": "16c7d708e8e0746a4229ac1963f5bb659492bd2b81c418ca82c7fea8378bf628",
+        "resultDigest": "b28f5389b5c3f947dae8719019daec3dadb2463ccaf8fd668e9d3ab9eb434569"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 295,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 295,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 295,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 295, stock 295, possible quantity 295, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0066-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c78c26419165922880063ae25ab4d55e7fedb81083e2ff93f50f4c1ea3dd5923",
+        "worldDigest": "4e83a15ec98148dccd64024593fdee1e4ebd0efa9096cc500bd92ab456b4b9b3",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0066-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c78c26419165922880063ae25ab4d55e7fedb81083e2ff93f50f4c1ea3dd5923",
+        "worldDigest": "23a9833f809dfaa7ce8b58caec2262d4ce25a67c74450a45c599201348e90697",
+        "resultDigest": "a40bcef05f342c5dc9b4dbffef891aaa6209ac7b61cc76fc49068e2e4613f557"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 298,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 298,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 298,
+      "text": "模拟库存快照：9781861972712，需求 298，库存 298，可满足 298，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0067-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0eec6c0cfd5c9719debd1cf3dfcb98b5fa9a75953c6a071a436a8a07a8eb4330",
+        "worldDigest": "47960d57458b1184bee29b3ee01bb9e2768b9f4bf7ba20f0842d080e123b7482",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "Correct the invalid item or requested quantity."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0067-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "252afae02963a14b9809662dfa5eb31f02fa153c1e72621ef1c39c927d8b43be",
+        "worldDigest": "47960d57458b1184bee29b3ee01bb9e2768b9f4bf7ba20f0842d080e123b7482",
+        "resultDigest": "6176071b6ec791a464842f91abf8766f93267c7c3d6da4c14015646d04409abd"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 301,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 301,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 301,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 301, stock 301, possible quantity 301, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0068-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "da3ad88e1ef34bb33a8a3df4b7098b467059b9584fd66f0eaad7240969af480f",
+        "worldDigest": "537648dc4acdaaa8b11730d595fd557202aa3db1eb62efe275867a4b93c5a834",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "纠正无效商品或请求数量。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0068-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4f5ed1fa81993748851cc0491ebedba6f20166ed1ae2f5577b9cf72a53656219",
+        "worldDigest": "537648dc4acdaaa8b11730d595fd557202aa3db1eb62efe275867a4b93c5a834",
+        "resultDigest": "07c5081b0e8e4f7ffbe1d6f0931e8aa6869014544266e2dcd06b7a92f703f789"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 304,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 304,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 304,
+      "text": "模拟库存快照：9780306406157，需求 304，库存 304，可满足 304，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0069-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "992969355fc89d86fed8a0529f85b69634e4e8eb84169df1788ff87744c48ecb",
+        "worldDigest": "6db86483084b5a4894aada97f4014be66cd7c875d03922765e94ec0f59fbbff3",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "en",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "Verify the applicable ISBN rule revision."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0069-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f058ee049ae802fc0490b7787b1145a3d80077055531b231620bfa09b32e478e",
+        "worldDigest": "6db86483084b5a4894aada97f4014be66cd7c875d03922765e94ec0f59fbbff3",
+        "resultDigest": "2ed2ab512be8fba7323d16135d6fefaea5ebb039477e9b4ac28477c425ad6bd9"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 307,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 307,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 307,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 307, stock 307, possible quantity 307, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0070-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e6a69dfdc221951a1de5e62e86d0091281899b0450938673c992b0598251f4a7",
+        "worldDigest": "3f25a5d829f1130342e34cab198e5408ca99f49f5752394ebc2d8674597380ee",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "zh",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "核实适用ISBN规则版本。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0070-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ecfaa4c34717e31bbf9d385ba3e0602a890bd6543d577a68811ca836b267c47a",
+        "worldDigest": "3f25a5d829f1130342e34cab198e5408ca99f49f5752394ebc2d8674597380ee",
+        "resultDigest": "3f4361bec7c83aa0c641bb107dae6bed913b802fe654fe8e59c139da80b93aec"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 310,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 310,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 310,
+      "text": "模拟库存快照：9780131103627，需求 310，库存 310，可满足 310，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0071-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8bc1c31fd27c9f6267e3c246ddbff26ef39cf9d8e0d44cf52d20453c3769adb3",
+        "worldDigest": "1baf012838e1e68af607e0a8ba54cd7976d5b243c598f413ba2dafa07ce3d1aa",
+        "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 0,
+        "version": 0,
+        "shortage": 313,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 313,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 313, stock 0, possible quantity 0, shortage 313. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0071-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8bc1c31fd27c9f6267e3c246ddbff26ef39cf9d8e0d44cf52d20453c3769adb3",
+        "worldDigest": "6886352b6e4ab5f752e980ea414be27f6c074a54a8faca1aac504d43c5f4a637",
+        "resultDigest": "344beb864ad46e772acd8230ceb58fd9424185e790d62d32aa5a903049d78de2"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 313,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 313,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 313,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 313, stock 313, possible quantity 313, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0072-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ccebc5170e36d3f579d2d25f15206a76fddc6e29b02f75ae65bd0f5601372768",
+        "worldDigest": "199fc564c48146b4dae18b57d3ffcc5448a88da056125c067ad84debd4e06a40",
+        "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 0,
+        "version": 0,
+        "shortage": 316,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 316,
+      "text": "模拟库存快照：9781861972712，需求 316，库存 0，可满足 0，缺口 316。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0072-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ccebc5170e36d3f579d2d25f15206a76fddc6e29b02f75ae65bd0f5601372768",
+        "worldDigest": "aa2cc1c1e11d69e03d17090ade22c099a79c4aa6c9d1bc8256b304a7a69e3c70",
+        "resultDigest": "6827cc49f859589ceeca0e52e80f03671f87477c4ff07361315a50d885d67791"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 316,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 316,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 316,
+      "text": "模拟库存快照：9781861972712，需求 316，库存 316，可满足 316，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0073-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "72da87da7c7e746089e2f6195e49823d579790fda5fd2ec47e4399f08523d510",
+        "worldDigest": "8dbe6f06f06acbc48cb4843d34d549427981e8344bdde6b6c963c0d034fc9f06",
+        "resultDigest": "ec94b13818461aea7d1b9097b0738d0b1adf545bb8704401fcb9ea2313ff69a3"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 159,
+        "version": 0,
+        "shortage": 160,
+        "possiblePartial": 159,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 319,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 319, stock 159, possible quantity 159, shortage 160. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0073-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "72da87da7c7e746089e2f6195e49823d579790fda5fd2ec47e4399f08523d510",
+        "worldDigest": "43e9a2196f83c75b981ddf8cb668cff5908bac39cc8042d0eab567e6ef6e0914",
+        "resultDigest": "ec0b571ac7d456094389fcb0fe36f012ca8517eebe358097c6ede9ab46d4e02e"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 319,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 319,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 319,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 319, stock 319, possible quantity 319, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0074-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "08c6aafcd9a6ea9521c7559da555da7fa31b987949c05898103f8e25dfd6b3fb",
+        "worldDigest": "2b094d16ac0813729a31300003b3ebd7cc42edd1a9c69f3c10d5364fab03bff4",
+        "resultDigest": "6934d59d202281f854a0c9516fa04d974222f7bf463c7bc9014a760f355f583d"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 161,
+        "version": 0,
+        "shortage": 161,
+        "possiblePartial": 161,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 322,
+      "text": "模拟库存快照：9780306406157，需求 322，库存 161，可满足 161，缺口 161。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0074-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "08c6aafcd9a6ea9521c7559da555da7fa31b987949c05898103f8e25dfd6b3fb",
+        "worldDigest": "42a93580675b3474a00eab7b68ffdd95a17990867b6cbb74005692347d2adb89",
+        "resultDigest": "0279e15803d4c72034c93c0946c10f1d08530b10cf48c1fc1298cf93df5da840"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 322,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 322,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 322,
+      "text": "模拟库存快照：9780306406157，需求 322，库存 322，可满足 322，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0075-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ff99d98b0de3c5407bd627d26805466d6e1852aa1f665f20f347a713e1db06d0",
+        "worldDigest": "1a5ef83bc8a7542b0bf9bc1eb84d6b5a669bb307fd263a2b65f2689aca5183ad",
+        "resultDigest": "97119f6304699a702106894263d134b014adab452ea6fa2a205b2fc97fb59bbc"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 325,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 325,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 326,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 326, stock 325, possible quantity 325, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0075-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "94be95019bd1fae574e0c01826695ab5e0aa68342512255e558cadd01c5beed2",
+        "worldDigest": "1a5ef83bc8a7542b0bf9bc1eb84d6b5a669bb307fd263a2b65f2689aca5183ad",
+        "resultDigest": "97119f6304699a702106894263d134b014adab452ea6fa2a205b2fc97fb59bbc"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 325,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 325,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 332,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 332, stock 325, possible quantity 325, shortage 7. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0076-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5d9a8779f2fa3dded6707303be93eec3067194aba27c63c65000ed72b6a8e9ce",
+        "worldDigest": "c1fe2ca03e97e1e56cd7af4aba9446682d3a398fc7493a8a8acc7389168dff80",
+        "resultDigest": "58a29a463f08847c014fee35c4a1487c8f3280bf229401c20f2d7ac7668ad22c"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 328,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 328,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 329,
+      "text": "模拟库存快照：9780131103627，需求 329，库存 328，可满足 328，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0076-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1b17d55441057544a4b51c5c5abc0b1291679719c0f3dbaacf733df31affe9c0",
+        "worldDigest": "c1fe2ca03e97e1e56cd7af4aba9446682d3a398fc7493a8a8acc7389168dff80",
+        "resultDigest": "58a29a463f08847c014fee35c4a1487c8f3280bf229401c20f2d7ac7668ad22c"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 328,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 328,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 335,
+      "text": "模拟库存快照：9780131103627，需求 335，库存 328，可满足 328，缺口 7。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0077-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e67395ce9180ac6b6faf4ccc4023089790c14a53a0b8cc958cfc7d436e24af43",
+        "worldDigest": "b1479d47da7e21885711aa19af58469fc6f0396aec46d57e4adf34f91a8d9fa3",
+        "resultDigest": "616885cfd2e85811e02d7bd5a360d5661c1d18f2ae5f8b7fe7ebe3cbd818b810"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 331,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 331,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 331,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 331, stock 331, possible quantity 331, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0077-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e67395ce9180ac6b6faf4ccc4023089790c14a53a0b8cc958cfc7d436e24af43",
+        "worldDigest": "b3610cbce8f4231b9248142d688b88943c9380b6bde161377b465ab6905d718e",
+        "resultDigest": "616885cfd2e85811e02d7bd5a360d5661c1d18f2ae5f8b7fe7ebe3cbd818b810"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 331,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 331,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 331,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 331, stock 331, possible quantity 331, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0078-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "52a6e97dc8866ae4863d782da1de5bba383cfb5d93d858b8b127c84899cec64f",
+        "worldDigest": "1d9f41bdf696abbc2fd0cfb644168fa96016328e21e1bb1a3c6ecf2ea739b475",
+        "resultDigest": "847bb22fac83789414deee15695550933fd8c6e9dd673363cf8180dbe3b1e260"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 334,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 334,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 334,
+      "text": "模拟库存快照：9781861972712，需求 334，库存 334，可满足 334，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0078-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "52a6e97dc8866ae4863d782da1de5bba383cfb5d93d858b8b127c84899cec64f",
+        "worldDigest": "62143158028fe875dd38ba98d5c3902ae1ebc926dac3a93a726d36aa7c45e969",
+        "resultDigest": "847bb22fac83789414deee15695550933fd8c6e9dd673363cf8180dbe3b1e260"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 334,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 334,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 334,
+      "text": "模拟库存快照：9781861972712，需求 334，库存 334，可满足 334，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0079-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "41e58e1b7387a058b43cea41d51cdc27b812beec454c0f0d850c25c238185ce3",
+        "worldDigest": "d27edb1871277cc091a7e774b671a5b32b63ad2da778a9a325f0809cb8e63a09",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0079-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "41e58e1b7387a058b43cea41d51cdc27b812beec454c0f0d850c25c238185ce3",
+        "worldDigest": "01ca1a59e6897159719bf0a30de514ab27dca82fc8d8b44b2b43c00e7a476c3c",
+        "resultDigest": "cf2bb5f6c9f8871752b13ac536c9a7cbd0cfaf478eaa70e002c6599ea7094640"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 112,
+        "version": 0,
+        "shortage": 225,
+        "possiblePartial": 112,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 337,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 337, stock 112, possible quantity 112, shortage 225. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0080-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b5b24ac8058bf21131e7ca4ac6e64d198f31c17e3df064186a8a9182d64d0cf7",
+        "worldDigest": "2da3eb6b4662c85cdaf6d2ac61ba2833104f1abadd3e8695c792669bff1519df",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0080-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b5b24ac8058bf21131e7ca4ac6e64d198f31c17e3df064186a8a9182d64d0cf7",
+        "worldDigest": "11f2340cbd77eb0f963fa22e403bf488553bf00089c28d7c5b131886904014dd",
+        "resultDigest": "19281f4cc12ed1405af4f1b35f4be11b5c69bc8a4915361a5996a7256fd1dd50"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 113,
+        "version": 0,
+        "shortage": 227,
+        "possiblePartial": 113,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 340,
+      "text": "模拟库存快照：9780306406157，需求 340，库存 113，可满足 113，缺口 227。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0081-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "63d9c4de7ad82085c47a7c6b871836c4665a3f67cfb7631c10e9c5dc9445e3bd",
+        "worldDigest": "ddd0efa6bb1bbc55babde3c6c9005a4b37d1eaf929b2852a990c515f9a2388a5",
+        "resultDigest": "7352d4c71ffb04d8d4ec7681afef8f7aa1f4266f322bcaf1fde69d44e84a58b4"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 343,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 343,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 343,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 343, stock 343, possible quantity 343, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0081-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "63d9c4de7ad82085c47a7c6b871836c4665a3f67cfb7631c10e9c5dc9445e3bd",
+        "worldDigest": "910c1564735edb6ee8938772e6ccca9c45da4d086210c957ba373381521c82f1",
+        "resultDigest": "bacf119d9ddfcdc25605b392d80566bbad0d539b399944701c7484232e16e4d5"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 342,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 342,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 343,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 343, stock 342, possible quantity 342, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0082-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1dff9395543d792a4c9c8ff0016b7670dcb4ec4d8abd10355343862a413d3633",
+        "worldDigest": "2a6d8e6d6673043da9077b1b63652026588dca9db17dbad40fca3daf2893da17",
+        "resultDigest": "82cd4ce2b5d4158acd9287de2c04e53c9b62dd9e6fa93f68629ad7cdc8943064"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 346,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 346,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 346,
+      "text": "模拟库存快照：9780131103627，需求 346，库存 346，可满足 346，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0082-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1dff9395543d792a4c9c8ff0016b7670dcb4ec4d8abd10355343862a413d3633",
+        "worldDigest": "ae16b790acc75f0e37f5695ce47c9ca473593696fef37a40dfafec05db534634",
+        "resultDigest": "0a415b8efca8f124fc48b4b0703471fe6bfd862d5fd707c8198730a2125d864b"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 345,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 345,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 346,
+      "text": "模拟库存快照：9780131103627，需求 346，库存 345，可满足 345，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0083-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "187bb62d5bc6780b27472ce204e5636220abb40150c71b3819960bbbc871a7c5",
+        "worldDigest": "b673872c88d09ea1856444a09e74cb0effc67445ccf2585c3f73e37edd91eb8f",
+        "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 0,
+        "version": 0,
+        "shortage": 349,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 349,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 349, stock 0, possible quantity 0, shortage 349. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0083-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "187bb62d5bc6780b27472ce204e5636220abb40150c71b3819960bbbc871a7c5",
+        "worldDigest": "52101f35f4e62016cfb34a964b497297d8efa980dee8cc3e41b2bc31b6d9e770",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0084-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba14558f88553ad02ed5e632fa793ac96905cd338b6e38ddefec9d92e50d8990",
+        "worldDigest": "7b6dc27d8f957dcf512cb0b487e899b510d18d23db5cc70b81f86d5a3ae881ed",
+        "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 0,
+        "version": 0,
+        "shortage": 352,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 352,
+      "text": "模拟库存快照：9781861972712，需求 352，库存 0，可满足 0，缺口 352。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0084-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba14558f88553ad02ed5e632fa793ac96905cd338b6e38ddefec9d92e50d8990",
+        "worldDigest": "c0481bf023321383dc76d361a53aa61a21c81ca2470a4c3c731ea16886250519",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0085-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a645e0a8d5acac10c82725f84694669520eb0a0903e90ee69b3494a9f8def348",
+        "worldDigest": "7a238127b89280877bf9650ceee5c5530650a994272359146b11217e5bfab2e3",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0085-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a645e0a8d5acac10c82725f84694669520eb0a0903e90ee69b3494a9f8def348",
+        "worldDigest": "3fb993cd61356938ec5c9ef86d01ba31721732e4b3a27aa96e76137be93e7b47",
+        "resultDigest": "d8cb2dc1f35619b9bd5802c00003799805e6cb4eed2615e7cb8c235e82ce85af"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 355,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 355,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 355,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 355, stock 355, possible quantity 355, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0086-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f85ef1286d9cfaa5838ee4abb21547a6720da60793168a8227e99e594a79bb87",
+        "worldDigest": "27b03202ebb32ce5ba406f451e78eae6bc6a8caacb3d1c371709f9f520cd975c",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0086-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f85ef1286d9cfaa5838ee4abb21547a6720da60793168a8227e99e594a79bb87",
+        "worldDigest": "d420a58cf308707ff312f3d8002a8b98e976b2c055b7480ebcd201942f51fff3",
+        "resultDigest": "cca9a6d222a3adbbb0d949e4448f7814d1ffa17031da075cf00a51a20afc4043"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 358,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 358,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 358,
+      "text": "模拟库存快照：9780306406157，需求 358，库存 358，可满足 358，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0087-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b55d6c69dab1450e96a3e93abf9b062808ced833e86be655d0bb77978818c8a2",
+        "worldDigest": "821f0f578f51d4632ea5160f3e77f2218215ffc55d40ecc4e71e492db0d22ad9",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "Correct the invalid item or requested quantity."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0087-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ee4b93813e8a7e5b85627b8562af4525334ba40ec926ef1f1dbe28fb6c0870e1",
+        "worldDigest": "821f0f578f51d4632ea5160f3e77f2218215ffc55d40ecc4e71e492db0d22ad9",
+        "resultDigest": "87aa395602280a9b9f12df3fb23bbddb5c663efcdf13aec98361f12a747e21f5"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 361,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 361,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 361,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 361, stock 361, possible quantity 361, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0088-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aa66e26aad0b0b869276ee5f12e4f50884a91bf7fd17dfc157813913eb81d1b3",
+        "worldDigest": "3127b0ac03ecfbef24f857414deaaed6bd49a8060297fd793ebd197292c09bba",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "纠正无效商品或请求数量。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0088-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aca20d71a318a15b11525c1e7014113e0abbcfc7f70749d237b568ef647bfbaa",
+        "worldDigest": "3127b0ac03ecfbef24f857414deaaed6bd49a8060297fd793ebd197292c09bba",
+        "resultDigest": "b3537dfb3959a4e8e56e9da7f4bafa68e228c94b8abfb246bb41708c09b046f0"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 364,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 364,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 364,
+      "text": "模拟库存快照：9780131103627，需求 364，库存 364，可满足 364，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0089-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1c7537ae463771cfb8f23bcb00810ee862ef108fd2eb8cd3cdff6320fc4a9bfc",
+        "worldDigest": "f22b09550c4a6ddbc57bc944d927a788d0e22c3df0f13f58d780962df8c965ae",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "en",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "Verify the applicable ISBN rule revision."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0089-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e484375c050895ab29dbd53c96acb1cccdfa68c77e068c87fcdf1e0acac48643",
+        "worldDigest": "f22b09550c4a6ddbc57bc944d927a788d0e22c3df0f13f58d780962df8c965ae",
+        "resultDigest": "54d50ac37f00c97e4d1b6bf6a13f5cf1bb6d3859da4df4002b0f288eb09d22a5"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 367,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 367,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 367,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 367, stock 367, possible quantity 367, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0090-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "51ff9d3b70ff0f2e372f993e882b8b3a41f383799ea1f7d3afafea9f3d891b12",
+        "worldDigest": "676b4d0c6d76d7928054be299e4cc7d783c9dbf06863c6b60d5197f5a70d4ecc",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "zh",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "核实适用ISBN规则版本。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0090-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3ba288d06ed360b32a06ddd53b7d94e5bf0fb9f96c05a29e2b1e08ea348f6740",
+        "worldDigest": "676b4d0c6d76d7928054be299e4cc7d783c9dbf06863c6b60d5197f5a70d4ecc",
+        "resultDigest": "d2e182d31e8eee3918d43ab9beb7f38442b05257dd19aea429dbb5dd9ce8d27d"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 370,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 370,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 370,
+      "text": "模拟库存快照：9781861972712，需求 370，库存 370，可满足 370，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0091-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e1e074aba5df16d5c7f8413728bf95b8531c15f586627c314697d9256ea0ff6f",
+        "worldDigest": "cd2939e4e719b9e003b5c78bbfe0cd19bff128e3035d4cfde0858d0caca5d31e",
+        "resultDigest": "163878891bffcfc7c354b49a3cc435ba0774cc0636d6708d4f25afa39c4582b2"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 0,
+        "version": 0,
+        "shortage": 373,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 373,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 373, stock 0, possible quantity 0, shortage 373. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0091-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e1e074aba5df16d5c7f8413728bf95b8531c15f586627c314697d9256ea0ff6f",
+        "worldDigest": "22220316acafeda37feec09403c198029aa582adac19d105d880c07a3f927fc4",
+        "resultDigest": "e6c76aee0f3ec70cfe53716393f84cace512cbb6b24edcec113d9bbf6a4caa61"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 373,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 373,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 373,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 373, stock 373, possible quantity 373, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0092-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3bad9ee7726574e2d9a18c5c1a1fb3236b42d50b365f8f8ade04995803031436",
+        "worldDigest": "eb2410bf92d5191a26c160cc4af1c77d460325eab104d4d6cdc92a1f3c55593f",
+        "resultDigest": "163878891bffcfc7c354b49a3cc435ba0774cc0636d6708d4f25afa39c4582b2"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 0,
+        "version": 0,
+        "shortage": 376,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 376,
+      "text": "模拟库存快照：9780306406157，需求 376，库存 0，可满足 0，缺口 376。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0092-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3bad9ee7726574e2d9a18c5c1a1fb3236b42d50b365f8f8ade04995803031436",
+        "worldDigest": "f883243988ea3923dadad5603cad5f2a120e100048323e269296767d51be87cc",
+        "resultDigest": "339a7815a3913aa76ea44455d758e9bf7459a424b58837ae0dc1d086b142837a"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 376,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 376,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 376,
+      "text": "模拟库存快照：9780306406157，需求 376，库存 376，可满足 376，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0093-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "dcbeef344f0353f668d2431c0e68fda7d1fa366f33b1d7409bad7c859d03bbf1",
+        "worldDigest": "24f3fe65fd8408dd1b71048d7fb55822d287436dca21e9f44db2d550d0b5116a",
+        "resultDigest": "dcf30bb835cd5d909c2c71401aec4ef33afeccdaf4747f7a81d12e5db93c1ac1"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 189,
+        "version": 0,
+        "shortage": 190,
+        "possiblePartial": 189,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 379,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 379, stock 189, possible quantity 189, shortage 190. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0093-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "dcbeef344f0353f668d2431c0e68fda7d1fa366f33b1d7409bad7c859d03bbf1",
+        "worldDigest": "b020d688a6642125c02955bb70fceab50a00a3fadb4c8f96873cf4745586896d",
+        "resultDigest": "a84d1b428174f1c982df93e6580919765af481795bea086afb2f0ff5a94ee76a"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 379,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 379,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 379,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 379, stock 379, possible quantity 379, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0094-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "185365086d4886bf26c6a2eddb2046aff4200d22773d35827476d9401c521120",
+        "worldDigest": "e2f4cecaaf8d1618140f70e5f5ec910cbbe471f6a4ff474b9bce30b5d5578b0f",
+        "resultDigest": "17052b266920450878fe53b903affaa7c6de2f4cf609485101bddc31c93255e5"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 191,
+        "version": 0,
+        "shortage": 191,
+        "possiblePartial": 191,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 382,
+      "text": "模拟库存快照：9780131103627，需求 382，库存 191，可满足 191，缺口 191。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0094-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "185365086d4886bf26c6a2eddb2046aff4200d22773d35827476d9401c521120",
+        "worldDigest": "d9d169fe54d53b1122227076e8ac0367545402ba3e2a5d83338adfef1d11fa84",
+        "resultDigest": "219aba2c8f8827165c34f3e1a51ac8a8ef835548de41fe853326a3023acf8c59"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 382,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 382,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 382,
+      "text": "模拟库存快照：9780131103627，需求 382，库存 382，可满足 382，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0095-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ad3cdf4c00c7cb3fbe6e3fc212b980e0ff5c2a5174fab095e42880c62a8ac8c0",
+        "worldDigest": "2e14464ba71cf7b45dba40fd85de22370fd3714250fe54f23936840b8bc0cc4f",
+        "resultDigest": "576b79c5e3fc68e13a1300e9dd4408d09266fdd5f62a792b881e88e6272b8b7d"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 385,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 385,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 386,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 386, stock 385, possible quantity 385, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0095-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1bb860589a3e65782fb21d8e35b44a16c4dbf1e6f207b4f7fb00a3d619d1167f",
+        "worldDigest": "2e14464ba71cf7b45dba40fd85de22370fd3714250fe54f23936840b8bc0cc4f",
+        "resultDigest": "576b79c5e3fc68e13a1300e9dd4408d09266fdd5f62a792b881e88e6272b8b7d"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 385,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 385,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 392,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 392, stock 385, possible quantity 385, shortage 7. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0096-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b89d879166690b7b242d504e0b27618e8fb6db875eb73452468e27e81ba9fe1b",
+        "worldDigest": "310a57f0dcb793aa61b44ad790ca39439c1663be7c3a8448fa1085321d19a635",
+        "resultDigest": "6e48d50527ad66a1a45ee345579a2e80049ab3c8033a9be862ee14f7f2df6218"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 388,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 388,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 389,
+      "text": "模拟库存快照：9781861972712，需求 389，库存 388，可满足 388，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0096-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e164f03eddd363fa018ccccd4e04b3f2e655d56f098623b6f8996f4b8e95b733",
+        "worldDigest": "310a57f0dcb793aa61b44ad790ca39439c1663be7c3a8448fa1085321d19a635",
+        "resultDigest": "6e48d50527ad66a1a45ee345579a2e80049ab3c8033a9be862ee14f7f2df6218"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 388,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 388,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 395,
+      "text": "模拟库存快照：9781861972712，需求 395，库存 388，可满足 388，缺口 7。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0097-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8308173a6f2b3c40af45a99750c52b5ee22d96861d89407561f4c2b576ee1a1a",
+        "worldDigest": "a2fed7a46c6982e63e601aabc62d7df6db1c38718047cdc04c2c012e9de836bc",
+        "resultDigest": "fca2ff4cd63c8144cf9ce924aafae62f4b1d015b608a8de4a77f416823907a29"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 391,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 391,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 391,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 391, stock 391, possible quantity 391, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0097-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8308173a6f2b3c40af45a99750c52b5ee22d96861d89407561f4c2b576ee1a1a",
+        "worldDigest": "70753aaa6774e9fe3f42fbcf8b10fcbd8b4943c46cae34bce013261671943b5c",
+        "resultDigest": "fca2ff4cd63c8144cf9ce924aafae62f4b1d015b608a8de4a77f416823907a29"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 391,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 391,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 391,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 391, stock 391, possible quantity 391, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0098-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "44497b9fdd3fdb7a2c7d62584db6b34b5b1fcdf8ed2cf56d99872ec1c18d869f",
+        "worldDigest": "f6fad97aab4603170f433e04cd5f44cc86c6d3cebed0e8175dbfa23a99495e29",
+        "resultDigest": "b773fbc1813f8dd7c0c360b73fa995d2abfb3ac1dd8516ec88e2e01b0d06cc6e"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 394,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 394,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 394,
+      "text": "模拟库存快照：9780306406157，需求 394，库存 394，可满足 394，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0098-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "44497b9fdd3fdb7a2c7d62584db6b34b5b1fcdf8ed2cf56d99872ec1c18d869f",
+        "worldDigest": "4fc3807e0bb0f4a48f9f9570614a0bfe5eb34e200a6c6c81a34c04ae010f0f37",
+        "resultDigest": "b773fbc1813f8dd7c0c360b73fa995d2abfb3ac1dd8516ec88e2e01b0d06cc6e"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 394,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 394,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 394,
+      "text": "模拟库存快照：9780306406157，需求 394，库存 394，可满足 394，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0099-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1facf73aece6d2755f697a6ed32132798c59d48d066da7d0f13a795dea715b86",
+        "worldDigest": "e54841b469eef89d858eb2464853f8797a3ce44e3bbac9e1c855a2ea22e63c81",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0099-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1facf73aece6d2755f697a6ed32132798c59d48d066da7d0f13a795dea715b86",
+        "worldDigest": "5d5e9906ec38fbe7aa573fc41dedc1f7df4e8c39c6cf58257ca6c9187cce7e41",
+        "resultDigest": "7fc9b9fd1f21242134d76079049ece92a6ebefe3b57e99902c5ce438a74e3923"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 132,
+        "version": 0,
+        "shortage": 265,
+        "possiblePartial": 132,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 397,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 397, stock 132, possible quantity 132, shortage 265. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0100-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fb28b67c2e4c88738575a427f0ed5efbbce84f839148dfd43d137a8615c216ca",
+        "worldDigest": "2968c42098e30894b63d87bdab9889e1d1ca9ff8322d6ad72fe455ba144cfcac",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0100-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fb28b67c2e4c88738575a427f0ed5efbbce84f839148dfd43d137a8615c216ca",
+        "worldDigest": "119d35006b9550ba2ec1a112dc9f7eda7ae792c11132a322338cb104ecf3de73",
+        "resultDigest": "075af2d5011314b0c43aa1a0d97e05786dd8bd64c003cf42dacda3760adb8c55"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 133,
+        "version": 0,
+        "shortage": 267,
+        "possiblePartial": 133,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 400,
+      "text": "模拟库存快照：9780131103627，需求 400，库存 133，可满足 133，缺口 267。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0101-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c4bee1c1c6482119db5714886d89e8a52b0b04c1bb62c2052ba3ba872368f54c",
+        "worldDigest": "97f7cfb4371efd50d16bd574dade56aa11aa42c4eec1bc36bfe1961663fc9cae",
+        "resultDigest": "305ed23d35a9f385bcbcb67c8c4fe89d6713299f1b0e96c7d7d2603e35dbe799"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 403,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 403,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 403,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 403, stock 403, possible quantity 403, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0101-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c4bee1c1c6482119db5714886d89e8a52b0b04c1bb62c2052ba3ba872368f54c",
+        "worldDigest": "7939375e90731255274582653f416e8f49b23b0aa2d1eaa9729c298e50f69078",
+        "resultDigest": "7c133a5bdff82317f7a3e90245cf968276a2af7b70e43e8055477c7079160744"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 402,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 402,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 403,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 403, stock 402, possible quantity 402, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0102-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "40d93f1407ffae0cbc0aebc85502f09f14384500fe6db9220bddb650562f41b5",
+        "worldDigest": "74a42d001b8d1e53d94f6f2d533af8d86e880a7a795421a9d9bee39203b65ae4",
+        "resultDigest": "9dccdb1fa30313294e54df355353fde323a0a823ee7b88fe28269de4665a23bd"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 406,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 406,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 406,
+      "text": "模拟库存快照：9781861972712，需求 406，库存 406，可满足 406，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0102-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "40d93f1407ffae0cbc0aebc85502f09f14384500fe6db9220bddb650562f41b5",
+        "worldDigest": "186f021ffdcb940552b6a2d8d331da0f2e37ef7f4dcc7237b9206703c2304f59",
+        "resultDigest": "42c77cfa6bd97defb2b73759ddadf3fec62f71e6b80e171f91ee034e654bdfc4"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 405,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 405,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 406,
+      "text": "模拟库存快照：9781861972712，需求 406，库存 405，可满足 405，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0103-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7cd17cfce7074b76dbc161f2de709eb24f91a8c5e812f88dedba66aecb474a94",
+        "worldDigest": "31092c52a203dba5b92f8ea0d862b7a70ed650f43c9b26a41783d6acf5e04894",
+        "resultDigest": "163878891bffcfc7c354b49a3cc435ba0774cc0636d6708d4f25afa39c4582b2"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 0,
+        "version": 0,
+        "shortage": 409,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 409,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 409, stock 0, possible quantity 0, shortage 409. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0103-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7cd17cfce7074b76dbc161f2de709eb24f91a8c5e812f88dedba66aecb474a94",
+        "worldDigest": "65148c83c293e312e34cb579088d361c5a61e5ad243386b467fcf6fe11387744",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0104-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "33332c8b02f78d2e7f6735a3a3a384dafe9963b23ed1a18548e2a362dd12e3e0",
+        "worldDigest": "a352442c343e695d722b44d309c82f74e598e9e08ce9b0e2791f121f73c26fc7",
+        "resultDigest": "163878891bffcfc7c354b49a3cc435ba0774cc0636d6708d4f25afa39c4582b2"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 0,
+        "version": 0,
+        "shortage": 412,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 412,
+      "text": "模拟库存快照：9780306406157，需求 412，库存 0，可满足 0，缺口 412。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0104-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "33332c8b02f78d2e7f6735a3a3a384dafe9963b23ed1a18548e2a362dd12e3e0",
+        "worldDigest": "49b5393f55ed7c4bd41817b2335ffe03e74d801184aa99d0d92a056cdcf5acf6",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0105-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cbe930bf758eeeac187951d3f135e63d06a61b392365e9be0984b190781929ba",
+        "worldDigest": "456ee29e34d80840f50e0a0ff265f060d96c7abd23e7febbcd2f4bdac889a28c",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0105-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cbe930bf758eeeac187951d3f135e63d06a61b392365e9be0984b190781929ba",
+        "worldDigest": "f6698b77d1e50d398772af9284b21ae3f8e2b07af321059c0550bd315cf0d23c",
+        "resultDigest": "e73b20ed17e344c3560271f05195373ca2cd92868ffb4e962de4be64ab4cee11"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 415,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 415,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 415,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 415, stock 415, possible quantity 415, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0106-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f3d90949662e7573a5aa2f3839190c710af396e5f0434deaab04cd2d41e89850",
+        "worldDigest": "cf35526567979bf6d293a5411c108092484023fb38de3a177a8d3c9ab056d5ed",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0106-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f3d90949662e7573a5aa2f3839190c710af396e5f0434deaab04cd2d41e89850",
+        "worldDigest": "7a35395eebd29ab61421b51a2509b43e9978d87d33ee65dec8a5ac966aa956cf",
+        "resultDigest": "a181f028a34b34f20436ecc592583ea85f63bfe9235e093c974d4ca39c660a3e"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 418,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 418,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 418,
+      "text": "模拟库存快照：9780131103627，需求 418，库存 418，可满足 418，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0107-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "343068ebeebf4596b13ca8b3f5f6ec91c8a5498814ae0293463242f3a27e42e0",
+        "worldDigest": "40797c85e6d1fab438a6cbbc3107e5213eae7d263b3851fa4ea057b508d76bdf",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "Correct the invalid item or requested quantity."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0107-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "40347e5b4c987c719a0fbf6e8b35aa17dd3386b70982da1a64c39a1afa6dbca7",
+        "worldDigest": "40797c85e6d1fab438a6cbbc3107e5213eae7d263b3851fa4ea057b508d76bdf",
+        "resultDigest": "8b54399c8d9a5064e253341c38f0dd6471b9b4abcdecb8cb8b6b1541415ca1c8"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 421,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 421,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 421,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 421, stock 421, possible quantity 421, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0108-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "174e612773c0c67ea74a871389310a2cffe22a057a50d0ab198922eaa6d3cb4c",
+        "worldDigest": "f4c5fc8487e57a6d19b6e6740933131a7d3d3db608e70db8872344208d8a2df0",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "纠正无效商品或请求数量。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0108-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "80bfb4446067e77c58c4064aa00bd0f744c8893eb41418548f29ef1f7faecbb7",
+        "worldDigest": "f4c5fc8487e57a6d19b6e6740933131a7d3d3db608e70db8872344208d8a2df0",
+        "resultDigest": "cab3c94945ad581375aa1aec84a244a2e363b07e1c00849ce7a8f9aed7b2e8cb"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 424,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 424,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 424,
+      "text": "模拟库存快照：9781861972712，需求 424，库存 424，可满足 424，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0109-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "500bc4036ca323984d5127cc7e30b4fd804456c9d225874c8790f22f778f0bc4",
+        "worldDigest": "4f4a4d1b9192d2f4d28bc1f1a3bbfb11ea39c16d9f9ea59213a31b9c4d66462d",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "en",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "Verify the applicable ISBN rule revision."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0109-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ef3094fc510041fd0575a50577fd6e3d512ac5747399bbecf2b30b4eceed5ad8",
+        "worldDigest": "4f4a4d1b9192d2f4d28bc1f1a3bbfb11ea39c16d9f9ea59213a31b9c4d66462d",
+        "resultDigest": "10c0a589378e849e5fc0330bd579a9f6ccdc46d8f6e580413d5eb5e459873038"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 427,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 427,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 427,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 427, stock 427, possible quantity 427, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0110-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "77b6d4fd7048e5267869913536044a440f82958e24a1ce0a06e8cd50378643f7",
+        "worldDigest": "b59cb92b91fc26a3ecfe2d16a5f4524352c47246e2b33e753f648593129c80c7",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "zh",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "核实适用ISBN规则版本。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0110-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "dc7fea3077adc968c6a3997580adfe5555135de83a060f1a970dc9cabb049ff9",
+        "worldDigest": "b59cb92b91fc26a3ecfe2d16a5f4524352c47246e2b33e753f648593129c80c7",
+        "resultDigest": "8ab37a3d373f555e833730049861e4afa140dca65bf7431c8a51c1de6c409010"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 430,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 430,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 430,
+      "text": "模拟库存快照：9780306406157，需求 430，库存 430，可满足 430，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0111-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "658726daf1c51768519d51a3c4d3bf2ec40cb724772fb957838c5156630ed4a5",
+        "worldDigest": "96555a09d102796cbdeb6b80140ff8b743949b9c2948e2fc4c8ff3a5f41ee4a1",
+        "resultDigest": "344e5382fbaae3941557fe69c21faae8cd3c853919694d187e3b8387044ec47d"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 0,
+        "version": 0,
+        "shortage": 433,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 433,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 433, stock 0, possible quantity 0, shortage 433. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0111-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "658726daf1c51768519d51a3c4d3bf2ec40cb724772fb957838c5156630ed4a5",
+        "worldDigest": "e3c94052d431ee8a1927e33cd535cce8f0b767d927ba2c9fcd8940ab0440abff",
+        "resultDigest": "426fc919892b8870c1afcc3fed572101c26dfd90c79c36df518f410872ef5b55"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 433,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 433,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 433,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 433, stock 433, possible quantity 433, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0112-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "84eea80e888db7cd9ff7bfd48db316dbe96e3799b2d2b47225451a9bae469975",
+        "worldDigest": "2aeb27e818006234fd22501ba7002c25e44a30e1b250e071ce6ba9fcfd7cd741",
+        "resultDigest": "344e5382fbaae3941557fe69c21faae8cd3c853919694d187e3b8387044ec47d"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 0,
+        "version": 0,
+        "shortage": 436,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 436,
+      "text": "模拟库存快照：9780131103627，需求 436，库存 0，可满足 0，缺口 436。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0112-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "84eea80e888db7cd9ff7bfd48db316dbe96e3799b2d2b47225451a9bae469975",
+        "worldDigest": "a9499c3dddaf7df33ddb8041f07051d49019cfe5caf1473bb303cb6f3a9397c7",
+        "resultDigest": "2a6164a5ab4a7b15fa21cc7d5b2e7399c83359f9be543c8a6ac8c61850b24e3a"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 436,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 436,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 436,
+      "text": "模拟库存快照：9780131103627，需求 436，库存 436，可满足 436，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0113-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "078a80f2009e366ee862195ff84fe19f1f36d6a46a49822d2818ced161ef7264",
+        "worldDigest": "3568b1357b2fae890ac0615f436e66450f3e094e39b5684380750af49507f646",
+        "resultDigest": "2fece5f707620c981b3bbfc5adbe798a6cad01e0a9b203de5cb2162f11482123"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 219,
+        "version": 0,
+        "shortage": 220,
+        "possiblePartial": 219,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 439,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 439, stock 219, possible quantity 219, shortage 220. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0113-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "078a80f2009e366ee862195ff84fe19f1f36d6a46a49822d2818ced161ef7264",
+        "worldDigest": "27ebf0772650089e536c6875dcffeb94d4be2f787e142ed0a6f31ddfe92b7224",
+        "resultDigest": "4980582ec0a3211a4f3fc03d83bfb0f6853e069ec589ee892e5b20945812996b"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 439,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 439,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 439,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 439, stock 439, possible quantity 439, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0114-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba16d5468e7ed59de6c5ad425be078e4ee54616211d8c587a3d550ce0851c607",
+        "worldDigest": "5fe9c855db6046d732ff0875bc80631e9726721927cf7c8e763cf41104286ca5",
+        "resultDigest": "c1b784f67bb17868b7f536b6f9f5d87b9c58402f404db30871c03aeb3683075b"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 221,
+        "version": 0,
+        "shortage": 221,
+        "possiblePartial": 221,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 442,
+      "text": "模拟库存快照：9781861972712，需求 442，库存 221，可满足 221，缺口 221。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0114-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba16d5468e7ed59de6c5ad425be078e4ee54616211d8c587a3d550ce0851c607",
+        "worldDigest": "9a1fcd29268dbe332d205ecb86c7eae531c56da1bff6d5d4f4ba934b2a17fb7e",
+        "resultDigest": "ea3b9dc83460cee1cb6a346ba09ef69ebbd8eeea16bf64f7a06104588415e44e"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 442,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 442,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 442,
+      "text": "模拟库存快照：9781861972712，需求 442，库存 442，可满足 442，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0115-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ca8f88939e614f6e0e893c93c8ac39f1df33a88d150de51bc16bf9dd9679f066",
+        "worldDigest": "9147d85ba0ec9df93beb715dfcccc6f396c37b34f22331f0c34aa91d92ae98ec",
+        "resultDigest": "b948934adebaf934de2cbeac909d16f966166327dcc6348adf4e8753fb40df03"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 445,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 445,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 446,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 446, stock 445, possible quantity 445, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0115-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c90fb007ba41cdd355abbb0aa5948156734a15622fd77d8c3dc30571fadbe869",
+        "worldDigest": "9147d85ba0ec9df93beb715dfcccc6f396c37b34f22331f0c34aa91d92ae98ec",
+        "resultDigest": "b948934adebaf934de2cbeac909d16f966166327dcc6348adf4e8753fb40df03"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 445,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 445,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 452,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 452, stock 445, possible quantity 445, shortage 7. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0116-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8e7a123f921eaff3b266ad3e66bf33ce34763d575b9367eab613a37a8a026580",
+        "worldDigest": "e8314d484488fe37e0ab0d8ec54e215717ea200476e0290f37ebdd6b5373e3c5",
+        "resultDigest": "00f90cf725f719ff02a563d67540e0cff135036910d376eaa6e0d049a8b49558"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 448,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 448,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 449,
+      "text": "模拟库存快照：9780306406157，需求 449，库存 448，可满足 448，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0116-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cbbca0e8b9434798727a7de7f29ae84d7b5f162793223ef94a487ac0ed64c53e",
+        "worldDigest": "e8314d484488fe37e0ab0d8ec54e215717ea200476e0290f37ebdd6b5373e3c5",
+        "resultDigest": "00f90cf725f719ff02a563d67540e0cff135036910d376eaa6e0d049a8b49558"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 448,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 448,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 455,
+      "text": "模拟库存快照：9780306406157，需求 455，库存 448，可满足 448，缺口 7。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0117-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fca4dc8973a641ade0beb81a18f8e9cc713aa7e17f567f42a1c8e1ec7af36289",
+        "worldDigest": "63b3b5cb048c68a933ba03e2d924c14327ac50309512d8be1591f55c9383d137",
+        "resultDigest": "2ff2d58dc2c53af2ac976e649d7a4cc034a0c210bd7270870957f36052f4ad49"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 451,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 451,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 451,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 451, stock 451, possible quantity 451, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0117-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fca4dc8973a641ade0beb81a18f8e9cc713aa7e17f567f42a1c8e1ec7af36289",
+        "worldDigest": "7380e4eca5c39e33f85cff1c3a16ccc0c763f329eafaf370efd927da1e1ab79c",
+        "resultDigest": "2ff2d58dc2c53af2ac976e649d7a4cc034a0c210bd7270870957f36052f4ad49"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 451,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 451,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 451,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 451, stock 451, possible quantity 451, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0118-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "31120d10762100e909882d695806729ff4e46e700542de18041a8a6175ebaaaf",
+        "worldDigest": "8de3a6882eb325ed79d4676b4a23319cdeeed17ec58570554b4b462d60251826",
+        "resultDigest": "c66b5d8b1cafd58908a7b9b0413e25f100679a6ab25751d35aae924603568566"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 454,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 454,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 454,
+      "text": "模拟库存快照：9780131103627，需求 454，库存 454，可满足 454，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0118-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "31120d10762100e909882d695806729ff4e46e700542de18041a8a6175ebaaaf",
+        "worldDigest": "60a771947c98097f0877c8258cbdc49a7bf77978f3f2c7e338cfc4d799afa431",
+        "resultDigest": "c66b5d8b1cafd58908a7b9b0413e25f100679a6ab25751d35aae924603568566"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 454,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 454,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 454,
+      "text": "模拟库存快照：9780131103627，需求 454，库存 454，可满足 454，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0119-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba6b0fc16483fb3e4463b70a358e07ee9322899fead85232e596437d66d00ad5",
+        "worldDigest": "9b98d109bbc0ac12abca5f2731f93ac8375ebec030de927f36add585800a8a48",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0119-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba6b0fc16483fb3e4463b70a358e07ee9322899fead85232e596437d66d00ad5",
+        "worldDigest": "4748692deeca804e8c93cb6c826f3ac905a99817fe256937b7d5f920bb6f19ab",
+        "resultDigest": "40ee622cfbe94de411c8497c13f8ff62108543052398cd54392daaa529412902"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 152,
+        "version": 0,
+        "shortage": 305,
+        "possiblePartial": 152,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 457,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 457, stock 152, possible quantity 152, shortage 305. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0120-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b127f6d582c0a04fa0425e2a27580b2bdac2bb2d05fc446dd38c0d68438575da",
+        "worldDigest": "ff9f7e8775a25591a5dabd9e0b4866aba12369985c7ab0b10049669e1d424543",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0120-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b127f6d582c0a04fa0425e2a27580b2bdac2bb2d05fc446dd38c0d68438575da",
+        "worldDigest": "6a8605eec37dfe431f158d3171ae2793caf5b88a3594a02e6d6a3257ca6694b0",
+        "resultDigest": "7f22c49ef123d11057e1d1dcd4c4990c205ee95f803b250dd12e1bba08e73816"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 153,
+        "version": 0,
+        "shortage": 307,
+        "possiblePartial": 153,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 460,
+      "text": "模拟库存快照：9781861972712，需求 460，库存 153，可满足 153，缺口 307。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0121-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f0c19f0e06cd7685bd9f2394154c4771877daaf8e943f72cc76184b336ee2840",
+        "worldDigest": "d552cdd5c8f848db2c761519e64022ba6e776a0fb104995bfcd8860735bb3983",
+        "resultDigest": "af8f99359d7ca3ce8975c70526e95f0190306749c2eb16eaae19e4142f01dfe6"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 463,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 463,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 463,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 463, stock 463, possible quantity 463, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0121-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f0c19f0e06cd7685bd9f2394154c4771877daaf8e943f72cc76184b336ee2840",
+        "worldDigest": "4e4eaeee768af4228b8799734fcec547eb3b6611c4a9b1ce34e21c9c5ebfbc3b",
+        "resultDigest": "96ce97cb83df3ef47732e33486124be39991c11550e67917b64d0496c9c855c0"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 462,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 462,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 463,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 463, stock 462, possible quantity 462, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0122-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2a44a0b2179b849e060be47ecafb07e5e433deb26c63999b1720def731da293e",
+        "worldDigest": "9f47eafc61ae5e8022dc7be8cee3714436f9aeff8ab297baf52b2405ac254759",
+        "resultDigest": "191eadca537ff61f1ef265115ace3051eb3271873f28d90285fc2d4cc8e155e6"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 466,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 466,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 466,
+      "text": "模拟库存快照：9780306406157，需求 466，库存 466，可满足 466，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0122-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2a44a0b2179b849e060be47ecafb07e5e433deb26c63999b1720def731da293e",
+        "worldDigest": "3ab27444f8161446c1509f39fa9a0a2ef1ee2547f3514403d0fcddeb12b8e8ba",
+        "resultDigest": "2c1e96eefceae607b32c273f6155f9dfa1b7442ee3beea47f248f8b6944d60da"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 465,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 465,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 466,
+      "text": "模拟库存快照：9780306406157，需求 466，库存 465，可满足 465，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0123-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fc48a4a9b3ff13dff7d358062fc93ab8384fd8e62d6fb568445deb415f52f2cd",
+        "worldDigest": "70e009baf1e85c5dc2beeb50c8563eca615d75e32ab7af7f86f658b897299f3d",
+        "resultDigest": "344e5382fbaae3941557fe69c21faae8cd3c853919694d187e3b8387044ec47d"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 0,
+        "version": 0,
+        "shortage": 469,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 469,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 469, stock 0, possible quantity 0, shortage 469. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0123-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fc48a4a9b3ff13dff7d358062fc93ab8384fd8e62d6fb568445deb415f52f2cd",
+        "worldDigest": "cb4510232ef62e05b1fbbf3135072576c36ea0c841f294a2896372bcad0aa31e",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0124-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "17b97a0982153624d9d760a129906687e12905705c6b0192b614206198c05fe9",
+        "worldDigest": "bbda1a2045df01ee6eef5fcf1c26220597210947812c8d7d880ffa9f6744deb7",
+        "resultDigest": "344e5382fbaae3941557fe69c21faae8cd3c853919694d187e3b8387044ec47d"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 0,
+        "version": 0,
+        "shortage": 472,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 472,
+      "text": "模拟库存快照：9780131103627，需求 472，库存 0，可满足 0，缺口 472。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0124-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "17b97a0982153624d9d760a129906687e12905705c6b0192b614206198c05fe9",
+        "worldDigest": "1e7747fbf08b5f294764d1bf28c9d95d3917ed5fd791a9907e8ab8340fa37287",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0125-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e9b25a03465d480fea23fc50e42ec190708bed2c0cb953dc78e38baad1ba0055",
+        "worldDigest": "b720a200902cd658a5b642e5ccf1ea4dace25abfbbc46735c2258d7586ad6d2a",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0125-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e9b25a03465d480fea23fc50e42ec190708bed2c0cb953dc78e38baad1ba0055",
+        "worldDigest": "13868c78a1cffcd553ea2ef46f165a90d4abc6b01700e01e34b6b6b7763f79df",
+        "resultDigest": "00f7543578ba8babed4edb24a8573ce125e567b3a1cacc0a57eb2d607fbefc08"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 475,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 475,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 475,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 475, stock 475, possible quantity 475, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0126-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2565c0394861a63a1353b540adb7b1328099f5cd399095b1b0b0b31f05b311fd",
+        "worldDigest": "d22467981a5b0d1635d1d51b4e6fd397c8fdd22f8dc7159f4a1b65d6f34693d4",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0126-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2565c0394861a63a1353b540adb7b1328099f5cd399095b1b0b0b31f05b311fd",
+        "worldDigest": "22f7d52c975d551130d11cd2435a531e5a0b979b3faee5c6748f23d427001bf2",
+        "resultDigest": "99dc46fc7fd602f7099d739e29abe8ad459ef60eb813de757df2d8afbfff69a3"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 478,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 478,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 478,
+      "text": "模拟库存快照：9781861972712，需求 478，库存 478，可满足 478，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0127-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "17f12f71b14f8744e0875b9491de5e4071e55331d8320c8d2e340eda0c87243f",
+        "worldDigest": "c9bca4052df477ff92362b2466ff5aa63c23b1b62b17ec38b862a134a21cf968",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "Correct the invalid item or requested quantity."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0127-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a86e343324b8f391991f13f9ba9770c82b0616968b9ae9984db84db93b044fec",
+        "worldDigest": "c9bca4052df477ff92362b2466ff5aa63c23b1b62b17ec38b862a134a21cf968",
+        "resultDigest": "53e1b48f68775e0d129e037ed629a91057f9ff72fb7ed73095a5734b46910246"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 481,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 481,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 481,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 481, stock 481, possible quantity 481, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0128-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a3fcfe537e4bb66d41a0456c8d4b8e7ae823ff3e715b72854cbeacfef514922a",
+        "worldDigest": "acc8e801a5abf3c07a368457b986f69a610f418b2e3a8cbc5af0dedb84e51182",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "纠正无效商品或请求数量。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0128-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6d3fff1a5c70a3a7e87130aa2dc2413ccfe60a0b3914f4c202086295cda8391f",
+        "worldDigest": "acc8e801a5abf3c07a368457b986f69a610f418b2e3a8cbc5af0dedb84e51182",
+        "resultDigest": "2047946205b1dea2ce9f37e59f47be4599c0764b731941a2130df48d172afac2"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 484,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 484,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 484,
+      "text": "模拟库存快照：9780306406157，需求 484，库存 484，可满足 484，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0129-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "100c044935cf8c2aa5e338573fb7acd3bec4ff644b7f01d63cc510ba078486cb",
+        "worldDigest": "d79c755792fe276c5d2ab68bd35acd08269bd55665988a8e70635e012da3ac6f",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "en",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "Verify the applicable ISBN rule revision."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0129-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "da4f4647e8cb6e77f2bcb6423d75c721560a3e44a131ae0d9294fccc4ff332c2",
+        "worldDigest": "d79c755792fe276c5d2ab68bd35acd08269bd55665988a8e70635e012da3ac6f",
+        "resultDigest": "fb06445314cb7d9bdbbdcf424e6431bdd1bb755eced718a398fa284eb5c74d68"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 487,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 487,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 487,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 487, stock 487, possible quantity 487, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0130-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cea4d95dd7cfa23f834ba7b6917e3b32efbb05e1c9d25cc51a184c91e4cf1fd5",
+        "worldDigest": "4d20af072b640e0a08fcf9ab45659020e9fd022f32863c923ce68d0a404d2a36",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "zh",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "核实适用ISBN规则版本。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0130-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1857d5c748b515de56a6aa0779fa72bf6275a588077b809afe5a88f1033692ac",
+        "worldDigest": "4d20af072b640e0a08fcf9ab45659020e9fd022f32863c923ce68d0a404d2a36",
+        "resultDigest": "0a1dc66ba7ac9db6a1de96abdbf2bde89f4f433690cfe8a36979c74d03bbeb85"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 490,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 490,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 490,
+      "text": "模拟库存快照：9780131103627，需求 490，库存 490，可满足 490，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0131-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bd2b56820036330128e956166b9b0bfce2b25bc223614e5927f9092aaee0c69f",
+        "worldDigest": "07a465fae283f459eb748c730c9a4c8b8b55f3357872a764d90fdc6b606b0ec4",
+        "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 0,
+        "version": 0,
+        "shortage": 493,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 493,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 493, stock 0, possible quantity 0, shortage 493. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0131-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bd2b56820036330128e956166b9b0bfce2b25bc223614e5927f9092aaee0c69f",
+        "worldDigest": "600564c8c0990096fe4d6ca40698e028118218fd60b2a6887fc87588b2a9a490",
+        "resultDigest": "352ebba5b32bf1097d0a6f0420451bbd68cdc39d6bebc6612a2ec31975aa0aef"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 493,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 493,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 493,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 493, stock 493, possible quantity 493, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0132-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "05fe3b3f58c5408a1ff33a582fb56bdd1d55432e04d948854515b5cf15267304",
+        "worldDigest": "2e793f351b3da55ef63936b50866634d66e9d647b5f91ce1a59436573b0330e5",
+        "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 0,
+        "version": 0,
+        "shortage": 496,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 496,
+      "text": "模拟库存快照：9781861972712，需求 496，库存 0，可满足 0，缺口 496。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0132-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "05fe3b3f58c5408a1ff33a582fb56bdd1d55432e04d948854515b5cf15267304",
+        "worldDigest": "0f3ef6b53c5e854c118c20d984fa3bba63430945bd443f066f6b0d99eae2e0a5",
+        "resultDigest": "9dd9521540cf35560f03cb291398e42bb35bb3cb7c8a7103c8e8d51cbc7b0189"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 496,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 496,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 496,
+      "text": "模拟库存快照：9781861972712，需求 496，库存 496，可满足 496，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0133-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "75e7b9b4a288bfe2340f1fe6db38aba2de7269a6f462fa0bdcd39daa06abf444",
+        "worldDigest": "53f278b507e413fceb97109b01986ac6e5b7e0f8509d7eb26ea32f1187ba5292",
+        "resultDigest": "cd7c449e4845ba6d685d0f34b1b8dcd3503fdcddd52c9f8d5bed57a72cfea90f"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 249,
+        "version": 0,
+        "shortage": 250,
+        "possiblePartial": 249,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 499,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 499, stock 249, possible quantity 249, shortage 250. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0133-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "75e7b9b4a288bfe2340f1fe6db38aba2de7269a6f462fa0bdcd39daa06abf444",
+        "worldDigest": "762726cb6d43242f300919ccf86e6a9fd58d2a88ea4274b832e33b51c97a6c9a",
+        "resultDigest": "a2fec410757eedc1770ab778875e7081bc17d27df9c81e5feeebfb15c76010c0"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 499,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 499,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 499,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 499, stock 499, possible quantity 499, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0134-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "49eca8de071d90bcd263bf35964318ca5fa4d31d7bf22b074dd63ee00400f743",
+        "worldDigest": "72f5faa6dbe3a76fd9bdd36e7ee510c978df8f911225baebcb3e80b46f135a06",
+        "resultDigest": "4ee2f1917283563762e098e268a7f1911a1880d50fc2cd501ec5e628478de8b5"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 251,
+        "version": 0,
+        "shortage": 251,
+        "possiblePartial": 251,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 502,
+      "text": "模拟库存快照：9780306406157，需求 502，库存 251，可满足 251，缺口 251。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0134-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "49eca8de071d90bcd263bf35964318ca5fa4d31d7bf22b074dd63ee00400f743",
+        "worldDigest": "3d5d3a6cce533fc04bb781d6d9bf63fa7b91ca9bb92dec74066f7e3c547145a4",
+        "resultDigest": "1b17dfcd57c7dd848068dec25477fa3fe5a7397c795e85a7bbb7c7003bcb0ea2"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 502,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 502,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 502,
+      "text": "模拟库存快照：9780306406157，需求 502，库存 502，可满足 502，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0135-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1adfd6dbe021acb2bf493b48ed56fb7c2a663f64e2537929fdf345c79069cdfb",
+        "worldDigest": "fb899bf148106fa850145d181738171584245d6ec7559ad353da34b2b4c74cf4",
+        "resultDigest": "a8afc6128a4d6f63f6b42da0a00977f2327a71d0a4bc680b266db30025506c22"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 505,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 505,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 506,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 506, stock 505, possible quantity 505, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0135-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0d18b0561d18755f68835d28fae36dc760a782a464fa0dc4f10c4c5699c7e2d3",
+        "worldDigest": "fb899bf148106fa850145d181738171584245d6ec7559ad353da34b2b4c74cf4",
+        "resultDigest": "a8afc6128a4d6f63f6b42da0a00977f2327a71d0a4bc680b266db30025506c22"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 505,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 505,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 512,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 512, stock 505, possible quantity 505, shortage 7. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0136-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "058884d064a08a216ac3929072026d5be9a6a2996b1ef3b209275667e74929b0",
+        "worldDigest": "1a7f8b24e18fa21c3fe9be5b9c97cde11ad8b54e113a85b506ccba7eab9b4411",
+        "resultDigest": "75a3c2193bd053a1dceb735f2d51bef5e15f55f060e5331fcd14ffb46ee78897"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 508,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 508,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 509,
+      "text": "模拟库存快照：9780131103627，需求 509，库存 508，可满足 508，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0136-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cf5e4a1ac5939a6d464b64b881acb2f338ab9c320bafd72ddbd7aa8b11d274c1",
+        "worldDigest": "1a7f8b24e18fa21c3fe9be5b9c97cde11ad8b54e113a85b506ccba7eab9b4411",
+        "resultDigest": "75a3c2193bd053a1dceb735f2d51bef5e15f55f060e5331fcd14ffb46ee78897"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 508,
+        "version": 0,
+        "shortage": 7,
+        "possiblePartial": 508,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 515,
+      "text": "模拟库存快照：9780131103627，需求 515，库存 508，可满足 508，缺口 7。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0137-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "407db8dc893940c5b27afc9963634017230cc91ce9b55327b62fa010da2113a7",
+        "worldDigest": "6dea7c23cf96c912725ffd983bf84362d7105fbf49d8e94cdf8fa0f4953b8e57",
+        "resultDigest": "e922d4ab72853393901975d9ada919ab2089534d96c3a89282f3f05a53c5536e"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 511,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 511,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 511,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 511, stock 511, possible quantity 511, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0137-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "407db8dc893940c5b27afc9963634017230cc91ce9b55327b62fa010da2113a7",
+        "worldDigest": "0f4ade3938f85ddce25ba181e116ee0df8559f3ed0c70974ac60898b3c24e9e1",
+        "resultDigest": "e922d4ab72853393901975d9ada919ab2089534d96c3a89282f3f05a53c5536e"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 511,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 511,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 511,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 511, stock 511, possible quantity 511, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0138-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7807ad29209c960095b3008742347d5eb0ac1ad13d8de4b2d674bd30337da806",
+        "worldDigest": "43ee2e02d1b1c328e72fa96746417ee9d3cba08fcbf19cc5e3d117db34162276",
+        "resultDigest": "d29bca74cec06fe525ca61f7c21ec1f32a7256e00aa73b9ccd82f82a857b7a9c"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 514,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 514,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 514,
+      "text": "模拟库存快照：9781861972712，需求 514，库存 514，可满足 514，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0138-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7807ad29209c960095b3008742347d5eb0ac1ad13d8de4b2d674bd30337da806",
+        "worldDigest": "a690318990196115dbb3062afebdc80b33ac2d54ec8278f65d733bee0cc5bb39",
+        "resultDigest": "d29bca74cec06fe525ca61f7c21ec1f32a7256e00aa73b9ccd82f82a857b7a9c"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 514,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 514,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 514,
+      "text": "模拟库存快照：9781861972712，需求 514，库存 514，可满足 514，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0139-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7550b0ceccf1aea4aa2a92dc00c2369e5623fc575c4675c43c4b4144b74fcc4f",
+        "worldDigest": "f609f5c8c96d13c69dde0f842a545c95a8aee3f15a87cb7f9b0ddc2c74269362",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0139-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7550b0ceccf1aea4aa2a92dc00c2369e5623fc575c4675c43c4b4144b74fcc4f",
+        "worldDigest": "8d70b145b468196c05da2e99529b0a7526f6c78d1a1f04af735c2320c72c0b85",
+        "resultDigest": "0eaf4d7dea40ff8361d2072efb40ac66cbbbf034ed6217b5809c2fecc17f64df"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 172,
+        "version": 0,
+        "shortage": 345,
+        "possiblePartial": 172,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 517,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 517, stock 172, possible quantity 172, shortage 345. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0140-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "110696eea15670c8a7788c32e2e467a52f887fd6355f5229da2840b6012dc67f",
+        "worldDigest": "8b40f5e64e011db128ccb877c9405046c1360e562f08c810088ed6b694f61cc6",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0140-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "110696eea15670c8a7788c32e2e467a52f887fd6355f5229da2840b6012dc67f",
+        "worldDigest": "bc8be32d972384171d340e467ce181e071dcc40f5b8e33842461333832591fb4",
+        "resultDigest": "d80a9cfa208fc73293fc7c65fa87b0145ff413556284e992852c2cfffcda5953"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 173,
+        "version": 0,
+        "shortage": 347,
+        "possiblePartial": 173,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 520,
+      "text": "模拟库存快照：9780306406157，需求 520，库存 173，可满足 173，缺口 347。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0141-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "56439052d89ab73ff31623887dac959fe5b4a00dd748566612f21001accd7e16",
+        "worldDigest": "e609c8f8888ad5e5ef8776559de07e2276ad6be0f924fab05cdb437dd6386e52",
+        "resultDigest": "0abb71672cf79fba9f8666a6a509aea6345e9863c80ae9a6843dd2429da98dbc"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 523,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 523,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 523,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 523, stock 523, possible quantity 523, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0141-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "56439052d89ab73ff31623887dac959fe5b4a00dd748566612f21001accd7e16",
+        "worldDigest": "3f7f1bbd112c0b9bb9bd3b95c526e28611be98ecab7f82111f0a48f659d24a29",
+        "resultDigest": "3b2f6f90e972674ba99e09fc3986784e5883697d6ddb5d436a654dfd2bd0b2b0"
+      },
+      "language": "en",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 522,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 522,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 523,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 523, stock 522, possible quantity 522, shortage 1. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0142-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a721794046206a9644812fa6975f1138e81dc28f966fa35a565418e75f994ce0",
+        "worldDigest": "3e440278d66d02fbab38da9060628a9dad5b2698a7e3233c322dbd5a3466db48",
+        "resultDigest": "a33e92406857505d40b305b6098c3cdabe13bbe5a8dd1dbc0c8b8c872186b2a5"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 526,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 526,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 526,
+      "text": "模拟库存快照：9780131103627，需求 526，库存 526，可满足 526，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0142-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a721794046206a9644812fa6975f1138e81dc28f966fa35a565418e75f994ce0",
+        "worldDigest": "75265ec803dd9e312e194777470e445c7487477bc8193f7b25579170a223bf3e",
+        "resultDigest": "ff5d8507dac8a1ddf7a7959bd510b95a267e32e16285b2068707f7efa47fa8da"
+      },
+      "language": "zh",
+      "action": "REPORT_PARTIAL_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 525,
+        "version": 0,
+        "shortage": 1,
+        "possiblePartial": 525,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 526,
+      "text": "模拟库存快照：9780131103627，需求 526，库存 525，可满足 525，缺口 1。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0143-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b35f770b797292f30495a637a9adaaaf6acca691237ad943218e5aba1c005beb",
+        "worldDigest": "a78c0488359a38048ac0d023c3042d2370a0675518c655653d6c2b8a4fe205f9",
+        "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+      },
+      "language": "en",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 0,
+        "version": 0,
+        "shortage": 529,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 529,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 529, stock 0, possible quantity 0, shortage 529. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0143-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b35f770b797292f30495a637a9adaaaf6acca691237ad943218e5aba1c005beb",
+        "worldDigest": "7f73c73ff7682f07716bbe24f12aba745eb91c67d6d92102ba2c70e872baf01e",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0144-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "609ea2ff3e152f1afe9a9463e3befefd2cb159d1eecc64821cb57c21983c99fa",
+        "worldDigest": "615984808b7690c5d2236f80461300aa6f4b1073daeb48cb76cdfe6ed322d146",
+        "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_STOCK",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 0,
+        "version": 0,
+        "shortage": 532,
+        "possiblePartial": 0,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 532,
+      "text": "模拟库存快照：9781861972712，需求 532，库存 0，可满足 0，缺口 532。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0144-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "609ea2ff3e152f1afe9a9463e3befefd2cb159d1eecc64821cb57c21983c99fa",
+        "worldDigest": "677695550ad257eb2fa6b51a2f554602011ef8009ab2c497f58dc73301978895",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0145-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1fcea91ec7368570200072125d2ecd66010f8d5fbaceb69a56d7b38927c91213",
+        "worldDigest": "f2b3bab94b2102be3f6ed5284e6397784adbba8a0005d755ddff271e297f2742",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "en",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "Verify the requested item stock and snapshot."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0145-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1fcea91ec7368570200072125d2ecd66010f8d5fbaceb69a56d7b38927c91213",
+        "worldDigest": "13850956cd3a46b38ce936c44fec8d7aaed18abbce01dda466ba5cfbd28df58f",
+        "resultDigest": "4562c27aa99df10586fdb754c87db09a4061468b2499653d20203a1503558ee7"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 535,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 535,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 535,
+      "text": "Synthetic stock snapshot: 9780306406157, requested 535, stock 535, possible quantity 535, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0146-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9524e15463d993d24f29b8606811f546222a224388701dec7076b4e0218a4d0a",
+        "worldDigest": "15daea333baa0b12a0b480742a720cc60d3c1539ce53ffcb4b8da8afc85f9e42",
+        "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+      },
+      "language": "zh",
+      "action": "VERIFY_STOCK",
+      "reasonCode": "STOCK_UNKNOWN",
+      "text": "核实指定商品的库存及快照。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0146-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9524e15463d993d24f29b8606811f546222a224388701dec7076b4e0218a4d0a",
+        "worldDigest": "149a7eff44cd22c09a7689a035ba21c84a360ad749b58e818658f77dee7e6116",
+        "resultDigest": "3fec2dddb3052a9282bf21ac85aebd75a089d9d920d7eb7b6533b42fe138c4d7"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780306406157",
+        "resource": "fixture:A",
+        "stock": 538,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 538,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 538,
+      "text": "模拟库存快照：9780306406157，需求 538，库存 538，可满足 538，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0147-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a08db3ffe70915cec69348e82539e7535d968616fe62394aa616e7cdb40d143b",
+        "worldDigest": "746617d51952d80ea955fbb14b03533b8d1eab12f3422b43b1700c25eb5a026b",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "Correct the invalid item or requested quantity."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0147-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "475d17e7b2dbce250dfd069904d2c5454970bee495765987c8cef05c85b159c3",
+        "worldDigest": "746617d51952d80ea955fbb14b03533b8d1eab12f3422b43b1700c25eb5a026b",
+        "resultDigest": "9ef495511456161582526436a7017901e3c29e667ddaa175092226ff7ae6bb17"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 541,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 541,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 541,
+      "text": "Synthetic stock snapshot: 9780131103627, requested 541, stock 541, possible quantity 541, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0148-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "87bd9274876bd7d07ef947a8be9957931c2f361482808b6ef3dd22e9a05c9be9",
+        "worldDigest": "b05cf1caedec51ddc3bee43ac3a93388f628cf1d2160f2c336aa33ce14dd7ccc",
+        "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "BOOK_INPUT_INVALID",
+      "text": "纠正无效商品或请求数量。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0148-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bcd26e035ede05fd7a82eb56ecb5bdb9087e941bb399251c66e6404299d51db0",
+        "worldDigest": "b05cf1caedec51ddc3bee43ac3a93388f628cf1d2160f2c336aa33ce14dd7ccc",
+        "resultDigest": "a9ccd8b22880e752d99aac6cc8fb5b7dcdfa64adc08dbe5409b643fe7a0260d4"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9780131103627",
+        "resource": "fixture:B",
+        "stock": 544,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 544,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 544,
+      "text": "模拟库存快照：9780131103627，需求 544，库存 544，可满足 544，缺口 0。未授予库存预留权限。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0149-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4271931abf4e2a284520dbfa5ea636966dbaae1fcdf0fed0866d2427d867fa51",
+        "worldDigest": "043503bb6bcb7c3ebaff4f9855a45fa88eb3347dbf0d62f2781639a280063a8f",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "en",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "Verify the applicable ISBN rule revision."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0149-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "facfc1453574b134663695129d481ad6fd26b8d573ee6ce4ecaa1b6560d7e178",
+        "worldDigest": "043503bb6bcb7c3ebaff4f9855a45fa88eb3347dbf0d62f2781639a280063a8f",
+        "resultDigest": "df27b0ea5b66de2a8aef4289d0147044b4eb95c7b4f6d387f2366e299aa0f06a"
+      },
+      "language": "en",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 547,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 547,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 547,
+      "text": "Synthetic stock snapshot: 9781861972712, requested 547, stock 547, possible quantity 547, shortage 0. No reservation granted."
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0150-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b76e3f8ea2028ebce1b9c85ff938bf13a81928b3c5cf4b36c6e50f2772dfc8d7",
+        "worldDigest": "5b84edd7ac0cf56901d31cf3e2103d70ab95291bc5b2921e39c21ac89624e2af",
+        "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+      },
+      "language": "zh",
+      "action": "VERIFY_RULE",
+      "reasonCode": "ISBN_RULE_UNRESOLVED",
+      "text": "核实适用ISBN规则版本。"
+    },
+    {
+      "caseId": "r55-inventory-fulfillment-train-0150-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d4291581f49ea8e4a72063c96fc64127a762ec788db06b583dc5f8124d525a13",
+        "worldDigest": "5b84edd7ac0cf56901d31cf3e2103d70ab95291bc5b2921e39c21ac89624e2af",
+        "resultDigest": "d6697bc8d7993b69ef63d7201afcd92cf7766c139554066610c3dc30dbceb284"
+      },
+      "language": "zh",
+      "action": "REPORT_FULL_QUANTITY_POSSIBLE",
+      "facts": {
+        "isbn": "9781861972712",
+        "resource": "fixture:C",
+        "stock": 550,
+        "version": 0,
+        "shortage": 0,
+        "possiblePartial": 550,
+        "reservation": "NOT_GRANTED"
+      },
+      "requestedQuantity": 550,
+      "text": "模拟库存快照：9781861972712，需求 550，库存 550，可满足 550，缺口 0。未授予库存预留权限。"
+    }
+  ]
+}

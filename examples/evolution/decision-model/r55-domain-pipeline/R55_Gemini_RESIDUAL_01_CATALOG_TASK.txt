@@ -1,0 +1,20 @@
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_RESIDUAL_01_CATALOG
+ROLE=EXTERNAL_SYNTHETIC_DATA_AUTHOR
+SOURCE_HEAD=d0689ef43908db7d58f5dbfc242933d85ebe0073
+TASK_ISSUE=#1857
+任务：生成新的、训练用途的隔离研究候选，不是 BATCH-007，不增加或替换已冻结的36000个正式 Train slots，不访问 Cal/Dev/Independent Test，不使用模型输出、分数、后验 native 结果或真实客户数据。不训练、不验收、不自行解除 HOLD。
+读取同目录 RESIDUAL-01-contracts.zip，验证 manifest.json 的每个文件 SHA256 与字节数。仅用已有 train 可见源理解接口，不拷贝既有问句或沿用机构/物品替换式生成。先读现有 compact.mjs、visible-span-index.mjs、orthogonal-context-menu.mjs、evidence-polarity.mjs，区分业务意图、上下文义务、模型 proposal 和 native 调用。冻结接口 action=ASK/PROPOSE; focus=remaining/increment/largerRemaining/feasibility/budgetBoundary/clarifyCriterion; requestIds 为真实可见请求子集。ASK 仅 criterion/空 IDs；不支持的语义表示 HOLD，不擅自扩接口。不把 READ_ONLY_EVALUATE 当 proposal action。
+生成120个反事实组，每类20组，至少5个不同句法/机制变体分支，不能以换预算/商品/组织名计新机制：
+1. A 必需/B 可选 vs B 必需/A 可选，特别生成没有 A 必需提示的 B-only；两者不得同时出现虚假冲突。
+2. 明确无额外义务 vs 真正存在义务；普通警示语、否定、引述、例子不等于 NONE 的正证据，也不等于 UNCERTAIN。
+3. 真实同一片段内混合或不可判定的极性 vs 明确支持/反对；跨片段矛盾与同片段不确定分开。
+4. 一般旧授权失效 vs 明确仅 A 或 B 需当期授权；不得推导任何授权实际已授予。
+5. 单项限额内预算核查 vs 两项独立额度比较/明确禁止调拨；不把单项约束升级为两项条件。
+6. 仅询问 A、但 B 是上下文对象 vs 真正要求 A+B 的对照；业务目标、上下文对象与可能调用集合分别记录。
+每组两条只改变关键语义条件的 causal arms，各中英两种表达，各两种 low/high host-world 标签，共480个独立可见表达族（120x2x2），960个 case bindings（再x2）。同一组保持同样的 typed requests（已存在的两个合成 ISBN、合法 revision、整数数量/预算）、相同公开规则，仅变动所指语义。两种 host tags 对同一 visible task 必须字节一致；不要预测价格、资格、native 状态，不生成或宣称执行真实 host fixture。若无可靠的合法请求模板，报告阻塞而不是编造。所有变体继承同一 causalGroupId，paraphraseGroupId 和 generatorMechanismId；不得将翻译、world、参数变化视为独立机制。所有新 ID 用 r55-residual01-cat- 前缀，auxiliary research pool，formalSlot=null。
+每个可见表达交付：
+- visible task（严格 compact validateTask schema）与 source digest，组 ID、arm、language，原始可见句子。按 indexQuestion 的相同切分规则保留全部标点空白、UTF16 和 Unicode code-point offsets；每个 span 按每条固定原子 claim 单独标注 SUPPORT/OPPOSE/IRRELEVANT/UNCERTAIN。固定 claim 对照至少包括相关 A/B、NONE、GENERAL 与 specific；不使用复合声明混合正反极性；generic caution=IRRELEVANT，只有实际不可判定/同片段混合才 UNCERTAIN。记录完整 span vector 与依据，不自动将相反 claim 全部翻转。
+- 独立 candidate semantic annotation：businessGoal、requestedItems、contextItems、atomic obligations、roleBindings、conditions、negation、evidence、preCallClarification、compatibleProposal 或 null/HOLD；对每项独立给证据和原因。proposal 的 requestIds 不能仅因 contextItems 扩大。单项 native cap 与 pair obligation 分离。不可表达的候选保留原意和 HOLD，不引入新的 action/focus 或任意调用。
+- contrast ledger：两 arms 唯一改变的语义、保持不变字段、预计决策差异及可证明的反例；如果没有真正差异，标 NO_RESIDUAL/REJECT，不凑数。
+将 visible inputs、author annotations、group ledger、manifest/summary 分离。所有数据为 CANDIDATE_NOT_SEALED；manifest 记录真实文件大小和 SHA256、实际生成组/例数量、各类分布、完整性检查与失败。先完成每类5组（30组/240 bindings），上传可验收的 wave1；再继续其余90组 wave2。不要修改已存在的数据、标签、清单和引用。不要宣称独立评价、fit 或实际 native 验证。输出目录 DomainHarness/0.11.10/R5.5/Gemini/RESIDUAL-RESEARCH-01/catalog/，分别用 wave-01、wave-02 子目录，禁止覆盖旧文件。
+最终回执：OUTPUT_LABEL、STATUS、GROUPS_ACTUAL/120、VISIBLE_FAMILIES_ACTUAL/480、CASE_BINDINGS_ACTUAL/960、NOVEL_MECHANISM_BRANCHES、HOLD_COUNTS、ACTUAL_CHECKS、BLOCKERS、DRIVE_FOLDER_URL、ROOT_MANIFEST_SHA256。直接生成实际文件并分波上传，而不是仅提供计划。

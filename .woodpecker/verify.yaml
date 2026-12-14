@@ -1,7 +1,7 @@
 # 仅检出本版原生 SDK 与真实消费者；一个 Clone、一次 npm ci。
 when:
   - event: pull_request
-    branch: 'version/v0.11.*'
+    branch: ['version/v0.11.*', 'planning/v0.11.9-sdk-final', 'implementation/v0.11.10-decision-model']
     path:
       include:
         - '.woodpecker/**'
@@ -25,7 +25,7 @@ when:
         - 'eslint.config.mjs'
       on_empty: true
   - event: manual
-    branch: 'version/v0.11.*'
+    branch: ['version/v0.11.*', 'planning/v0.11.9-sdk-final', 'implementation/v0.11.10-decision-model']
 labels:
   backend: local
 clone:

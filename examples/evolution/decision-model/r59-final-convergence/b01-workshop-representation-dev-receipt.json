@@ -1,0 +1,87 @@
+{
+  "schema": "dh-r59-b01-workshop-representation-dev/v1",
+  "sourceHead": "19c91e4e41de52e0764b52707de62463ef5ee47d",
+  "status": "ACTUAL_STRUCTURED_REPRESENTATION_DEV_PASS_NOT_M04_C_X_QUALIFICATION",
+  "sourcePins": {
+    "examples/evolution/decision-model/r4-small-dm1/linear.json": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+    "examples/evolution/decision-model/r4-small-dm1/forecast-workflow.mjs": "b3608524ce2aaf1d5ea1595c2ba17827dcf1fc23",
+    "examples/evolution/decision-model/r4-small-dm1/structured-feature-runtime.mjs": "e20c11672bde37b84837b06fce4b48c866a4595f",
+    "examples/evolution/decision-model/r4-small-dm1/structured-forecast-baseline.mjs": "11bc09f697fbd3d9c0a61a8edbc9fbf0637ba86a"
+  },
+  "testPath": "examples/evolution/decision-model/r59-final-convergence/b01-workshop-representation-dev.test.mjs",
+  "testSha256": "b896934ca4ebf6ca734182788b7ed20c2899c8b1f77f8b5aba5fd946fb8aa570",
+  "actual": {
+    "node": "24.21.0",
+    "solverBuild": "PASS",
+    "syntax": "PASS",
+    "eslint": "PASS",
+    "tests": {
+      "passed": 1,
+      "total": 1
+    },
+    "pairedRows": [
+      {
+        "mode": "residual",
+        "status": "COMPLETE",
+        "modelCalls": 1,
+        "reads": 1,
+        "solves": 1,
+        "makespan": 9,
+        "effects": 0
+      },
+      {
+        "mode": "known",
+        "status": "COMPLETE",
+        "modelCalls": 0,
+        "reads": 0,
+        "solves": 1,
+        "makespan": 9,
+        "effects": 0
+      },
+      {
+        "mode": "unconfirmed",
+        "status": "ASK",
+        "modelCalls": 0,
+        "reads": 0,
+        "solves": 0,
+        "makespan": null,
+        "effects": 0
+      }
+    ],
+    "semanticParity": 3,
+    "actualWorkflowExecutions": 6
+  },
+  "attempts": [
+    {
+      "id": "R59-B01-WIRE-04",
+      "job": "job_01M9SZRXBK00JTEXH84MVFAA03",
+      "exit": 1,
+      "result": "CHECKOUT_REFUSED_UNTRACKED_PRIOR_TEST",
+      "lesson": "Use exact prior hash, preserve file outside checkout, and compare committed replacement rather than force overwrite."
+    },
+    {
+      "id": "R59-B01-WIRE-05",
+      "job": "job_01M9SZSNW3006W2BNDZ08MC062",
+      "exit": 1,
+      "result": "CHECKOUT_RECOVERED_BUT_FIXTURE_HORIZON_15_REJECTED_BY_EXISTING_VALIDATOR",
+      "invalidTestSha256": "aa8e72b7d4fb49c88c4dde6643469c80b82b22d4da3578b86113dc8bcdc6faef",
+      "logSha256": "37caddaeaab4b20393b04b8a0c07fee37c65327df56b605553c72eb988423af1",
+      "lesson": "Honor existing horizon 8–12; preflight fixture contract before runtime. Do not widen validator to pass tests."
+    },
+    {
+      "id": "R59-B01-WIRE-06",
+      "job": "job_01M9SZV4J300ZCB03CSFA8VSG9",
+      "exit": 0,
+      "result": "CORRECTED_HORIZON_AND_DUE_SLOT_12_PASS_1_OF_1_THREE_PAIRED_ROWS",
+      "logSha256": "c92ea65ea3afd6ecd482ca8aa93d1ed8d3a9ff6f455e99b85bed247a5e07524c",
+      "lesson": "Structured and JSON representation parity verified on three developer modes, native known-fact and unconfirmed paths skip model; residual uses actual pinned model and solver."
+    }
+  ],
+  "limits": [
+    "Developer synthetic structured state only; no semantic mixed input, independent reference, DM2 model, qualification, adoption or provider capability. Native guard currentness not tenant authorization. No protected payload accessed or refused operation retried.",
+    "Independent reference/threshold #1847/7689900385 remains pending."
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "dh-r53-m152-mc02-native-residual-diagnostic/v1",
+  "status": "MC02_FROZEN_D0_DIAGNOSTIC_ONLY_MODEL_DISPATCH_NOT_ADMITTED",
+  "scopeId": "r5.3.dm2.maintenance-counterfactual-handover/v1#native-strengthening-historical",
+  "sourceHead": "e59e470c989aa6338a1071c6faa80ac48438704d",
+  "ownerComment": 7482919085,
+  "policy": "M151 activated; existing #1857 authorized scoped preparation. This is a read-only diagnostic on already-seen development evidence, no new scenario or actual model evaluation. Not independent Q or original qualification.",
+  "domainProblem": "Maintenance/purchasing/workshop stakeholder handover from actual read-only nested Workflow and solver outcomes, distinguish controlled comparison and causal limitations, cost/readiness/service tradeoffs, missing upstream evidence vs downstream infeasibility, conditional next responsibilities. Is there a real residual after a stronger reusable native evidence renderer?",
+  "actualWorkflowPath": "planMaintenance → assessOffers → actual Workshop solver/validateSchedule; use already executed exact M144 receipts (15 actual runs, 14 solver calls), not rerun solver or invent data.",
+  "existingHarnessCapabilityEvidence": {
+    "pins": {
+      "examples/evolution/decision-model/r53-domain-first/m144-native-actual.json": "280dc5726e671e7456b7d7db55b9c6dbbb72c883",
+      "examples/evolution/decision-model/r53-domain-first/m144-native-receipt.json": "6dd929114d302e2dc218d070381438530ca3e4ef",
+      "examples/evolution/decision-model/r53-domain-first/m144-inputs.json": "f3a026ddac5f75d21b5639eabcb79927e5eb6a48",
+      "examples/evolution/decision-model/r53-domain-first/m144-references.json": "958e10267244e99dea54ba8aa67c63e963f54a90",
+      "examples/evolution/decision-model/r53-domain-first/m144-semantic-review.json": "a46927960de3f193e2d11968c03efb472a5a56ea",
+      "examples/evolution/decision-model/r53-domain-first/m142-native-sufficiency-disposition.json": "6058929b9a1115028ad1c2d572458ec3567e79a9",
+      "examples/evolution/decision-model/r53-domain-first/m145-tool-witness-terminal.json": "4c9eed3091041c50e5bd0e7f2a8e0a0d910dbdd1",
+      "examples/native-domain-app/maintenance/plan.ts": "6f0629e845f4d736b6f14b5ebd70976783779671",
+      "examples/qualification/procurement-witness/procurement.ts": "b578da5f6c40df69c7d46691f792260a42c011d3",
+      "examples/qualification/procurement-witness/offers.ts": "a1de248cd8ad1faeb1ba5b4249bac5b7fae4d06e",
+      "examples/qualification/workshop/plan.ts": "f8b1fc35445bd3227013306db0a7c419aefe9f73",
+      "examples/qualification/workshop/solver.py": "05fedb63670e007eec7cd0a443c88dbd4f920aae",
+      "examples/native-domain-app/combined/decision-context.ts": "f067c11116727d519829279a5ef9f0f00e95f7c0",
+      "packages/domain-harness/src/standard-typed-decision.ts": "76c923a22424c7e761ce5a9c37352d657261eef1",
+      "examples/evolution/decision-model/r52-dm2-reference/m125-threshold-policy.json": "ad9884c7c315b1314ca6ea85aae94b303f840cc4"
+    },
+    "actualNativeReceipt": {
+      "schema": "dh-r53-m144-maintenance-residual-evidence/v1",
+      "source": {
+        "head": "6ec922f9e0b16498c1af122ccb56f1765d4ea255",
+        "blobs": {
+          "examples/native-domain-app/maintenance/plan.ts": "6f0629e845f4d736b6f14b5ebd70976783779671",
+          "examples/qualification/procurement-witness/procurement.ts": "b578da5f6c40df69c7d46691f792260a42c011d3",
+          "examples/qualification/procurement-witness/offers.ts": "a1de248cd8ad1faeb1ba5b4249bac5b7fae4d06e",
+          "examples/qualification/workshop/plan.ts": "f8b1fc35445bd3227013306db0a7c419aefe9f73",
+          "examples/qualification/workshop/solver.py": "05fedb63670e007eec7cd0a443c88dbd4f920aae",
+          "examples/evolution/decision-model/r52-dm2-compact/qwen_route.py": "21ce4d4d19589da70db9cd248ac4174123d77ee2",
+          "examples/evolution/decision-model/r53-domain-first/maintenance-evidence.mjs": "abd6c84efe6720d2d7d9ca777e2829f788cac223",
+          "examples/evolution/decision-model/r53-domain-first/m143-maintenance-pilot-terminal.json": "713292e07a4e4c32a4b2d18e97a15c69323c0146"
+        }
+      },
+      "node": "v22.12.0",
+      "cases": 5,
+      "actualWorkflowRuns": 15,
+      "solverCalls": 14,
+      "modelCalls": 0,
+      "actualSha256": "184426a0a4842417e49a7383fc6f0e37254903b27cf29312658483cff55fbc47",
+      "limits": [
+        "Synthetic compound and counterfactual snapshots, actual read-only nested Workflow and numerical solver, not customer data. Option is a separately executed hypothetical, not authorized action."
+      ]
+    },
+    "priorD0": "M144 generic conditional D0 3/5, failures on competing cost/duration and cost/readiness; M142 native typed criteria 20/20 no model, M145 native historical NN not strongest. Current typed Interaction/Intent source verifies current offer, not arbitrary stakeholder semantic interpretation. No model required for known structured arithmetic, eligibility, binding."
+  },
+  "structuredInputContract": "Existing frozen M144 actual native source only: unique runId, request, current snapshot, tasks, result/assessment and solverCalls for prior/current/hypothetical; typed projection with state ids B/A/O; no predicted label or reference in executor; native evidence and authorities unchanged. Stakeholder question may be copied for assessment, deterministic report does not parse it. No new data.",
+  "residualNotDeterministicReason": "PROVISIONAL_NOT_ADMITTED: actual previous generic D0 3/5 indicates gap, but it is not enough to justify a 15B download since comparisons and role-specific verification may be deterministically derivable. Test strengthened source-driven generic renderer without row-ID/question-specific rules. Dynamic stakeholder tailoring only remains a research residual if independent new scope evidence demonstrates practical unmet utility. No forced model route.",
+  "expectedBusinessArtifact": "Read-only evidence brief with separate verified prior/current/hypothetical states, explicit cost/readiness tradeoff or causal comparison where supported, distinct UNKNOWN/REJECT, accountable verification actions, no promised date/purchase; source run linkage.",
+  "nativeStrongControl": "Generic state-pair comparisons and change-field categories from exact historical actual native evidence, not family-specific decisions or trained lookup; compute differences only from actual verified COMPLETE results. Missing supplier fact and solver failure handled explicitly, conditional coordination actions from changed source fields. Evaluate complete artifact against prior semantic rubric as seen historical diagnostic only.",
+  "candidateMechanismAndHypothesis": "A deterministic source-driven renderer should remove avoidable generic-report gaps before deciding whether MiniCPM5 is warranted. Actual model hypothesis reserved: when a newly admitted residual requires domain-specific interpretation/synthesis rather than fixed native projection, compare full Final Q4 D1/D2 with strong native D0 under matched task and original tool chain. This scope does not authorize model.",
+  "matchedMetricsAndBudget": {
+    "policyPin": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+    "diagnostic": "All 5 prior dev cases, actual source/trace verification and exact typed comparison; all required semantic checks, no invented claims, effects, false acceptance. Report per case; no new model comparisons or aggregate promotion. Prior rubric unchanged. 5/5 indicates historical subset native sufficient, not general quality.",
+    "budget": {
+      "maxDownloadBytes": 0,
+      "maxDownloadAttempts": 0,
+      "maxDownloadWallSeconds": 0,
+      "maxRuntimeBuildAttempts": 0,
+      "maxRuntimeRepairAttempts": 0,
+      "maxGPUWallSeconds": 0,
+      "maxGPUAttempts": 0,
+      "maxNativeEvalRows": 5,
+      "maxModelEvalRows": 0,
+      "maxContextTokens": 4096,
+      "maxConcurrency": 1,
+      "minimumVramHeadroomBytes": 1073741824,
+      "maxNewDataRows": 0,
+      "stopCondition": "One diagnostic execution on 5 existing cases; no retries except bounded source/runner defect correction within current task; no model, new data, weight download, or GPU; if residual unclear, mark BLOCKED for model path and register new scope.",
+      "durableReceiptPath": "examples/evolution/decision-model/r53-modern-dm2/m152-d0-receipt.json"
+    }
+  },
+  "trainCalDevFamilySplit": {
+    "train": 0,
+    "cal": 0,
+    "devHistoricalSeen": 5,
+    "families": "exact M144 5 known synthetic families, not a fresh panel",
+    "heldout": "NOT_READ_OR_CREATED",
+    "noTraining": true
+  },
+  "originalWitnessCrosswalk": "M04-L2 original Catalog grounded-budget advisory actual model proposal→native guard→actual tool→model consumption and native/base/tuned, 10 shadow/96 independent, original thresholds and language retained. This Maintenance derived read-only diagnostic is additive, NOT a substitute; M142 sufficient typed Catalog remains no-model for that subset, M145 original tool witness still open.",
+  "languageRequirementAndReason": "NOT_APPLICABLE for additional language expansion in this English historical diagnostic; original en/zh/required retention not waived.",
+  "stopCondition": "If native report satisfies seen cases, stop that bounded subset and do not infer model necessity. If actual unmet output remains, identify concrete missing function; new model scope needs 14 fields, source/actual strong D0 and finite positive resource budget before any download. No blind fit.",
+  "reuseAndMethodRef": "M142, M144, M145 exact receipts and policy; reuse known actual outcomes instead of redundant solver replay; M151 freeze, M152 native comparator and methodology."
+}

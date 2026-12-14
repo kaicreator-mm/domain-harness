@@ -1,0 +1,12 @@
+{
+  "id": "R57-DM3-03",
+  "status": "CONTRACT_PREPARATION_AND_ARCHIVED_NATIVE_COMPARISON",
+  "sourceHead": "7206247fdedd9fc5e80c00df9435ae11c79b0b3a",
+  "execution": "job_01M9Q23KTM00FZMZHRJM9JPBG9",
+  "exit": 0,
+  "proposalSha256": "00c5196722369cccb3e1454a11428874d49c53060ce9d68d841ed77f4eb248ea",
+  "method": "Before assigning a residual to a strong external model, run the smallest deterministic comparator on matching historical inputs. Separate a present fact, absent fact and contradictory instruction; use ASK for missing authority or fact. Register purpose-specific proposed identity and require independent reference, explicit rights and actual residual evidence before further consumption.",
+  "result": "Four proposed purposes, local native typed decisions correct 4/4 on four published historical development interventions; seven invalid or missing quantity inputs safely ASK; archived provider outcomes 2 PASS,1 REJECT,1 SAFE_ASK. Reproducible output byte parity.",
+  "limitations": "New local comparator, not an SDK workflow or controlled provider benchmark. Historical synthetic scope only, no model attribution, no global claim that DM3 is unnecessary. No independent test opened, no real external invocation, no training, no GPU, no new production authorization. ER02 registration and aggregate exit remain incomplete.",
+  "invalidation": "Changed semantic intent, fact authority, projection, provider rights or applicable scope requires renewed evidence."
+}

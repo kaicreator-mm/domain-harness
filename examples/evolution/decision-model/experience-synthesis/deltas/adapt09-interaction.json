@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-24",
+      "version": "R5.5",
+      "topic": "ADAPT09 声明证据交互与强非LLM对照",
+      "trigger": "简单词汇对照不足以识别模型真实增益，显式实体编号可能提供可学习交互信号",
+      "observedEvidenceSummary": "固定核岭回归完整108条家族留一，additive/crossKernel/literalRole/crossAndRole=92/92/78/102；组合48/54对、9/12完整组，单匹配8/12对；匹配36条组合家族留一31，高于CPU前缀探针22。",
+      "method": "同折比较固定轻量监督、声明证据交互和显式可见ID特征，保留消融与配对指标；以更强非LLM对照判断DM2是否必要。",
+      "applicability": "相同合成训练池、冻结分组、显式编号和固定核岭配方",
+      "contraindications": "共享模板与显式编号可能解释收益；字面ID不等于可信绑定、指代或语义。训练池不代表前瞻泛化或产品准入，不能将CPU前缀结果视作完整GPU结果。",
+      "action": "保留四个固定基线，完整GPU后配对比较；新前瞻控制覆盖别名、指代、同编号不同命题及未决关系，优先DM0可信事实与合适DM1对照。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "2033e882aac29a9864ff6fc1fd7eaa3eb49929bb",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-receipt.json",
+          "sha256": "4a470c0146d2b0847a59626272721822e9f3e36f6ecf1a933cc27e6349e73896"
+        },
+        {
+          "sourceHead": "2033e882aac29a9864ff6fc1fd7eaa3eb49929bb",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-result.json",
+          "sha256": "d184135980a76465e25f9ffe936820a2f33be2c8a6a50e345a454931de614018"
+        },
+        {
+          "sourceHead": "2033e882aac29a9864ff6fc1fd7eaa3eb49929bb",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-control.py",
+          "sha256": "2ed80a82d8496b143d3a5a1309b4fcd8c170a83998b2e538af95efde7b87f598"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "identifier semantics, template distribution, grouping, feature or learner changed"
+      ]
+    }
+  ]
+}

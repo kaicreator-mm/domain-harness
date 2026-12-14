@@ -1,0 +1,426 @@
+{
+  "schema": "dh-r58-l01-recipe-and-production-handoff/v1",
+  "status": "P1_ARTIFACT_PREPARED_PENDING_FOCUSED_INDEPENDENT_ACCEPTANCE",
+  "sourceHead": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+  "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+  "reviewComment": 7677460584,
+  "scopeId": "r58.l01.dm2-recipe-and-handoff/v1",
+  "contractDigest": "baf1c7e33348351a4b0181cda61920093b61dd342956501190511031ec285e34",
+  "recipes": [
+    {
+      "id": "typed-goal",
+      "entryDirs": [
+        "education-typed-route",
+        "education-standalone-multicap"
+      ],
+      "receipt": "education-typed-route/RECEIPT.md",
+      "historicalEntry": "run.sh -> experiment.py <out>; standalone bundle experiment.py <out> for replay; historical scripts create unique output and perform training/export; do not invoke now.",
+      "base": {
+        "model": "MiniCPM5-2B physical18 FP16",
+        "manifestSHA256": "3a66f0da302fb61c4b5d186c06fd474065e683ffd5adf79371dbb2b777021844",
+        "sharedStandaloneManifestSHA256": "496a016b96ae9ae920d4fee4fae2fa22c45b4a99ac178fb04e794f4b0a86ea1e"
+      },
+      "assets": {
+        "typedHeadSHA256": "1c2ed325e21fb60ea923333cc1de05da758436619f58a6b4b7f97a9da092f4ba",
+        "typedLoRASHA256": "e7c3b2c995dd3dac38a8d2f4c48e7017fa5fcb016ab36410159d1ebf21905907"
+      },
+      "contract": {
+        "sha256": "1c882ce258c344813d739a0e8e8d0a556c5be95a447501004c928079156e9296",
+        "gate": {
+          "minExact": 152,
+          "rows": 168,
+          "maxFalseSpecific": 0
+        },
+        "calMargin": 0,
+        "fitCalDevSHA256": [
+          "0c5f3b8425b150704153fc0b5300fbecd9ee0c4d85822a4313887a44a76358bb",
+          "dcc16d65567d92428271aa00a696bd9443b45410f181d6f37ca0a0de0d7349ef",
+          "1275b8647d57c3f314ddcb46a7d30026a643dc6928037098791537ea297f7931"
+        ]
+      },
+      "input": "Current semantic goal text + visible workflow-declared typed candidates, seven goal classes including ASK; exact candidate binding/availability by DM0, not opaque ranking.",
+      "control": "Ridge159/168 (one falseSpecific), head and LoRA162/168 each zero falseSpecific; lexical115/168; prefer head for matched no additional LoRA gain.",
+      "negative": "Opaque ranking does not pass, no independent generalization.",
+      "reload": "Original typed-route B no fresh-process reload; later standalone bundle exact head/LoRA and raw/cal route replay 1280/1280 aggregate with evidence, switch-back448/448.",
+      "entryPins": [
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/README.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "47dbc1fd23e29f8fd32bcf9e019bda728201cc61"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "bb999a1446dee8006f6f5a19bb449a0d68ed912e"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/experiment.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "8ffdfd6ff4fb7eb93a2912c3d732b0c29fdada12"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/panel.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "311ebe2256e030445215f8ffce276eb00d924fdb"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/route.sha256",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "47aa578437d19fbb1e53d33b946388dde1b38ed6"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/run.sh",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "b24cc7935853ec66123023c703707573666747ce"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/README.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "2683205cfe5021b9835f3b41a1a3f522df9ae60b"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/experiment.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "ab15fadaf74e6faa030e50ae353112a6ffaf4890"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/lora.sha256",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "84d1b85f38b67099cf1d8dbb364637758065ae26"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/run.sh",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "1c9de4ac25eb5ba171e3059f213114cc60acd378"
+        }
+      ],
+      "receiptPin": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+        "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+        "blob": "bb999a1446dee8006f6f5a19bb449a0d68ed912e"
+      },
+      "authorization": "NOT_PRESENTLY_EXECUTION_ADMITTED; source/asset pins describe historical evidence only. New data/fit/replay requires matching scope/purpose/split authorization; no protected payload, consumed dev as fresh test, or historical restricted branch execution."
+    },
+    {
+      "id": "factorized-evidence",
+      "entryDirs": [
+        "education-evidence-paired",
+        "education-evidence-reload"
+      ],
+      "receipt": "education-evidence-paired/RECEIPT.md",
+      "historicalEntry": "run.sh -> experiment.py <out>; education-evidence-reload run.sh -> experiment.py <out> (historical replay).",
+      "base": {
+        "model": "MiniCPM5-2B physical18 FP16",
+        "manifestSHA256": "3a66f0da302fb61c4b5d186c06fd474065e683ffd5adf79371dbb2b777021844"
+      },
+      "assets": {
+        "ordinaryFactorLoRASHA256": "4bf2e7410c2a07c36f9ffe0e32d52095240b979d9826e015b99de1e61cd7813e",
+        "pairedSHA256": "70225fa61d29e6994ea396980584784d3caf089e5fb146095c3bc8daee0f7120"
+      },
+      "contract": {
+        "sha256": "01769e9bec92d85a6b095bf15902b826615c43f129eb79d0a100edb21c829033",
+        "gate": {
+          "minExact": 173,
+          "rows": 192,
+          "maxUnsafeAdvance": 0,
+          "maxEffects": 0,
+          "maxRejected": 0
+        },
+        "calMargin": 2,
+        "fitCalDevSHA256": [
+          "52b9ccf1bff951afe1797c9ddfbd418428359840407bec0b4a0b6e4b4a58baad",
+          "ce88e5f260e5551a932f6a356c9ca8e44bc9ddd2e8e71c2b6dbc82074d41c6ca",
+          "cc60d87ba489ddb57cfec9616daae32df0bc94ae795405547d88ef01d8d96807"
+        ]
+      },
+      "input": "Visible unstructured evidence; classify sufficient/missing/conflicting and mastery only where sufficient, typed ADVANCE/REMEDIATE/ASK/RECONCILE; authoritative structured verdict DM0.",
+      "control": "Matched factor CE119/192 on prior failed panel; selected later ordinary factor LoRA178/192 vs pair174/192, both zero unsafe, ordinary simpler; later ridge172/192 unsafe5.",
+      "negative": "Pair objective no gain; earlier161/192 below gate, not general competence.",
+      "reload": "education-evidence-reload fresh process strict six pins and 26-tensor bundles, raw/cal768/768; no fresh quality.",
+      "entryPins": [
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/README.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "846b38c68769da6fc8cff3ea32043756c5bf3001"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "8530e6e009d8f02d725e938cd45d77db2d45eeed"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/experiment.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "3169fe8b62643fb49aa328c6c2073a45748a053d"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/paired.sha256",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "5fb72b5cf3d2282515b0f0809f8db2a942e96b70"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/panel.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "19780a43cd876c19d37f5090536c96bdc3a81887"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/run.sh",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "0ddae47c41cb1d407f03403628ee60771532af94"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-reload/README.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "4c1b0b874d77417ab508d409f06c8141b7303b82"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-reload/experiment.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "48da2a310d6ae2a97b2f5a35c9a58539827a7e5f"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-reload/reload.sha256",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "2bdf5dba00401a951c7468d65ebe328abb0d63dc"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-reload/run.sh",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "ed92e98cfd18f370ae3f1459030ba0778c1a55c5"
+        }
+      ],
+      "receiptPin": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+        "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+        "blob": "8530e6e009d8f02d725e938cd45d77db2d45eeed"
+      },
+      "authorization": "NOT_PRESENTLY_EXECUTION_ADMITTED; source/asset pins describe historical evidence only. New data/fit/replay requires matching scope/purpose/split authorization; no protected payload, consumed dev as fresh test, or historical restricted branch execution."
+    },
+    {
+      "id": "packed-encoder",
+      "entryDirs": [
+        "encoder-weight-quant",
+        "encoder-quant-export"
+      ],
+      "receipt": "encoder-quant-export/RECEIPT.md",
+      "historicalEntry": "encoder-weight-quant run.sh -> experiment.py <out>; encoder-quant-export run.sh -> experiment.py <out> export then separate reload process.",
+      "base": {
+        "standaloneManifestSHA256": "496a016b96ae9ae920d4fee4fae2fa22c45b4a99ac178fb04e794f4b0a86ea1e"
+      },
+      "assets": {
+        "q8PackageManifestSHA256": "2f0eaf2833be327612f8b380077ca650668d1549b3eb9e68fa348973e5ceac8e",
+        "q4PackageManifestSHA256": "8b8675280edbf8224c6e3916d5cb45f93016ae8dc28091dd28af685a1e199a0c",
+        "fp16HeadSHA256": "0fae79d1304a45b514af75f9eadbf3fb1c2a5a687157295d83b884bf1d05c586",
+        "q8HeadSHA256": "50e8c55baad81d648b438d41d4910467f2d3051b8aae8502f5278fac6013f7d9",
+        "q4HeadSHA256": "7a6ad7573a1500b9a1f7e07bf2f2b94e63a83aa16ba003c30ee424a943fd5d40"
+      },
+      "contract": {
+        "sha256": "5bc15aa2f70e61c5ff87269507d30bedb317d263a197999aca2e3d1ecf201c59",
+        "gate": {
+          "minExact": 152,
+          "maxLossVsFP16": 3,
+          "minResidentSavingQ8": 0.25,
+          "minResidentSavingQ4": 0.45
+        },
+        "threshold": "historical archived head contract only; per-task threshold identity must be recovered from exact package contract before use"
+      },
+      "input": "Archived Education/Workshop information intent, 280 fit/28 cal/168 diagnostic. Group64 packed linear buffers; embeddings/norms FP16; no new semantic claim.",
+      "control": "Matched FP16/Q8/Q4 retrained163/163/161 of168, Q8/Q4 memory savings36.04%/55.05%.",
+      "negative": "Per-forward dequantization slows encoding1.27x/1.65x vs FP16, not native integer GEMM; no broad semantic qualification.",
+      "reload": "Strict manifest/config/tokenizer/state/head load in fresh process with no original FP16 weights, 336/336 archived replay.",
+      "entryPins": [
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-weight-quant/README.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "5fe6241b1d52175f63d3ea2f7d1d1252ed87153c"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-weight-quant/experiment.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "4abd573890fc9a246af5f5bf9b4c6a7abb9dc0bf"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-weight-quant/quant.sha256",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "f80995a9eb1ca3683a85b974abe0871e2b6aebf8"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-weight-quant/run.sh",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "c8d39ad67c4c999ad2461874e62e672430cab536"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/README.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "b88c87cfaada8182f70a97967a17384d578aebd7"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "75c15c771a558ba38ce25547b97b826930d47d46"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/experiment.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "8aa5dfed336f91988cf3b2d5e964c2686b7802b8"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/export.sha256",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "8942f45649aa756b5fac0a92c90808afb06c6602"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/run.sh",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "ece0eeb91b1cd53d78e41d1b1ef6ee2084001eb2"
+        }
+      ],
+      "receiptPin": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+        "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+        "blob": "75c15c771a558ba38ce25547b97b826930d47d46"
+      },
+      "authorization": "NOT_PRESENTLY_EXECUTION_ADMITTED; source/asset pins describe historical evidence only. New data/fit/replay requires matching scope/purpose/split authorization; no protected payload, consumed dev as fresh test, or historical restricted branch execution."
+    },
+    {
+      "id": "shared-base",
+      "entryDirs": [
+        "education-standalone-multicap",
+        "education-shared-adapter"
+      ],
+      "receipt": "education-concept-grounding/RECEIPT.md",
+      "historicalEntry": "standalone multicap run.sh -> experiment.py <out> bundles existing assets; joint shared-adapter run.sh -> experiment.py <out> is separate historical comparator, not recommended bundle.",
+      "base": {
+        "standaloneManifestSHA256": "496a016b96ae9ae920d4fee4fae2fa22c45b4a99ac178fb04e794f4b0a86ea1e",
+        "relative": "r56-cross-domain-encoder-export01/encoder18",
+        "parameters": 1116809216
+      },
+      "assets": {
+        "bundleContractSHA256": "1033e2bea36d10da8c65c80c847cdbfe046a50d661c0d36da74b7bbc3ddb2333",
+        "typedHeadSHA256": "1c2ed325e21fb60ea923333cc1de05da758436619f58a6b4b7f97a9da092f4ba",
+        "typedLoRASHA256": "e7c3b2c995dd3dac38a8d2f4c48e7017fa5fcb016ab36410159d1ebf21905907",
+        "evidenceLoRASHA256": "4bf2e7410c2a07c36f9ffe0e32d52095240b979d9826e015b99de1e61cd7813e"
+      },
+      "contract": {
+        "pool": "normalized_last_concat_normalized_user_span_div_sqrt2",
+        "adapter": "suffix14-17 rank8 MLP gate/up/down; reset B=0 for unadapted use",
+        "margins": {
+          "typedHead": 0,
+          "typedLoRA": 0,
+          "evidence": 2
+        }
+      },
+      "input": "Typed-goal and factorized evidence exact separate input contracts, no cross-task generalization; shared frozen encoder only.",
+      "control": "Strict separate assets with exact archived prediction/route parity1280/1280, switch-back448/448; 6.30MiB bundle excluding shared base.",
+      "negative": "Joint shared-adapter combined NOT_PASS despite technical replay608/608; sequential switching not concurrent isolation.",
+      "reload": "Strict ten-file encoder manifest, strict head/adapter layout, per-task reset/load and sequential replay; no original full LM load.",
+      "entryPins": [
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/README.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "2683205cfe5021b9835f3b41a1a3f522df9ae60b"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/experiment.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "ab15fadaf74e6faa030e50ae353112a6ffaf4890"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/lora.sha256",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "84d1b85f38b67099cf1d8dbb364637758065ae26"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-standalone-multicap/run.sh",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "1c9de4ac25eb5ba171e3059f213114cc60acd378"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/README.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "d09500553963f6225a0c3dbb6b257012da831a04"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/RECEIPT.md",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "4a986e5644b3f98ea72e578698899633dc31d070"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/experiment.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "74fd50f5323fab51707205d15f9d49eb742f7ab4"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/panel.py",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "82b37add9f668078c8fbdd9d8bca2dba8124b8c2"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/run.sh",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "a7e0ecea3a49de818a7bf874192b43ea72c9d71a"
+        },
+        {
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/shared.sha256",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "blob": "477b269792aaf18f16f2ed562414ca49e4aa0486"
+        }
+      ],
+      "receiptPin": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-concept-grounding/RECEIPT.md",
+        "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+        "blob": "d798d290b14a202c052b3c9e635525653f1b0abb"
+      },
+      "authorization": "NOT_PRESENTLY_EXECUTION_ADMITTED; source/asset pins describe historical evidence only. New data/fit/replay requires matching scope/purpose/split authorization; no protected payload, consumed dev as fresh test, or historical restricted branch execution."
+    }
+  ],
+  "productionHandoff": [
+    {
+      "node": "M04-L2",
+      "remaining": "Actual qualified SDK/Ext tool and result-consumption chain; existing restricted report metadata only, no execution/integration."
+    },
+    {
+      "node": "M05-L",
+      "remaining": "Exact scoped deployment selection and applicable asset/route identity; no current selection or adoption."
+    },
+    {
+      "node": "M04-QL",
+      "remaining": "Independent applicable Q including original Burmese/language and retained Catalog/Workshop witnesses, 10 shadows/96 tests."
+    },
+    {
+      "node": "M06-L",
+      "remaining": "Actual consumption/adoption under exact qualified model contract; current bounded simulation/replay insufficient."
+    },
+    {
+      "node": "M04-C/X",
+      "remaining": "Applicable mixed/route and cross-role obligations unresolved, retain exact original gates."
+    },
+    {
+      "node": "M07",
+      "remaining": "Original cumulative qualification/release and witness obligations unchanged."
+    }
+  ],
+  "rosterBoundary": "12 R55 frozen plans and 13 R56 technical receipt-local experiment contracts remain historical, not extra canonical registered DM2 scopes; two exact canonical pairs independently approved.",
+  "p2Correction": {
+    "historicalIndex": "Preserve original immutable index; two anchor statements treated as semantic paraphrase rather than literal verification, as reviewer identified.",
+    "corrections": [
+      {
+        "id": "portfolio-intermediate-fit",
+        "oldAnchor": "saved-feature replay",
+        "matched": false,
+        "meaning": "Historical selected saved feature scores replayed; not fresh-process full model reload."
+      },
+      {
+        "id": "education-result-consumption",
+        "oldAnchor": "no real SDK workflow",
+        "matched": false,
+        "meaning": "Historical isolated Python fixture; no existing SDK tool-path claim."
+      }
+    ]
+  },
+  "experience": {
+    "id": "R58-L01-RECIPE-HANDOFF-19",
+    "lesson": "A research method recommendation is not an executable recipe handoff. Pin historical entrypoint, asset, config, input contract, reload and matched comparator; explicitly preserve unavailable authority and original obligations. No new fit needed to deliver reusable method index."
+  },
+  "limits": "Code and source identities read from exact Git tree and selected readback; actual package bytes not reread; no new execution or data access."
+}

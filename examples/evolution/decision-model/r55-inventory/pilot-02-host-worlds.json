@@ -1,0 +1,206 @@
+{
+  "r55-inventory-fulfillment-train-0021-a": {
+    "stock": 12,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0021-b": {
+    "stock": 11,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0022-a": {
+    "stock": 13,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0022-b": {
+    "stock": 13,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0023-a": {
+    "stock": 0,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0023-b": {
+    "stock": 3,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0024-a": {
+    "stock": 0,
+    "otherStock": 72,
+    "include": false
+  },
+  "r55-inventory-fulfillment-train-0024-b": {
+    "stock": 0,
+    "otherStock": 72,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0025-a": {
+    "stock": 8,
+    "otherStock": 72,
+    "include": false
+  },
+  "r55-inventory-fulfillment-train-0025-b": {
+    "stock": 8,
+    "otherStock": 72,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0026-a": {
+    "stock": 8,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0026-b": {
+    "stock": 8,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0027-a": {
+    "stock": 9,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0027-b": {
+    "stock": 9,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0028-a": {
+    "stock": 11,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0028-b": {
+    "stock": 11,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0029-a": {
+    "stock": 9,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0029-b": {
+    "stock": 9,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0030-a": {
+    "stock": 7,
+    "otherStock": 70,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0030-b": {
+    "stock": 7,
+    "otherStock": 70,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0031-a": {
+    "stock": 1,
+    "otherStock": 80,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0031-b": {
+    "stock": 9,
+    "otherStock": 80,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0032-a": {
+    "stock": 2,
+    "otherStock": 80,
+    "include": false
+  },
+  "r55-inventory-fulfillment-train-0032-b": {
+    "stock": 2,
+    "otherStock": 80,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0033-a": {
+    "stock": 6,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0033-b": {
+    "stock": 16,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0034-a": {
+    "stock": 7,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0034-b": {
+    "stock": 11,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0035-a": {
+    "stock": 17,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0035-b": {
+    "stock": 17,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0036-a": {
+    "stock": 18,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0036-b": {
+    "stock": 18,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0037-a": {
+    "stock": 11,
+    "otherStock": 99,
+    "include": true,
+    "policy": "SESSION"
+  },
+  "r55-inventory-fulfillment-train-0037-b": {
+    "stock": 11,
+    "otherStock": 99,
+    "include": true,
+    "policy": "PER_CALL"
+  },
+  "r55-inventory-fulfillment-train-0038-a": {
+    "stock": 20,
+    "otherStock": 99,
+    "include": true,
+    "policy": "PREAUTHORIZED"
+  },
+  "r55-inventory-fulfillment-train-0038-b": {
+    "stock": 21,
+    "otherStock": 99,
+    "include": true,
+    "policy": "PREAUTHORIZED"
+  },
+  "r55-inventory-fulfillment-train-0039-a": {
+    "stock": 0,
+    "otherStock": 99,
+    "include": false
+  },
+  "r55-inventory-fulfillment-train-0039-b": {
+    "stock": 4,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0040-a": {
+    "stock": 0,
+    "otherStock": 99,
+    "include": true
+  },
+  "r55-inventory-fulfillment-train-0040-b": {
+    "stock": 5,
+    "otherStock": 99,
+    "include": true
+  }
+}

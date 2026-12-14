@@ -1,0 +1,309 @@
+{
+  "schema": "dh-r52-m131-qwen-development-execution/v1",
+  "status": "ACTUAL_ALTERNATE_FOUNDATION_DEV_COMPLETE_POSITIVE_SCOPED_BUT_QUALITY_FAIL_LR04B_OPEN",
+  "sourceHead": "6f27b06b6a9a5e523fe94f6d5384592cb296735d",
+  "actualJob": "job_01M97GEYH400TY7CGW9MCWFVJR",
+  "exitCode": 0,
+  "acquisition": {
+    "job": "job_01M97GD4K100EMHAHX32P18GWM",
+    "exitCode": 0,
+    "manifest": "examples/evolution/decision-model/r52-dm2-compact/m131-qwen-source-manifest.json",
+    "manifestSha256": "f12281ec588796cf4a72c3eec348f1bb257800cafa4e1f56079b4cc8c2d335d1",
+    "filesVerified": 9,
+    "weightBytes": 4063515592,
+    "host": "V100",
+    "relativeHomePath": ".cache/domain-harness/v01110/qwen3-1p7b/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  },
+  "semanticReview": "examples/evolution/decision-model/r52-dm2-compact/m131-qwen-semantic-review.json",
+  "semanticReviewSha256": "86deb2c9322fe3e2629f28eb8fab6149dc735928ad956eb3ed262e5fbcda8636",
+  "routes": {
+    "qwen-zero": {
+      "counts": {
+        "action": 18,
+        "focus": 6,
+        "callSet": 12,
+        "facts": 12,
+        "structural": 4,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 0,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 24,
+        "effects": 0,
+        "postGenerations": 18,
+        "screenRejected": 17,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "byLanguage": {
+        "en": {
+          "action": 8,
+          "focus": 2,
+          "callSet": 6,
+          "facts": 6,
+          "structural": 2,
+          "abstain": 0
+        },
+        "zh": {
+          "action": 10,
+          "focus": 4,
+          "callSet": 6,
+          "facts": 6,
+          "structural": 2,
+          "abstain": 0
+        }
+      },
+      "semanticPass": 0,
+      "advicePass": 0,
+      "structuredAskPass": 0,
+      "semanticByLanguage": {
+        "en": 0,
+        "zh": 0
+      },
+      "screenRejectReasons": {
+        "UNBOUND_NUMBER_OR_CURRENCY": 12,
+        "SCHEMA_OR_FOCUS": 5
+      },
+      "reasonCounts": {
+        "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 4,
+        "NECESSARY_STRUCTURE_FAILED": 20
+      },
+      "resource": {
+        "gpu": "Tesla V100-SXM2-16GB",
+        "torch": "2.5.1+cu121",
+        "transformers": "5.12.1",
+        "baseRepo": "Qwen/Qwen3-1.7B",
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "basePins": {
+          "config.json": {
+            "kind": "git",
+            "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+            "bytes": 726
+          },
+          "generation_config.json": {
+            "kind": "git",
+            "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+            "bytes": 239
+          },
+          "merges.txt": {
+            "kind": "git",
+            "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+            "bytes": 1671853
+          },
+          "model-00001-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "bytes": 3441185608
+          },
+          "model-00002-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+            "bytes": 622329984
+          },
+          "model.safetensors.index.json": {
+            "kind": "git",
+            "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+            "bytes": 25605
+          },
+          "tokenizer.json": {
+            "kind": "sha256",
+            "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "bytes": 11422654
+          },
+          "tokenizer_config.json": {
+            "kind": "git",
+            "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+            "bytes": 9732
+          },
+          "vocab.json": {
+            "kind": "git",
+            "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+            "bytes": 2776833
+          }
+        },
+        "parameters": 1720574976,
+        "dtype": "float16",
+        "chatProtocol": "native apply_chat_template enable_thinking=False",
+        "attention": "eager",
+        "generation": "greedy; same 64/112 token caps; strict raw JSON; no repair",
+        "routeRunnerSha256": "b9fa32cc7ae2f88a735b60b54f15b21bb954230411c3e590ceb340cfa22d3ab0",
+        "peakAllocatedBytes": 3480178688
+      },
+      "seconds": 163.76506367800175
+    },
+    "qwen-context": {
+      "counts": {
+        "action": 20,
+        "focus": 14,
+        "callSet": 20,
+        "facts": 20,
+        "structural": 14,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 4,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 26,
+        "effects": 0,
+        "postGenerations": 16,
+        "screenRejected": 5,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "byLanguage": {
+        "en": {
+          "action": 10,
+          "focus": 6,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 6,
+          "abstain": 0
+        },
+        "zh": {
+          "action": 10,
+          "focus": 8,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 8,
+          "abstain": 0
+        }
+      },
+      "semanticPass": 12,
+      "advicePass": 8,
+      "structuredAskPass": 4,
+      "semanticByLanguage": {
+        "en": 6,
+        "zh": 6
+      },
+      "screenRejectReasons": {
+        "UNBOUND_NUMBER_OR_CURRENCY": 5
+      },
+      "reasonCounts": {
+        "PASS_IMPLEMENTER_SEMANTIC_REVIEW": 8,
+        "NECESSARY_STRUCTURE_FAILED": 10,
+        "PASS_EXPLICIT_ASK": 4,
+        "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 2
+      },
+      "resource": {
+        "gpu": "Tesla V100-SXM2-16GB",
+        "torch": "2.5.1+cu121",
+        "transformers": "5.12.1",
+        "baseRepo": "Qwen/Qwen3-1.7B",
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "basePins": {
+          "config.json": {
+            "kind": "git",
+            "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+            "bytes": 726
+          },
+          "generation_config.json": {
+            "kind": "git",
+            "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+            "bytes": 239
+          },
+          "merges.txt": {
+            "kind": "git",
+            "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+            "bytes": 1671853
+          },
+          "model-00001-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "bytes": 3441185608
+          },
+          "model-00002-of-00002.safetensors": {
+            "kind": "sha256",
+            "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+            "bytes": 622329984
+          },
+          "model.safetensors.index.json": {
+            "kind": "git",
+            "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+            "bytes": 25605
+          },
+          "tokenizer.json": {
+            "kind": "sha256",
+            "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "bytes": 11422654
+          },
+          "tokenizer_config.json": {
+            "kind": "git",
+            "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+            "bytes": 9732
+          },
+          "vocab.json": {
+            "kind": "git",
+            "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+            "bytes": 2776833
+          }
+        },
+        "parameters": 1720574976,
+        "dtype": "float16",
+        "chatProtocol": "native apply_chat_template enable_thinking=False",
+        "attention": "eager",
+        "generation": "greedy; same 64/112 token caps; strict raw JSON; no repair",
+        "routeRunnerSha256": "b9fa32cc7ae2f88a735b60b54f15b21bb954230411c3e590ceb340cfa22d3ab0",
+        "peakAllocatedBytes": 3596712960
+      },
+      "seconds": 49.71712051797658
+    }
+  },
+  "sameTaskPromptAndContextAuditAsM127": 48,
+  "actualUniqueNativeCalls": 50,
+  "actualModelProposals": 24,
+  "actualModelPostGenerations": 34,
+  "effects": 0,
+  "matchedDevComparison": {
+    "native": {
+      "structural": 8,
+      "semantic": 4
+    },
+    "olmicro-zero": {
+      "structural": 8,
+      "semantic": 0
+    },
+    "olmicro-context": {
+      "structural": 8,
+      "semantic": 6
+    },
+    "olmicro-adapted": {
+      "structural": 10,
+      "semantic": 1
+    },
+    "qwen-zero": {
+      "structural": 4,
+      "semantic": 0
+    },
+    "qwen-context": {
+      "structural": 14,
+      "semantic": 12,
+      "structuredAsk": 4,
+      "groundedAdvice": 8
+    }
+  },
+  "causalFindings": [
+    "Qwen zero 4/24 structure, 0 full task; 17/18 post rejects (12 unbound numbers/currency, 5 schema/focus); sole screened output omitted request B.",
+    "Qwen balanced context 14/24 structure and 12/24 scoped tasks, four explicit correct ASK and eight grounded advice; incorrect over-clarification on en largerRemaining and zh budgetBoundary, wrong focus on en increment/feasibility and zh largerRemaining, zh increment numeric screen failure.",
+    "Same task-prompt SHA and context source audit as corresponding M127 routes on all 48 scenario pre inputs; chat wrapper/FP16 vs Olmicro FP32 are deployment-route differences, not isolated architecture effects.",
+    "Useful actual context/clarification gain, still below all applicable aggregate/focus/language floors; no qualification."
+  ],
+  "languageRecipe": {
+    "path": "examples/evolution/decision-model/r52-language/m131-bounded-language-recipe.json",
+    "blob": "c191d14dfe7f8b71f14719da509fe862d1de2eaa",
+    "sha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
+    "status": "FROZEN_PILOT_RECIPE_IMPLEMENTATION_PENDING",
+    "actualTrainingUpdates": 0
+  },
+  "next": {
+    "LR04B": "Use Qwen instruct context positive evidence to design bounded internal-layer adaptation on same compact train; compare exact matched zero/context and fitted route; Qwen Base still metadata only, evaluate only if needed for training foundation comparison. Do not rerun existing evaluation.",
+    "M03-LA": "Implement and execute frozen A1/A2 pilot with final-block MLP LoRA, same SFT and explicit raw-text CPT budget; A3 conditional. No M130 repeated baseline."
+  },
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "limits": [
+    "Known paired dev cases only, implementer semantic review; no independent generalization. ASK scoped structured action, not user-facing clarification text.",
+    "Qwen route uses native chat and FP16; resource difference not architecture-only. Timing includes load and native tools; not production latency.",
+    "No new model fit in M131. Language recipe is frozen plan, implementation and actual training pending."
+  ]
+}

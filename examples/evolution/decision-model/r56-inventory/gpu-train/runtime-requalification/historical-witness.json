@@ -1,0 +1,19 @@
+{
+  "schema": "dh-r55-adapt09-linkage-witness/v1",
+  "scope": "BOUNDED_HISTORICAL_RUNTIME_REQUALIFICATION_ONLY",
+  "sourceHead": "33fd2ed98a1869aaf3e8bab3ad695be1d7a9690b",
+  "auditSHA256": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+  "runnerSHA256": "e70913d3fd5471b6940a4c4090e78a696074bc8c2c079f1f586ebe196004c280",
+  "historicalPins": {
+    "scorer": "827e8df3b3e6282fc3a45d4519257059b601c5a1c6f0f9b3c66787896f04ca9f",
+    "render/manifest.txt": "05232795ca0743b5bffed034e8c17ba0d3ae0e9cdb0238dbd5fedd4509eb2206",
+    "render/render-meta.json": "3e21e982bf56d769623f63ca4673aad84ba301ec0d862791fab3fcdd7d378570",
+    "base/features.bin": "2a41c1b942fe9d47c1c6ac9a654e411284d785e6eec3e173e0752d03c2359416",
+    "base/scores.tsv": "7b2fa0dfdfcb6f930e9f0bfbbbf1e7e6bd213066c2ca3f06000075a942cacdef",
+    "base/start.json": "7af186f3f212cd0f6268cd3ca72c62431e841e74de96e1c2865c3c5d677b27c7"
+  },
+  "rows": 192,
+  "retry": 0,
+  "acceptance": "Exact feature and score bytes, complete GPU residency, unchanged model, release, bounded resource usage. No model fit or ADAPT09 train capture.",
+  "qualification": "NOT_QUALIFIED"
+}

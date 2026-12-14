@@ -1,0 +1,12 @@
+{
+  "id": "R57-DM3-09",
+  "status": "METHOD_PINNED_INDEPENDENT_REFERENCE_PENDING",
+  "sourceHead": "cafae9bca4edb6e04ff295faf41a49138cc2409e",
+  "execution": "job_01M9QFDF7Q00X0WQFZ4NAATQSK",
+  "exit": 0,
+  "planSha256": "cf9c454cd7b2a259609258343890d91bbbded6c61090ac48469207fb260d8e2d",
+  "scorerSha256": "ac9c197ae6f2cb0ea26c8d2417afe32c43e52b52d9025a4ff92d80cd2942d4f3",
+  "result": "Frozen existing native method identity; proposed 64-case bilingual independent panel; separate typed reference and prediction scoring. 12 technical scorer controls passed (one positive, ten rejection, one metric mutation). No independent reference authored, opened or evaluated.",
+  "method": "Stop adjusting a method after visible development saturation. Use an independent reference created after method pinning, identical fact pairs with opposite intent, separate invalid facts and explicit wrong-preview/missed-preview counts. Reject mismatched cardinality, duplicate IDs/text, leaked labels, incorrect pair bindings and invalid reference facts. Report the scope of exact-text isolation without equating it to semantic independence.",
+  "limitations": "Panel size and distribution are proposed by implementer, not a new aggregate acceptance standard. Tests use placeholder technical fixtures only. Original reference requirement, ER02 aggregate and DM2 platform restriction unchanged. No fit, inference, external calls, GPU or production qualification."
+}

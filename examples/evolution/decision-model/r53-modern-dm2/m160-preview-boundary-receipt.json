@@ -1,0 +1,41 @@
+{
+  "schema": "dh-r53-m160-preview-boundary/v1",
+  "status": "CPU_HOST_BOUNDARY_IMPLEMENTED_TESTED_RESEARCH_ONLY",
+  "sourceHead": "6bf4205c5bf27a6a5b3216f75724f0f7bf460fba",
+  "sourceBlobs": {
+    "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-actual-rows.json": "ccee19a7974cd98a24cffa13774864f786b7160e",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-dev-inputs.json": "9ccf92b13cf7dc1e4b211df0d6b3d8e5b7bb4047"
+  },
+  "execution": {
+    "job": "job_01M98EYNJE005BD27SBEXF4TJS",
+    "exitCode": 0,
+    "node": "v24.21.0",
+    "testsPassed": 15,
+    "testsFailed": 0,
+    "syntax": "PASS",
+    "historicalReplayRows": 12,
+    "historicalNativeReceipts": 24,
+    "newModelCalls": 0,
+    "newNativeCalls": 0,
+    "newEffects": 0,
+    "log": "v24.21.0\na92c144dafc440a10c9b45bc0ee26119cbf3439a66f719e8b7f5dcb31b7dbc3e  r53-modern-dm2/m160-preview-boundary.mjs\nb76426c9a2c1ae82068e4b584532b7cf9e1a3c99e98e03137b86cac5fa65b246  r53-modern-dm2/m160-preview-boundary.test.mjs\n✔ confirmed intent deterministic exact binding (8.665437ms)\n✔ reject unconfirmed/stale/mutable host task (1.998262ms)\n✔ reject unknown or incomplete request selection (1.989312ms)\n✔ reject authority injected into intent (0.855379ms)\n✔ eligible and rejected previews distinct from commitment (2.068703ms)\n✔ ledger preserves amount and rejection has no amount (3.44559ms)\n✔ model evidence omits monetary fields and source handles (1.524493ms)\n✔ tampered receipt digest rejected (2.489138ms)\n✔ wrong request receipt and duplicate run rejected (4.486254ms)\n✔ reject omitted receipt (1.27609ms)\n✔ valid draft remains unpublishable and no action authority (7.650544ms)\n✔ wrong evidence IDs and injected authority rejected (2.277284ms)\n✔ number currency and oversized text rejected (3.692817ms)\n✔ semantic errors are not considered a pass (1.856155ms)\n✔ historical real receipt replay through new projection only (9.470019ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 273.879756\n"
+  },
+  "implementation": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs",
+    "test": "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.test.mjs",
+    "integration": "research adapter only; existing SDK bind/observe reused; not wired into previous MC03 launcher",
+    "testFixtures": "Derived historical replay subset from sourceBlobs, exact checked against original source, not new execution evidence."
+  },
+  "limits": [
+    "Historical receipt replay, not a new Catalog call; source trust is existing host boundary, not cryptographic authentication.",
+    "Read-only operation only; no production authorization service.",
+    "Draft screen cannot validate semantic truth, does not publish. Numeric amounts absent from model projection but unstructured question can contain numbers.",
+    "Node24 actual test; Node22 target pending. No new panel or model budget activated."
+  ],
+  "next": "Freeze fresh scope, strong D0 with typed domain constraints, new family reference and actual native execution; only dispatch new bounded model experiment if residual remains. No old dev training.",
+  "qualification": "NOT_QUALIFIED",
+  "training": "NOT_RUN",
+  "heldout": "NOT_READ",
+  "progress": "44/68 unchanged"
+}

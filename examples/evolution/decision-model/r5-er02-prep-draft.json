@@ -1,0 +1,56 @@
+{
+  "schema": "dh-r5-er02-purpose-preparation/v1",
+  "status": "DRAFT_NOT_READY_ER01_PENDING",
+  "budgetAuthorization": "NONE",
+  "providerQualification": "NOT_VALIDATED",
+  "scopes": [
+    {
+      "purpose": "TEACHER",
+      "need": "UNRESOLVED",
+      "input": "approved synthetic train-only candidate inputs; no independent labels",
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ]
+    },
+    {
+      "purpose": "DIAGNOSIS",
+      "need": "UNRESOLVED",
+      "input": "minimal approved actual execution trace projection",
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ]
+    },
+    {
+      "purpose": "GRAY",
+      "need": "UNRESOLVED",
+      "input": "approved residual semantic cases",
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ]
+    },
+    {
+      "purpose": "FALLBACK",
+      "need": "UNRESOLVED",
+      "input": "only necessary residual task after native and qualified options",
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ]
+    }
+  ],
+  "disposition": "All calls blocked until actual need, exact provider/scope, account rights, data approval, authority and budget established; not an active task completion."
+}

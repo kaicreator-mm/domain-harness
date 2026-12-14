@@ -1,0 +1,505 @@
+{
+  "schema": "dh-r52-m110-mode-feedback-reconciliation/v1",
+  "status": "EXACT_SCOPED_RESEARCH_EVIDENCE_RECONCILED",
+  "sourceHead": "7552240ece197c3b665456a3d51f08cb937472ce",
+  "ownerApprovalComment": 7463935550,
+  "sourcePins": {
+    "p1": {
+      "path": "examples/evolution/decision-model/r5_1-d1-08-gap-disposition.json",
+      "blob": "8aef0dd8cb7772b2a9767332bfc713442cac6aaf"
+    },
+    "sf": {
+      "path": "examples/evolution/decision-model/r5_2-p02-p06-successor-manifest.json",
+      "blob": "122691730a38347ebf228d94bbb53290ec92fcd8"
+    },
+    "reg": {
+      "path": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json",
+      "blob": "81663a8986e597ec36aa9d762a9cd673d73b68f5"
+    },
+    "fm": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/manifest.json",
+      "blob": "565b6ef8ccc4b991e643a94e904f6855d8468146"
+    },
+    "succ": {
+      "path": "examples/evolution/decision-model/r5_2-p02-p06-successor/evaluation-summary.json",
+      "blob": "ca7be358ccad0e7ca23ba2539d1c5e80c78b5c63"
+    },
+    "cross": {
+      "path": "examples/evolution/decision-model/r52-mode-crosswalk.json",
+      "blob": "1e2af0d4cc3fb708338609591946053c9b4045cc"
+    },
+    "co": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/collection-receipt.json",
+      "blob": "59be4682bdf19bb9d898b396d7f2e6773055fb49"
+    },
+    "fit": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/fit-receipt.json",
+      "blob": "1205834228f60023c69285f4d893eb6fdeabc485"
+    },
+    "fb": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/summary.json",
+      "blob": "27babab2e50fa62384ed558465ba6bf72a81ecf3"
+    },
+    "v2": {
+      "path": "examples/evolution/decision-model/r52-p07-prospective/collection-execution.json",
+      "blob": "5c9b5c8dcfcb23d22d643ec9cf2ba3f4d3a2e96f"
+    },
+    "m104": {
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m104-formal-stage-reconciliation.json",
+      "blob": "d699a3bb84c3206dcfb9397def693b5d66c8808d"
+    },
+    "fc": {
+      "path": "examples/evolution/decision-model/r52-p07-control/frozen-control-summary.json",
+      "blob": "acfa6222e26f2b223cdae746d7ab7fbb7b3dba64"
+    },
+    "rt": {
+      "path": "examples/evolution/decision-model/r52-p07-original-law/summary.json",
+      "blob": "1eda6d1d031cb72ec66d900a1d51f00b1ee6bd78"
+    },
+    "rm": {
+      "path": "examples/evolution/decision-model/r52-p07-original-law/manifest.json",
+      "blob": "aae8c9f64b1bd7a89df73c446a3fec887bac5254"
+    }
+  },
+  "checks": [
+    "M104 prior actual reconciliation",
+    "exact historical blob:reg",
+    "exact historical blob:succ",
+    "exact historical blob:fit",
+    "exact historical blob:co",
+    "exact historical blob:fb",
+    "successor actual",
+    "bounded optimizer and evidence",
+    "P07 prefit selected source",
+    "P07 actual update",
+    "P07 matched controls",
+    "P07 exact law negative",
+    "v2 stop",
+    "optional modes",
+    "P1",
+    "mode:DP01",
+    "mode:DP02",
+    "mode:DP03",
+    "mode:DP04",
+    "mode:DP05",
+    "mode:DP06",
+    "mode:DP07",
+    "mode:DP08",
+    "mode:DP09",
+    "mode:DP10",
+    "mode:TM01",
+    "mode:TM02",
+    "mode:TM03",
+    "mode:TM04",
+    "mode:TM05",
+    "mode:TM06",
+    "mode:TM07",
+    "mode:TM08",
+    "mode:TM09",
+    "mode:TM10",
+    "20 mode ids"
+  ],
+  "modeCoverage": [
+    {
+      "id": "DP01",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "originalModelRows": 24,
+      "historicalEvidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_FORMAL_RETENTION_OPEN",
+          "collection": 240,
+          "postUpdate": 480
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP02",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP03",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "topology-dependency-01"
+      ],
+      "originalModelRows": 8,
+      "historicalEvidence": [],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP04",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP05",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "originalModelRows": 4,
+      "historicalEvidence": [],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP06",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "topology-dependency-01"
+      ],
+      "originalModelRows": 2,
+      "historicalEvidence": [],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP07",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP08",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "originalModelRows": 30,
+      "historicalEvidence": [
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        },
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_FORMAL_RETENTION_OPEN",
+          "collection": 240,
+          "postUpdate": 480
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP09",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "DP10",
+      "disposition": "REQUIRED_ACTUAL_BOUNDED_QUANTITY_OPTIMIZER",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 6
+        }
+      ],
+      "boundary": "480 finite quantity optimizer checks; no generalized solver or Workshop witness"
+    },
+    {
+      "id": "TM01",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "tabular-risk-01",
+        "tabular-risk-03",
+        "tabular-risk-05",
+        "tabular-risk-07",
+        "tabular-risk-09",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "originalModelRows": 14,
+      "historicalEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "TM02",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "tabular-risk-02",
+        "tabular-risk-04",
+        "tabular-risk-06",
+        "tabular-risk-08",
+        "tabular-risk-10",
+        "topology-dependency-01"
+      ],
+      "originalModelRows": 16,
+      "historicalEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        },
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "TM03",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "set-ranking-03"
+      ],
+      "originalModelRows": 2,
+      "historicalEvidence": [],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "TM04",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [],
+      "boundary": "No vetted policy trajectory yet; cost labels not imitation."
+    },
+    {
+      "id": "TM05",
+      "disposition": "REQUIRED_ACTUAL_SCOPED_RESEARCH",
+      "registeredRecipes": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "temporal-risk-01",
+        "temporal-risk-02",
+        "topology-dependency-01"
+      ],
+      "originalModelRows": 32,
+      "historicalEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        },
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        }
+      ],
+      "boundary": "Exact registered actual research or authorized distinct successor; no product Q"
+    },
+    {
+      "id": "TM06",
+      "disposition": "OWNER_APPROVED_EXACT_SCOPED_NEGATIVE_REUSE",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_FORMAL_RETENTION_OPEN",
+          "collection": 240,
+          "postUpdate": 480
+        }
+      ],
+      "boundary": "47 actual selected-action feedback rows and changed asset; matched controls; original conditional-law statistical retention failed; v2 NOT_ESTIMABLE"
+    },
+    {
+      "id": "TM07",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [],
+      "boundary": "No demonstrated sequential logged-data benefit hypothesis."
+    },
+    {
+      "id": "TM08",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [],
+      "boundary": "No necessary authorized teacher artifact."
+    },
+    {
+      "id": "TM09",
+      "disposition": "OWNER_APPROVED_EXACT_SCOPED_NEGATIVE_REUSE",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_FORMAL_RETENTION_OPEN",
+          "collection": 240,
+          "postUpdate": 480
+        }
+      ],
+      "boundary": "47 actual selected-action feedback rows and changed asset; matched controls; original conditional-law statistical retention failed; v2 NOT_ESTIMABLE"
+    },
+    {
+      "id": "TM10",
+      "disposition": "REQUIRED_ACTUAL_BOUNDED_QUANTITY_OPTIMIZER",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "historicalEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 6
+        }
+      ],
+      "boundary": "480 finite quantity optimizer checks; no generalized solver or Workshop witness"
+    }
+  ],
+  "p1Dispositions": [
+    {
+      "name": "Transformer",
+      "hypothesis": "long dependency beyond recurrent/causal window",
+      "evidence": "GRU24 sole scoped positive 6.72% long-history shape, TCN and explicit statistics evaluated; current 8–20 step runtime sub-ms, no demonstrated task demanding longer context/attention",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "trigger": "registered real scope with long-range interaction failure not resolved by GRU or explicit statistics"
+    },
+    {
+      "name": "Bayesian",
+      "hypothesis": "uncertainty under sparse outcomes",
+      "evidence": "beta shrinkage and logistic calibration controls; finite joint-belief DP historical P06; uncertainty/ASK covered, no new independent evidence yet for P06",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "trigger": "independent calibration or utility gap where posterior uncertainty changes actual decision beyond existing controls"
+    },
+    {
+      "name": "Policy/Value",
+      "hypothesis": "multi-step planning with delayed consequence",
+      "evidence": "P06 finite evidence DP and direct cost routes historical reproduction, research pending; no optimal two-read in sealed scope",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "trigger": "actual delayed-reward scope beyond bounded exact DP with adequate trajectories and frozen reference"
+    },
+    {
+      "name": "Bandit",
+      "hypothesis": "feedback-guided allocation/exploration",
+      "evidence": "P07 technical observation 29/600 and 27/60; selection bias, no authorized exploration or formal feedback",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "trigger": "authorized action-conditioned logged feedback with sufficient support and benefit beyond supervised update"
+    },
+    {
+      "name": "Neural+Solver/Search",
+      "hypothesis": "learned proposals combined with deterministic bounded solver",
+      "evidence": "P02 demand predictors+native optimizer, Workshop original witness, exact historical crosswalk pending independent research and original qualification",
+      "disposition": "EXACT_REUSE_SCOPED_ACTUAL_BOUNDED_OPTIMIZER",
+      "trigger": "complete existing DP10/TM10 mandatory evidence; new generalized learned solver only on a real unresolved scope"
+    }
+  ],
+  "feedback": {
+    "collection": 240,
+    "observed": 47,
+    "oldRows": 224,
+    "updates": 40,
+    "postUpdate": 480,
+    "strongControl": 160,
+    "retention": 320,
+    "statisticalRetention": false,
+    "v2": {
+      "collection": 240,
+      "observed": 23,
+      "families": 14,
+      "labels": [
+        20,
+        3
+      ],
+      "status": "NOT_ESTIMABLE"
+    }
+  },
+  "successor": {
+    "actual": 11280,
+    "panels": 36,
+    "optimizerChecks": 480,
+    "readSteps": 9280,
+    "originalRawVerified": 0,
+    "originalFrozenExecuted": 0
+  },
+  "limits": [
+    "Historical scoped timing and identity unchanged; approved current compatibility only.",
+    "No new fit or evaluation, private distribution, general optimizer or original witness claim."
+  ]
+}

@@ -1,0 +1,1290 @@
+{
+  "schema": "dh-r55-wave3-candidate-batch/v1",
+  "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+  "domain": "transport-logistics",
+  "cases": 40,
+  "families": 20,
+  "actualWorkflowExecutions": 40,
+  "inspection": {
+    "status": "CANDIDATE_ONLY",
+    "cases": 40,
+    "families": 20,
+    "splits": {
+      "train": 40,
+      "cal": 0,
+      "dev": 0
+    },
+    "crossSplitRequestGroups": [],
+    "crossSplitQuestionGroups": [],
+    "sealed": false,
+    "scoreAuthorized": false,
+    "fitAuthorized": false
+  },
+  "exactPairCollisions": [],
+  "semanticIndependence": "NOT_ESTABLISHED",
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "id": "r55-transport-logistics-train-0001-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0001-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e27421d2dc461b74c11b460c19e6b972b273ff6b1133623e73ee0e11489b8fe7",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "ab864c51d5378c1171c6de27220589f99f00e65db0a37b14086d1d89ed75ce6d"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0001-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "CAPACITY_EXCEEDED",
+          "message": "CAPACITY_EXCEEDED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0001-b",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ee34183437144c209d2c7fad9d5f13a798a72093045b52421d51a3d1688bea71",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+        },
+        "reasonCode": "CAPACITY_EXCEEDED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0002-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 60,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0002-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "0cc50f10f315715833532bdc9ca66e026775d6ba16a0786aebe70c2250263e7e",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "de694aae1c5039405237b27188dc40000b7abec2ffbe7fce0df976c45d3f5efc"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 60,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0002-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "CAPACITY_EXCEEDED",
+          "message": "CAPACITY_EXCEEDED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0002-b",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "c87e00154e630cec7b59515e8b22a240f5e78efc91fed0aed72295b93d1cf57d",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+        },
+        "reasonCode": "CAPACITY_EXCEEDED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0003-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 51,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0003-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "1e531f02dddbcf3d8b0b90ed3beaa2f9b4efb6c65b4c4d30b5c48c89f940a08b",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "4fc5fa6ffadc458ad82cda2562ce7ef604458f6b2c6c80f628d1c9e0b1e79cf2"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 51,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0003-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "DELIVERY_WINDOW",
+          "message": "DELIVERY_WINDOW"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0003-b",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2534a1ca0f310da2b056033975adfeea1d20e23dfebf41bebd2049bfb32bcac8",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+        },
+        "reasonCode": "DELIVERY_WINDOW"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0004-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 60,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0004-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "bd24b73abdb5f7a5977009ecedbfb2ad702dde519e1f8bc2d996a50efb34aac7",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "de694aae1c5039405237b27188dc40000b7abec2ffbe7fce0df976c45d3f5efc"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 60,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0004-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "DELIVERY_WINDOW",
+          "message": "DELIVERY_WINDOW"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0004-b",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8484d3e9941d72cdd2e17ae46e3f85a0a9754fdb53f6f30cba6042a63e1c7902",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+        },
+        "reasonCode": "DELIVERY_WINDOW"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0005-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 90,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0005-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8111a4fcb1755bad528b170a7751bae9016aa986191ff7429e7fa4d5fb2e814d",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "813a70376dcfede65c172c8bbc308cbbe0727d202f9d558b7dd760d50c519020"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 90,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0005-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SEGMENT_WINDOW",
+          "message": "SEGMENT_WINDOW"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0005-b",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d74684de79d126fbd9043bfda5f12c6962ada56a19e85ff3b727119ae3985ea8",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+        },
+        "reasonCode": "SEGMENT_WINDOW"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0006-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SEGMENT_WINDOW",
+          "message": "SEGMENT_WINDOW"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0006-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "54501aa1c7af66a836cbbf751191fda7d69e710d52b68309cc728d61d54f67d8",
+          "worldDigest": "4fd75196c6ed7764d7ecf26a3cb9dd7c98cd2b89163be215d53406ee6c1ef004",
+          "resultDigest": "df7a0a111eef243e49e396bc6e3c45ac78395c8d3ab0c6158f00b187ba02ccaa"
+        },
+        "reasonCode": "SEGMENT_WINDOW"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0006-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 60,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0006-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "05863d7790d09ea8d45c5721cb47bbb77a2d038a32dacd08c33a9e456fac42ed",
+          "worldDigest": "4fd75196c6ed7764d7ecf26a3cb9dd7c98cd2b89163be215d53406ee6c1ef004",
+          "resultDigest": "b31cdd8154109edc7f831929dc8f1b286f88d99b38fa7e36a509029a3740a8b6"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 60,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0007-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B"
+          ],
+          "distance": 10,
+          "arrival": 20,
+          "capacity": 5,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0007-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "c68009815ceee5e8a7c56f9596063354063e53a24d4c42d12684a713720c9b20",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "fe6e4f3174eaba9239f77faf98bdb34c86807319d6ecff7562115d6a006d18a0"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B"
+          ],
+          "distance": 10,
+          "arrival": 20,
+          "capacity": 5,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0007-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "SEGMENT_UNRESOLVED",
+          "message": "SEGMENT_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0007-b",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "64d9b71a2cb80bd4d83c228de71f921a02bf485d63a3e2b0ede2e151966d9c78",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+        },
+        "reasonCode": "SEGMENT_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0008-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "SEGMENT_UNRESOLVED",
+          "message": "SEGMENT_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0008-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "c4533227be2893716d8a764fdc4de51ed414035e71d3c7949516efd44ab6a2ec",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+        },
+        "reasonCode": "SEGMENT_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0008-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "C",
+            "B"
+          ],
+          "distance": 15,
+          "arrival": 30,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0008-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "c4533227be2893716d8a764fdc4de51ed414035e71d3c7949516efd44ab6a2ec",
+          "worldDigest": "898192e5968dbda73b346274e465281d85cd9d363ba6fe9b29cd7d3fe84249b2",
+          "resultDigest": "02e8ada3f8c5825294d6a98b613f7077b7244af598a612fedf89f7c0ff1a744d"
+        },
+        "facts": {
+          "route": [
+            "C",
+            "B"
+          ],
+          "distance": 15,
+          "arrival": 30,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0009-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "SEGMENT_UNRESOLVED",
+          "message": "SEGMENT_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0009-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2c781b79db32b80b79f6e5cc402da95d9f51eb774f924c5c0d18cba6d2a2cbeb",
+          "worldDigest": "68b844b3bd7644f18bf71999e9200bbc80a73d23998833c1fc1b26b8591d7b77",
+          "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+        },
+        "reasonCode": "SEGMENT_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0009-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0009-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2c781b79db32b80b79f6e5cc402da95d9f51eb774f924c5c0d18cba6d2a2cbeb",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "ab864c51d5378c1171c6de27220589f99f00e65db0a37b14086d1d89ed75ce6d"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0010-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "SEGMENT_UNRESOLVED",
+          "message": "SEGMENT_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0010-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "57e036f2914ac397a6c9b5ca6e243c620c6bde729591aa5dd5eb2df403cf4a29",
+          "worldDigest": "40a380f41e8b30019854ffc2cdd616385cd09f9a772a11bee7d32995fb39cbd3",
+          "resultDigest": "a67c37493fd475fdd06b9e67993b86c02c860436e2b21edd6b01ad3cddbc9e35"
+        },
+        "reasonCode": "SEGMENT_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0010-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B"
+          ],
+          "distance": 10,
+          "arrival": 20,
+          "capacity": 5,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0010-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "57e036f2914ac397a6c9b5ca6e243c620c6bde729591aa5dd5eb2df403cf4a29",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "fe6e4f3174eaba9239f77faf98bdb34c86807319d6ecff7562115d6a006d18a0"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B"
+          ],
+          "distance": 10,
+          "arrival": 20,
+          "capacity": 5,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0011-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0011-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b28eef32e96f39cbc23e7c175fbbe290eb18a3b87a320524188345f37f0f4982",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0011-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0011-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "5432303c06f06023d0b4737a867cad862d21ac1c33afec7909937620d68f5929",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "ab864c51d5378c1171c6de27220589f99f00e65db0a37b14086d1d89ed75ce6d"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0012-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0012-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "bf8ba85ccd135711993ce3f089ca3686c352aa890ccffa4d7f50c902bf341429",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0012-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B"
+          ],
+          "distance": 10,
+          "arrival": 20,
+          "capacity": 5,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0012-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2b40070d45059df41745bc7eaebdbe44fdb829882cd8c9e205f8debe50f86c49",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "fe6e4f3174eaba9239f77faf98bdb34c86807319d6ecff7562115d6a006d18a0"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B"
+          ],
+          "distance": 10,
+          "arrival": 20,
+          "capacity": 5,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0013-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0013-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ea23885b518fa37bc4a9ef30729034181a6e64a327c062c2780d08abfff5fec0",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0013-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0013-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8606e67bc92673d1eb8935b0ed46576b6d686df0e23e7cb8a736b1dfbfd51def",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "ab864c51d5378c1171c6de27220589f99f00e65db0a37b14086d1d89ed75ce6d"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0014-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0014-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "a7c94df81c956ca87f2249f29c764080e26c54f151d4a4f5754354c9a9f7e835",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0014-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0014-b",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2bdb53dd4d4a2800d205be2128aa12097ae2d563c2f83f6db2de5cc2014593a7",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0015-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "ROUTE_INPUT_INVALID",
+          "message": "ROUTE_INPUT_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0015-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "815c04d97b87d2d15fc23e5d3c51a0c9485fb8153f92d4e88dacbead5152b482",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+        },
+        "reasonCode": "ROUTE_INPUT_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0015-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0015-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "326712e1a585cbb842003f42d7d6a2b11289dc869886529b5df8bf8575ca8e49",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "ab864c51d5378c1171c6de27220589f99f00e65db0a37b14086d1d89ed75ce6d"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0016-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "ROUTE_INPUT_INVALID",
+          "message": "ROUTE_INPUT_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0016-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b604bbe63bcef9c66095d69ee2cdf0cce11f2f1488167f0241195685ffcfe6f0",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+        },
+        "reasonCode": "ROUTE_INPUT_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0016-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B"
+          ],
+          "distance": 10,
+          "arrival": 30,
+          "capacity": 5,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0016-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f83a43c5eb871200ab531babddfdc5b9be2fb3e7717b751a60534963a88226de",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "d4d3c155cca0c6bb8e9bfa66dffc366d049cb1964be015df1e86a847453393dc"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B"
+          ],
+          "distance": 10,
+          "arrival": 30,
+          "capacity": 5,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0017-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 60,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0017-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ce6a8f8264906cd055f24ae45bbd9a2ddd82b4349a6bdc6a19a35176a36d95c1",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "de694aae1c5039405237b27188dc40000b7abec2ffbe7fce0df976c45d3f5efc"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 60,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0017-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0017-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6848de6ead0da507c8fdaaa6a67b9d3fbf502ebc1694adda3d19405337062d5f",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "ab864c51d5378c1171c6de27220589f99f00e65db0a37b14086d1d89ed75ce6d"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 50,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0018-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "CAPACITY_EXCEEDED",
+          "message": "CAPACITY_EXCEEDED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0018-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "99182384b9e0f96cbbb48e069685bedea9ff5bd8b4e504f64cbc0338be9789b4",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "90419774afe44c308c56ce0d6500cfb0aa47a9469748ade8007903eb203d3d3a"
+        },
+        "reasonCode": "CAPACITY_EXCEEDED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0018-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 60,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0018-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "61abdcd6a46a921a4f901dae186e947d121e5c4e5fb9c4f8c4babfc3c74d5558",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "de694aae1c5039405237b27188dc40000b7abec2ffbe7fce0df976c45d3f5efc"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "C"
+          ],
+          "distance": 40,
+          "arrival": 60,
+          "capacity": 8,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0019-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0019-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9e42f8b83732fa0ea915fea0daf9dc9a59318f1d3c6cde8a1238935db6d4bbf1",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0019-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "ROUTE_INPUT_INVALID",
+          "message": "ROUTE_INPUT_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0019-b",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "78b0edb96784fcf32d264a4e68a48db07671bbfc82e9845f0b4719112fcbcf29",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "6babc2fb90d3b95797eb953ea358f773b36b893a08d11769ab2b34ef5d35d1d9"
+        },
+        "reasonCode": "ROUTE_INPUT_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0020-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "DELIVERY_WINDOW",
+          "message": "DELIVERY_WINDOW"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0020-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ade85e1d174c71256ea1d388967eb99f0c8620dc8399bfd1564ddccb6959205a",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "647224037858cc2dd71e4fcf5bf6f7073eed61f0965ac1a4ee840e46ec9540de"
+        },
+        "reasonCode": "DELIVERY_WINDOW"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-transport-logistics-train-0020-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 55,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-transport-logistics-train-0020-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "138d9bc9da11753c69ca5e1da2e2f71f60ba4dd52f77425c074c2debbb9c0e68",
+          "worldDigest": "d73e41324872d66a035909644aa0aba9d448be6669d95461ae3aea600f7132fa",
+          "resultDigest": "a0332b4b6e6145cc836f0429ab3021e81c95c6feff0627bfe9799b2557e49b73"
+        },
+        "facts": {
+          "route": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distance": 25,
+          "arrival": 55,
+          "capacity": 4,
+          "revision": "v1",
+          "commitment": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    }
+  ]
+}

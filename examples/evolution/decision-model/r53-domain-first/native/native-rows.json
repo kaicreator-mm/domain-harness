@@ -1,0 +1,32 @@
+[
+  {
+    "route": "D0",
+    "id": "demand",
+    "text": "Audience: workshop supervisor. Demand 6 -> 9, service urgent. Verified purchase C -> C, packs 2 -> 3, cost 950 -> 1300, delivery 1 -> 1 days; verified makespan 7 -> 7 days. No measured schedule delay. Confirm demand, availability, repair duration and current verified plan before committing a completion date.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D0",
+    "id": "price",
+    "text": "Audience: purchasing lead. Demand 6 -> 6, service urgent. Supplier C price: 350 -> 650. Verified purchase C -> C, packs 2 -> 2, cost 950 -> 1550, delivery 1 -> 1 days; verified makespan 7 -> 7 days. No measured schedule delay. Reverify the current quote, budget and approval before purchase.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D0",
+    "id": "delivery",
+    "text": "Audience: service manager. Demand 6 -> 6, service urgent. Supplier C days: 1 -> 3. REJECT: NO_ELIGIBLE_PARTS; no eligible supply, no solver run or verified replacement schedule. Delivery exceeds urgent 2-day limit. Seek eligible delivery or authorized service revision, then rerun before commitment.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D0",
+    "id": "missing",
+    "text": "Audience: purchasing lead. Demand 6 -> 6, service urgent. Supplier C price: 350 -> unknown. UNKNOWN: supplier facts missing for C; not proven infeasible. No solver run or verified replacement schedule. Obtain current supplier facts, reassess eligibility and replan before purchase or date commitment.",
+    "modelCalls": 0
+  },
+  {
+    "route": "D0",
+    "id": "duration",
+    "text": "Audience: workshop supervisor. Demand 6 -> 6, service urgent. Repair a duration: 3 -> 5 days. Verified purchase C -> C, packs 2 -> 2, cost 950 -> 950, delivery 1 -> 1 days; verified makespan 7 -> 9 days. Repair duration, not supplier selection or delivery, changed the verified schedule. Confirm demand, availability, repair duration and current verified plan before committing a completion date.",
+    "modelCalls": 0
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "schema": "dh-r55-adapt04-eval/v1",
+  "status": "FROZEN_ADAPT04_MATCHED_EVAL",
+  "sourceHead": "81e22b69485f0f4d1eaab1aacc67aa4e9b0a07a8",
+  "sourceRequestsSHA256": "8ac4be200143193a86152edb525334f700325b38366cca1f800a458697e2b860",
+  "adapterSHA256": "94a33e6d92b29bc664ce3623c894b607d4f0a9e0dce449c04b4d93edac038380",
+  "referenceSHA256": "14f7751dd12976d30df9a10169c01e92f116ecd4bc210337130ead656ebba5f4",
+  "models": [
+    {
+      "id": "gemma-4-12b",
+      "identity": {
+        "architecture": "gemma4_unified",
+        "ggufArchitecture": "gemma4",
+        "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+        "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+        "bytes": 6975879296,
+        "quantization": "QAT_Q4_0",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "bos": 2,
+      "autoBos": true,
+      "layers": 49
+    }
+  ],
+  "caps": {
+    "exposures": 48,
+    "modelCalls": 48,
+    "endpointCalls": 193,
+    "promptTokens": 196608,
+    "completionTokens": 7680,
+    "gpuSeconds": 300,
+    "serverLoads": 1,
+    "nativeCalls": 0,
+    "retries": 0
+  },
+  "arms": [
+    "base",
+    "adapted"
+  ],
+  "pins": {
+    "adapt04-eval-inputs.json": "fb30f4f1933ee24fb20b9a23e04e70e911b2c08f3b2fb23b076ac2f6701a5b96",
+    "adapt04-eval-controller.py": "964b418c45f0e1e55710101fe5dddcdad9679cbc53e3f53bc045285b5593a442",
+    "adapt04-eval-gpu-lease.py": "3d8a20fd3f5e6e5867c31a694f285f0b70b75cad4ae8542fb6d58732a797ff66",
+    "adapt04-eval-local-run.py": "67c10862de2182388a847ecc74309c85ed6ccafcd6797a2da40bc75bf8d0f27f",
+    "native_execution.py": "3ad2cca90fc37b1b17ad61e2dbd903e752efc1011dfc523111a52bcf2e820f8e",
+    "native-execution-profiles.json": "5c7d8bfe6a34070bce3dd5a6edabeb855c4c7b3eab259005fbd64bab0ddd18c9",
+    "model-profiles.json": "0d09e552967ad327cd9f604abb02b8dd833c8cc9dd5b4c663cdcc30f158c69d4",
+    "m154_runtime.py": "f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19",
+    "m154_mc03.py": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f"
+  },
+  "admissionWaitSeconds": 30,
+  "heldout": "NOT_READ",
+  "dev": "NOT_READ",
+  "scope": "Fresh same-family 12 groups 48 expressions; identical request bodies, base no adapter, adapted exact frozen adapter scale1; verify GET adapter state. No evaluation labels before both journals sealed. No fit or product qualification. Retention separate."
+}

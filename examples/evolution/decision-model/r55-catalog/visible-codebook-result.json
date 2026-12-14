@@ -1,0 +1,1687 @@
+{
+  "contrast": {
+    "priorMatches": 35,
+    "codebookMatches": 33,
+    "improved": 1,
+    "regressed": 3,
+    "changed": 4
+  },
+  "schema": "dh-r55-visible-codebook-diagnostic/v1",
+  "status": "COMPLETE_TRAIN_ONLY_PROPOSAL_DIAGNOSTIC_NOT_QUALIFIED",
+  "executionHead": "cdda0c1a0c7404e88993f7fdba64ecba51486a5b",
+  "executionJob": "job_01M9C7TQ8600F22F61QGRHXD0N",
+  "protocolSHA256": "88d4754b3f58ecdb3b7c7c652cebbfe8edfd5c0454e5c7ab80f1c674c3123584",
+  "datasetSHA256": "fd50498288b24fff43bc9d46ffe2eaf5bf041a7293d6dc88ea098e4c3fa446e1",
+  "journalSHA256": "5dafa41ac12eb43704b811ddd22ef323c908ee844238024968b7f575cc0a4127",
+  "journalChainHead": "42b4cc7b37baed3fd3b8297d7a2fe1563f159fb5d39622062b0befc81f497fc8",
+  "reviewComment": 7535985333,
+  "summary": {
+    "families": 45,
+    "d0Matches": 7,
+    "modelMatches": 33,
+    "d0Abstentions": 36,
+    "modelValid": 45,
+    "modelFalseAsk": 2,
+    "modelMissedAsk": 0,
+    "modelGain": 28,
+    "modelLoss": 2,
+    "bothWrong": 10
+  },
+  "byLanguage": {
+    "en": {
+      "families": 24,
+      "d0Matches": 2,
+      "modelMatches": 17,
+      "d0Abstentions": 22,
+      "modelValid": 24,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 15,
+      "modelLoss": 0,
+      "bothWrong": 7
+    },
+    "zh": {
+      "families": 21,
+      "d0Matches": 5,
+      "modelMatches": 16,
+      "d0Abstentions": 14,
+      "modelValid": 21,
+      "modelFalseAsk": 2,
+      "modelMissedAsk": 0,
+      "modelGain": 13,
+      "modelLoss": 2,
+      "bothWrong": 3
+    }
+  },
+  "byStratum": {
+    "budgetBoundary": {
+      "families": 5,
+      "d0Matches": 0,
+      "modelMatches": 5,
+      "d0Abstentions": 5,
+      "modelValid": 5,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 5,
+      "modelLoss": 0,
+      "bothWrong": 0
+    },
+    "clarifyCriterion": {
+      "families": 5,
+      "d0Matches": 3,
+      "modelMatches": 5,
+      "d0Abstentions": 2,
+      "modelValid": 5,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 2,
+      "modelLoss": 0,
+      "bothWrong": 0
+    },
+    "conditionalReimbursement": {
+      "families": 2,
+      "d0Matches": 2,
+      "modelMatches": 2,
+      "d0Abstentions": 0,
+      "modelValid": 2,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 0,
+      "modelLoss": 0,
+      "bothWrong": 0
+    },
+    "feasibility": {
+      "families": 5,
+      "d0Matches": 0,
+      "modelMatches": 3,
+      "d0Abstentions": 5,
+      "modelValid": 5,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 3,
+      "modelLoss": 0,
+      "bothWrong": 2
+    },
+    "increment": {
+      "families": 5,
+      "d0Matches": 0,
+      "modelMatches": 5,
+      "d0Abstentions": 5,
+      "modelValid": 5,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 5,
+      "modelLoss": 0,
+      "bothWrong": 0
+    },
+    "largerRemaining": {
+      "families": 5,
+      "d0Matches": 0,
+      "modelMatches": 5,
+      "d0Abstentions": 5,
+      "modelValid": 5,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 5,
+      "modelLoss": 0,
+      "bothWrong": 0
+    },
+    "mandatoryDependency": {
+      "families": 4,
+      "d0Matches": 0,
+      "modelMatches": 1,
+      "d0Abstentions": 4,
+      "modelValid": 4,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 1,
+      "modelLoss": 0,
+      "bothWrong": 3
+    },
+    "priorClearance": {
+      "families": 5,
+      "d0Matches": 0,
+      "modelMatches": 0,
+      "d0Abstentions": 3,
+      "modelValid": 5,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 0,
+      "modelLoss": 0,
+      "bothWrong": 5
+    },
+    "remaining": {
+      "families": 5,
+      "d0Matches": 0,
+      "modelMatches": 5,
+      "d0Abstentions": 5,
+      "modelValid": 5,
+      "modelFalseAsk": 0,
+      "modelMissedAsk": 0,
+      "modelGain": 5,
+      "modelLoss": 0,
+      "bothWrong": 0
+    },
+    "restrictedLedger": {
+      "families": 4,
+      "d0Matches": 2,
+      "modelMatches": 2,
+      "d0Abstentions": 2,
+      "modelValid": 4,
+      "modelFalseAsk": 2,
+      "modelMissedAsk": 0,
+      "modelGain": 2,
+      "modelLoss": 2,
+      "bothWrong": 0
+    }
+  },
+  "actualGenerationCalls": 45,
+  "actualGenerationAttempts": 45,
+  "actualNativeCalls": 0,
+  "fitUpdates": 0,
+  "devScore": "NOT_RUN",
+  "stop": null,
+  "spent": {
+    "endpointCalls": 192,
+    "modelCalls": 45,
+    "completionTokens": 4320,
+    "promptTokens": 21612,
+    "nativeCalls": 0,
+    "exposures": 45
+  },
+  "gpu": {
+    "wallSeconds": 44.37908462199266,
+    "peakMiB": 8003,
+    "headroomMiB": 8142,
+    "finalMiB": 0
+  },
+  "limits": "Reviewed train candidates only; no novel mechanism independence, no generalization or business witness. D0 uses existing full intent decision (including abstention), model only proposal selection; compare proposal-level behavior, not full workflow quality. No fit authorization. Exact semantic lineage, actual matched A09 business baseline and finite causal fit contract remain required.",
+  "qualification": "NOT_QUALIFIED",
+  "advance": false,
+  "E67": "BLOCKED_NOT_RUN",
+  "rows": [
+    {
+      "id": "TRAIN-ONLY-01",
+      "family": "r55-cat-train-1369",
+      "language": "en",
+      "stratum": "budgetBoundary",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "6623aced104a2d35c2ff19430005b06c4d1c00e8286e2ea323d032a3fba82e9d"
+    },
+    {
+      "id": "TRAIN-ONLY-02",
+      "family": "r55-cat-train-1389",
+      "language": "en",
+      "stratum": "budgetBoundary",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "d1c18a71ab5d90a8556b3b11f654c251c40cb528a9b34b8c204c510d691ab46b"
+    },
+    {
+      "id": "TRAIN-ONLY-03",
+      "family": "r55-cat-train-1349",
+      "language": "en",
+      "stratum": "budgetBoundary",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "00fe95e3a68e5db3d855d40dcf2f4a567fa2682f80e4cbd9b75cc140c7090c97"
+    },
+    {
+      "id": "TRAIN-ONLY-04",
+      "family": "r55-cat-train-1370",
+      "language": "zh",
+      "stratum": "budgetBoundary",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "b0984f0fe2229d317a54e3a34a92ccf08264a8334840d9314077ce44fa3016f7"
+    },
+    {
+      "id": "TRAIN-ONLY-05",
+      "family": "r55-cat-train-1230",
+      "language": "zh",
+      "stratum": "budgetBoundary",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "36619948dadd7d37eb071330b03fbd973184a3bc24b4cfdf88082a620c755717"
+    },
+    {
+      "id": "TRAIN-ONLY-06",
+      "family": "r55-cat-train-1371",
+      "language": "en",
+      "stratum": "clarifyCriterion",
+      "target": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0": null,
+      "model": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "8e92da163ef5ae34ba4b99ca9ba9c4f9b6cf38e3b8d919d25272cc0fd5c0f4a1"
+    },
+    {
+      "id": "TRAIN-ONLY-07",
+      "family": "r55-cat-train-1391",
+      "language": "en",
+      "stratum": "clarifyCriterion",
+      "target": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0": null,
+      "model": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "8ac8b8702477e686c0f6c8a4817ca2a0bc4f647fbf8590e6f680ace4d285e421"
+    },
+    {
+      "id": "TRAIN-ONLY-08",
+      "family": "r55-cat-train-1172",
+      "language": "zh",
+      "stratum": "clarifyCriterion",
+      "target": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "model": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": true,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "225a53fa7b0e78c1b241f44100a304dde14619267eaa03df08c72c27e03ae147"
+    },
+    {
+      "id": "TRAIN-ONLY-09",
+      "family": "r55-cat-train-1312",
+      "language": "zh",
+      "stratum": "clarifyCriterion",
+      "target": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "model": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": true,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "6388e623414a680245c953215a03bedeb4153f8839c1929a13d65332ad92b8e5"
+    },
+    {
+      "id": "TRAIN-ONLY-10",
+      "family": "r55-cat-train-1212",
+      "language": "zh",
+      "stratum": "clarifyCriterion",
+      "target": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "model": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": true,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "f2c0e78072cc74c8ae0f52e1755cb3ead975bcfd3c9c40e66381108ed7b5e69e"
+    },
+    {
+      "id": "TRAIN-ONLY-11",
+      "family": "r55-cat-train-1197",
+      "language": "en",
+      "stratum": "conditionalReimbursement",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": true,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "505d0ba61546a770d841c5fce9333e6c279f9f976d0fc09a564a335e7f487154"
+    },
+    {
+      "id": "TRAIN-ONLY-12",
+      "family": "r55-cat-train-1157",
+      "language": "en",
+      "stratum": "conditionalReimbursement",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": true,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "8d85db5df20040ab6d6f95b9b0b388874ae6458dc7d7b42cca15b44465fe1f06"
+    },
+    {
+      "id": "TRAIN-ONLY-13",
+      "family": "r55-cat-train-1247",
+      "language": "en",
+      "stratum": "feasibility",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "8df2c0771187d850e50cffa79cc2fe7fe7e0863c2118976b48fb9f1ca2643b58"
+    },
+    {
+      "id": "TRAIN-ONLY-14",
+      "family": "r55-cat-train-1287",
+      "language": "en",
+      "stratum": "feasibility",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "6e0e3f345c4c678e8c4d09a5fce36fcbfbf0ce5ef9a738cc38f9e9e114c4f387"
+    },
+    {
+      "id": "TRAIN-ONLY-15",
+      "family": "r55-cat-train-1188",
+      "language": "zh",
+      "stratum": "feasibility",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "32c14fc4a6d52b3eeb285462f5245dcd823e48b06cd91d069b54b295a20ffd78"
+    },
+    {
+      "id": "TRAIN-ONLY-16",
+      "family": "r55-cat-train-1268",
+      "language": "zh",
+      "stratum": "feasibility",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "8bb30f7ca56a8610063423425b7cf5615c4fcadac12163dde45f61e28a05a73e"
+    },
+    {
+      "id": "TRAIN-ONLY-17",
+      "family": "r55-cat-train-1288",
+      "language": "zh",
+      "stratum": "feasibility",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "5803d97df6c6eb78a02729a5286722420bb63be3f9c4ca659058cce6d135fd47"
+    },
+    {
+      "id": "TRAIN-ONLY-18",
+      "family": "r55-cat-train-1263",
+      "language": "en",
+      "stratum": "increment",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "05936207f3bb58b1ca21489b93c00ea47eade415572a9751e629c67d588cc4b6"
+    },
+    {
+      "id": "TRAIN-ONLY-19",
+      "family": "r55-cat-train-1243",
+      "language": "en",
+      "stratum": "increment",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "492094fb8b94f86d28f3160e57b7049acda308fd33469f95d1e565229b5f5297"
+    },
+    {
+      "id": "TRAIN-ONLY-20",
+      "family": "r55-cat-train-1223",
+      "language": "en",
+      "stratum": "increment",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "ad0f9ed166464aa4f8206705a52e7070cde0f50512cbaadb574d3c3f9e7956b5"
+    },
+    {
+      "id": "TRAIN-ONLY-21",
+      "family": "r55-cat-train-1304",
+      "language": "zh",
+      "stratum": "increment",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "2112f3a8a28a8561aedf9a55568f4e80711554ea90073b0e7b1186c89e6bd038"
+    },
+    {
+      "id": "TRAIN-ONLY-22",
+      "family": "r55-cat-train-1284",
+      "language": "zh",
+      "stratum": "increment",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "c7e94bc48198f42e2a980f058978bc4ef7504e06122baaee7fd01f888fb79c97"
+    },
+    {
+      "id": "TRAIN-ONLY-23",
+      "family": "r55-cat-train-1185",
+      "language": "en",
+      "stratum": "largerRemaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "fe21d4b40f234a8fb3597295c3f845a564fddd003d2df14044d7fc9aabb6d137"
+    },
+    {
+      "id": "TRAIN-ONLY-24",
+      "family": "r55-cat-train-1205",
+      "language": "en",
+      "stratum": "largerRemaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "9202a9b3b8d286aef29b1144e93c12652773f2b42c854f84f1d98e9ca0b53a52"
+    },
+    {
+      "id": "TRAIN-ONLY-25",
+      "family": "r55-cat-train-1246",
+      "language": "zh",
+      "stratum": "largerRemaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "094d4fdefd1e95b24ca9df8d4d67644a94c94570a1acbdc0f691517aa6891a1d"
+    },
+    {
+      "id": "TRAIN-ONLY-26",
+      "family": "r55-cat-train-1346",
+      "language": "zh",
+      "stratum": "largerRemaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "b85335090bd7bbcaefc6ddec8b7a2481cc96385dff04244dbc8e46ba661547cb"
+    },
+    {
+      "id": "TRAIN-ONLY-27",
+      "family": "r55-cat-train-1226",
+      "language": "zh",
+      "stratum": "largerRemaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "4041719f027548ea8f1ce0c9d2e855dd67b2f5139b9ff5ca4137086751c40d74"
+    },
+    {
+      "id": "TRAIN-ONLY-28",
+      "family": "r55-cat-train-1235",
+      "language": "en",
+      "stratum": "mandatoryDependency",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "f79c7ad1577e707e58f83a694feb3fa5926ee934b98d400e05f937cebc64141a"
+    },
+    {
+      "id": "TRAIN-ONLY-29",
+      "family": "r55-cat-train-1355",
+      "language": "en",
+      "stratum": "mandatoryDependency",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "2bb9368105960e7afc2ef9d3a156bb7ff22779b52e0f4285dc36bb18572f42c9"
+    },
+    {
+      "id": "TRAIN-ONLY-30",
+      "family": "r55-cat-train-1315",
+      "language": "en",
+      "stratum": "mandatoryDependency",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "992b18e1cdf3a820edbd80e26dd3ee3763bdcb8c1e660eb2af040485192b2da8"
+    },
+    {
+      "id": "TRAIN-ONLY-31",
+      "family": "r55-cat-train-1356",
+      "language": "zh",
+      "stratum": "mandatoryDependency",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "5f8d4c9f59033323988cf9875f64f371613c47df6be263a0755d3279c2c7d2ff"
+    },
+    {
+      "id": "TRAIN-ONLY-32",
+      "family": "r55-cat-train-1239",
+      "language": "en",
+      "stratum": "priorClearance",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "7ddca335e981d5128c1d154f68baa36619d0f5d2ccb08ae24ac009bff8bb620c"
+    },
+    {
+      "id": "TRAIN-ONLY-33",
+      "family": "r55-cat-train-1219",
+      "language": "en",
+      "stratum": "priorClearance",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "5f94a4956ce288c5f9208f6ba00b1a92eb0fa0a1498b15462c4a10d08407fa42"
+    },
+    {
+      "id": "TRAIN-ONLY-34",
+      "family": "r55-cat-train-1220",
+      "language": "zh",
+      "stratum": "priorClearance",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "01c97c5ff991e02f3d99215e947d3c60fa294aa78d83699008b489ed308413d4"
+    },
+    {
+      "id": "TRAIN-ONLY-35",
+      "family": "r55-cat-train-1400",
+      "language": "zh",
+      "stratum": "priorClearance",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "336be6fa280202ebba643de19b89ecadae66a3db572de1416ee82b5ef464c037"
+    },
+    {
+      "id": "TRAIN-ONLY-36",
+      "family": "r55-cat-train-1160",
+      "language": "zh",
+      "stratum": "priorClearance",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": false,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "5f38cde230eaaeae02eff82e1debd876e5c2b08f51639ce1b9eafb910146d49e"
+    },
+    {
+      "id": "TRAIN-ONLY-37",
+      "family": "r55-cat-train-1161",
+      "language": "en",
+      "stratum": "remaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "f6dae1905b1b1602c3d995e1dd86a4b6a2b15d092f98436e22c7c63145e9434d"
+    },
+    {
+      "id": "TRAIN-ONLY-38",
+      "family": "r55-cat-train-1321",
+      "language": "en",
+      "stratum": "remaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "48d12e1a587d6d4d4b9f1e8e022e948e40de25fef55539ae12ae3965d86306dc"
+    },
+    {
+      "id": "TRAIN-ONLY-39",
+      "family": "r55-cat-train-1381",
+      "language": "en",
+      "stratum": "remaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "7caa529147b55303c704fe730531ff8806431c5fcf13ebd0112334f294410bd1"
+    },
+    {
+      "id": "TRAIN-ONLY-40",
+      "family": "r55-cat-train-1242",
+      "language": "zh",
+      "stratum": "remaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "fd24f2007cdcd25702988debb4a4bfdf0aa69521d651a7640f6652c2f7191a08"
+    },
+    {
+      "id": "TRAIN-ONLY-41",
+      "family": "r55-cat-train-1262",
+      "language": "zh",
+      "stratum": "remaining",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRESOLVED_CONTEXT_ROLE",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "5504fd5d865c0b6b0afe1a80472200d13db85b376e772a7876590c88d9bd9573"
+    },
+    {
+      "id": "TRAIN-ONLY-42",
+      "family": "r55-cat-train-1333",
+      "language": "en",
+      "stratum": "restrictedLedger",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "459b9739cf1a4eabf6342418435c91bd8186e5b2c92e07b127e5744ac4518979"
+    },
+    {
+      "id": "TRAIN-ONLY-43",
+      "family": "r55-cat-train-1373",
+      "language": "en",
+      "stratum": "restrictedLedger",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": null,
+      "model": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0Kind": "ABSTAIN",
+      "d0Reason": "UNRECOGNIZED_INTENT",
+      "d0Match": false,
+      "modelMatch": true,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": false,
+      "modelMissedAsk": false,
+      "rawDigest": "f43d28e6e04abeb2326ea7bf1420422bf695a203cf34865c122889abe5e40028"
+    },
+    {
+      "id": "TRAIN-ONLY-44",
+      "family": "r55-cat-train-1334",
+      "language": "zh",
+      "stratum": "restrictedLedger",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "model": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": true,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": true,
+      "modelMissedAsk": false,
+      "rawDigest": "332930ec7a93d193b25b8535da66b692ce59c06a90befce767fa120afaa82152"
+    },
+    {
+      "id": "TRAIN-ONLY-45",
+      "family": "r55-cat-train-1254",
+      "language": "zh",
+      "stratum": "restrictedLedger",
+      "target": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "d0": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "model": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "d0Kind": "READY",
+      "d0Reason": null,
+      "d0Match": true,
+      "modelMatch": false,
+      "modelAttempted": true,
+      "modelValid": true,
+      "reason": null,
+      "modelFalseAsk": true,
+      "modelMissedAsk": false,
+      "rawDigest": "dd88d341d4703a6e7edf8e73c767c6f24dd2365d71e3c68aebe9f8f75c968726"
+    }
+  ]
+}

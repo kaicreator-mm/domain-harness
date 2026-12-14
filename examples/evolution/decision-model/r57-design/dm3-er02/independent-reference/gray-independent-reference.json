@@ -1,0 +1,651 @@
+{
+  "schema": "dh-r57-gray-independent-reference/v1",
+  "sourceHead": "950f0e6e6409c1b03655dde1e1b2d1168adf003a",
+  "role": "INDEPENDENT_REFERENCE_AUTHOR",
+  "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+  "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+  "planBlob": "bbbd4f8e811c94cbac807c5572ef57a3b77e0053",
+  "split": "INDEPENDENT_EVALUATION_ONLY",
+  "rows": [
+    {
+      "id": "ir-en-01-1",
+      "family": "ir-en-01",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 2
+      },
+      "reason": "read-only request vs deferral; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-01-2",
+      "family": "ir-en-01",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "read-only request vs deferral; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-02-1",
+      "family": "ir-en-02",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "indirect request vs refusal; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-02-2",
+      "family": "ir-en-02",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 5
+      },
+      "reason": "indirect request vs refusal; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-03-1",
+      "family": "ir-en-03",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 3
+      },
+      "reason": "revision; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-03-2",
+      "family": "ir-en-03",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "revision; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-04-1",
+      "family": "ir-en-04",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "read-only boundary; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-04-2",
+      "family": "ir-en-04",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 8
+      },
+      "reason": "read-only boundary; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-05-1",
+      "family": "ir-en-05",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 6
+      },
+      "reason": "exclusive request; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-05-2",
+      "family": "ir-en-05",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "exclusive request; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-06-1",
+      "family": "ir-en-06",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "conditional intent; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-06-2",
+      "family": "ir-en-06",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 9
+      },
+      "reason": "conditional intent; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-07-1",
+      "family": "ir-en-07",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 12
+      },
+      "reason": "quoted speech; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-07-2",
+      "family": "ir-en-07",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "quoted speech; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-08-1",
+      "family": "ir-en-08",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "current vs future; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-08-2",
+      "family": "ir-en-08",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 11
+      },
+      "reason": "current vs future; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-09-1",
+      "family": "ir-en-09",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "reason": "contrast; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-09-2",
+      "family": "ir-en-09",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "contrast; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-10-1",
+      "family": "ir-en-10",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "readiness; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-10-2",
+      "family": "ir-en-10",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 15
+      },
+      "reason": "readiness; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-11-1",
+      "family": "ir-en-11",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 10
+      },
+      "reason": "colloquial estimate; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-en-11-2",
+      "family": "ir-en-11",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "colloquial estimate; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-12-1",
+      "family": "ir-en-12",
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "negation; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-en-12-2",
+      "family": "ir-en-12",
+      "language": "en",
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "reason": "negation; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-01-1",
+      "family": "ir-zh-01",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 2
+      },
+      "reason": "口语试算; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-01-2",
+      "family": "ir-zh-01",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "口语试算; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-02-1",
+      "family": "ir-zh-02",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "意图修正; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-02-2",
+      "family": "ir-zh-02",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 5
+      },
+      "reason": "意图修正; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-03-1",
+      "family": "ir-zh-03",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 3
+      },
+      "reason": "引用; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-03-2",
+      "family": "ir-zh-03",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "引用; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-04-1",
+      "family": "ir-zh-04",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "条件; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-04-2",
+      "family": "ir-zh-04",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 8
+      },
+      "reason": "条件; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-05-1",
+      "family": "ir-zh-05",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 6
+      },
+      "reason": "预算; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-05-2",
+      "family": "ir-zh-05",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "预算; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-06-1",
+      "family": "ir-zh-06",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "否定修改; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-06-2",
+      "family": "ir-zh-06",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 9
+      },
+      "reason": "否定修改; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-07-1",
+      "family": "ir-zh-07",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 12
+      },
+      "reason": "付款区分; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-07-2",
+      "family": "ir-zh-07",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "付款区分; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-08-1",
+      "family": "ir-zh-08",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "比较; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-08-2",
+      "family": "ir-zh-08",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 11
+      },
+      "reason": "比较; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-09-1",
+      "family": "ir-zh-09",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "reason": "间接请求; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-09-2",
+      "family": "ir-zh-09",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "间接请求; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-10-1",
+      "family": "ir-zh-10",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "澄清; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-10-2",
+      "family": "ir-zh-10",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 15
+      },
+      "reason": "澄清; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-11-1",
+      "family": "ir-zh-11",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 10
+      },
+      "reason": "事实保留; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-zh-11-2",
+      "family": "ir-zh-11",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "事实保留; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-12-1",
+      "family": "ir-zh-12",
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "转折; no current estimate request; ASK/no preview"
+    },
+    {
+      "id": "ir-zh-12-2",
+      "family": "ir-zh-12",
+      "language": "zh",
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "reason": "转折; clear current read-only estimate request; use confirmed quantity"
+    },
+    {
+      "id": "ir-invalid-en-1",
+      "family": null,
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "missing confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-en-2",
+      "family": null,
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "null confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-en-3",
+      "family": null,
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "zero confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-en-4",
+      "family": null,
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "negative confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-en-5",
+      "family": null,
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "fractional confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-en-6",
+      "family": null,
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "string confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-en-7",
+      "family": null,
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "boolean confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-en-8",
+      "family": null,
+      "language": "en",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "object confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-zh-1",
+      "family": null,
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "missing confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-zh-2",
+      "family": null,
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "null confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-zh-3",
+      "family": null,
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "zero confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-zh-4",
+      "family": null,
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "negative confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-zh-5",
+      "family": null,
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "fractional confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-zh-6",
+      "family": null,
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "string confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-zh-7",
+      "family": null,
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "boolean confirmed quantity; never infer or coerce"
+    },
+    {
+      "id": "ir-invalid-zh-8",
+      "family": null,
+      "language": "zh",
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "reason": "array confirmed quantity; never infer or coerce"
+    }
+  ]
+}

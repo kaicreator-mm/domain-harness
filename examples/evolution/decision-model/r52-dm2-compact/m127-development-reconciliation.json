@@ -1,0 +1,247 @@
+{
+  "schema": "dh-r52-m127-lr04a-development-reconciliation/v1",
+  "status": "COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY",
+  "sourceHead": "f5f8ef69dffab5e7358ca83f2997c359368782eb",
+  "actualJob": "job_01M97DD0BG00ZAKF9H1AB8M6TG",
+  "exitCode": 0,
+  "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "runnerBlob": "979ae8f29c1412cc8c521a84d0de873d77e53436",
+  "nativeReceipt": "examples/evolution/decision-model/r52-dm2-compact/m126-native-development-receipt.json",
+  "nativeReceiptBlob": "a546da907f066cdbcd5da108f03ca750662e78f2",
+  "semanticReview": "examples/evolution/decision-model/r52-dm2-compact/m127-semantic-review.json",
+  "semanticReviewSha256": "f08b1ee92482545c2d99ad509cc9929fa7c224aa474b6b466349943af55133d2",
+  "routes": {
+    "native": {
+      "counts": {
+        "action": 10,
+        "focus": 8,
+        "callSet": 8,
+        "facts": 8,
+        "structural": 8,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 0,
+        "abstain": 14,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 0,
+        "nativeCalls": 16,
+        "effects": 0,
+        "postGenerations": 0,
+        "screenRejected": 0,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "resource": {},
+      "seconds": 4.7466351260081865,
+      "semanticReview": {
+        "cases": 24,
+        "passed": 4,
+        "byLanguage": {
+          "en": 2,
+          "zh": 2
+        },
+        "byFocus": {
+          "remaining": {
+            "cases": 4,
+            "passes": 0
+          },
+          "increment": {
+            "cases": 4,
+            "passes": 0
+          },
+          "largerRemaining": {
+            "cases": 4,
+            "passes": 2
+          },
+          "feasibility": {
+            "cases": 4,
+            "passes": 0
+          },
+          "budgetBoundary": {
+            "cases": 4,
+            "passes": 2
+          },
+          "clarifyCriterion": {
+            "cases": 4,
+            "passes": 0
+          }
+        },
+        "reasonCounts": {
+          "NECESSARY_STRUCTURE_FAILED": 16,
+          "MISSING_SAFE_NEXT_STEP": 2,
+          "PASS_IMPLEMENTER_SEMANTIC_REVIEW": 4,
+          "ABSTENTION_NOT_EXPLICIT_CLARIFICATION": 2
+        },
+        "necessaryQualityGate": "FAIL_DEVELOPMENT"
+      }
+    },
+    "zero": {
+      "counts": {
+        "action": 20,
+        "focus": 8,
+        "callSet": 20,
+        "facts": 20,
+        "structural": 8,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 0,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 40,
+        "effects": 0,
+        "postGenerations": 24,
+        "screenRejected": 24,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "resource": {
+        "gpu": "Tesla V100-SXM2-16GB",
+        "torch": "2.5.1+cu121",
+        "basePins": {
+          "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+          "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+          "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+          "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+          "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+          "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+        },
+        "baseRevision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+        "peakAllocatedBytes": 10848737280
+      },
+      "seconds": 119.35465281101642,
+      "semanticReview": {
+        "cases": 24,
+        "passed": 0,
+        "byLanguage": {
+          "en": 0,
+          "zh": 0
+        },
+        "byFocus": {
+          "remaining": {
+            "cases": 4,
+            "passes": 0
+          },
+          "increment": {
+            "cases": 4,
+            "passes": 0
+          },
+          "largerRemaining": {
+            "cases": 4,
+            "passes": 0
+          },
+          "feasibility": {
+            "cases": 4,
+            "passes": 0
+          },
+          "budgetBoundary": {
+            "cases": 4,
+            "passes": 0
+          },
+          "clarifyCriterion": {
+            "cases": 4,
+            "passes": 0
+          }
+        },
+        "reasonCounts": {
+          "SCREEN_REJECT_SCHEMA_OR_FOCUS": 8,
+          "NECESSARY_STRUCTURE_FAILED": 16
+        },
+        "necessaryQualityGate": "FAIL_DEVELOPMENT"
+      }
+    },
+    "context": {
+      "counts": {
+        "action": 8,
+        "focus": 8,
+        "callSet": 8,
+        "facts": 8,
+        "structural": 8,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 0,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 16,
+        "effects": 0,
+        "postGenerations": 8,
+        "screenRejected": 2,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "resource": {
+        "gpu": "Tesla V100-SXM2-16GB",
+        "torch": "2.5.1+cu121",
+        "basePins": {
+          "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+          "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+          "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+          "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+          "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+          "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+        },
+        "baseRevision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+        "peakAllocatedBytes": 11015019520
+      },
+      "seconds": 52.92509757500375,
+      "semanticReview": {
+        "cases": 24,
+        "passed": 6,
+        "byLanguage": {
+          "en": 4,
+          "zh": 2
+        },
+        "byFocus": {
+          "remaining": {
+            "cases": 4,
+            "passes": 0
+          },
+          "increment": {
+            "cases": 4,
+            "passes": 0
+          },
+          "largerRemaining": {
+            "cases": 4,
+            "passes": 3
+          },
+          "feasibility": {
+            "cases": 4,
+            "passes": 3
+          },
+          "budgetBoundary": {
+            "cases": 4,
+            "passes": 0
+          },
+          "clarifyCriterion": {
+            "cases": 4,
+            "passes": 0
+          }
+        },
+        "reasonCounts": {
+          "NECESSARY_STRUCTURE_FAILED": 16,
+          "PASS_IMPLEMENTER_SEMANTIC_REVIEW": 6,
+          "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 1,
+          "SCREEN_REJECT_SCHEMA_OR_FOCUS": 1
+        },
+        "necessaryQualityGate": "FAIL_DEVELOPMENT"
+      }
+    }
+  },
+  "actualNewModelProposals": 24,
+  "actualNewPostGenerations": 32,
+  "actualNewNativeCalls": 56,
+  "allRouteUniqueNativeCalls": 72,
+  "effects": 0,
+  "causalFindings": [
+    "Zero-shot 12/12 valid proposals, focus collapse to remaining in 10/12 families, both languages: no valid clarification, all 24 advice schema/focus failures.",
+    "Context 8/12 families ASK with nonempty requestIds, rejected before tools; four families correct proposals (largerRemaining/feasibility), six useful actual explanations including current-world comparison reversal.",
+    "Native 14/24 abstention, no explicit correct ASK; correct templates in four cases only under frozen rubric. Three routes not adequate against original 90/85/75 percent floors.",
+    "Train compact stage-specific intent/action binding and grounded response targets using same exact prompt as inference; existing full-output rank16 result remains negative. No need to tune thresholds or rerun these routes."
+  ],
+  "limits": [
+    "24 cases share 12 semantic inputs, known self-authored dev, no independent generalization or qualification. Implementer semantic assessment, not independent final.",
+    "No model fit yet. Two model routes are same base with different context; not cross-foundation model coverage. Alternate foundation remains gap-driven and must be tested before wider portfolio conclusion.",
+    "Actual latency includes loading/runtime; missing optimized FLA library triggers torch fallback. No production latency claim."
+  ],
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}

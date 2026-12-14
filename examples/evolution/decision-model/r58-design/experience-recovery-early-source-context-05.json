@@ -1,0 +1,505 @@
+{
+  "schema": "dh-r58-historical-source-context-experience/v1",
+  "sourceHead": "c53fa4784028c3b9fe242194f4bc300f1ef6f2fe",
+  "priorCoverage": {
+    "directStatusContext": 57,
+    "sourceReported": 869,
+    "referenceOnly": 276
+  },
+  "evidenceTier": "SOURCE_REPORTED_CONTEXT_AND_INDIVIDUAL_LESSON_RAW_GATEWAY_STATUS_UNVERIFIED",
+  "records": [
+    {
+      "jobId": "job_01M977W8H100YH6XGYXAKPQ0JX",
+      "source": [
+        1856,
+        7470624260
+      ],
+      "outcome": "EXIT_ZERO_TECHNICAL_NEGATIVE_REPORTED",
+      "observation": "Olmicro four autonomous generations yielded zero autonomous calls; forced two tool calls and two explanations failed. Rank2 literal update/reload passed.",
+      "lesson": "Forced diagnostics are not autonomous ability; literal fit is not domain quality; validate PID and memory checks before resource admission."
+    },
+    {
+      "jobId": "job_01M977ZR3T0072WW7917K6JRGR",
+      "source": [
+        1856,
+        7470624260
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M116 publication,7/7 readback.",
+      "lesson": "Persist negative autonomous outcomes alongside positive technical feasibility."
+    },
+    {
+      "jobId": "job_01M978XXYM00FB81DSSBMHWRW8",
+      "source": [
+        1856,
+        7470905408
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "28 CPU checks, balanced context,120 tokenizer rows, formal fit blocked; numeric guard misses spelled-out numbers.",
+      "lesson": "A lexical guard is incomplete semantic verification; keep native authority and unreviewed explanations separate."
+    },
+    {
+      "jobId": "job_01M9790DEC00BX3CE5FA9NDR74",
+      "source": [
+        1856,
+        7470905408
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M117 technical baseline publication,7/7 readback.",
+      "lesson": "Retain context and tokenizer preparation as technical artifacts, not formal reference."
+    },
+    {
+      "jobId": "job_01M979NBVX00Z4002D5DR78R6Z",
+      "source": [
+        1856,
+        7471125334
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "18 fixture scenarios, native/zero/context action6/2/4 of6,22 native calls,8 autonomous posts all rejected.",
+      "lesson": "Match inputs across routes and retain rejected model outputs; small near-training fixture not generalization."
+    },
+    {
+      "jobId": "job_01M979SQ0P00JC8Z1N5AF3XRXW",
+      "source": [
+        1856,
+        7471125334
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M118 integration publication,7/7 readback.",
+      "lesson": "Store actual run identity, reject reasons and context limits without auto-selecting a model."
+    },
+    {
+      "jobId": "job_01M97A52MN002WA08TRSQSG2R1",
+      "source": [
+        1856,
+        7471258212
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "38 evaluation entry checks,18 traces,20 non-diagnostic runs; neutral residual fit4 updates/6144 params loss1.6292→0.1090,reload0.",
+      "lesson": "Neutral mechanism fit and formal domain training are different; retain NOT_ESTIMABLE gates."
+    },
+    {
+      "jobId": "job_01M97A97PQ00WMHS6SW20766MK",
+      "source": [
+        1856,
+        7471258212
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M119 scoped technical close publication,7/7 readback.",
+      "lesson": "Close finite implementation scope without fabricating formal reference or business quality."
+    },
+    {
+      "jobId": "job_01M97AT86V00FWHJT8BBHH03ZD",
+      "source": [
+        1856,
+        7471428240
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "186 Burmese passages,128 families; three tokenizers 101347/33959/23216 tokens,roundtrip186 each; pin and count errors corrected.",
+      "lesson": "Token compression is not language competence; pin source, count variable and roundtrip independently."
+    },
+    {
+      "jobId": "job_01M97AWX8400S7NHAADSXG02GJ",
+      "source": [
+        1856,
+        7471428240
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M120 candidate inventory publication,8/8 readback.",
+      "lesson": "Record source rights and candidate lineage; do not label training candidates independent test."
+    },
+    {
+      "jobId": "job_01M97BBAAD00WD8HDCA6YFVZT4",
+      "source": [
+        1856,
+        7471581655
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "186 passages screened;128 appended tokens reduce count46.23%, original IDs/en-zh encoding unchanged;60 domain drafts.",
+      "lesson": "Screening and reversible tokenizer extension are preparation, not native-language validation or trained embedding quality."
+    },
+    {
+      "jobId": "job_01M97BDHQ400DANGNAVSJ4M5DT",
+      "source": [
+        1856,
+        7471581655
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M121 language preparation publication,9/9 readback.",
+      "lesson": "Preserve source-family mapping and explicitly pending native review."
+    },
+    {
+      "jobId": "job_01M97BP35Q00SN1Y95JC9PBHD6",
+      "source": [
+        1856,
+        7471680290
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Append-only input/output sidecar393216 params,one update,old raw logits0 delta,reload0; peak11171510272 bytes.",
+      "lesson": "Separate logical vocabulary from physical padding; old logits unchanged does not prove softmax or language retention."
+    },
+    {
+      "jobId": "job_01M97BRH6400B5QN563HMZ0T2J",
+      "source": [
+        1856,
+        7471680290
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M122 vocabulary mechanism publication,6/6 readback.",
+      "lesson": "Preserve exact sidecar/base identity without claiming standard deployment compatibility."
+    },
+    {
+      "jobId": "job_01M97C1PXA00NPGQ9BD7XXB207",
+      "source": [
+        1856,
+        7471785799
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "Fixed nearest-neighbor native comparator abstained16/16,0 native calls,0 correct explicit ASK.",
+      "lesson": "Abstain safety is not useful task completion; do not retune threshold on same dev to manufacture pass."
+    },
+    {
+      "jobId": "job_01M97C43SY00CFJS4Q95R11M87",
+      "source": [
+        1856,
+        7471785799
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M123 negative comparator publication,7/7 readback.",
+      "lesson": "Retain failed coverage and avoid generalizing one native baseline to all native methods."
+    },
+    {
+      "jobId": "job_01M97CSAYR00N280B4G9N5H39P",
+      "source": [
+        1856,
+        7472018778
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Owner-authorized synthetic reference:96 actual Catalog calls,30 changed-result pairs,zero effects; compact cal/dev each24; language domain each12.",
+      "lesson": "Self-authored frozen research reference is not independent unseen or native-human certification."
+    },
+    {
+      "jobId": "job_01M97CY01800G5WZTZ5MSG9ZKA",
+      "source": [
+        1856,
+        7472018778
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M124/M125 manifest/threshold/reference publication,20/20 readback.",
+      "lesson": "Pin reference identity and exact authorization before later fit; preserve original independent test."
+    },
+    {
+      "jobId": "job_01M97D3P67000ZAXYEKFPGR6ZT",
+      "source": [
+        1856,
+        7472079441
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "Native frozen dev24: action10,structure8,abstain14,correct explicit ASK0,16 native runs; no model fit.",
+      "lesson": "Use fixed native comparator and reuse actual trace; semantic quality cannot be inferred from action match."
+    },
+    {
+      "jobId": "job_01M97D5W7H00AH2KDYFD21DTSA",
+      "source": [
+        1856,
+        7472079441
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M126 native dev publication,7/7 readback.",
+      "lesson": "Keep baseline artifacts immutable for matched zero/context comparison."
+    },
+    {
+      "jobId": "job_01M97DD0BG00ZAKF9H1AB8M6TG",
+      "source": [
+        1856,
+        7472237623
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "Native/zero/context structural8/8/8, semantic4/0/6 out of24; all gates fail;72 native calls total.",
+      "lesson": "Use actual stage failures to select bounded output-only rank8 recipe; no positive quality claim."
+    },
+    {
+      "jobId": "job_01M97DQXGK00Q42VDPG28DQ14T",
+      "source": [
+        1856,
+        7472237623
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M127 comparison and recipe publication,12/12 readback.",
+      "lesson": "Freeze train-only recipe before fit; planned60 updates are not actual training."
+    },
+    {
+      "jobId": "job_01M97E2QAX009BK0QAD7E51T9D",
+      "source": [
+        1856,
+        7472415133
+      ],
+      "outcome": "EXIT75_RESOURCE_BLOCK_REPORTED",
+      "observation": "GPU held11771MiB/shared lease; no domain updates.",
+      "lesson": "Resource admission block is not model failure; avoid preemption and retain original recipe."
+    },
+    {
+      "jobId": "job_01M97E5CHF00ST2G5N5ZKCG15F",
+      "source": [
+        1856,
+        7472415133
+      ],
+      "outcome": "EXIT1_PREPARATION_REPORTED",
+      "observation": "NUL blob separator issue during preflight.",
+      "lesson": "Correct binary-safe parsing without changing train input or evidence gates."
+    },
+    {
+      "jobId": "job_01M97E6W6T0091N88TY513BHF3",
+      "source": [
+        1856,
+        7472415133
+      ],
+      "outcome": "EXIT_ZERO_RAW_READBACK_PENDING_REPORTED",
+      "observation": "120 tokenizer roundtrips,11 equal-weight groups,60 planned batches,gradient delta1.39e-17; SSH retrieval timed out.",
+      "lesson": "Separate technical preflight success from raw persistence and actual updates; recover receipt before fit."
+    },
+    {
+      "jobId": "job_01M97EKESW00MQD08X7WJ6PNME",
+      "source": [
+        1856,
+        7472628855
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "60 rank8 updates,24576 params,loss1.353→0.493,reload0; dev structure10/24,semantic1/24,correct ASK0.",
+      "lesson": "Loss convergence does not imply workflow utility; stop repeated same recipe and retain negative weights."
+    },
+    {
+      "jobId": "job_01M97F2KJP00Q6J24PRPPA7AF5",
+      "source": [
+        1856,
+        7472628855
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M129 actual fit/negative dev publication,14/14 readback.",
+      "lesson": "Preserve raw fit and matched dev results together with failed quality thresholds."
+    },
+    {
+      "jobId": "job_01M97FB9X9003P14KPNTZYEFNJ",
+      "source": [
+        1856,
+        7472937063
+      ],
+      "outcome": "EXIT143_ACQUISITION_TIMEOUT_REPORTED",
+      "observation": "Qwen exact revision download partial:4/9 verified,first shard partial,second verified.",
+      "lesson": "Resume only same revision and verify complete bytes; acquisition timeout not model quality."
+    },
+    {
+      "jobId": "job_01M97FNE1Z008NB01BD0P0M5G2",
+      "source": [
+        1856,
+        7472937063
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "Olmicro Burmese A0 structure/focus0,18 native calls,10 explanation rejects,general0/6; compiled306 CPT/180 SFT.",
+      "lesson": "Match raw text and tokenized exposure; tokenizer efficiency cannot substitute for language results."
+    },
+    {
+      "jobId": "job_01M97G30C600W9PV606SP8T06T",
+      "source": [
+        1856,
+        7472937063
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M130 negative A0 and matched training plan publication,10/10 readback.",
+      "lesson": "Preserve acquisition partial status and distinguish planned A1/A2 from completed A0."
+    },
+    {
+      "jobId": "job_01M97GD4K100EMHAHX32P18GWM",
+      "source": [
+        1856,
+        7473233305
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Qwen3-1.7B acquisition9/9 exact files verified.",
+      "lesson": "Verify pinned revision and all shards before model load, do not infer base variant evaluated."
+    },
+    {
+      "jobId": "job_01M97GEYH400TY7CGW9MCWFVJR",
+      "source": [
+        1856,
+        7473233305
+      ],
+      "outcome": "EXIT_ZERO_SCOPED_POSITIVE_GATE_FAIL_REPORTED",
+      "observation": "Qwen zero/context structure4/14 of24, context complete12/24;50 native calls; both gates fail.",
+      "lesson": "Context effect within matched inputs, but different precision/template prevent pure architecture inference."
+    },
+    {
+      "jobId": "job_01M97H1E5700QVV5YV9W37RQ8F",
+      "source": [
+        1856,
+        7473233305
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M131 alternate foundation and A1/A2 recipe publication,13/13 readback.",
+      "lesson": "Record scoped gains without champion/adoption claim; freeze matched language plan before training."
+    },
+    {
+      "jobId": "job_01M97HBMH900RFDJNFJYVS62MD",
+      "source": [
+        1856,
+        7473416603
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "Qwen MLP LoRA60 updates,196608 params,loss2.960→1.133; context task12→9,zero0→0.",
+      "lesson": "Internal LoRA improves train loss but regresses matched context utility; do not extrapolate to all LoRA."
+    },
+    {
+      "jobId": "job_01M97HM2Z600F36J4FFCMX4B0G",
+      "source": [
+        1856,
+        7473416603
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M132 negative incremental fit publication,13/13 readback.",
+      "lesson": "Persist adapter and frozen matched prompt evidence, stop same recipe expansion."
+    },
+    {
+      "jobId": "job_01M97J2XGS00YBW73N0158ZKN0",
+      "source": [
+        1856,
+        7473868794
+      ],
+      "outcome": "EXIT143_EVAL_TIMEOUT_REPORTED",
+      "observation": "A1 fit/eval and A2 fit completed; A2 eval partially timed out;114 actual updates total across fits.",
+      "lesson": "Separate phase checkpoints and evaluation timeouts; retain exact saved weights rather than retrain."
+    },
+    {
+      "jobId": "job_01M97JPAFY00JGGEF8T3S443NX",
+      "source": [
+        1856,
+        7473868794
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "A2 evaluation resumed from saved adapter; my structure A0/A1/A2 0/2/4 of12,all semantics0/36 and general0/6.",
+      "lesson": "Resume only incomplete evaluation; zero semantic baseline cannot establish retention."
+    },
+    {
+      "jobId": "job_01M97K0R8Q00DZHPHVK153XS6F",
+      "source": [
+        1856,
+        7473868794
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "M133 A1/A2 evidence publication,15/15 readback.",
+      "lesson": "Keep timeout, resumed evaluation and completed negative outcome as separate attempts."
+    },
+    {
+      "jobId": "job_01M97VJWW00067MK3D3QX0DMEW",
+      "source": [
+        1856,
+        7477051624
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "A3 train preflight276 raw rows/552 dual encodings,128 vocabulary tokens covered; old IDs stable.",
+      "lesson": "Compare same raw input and record token-window confounds; preflight does not establish pure vocab effect."
+    },
+    {
+      "jobId": "job_01M97VQGGS00PR5PB41HNFXH6D",
+      "source": [
+        1856,
+        7477051624
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "AppendOnlyVocabulary CPU4/4 tests,5 compile; initial syntax issue corrected.",
+      "lesson": "Mechanism test before long GPU fit; retain syntax correction and limits."
+    },
+    {
+      "jobId": "job_01M97VSRG800CMA25HXFHPRXGJ",
+      "source": [
+        1856,
+        7477051624
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "A3 frozen recipe/preflight published,11/11 readback; GPU fit launched separately.",
+      "lesson": "Record exact plan and actual launch separately; planned updates are not complete."
+    },
+    {
+      "jobId": "job_01M97WDAN2001GB6KH26HM34NS",
+      "source": [
+        1856,
+        7477418837
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "After prior OOM, checkpointing preflight longest447 tokens backward peak10.50GiB; CPT24 updates loss1.229→0.976,weights persisted.",
+      "lesson": "Use activation checkpointing and atomic phase checkpoint; no quality claim from fit feasibility; do not repeat completed CPT."
+    },
+    {
+      "jobId": "job_01M97WN9RY00TDWYCQWFAK9H69",
+      "source": [
+        1856,
+        7477700724
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Exact CPT resume, SFT45 updates,loss1.414→0.725,69 total,724992 params,reload0.",
+      "lesson": "Verify exact CPT receipt, optimizer phase and frozen batch order; separate fit/reload from dev quality."
+    },
+    {
+      "jobId": "job_01M97WQ77E003AF59EDD39WZC0",
+      "source": [
+        1856,
+        7477418837
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "CPT stage weight/receipt publication,6/6 readback.",
+      "lesson": "Persist recoverable phase checkpoint outside temporary host."
+    },
+    {
+      "jobId": "job_01M97X9EFZ00S5946FADP878VY",
+      "source": [
+        1856,
+        7477851855
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_REPORTED",
+      "observation": "A3 dev36 domain+6 general,30/30 screen rejects,zero correct ASK,all domain gates fail,general0/6.",
+      "lesson": "Stop same language recipe family without distinct mechanism; vocab, parameter and padding changes confounded."
+    },
+    {
+      "jobId": "job_01M97XC8FX00VADJNSPBFS1JPV",
+      "source": [
+        1856,
+        7477700724
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Final A3 weights/fit receipt publication,6/6 readback.",
+      "lesson": "Retain actual trained asset even when later quality fails; do not mark ongoing dev as final."
+    },
+    {
+      "jobId": "job_01M97XQMB400JKCZA3TMFWNHNW",
+      "source": [
+        1856,
+        7477851855
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_DIAGNOSIS_REPORTED",
+      "observation": "24 paired Qwen context vs fit-context:12→9 passes,10 unchanged binding failures,2 binding regressions,1 semantic regression,no new passes.",
+      "lesson": "Prioritize PROPOSE focus and typed request binding over global fit or explanation polishing."
+    }
+  ],
+  "reconciliation": {
+    "newlyRecovered": 47,
+    "directStatusContext": 57,
+    "sourceReported": 916,
+    "referenceOnly": 229
+  },
+  "currentAttempts": [
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-37A",
+      "status": "SUCCEEDED",
+      "observation": "Live head and previous recovery checked; reconciled 1202 refs,926 recovered,276 pending.",
+      "lesson": "Preserve closed research ledger; use exact reference partition."
+    },
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-37B",
+      "status": "SUCCEEDED",
+      "observation": "Selected 47 source-linked #1856 attempts; compact stage summaries followed by targeted original context and English-detail inspection; 47 unique source pairs confirmed.",
+      "lesson": "Use bounded projections then targeted detail for multi-stage and partial jobs; source reports do not establish fresh raw verification."
+    }
+  ],
+  "limits": [
+    "No new fit, model payload, independent reference access or raw Gateway status verification. No research or production mutation; unknown unreferenced/expired logs remain."
+  ]
+}

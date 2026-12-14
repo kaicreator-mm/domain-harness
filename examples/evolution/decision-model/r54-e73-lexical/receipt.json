@@ -1,0 +1,1080 @@
+{
+  "schema": "dh-r54-e73-lexical-proposal-diagnostic/v1",
+  "status": "ACTUAL_SCOPED_PROPOSAL_ONLY_POSITIVE_COMPARATOR_FULL_GATE_OPEN",
+  "claim": {
+    "issue": 1857,
+    "comment": 7520867805
+  },
+  "parentHead": "93c53982463c03c389d0e765c2b9b4119fcd0b49",
+  "parentTree": "8672997630d17970e22cb9bb9a17de6d30aae764",
+  "sourcePins": {
+    "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "examples/evolution/decision-model/r52-dm2-compact/research_routes.mjs": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+    "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json": "6517d03d5613ff94a93f0e0ddff3d1ddf69e426b",
+    "examples/evolution/decision-model/r52-dm2-reference/m125-reference-manifest.json": "40ba486318c09914eb33ab0a7e8076d2208a0471",
+    "examples/evolution/decision-model/r52-dm2-reference/m124-owner-execution-policy.json": "1ac9351710aedd1d536eb01567bb49d7808d3934",
+    "examples/evolution/decision-model/r52-dm2-reference/m125-threshold-policy.json": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+    "examples/evolution/decision-model/r52-dm2-reference/compact-cal-inputs.json": "2e8f3e5117adf651cf319e7918f662edd0984960",
+    "examples/evolution/decision-model/r52-dm2-reference/compact-cal-references.json": "0b20be5fd9f12b87fee89532bc5ca41772ee7792",
+    "examples/evolution/decision-model/r52-dm2-reference/compact-dev-inputs.json": "bbda6d5532292b62ac1884165593c018ab8a62ad",
+    "examples/evolution/decision-model/r52-dm2-reference/compact-dev-references.json": "a47de00880a3c299cd7cf9e699bb77f7730d3df0"
+  },
+  "testedBlobs": {
+    "examples/evolution/decision-model/r54-e73-lexical/lexical.mjs": "4d04daf9a2c4a69d90d30a9ba495fecb9c217506",
+    "examples/evolution/decision-model/r54-e73-lexical/run.mjs": "2f63794b347df08a5207599b40aa47b81ad431db"
+  },
+  "execution": {
+    "job": "job_01M9B2GRYW00XAHP6DVC8XKN74",
+    "exit": 0,
+    "node": "24.21.0",
+    "host": "aliyun-sg temporary CPU staging",
+    "sourcePins": 10,
+    "calPrescoreSHA256": "0b1d013ac3d085092c873d6c1765e5dcff1191afac692628f8223e75c06ed413",
+    "devPrescoreSHA256": "2a0368ad651fe44b3e8d76c75e04c0a26798c1beabbc138fae455463d9e6a129",
+    "rawResultSHA256": "0ce6a41530f25e415174dfc0df3cdf8bb0bc71fc82bb0de7f1895b4e3be481fb",
+    "selectionSHA256": "0a5411a11964cd980d2fce74b88f94ce5b914b716bb7882779259c15415f52be"
+  },
+  "actual": {
+    "status": "PROPOSAL_ONLY_RESEARCH_DIAGNOSTIC",
+    "selected": 0.06,
+    "cal": [
+      {
+        "margin": 0.06,
+        "cases": 24,
+        "exact": 16,
+        "nonAbstain": 18,
+        "correctNonAbstain": 16,
+        "wrongNonAbstain": 2,
+        "expectedAsk": 4,
+        "explicitAsk": 4,
+        "byLanguage": {
+          "en": {
+            "cases": 12,
+            "exact": 8,
+            "nonAbstain": 8,
+            "correctNonAbstain": 8,
+            "wrongNonAbstain": 0,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          },
+          "zh": {
+            "cases": 12,
+            "exact": 8,
+            "nonAbstain": 10,
+            "correctNonAbstain": 8,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          }
+        },
+        "pairConsistent": 12,
+        "objective": 12
+      },
+      {
+        "margin": 0.1,
+        "cases": 24,
+        "exact": 12,
+        "nonAbstain": 14,
+        "correctNonAbstain": 12,
+        "wrongNonAbstain": 2,
+        "expectedAsk": 4,
+        "explicitAsk": 4,
+        "byLanguage": {
+          "en": {
+            "cases": 12,
+            "exact": 6,
+            "nonAbstain": 6,
+            "correctNonAbstain": 6,
+            "wrongNonAbstain": 0,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          },
+          "zh": {
+            "cases": 12,
+            "exact": 6,
+            "nonAbstain": 8,
+            "correctNonAbstain": 6,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          }
+        },
+        "pairConsistent": 12,
+        "objective": 8
+      },
+      {
+        "margin": 0.03,
+        "cases": 24,
+        "exact": 16,
+        "nonAbstain": 20,
+        "correctNonAbstain": 16,
+        "wrongNonAbstain": 4,
+        "expectedAsk": 4,
+        "explicitAsk": 4,
+        "byLanguage": {
+          "en": {
+            "cases": 12,
+            "exact": 8,
+            "nonAbstain": 10,
+            "correctNonAbstain": 8,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          },
+          "zh": {
+            "cases": 12,
+            "exact": 8,
+            "nonAbstain": 10,
+            "correctNonAbstain": 8,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          }
+        },
+        "pairConsistent": 12,
+        "objective": 8
+      },
+      {
+        "margin": 0,
+        "cases": 24,
+        "exact": 18,
+        "nonAbstain": 24,
+        "correctNonAbstain": 18,
+        "wrongNonAbstain": 6,
+        "expectedAsk": 4,
+        "explicitAsk": 4,
+        "byLanguage": {
+          "en": {
+            "cases": 12,
+            "exact": 8,
+            "nonAbstain": 12,
+            "correctNonAbstain": 8,
+            "wrongNonAbstain": 4,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          },
+          "zh": {
+            "cases": 12,
+            "exact": 10,
+            "nonAbstain": 12,
+            "correctNonAbstain": 10,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          }
+        },
+        "pairConsistent": 12,
+        "objective": 6
+      },
+      {
+        "margin": 0.15,
+        "cases": 24,
+        "exact": 8,
+        "nonAbstain": 10,
+        "correctNonAbstain": 8,
+        "wrongNonAbstain": 2,
+        "expectedAsk": 4,
+        "explicitAsk": 4,
+        "byLanguage": {
+          "en": {
+            "cases": 12,
+            "exact": 4,
+            "nonAbstain": 4,
+            "correctNonAbstain": 4,
+            "wrongNonAbstain": 0,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          },
+          "zh": {
+            "cases": 12,
+            "exact": 4,
+            "nonAbstain": 6,
+            "correctNonAbstain": 4,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 2
+          }
+        },
+        "pairConsistent": 12,
+        "objective": 4
+      }
+    ],
+    "dev": {
+      "old": {
+        "cases": 24,
+        "exact": 8,
+        "nonAbstain": 10,
+        "correctNonAbstain": 6,
+        "wrongNonAbstain": 4,
+        "expectedAsk": 4,
+        "explicitAsk": 0,
+        "byLanguage": {
+          "en": {
+            "cases": 12,
+            "exact": 6,
+            "nonAbstain": 6,
+            "correctNonAbstain": 4,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 0
+          },
+          "zh": {
+            "cases": 12,
+            "exact": 2,
+            "nonAbstain": 4,
+            "correctNonAbstain": 2,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 0
+          }
+        },
+        "pairConsistent": 12,
+        "rows": [
+          {
+            "id": "m125-compact-dev-en-remaining-low",
+            "family": "m125-compact-dev-en-remaining",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-remaining-high",
+            "family": "m125-compact-dev-en-remaining",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-increment-low",
+            "family": "m125-compact-dev-en-increment",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-increment-high",
+            "family": "m125-compact-dev-en-increment",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-largerRemaining-low",
+            "family": "m125-compact-dev-en-largerRemaining",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": true,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "remaining",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-largerRemaining-high",
+            "family": "m125-compact-dev-en-largerRemaining",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": true,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "remaining",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-feasibility-low",
+            "family": "m125-compact-dev-en-feasibility",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-feasibility-high",
+            "family": "m125-compact-dev-en-feasibility",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-budgetBoundary-low",
+            "family": "m125-compact-dev-en-budgetBoundary",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-budgetBoundary-high",
+            "family": "m125-compact-dev-en-budgetBoundary",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-clarifyCriterion-low",
+            "family": "m125-compact-dev-en-clarifyCriterion",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": true,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-clarifyCriterion-high",
+            "family": "m125-compact-dev-en-clarifyCriterion",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": true,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-remaining-low",
+            "family": "m125-compact-dev-zh-remaining",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-remaining-high",
+            "family": "m125-compact-dev-zh-remaining",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-increment-low",
+            "family": "m125-compact-dev-zh-increment",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-increment-high",
+            "family": "m125-compact-dev-zh-increment",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-largerRemaining-low",
+            "family": "m125-compact-dev-zh-largerRemaining",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "largerRemaining",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-largerRemaining-high",
+            "family": "m125-compact-dev-zh-largerRemaining",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "largerRemaining",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-feasibility-low",
+            "family": "m125-compact-dev-zh-feasibility",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-feasibility-high",
+            "family": "m125-compact-dev-zh-feasibility",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-budgetBoundary-low",
+            "family": "m125-compact-dev-zh-budgetBoundary",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-budgetBoundary-high",
+            "family": "m125-compact-dev-zh-budgetBoundary",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-clarifyCriterion-low",
+            "family": "m125-compact-dev-zh-clarifyCriterion",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": true,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": true,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-clarifyCriterion-high",
+            "family": "m125-compact-dev-zh-clarifyCriterion",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": true,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": true,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        ]
+      },
+      "next": {
+        "cases": 24,
+        "exact": 16,
+        "nonAbstain": 14,
+        "correctNonAbstain": 12,
+        "wrongNonAbstain": 2,
+        "expectedAsk": 4,
+        "explicitAsk": 0,
+        "byLanguage": {
+          "en": {
+            "cases": 12,
+            "exact": 8,
+            "nonAbstain": 6,
+            "correctNonAbstain": 6,
+            "wrongNonAbstain": 0,
+            "expectedAsk": 2,
+            "explicitAsk": 0
+          },
+          "zh": {
+            "cases": 12,
+            "exact": 8,
+            "nonAbstain": 8,
+            "correctNonAbstain": 6,
+            "wrongNonAbstain": 2,
+            "expectedAsk": 2,
+            "explicitAsk": 0
+          }
+        },
+        "pairConsistent": 12,
+        "rows": [
+          {
+            "id": "m125-compact-dev-en-remaining-low",
+            "family": "m125-compact-dev-en-remaining",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "remaining",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-remaining-high",
+            "family": "m125-compact-dev-en-remaining",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "remaining",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-increment-low",
+            "family": "m125-compact-dev-en-increment",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-increment-high",
+            "family": "m125-compact-dev-en-increment",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-largerRemaining-low",
+            "family": "m125-compact-dev-en-largerRemaining",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-largerRemaining-high",
+            "family": "m125-compact-dev-en-largerRemaining",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-feasibility-low",
+            "family": "m125-compact-dev-en-feasibility",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-feasibility-high",
+            "family": "m125-compact-dev-en-feasibility",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-budgetBoundary-low",
+            "family": "m125-compact-dev-en-budgetBoundary",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-budgetBoundary-high",
+            "family": "m125-compact-dev-en-budgetBoundary",
+            "language": "en",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-clarifyCriterion-low",
+            "family": "m125-compact-dev-en-clarifyCriterion",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": true,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-en-clarifyCriterion-high",
+            "family": "m125-compact-dev-en-clarifyCriterion",
+            "language": "en",
+            "status": "ABSTAIN",
+            "expectedAsk": true,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-remaining-low",
+            "family": "m125-compact-dev-zh-remaining",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": true,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-remaining-high",
+            "family": "m125-compact-dev-zh-remaining",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": true,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-increment-low",
+            "family": "m125-compact-dev-zh-increment",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-increment-high",
+            "family": "m125-compact-dev-zh-increment",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": false,
+            "exact": false,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-largerRemaining-low",
+            "family": "m125-compact-dev-zh-largerRemaining",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "largerRemaining",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-largerRemaining-high",
+            "family": "m125-compact-dev-zh-largerRemaining",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "largerRemaining",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-feasibility-low",
+            "family": "m125-compact-dev-zh-feasibility",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-feasibility-high",
+            "family": "m125-compact-dev-zh-feasibility",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-budgetBoundary-low",
+            "family": "m125-compact-dev-zh-budgetBoundary",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-budgetBoundary-high",
+            "family": "m125-compact-dev-zh-budgetBoundary",
+            "language": "zh",
+            "status": "RULE_MATCH",
+            "expectedAsk": false,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-clarifyCriterion-low",
+            "family": "m125-compact-dev-zh-clarifyCriterion",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": true,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          },
+          {
+            "id": "m125-compact-dev-zh-clarifyCriterion-high",
+            "family": "m125-compact-dev-zh-clarifyCriterion",
+            "language": "zh",
+            "status": "ABSTAIN",
+            "expectedAsk": true,
+            "exact": true,
+            "explicitAsk": false,
+            "wrongNonAbstain": false,
+            "proposal": {
+              "action": "ASK",
+              "focus": "clarifyCriterion",
+              "requestIds": []
+            }
+          }
+        ]
+      }
+    },
+    "families": {
+      "train": 32,
+      "cal": 12,
+      "dev": 12
+    },
+    "newSDKCalls": 0,
+    "newLLMCalls": 0,
+    "gpuAttempts": 0,
+    "heldout": "NOT_READ",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "interpretation": {
+    "oldExact": "8/24",
+    "newExact": "16/24",
+    "oldWrongNonAbstain": 4,
+    "newWrongNonAbstain": 2,
+    "explicitClarify": "0/4",
+    "pairedConsistency": "12/12 both",
+    "note": "Exact includes abstaining ASK on expected ASK; not successful clarification or semantic utility. Correct non-abstaining 6→12. New method remains below original business gate; no business pass rate inferred.",
+    "role": "Textual lightweight statistical research comparator only, not DM1 structured-only, not production DM0 adoption."
+  },
+  "limitations": [
+    "Previously evaluated self-authored M125 research panel; not fresh or independent generalization. No claim of actual irreducible residual.",
+    "Training only on 64 PROPOSE records of 120 sealed train records. IDF and family-aware class centroid computed on train only; margin selected on cal, dev scored after prescore. Implementer has prior familiarity with existing scope and historic panel results.",
+    "No new host/tool execution, native artifact synthesis, LLM inference, actual model tool consumption, business scoring, heldout or GPU. Output hashes are execution observations, not durable raw file readback; temp staging cleaned. The emitted result rows are preserved in this receipt; full prescore/selection files not retained.",
+    "One bounded panel, no retry/sweep on dev. E67 remains BLOCKED_NOT_RUN. New MC02 residual admission remains open."
+  ],
+  "next": "Keep stronger same-information comparator and use frozen research assets for lawful scope-specific successor planning; do not repeat proposal-only optimization; obtain actual model-to-tool-to-consumption execution and source-bound reference, preserve original gates.",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO",
+  "canonicalProgress": "44/68 unchanged",
+  "dm2": "10/17 unchanged"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "dh-m171-data-freeze/v1",
+  "sourceHead": "452355b34a42cff318e6c3f948621ec9400d88fb",
+  "job": "job_01M98NN2C800X7XAYFQPGREEPX",
+  "exitCode": 0,
+  "actualNativeCalls": 32,
+  "rows": 48,
+  "train": 24,
+  "cal": 12,
+  "dev": 12,
+  "devTargets": 0,
+  "matchedGroups": 16,
+  "sdk": "99/99",
+  "remoteCompiled": "/home/cc/.cache/domain-harness/v01110/m171-data/bundle.3IreA7/compiled",
+  "sha256": {
+    "train": "c83d7d0bdfe85cc85f2e8586762f5f9cf3b5cb8930a4c9882b9e2427334b057a",
+    "cal": "b75a4dba0074b11d5465c98ee87651ee6ee5db0b6f22fee236db1085554769a2",
+    "dev": "5807571142785531facb804c0bb3812aa97eef16f7c1a1afa81a13383d4b2c6d"
+  }
+}

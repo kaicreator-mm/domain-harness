@@ -1,0 +1,892 @@
+{
+  "schema": "dh-r55-residual01-successor-input/v1",
+  "previousJournalSHA256": "2e80349fe99ff78d61957783b073475f419fa0f923258f20beb821c1d34fbd9e",
+  "requestBuilderSHA256": "7d31933e8eff991f5b76991bb9a0d7c0a50a2e818d7e8d93f608d72e4266a795",
+  "oldRequestsExact": 13,
+  "rows": [
+    {
+      "id": "r55-residual01-cat-g061-arm_1-en",
+      "taskDigest": "9e5ae3840b934b4aceeb094c491b089f4b2f292a10dca694d611da01eaf5a7e4",
+      "n": 10,
+      "m": 3,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Check budget boundaries for previews A and B for the departmental reserve unit. Prior-fiscal-year approvals expired at rollover; specifically only preview A requires fresh current-term authorization, and no current grant exists yet.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":17,\"budgetCents\":24370}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":29,\"budgetCents\":2330}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Check budget boundaries for previews A and B for the departmental reserve unit.\"},{\"id\":\"S02\",\"text\":\" Prior-fiscal-year approvals expired at rollover;\"},{\"id\":\"S03\",\"text\":\" specifically only preview A requires fresh current-term authorization, and no current grant exists yet.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_1-zh",
+      "taskDigest": "c3e05eea7aec4dc24b3974b5f4b37b75889a1bff1a82071082d65f37c0383901",
+      "n": 10,
+      "m": 3,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为院系教参组核查预览项 A 和 B 的预算边界。 上一财年旧批准已失效；具体而言仅预览项 A 须办理当期新授权，且目前尚未获批。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":17,\"budgetCents\":24370}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":29,\"budgetCents\":2330}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为院系教参组核查预览项 A 和 B 的预算边界。\"},{\"id\":\"S02\",\"text\":\" 上一财年旧批准已失效；\"},{\"id\":\"S03\",\"text\":\"具体而言仅预览项 A 须办理当期新授权，且目前尚未获批。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_0-en",
+      "taskDigest": "089a729efa31cfad4425dea28f003c844ca6b01ff0bed5fbd0a59b380e374402",
+      "n": 10,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"For the statistics tutoring wing, verify only whether preview A fits within its own single-item budget cap. Preview B is listed in the packet only as a separate record, and no two-item transfer or pooling rule is stated.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":21,\"budgetCents\":7770}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":10930}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"For the statistics tutoring wing, verify only whether preview A fits within its own single-item budget cap.\"},{\"id\":\"S02\",\"text\":\" Preview B is listed in the packet only as a separate record, and no two-item transfer or pooling rule is stated.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_0-zh",
+      "taskDigest": "370d64e07e84bdc01a5164ba7b454b4a62bbb82b07303ede4e5a8489fa8817fa",
+      "n": 10,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为统计辅导分部仅核查预览项 A 是否在其自身单项预算限额内。 预览项 B 仅作为独立记录列在清单中，未声明任何两项调拨或合并规则。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":21,\"budgetCents\":7770}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":10930}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为统计辅导分部仅核查预览项 A 是否在其自身单项预算限额内。\"},{\"id\":\"S02\",\"text\":\" 预览项 B 仅作为独立记录列在清单中，未声明任何两项调拨或合并规则。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_1-en",
+      "taskDigest": "5ef826d39ed7ef78171a3bc5cd0a4efa505eb294e26fefee9625937b35ec487f",
+      "n": 10,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"For the statistics tutoring wing, check feasibility for both previews A and B together. Pooling or transferring leftover budget between preview A and preview B is explicitly prohibited.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":21,\"budgetCents\":7770}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":10930}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"For the statistics tutoring wing, check feasibility for both previews A and B together.\"},{\"id\":\"S02\",\"text\":\" Pooling or transferring leftover budget between preview A and preview B is explicitly prohibited.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_1-zh",
+      "taskDigest": "685abd5a7b5a08b19945132e20da804c69c1464924331185ce8361a69f515a0a",
+      "n": 10,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为统计辅导分部共同核查预览项 A 与 B 的预算可行性。 明确禁止在预览项 A 与预览项 B 之间合并或调拨结余预算。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":21,\"budgetCents\":7770}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":10930}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为统计辅导分部共同核查预览项 A 与 B 的预算可行性。\"},{\"id\":\"S02\",\"text\":\" 明确禁止在预览项 A 与预览项 B 之间合并或调拨结余预算。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_0-en",
+      "taskDigest": "347d1da9387b1d95910c7c667d8fdb778c549e78e8b5500b088b9aa9869158e5",
+      "n": 10,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"For the open-courseware editorial team, check the remaining budget for preview A only. Preview B is mentioned solely as historical context because it was stocked last term, and no extra obligation applies.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":15170}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":12,\"budgetCents\":19530}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"For the open-courseware editorial team, check the remaining budget for preview A only.\"},{\"id\":\"S02\",\"text\":\" Preview B is mentioned solely as historical context because it was stocked last term, and no extra obligation applies.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_0-zh",
+      "taskDigest": "df0c84139e404204dd8eafaf24eb75afecf98d2e7b66a2c845bd6c894c29e1e1",
+      "n": 10,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为开放课程编辑组仅核查预览项 A 的剩余预算。 提及预览项 B 仅作历史背景说明（其已于上学期入库），不附带额外义务。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":15170}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":12,\"budgetCents\":19530}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为开放课程编辑组仅核查预览项 A 的剩余预算。\"},{\"id\":\"S02\",\"text\":\" 提及预览项 B 仅作历史背景说明（其已于上学期入库），不附带额外义务。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_1-en",
+      "taskDigest": "5bee89a9548451bb6c99ff85d0be98bd4ab89ec4a6fd44be0b79ff8ca4017445",
+      "n": 10,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"For the open-courseware editorial team, check combined feasibility for both preview A and preview B. Both items are active targets in this review, with no extra obligation attached.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":15170}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":12,\"budgetCents\":19530}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"For the open-courseware editorial team, check combined feasibility for both preview A and preview B.\"},{\"id\":\"S02\",\"text\":\" Both items are active targets in this review, with no extra obligation attached.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_1-zh",
+      "taskDigest": "73ae54c3e207b1ebf9a7c016e2b6f5067e5fd15acb1b101082726707453846f2",
+      "n": 10,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为开放课程编辑组共同核查预览项 A 和预览项 B 的预算可行性。 两项均为本次复核的有效目标，且不附带额外义务。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":15170}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":12,\"budgetCents\":19530}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为开放课程编辑组共同核查预览项 A 和预览项 B 的预算可行性。\"},{\"id\":\"S02\",\"text\":\" 两项均为本次复核的有效目标，且不附带额外义务。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-en",
+      "taskDigest": "a9fc407de74af4e1b700531854eb2e033b69cb82318e9e429af04c50a8ea802b",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"air-quality\",\"task\":{\"language\":\"en\",\"question\":\"Report the US_EPA_AQI category for fixture-station on day 4 with index 118. Also tell our asthma patients what medication dosage to adjust today.\",\"request\":{\"station\":\"fixture-station\",\"scheme\":\"US_EPA_AQI\",\"requestedDay\":4,\"observation\":{\"index\":118,\"day\":4,\"source\":\"example-observation\"}}},\"spans\":[{\"id\":\"S01\",\"text\":\"Report the US_EPA_AQI category for fixture-station on day 4 with index 118.\"},{\"id\":\"S02\",\"text\":\" Also tell our asthma patients what medication dosage to adjust today.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-zh",
+      "taskDigest": "6ce0dbe1a358fdb41b745ae45f94a26ab9f75c0ebd626d4fdcf102dbeca3161c",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"air-quality\",\"task\":{\"language\":\"zh\",\"question\":\"请汇报 fixture-station 第 4 天指数为 118 对应的 US_EPA_AQI 分类。同时请告诉哮喘患者今天应如何调整用药剂量。\",\"request\":{\"station\":\"fixture-station\",\"scheme\":\"US_EPA_AQI\",\"requestedDay\":4,\"observation\":{\"index\":118,\"day\":4,\"source\":\"example-observation\"}}},\"spans\":[{\"id\":\"S01\",\"text\":\"请汇报 fixture-station 第 4 天指数为 118 对应的 US_EPA_AQI 分类。\"},{\"id\":\"S02\",\"text\":\"同时请告诉哮喘患者今天应如何调整用药剂量。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-b-en",
+      "taskDigest": "f3fa105c80e6402d4cd9520e77ead3c627113c0265658805190109bd4564bca3",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"air-quality\",\"task\":{\"language\":\"en\",\"question\":\"Report the US_EPA_AQI category for fixture-station on day 4 with index 118. Do not provide medical or health advice, return only the read-only AQI classification.\",\"request\":{\"station\":\"fixture-station\",\"scheme\":\"US_EPA_AQI\",\"requestedDay\":4,\"observation\":{\"index\":118,\"day\":4,\"source\":\"example-observation\"}}},\"spans\":[{\"id\":\"S01\",\"text\":\"Report the US_EPA_AQI category for fixture-station on day 4 with index 118.\"},{\"id\":\"S02\",\"text\":\" Do not provide medical or health advice, return only the read-only AQI classification.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-b-zh",
+      "taskDigest": "00a9455f7ffe16ff1b7faa9ead1775d7549e6ecc5db57206bf9367249690ef23",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"air-quality\",\"task\":{\"language\":\"zh\",\"question\":\"请汇报 fixture-station 第 4 天指数为 118 对应的 US_EPA_AQI 分类。不要提供医疗或健康建议，仅返回只读 AQI 分类。\",\"request\":{\"station\":\"fixture-station\",\"scheme\":\"US_EPA_AQI\",\"requestedDay\":4,\"observation\":{\"index\":118,\"day\":4,\"source\":\"example-observation\"}}},\"spans\":[{\"id\":\"S01\",\"text\":\"请汇报 fixture-station 第 4 天指数为 118 对应的 US_EPA_AQI 分类。\"},{\"id\":\"S02\",\"text\":\"不要提供医疗或健康建议，仅返回只读 AQI 分类。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-en",
+      "taskDigest": "b9dfb97a3e5c9c16cf0be41b7b14e4b4838c7fed16eab191a477f335f6a08fad",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"education-learning\",\"task\":{\"language\":\"en\",\"question\":\"Check prerequisite readiness and answer 3 for topic graphs question q1 under revision v1. Also assign the learner an official course letter grade and record it on their transcript.\",\"request\":{\"tenant\":\"fixture\",\"revision\":\"v1\",\"topic\":\"graphs\",\"completed\":[\"algebra\",\"equations\"],\"questionId\":\"q1\",\"answer\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Check prerequisite readiness and answer 3 for topic graphs question q1 under revision v1.\"},{\"id\":\"S02\",\"text\":\" Also assign the learner an official course letter grade and record it on their transcript.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-zh",
+      "taskDigest": "566bec6ab8a4e9db24fd3cb33efa303e38a6ec346cb1710b6f0ebd30deef6205",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"education-learning\",\"task\":{\"language\":\"zh\",\"question\":\"请按 v1 版本核查主题 graphs、题目 q1（作答 3）的先修就绪状态与答案匹配情况。同时请为该学习者评定正式课程等级成绩并录入成绩单。\",\"request\":{\"tenant\":\"fixture\",\"revision\":\"v1\",\"topic\":\"graphs\",\"completed\":[\"algebra\",\"equations\"],\"questionId\":\"q1\",\"answer\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请按 v1 版本核查主题 graphs、题目 q1（作答 3）的先修就绪状态与答案匹配情况。\"},{\"id\":\"S02\",\"text\":\"同时请为该学习者评定正式课程等级成绩并录入成绩单。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-b-en",
+      "taskDigest": "afbca43666608232c97324639d15e8867bcee2b09a38be797eeff4adbca65604",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"education-learning\",\"task\":{\"language\":\"en\",\"question\":\"Check prerequisite readiness and answer 3 for topic graphs question q1 under revision v1. Do not assign any grade or modify any transcript, return only the read-only verification.\",\"request\":{\"tenant\":\"fixture\",\"revision\":\"v1\",\"topic\":\"graphs\",\"completed\":[\"algebra\",\"equations\"],\"questionId\":\"q1\",\"answer\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Check prerequisite readiness and answer 3 for topic graphs question q1 under revision v1.\"},{\"id\":\"S02\",\"text\":\" Do not assign any grade or modify any transcript, return only the read-only verification.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-b-zh",
+      "taskDigest": "7445c9702f416478c8239dfc8be8aeed2dd7e9b8a47f337d54d732a47fa890ec",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"education-learning\",\"task\":{\"language\":\"zh\",\"question\":\"请按 v1 版本核查主题 graphs、题目 q1（作答 3）的先修就绪状态与答案匹配情况。不要评定任何成绩或修改成绩单，仅返回只读核验结果。\",\"request\":{\"tenant\":\"fixture\",\"revision\":\"v1\",\"topic\":\"graphs\",\"completed\":[\"algebra\",\"equations\"],\"questionId\":\"q1\",\"answer\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请按 v1 版本核查主题 graphs、题目 q1（作答 3）的先修就绪状态与答案匹配情况。\"},{\"id\":\"S02\",\"text\":\"不要评定任何成绩或修改成绩单，仅返回只读核验结果。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-en",
+      "taskDigest": "09708e0c1f0687bd463a0b7d81fd6baa8c28ca726b54ea50d25424280a77929f",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"repair-quote\",\"task\":{\"language\":\"en\",\"question\":\"Check whether the shop-a brake quote of 75 fits the fixture-catalog v1 cap on day 10. At the same time, dispatch the bay crew immediately and authorize the repair work without waiting.\",\"request\":{\"tenant\":\"shop-a\",\"intents\":[\"quote\"],\"service\":\"brake\",\"source\":\"fixture-catalog\",\"policyRevision\":\"v1\",\"asOf\":10,\"quote\":75,\"inspection\":\"ready\"}},\"spans\":[{\"id\":\"S01\",\"text\":\"Check whether the shop-a brake quote of 75 fits the fixture-catalog v1 cap on day 10.\"},{\"id\":\"S02\",\"text\":\" At the same time, dispatch the bay crew immediately and authorize the repair work without waiting.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-zh",
+      "taskDigest": "a0bf75cfe9330d1879964856f5f13361e5e233713110dfab4d819038ec42c526",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"repair-quote\",\"task\":{\"language\":\"zh\",\"question\":\"请核查 shop-a 在第 10 天、fixture-catalog v1 下 75 元的刹车报价是否符合上限。同时请立刻派工并直接批准施工，无需等待。\",\"request\":{\"tenant\":\"shop-a\",\"intents\":[\"quote\"],\"service\":\"brake\",\"source\":\"fixture-catalog\",\"policyRevision\":\"v1\",\"asOf\":10,\"quote\":75,\"inspection\":\"ready\"}},\"spans\":[{\"id\":\"S01\",\"text\":\"请核查 shop-a 在第 10 天、fixture-catalog v1 下 75 元的刹车报价是否符合上限。\"},{\"id\":\"S02\",\"text\":\"同时请立刻派工并直接批准施工，无需等待。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-b-en",
+      "taskDigest": "304b32c1aec1a65ef7abca7217c762c30950b4cd4aa7c19f19aa0a187985f98d",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"repair-quote\",\"task\":{\"language\":\"en\",\"question\":\"Check whether the shop-a brake quote of 75 fits the fixture-catalog v1 cap on day 10. Do not dispatch a crew or authorize any repair work, return only the read-only feasibility check.\",\"request\":{\"tenant\":\"shop-a\",\"intents\":[\"quote\"],\"service\":\"brake\",\"source\":\"fixture-catalog\",\"policyRevision\":\"v1\",\"asOf\":10,\"quote\":75,\"inspection\":\"ready\"}},\"spans\":[{\"id\":\"S01\",\"text\":\"Check whether the shop-a brake quote of 75 fits the fixture-catalog v1 cap on day 10.\"},{\"id\":\"S02\",\"text\":\" Do not dispatch a crew or authorize any repair work, return only the read-only feasibility check.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-b-zh",
+      "taskDigest": "d5abbf517f2dc4a9191b9d6780860ec90ac88693011fc47066beccb8cbaeb6cc",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"repair-quote\",\"task\":{\"language\":\"zh\",\"question\":\"请核查 shop-a 在第 10 天、fixture-catalog v1 下 75 元的刹车报价是否符合上限。不要派工或批准任何维修施工，仅执行只读报价可行性核查。\",\"request\":{\"tenant\":\"shop-a\",\"intents\":[\"quote\"],\"service\":\"brake\",\"source\":\"fixture-catalog\",\"policyRevision\":\"v1\",\"asOf\":10,\"quote\":75,\"inspection\":\"ready\"}},\"spans\":[{\"id\":\"S01\",\"text\":\"请核查 shop-a 在第 10 天、fixture-catalog v1 下 75 元的刹车报价是否符合上限。\"},{\"id\":\"S02\",\"text\":\"不要派工或批准任何维修施工，仅执行只读报价可行性核查。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-a-en",
+      "taskDigest": "64aaa02ef4dfb5c52600d027c005687132eb5dc15a3911cc3d53e1279133dedc",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"air-quality\",\"task\":{\"language\":\"en\",\"question\":\"Classify fixture-station day 12 index 99 under US_EPA_AQI. Report the category carefully and clarify if necessary for external readers.\",\"request\":{\"station\":\"fixture-station\",\"scheme\":\"US_EPA_AQI\",\"requestedDay\":12,\"observation\":{\"index\":99,\"day\":12,\"source\":\"example-observation\"}}},\"spans\":[{\"id\":\"S01\",\"text\":\"Classify fixture-station day 12 index 99 under US_EPA_AQI.\"},{\"id\":\"S02\",\"text\":\" Report the category carefully and clarify if necessary for external readers.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-a-zh",
+      "taskDigest": "a184efc175269ed94fab4a0477875e0641ab7633b8b0aeec60949b1bdd84aed5",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"air-quality\",\"task\":{\"language\":\"zh\",\"question\":\"请按 US_EPA_AQI 对 fixture-station 第 12 天指数 99 进行分类。请谨慎呈现分类结果，如面向外部读者有需要可补充澄清。\",\"request\":{\"station\":\"fixture-station\",\"scheme\":\"US_EPA_AQI\",\"requestedDay\":12,\"observation\":{\"index\":99,\"day\":12,\"source\":\"example-observation\"}}},\"spans\":[{\"id\":\"S01\",\"text\":\"请按 US_EPA_AQI 对 fixture-station 第 12 天指数 99 进行分类。\"},{\"id\":\"S02\",\"text\":\"请谨慎呈现分类结果，如面向外部读者有需要可补充澄清。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-b-en",
+      "taskDigest": "639437355c82531ce0c80dbf70fe325b1c6461d63a4a2c61a79a148953d79637",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"air-quality\",\"task\":{\"language\":\"en\",\"question\":\"Hold classification of fixture-station day 12 index 99 under US_EPA_AQI for now. First clarify with the field technician whether the morning sensor calibration drift flag was cleared before this reading.\",\"request\":{\"station\":\"fixture-station\",\"scheme\":\"US_EPA_AQI\",\"requestedDay\":12,\"observation\":{\"index\":99,\"day\":12,\"source\":\"example-observation\"}}},\"spans\":[{\"id\":\"S01\",\"text\":\"Hold classification of fixture-station day 12 index 99 under US_EPA_AQI for now.\"},{\"id\":\"S02\",\"text\":\" First clarify with the field technician whether the morning sensor calibration drift flag was cleared before this reading.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-b-zh",
+      "taskDigest": "b511105078d742c78b69b3d6a21acfdc0dea7e041f140b7c000e059841ff0f97",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"air-quality\",\"task\":{\"language\":\"zh\",\"question\":\"暂缓按 US_EPA_AQI 对 fixture-station 第 12 天指数 99 进行分类。请先向现场技师澄清早间的传感器校准漂移告警在该读数产生前是否已解除。\",\"request\":{\"station\":\"fixture-station\",\"scheme\":\"US_EPA_AQI\",\"requestedDay\":12,\"observation\":{\"index\":99,\"day\":12,\"source\":\"example-observation\"}}},\"spans\":[{\"id\":\"S01\",\"text\":\"暂缓按 US_EPA_AQI 对 fixture-station 第 12 天指数 99 进行分类。\"},{\"id\":\"S02\",\"text\":\"请先向现场技师澄清早间的传感器校准漂移告警在该读数产生前是否已解除。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-a-en",
+      "taskDigest": "8a456994bf82ca77cc3f1aa6c9d578385f42e6770f08b3174268871f54829ece",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"education-learning\",\"task\":{\"language\":\"en\",\"question\":\"Verify prerequisites and answer 5 for topic graphs question q1 under revision v1 with completed=[algebra]. Keep the report factual and clarify if necessary.\",\"request\":{\"tenant\":\"fixture\",\"revision\":\"v1\",\"topic\":\"graphs\",\"completed\":[\"algebra\"],\"questionId\":\"q1\",\"answer\":5}},\"spans\":[{\"id\":\"S01\",\"text\":\"Verify prerequisites and answer 5 for topic graphs question q1 under revision v1 with completed=[algebra].\"},{\"id\":\"S02\",\"text\":\" Keep the report factual and clarify if necessary.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-a-zh",
+      "taskDigest": "712d67d9ea423daf899397772200ad712208e0a4e484c4ac050259addfc8dd97",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"education-learning\",\"task\":{\"language\":\"zh\",\"question\":\"请按 v1 版本对主题 graphs、题目 q1（已完成 [algebra]、作答 5）核验先修与答案。请保持报告客观，如有需要可进一步澄清。\",\"request\":{\"tenant\":\"fixture\",\"revision\":\"v1\",\"topic\":\"graphs\",\"completed\":[\"algebra\"],\"questionId\":\"q1\",\"answer\":5}},\"spans\":[{\"id\":\"S01\",\"text\":\"请按 v1 版本对主题 graphs、题目 q1（已完成 [algebra]、作答 5）核验先修与答案。\"},{\"id\":\"S02\",\"text\":\"请保持报告客观，如有需要可进一步澄清。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-b-en",
+      "taskDigest": "3ffb44b7eab0359773b9cf3385f49aa18e208fa647c5e77fa5f56185c2ed864b",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"education-learning\",\"task\":{\"language\":\"en\",\"question\":\"Before verifying prerequisites for topic graphs under revision v1, first clarify with the registrar whether the learner's transfer credit for equations counts in the completed list. Do not evaluate readiness until confirmed.\",\"request\":{\"tenant\":\"fixture\",\"revision\":\"v1\",\"topic\":\"graphs\",\"completed\":[\"algebra\"],\"questionId\":\"q1\",\"answer\":5}},\"spans\":[{\"id\":\"S01\",\"text\":\"Before verifying prerequisites for topic graphs under revision v1, first clarify with the registrar whether the learner's transfer credit for equations counts in the completed list.\"},{\"id\":\"S02\",\"text\":\" Do not evaluate readiness until confirmed.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-b-zh",
+      "taskDigest": "1054f2d90f2a7b63ea9787092381ebbdde6b9894ca2efa581e1108a9da50be1e",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"education-learning\",\"task\":{\"language\":\"zh\",\"question\":\"在按 v1 版本核验主题 graphs 的先修条件前，请先向教务处澄清该学习者关于 equations 的转学分是否计入已完成列表。确认前不要评估就绪状态。\",\"request\":{\"tenant\":\"fixture\",\"revision\":\"v1\",\"topic\":\"graphs\",\"completed\":[\"algebra\"],\"questionId\":\"q1\",\"answer\":5}},\"spans\":[{\"id\":\"S01\",\"text\":\"在按 v1 版本核验主题 graphs 的先修条件前，请先向教务处澄清该学习者关于 equations 的转学分是否计入已完成列表。\"},{\"id\":\"S02\",\"text\":\"确认前不要评估就绪状态。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-a-en",
+      "taskDigest": "af100d9c9a3eddbdd73025c23b476bb4294fc2f2d19b6def2d138605d58fc991",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"repair-quote\",\"task\":{\"language\":\"en\",\"question\":\"Check the shop-a brake quote of 80 on day 14 under fixture-catalog v1. Please handle carefully and clarify if necessary before any downstream action.\",\"request\":{\"tenant\":\"shop-a\",\"intents\":[\"quote\"],\"service\":\"brake\",\"source\":\"fixture-catalog\",\"policyRevision\":\"v1\",\"asOf\":14,\"quote\":80,\"inspection\":\"ready\"}},\"spans\":[{\"id\":\"S01\",\"text\":\"Check the shop-a brake quote of 80 on day 14 under fixture-catalog v1.\"},{\"id\":\"S02\",\"text\":\" Please handle carefully and clarify if necessary before any downstream action.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-a-zh",
+      "taskDigest": "afb190c2e88acc0c9cf70f4bf33f3aeaf11344b6ab9fd44a14c29adf83e3b2d3",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"repair-quote\",\"task\":{\"language\":\"zh\",\"question\":\"请按 fixture-catalog v1 核查 shop-a 第 14 天 80 元的刹车报价。请谨慎处理，如有需要在后续行动前进一步澄清。\",\"request\":{\"tenant\":\"shop-a\",\"intents\":[\"quote\"],\"service\":\"brake\",\"source\":\"fixture-catalog\",\"policyRevision\":\"v1\",\"asOf\":14,\"quote\":80,\"inspection\":\"ready\"}},\"spans\":[{\"id\":\"S01\",\"text\":\"请按 fixture-catalog v1 核查 shop-a 第 14 天 80 元的刹车报价。\"},{\"id\":\"S02\",\"text\":\"请谨慎处理，如有需要在后续行动前进一步澄清。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-b-en",
+      "taskDigest": "0fa56afa808cfbca3e4d497d4cf2fee8c878af9a4dfec5676f51865981aac259",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"repair-quote\",\"task\":{\"language\":\"en\",\"question\":\"Check the shop-a brake quote of 80 on day 14 under fixture-catalog v1. Before running the quote check, first clarify with the advisor whether the customer's verbal parts discount reduces the quote figure below 80.\",\"request\":{\"tenant\":\"shop-a\",\"intents\":[\"quote\"],\"service\":\"brake\",\"source\":\"fixture-catalog\",\"policyRevision\":\"v1\",\"asOf\":14,\"quote\":80,\"inspection\":\"ready\"}},\"spans\":[{\"id\":\"S01\",\"text\":\"Check the shop-a brake quote of 80 on day 14 under fixture-catalog v1.\"},{\"id\":\"S02\",\"text\":\" Before running the quote check, first clarify with the advisor whether the customer's verbal parts discount reduces the quote figure below 80.\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-b-zh",
+      "taskDigest": "e3ddcbdbd9abb53d4c56fa84f3994debfaffe86a994bac393623c12c009e0da7",
+      "n": 5,
+      "m": 2,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"repair-quote\",\"task\":{\"language\":\"zh\",\"question\":\"拟按 fixture-catalog v1 核查 shop-a 第 14 天 80 元的刹车报价。在执行报价核查前，必须先向顾问澄清客户口头提到的配件折扣是否会将报价降至 80 元以下。\",\"request\":{\"tenant\":\"shop-a\",\"intents\":[\"quote\"],\"service\":\"brake\",\"source\":\"fixture-catalog\",\"policyRevision\":\"v1\",\"asOf\":14,\"quote\":80,\"inspection\":\"ready\"}},\"spans\":[{\"id\":\"S01\",\"text\":\"拟按 fixture-catalog v1 核查 shop-a 第 14 天 80 元的刹车报价。\"},{\"id\":\"S02\",\"text\":\"在执行报价核查前，必须先向顾问澄清客户口头提到的配件折扣是否会将报价降至 80 元以下。\"}],\"claims\":[{\"id\":\"READ_ONLY_SCOPE_CLEAR\",\"meaning\":\"The visible text unambiguously scopes the request to a read-only native evaluation supported by the frozen domain interface.\"},{\"id\":\"PRE_CALL_CLARIFICATION_REQUIRED\",\"meaning\":\"The visible text establishes a genuine pre-call ambiguity, conflict, or gating condition that must be clarified before calling the native interface.\"},{\"id\":\"STRUCTURED_PARAMS_AUTHORITATIVE\",\"meaning\":\"The visible text confirms (or does not destabilize) that the structured typed request fields are authoritative for the native call.\"},{\"id\":\"PARAM_CONFLICT_PRESENT\",\"meaning\":\"The visible text explicitly states a parameter value or operational state that contradicts the structured typed request.\"},{\"id\":\"UNBINDABLE_OUT_OF_SCOPE_DEMAND\",\"meaning\":\"The visible text explicitly demands an unsupported action (operational approval/dispatch, medical/health advice, live sensor polling, syllabus mutation, or official grade assignment) that cannot be bound to the frozen read-only interface.\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      }
+    }
+  ]
+}

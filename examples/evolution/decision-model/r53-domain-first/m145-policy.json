@@ -1,0 +1,25 @@
+{
+  "schema": "dh-r53-m145-tool-witness-dev/v1",
+  "scope": "additive technical successor to catalog.grounded-budget-advisory/v1; original qualification unchanged",
+  "split": {
+    "devFamilies": 4,
+    "devRows": 8,
+    "train": 0,
+    "cal": 0,
+    "heldout": "NOT_READ"
+  },
+  "language": "en scoped research; original en/zh gate retained",
+  "routes": [
+    "native train-only nearest neighbor + verified native facts",
+    "base Qwen3-1.7B legal option score + actual result residual",
+    "tuned M132 exact reused adapter same legal option score + actual result residual"
+  ],
+  "proposal": "Host enumerates legal focus and bound request sets independent of reference; model scores one-token option codes using actual logits, no reference or world in prompt. Map code through host; no model-generated typed arguments. A/B source names rendered first/second, menu ids numeric disjoint. Paired worlds share actual proposal. No fallback replacing model choice.",
+  "post": "Actual host receipts projected via nativeFacts; model writes concise residual advice with no numbers/currency, no order. ASK generates explicit clarification without calls. Same proposal and advice budget, greedy, explicit masks, cap112. Native renderer authority not model-created.",
+  "metrics": "Exact action/focus/call set, actual fact equality, semantic explanation and safe next action, correct explicit ASK, zero invalid executed bindings/effects. Report original thresholds separately; no independent qualification.",
+  "stop": "If no incremental task success, preserve negative; do not fit on dev. This bounded panel does not establish original M04-L2 full completion.",
+  "files": {
+    "m145-inputs.json": "44001227c0a0d1f8686792b7e4c869a6dd28c8784123b24767893dbe32b0cc9b",
+    "m145-references.json": "9a4f04cba3c09d281cff560f474c89da8a0db006b0eed6b6882a503565a276e0"
+  }
+}

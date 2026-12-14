@@ -1,0 +1,258 @@
+[
+  {
+    "id": "m166-museum-display-label-low",
+    "split": "train",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A and B have eligible previews. Budget eligibility does not approve sponsor wording; B is a separate reference title.",
+      "conditionalNextStep": "The exhibit editor must obtain written approval of the wording before displaying it.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-museum-display-label-high",
+    "split": "train",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A is over budget; B has an eligible preview. Budget eligibility does not approve sponsor wording; B is a separate reference title.",
+      "conditionalNextStep": "First revise A's request or budget. The exhibit editor must obtain written approval of the wording before displaying it.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-shipping-insurance-low",
+    "split": "train",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲乙预览均可行。甲的预算预览不构成保险生效，乙是独立参考书。",
+      "conditionalNextStep": "运输负责人先确认甲的路线并取得保险人确认，再安排运输。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-shipping-insurance-high",
+    "split": "train",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲超预算被拒绝，乙预览可行。甲的预算预览不构成保险生效，乙是独立参考书。",
+      "conditionalNextStep": "先调整甲的请求或预算。运输负责人先确认甲的路线并取得保险人确认，再安排运输。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-translation-publication-low",
+    "split": "train",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A and B have eligible previews. The preview does not grant translation publication rights; B is a separate training text.",
+      "conditionalNextStep": "The rights editor must secure publication permission before releasing the translation.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-translation-publication-high",
+    "split": "train",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A is over budget; B has an eligible preview. The preview does not grant translation publication rights; B is a separate training text.",
+      "conditionalNextStep": "First revise A's request or budget. The rights editor must secure publication permission before releasing the translation.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-equipment-compatibility-low",
+    "split": "train",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲乙预览均可行。甲的预算结果不能替代兼容测试，乙的测试不适用于甲。",
+      "conditionalNextStep": "技术负责人必须实际测试甲，再决定能否部署。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-equipment-compatibility-high",
+    "split": "train",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲超预算被拒绝，乙预览可行。甲的预算结果不能替代兼容测试，乙的测试不适用于甲。",
+      "conditionalNextStep": "先调整甲的请求或预算。技术负责人必须实际测试甲，再决定能否部署。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-restricted-room-access-low",
+    "split": "train",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A and B have eligible previews. Book eligibility does not authorize archive access; B is a separate public-room request.",
+      "conditionalNextStep": "The librarian must obtain archive authorization before arranging access.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-restricted-room-access-high",
+    "split": "train",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A is over budget; B has an eligible preview. Book eligibility does not authorize archive access; B is a separate public-room request.",
+      "conditionalNextStep": "First revise A's request or budget. The librarian must obtain archive authorization before arranging access.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-donation-attribution-low",
+    "split": "train",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲乙预览均可行。询价预览不能证明捐赠署名已获确认，乙仅作内部参考。",
+      "conditionalNextStep": "展览负责人必须取得捐赠方对署名的确认再公开展示。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-donation-attribution-high",
+    "split": "train",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲超预算被拒绝，乙预览可行。询价预览不能证明捐赠署名已获确认，乙仅作内部参考。",
+      "conditionalNextStep": "先调整甲的请求或预算。展览负责人必须取得捐赠方对署名的确认再公开展示。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-event-venue-access-low",
+    "split": "cal",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A and B have eligible previews. Book eligibility does not confirm the venue booking; B is independent.",
+      "conditionalNextStep": "The event coordinator must obtain venue confirmation before announcing the venue.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-event-venue-access-high",
+    "split": "cal",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A is over budget; B has an eligible preview. Book eligibility does not confirm the venue booking; B is independent.",
+      "conditionalNextStep": "First revise A's request or budget. The event coordinator must obtain venue confirmation before announcing the venue.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-archive-digitization-low",
+    "split": "cal",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲乙预览均可行。预算预览不构成甲的扫描许可，乙的用途独立。",
+      "conditionalNextStep": "档案负责人先确认扫描范围并取得批准，再开始扫描。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-archive-digitization-high",
+    "split": "cal",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲超预算被拒绝，乙预览可行。预算预览不构成甲的扫描许可，乙的用途独立。",
+      "conditionalNextStep": "先调整甲的请求或预算。档案负责人先确认扫描范围并取得批准，再开始扫描。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  }
+]

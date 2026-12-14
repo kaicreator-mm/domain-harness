@@ -1,0 +1,94 @@
+{
+  "status": "EXACT_NORMALIZED_TEXT_AUDIT",
+  "scope": "two exact selected model assets fit/cal/dev only; no independent test access or scoring",
+  "prior": [
+    {
+      "path": "r56-education-typed-route01/fit.json",
+      "sha256": "0c5f3b8425b150704153fc0b5300fbecd9ee0c4d85822a4313887a44a76358bb",
+      "rows": 70,
+      "families": 35
+    },
+    {
+      "path": "r56-education-typed-route01/cal.json",
+      "sha256": "dcc16d65567d92428271aa00a696bd9443b45410f181d6f37ca0a0de0d7349ef",
+      "rows": 28,
+      "families": 14
+    },
+    {
+      "path": "r56-education-typed-route01/dev.json",
+      "sha256": "1275b8647d57c3f314ddcb46a7d30026a643dc6928037098791537ea297f7931",
+      "rows": 56,
+      "families": 28
+    },
+    {
+      "path": "r56-education-evidence-paired01/fit.json",
+      "sha256": "52b9ccf1bff951afe1797c9ddfbd418428359840407bec0b4a0b6e4b4a58baad",
+      "rows": 368,
+      "families": 26
+    },
+    {
+      "path": "r56-education-evidence-paired01/cal.json",
+      "sha256": "ce88e5f260e5551a932f6a356c9ca8e44bc9ddd2e8e71c2b6dbc82074d41c6ca",
+      "rows": 48,
+      "families": 3
+    },
+    {
+      "path": "r56-education-evidence-paired01/dev.json",
+      "sha256": "cc60d87ba489ddb57cfec9616daae32df0bc94ae795405547d88ef01d8d96807",
+      "rows": 192,
+      "families": 12
+    }
+  ],
+  "visibleRequests": 64,
+  "uniqueReports": 49,
+  "sourceRecords": 96,
+  "overlap": [
+    {
+      "asset": "r56-education-typed-route01",
+      "split": "fit",
+      "requestExact": 0,
+      "reportExact": 0
+    },
+    {
+      "asset": "r56-education-typed-route01",
+      "split": "cal",
+      "requestExact": 0,
+      "reportExact": 0
+    },
+    {
+      "asset": "r56-education-typed-route01",
+      "split": "dev",
+      "requestExact": 0,
+      "reportExact": 0
+    },
+    {
+      "asset": "r56-education-evidence-paired01",
+      "split": "fit",
+      "requestExact": 0,
+      "reportExact": 0
+    },
+    {
+      "asset": "r56-education-evidence-paired01",
+      "split": "cal",
+      "requestExact": 0,
+      "reportExact": 0
+    },
+    {
+      "asset": "r56-education-evidence-paired01",
+      "split": "dev",
+      "requestExact": 0,
+      "reportExact": 0
+    }
+  ],
+  "maxChar4GramJaccard": {
+    "r56-education-typed-route01/fit": 0.6,
+    "r56-education-typed-route01/cal": 0.362069,
+    "r56-education-typed-route01/dev": 0.229885,
+    "r56-education-evidence-paired01/fit": 0.372881,
+    "r56-education-evidence-paired01/cal": 0.132867,
+    "r56-education-evidence-paired01/dev": 0.1625
+  },
+  "semanticIndependenceProven": false,
+  "sourcePreparationOnly": true,
+  "dispatch": false
+}

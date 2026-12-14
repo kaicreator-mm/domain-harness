@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/dh-ext-rule",
-  "version": "0.11.9",
+  "version": "0.11.10",
   "description": "Finite decision tables and exact overlap checks",
   "type": "module",
   "engines": {

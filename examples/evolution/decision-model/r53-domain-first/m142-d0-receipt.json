@@ -1,0 +1,40 @@
+{
+  "schema": "dh-r53-m142-brief-d0-execution/v1",
+  "status": "ACTUAL_D0_COMPLETE",
+  "node": "v22.12.0",
+  "policySha256": "79c428715390571d4a553cdb3ef9d4662e9babe31d607c0a4e79728ccf052be5",
+  "preScoreSha256": "8137937054c4951b16ee778e17bf0c3ddb78d23fd77cc4acb40fb2b6b3566e31",
+  "rowsSha256": "de2c8fa666a5ae4387ce1b1207e8d393a05785e1afa91ff2b14e92d2474292bd",
+  "cases": 20,
+  "passes": 20,
+  "nativeCalls": 40,
+  "modelCalls": 0,
+  "effects": 0,
+  "nextCounts": {
+    "PREVIEW_RECOMMENDED": 10,
+    "ASK_PREFERENCE": 3,
+    "REVISE_CONSTRAINTS": 7
+  },
+  "statusCounts": {
+    "ELIGIBLE": 24,
+    "RESERVE_TOO_LOW": 6,
+    "QUOTE_REJECTED": 10
+  },
+  "medianMs": 170.28484900000012,
+  "heldout": "NOT_READ",
+  "source": {
+    "head": "25857860f9b20bbc427463e76fb543a4e2f69d63",
+    "blobs": {
+      "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+      "examples/evolution/decision-model/r52-dm2-compact/research_routes.mjs": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+      "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "examples/evolution/decision-model/r53-domain-first/m141-structured-residual-preparation.json": "138e3053f48e95f65663308b80fdebace7f2b17e"
+    }
+  },
+  "limits": [
+    "Synthetic explicit structured criteria, bounded Catalog fixture; no claim of general residual or live user coverage.",
+    "Actual native SDK/SQLite receipts; original model proposal/tool witness unaffected.",
+    "No claim of independent or product qualification."
+  ]
+}

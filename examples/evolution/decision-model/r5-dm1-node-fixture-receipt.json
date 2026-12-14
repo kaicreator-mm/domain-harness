@@ -1,0 +1,170 @@
+{
+  "schema": "dh-r5-br03i-target-cpu-fixture/v1",
+  "status": "PASS",
+  "jobId": "job_01M940GKVS00ECJNXNJWAY36PA",
+  "exitCode": 0,
+  "execution": "Node 24.21.0 Linux x64 temporary build via stdin on aliyun-sg; no deployment or persistent install. Actual exact model and simulator function source; repository runner reproduces same checks, not itself invoked via CLI.",
+  "node": "v24.21.0",
+  "platform": "linux",
+  "arch": "x64",
+  "technicalChecks": 70,
+  "technicalPassed": 70,
+  "trajectoryChecks": {
+    "device-risk/cost-linear/guard": true,
+    "device-risk/cost-boost/guard": true,
+    "device-risk/cost-mlp/guard": true,
+    "device-risk/logistic-risk/guard": true,
+    "inventory-quantity/cost-linear/guard": true,
+    "inventory-quantity/cost-boost/guard": true,
+    "inventory-quantity/cost-mlp/guard": true,
+    "inventory-quantity/demand-linear-native-optimizer/guard": true,
+    "inventory-quantity/demand-boost-native-optimizer/guard": true,
+    "relation-candidate/cost-linear/guard": true,
+    "relation-candidate/cost-boost/guard": true,
+    "relation-candidate/cost-mlp/guard": true,
+    "relation-candidate/cost-mlp-pooled/guard": true,
+    "evidence-choice/cost-linear/guard": true,
+    "evidence-choice/cost-boost/guard": true,
+    "evidence-choice/cost-mlp/guard": true
+  },
+  "trajectoryRuns": 512,
+  "summary": [
+    {
+      "kind": "device-risk",
+      "route": "cost-linear",
+      "runs": 32,
+      "ask": 0,
+      "reads": 0,
+      "elapsedMs": 3.099461999999903
+    },
+    {
+      "kind": "device-risk",
+      "route": "cost-boost",
+      "runs": 32,
+      "ask": 0,
+      "reads": 0,
+      "elapsedMs": 1.4050979999999527
+    },
+    {
+      "kind": "device-risk",
+      "route": "cost-mlp",
+      "runs": 32,
+      "ask": 0,
+      "reads": 0,
+      "elapsedMs": 4.383960999999999
+    },
+    {
+      "kind": "device-risk",
+      "route": "logistic-risk",
+      "runs": 32,
+      "ask": 0,
+      "reads": 0,
+      "elapsedMs": 0.21234099999992395
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "cost-linear",
+      "runs": 32,
+      "ask": 32,
+      "reads": 0,
+      "elapsedMs": 2.9910609999997178
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "cost-boost",
+      "runs": 32,
+      "ask": 29,
+      "reads": 0,
+      "elapsedMs": 2.1456819999998515
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "cost-mlp",
+      "runs": 32,
+      "ask": 27,
+      "reads": 0,
+      "elapsedMs": 8.393598999999995
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "demand-linear-native-optimizer",
+      "runs": 32,
+      "ask": 22,
+      "reads": 0,
+      "elapsedMs": 3.088728000000174
+    },
+    {
+      "kind": "inventory-quantity",
+      "route": "demand-boost-native-optimizer",
+      "runs": 32,
+      "ask": 22,
+      "reads": 0,
+      "elapsedMs": 2.351824000000306
+    },
+    {
+      "kind": "relation-candidate",
+      "route": "cost-linear",
+      "runs": 32,
+      "ask": 25,
+      "reads": 0,
+      "elapsedMs": 4.608678999999938
+    },
+    {
+      "kind": "relation-candidate",
+      "route": "cost-boost",
+      "runs": 32,
+      "ask": 32,
+      "reads": 0,
+      "elapsedMs": 2.6575330000000577
+    },
+    {
+      "kind": "relation-candidate",
+      "route": "cost-mlp",
+      "runs": 32,
+      "ask": 22,
+      "reads": 0,
+      "elapsedMs": 4.761492999999973
+    },
+    {
+      "kind": "relation-candidate",
+      "route": "cost-mlp-pooled",
+      "runs": 32,
+      "ask": 25,
+      "reads": 0,
+      "elapsedMs": 4.852100000000064
+    },
+    {
+      "kind": "evidence-choice",
+      "route": "cost-linear",
+      "runs": 32,
+      "ask": 4,
+      "reads": 16,
+      "elapsedMs": 7.872814999999719
+    },
+    {
+      "kind": "evidence-choice",
+      "route": "cost-boost",
+      "runs": 32,
+      "ask": 0,
+      "reads": 6,
+      "elapsedMs": 1.5457569999998668
+    },
+    {
+      "kind": "evidence-choice",
+      "route": "cost-mlp",
+      "runs": 32,
+      "ask": 0,
+      "reads": 0,
+      "elapsedMs": 6.688778000000184
+    }
+  ],
+  "rssBefore": 55181312,
+  "rssAfter": 73732096,
+  "heapAfter": 9878248,
+  "maxRSSKiB": 72004,
+  "elapsedMs": 2740.873933,
+  "modelBlob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+  "simulatorBlob": "a7065dc1f17921f6acc9418f8d291f9ee95be8cc",
+  "scope": "non-domain fixture only, no sealed train/cal/dev/heldout",
+  "limitations": "One process with two fixture fits per route and 512 native simulator trajectories. RSS and elapsed are whole fixture process, not per-model production resource benchmark. Node22 exact runtime check remains for target deployment M05/Q. All-ASK fixture outputs possible; no semantic quality, calibration or adoption claims. Optional GNN/CatBoost not necessary for first local options. No formal train, sealed test, V100 or provider use."
+}

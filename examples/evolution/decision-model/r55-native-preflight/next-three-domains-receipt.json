@@ -1,0 +1,304 @@
+{
+  "schema": "dh-r55-next-three-domains-native-preflight/v1",
+  "status": "TECHNICAL_ONLY_NOT_D01_ADMISSION",
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "domains": {
+    "inventory": {
+      "actualWorkflowExecutions": 6,
+      "rows": [
+        {
+          "id": "available",
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "stock": 5,
+              "version": 0
+            }
+          }
+        },
+        {
+          "id": "zero-stock",
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "stock": 0,
+              "version": 0
+            }
+          }
+        },
+        {
+          "id": "unknown-stock",
+          "isbn": "9781861972712",
+          "revision": "isbn13-2026-11-24",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "STOCK_UNKNOWN",
+              "message": "Current inventory unavailable"
+            }
+          }
+        },
+        {
+          "id": "invalid-isbn",
+          "isbn": "9780306406158",
+          "revision": "isbn13-2026-11-24",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ISBN_CHECK_DIGIT",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "id": "stale-revision",
+          "isbn": "9780306406157",
+          "revision": "old",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "ISBN_RULE_UNRESOLVED",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "id": "foreign-catalog",
+          "isbn": "9780140328721",
+          "revision": "isbn13-2026-11-24",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "BOOK_CATALOG_UNRESOLVED",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "sourceUnchanged": true,
+      "authority": "NONE",
+      "boundary": "trusted owner local inspection only; no model-facing credentials, reserve, grant or finalize; stock evidence not permission"
+    },
+    "commercialOrder": {
+      "actualWorkflowExecutions": 6,
+      "rows": [
+        {
+          "id": "normal-exact",
+          "policy": "normal",
+          "amounts": [
+            4,
+            6
+          ],
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "policyId": "order-policy-allow",
+              "total": 10
+            }
+          },
+          "authority": "NONE",
+          "hypothetical": false
+        },
+        {
+          "id": "strict-same-amount",
+          "policy": "strict",
+          "amounts": [
+            4,
+            6
+          ],
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ORDER_POLICY_THRESHOLD",
+              "message": "Order below policy minimum"
+            }
+          },
+          "authority": "NONE",
+          "hypothetical": true
+        },
+        {
+          "id": "strict-exact",
+          "policy": "strict",
+          "amounts": [
+            5,
+            6
+          ],
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "policyId": "order-policy-strict",
+              "total": 11
+            }
+          },
+          "authority": "NONE",
+          "hypothetical": true
+        },
+        {
+          "id": "normal-below",
+          "policy": "normal",
+          "amounts": [
+            4,
+            5
+          ],
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ORDER_POLICY_THRESHOLD",
+              "message": "Order below policy minimum"
+            }
+          },
+          "authority": "NONE",
+          "hypothetical": false
+        },
+        {
+          "id": "normal-above",
+          "policy": "normal",
+          "amounts": [
+            7,
+            6
+          ],
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "policyId": "order-policy-allow",
+              "total": 13
+            }
+          },
+          "authority": "NONE",
+          "hypothetical": false
+        },
+        {
+          "id": "missing-policy",
+          "policy": null,
+          "amounts": [
+            10
+          ],
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "ORDER_POLICY_UNKNOWN",
+              "message": "Policy is incomplete"
+            }
+          },
+          "authority": "NONE",
+          "hypothetical": false
+        }
+      ],
+      "authority": "NONE",
+      "boundary": "nonnegative integer probe inputs only; native evaluate not finalize; policy comparison hypothetical, no order changes"
+    },
+    "workshop": {
+      "actualWorkflowExecutions": 7,
+      "actualSolverCalls": 3,
+      "rows": [
+        {
+          "id": "baseline",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "starts": {
+                "a-inspection": 1,
+                "a-repair": 3,
+                "a-qc": 6,
+                "b-inspection": 0,
+                "b-repair": 1,
+                "b-qc": 3
+              },
+              "makespan": 7,
+              "solver": "1.17.0",
+              "revision": "shop-v1",
+              "impact": [
+                "a-repair",
+                "a-qc"
+              ]
+            }
+          }
+        },
+        {
+          "id": "downtime",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "starts": {
+                "a-inspection": 2,
+                "a-repair": 6,
+                "a-qc": 9,
+                "b-inspection": 0,
+                "b-repair": 1,
+                "b-qc": 7
+              },
+              "makespan": 10,
+              "solver": "1.17.0",
+              "revision": "shop-v2",
+              "impact": [
+                "a-repair",
+                "a-qc"
+              ]
+            }
+          }
+        },
+        {
+          "id": "infeasible",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "NO_FEASIBLE_PLAN",
+              "message": "NO_FEASIBLE_PLAN"
+            }
+          }
+        },
+        {
+          "id": "missing",
+          "result": {
+            "status": "ASK",
+            "reason": {
+              "code": "MISSING_TASK_FACT",
+              "message": "MISSING_TASK_FACT"
+            }
+          }
+        },
+        {
+          "id": "cycle",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "PRECEDENCE_CYCLE",
+              "message": "PRECEDENCE_CYCLE"
+            }
+          }
+        },
+        {
+          "id": "missing-predecessor",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "MISSING_PREDECESSOR",
+              "message": "MISSING_PREDECESSOR"
+            }
+          }
+        },
+        {
+          "id": "budget",
+          "result": {
+            "status": "FAILED",
+            "reason": {
+              "code": "WORKSHOP_TOTAL_BUDGET",
+              "message": "WORKSHOP_TOTAL_BUDGET"
+            }
+          }
+        }
+      ],
+      "authority": "NONE",
+      "boundary": "synthetic scheduling recommendation, actual SciPy MILP, native schedule validation, no production dispatch"
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema": "dh-r53-m180-terminal/v1",
+  "status": "ACTUAL_REUSABLE_RECIPE_REPRODUCTION_AND_NATIVE_FIRST_BOUNDARY_PASS_NEW_SCOPE_NOT_ADMITTED",
+  "partialHead": "e321a82582772dd23d962a8fe487eca40810d352",
+  "sourceHead": "8341afc3578d27946ea96a60f3aa1c0638302c89",
+  "recoveredEnvironment": {
+    "probe": "job_01M98YFN2100AK4MGRGJTXFNFE",
+    "status": "SSH_RESTORED",
+    "node": "v22.12.0",
+    "sdkHashes": "99/99",
+    "priorFailures": "Retain m180-partial.json; normal existing route recovered, no blocked fallback retry or bypass."
+  },
+  "actual": {
+    "nativeAndLogitReplayJob": "job_01M98YGWFB00S4YGQVCD191TJK",
+    "exit": 0,
+    "coreTests": 8,
+    "coreTestsPassed": 8,
+    "nativeCases": 33,
+    "nativeCasesPassed": 33,
+    "nativeStatusCounts": {
+      "repair-quote": {
+        "COMPLETE": 2,
+        "REJECT": 2,
+        "WAIT": 1,
+        "UNKNOWN": 4,
+        "ASK": 1,
+        "FAILED": 1
+      },
+      "air-quality": {
+        "COMPLETE": 8,
+        "UNKNOWN": 3,
+        "WAIT": 1,
+        "ASK": 1,
+        "REJECT": 1
+      },
+      "water-hardness": {
+        "COMPLETE": 3,
+        "UNKNOWN": 3,
+        "ASK": 1,
+        "FAILED": 1
+      }
+    },
+    "logitReplay": {
+      "panels": 5,
+      "branches": 216,
+      "positions": 1296,
+      "maxScoreError": 0
+    },
+    "engineReproductionJob": "job_01M98YPEXW00THZBE7MEV1BFN9",
+    "engineExit": 0,
+    "reproduction": {
+      "schema": "dh-m180-reusable-engine-reproduction/v1",
+      "status": "PASS",
+      "historicalOnly": true,
+      "prepared": {
+        "train": {
+          "rows": 12,
+          "uniquePromptAndFullFiles": 84,
+          "exact": true
+        },
+        "cal": {
+          "rows": 6,
+          "uniquePromptAndFullFiles": 42,
+          "exact": true
+        }
+      },
+      "baseMetricExact": true,
+      "routes": {
+        "head-ce": {
+          "metricExact": true,
+          "parityPass": true,
+          "maxLogitError": 0.0000019073486328125,
+          "maxBranchScoreError": 1.1920928955078125e-7,
+          "branches": 36,
+          "adapterSHA256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+          "rawHashesVerified": 289
+        },
+        "head": {
+          "metricExact": true,
+          "parityPass": true,
+          "maxLogitError": 9.5367431640625e-7,
+          "maxBranchScoreError": 0,
+          "branches": 36,
+          "adapterSHA256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+          "rawHashesVerified": 289
+        },
+        "internal": {
+          "metricExact": true,
+          "parityPass": true,
+          "maxLogitError": 0.0314946174621582,
+          "maxBranchScoreError": 0.0002148747444152832,
+          "branches": 36,
+          "adapterSHA256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+          "rawHashesVerified": 289
+        }
+      },
+      "newModelCalls": 0,
+      "newTrainingUpdates": 0,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_QUALIFIED"
+    },
+    "originalBaseRawHashesVerified": 866,
+    "finalCalRawHashesVerified": 867,
+    "contractTests": 11,
+    "contractTestsPassed": 11,
+    "contractTestJob": "job_01M98YSVZE000V2NBG7P16Q8K7",
+    "contractExit": 0,
+    "preparedExactFiles": 126,
+    "newGPUModelLoads": 0,
+    "newModelGenerationCalls": 0,
+    "newTrainingUpdates": 0,
+    "effects": 0
+  },
+  "publication": {
+    "jobs": [
+      "job_01M98YJFKA00H7E2D8C1JE6WAT",
+      "job_01M98YSVZE000V2NBG7P16Q8K7"
+    ],
+    "exit": [
+      0,
+      0
+    ],
+    "artifacts": {
+      "m180-unit-tests.log": {
+        "blob": "ffefe048729ef2441e7e11e1c74c2303af437294",
+        "sha256": "caf5688c31d22be0d80a43932c59bb01f74e163e7cd00bee80998b325c7f72d4",
+        "bytes": 596
+      },
+      "m180-raw-logit-replay.json": {
+        "blob": "7b74d21c830aa3993c03abd0c3ea7e8cf7561902",
+        "sha256": "72098d70f06e970c219327e6e091c0336de5ca20cc8e451c514a409fee6ac28e",
+        "bytes": 767
+      },
+      "m180-native-workflow-audit.json": {
+        "blob": "59751c5f863bf4e1bb14d4d766a8100ef871d691",
+        "sha256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+        "bytes": 40548
+      },
+      "m180-engine-reproduction.json": {
+        "blob": "409e9e71f27529ff11d60d16c5d92790c4edc94c",
+        "sha256": "d5f4acb951318d7483ba39602c5009e1cc03d62f8233eeebec4ed67b2eefca12",
+        "bytes": 1401
+      },
+      "m180-replay-config.json": {
+        "blob": "274171471badbab469a135dde74a59c12b5c24d3",
+        "sha256": "1d2dd8678894898348893f14a790aed16aa78eeb769841deec9d2314f6b1f7e7",
+        "bytes": 1058
+      },
+      "m180-contract-tests.log": {
+        "blob": "74bed5367f4fe957eab8e58d6d489c1e82073cc5",
+        "sha256": "d426b42944bed85be830caf5d338669a4bbbf74d906e4a713f8734fadc47e3e6",
+        "bytes": 852
+      }
+    }
+  },
+  "scopeDisposition": "examples/evolution/decision-model/r53-modern-dm2/m180-scope-disposition.json",
+  "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "limitations": [
+    "Native audits are actual SDK read-only executions over synthetic fixtures, not real customer outcomes or proof that every possible workflow is deterministic.",
+    "Replay-only engine uses the actual pinned model tensor weights, previously captured activations/logits and stored factors; it does not launch a new GPU inference or execute fresh optimization or generic training end-to-end. Full new-scope fit not demonstrated.",
+    "Input/hash/split/budget checks are mechanical: nonempty scope fields and receipt digests are not authentication or independent reference; exact prompt disjointness is not semantic near-duplicate isolation. New scopes must bind actual evidence and approved training/evaluation contracts.",
+    "Recipe is still pinned to MiniCPM5 final-block/Q4/SM70 geometry and constrained enum-valued JSON. No cross-architecture or cross-Workflow adaptation quality claim. No new residual scope admitted and independent references not sealed."
+  ],
+  "next": "M181 prioritize evidence-backed residuals only: build actual stronger native renderer for repair-handoff and water-network evidence report, obtain genuine source-linked distinct note families and independent reference when justified; run matched base/full CE/branch/internal only after scoped residual admission and appropriate reference gate. If no measurable need, record no-model boundary and advance existing remaining original DM2/DM3 requirements. Avoid new M179 template tuning or unnecessary model calls. Preserve original heldout and #1859 pause."
+}

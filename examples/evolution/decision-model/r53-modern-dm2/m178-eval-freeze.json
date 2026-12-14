@@ -1,0 +1,17 @@
+{
+  "schema": "dh-m178-eval-freeze/v1",
+  "sha256": {
+    "dev": "5c09b39df74714eb6cb2c36d399c5a64cdcc6109164f91e3ff69dde64247c831"
+  },
+  "adapterHashes": {
+    "head": "def72791d4805a09b831d73130b45aad934ce238534ae5c669d1533fac0cfd35",
+    "internal": "5c78f28d03c4dd6abcbd7de8d1e4ceb070f4d69e53e9474eb146805e89bf2aad"
+  },
+  "routes": [
+    "base",
+    "head",
+    "internal"
+  ],
+  "candidate": "48 native first-position candidate prompts per route, two encodings/wordings, same prompts across routes; no dev labels at inference.",
+  "structured": "12 actual schema-constrained JSON business generations and 4 new retention controls per route, same inputs, no candidate menu; report separately. No post-dev fit."
+}

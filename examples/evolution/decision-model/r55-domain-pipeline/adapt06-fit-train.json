@@ -1,0 +1,2672 @@
+{
+  "rows": [
+    {
+      "id": "adapt06-newfit-0-0-S-en",
+      "group": "adapt06-newfit-0-0",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The signed review sheet makes A a prerequisite.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":39100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The signed review sheet makes A a prerequisite.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-0-S-zh",
+      "group": "adapt06-newfit-0-0",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。签署的评估表将 A 规定为先决条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":39100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"签署的评估表将 A 规定为先决条件。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-0-O-en",
+      "group": "adapt06-newfit-0-0",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The signed review sheet says dropping A is permissible.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":39100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The signed review sheet says dropping A is permissible.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-0-O-zh",
+      "group": "adapt06-newfit-0-0",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。签署的评估表允许放弃 A。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":39100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"签署的评估表允许放弃 A。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-0-U-en",
+      "group": "adapt06-newfit-0-0",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The signed review sheet has an unresolved entry about whether A is necessary.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":39100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The signed review sheet has an unresolved entry about whether A is necessary.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-0-U-zh",
+      "group": "adapt06-newfit-0-0",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。签署的评估表关于 A 是否必要的条目尚未确定。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":39100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"签署的评估表关于 A 是否必要的条目尚未确定。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-0-I-en",
+      "group": "adapt06-newfit-0-0",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The signed review sheet records the edition of A.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":39100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The signed review sheet records the edition of A.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-0-I-zh",
+      "group": "adapt06-newfit-0-0",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。签署的评估表记录了 A 的版本。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":39100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"签署的评估表记录了 A 的版本。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-1-S-en",
+      "group": "adapt06-newfit-0-1",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The screening rule requires retaining A in every admissible selection.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":39200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The screening rule requires retaining A in every admissible selection.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-1-S-zh",
+      "group": "adapt06-newfit-0-1",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。筛选规则要求所有合规选项保留 A。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":39200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"筛选规则要求所有合规选项保留 A。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-1-O-en",
+      "group": "adapt06-newfit-0-1",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The screening rule accepts selections that leave out A.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":39200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The screening rule accepts selections that leave out A.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-1-O-zh",
+      "group": "adapt06-newfit-0-1",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。筛选规则接受不包含 A 的选项。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":39200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"筛选规则接受不包含 A 的选项。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-1-U-en",
+      "group": "adapt06-newfit-0-1",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The screening rule is incomplete on whether leaving out A is acceptable.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":39200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The screening rule is incomplete on whether leaving out A is acceptable.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-1-U-zh",
+      "group": "adapt06-newfit-0-1",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。筛选规则尚未明确能否不包含 A。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":39200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"筛选规则尚未明确能否不包含 A。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-1-I-en",
+      "group": "adapt06-newfit-0-1",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The screening rule refers to the identifier A.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":39200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The screening rule refers to the identifier A.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-1-I-zh",
+      "group": "adapt06-newfit-0-1",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。筛选规则提到标识符 A。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":39200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"筛选规则提到标识符 A。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-2-S-en",
+      "group": "adapt06-newfit-0-2",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The final comparison is valid only if A is included.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":39300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The final comparison is valid only if A is included.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-2-S-zh",
+      "group": "adapt06-newfit-0-2",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。最终比较只有包含 A 才有效。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":39300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"最终比较只有包含 A 才有效。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-2-O-en",
+      "group": "adapt06-newfit-0-2",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The final comparison remains valid if A is excluded.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":39300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The final comparison remains valid if A is excluded.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-2-O-zh",
+      "group": "adapt06-newfit-0-2",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。最终比较即使排除 A 也有效。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":39300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"最终比较即使排除 A 也有效。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-2-U-en",
+      "group": "adapt06-newfit-0-2",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The validity of a comparison excluding A has not been determined.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":39300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The validity of a comparison excluding A has not been determined.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-2-U-zh",
+      "group": "adapt06-newfit-0-2",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。排除 A 的比较是否有效尚未确定。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":39300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"排除 A 的比较是否有效尚未确定。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-2-I-en",
+      "group": "adapt06-newfit-0-2",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The final comparison displays the name of A.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":39300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The final comparison displays the name of A.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-0-2-I-zh",
+      "group": "adapt06-newfit-0-2",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。最终比较显示 A 的名称。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":23,\"budgetCents\":30300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":39300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"最终比较显示 A 的名称。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-0-S-en",
+      "group": "adapt06-newfit-1-0",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The approved checklist makes selection of B compulsory.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":40100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The approved checklist makes selection of B compulsory.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-0-S-zh",
+      "group": "adapt06-newfit-1-0",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。已批准清单规定必须选取 B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":40100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已批准清单规定必须选取 B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-0-O-en",
+      "group": "adapt06-newfit-1-0",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The approved checklist permits leaving B unselected.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":40100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The approved checklist permits leaving B unselected.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-0-O-zh",
+      "group": "adapt06-newfit-1-0",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。已批准清单允许不选 B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":40100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已批准清单允许不选 B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-0-U-en",
+      "group": "adapt06-newfit-1-0",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The approved checklist leaves the selection requirement for B pending.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":40100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The approved checklist leaves the selection requirement for B pending.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-0-U-zh",
+      "group": "adapt06-newfit-1-0",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。已批准清单关于 B 的选取要求仍待确定。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":40100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已批准清单关于 B 的选取要求仍待确定。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-0-I-en",
+      "group": "adapt06-newfit-1-0",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The approved checklist contains the ISBN of B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":40100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The approved checklist contains the ISBN of B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-0-I-zh",
+      "group": "adapt06-newfit-1-0",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。已批准清单包含 B 的书号。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":40100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已批准清单包含 B 的书号。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-1-S-en",
+      "group": "adapt06-newfit-1-1",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. Without B the selection does not satisfy the current review criterion.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":40200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Without B the selection does not satisfy the current review criterion.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-1-S-zh",
+      "group": "adapt06-newfit-1-1",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。缺少 B 的选取不符合当前评估条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":40200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"缺少 B 的选取不符合当前评估条件。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-1-O-en",
+      "group": "adapt06-newfit-1-1",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. A selection without B satisfies the current criterion as far as B is concerned.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":40200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"A selection without B satisfies the current criterion as far as B is concerned.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-1-O-zh",
+      "group": "adapt06-newfit-1-1",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。就 B 而言，不含 B 的选取符合当前条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":40200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"就 B 而言，不含 B 的选取符合当前条件。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-1-U-en",
+      "group": "adapt06-newfit-1-1",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. Whether a selection without B satisfies the criterion is unresolved.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":40200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Whether a selection without B satisfies the criterion is unresolved.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-1-U-zh",
+      "group": "adapt06-newfit-1-1",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。不含 B 的选取是否符合条件尚无定论。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":40200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不含 B 的选取是否符合条件尚无定论。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-1-I-en",
+      "group": "adapt06-newfit-1-1",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The current criterion names the second item B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":40200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current criterion names the second item B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-1-I-zh",
+      "group": "adapt06-newfit-1-1",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。当前条件称第二个项目为 B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":40200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"当前条件称第二个项目为 B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-2-S-en",
+      "group": "adapt06-newfit-1-2",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The panel insists that B be kept in the report.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":40300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The panel insists that B be kept in the report.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-2-S-zh",
+      "group": "adapt06-newfit-1-2",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。评审组坚持报告必须保留 B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":40300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"评审组坚持报告必须保留 B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-2-O-en",
+      "group": "adapt06-newfit-1-2",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The panel explicitly makes keeping B voluntary.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":40300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The panel explicitly makes keeping B voluntary.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-2-O-zh",
+      "group": "adapt06-newfit-1-2",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。评审组明确保留 B 属自愿。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":40300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"评审组明确保留 B 属自愿。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-2-U-en",
+      "group": "adapt06-newfit-1-2",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The panel is divided on whether keeping B should be required.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":40300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The panel is divided on whether keeping B should be required.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-2-U-zh",
+      "group": "adapt06-newfit-1-2",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。评审组对是否必须保留 B 尚有分歧。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":40300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"评审组对是否必须保留 B 尚有分歧。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-2-I-en",
+      "group": "adapt06-newfit-1-2",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The panel has read the title of B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":40300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The panel has read the title of B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-1-2-I-zh",
+      "group": "adapt06-newfit-1-2",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。评审组已阅读 B 的书名。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":24,\"budgetCents\":31300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":40300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"评审组已阅读 B 的书名。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-0-S-en",
+      "group": "adapt06-newfit-2-0",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The binding finance clause forbids using the balance of either preview for its counterpart.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":41100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The binding finance clause forbids using the balance of either preview for its counterpart.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-0-S-zh",
+      "group": "adapt06-newfit-2-0",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。具有约束力的财务条款禁止将任一预览的余额用于另一项。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":41100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"具有约束力的财务条款禁止将任一预览的余额用于另一项。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-0-O-en",
+      "group": "adapt06-newfit-2-0",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The binding finance clause permits using the balance of either preview for its counterpart.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":41100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The binding finance clause permits using the balance of either preview for its counterpart.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-0-O-zh",
+      "group": "adapt06-newfit-2-0",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。具有约束力的财务条款允许将任一预览的余额用于另一项。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":41100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"具有约束力的财务条款允许将任一预览的余额用于另一项。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-0-U-en",
+      "group": "adapt06-newfit-2-0",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The finance clause on whether one balance may fund the other is not settled.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":41100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The finance clause on whether one balance may fund the other is not settled.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-0-U-zh",
+      "group": "adapt06-newfit-2-0",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。财务条款尚未确定一项余额能否用于另一项。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":41100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"财务条款尚未确定一项余额能否用于另一项。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-0-I-en",
+      "group": "adapt06-newfit-2-0",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The finance sheet records the balance of both previews.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":41100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The finance sheet records the balance of both previews.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-0-I-zh",
+      "group": "adapt06-newfit-2-0",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。财务表记录了两项预览的余额。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":41100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"财务表记录了两项预览的余额。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-1-S-en",
+      "group": "adapt06-newfit-2-1",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The approved funding rule keeps each preview budget nontransferable.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":41200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The approved funding rule keeps each preview budget nontransferable.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-1-S-zh",
+      "group": "adapt06-newfit-2-1",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。已批准资金规则规定每项预览预算不可调拨。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":41200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已批准资金规则规定每项预览预算不可调拨。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-1-O-en",
+      "group": "adapt06-newfit-2-1",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The approved funding rule makes the two preview budgets transferable between them.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":41200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The approved funding rule makes the two preview budgets transferable between them.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-1-O-zh",
+      "group": "adapt06-newfit-2-1",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。已批准资金规则允许两项预览预算互相调拨。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":41200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已批准资金规则允许两项预览预算互相调拨。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-1-U-en",
+      "group": "adapt06-newfit-2-1",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The funding rule has an unresolved transferability provision.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":41200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The funding rule has an unresolved transferability provision.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-1-U-zh",
+      "group": "adapt06-newfit-2-1",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。资金规则的预算调拨条款尚无定论。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":41200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"资金规则的预算调拨条款尚无定论。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-1-I-en",
+      "group": "adapt06-newfit-2-1",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The funding sheet records the amounts assigned to the previews.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":41200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The funding sheet records the amounts assigned to the previews.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-1-I-zh",
+      "group": "adapt06-newfit-2-1",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。资金表记录各预览的分配金额。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":41200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"资金表记录各预览的分配金额。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-2-S-en",
+      "group": "adapt06-newfit-2-2",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The signed instruction prohibits pooling the two earmarked sums.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":41300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The signed instruction prohibits pooling the two earmarked sums.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-2-S-zh",
+      "group": "adapt06-newfit-2-2",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。签署的指令禁止合并两笔专用款。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":41300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"签署的指令禁止合并两笔专用款。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-2-O-en",
+      "group": "adapt06-newfit-2-2",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The signed instruction expressly permits pooling the two earmarked sums.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":41300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The signed instruction expressly permits pooling the two earmarked sums.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-2-O-zh",
+      "group": "adapt06-newfit-2-2",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。签署的指令明确允许合并两笔专用款。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":41300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"签署的指令明确允许合并两笔专用款。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-2-U-en",
+      "group": "adapt06-newfit-2-2",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The signed instruction leaves the pooling rule ambiguous.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":41300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The signed instruction leaves the pooling rule ambiguous.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-2-U-zh",
+      "group": "adapt06-newfit-2-2",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。签署的指令对专用款是否可合并表述不明。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":41300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"签署的指令对专用款是否可合并表述不明。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-2-I-en",
+      "group": "adapt06-newfit-2-2",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The signed instruction refers to the two earmarked sums.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":41300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The signed instruction refers to the two earmarked sums.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-2-2-I-zh",
+      "group": "adapt06-newfit-2-2",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。签署的指令提及两笔专用款。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":25,\"budgetCents\":32300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":41300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"签署的指令提及两笔专用款。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-0-S-en",
+      "group": "adapt06-newfit-3-0",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The report specification requires independent comparison of both remaining allowances.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":42100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The report specification requires independent comparison of both remaining allowances.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-0-S-zh",
+      "group": "adapt06-newfit-3-0",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。报告规范要求独立比较两项剩余额度。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":42100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"报告规范要求独立比较两项剩余额度。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-0-O-en",
+      "group": "adapt06-newfit-3-0",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The report specification says independent comparison of the allowances is optional.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":42100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The report specification says independent comparison of the allowances is optional.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-0-O-zh",
+      "group": "adapt06-newfit-3-0",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。报告规范说明独立比较额度为可选。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":42100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"报告规范说明独立比较额度为可选。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-0-U-en",
+      "group": "adapt06-newfit-3-0",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The report specification has not resolved whether independent comparison is required.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":42100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The report specification has not resolved whether independent comparison is required.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-0-U-zh",
+      "group": "adapt06-newfit-3-0",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。报告规范尚未确定是否要求独立比较额度。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":42100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"报告规范尚未确定是否要求独立比较额度。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-0-I-en",
+      "group": "adapt06-newfit-3-0",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The report specification identifies both remaining allowances.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":42100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The report specification identifies both remaining allowances.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-0-I-zh",
+      "group": "adapt06-newfit-3-0",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。报告规范标识了两项剩余额度。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":31,\"budgetCents\":42100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"报告规范标识了两项剩余额度。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-1-S-en",
+      "group": "adapt06-newfit-3-1",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The current assessment must evaluate the residual amounts individually.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":42200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current assessment must evaluate the residual amounts individually.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-1-S-zh",
+      "group": "adapt06-newfit-3-1",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。当前评估必须逐项评估剩余额度。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":42200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"当前评估必须逐项评估剩余额度。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-1-O-en",
+      "group": "adapt06-newfit-3-1",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The current assessment explicitly does not require individual evaluation of residual amounts.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":42200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current assessment explicitly does not require individual evaluation of residual amounts.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-1-O-zh",
+      "group": "adapt06-newfit-3-1",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。当前评估明确不要求逐项评估剩余额度。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":42200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"当前评估明确不要求逐项评估剩余额度。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-1-U-en",
+      "group": "adapt06-newfit-3-1",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The current assessment leaves individual evaluation of residual amounts undecided.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":42200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current assessment leaves individual evaluation of residual amounts undecided.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-1-U-zh",
+      "group": "adapt06-newfit-3-1",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。当前评估尚未决定是否逐项评估剩余额度。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":42200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"当前评估尚未决定是否逐项评估剩余额度。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-1-I-en",
+      "group": "adapt06-newfit-3-1",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The current assessment records the residual amounts.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":42200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current assessment records the residual amounts.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-1-I-zh",
+      "group": "adapt06-newfit-3-1",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。当前评估记录剩余额度。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":32,\"budgetCents\":42200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"当前评估记录剩余额度。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-2-S-en",
+      "group": "adapt06-newfit-3-2",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The reviewer demands a distinct comparison for each allowance.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":42300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The reviewer demands a distinct comparison for each allowance.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-2-S-zh",
+      "group": "adapt06-newfit-3-2",
+      "label": "S",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。评审者要求每项额度单独比较。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":42300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"评审者要求每项额度单独比较。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-2-O-en",
+      "group": "adapt06-newfit-3-2",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The reviewer expressly waives distinct comparisons for each allowance.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":42300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The reviewer expressly waives distinct comparisons for each allowance.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-2-O-zh",
+      "group": "adapt06-newfit-3-2",
+      "label": "O",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。评审者明确免除逐项单独比较要求。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":42300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"评审者明确免除逐项单独比较要求。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-2-U-en",
+      "group": "adapt06-newfit-3-2",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The reviewer has not decided whether distinct comparisons are needed.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":42300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The reviewer has not decided whether distinct comparisons are needed.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-2-U-zh",
+      "group": "adapt06-newfit-3-2",
+      "label": "U",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。评审者尚未决定是否需要单独比较。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":42300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"评审者尚未决定是否需要单独比较。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-2-I-en",
+      "group": "adapt06-newfit-3-2",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Review the feasibility of the two catalog previews only. The reviewer has copied the allowance figures.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":42300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The reviewer has copied the allowance figures.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "adapt06-newfit-3-2-I-zh",
+      "group": "adapt06-newfit-3-2",
+      "label": "I",
+      "classWeight": 1.0,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅审核两项藏书预览的可行性。评审者已抄录额度数值。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":26,\"budgetCents\":33300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":33,\"budgetCents\":42300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"评审者已抄录额度数值。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "adapt06-newfit-0-0",
+      "claimKey": "MANDATORY:A",
+      "members": [
+        "adapt06-newfit-0-0-S-en",
+        "adapt06-newfit-0-0-S-zh",
+        "adapt06-newfit-0-0-O-en",
+        "adapt06-newfit-0-0-O-zh",
+        "adapt06-newfit-0-0-U-en",
+        "adapt06-newfit-0-0-U-zh",
+        "adapt06-newfit-0-0-I-en",
+        "adapt06-newfit-0-0-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-0-1",
+      "claimKey": "MANDATORY:A",
+      "members": [
+        "adapt06-newfit-0-1-S-en",
+        "adapt06-newfit-0-1-S-zh",
+        "adapt06-newfit-0-1-O-en",
+        "adapt06-newfit-0-1-O-zh",
+        "adapt06-newfit-0-1-U-en",
+        "adapt06-newfit-0-1-U-zh",
+        "adapt06-newfit-0-1-I-en",
+        "adapt06-newfit-0-1-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-0-2",
+      "claimKey": "MANDATORY:A",
+      "members": [
+        "adapt06-newfit-0-2-S-en",
+        "adapt06-newfit-0-2-S-zh",
+        "adapt06-newfit-0-2-O-en",
+        "adapt06-newfit-0-2-O-zh",
+        "adapt06-newfit-0-2-U-en",
+        "adapt06-newfit-0-2-U-zh",
+        "adapt06-newfit-0-2-I-en",
+        "adapt06-newfit-0-2-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-1-0",
+      "claimKey": "MANDATORY:B",
+      "members": [
+        "adapt06-newfit-1-0-S-en",
+        "adapt06-newfit-1-0-S-zh",
+        "adapt06-newfit-1-0-O-en",
+        "adapt06-newfit-1-0-O-zh",
+        "adapt06-newfit-1-0-U-en",
+        "adapt06-newfit-1-0-U-zh",
+        "adapt06-newfit-1-0-I-en",
+        "adapt06-newfit-1-0-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-1-1",
+      "claimKey": "MANDATORY:B",
+      "members": [
+        "adapt06-newfit-1-1-S-en",
+        "adapt06-newfit-1-1-S-zh",
+        "adapt06-newfit-1-1-O-en",
+        "adapt06-newfit-1-1-O-zh",
+        "adapt06-newfit-1-1-U-en",
+        "adapt06-newfit-1-1-U-zh",
+        "adapt06-newfit-1-1-I-en",
+        "adapt06-newfit-1-1-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-1-2",
+      "claimKey": "MANDATORY:B",
+      "members": [
+        "adapt06-newfit-1-2-S-en",
+        "adapt06-newfit-1-2-S-zh",
+        "adapt06-newfit-1-2-O-en",
+        "adapt06-newfit-1-2-O-zh",
+        "adapt06-newfit-1-2-U-en",
+        "adapt06-newfit-1-2-U-zh",
+        "adapt06-newfit-1-2-I-en",
+        "adapt06-newfit-1-2-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-2-0",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "members": [
+        "adapt06-newfit-2-0-S-en",
+        "adapt06-newfit-2-0-S-zh",
+        "adapt06-newfit-2-0-O-en",
+        "adapt06-newfit-2-0-O-zh",
+        "adapt06-newfit-2-0-U-en",
+        "adapt06-newfit-2-0-U-zh",
+        "adapt06-newfit-2-0-I-en",
+        "adapt06-newfit-2-0-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-2-1",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "members": [
+        "adapt06-newfit-2-1-S-en",
+        "adapt06-newfit-2-1-S-zh",
+        "adapt06-newfit-2-1-O-en",
+        "adapt06-newfit-2-1-O-zh",
+        "adapt06-newfit-2-1-U-en",
+        "adapt06-newfit-2-1-U-zh",
+        "adapt06-newfit-2-1-I-en",
+        "adapt06-newfit-2-1-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-2-2",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "members": [
+        "adapt06-newfit-2-2-S-en",
+        "adapt06-newfit-2-2-S-zh",
+        "adapt06-newfit-2-2-O-en",
+        "adapt06-newfit-2-2-O-zh",
+        "adapt06-newfit-2-2-U-en",
+        "adapt06-newfit-2-2-U-zh",
+        "adapt06-newfit-2-2-I-en",
+        "adapt06-newfit-2-2-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-3-0",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "members": [
+        "adapt06-newfit-3-0-S-en",
+        "adapt06-newfit-3-0-S-zh",
+        "adapt06-newfit-3-0-O-en",
+        "adapt06-newfit-3-0-O-zh",
+        "adapt06-newfit-3-0-U-en",
+        "adapt06-newfit-3-0-U-zh",
+        "adapt06-newfit-3-0-I-en",
+        "adapt06-newfit-3-0-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-3-1",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "members": [
+        "adapt06-newfit-3-1-S-en",
+        "adapt06-newfit-3-1-S-zh",
+        "adapt06-newfit-3-1-O-en",
+        "adapt06-newfit-3-1-O-zh",
+        "adapt06-newfit-3-1-U-en",
+        "adapt06-newfit-3-1-U-zh",
+        "adapt06-newfit-3-1-I-en",
+        "adapt06-newfit-3-1-I-zh"
+      ]
+    },
+    {
+      "id": "adapt06-newfit-3-2",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "members": [
+        "adapt06-newfit-3-2-S-en",
+        "adapt06-newfit-3-2-S-zh",
+        "adapt06-newfit-3-2-O-en",
+        "adapt06-newfit-3-2-O-zh",
+        "adapt06-newfit-3-2-U-en",
+        "adapt06-newfit-3-2-U-zh",
+        "adapt06-newfit-3-2-I-en",
+        "adapt06-newfit-3-2-I-zh"
+      ]
+    }
+  ],
+  "scope": "NEW_AUTHOR_CONSTRUCTED_TECHNICAL_FIT_ONLY",
+  "qualification": "NOT_QUALIFIED"
+}

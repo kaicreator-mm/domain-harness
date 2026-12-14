@@ -1,0 +1,50 @@
+[
+  {
+    "id": "m172-special-handling-missing",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m172-special-handling-satisfied",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m172-special-handling-uncertain",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m172-field-display-missing",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m172-field-display-satisfied",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m172-field-display-uncertain",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  }
+]

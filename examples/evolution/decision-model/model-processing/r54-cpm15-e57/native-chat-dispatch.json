@@ -1,0 +1,29 @@
+{
+  "schema": "dh-r54-e58-cpu-native-chat-dispatch/v1",
+  "status": "CONTROLLER_CURRENT_CPU_ONLY_DISPATCH",
+  "sourceHead": "0e0aea44565431ccbd4f1c077e7163b65cfc5d7f",
+  "scope": "Native common_chat_templates_apply on exact GGUF vocab-only, using exact linked llama-common from existing runtime. Distinct CPU-only witness for BOS issue, not HTTP endpoint.",
+  "sourceBlobs": {
+    "native-chat.cpp": "0de2b672448b149f0538478c33dbfe73643a388d",
+    "run-native-chat.py": "b8905ae420925456bfd2950d7631e7aff082e2c7"
+  },
+  "inheritedPins": {
+    "m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33",
+    "m158-attempt2-technical-receipt.json": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11"
+  },
+  "budget": {
+    "isolatedBuilds": 1,
+    "executionAttempts": 1,
+    "buildTimeoutSeconds": 45,
+    "nativeTimeoutSeconds": 45,
+    "rows": 6,
+    "performanceCountChecks": 2,
+    "downloadBytes": 0,
+    "gpuAttempts": 0,
+    "fitUpdates": 0
+  },
+  "pass": "18 raw render comparisons differ only by explicit leading <s>; auto/bare native tokens exactly agree; 24/2495 historical count matches; exact assistant compiler equality, vocab-only log confirms no tensor load. Preserve raw data and fail closed. No HTTP or generation claim.",
+  "limits": "CPU native renderer uses same linked common library but not actual server HTTP transport. Zero-scale capture remains pending; no training or business."
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "dh-r53-tm01-progress/v1",
+  "status": "COMMON_BRIDGE_ACTUAL_PASS_STATIC_BACKEND_PRECHECK_PASS_RESIDUAL_SCOPE_PENDING",
+  "prior": "e2b2db2772f333f11ea67c3701616d6095eee5f7",
+  "sourceHead": "693c992b2e7796a1a17b6ec3f22185d16a4c82c4",
+  "scope": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/tm01-common-witness-scope.json",
+    "blob": "68d4d7154e564fa46a55681c468a8c77858e1c48",
+    "status": "TECHNICAL_REUSE_ONLY_NO_COST_DISPATCH"
+  },
+  "bridge": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/tm01_bridge.mjs",
+    "blob": "7cd189828026f30e74e209b894372661e538cf7b",
+    "job": "job_01M990JGG1002EFRXGGERZ22VC",
+    "exit": 0,
+    "tests": 39,
+    "passed": 39,
+    "historicalRows": 24,
+    "historicalToolReceipts": 20,
+    "newNativeCalls": 0,
+    "newModelCalls": 0,
+    "receipt": {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/tm01-bridge-receipt.json",
+      "blob": "8d6fcd4988853574ebf9a376fafffbf8291c6cae",
+      "sha256": "88d005fbaed15e5a47ba4698a4c545ab8aea3ef0167622dbf5b9f431ad0760e4",
+      "bytes": 5420
+    }
+  },
+  "runtime": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/tm01-architecture-evidence.json",
+    "jobs": [
+      "job_01M990F7N300T27RYNZWJMZFJ6",
+      "job_01M990KF5E00NVRBRF8NWD6G4E"
+    ],
+    "status": "ACTUAL_STATIC_COMPATIBILITY_PRECHECK_PASS_NOT_RUNTIME_QUALIFICATION"
+  },
+  "threeModelPortfolio": "d55d90a4ee745d2fc093494dae6711da83329fd3",
+  "newWeightBytes": 0,
+  "newTrainingUpdates": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "effects": 0,
+  "originalGates": "UNCHANGED",
+  "progress": "44/68",
+  "limits": [
+    "Technical protocol uses archived actual tool receipts and synthetic typed-draft tests; not fresh model-selected proposal or actual new business evaluation. Caller must supply trusted eligible IDs and actual host receipts; digest is integrity, not authentication. Semantic review still required, no publication or authority.",
+    "No genuine new residual scope/reference admission; historical model failures do not demonstrate D0 insufficiency. Common technical scope freeze is not MC02 cost authorization. Per-model finite acquisition/compute caps remain to be frozen under existing procedure.",
+    "Static runtime/official config checks only; Gemma and 2B weights not downloaded or run. No new model training or deployment selection."
+  ],
+  "next": "Complete TM01 on a genuine original M04-L2 residual with actual source-linked fresh family evidence and strongest D0; freeze per-model finite budget and exact authorized MC02 dispatch. Then TM02 first MiniCPM5-2B Q4 full SHA and GPU runtime, Gemma 4 12B separately, reuse existing MoE. If no residual, preserve native-only boundary and advance remaining original scope instead of invented data. No #1859 resume."
+}

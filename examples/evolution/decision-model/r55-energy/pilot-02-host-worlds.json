@@ -1,0 +1,2384 @@
+{
+  "r55-energy-monitoring-train-0021-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0021-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0022-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0022-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          111
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0023-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0023-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0024-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          110,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0024-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          112,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          109,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0025-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0025-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0026-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0026-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0027-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ],
+        [
+          "M1",
+          1,
+          112,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0027-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0028-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          108,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0028-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0029-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "kWh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0029-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0030-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          -1,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0030-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          0,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0031-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0031-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0032-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ],
+        [
+          "M1",
+          111
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0032-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0033-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0033-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0034-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0034-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0035-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0035-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0036-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0036-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0037-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          112,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          109,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0037-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          109,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          109,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          112,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0038-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          108,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0038-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0039-a": {
+    "tables": {
+      "meter_rules": [],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          110,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0039-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          110,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0040-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0040-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          110
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          110,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          111,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          109,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0041-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0041-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0042-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0042-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          121
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0043-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0043-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0044-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          120,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0044-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          122,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          119,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0045-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0045-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0046-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0046-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0047-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ],
+        [
+          "M1",
+          1,
+          122,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0047-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0048-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          118,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0048-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0049-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "kWh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0049-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0050-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          -2,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0050-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          0,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0051-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0051-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0052-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ],
+        [
+          "M1",
+          121
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0052-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0053-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0053-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0054-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0054-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0055-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0055-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0056-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0056-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0057-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          122,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          119,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0057-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          119,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          119,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          122,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0058-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          118,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0058-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0059-a": {
+    "tables": {
+      "meter_rules": [],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          120,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0059-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          120,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0060-a": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-energy-monitoring-train-0060-b": {
+    "tables": {
+      "meter_rules": [
+        [
+          "M1",
+          120
+        ]
+      ],
+      "meter_readings": [
+        [
+          "M1",
+          1,
+          120,
+          "Wh"
+        ],
+        [
+          "M1",
+          2,
+          121,
+          "Wh"
+        ],
+        [
+          "M1",
+          3,
+          119,
+          "Wh"
+        ]
+      ]
+    },
+    "files": {}
+  }
+}

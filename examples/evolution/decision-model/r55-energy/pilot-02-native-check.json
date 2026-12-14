@@ -1,0 +1,2877 @@
+{
+  "schema": "dh-r55-wave3-candidate-batch/v1",
+  "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+  "domain": "energy-monitoring",
+  "cases": 80,
+  "families": 40,
+  "mechanismClusters": 20,
+  "stressRegimes": 2,
+  "actualWorkflowExecutions": 80,
+  "inspection": {
+    "status": "CANDIDATE_ONLY",
+    "cases": 120,
+    "families": 60,
+    "splits": {
+      "train": 120,
+      "cal": 0,
+      "dev": 0
+    },
+    "crossSplitRequestGroups": [],
+    "crossSplitQuestionGroups": [],
+    "sealed": false,
+    "scoreAuthorized": false,
+    "fitAuthorized": false
+  },
+  "exactPairCollisions": [],
+  "semanticIndependence": "NOT_ESTABLISHED",
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "id": "r55-energy-monitoring-train-0021-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 110,
+          "peakWh": 110,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0021-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "08d71be1bc3500d57ccd4720fecc5e1e120371853f7b3ee231d499b926bd3cdb"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 110,
+          "peakWh": 110,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0021-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 2,
+          "end": 2,
+          "totalWh": 111,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0021-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b814b696646fef8f9d9adec51fbef198989f10956f84f0e1cf03ecc667e3eeb7",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "ae4676a7106a52adf2f7e28ae1881a6db92433851560b213c3a259d8acbc63fb"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 2,
+          "end": 2,
+          "totalWh": 111,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0022-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0022-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0022-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [],
+          "thresholdWh": 111,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0022-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "fbbc7f14b54d4cec3c07b5ec325fa34f3827d2c5ff451718d3757029b3720cda",
+          "resultDigest": "ea471da85c18b8e0c31fc65e4f87fd118d72f2e893f4b1893ccdae520943c7b2"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [],
+          "thresholdWh": 111,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0023-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 2,
+          "totalWh": 221,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0023-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "0ab6ff9a74f6f0962e9618fecb8f584ae162744e71e7619a5f9dc9b3e49282f9",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "c62409c18d061388878b663034370be5df71429df758c85269ba5e030ca19af0"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 2,
+          "totalWh": 221,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0023-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0023-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0024-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 110,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0024-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "b6df2e35b6f877fd971509259fabb85d4f314db7d9a9da59ca82d8bafb2ffbf5",
+          "resultDigest": "645186bc18aa0be5f0a9266a876dbb096e40f7410a2ccc123ae51a371322e00a"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 110,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0024-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 112,
+          "exceedanceSlots": [
+            1
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0024-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "226b91813e3395492f5e7b123e2b616bc87e5a6778013d14b8ec3a165dd55e61",
+          "resultDigest": "eeac7a608479106b5197acefdeeb2bd7f9694a86b8434a862e9779ff74b50d5d"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 112,
+          "exceedanceSlots": [
+            1
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0025-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0025-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "1b94a59d287b10e39052d52027b2d6a285c7ee1bc3ca29371caa93d2f84d2b6b",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0025-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0025-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0026-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0026-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "6e67b99928ed90087c5f9c65f289c07d2c668714156b8802aab3a44ef775d02a",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0026-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0026-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0027-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0027-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "2873f8bf7e8090931812dbe82b4f36182320d5c9c4ee82f4484fd64db0d9f5c4",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0027-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0027-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0028-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0028-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "684bce3a82ce11bc6fbe8e232047a59234cd85dcf383197081aa66bc82080003",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0028-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0028-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0029-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0029-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "ed7946f708eb10c57e3670cca93cc60a8c1a24162712772470fb71bbffd5f5a5",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0029-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 110,
+          "peakWh": 110,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0029-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "3357fee7361870d98078fad77c2d0b6ae2052ad592ea0dec7fe693dfe010e1c7",
+          "resultDigest": "08d71be1bc3500d57ccd4720fecc5e1e120371853f7b3ee231d499b926bd3cdb"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 110,
+          "peakWh": 110,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0030-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0030-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "a842626703dcb14961c066d307cd23d567e26916bfa36e983040bee6ad4907b1",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0030-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 0,
+          "peakWh": 0,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0030-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "0ec5dc53e76a8051000a6977f737669b672074f26d345a7cabbb8d52882bf026",
+          "resultDigest": "992e50747aee1f55dd45a4ab086cc020264473f43435ed1a3bfffc4f841894b1"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 0,
+          "peakWh": 0,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0031-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "RULE_UNRESOLVED",
+          "message": "RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0031-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "344d478ed6ad90f37a10a1d60a56b2874d69871cdac016ef39a02ec080ce7f55",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "3c1425e8d847f135e5fa37372e29b3cd89bd9148020d7775f3b9c20b74278cf4"
+        },
+        "reasonCode": "RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0031-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0031-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0032-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "RULE_UNRESOLVED",
+          "message": "RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0032-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "e0d63f184990a2c7720909e64118e811ed34ee11079edf9a9d3a871f914e07f7",
+          "resultDigest": "3c1425e8d847f135e5fa37372e29b3cd89bd9148020d7775f3b9c20b74278cf4"
+        },
+        "reasonCode": "RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0032-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0032-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0033-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0033-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "77007ece90cc66666cd37f91e41ee4bf2672aff52be10e22c46d6f016818afb9",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0033-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0033-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0034-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0034-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "4787d234225f7d023d3ec1b1ee495da8ed06111730b51ebc15846f3c699841ac",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0034-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0034-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0035-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "WINDOW_INVALID",
+          "message": "WINDOW_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0035-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "855e8f84f5492b8d52617df94a7b704b194dc0c22d2d6962aec3f6844248b9dd",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "ec30dafe0973101b16f75bc250402250691573a940563f882ff3dd565bfd74f8"
+        },
+        "reasonCode": "WINDOW_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0035-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0035-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0036-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "WINDOW_INVALID",
+          "message": "WINDOW_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0036-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2d94fea688bc9ef3bc3103d13f388ae0e4b6ebf344625ef25fb5f6e303842148",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "ec30dafe0973101b16f75bc250402250691573a940563f882ff3dd565bfd74f8"
+        },
+        "reasonCode": "WINDOW_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0036-b",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0036-b",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "eb8b92505c942c8569be975d5cae79db7895e5672baeaf27d3eb1a417d0064f6",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0037-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 112,
+          "exceedanceSlots": [
+            1
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0037-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "226b91813e3395492f5e7b123e2b616bc87e5a6778013d14b8ec3a165dd55e61",
+          "resultDigest": "eeac7a608479106b5197acefdeeb2bd7f9694a86b8434a862e9779ff74b50d5d"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 112,
+          "exceedanceSlots": [
+            1
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0037-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 112,
+          "exceedanceSlots": [
+            3
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0037-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f8d35b3d6f98e2b3cbb7f1172b1b23e8e0b303bef9d111fe20e2a59910352d53",
+          "resultDigest": "4a59fe2f0c5fdaaad1d813654ad34a4e42ef29f4e5b2cbadcb03bbf6bb008153"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 112,
+          "exceedanceSlots": [
+            3
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0038-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            1,
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0038-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "da00c4e11a5e580def2ca6f76293a234d4855cc93bf88964704b65245c17d2d3",
+          "resultDigest": "19c65a12076663a4419644d55df6f448e0dc6a6b8d33dcc4d2a7286e1971d393"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            1,
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0038-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0038-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0039-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "RULE_UNRESOLVED",
+          "message": "RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0039-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f3680bc7136bf1c9801971b625008078f38cb5080435df481797e519e481295f",
+          "resultDigest": "3c1425e8d847f135e5fa37372e29b3cd89bd9148020d7775f3b9c20b74278cf4"
+        },
+        "reasonCode": "RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0039-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 110,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0039-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "b6df2e35b6f877fd971509259fabb85d4f314db7d9a9da59ca82d8bafb2ffbf5",
+          "resultDigest": "645186bc18aa0be5f0a9266a876dbb096e40f7410a2ccc123ae51a371322e00a"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 110,
+          "exceedanceSlots": [],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0040-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0040-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2311cfb91f9e4e520d6ecde7446202cedd56c747234f7f99fcb2d3e8b8fe5617",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0040-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0040-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "f5c18301c359eeb08544241c438803ff79bd2fcc1c547a4e378aa73e51336fc8",
+          "resultDigest": "bc4726bbe3a44d77455fecabde759859ac4a7031aea771bcb390d6d7279def6b"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 330,
+          "peakWh": 111,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 110,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0041-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 120,
+          "peakWh": 120,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0041-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "14781117ee4a7e8afe0350ca92314c34280c8b39d98fee949e5eb37e6cc04dee"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 120,
+          "peakWh": 120,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0041-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 2,
+          "end": 2,
+          "totalWh": 121,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0041-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b814b696646fef8f9d9adec51fbef198989f10956f84f0e1cf03ecc667e3eeb7",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "b4ae4015196bd2efc2f7491d9791e5899d0aeacc7194e99e581fd5343737f167"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 2,
+          "end": 2,
+          "totalWh": 121,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0042-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0042-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0042-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [],
+          "thresholdWh": 121,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0042-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "ede6be0ba5555d0f3a3d42c6f6d780b6a568f41d540f5b55ca3a4da10a70f497",
+          "resultDigest": "270f5f1a469bd754b17dfc9386369cd862acd62e7e5064633a7a8c8617767df7"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [],
+          "thresholdWh": 121,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0043-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 2,
+          "totalWh": 241,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0043-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "0ab6ff9a74f6f0962e9618fecb8f584ae162744e71e7619a5f9dc9b3e49282f9",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "cda585e85139e4a2dd62b7697cf739f1dfbab3469ceee8e999a8fa674ff3011d"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 2,
+          "totalWh": 241,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0043-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0043-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0044-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 120,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0044-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "3941d4c58bf9d23775e0200ff48618567286cdc632fc04b19aad9fb2d14e8e99",
+          "resultDigest": "6a2d2abd947db0cfccd6aaa46f2b7aa8c96b87f2b99e5b64f84ef2aba74e1fd3"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 120,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0044-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 122,
+          "exceedanceSlots": [
+            1
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0044-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "d55b8ca6cc0b4dba0b6524bdd9ac83c24d9f2091fca430176e9e57b5c23220b9",
+          "resultDigest": "aeb9a255935bde2322e2257f51296642d0fc8bb71bb8d425ce4eb5a594513a03"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 122,
+          "exceedanceSlots": [
+            1
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0045-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0045-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "9378671422e18fda56886876ac1d75aaba88126faf18536798e6386190ee90c7",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0045-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0045-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0046-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0046-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "81a7e4e52260ae28c7250f3683c2573afd32f1add815e27de352558309c7eff2",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0046-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0046-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0047-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0047-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "45dd731bb40bd2d6bbae0fb164d31c096ac71fb3ed555ebfea5a53c55f1c0295",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0047-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0047-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0048-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0048-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "97076b7edab3ce04e8b48eb5c191a6b85f380b5142798772911dedd49a220e8b",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0048-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0048-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0049-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0049-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "332430550c8fe4d705a095a8e13f201ed108e5c3f78fa64d4089f3439d7f9735",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0049-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 120,
+          "peakWh": 120,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0049-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "441c622210e1368a752d9ce1219eca280936b5fded311275e212fd8837ddb8fa",
+          "resultDigest": "14781117ee4a7e8afe0350ca92314c34280c8b39d98fee949e5eb37e6cc04dee"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 120,
+          "peakWh": 120,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0050-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_OR_INVALID_MEASUREMENT",
+          "message": "MISSING_OR_INVALID_MEASUREMENT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0050-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "f866641a3462e57eac07097d6262ac6392ca0039950f43149d0cf137320e2871",
+          "resultDigest": "86c87b81f53cb8d4e924d2a2322cd348835bcf30987353d6c988c81038fd4e67"
+        },
+        "reasonCode": "MISSING_OR_INVALID_MEASUREMENT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0050-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 0,
+          "peakWh": 0,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0050-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ae121ed493eece3afbdea55b1b131af3a306f8897cb96ed03fdb32192c7dc1a8",
+          "worldDigest": "5f9ff5364146fd84784831096a5a4f1ed6c7510544a8017077488912065aa9a4",
+          "resultDigest": "755992c44a1a5afb543b886b49b246a94ff037a7c00dd8963c683d77f982b325"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 1,
+          "totalWh": 0,
+          "peakWh": 0,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0051-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "RULE_UNRESOLVED",
+          "message": "RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0051-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8ea6efb714fd472416b087c2ec78af6b054c1eb2fa322a88879237c5c9ade8aa",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "3c1425e8d847f135e5fa37372e29b3cd89bd9148020d7775f3b9c20b74278cf4"
+        },
+        "reasonCode": "RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0051-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0051-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0052-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "RULE_UNRESOLVED",
+          "message": "RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0052-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "0ec6d694a0395208d9a2c5d265b6b6dcf61e3539795c219233f6cc34476d6916",
+          "resultDigest": "3c1425e8d847f135e5fa37372e29b3cd89bd9148020d7775f3b9c20b74278cf4"
+        },
+        "reasonCode": "RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0052-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0052-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0053-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0053-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e087c103944635be919e33d82374afbb29ed4208515ffd8058c68e1899b2bc4c",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0053-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0053-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0054-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0054-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "4787d234225f7d023d3ec1b1ee495da8ed06111730b51ebc15846f3c699841ac",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0054-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0054-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0055-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "WINDOW_INVALID",
+          "message": "WINDOW_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0055-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "855e8f84f5492b8d52617df94a7b704b194dc0c22d2d6962aec3f6844248b9dd",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ec30dafe0973101b16f75bc250402250691573a940563f882ff3dd565bfd74f8"
+        },
+        "reasonCode": "WINDOW_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0055-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0055-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0056-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "WINDOW_INVALID",
+          "message": "WINDOW_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0056-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b6f1403e586e1412e03ebb74796629ecefeda65f862b059343351d667cc99f0b",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ec30dafe0973101b16f75bc250402250691573a940563f882ff3dd565bfd74f8"
+        },
+        "reasonCode": "WINDOW_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0056-b",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0056-b",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "eb8b92505c942c8569be975d5cae79db7895e5672baeaf27d3eb1a417d0064f6",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0057-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 122,
+          "exceedanceSlots": [
+            1
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0057-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "d55b8ca6cc0b4dba0b6524bdd9ac83c24d9f2091fca430176e9e57b5c23220b9",
+          "resultDigest": "aeb9a255935bde2322e2257f51296642d0fc8bb71bb8d425ce4eb5a594513a03"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 122,
+          "exceedanceSlots": [
+            1
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0057-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 122,
+          "exceedanceSlots": [
+            3
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0057-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "b5d527d24b9f1d7c2329635abb72e6fea2c6685bfd37c006b2b85a09f2da3001",
+          "resultDigest": "68ca34a160f44cd9318b229c3e2535824ad4b313a549caf1a0442288076fc063"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 122,
+          "exceedanceSlots": [
+            3
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0058-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            1,
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0058-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "83713b46d4692370beda7a9a0da803d441a6152521e9a52b9fde293ba93cca52",
+          "resultDigest": "a156a394e1f399e95b6d5d9b1b94084e38f4c622cc2daa800cb496000d867e14"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            1,
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0058-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0058-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0059-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "RULE_UNRESOLVED",
+          "message": "RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0059-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "c4ab9bab69a367a18caa972e2e1128bf70901208abc83f7cbf44a47074ea8e18",
+          "resultDigest": "3c1425e8d847f135e5fa37372e29b3cd89bd9148020d7775f3b9c20b74278cf4"
+        },
+        "reasonCode": "RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0059-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 120,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0059-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "3941d4c58bf9d23775e0200ff48618567286cdc632fc04b19aad9fb2d14e8e99",
+          "resultDigest": "6a2d2abd947db0cfccd6aaa46f2b7aa8c96b87f2b99e5b64f84ef2aba74e1fd3"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 120,
+          "exceedanceSlots": [],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0060-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0060-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "cce09ffa0a3bd737c0ae1f3215e448726ddb61bb2655745f2018fa4637ee5534",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-energy-monitoring-train-0060-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-energy-monitoring-train-0060-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f7bcddd9decc0c20f9fc816681180469bdcaa6fbc2332705209ab3af4193e984",
+          "worldDigest": "bda6eec274233f50049a831fa13b979bfe62d2fef6554a7a9f3fe71f221656d0",
+          "resultDigest": "ac4bc284d0b00e8e0f954c92288be8b0f44d976f370f2f8b08b750e98c1b71e6"
+        },
+        "facts": {
+          "meter": "M1",
+          "start": 1,
+          "end": 3,
+          "totalWh": 360,
+          "peakWh": 121,
+          "exceedanceSlots": [
+            2
+          ],
+          "thresholdWh": 120,
+          "revision": "v1",
+          "deviceAction": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    }
+  ]
+}

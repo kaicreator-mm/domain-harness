@@ -1,0 +1,301 @@
+{
+  "schema": "dh-r59-er02-original-purpose-readiness/v1",
+  "sourceHead": "4337d84e12dca64d0993ec062046acb8d90c0474",
+  "status": "EIGHT_PURPOSE_WITNESS_BINDINGS_PREPARED_NOT_ER02_ACCEPTANCE",
+  "sourcePins": {
+    "examples/evolution/decision-model/r5-er02-prep-draft.json": "6c200d8a8d96bc115ec037adcfa2e6926f840376",
+    "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+    "examples/evolution/decision-model/r58-design/e05-candidate-manifest-and-portfolio.json": "16064a55708dabca4f8bb59c612afa5bd5a2bb4b",
+    "examples/evolution/decision-model/r58-design/e05-unit-acceptance.json": "1c938b9864746c54736b17300dd92e3b724d9868"
+  },
+  "rows": [
+    {
+      "witnessId": "catalog.preview-intent",
+      "purpose": "TEACHER",
+      "originalBusinessWitnessIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "independentTestCount": 48,
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "inputProjectionCandidate": "approved synthetic train-only candidate inputs; no independent labels",
+      "need": "UNRESOLVED_ACTUAL_RESIDUAL_NOT_ESTABLISHED",
+      "providerIdentity": null,
+      "serviceVersion": null,
+      "dataAuthority": null,
+      "budgetAuthorization": "NONE",
+      "maxCalls": 0,
+      "dispatch": false,
+      "studentRelease": false,
+      "historicalLocalEvidence": {
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+        "disposition": "OPTIONAL_REVIEWED_CANDIDATE_NO_STUDENT_USE",
+        "receiptDigest": "8540da38187d6afa8fe3496f4855df17dead17f78103cf65667efde1636db2cc",
+        "relation": "ADDITIVE_ONLY_NOT_ORIGINAL_PURPOSE_QUALIFICATION"
+      },
+      "next": "Identify actual residual or justify explicit scoped non-use from matched business evidence; bind independent reference, exact approved projection/service/authority and budget before dispatch."
+    },
+    {
+      "witnessId": "catalog.preview-intent",
+      "purpose": "DIAGNOSIS",
+      "originalBusinessWitnessIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "independentTestCount": 48,
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "inputProjectionCandidate": "minimal approved actual execution trace projection",
+      "need": "UNRESOLVED_ACTUAL_RESIDUAL_NOT_ESTABLISHED",
+      "providerIdentity": null,
+      "serviceVersion": null,
+      "dataAuthority": null,
+      "budgetAuthorization": "NONE",
+      "maxCalls": 0,
+      "dispatch": false,
+      "studentRelease": false,
+      "historicalLocalEvidence": {
+        "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1",
+        "disposition": "OPTIONAL_ARCHIVED_MATCHED_ATTRIBUTION_ONLY",
+        "receiptDigest": "ce6bd7071642a5db81a32cc9f3269734d1949eada3150acc129375d6fd9847d6",
+        "relation": "ADDITIVE_ONLY_NOT_ORIGINAL_PURPOSE_QUALIFICATION"
+      },
+      "next": "Identify actual residual or justify explicit scoped non-use from matched business evidence; bind independent reference, exact approved projection/service/authority and budget before dispatch."
+    },
+    {
+      "witnessId": "catalog.preview-intent",
+      "purpose": "GRAY",
+      "originalBusinessWitnessIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "independentTestCount": 48,
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "inputProjectionCandidate": "approved residual semantic cases",
+      "need": "UNRESOLVED_ACTUAL_RESIDUAL_NOT_ESTABLISHED",
+      "providerIdentity": null,
+      "serviceVersion": null,
+      "dataAuthority": null,
+      "budgetAuthorization": "NONE",
+      "maxCalls": 0,
+      "dispatch": false,
+      "studentRelease": false,
+      "historicalLocalEvidence": {
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+        "disposition": "COMPLETED_HISTORICAL_INDEPENDENT_NEGATIVE_UTILITY",
+        "receiptDigest": "6a363fc0a30d5066e9d58972c4eaa49c26048c676815e848b9b78d0ddf7c61a7",
+        "relation": "ADDITIVE_ONLY_NOT_ORIGINAL_PURPOSE_QUALIFICATION"
+      },
+      "next": "Identify actual residual or justify explicit scoped non-use from matched business evidence; bind independent reference, exact approved projection/service/authority and budget before dispatch."
+    },
+    {
+      "witnessId": "catalog.preview-intent",
+      "purpose": "FALLBACK",
+      "originalBusinessWitnessIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "independentTestCount": 48,
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "inputProjectionCandidate": "only necessary residual task after native and qualified options",
+      "need": "UNRESOLVED_ACTUAL_RESIDUAL_NOT_ESTABLISHED",
+      "providerIdentity": null,
+      "serviceVersion": null,
+      "dataAuthority": null,
+      "budgetAuthorization": "NONE",
+      "maxCalls": 0,
+      "dispatch": false,
+      "studentRelease": false,
+      "historicalLocalEvidence": {
+        "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1",
+        "disposition": "NOT_APPLICABLE_NATIVE_ASK_NO_PROVIDER",
+        "receiptDigest": "cd548e67e96ce60788cc73dc10f896dfe137af7bf9e99935bc808160a1ac1b59",
+        "relation": "ADDITIVE_ONLY_NOT_ORIGINAL_PURPOSE_QUALIFICATION"
+      },
+      "next": "Identify actual residual or justify explicit scoped non-use from matched business evidence; bind independent reference, exact approved projection/service/authority and budget before dispatch."
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "purpose": "TEACHER",
+      "originalBusinessWitnessIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "independentTestCount": 48,
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "inputProjectionCandidate": "approved synthetic train-only candidate inputs; no independent labels",
+      "need": "UNRESOLVED_ACTUAL_RESIDUAL_NOT_ESTABLISHED",
+      "providerIdentity": null,
+      "serviceVersion": null,
+      "dataAuthority": null,
+      "budgetAuthorization": "NONE",
+      "maxCalls": 0,
+      "dispatch": false,
+      "studentRelease": false,
+      "historicalLocalEvidence": {
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+        "disposition": "OPTIONAL_REVIEWED_CANDIDATE_NO_STUDENT_USE",
+        "receiptDigest": "8540da38187d6afa8fe3496f4855df17dead17f78103cf65667efde1636db2cc",
+        "relation": "ADDITIVE_ONLY_NOT_ORIGINAL_PURPOSE_QUALIFICATION"
+      },
+      "next": "Identify actual residual or justify explicit scoped non-use from matched business evidence; bind independent reference, exact approved projection/service/authority and budget before dispatch."
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "purpose": "DIAGNOSIS",
+      "originalBusinessWitnessIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "independentTestCount": 48,
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "inputProjectionCandidate": "minimal approved actual execution trace projection",
+      "need": "UNRESOLVED_ACTUAL_RESIDUAL_NOT_ESTABLISHED",
+      "providerIdentity": null,
+      "serviceVersion": null,
+      "dataAuthority": null,
+      "budgetAuthorization": "NONE",
+      "maxCalls": 0,
+      "dispatch": false,
+      "studentRelease": false,
+      "historicalLocalEvidence": {
+        "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1",
+        "disposition": "OPTIONAL_ARCHIVED_MATCHED_ATTRIBUTION_ONLY",
+        "receiptDigest": "ce6bd7071642a5db81a32cc9f3269734d1949eada3150acc129375d6fd9847d6",
+        "relation": "ADDITIVE_ONLY_NOT_ORIGINAL_PURPOSE_QUALIFICATION"
+      },
+      "next": "Identify actual residual or justify explicit scoped non-use from matched business evidence; bind independent reference, exact approved projection/service/authority and budget before dispatch."
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "purpose": "GRAY",
+      "originalBusinessWitnessIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "independentTestCount": 48,
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "inputProjectionCandidate": "approved residual semantic cases",
+      "need": "UNRESOLVED_ACTUAL_RESIDUAL_NOT_ESTABLISHED",
+      "providerIdentity": null,
+      "serviceVersion": null,
+      "dataAuthority": null,
+      "budgetAuthorization": "NONE",
+      "maxCalls": 0,
+      "dispatch": false,
+      "studentRelease": false,
+      "historicalLocalEvidence": {
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+        "disposition": "COMPLETED_HISTORICAL_INDEPENDENT_NEGATIVE_UTILITY",
+        "receiptDigest": "6a363fc0a30d5066e9d58972c4eaa49c26048c676815e848b9b78d0ddf7c61a7",
+        "relation": "ADDITIVE_ONLY_NOT_ORIGINAL_PURPOSE_QUALIFICATION"
+      },
+      "next": "Identify actual residual or justify explicit scoped non-use from matched business evidence; bind independent reference, exact approved projection/service/authority and budget before dispatch."
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "purpose": "FALLBACK",
+      "originalBusinessWitnessIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "independentTestCount": 48,
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "inputProjectionCandidate": "only necessary residual task after native and qualified options",
+      "need": "UNRESOLVED_ACTUAL_RESIDUAL_NOT_ESTABLISHED",
+      "providerIdentity": null,
+      "serviceVersion": null,
+      "dataAuthority": null,
+      "budgetAuthorization": "NONE",
+      "maxCalls": 0,
+      "dispatch": false,
+      "studentRelease": false,
+      "historicalLocalEvidence": {
+        "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1",
+        "disposition": "NOT_APPLICABLE_NATIVE_ASK_NO_PROVIDER",
+        "receiptDigest": "cd548e67e96ce60788cc73dc10f896dfe137af7bf9e99935bc808160a1ac1b59",
+        "relation": "ADDITIVE_ONLY_NOT_ORIGINAL_PURPOSE_QUALIFICATION"
+      },
+      "next": "Identify actual residual or justify explicit scoped non-use from matched business evidence; bind independent reference, exact approved projection/service/authority and budget before dispatch."
+    }
+  ],
+  "limits": [
+    "Four purposes x two original witnesses; no new product scope. Do not reinterpret local historical optional dispositions as original business non-use. Original source permissions and actual need unresolved. No provider calls or release."
+  ],
+  "experience": [
+    {
+      "id": "R59-A03-01",
+      "result": "EIGHT_DISTINCT_SCOPE_PURPOSE_BINDINGS",
+      "lesson": "Separate local historical no-use and negative utility from original witness applicability. Unresolved need remains blocked, not forced provider usage."
+    }
+  ]
+}

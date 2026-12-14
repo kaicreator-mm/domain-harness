@@ -1,0 +1,79 @@
+{
+  "status": "CPU_FIT_PASS_NATIVE_PENDING",
+  "sourcePanelReceiptSHA256": "ff3d218ac42617469f40e14b18d66f3ea39344c347de2a2220a21ac7b4d8a8b5",
+  "sourceSignalSHA256": "097e3a7b7f147e39ce9c66caa922e70cf34da21df5fa3ddda5e3b26dbb56f9a9",
+  "parameters": 76800,
+  "updates": 8,
+  "trainPositions": 158,
+  "calPositions": 0,
+  "trainCE": [
+    2.5834856033325195,
+    2.2944910526275635
+  ],
+  "calCE": null,
+  "curve": [
+    2.562386989593506,
+    2.5366010665893555,
+    2.5063552856445312,
+    2.4716005325317383,
+    2.4328501224517822,
+    2.3902409076690674,
+    2.343906879425049,
+    2.2944910526275635
+  ],
+  "gradientNorms": [
+    [
+      0.0,
+      1.0611867904663086
+    ],
+    [
+      1.2332803010940552,
+      1.0500965118408203
+    ],
+    [
+      2.4367692470550537,
+      1.1592316627502441
+    ],
+    [
+      3.616419553756714,
+      1.2636443376541138
+    ],
+    [
+      4.759265422821045,
+      1.3620959520339966
+    ],
+    [
+      5.8536787033081055,
+      1.4535075426101685
+    ],
+    [
+      6.887822151184082,
+      1.536637783050537
+    ],
+    [
+      7.848928451538086,
+      1.6100424528121948
+    ]
+  ],
+  "deltaANorm": 0.013999136164784431,
+  "deltaBNorm": 0.15970340371131897,
+  "fullVocab": 262144,
+  "baseLogitRMS": 3.157969695166685e-05,
+  "predictedDeltaRMS": 1.2264511585235596,
+  "wallSeconds": 89.0813132179901,
+  "peakRSSMiB": 7062.78125,
+  "baseSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+  "files": {
+    "factors.npz": "8b1765a8683949a3b078e668ee7bf89caaf02875d573ec055c7c0f129a0d0864",
+    "adapter.gguf": "94a33e6d92b29bc664ce3623c894b607d4f0a9e0dce449c04b4d93edac038380",
+    "prediction.npz": "df0a46183ff338473e1dbc1c8123f2526ccb1bf122194577cbf39ddc32a91061"
+  },
+  "native": "NOT_RUN",
+  "business": "NOT_RUN",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "evaluationLabelsRead": false,
+  "scope": "ADAPT04_TRAIN_ONLY_BOUNDED_FIT",
+  "projection": "DEQUANTIZED_Q6_K_ROUNDED_FP16_WEIGHT_AND_ACTIVATION_STE_F32_ACCUMULATION",
+  "priorFitAttempt": "ZERO_UPDATES_BASE_LOGIT_PARITY_FAILURE"
+}

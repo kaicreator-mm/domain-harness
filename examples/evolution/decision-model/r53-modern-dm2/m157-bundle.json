@@ -1,0 +1,20 @@
+{
+  "schema": "dh-m157-pre-dispatch-bundle/v1",
+  "status": "ACTUAL_BUNDLE_IDENTITY_PASS_NOT_MODEL_VALIDATION",
+  "sourceHead": "57b7310fa35c36a6460ec26be7dd6df9be5c9a15",
+  "fileCounts": {
+    "execution": 15,
+    "evaluation": 6
+  },
+  "sdkFiles": 99,
+  "nodeVersion": "v22.12.0",
+  "manifestPins": {
+    "execution": "6788499b6a0734d1a1ed842d427d8b5163af384217fa3f661ce3e341911d7bd7",
+    "evaluation": "c2cb2b1d07aca0ff07dfe4a08cddffe16a7656a931b7628539f5b7fb0f5daeb3",
+    "sdk": "0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed"
+  },
+  "newModelCalls": 0,
+  "newToolCalls": 0,
+  "gpuInference": "NOT_RUN",
+  "heldout": "NOT_READ"
+}

@@ -1,0 +1,442 @@
+{
+  "schema": "dh-r55-next-domain-native-preflight/v1",
+  "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION",
+  "actualWorkflowExecutions": 16,
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "node": "v24.21.0",
+  "repairCounters": {
+    "recognition": 8,
+    "handling": 2
+  },
+  "airCounters": {
+    "recognition": 8,
+    "handling": 2
+  },
+  "rows": [
+    {
+      "domain": "repair-quote",
+      "id": "exact",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 80,
+        "inspection": "ready"
+      },
+      "result": {
+        "outcome": {
+          "status": "COMPLETE",
+          "value": {
+            "tenant": "shop-a",
+            "quote": 80,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "domain": "repair-quote",
+      "id": "over",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 81,
+        "inspection": "ready"
+      },
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_QUOTE_OVER_LIMIT",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      }
+    },
+    {
+      "domain": "repair-quote",
+      "id": "pending",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 80,
+        "inspection": "pending"
+      },
+      "result": {
+        "outcome": {
+          "status": "WAIT",
+          "reason": {
+            "code": "REPAIR_INSPECTION_PENDING",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "domain": "repair-quote",
+      "id": "missing",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "inspection": "ready"
+      },
+      "result": {
+        "outcome": {
+          "status": "ASK",
+          "reason": {
+            "code": "REPAIR_INPUT_REQUIRED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "domain": "repair-quote",
+      "id": "ambiguous-rule",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "paint",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 80,
+        "inspection": "ready"
+      },
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "domain": "repair-quote",
+      "id": "expired",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 31,
+        "quote": 80,
+        "inspection": "ready"
+      },
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "domain": "repair-quote",
+      "id": "tenant",
+      "request": {
+        "tenant": "shop-b",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10,
+        "quote": 80,
+        "inspection": "ready"
+      },
+      "result": {
+        "outcome": {
+          "status": "REJECT",
+          "reason": {
+            "code": "REPAIR_SCOPE_OR_INPUT",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "domain": "repair-quote",
+      "id": "stale",
+      "request": {
+        "tenant": "shop-a",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v0",
+        "asOf": 10,
+        "quote": 80,
+        "inspection": "ready"
+      },
+      "result": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      }
+    },
+    {
+      "domain": "air-quality",
+      "id": "boundary-100",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 100,
+          "day": 4,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "domain": "air-quality",
+      "id": "boundary-101",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 101,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 101,
+          "day": 4,
+          "category": "SENSITIVE",
+          "evidence": {
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "domain": "air-quality",
+      "id": "pending",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        },
+        "pending": true
+      },
+      "result": {
+        "status": "WAIT",
+        "reason": {
+          "code": "AQI_OBSERVATION_PENDING",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "domain": "air-quality",
+      "id": "missing",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4
+      },
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_OBSERVATION_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "domain": "air-quality",
+      "id": "stale",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 3,
+          "source": "example-observation"
+        }
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "domain": "air-quality",
+      "id": "source",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "unverified"
+        }
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "domain": "air-quality",
+      "id": "station",
+      "request": {
+        "station": "other",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 100,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_SCOPE",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "domain": "air-quality",
+      "id": "range",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 4,
+        "observation": {
+          "index": 501,
+          "day": 4,
+          "source": "example-observation"
+        }
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    }
+  ]
+}

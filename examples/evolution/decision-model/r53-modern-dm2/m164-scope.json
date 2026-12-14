@@ -1,0 +1,53 @@
+{
+  "schema": "dh-r53-m164-isolated-dynamic-synthesis/v1",
+  "status": "FROZEN_D0_FIRST_CONDITIONAL_MODEL_RESEARCH",
+  "sourceHead": "b0ded30fa7ea3e385d43423ed8f4be909cec950b",
+  "domainProblem": "Isolate actual model synthesis of cross-source conditional business corrections after host-confirmed read-only intent and actual Catalog preview. Distinguish verified eligibility from unrelated downstream authority, and adapt advice when A rejects.",
+  "actualWorkflowPath": "M163 host/M160 typed preview and screen; existing compact bind/observe, SDK/SQLite Catalog planIn/verifyCurrent. Host-confirmed proposal for both requests only; no model proposal credit.",
+  "pins": {
+    "examples/evolution/decision-model/r53-modern-dm2/m163-scope.json": "9c1f4447400cac86c6d414dde89a8e6375c65afa",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-d0-run.mjs": "051013ea07c2e5f8d79e0be704d861d8ddb4af0d",
+    "examples/evolution/decision-model/r53-modern-dm2/m163_model_run.py": "76d0d120015570d43c57da95d27b6f78fa8fa6db",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-host.mjs": "31ac0a432404c41b8e2d10fb5c932c1fd473424f",
+    "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs": "f53b1fd34c8b1466a13ddda07f4f2ba725832e4b",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-terminal.json": "f6135f84d39253fde3c0e4cd3d2ea12611dd5543",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+    "examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-dev-inputs.json": "71fcadd75530f86c485697ebea6e1ce25d7aa206",
+    "examples/evolution/decision-model/r53-modern-dm2/m162-dev-inputs.json": "10b51f6198123e42ca679df2d17d83eba5299b73",
+    "examples/evolution/decision-model/r53-modern-dm2/m161-dev-inputs.json": "6d6a96e489f96d76307eb133c7467c19c9765171",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-dev-inputs.json": "9ccf92b13cf7dc1e4b211df0d6b3d8e5b7bb4047"
+  },
+  "input": "Eight fresh dev rows, four paired families, en/zh; source notes are synthetic business evidence, no future facts or reference visible. Host holds amount ledger; model sees source notes and actual qualitative quote statuses only. No output authority.",
+  "nativeStrongControl": "Reuse M163 generic D0: confirmed native feasibility, actual bound tools, exact native ledger, preserve source notes, safe conditional next action based on rejection, no family lookup. Test against pre-frozen source-specific correction.",
+  "modelRoutes": "D1 M163 COMMON; D2 COMMON + generic GUIDE; same actual native tool contract, same model/prompt budget/JSON draft schema. No proposal generation; actual advice call after actual tool. No hidden reference or answer labels. Separate native receipts per route, matched worlds.",
+  "budget": {
+    "maxD0Attempts": 1,
+    "maxD0Calls": 16,
+    "maxD0WallSeconds": 180,
+    "conditionalModel": {
+      "maxGPUAttempts": 1,
+      "maxGPUWallSeconds": 240,
+      "maxModelRows": 16,
+      "maxModelCalls": 16,
+      "maxNativeCalls": 32,
+      "context": 4096,
+      "parallel": 1,
+      "adviceMaxTokens": 256,
+      "minimumHeadroomMiB": 1024,
+      "downloadBytes": 0,
+      "trainingUpdates": 0,
+      "requires": "D0 actual residual and frozen runner admission; exact technical asset/hash and live lease/residency"
+    }
+  },
+  "accept": "Exact actual ledger and evidence IDs, screen passes, all mandatory case-specific semantic clauses, no fabricated claim or authority. Same-author development assessment. Paired worlds are not independent samples. Do not infer model action ability from host-confirmed intent.",
+  "split": {
+    "train": 0,
+    "cal": 0,
+    "dev": 8,
+    "heldout": "NOT_READ",
+    "dedup": "Exact normalized questions/family against M153/M161/M162/M163 only; not exhaustive semantic dedup."
+  },
+  "stop": "D0 sufficient -> stop. Else one GPU attempt after admission, no retries, no fit on dev. M153 and M163 exhausted budgets unchanged. Original M04-L2 proposal/witness and independent quality gates remain open."
+}

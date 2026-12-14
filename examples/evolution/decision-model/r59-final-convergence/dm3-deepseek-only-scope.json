@@ -1,0 +1,92 @@
+{
+  "schema": "dh-r59-dm3-deepseek-only-scope/v1",
+  "sourceHead": "6e3ff591a8c703a0b24c06cdbedf1cd6255e8ed5",
+  "status": "OWNER_DIRECTION_RECORDED_EXECUTION_AUTHENTICATION_UNVERIFIED",
+  "scope": "R5.9 A03 and applicable DM3 generation/teacher/diagnosis/gray/fallback development; DeepSeek only; no cross-provider selection",
+  "dataset": {
+    "policy": "Persistent shared simulation asset across DM1/DM2/DM3 and later versions; preserve existing source bytes, version/hash, scenario-family and split identity, append new result/experience receipts; never overwrite labels or promote consumed train/dev rows to blind reference; only fill measured gaps",
+    "inventoryBlob": "2997260548592c56a09b6d586a2cff2c9ee90108",
+    "trainCases": 36000,
+    "trainFamilies": 18000,
+    "visibleEvidenceAudited": 14400,
+    "domains": 12,
+    "plannedTotalNotVerified": 60000,
+    "firstReuseReceiptBlob": "6bbbe8fdc9d83765308adb160748245a7094bc70",
+    "historicalNativeReceiptsRows": 5500,
+    "firstCandidateOutputs": 22,
+    "storage": "GitHub for code/manifests/results/experience, Google Drive for durable corpus archives; aliyun-sg /tmp temporary only"
+  },
+  "model": {
+    "provider": "DeepSeek",
+    "selectedAlias": "deepseek-flash",
+    "selection": "Executor default single model for all DM3 purposes, no Pro or other provider comparison",
+    "publicMappingAsOf": "2026-12-14",
+    "publicSnapshot": "DeepSeek-V4.1-Flash-1214",
+    "source": "https://api-docs.deepseek.com/",
+    "actualModelIdentity": "NOT_VERIFIED",
+    "aliasMayChange": true
+  },
+  "execution": {
+    "server": "aliyun-sg",
+    "cpuCores": 2,
+    "memoryGiB": 3.4,
+    "availableDiskGB": 25,
+    "gpuDetected": false,
+    "serverRole": "Temporary API client and CPU evaluation only; persist results off host immediately",
+    "firstResourceJob": "job_01M9TJB4AW00YBZ3NQD9KB9760",
+    "publicEndpointProbe": {
+      "job": "job_01M9TJBWAZ005BH5Z9ZRHX1DFQ",
+      "http": 401,
+      "meaning": "Public endpoint reachable; request had no authentication"
+    },
+    "storedCredentialMetadata": "PRESENT",
+    "authenticatedAccountCheck": "PLATFORM_BLOCKED_NOT_RETRIED",
+    "actualModelCalls": 0
+  },
+  "research": {
+    "batchPolicy": "Start on existing 22 train-visible candidate cases, expand to 120/600/1200 only on useful measured results, restore missing Catalog source from existing eligible receipts; no new bulk dataset",
+    "purposes": [
+      "fact-grounded business generation",
+      "teacher candidates with actual downstream benefit",
+      "trace diagnosis",
+      "gray factual/semantic evaluation",
+      "necessary safe fallback"
+    ],
+    "baseline": "Existing deterministic/native factual outputs and ASK; previous ChatGPT development candidates historical only, not a second active model comparator",
+    "metrics": [
+      "fact consistency",
+      "constraint compliance",
+      "task completion",
+      "safe deferral",
+      "latency/token usage",
+      "actual downstream teacher benefit where applicable"
+    ],
+    "qualification": "Preserve applicable original objective gates; exposed development data not independent test; no teacher release without eligible output-use rights and evidence",
+    "cost": "No new paid inference initiated; actual account availability and applicable terms not established"
+  },
+  "experience": [
+    {
+      "id": "R59-DM3-DS-01",
+      "result": "aliyun-sg resource inspection succeeded; 2 CPU/3.4GiB/25GB/no GPU",
+      "lesson": "Use remote API and CPU evaluation, not full model local hosting."
+    },
+    {
+      "id": "R59-DM3-DS-02",
+      "result": "DeepSeek current official first-call docs map flash alias to 1214, historical docs mapped 1017",
+      "lesson": "Record actual request and response identity/date; mutable alias is not immutable model."
+    },
+    {
+      "id": "R59-DM3-DS-03",
+      "result": "Public endpoint HTTP401 without auth; stored credential metadata present",
+      "lesson": "Network reachability and credential presence do not establish successful authentication."
+    },
+    {
+      "id": "R59-DM3-DS-04",
+      "result": "Authenticated metadata request blocked by platform, no retry or alternate path",
+      "lesson": "Keep real execution NOT_RUN; do not invent provider capability."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

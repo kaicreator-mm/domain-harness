@@ -1,0 +1,21 @@
+{
+  "schema": "dh-r55-batch-root-manifest/v1",
+  "batch": "BATCH-002-FIX",
+  "supersedes": "BATCH-002",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSha256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "assignmentPackageSha256": "e35cf9d1767cb3fcbf7b7e57d6326bcf8cf72d0405c92e1071e190d252b6df55",
+  "sourceB002RootManifestSHA256": "7f4d54b85387d321b71660f4919a59996365505ec9feece126cf8e3f3366f86c",
+  "newCases": 0,
+  "status": "CANDIDATE_NOT_SEALED",
+  "qualification": "NOT_QUALIFIED",
+  "summarySha256": "084ab5ac172ffe2a2a3c5ee8ef9a1144ef7b8e61b7ddd8ebd6c68d12620a02cd",
+  "domains": {
+    "catalog": {
+      "manifestSha256": "3213454a868c00d10a3515cc5330321d7105e24497bed7a3ce54d1d80bcd7774",
+      "zipFile": "catalog.zip",
+      "zipSha256": "f23362b60999bdb7afe00448713da2c6fede13db68b711c915c0776cb9d20df2",
+      "zipBytes": 127538
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "dh-r55-adapt05-nonstrict-research-evaluation/v1",
+  "scope": "NONSTRICT_BLIND_RESEARCH_ONLY",
+  "sourceHead": "b4673b10bd2954557a83a9ff477210caffdec4d9",
+  "authorization": "User reply \u6388\u6743 to explicit nonstrict research proposal; no product admission or additional fit. Original strict HOLD remains.",
+  "pins": {
+    "adapt05-research-eval-run.py": "afd5704cba6953cf38d8f9ff88edf7b3911ba05b7f5bb630cb0920a33a8a26b9",
+    "adapt05-eval-render.py": "8f0327df85a44747fdb84c1e49a7bba2b34d5a9559aed31eb659592d8c2b60f9",
+    "adapt05-eval-atomic-visible.json": "ace93ecf3b6530528df7e41b8708b5180b4f464f5dc4aee7ead8e8ac65bb822d",
+    "adapt05-fresh-source.json": "0f9198fd70146d656da8dc19b7de07f8d1fc13e4779829520ab51a55d92b22a6",
+    "adapt05-fresh-lineage.json": "a0cafdfdb5306f616738554178508262a025621c2d2968c93d4215f0da793d25",
+    "adapt05-research-eval-assess.py": "4066cab63af9c6fdcd4748fab6a170757eeedeb272b3443aff6ccafa3f25dcba"
+  },
+  "binarySHA256": "f453f06e946fe78283cf3f2fad34210e92803fb7b7484bd70f529504a566eaee",
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "referenceSHA256": "1913a4ccd2fdc1dbea965d0776acceed0a74af049ad82a5e4765e4601a7d8ec1",
+  "referenceDriveId": "1hCcm3AmdMw-VigpO3Ld6aL9ynliq0UH1",
+  "referenceReceiptSHA256": "f5ed7d79a0d87739eeb3216e8a9b163a8374a36b7910a0751fde856e651ab009",
+  "referenceOriginalDisposition": "HOLD",
+  "arms": [
+    "base",
+    "unweighted",
+    "weighted"
+  ],
+  "adapters": {
+    "unweighted": "9ad87ad584b307940bfd22f804b52e15713c7eceeeee5d394f7a1ddd72ecd8d6",
+    "weighted": "30d0e130b7ee27bec1673878e47a11764c8cf7f54e0ef0b32cbc3a982bf2ce3c"
+  },
+  "rowsPerArm": 1850,
+  "gpuSecondsCapPerArm": 300,
+  "loadsPerArm": 1,
+  "retry": 0,
+  "freshEvaluationAuthorized": true,
+  "fitAuthorized": false,
+  "qualification": "NOT_QUALIFIED",
+  "referenceAccess": "After all three outputs sealed, no reference file on inference host."
+}

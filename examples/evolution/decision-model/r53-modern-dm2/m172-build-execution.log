@@ -1,0 +1,94 @@
+examples/evolution/decision-model/r53-modern-dm2/m172-scope.json 6db09206bff4bdba1bf2a6ed067f4ac6393acbd1 d4c9aab2e1f7506a17bc870ea998ab3c7fd6622659214e04f82491fbeb26d2ad
+examples/evolution/decision-model/r53-modern-dm2/m172-inputs.json 8807c8eedbabf6b554a4f361c2cc665d455e95dc 6ec6dd7565190607d5cd94db46df4a72c41db52bd2f3c5604688c07804f4c61d
+examples/evolution/decision-model/r53-modern-dm2/m172-train-cal-reference.json bff157e9369de035bdaf5933bab2b776536e50bb 973a3ca1e29ff14f5aecb2e2dfdc87b9102c95ea2a67b2692d5b5118f24352f5
+examples/evolution/decision-model/r53-modern-dm2/m172-compile.mjs c57001ef18b453a6c65e07bb2755faa978e2c06a 07d5932f31a3d9d80ff0d8082da083d30d95a95cdeacf129cf149f4dd8357170
+examples/evolution/decision-model/r53-modern-dm2/m172-fit.cpp bd66baa8d4ce2ceafe3fd83876626506e6348eca 794ece69f4bbdb29ce8d495dba42863310ad2325da6823fded915ac3b5e159e2
+examples/evolution/decision-model/r53-modern-dm2/m172_prepare.py 3b11edb1bb4a797548e79e4a336006d1164516f6 83216a88f59a48d16d645ce50c08f08fbff598d6d6df042da4bf80a6be298daa
+examples/evolution/decision-model/r53-modern-dm2/m172_common.py bc9227624b1050a26190af7968552786bc9a4e2f dfccd2f2eea0222e0edcee235f5f8b8115e4a15d763a8eb70a152f4b714c7ddd
+examples/evolution/decision-model/r53-modern-dm2/m172-search.hpp ba8bd3f60edf884f47a8077489da4a207554da4f d9cbf83ec7d7f1a214aaec074a861d1f52a23ef69e52b1db1bf17ccbab672ffb
+examples/evolution/decision-model/r53-modern-dm2/m172_math.py 9899eff7ee1f33ce75ab6249fda700519da05436 6a6eb44de14f0b7c9ba761597ae40db9cc99d443bd0a8a407135130e393bb5c8
+examples/evolution/decision-model/r53-modern-dm2/m172-reload.cpp 676e7966e243c640549991b541ce594b68aa1538 a48901a722f5898022d096ab6f6df3f9eedd2bb30c12b6efaa84bdea4c5c4bd8
+examples/evolution/decision-model/r53-modern-dm2/m163-host.mjs 31ac0a432404c41b8e2d10fb5c932c1fd473424f 623ee89c90f915611d06ad080c2e3da0e128f70b116e63209afaa4e50f1ea9b8
+examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs f53b1fd34c8b1466a13ddda07f4f2ba725832e4b a92c144dafc440a10c9b45bc0ee26119cbf3439a66f719e8b7f5dcb31b7dbc3e
+examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json dd7ad9c891559bbc02442e1bacebd8f23acb95cf 0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed
+examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056 f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19
+examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2 d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f
+examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json 8e80fe09ef2526b68f77c647bfd153f0cfef0d11 cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3
+examples/evolution/decision-model/r52-dm2-compact/compact.mjs 6466d606418c4b54daa55cdea97ac0a8519b16b6 0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7
+examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs c75bc9bd604241512130af62213a993261f11fc1 20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e
+examples/native-domain-app/combined/book-catalog.ts db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7 3ba50c19cb6e0e8bf200f3951525a2c5960653512044fe17f5e07f33d3517865
+ARTIFACT_DIR=/home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT
+v22.12.0
+SDK_HASHES=99/99
+train 2ac5349d91ddd72ea70504ec750070e8be0522785121d0f18b4fd72eadcbff6d
+cal c45a9f037f9b114d7bdaceabd55435cc69050bb8c912bb5911a343917f1b4007
+dev 5e8756262c5db8f367ac44761955fa090a4849ce1414f5f89eaec288b659dd62
+{"rows":15,"train":6,"cal":3,"dev":6,"uniqueNativeCalls":10,"effects":0}
+m172-fit.cpp: In lambda function:
+m172-fit.cpp:29:232: warning: ‘llama_batch llama_batch_init(int32_t, int32_t, int32_t)’ is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]
+   29 |  auto loss=[&](const std::vector<Row>&rows,C c){req(llama_set_adapters_lora(ctx,ad.data(),4,c.data())==0,"SET");double sum=0;int tokens=0;for(auto&row:rows){llama_memory_clear(llama_get_memory(ctx),true);auto batch=llama_batch_init(row.t.size()-1,0,1);batch.n_tokens=row.t.size()-1;for(size_t i=0;i+1<row.t.size();i++){batch.token[i]=row.t[i];batch.pos[i]=i;batch.n_seq_id[i]=1;batch.seq_id[i][0]=0;batch.logits[i]=i+1>=row.prompt;}req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);for(size_t j=row.prompt;j<row.t.size();j++){auto*z=llama_get_logits_ith(ctx,j-1);req(z,"LOGITS");float max=*std::max_element(z,z+nv);double den=0;for(int k=0;k<nv;k++)den+=std::exp(double(z[k]-max));sum+=std::log(den)+max-z[row.t[j]];++tokens;}}++panels;req(panels<=21,"PANEL_BUDGET");req(tokens>0&&std::isfinite(sum),"LOSS");return sum/tokens;};
+      |                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+In file included from m172-fit.cpp:2:
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:981:45: note: declared here
+  981 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(
+      |                                             ^~~~~~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+m172-fit.cpp:29:449: warning: ‘int32_t llama_decode(llama_context*, llama_batch)’ is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+   29 |  auto loss=[&](const std::vector<Row>&rows,C c){req(llama_set_adapters_lora(ctx,ad.data(),4,c.data())==0,"SET");double sum=0;int tokens=0;for(auto&row:rows){llama_memory_clear(llama_get_memory(ctx),true);auto batch=llama_batch_init(row.t.size()-1,0,1);batch.n_tokens=row.t.size()-1;for(size_t i=0;i+1<row.t.size();i++){batch.token[i]=row.t[i];batch.pos[i]=i;batch.n_seq_id[i]=1;batch.seq_id[i][0]=0;batch.logits[i]=i+1>=row.prompt;}req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);for(size_t j=row.prompt;j<row.t.size();j++){auto*z=llama_get_logits_ith(ctx,j-1);req(z,"LOGITS");float max=*std::max_element(z,z+nv);double den=0;for(int k=0;k<nv;k++)den+=std::exp(double(z[k]-max));sum+=std::log(den)+max-z[row.t[j]];++tokens;}}++panels;req(panels<=21,"PANEL_BUDGET");req(tokens>0&&std::isfinite(sum),"LOSS");return sum/tokens;};
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~^~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:1014:34: note: declared here
+ 1014 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |                                  ^~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+m172-fit.cpp:29:490: warning: ‘void llama_batch_free(llama_batch)’ is deprecated: use llama_batch_ext_free instead [-Wdeprecated-declarations]
+   29 |  auto loss=[&](const std::vector<Row>&rows,C c){req(llama_set_adapters_lora(ctx,ad.data(),4,c.data())==0,"SET");double sum=0;int tokens=0;for(auto&row:rows){llama_memory_clear(llama_get_memory(ctx),true);auto batch=llama_batch_init(row.t.size()-1,0,1);batch.n_tokens=row.t.size()-1;for(size_t i=0;i+1<row.t.size();i++){batch.token[i]=row.t[i];batch.pos[i]=i;batch.n_seq_id[i]=1;batch.seq_id[i][0]=0;batch.logits[i]=i+1>=row.prompt;}req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);for(size_t j=row.prompt;j<row.t.size();j++){auto*z=llama_get_logits_ith(ctx,j-1);req(z,"LOGITS");float max=*std::max_element(z,z+nv);double den=0;for(int k=0;k<nv;k++)den+=std::exp(double(z[k]-max));sum+=std::log(den)+max-z[row.t[j]];++tokens;}}++panels;req(panels<=21,"PANEL_BUDGET");req(tokens>0&&std::isfinite(sum),"LOSS");return sum/tokens;};
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~^~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:988:31: note: declared here
+  988 |     DEPRECATED(LLAMA_API void llama_batch_free(struct llama_batch batch),
+      |                               ^~~~~~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+m172-reload.cpp: In lambda function:
+m172-reload.cpp:34:121: warning: ‘llama_batch llama_batch_init(int32_t, int32_t, int32_t)’ is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]
+   34 |   Capture out;double sum=0;for(auto&row:rows){llama_memory_clear(llama_get_memory(ctx),true);auto batch=llama_batch_init(row.t.size()-1,0,1);batch.n_tokens=row.t.size()-1;for(size_t i=0;i+1<row.t.size();i++){batch.token[i]=row.t[i];batch.pos[i]=i;batch.n_seq_id[i]=1;batch.seq_id[i][0]=0;batch.logits[i]=i+1>=row.prompt;}req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);for(size_t j=row.prompt;j<row.t.size();j++){auto*z=llama_get_logits_ith(ctx,j-1);req(z,"LOGITS");req(out.tokens<256,"TOKEN_BUDGET");float max=*std::max_element(z,z+nv);double den=0;for(int k=0;k<nv;k++){req(std::isfinite(z[k]),"NONFINITE_LOGIT");den+=std::exp(double(z[k]-max));}sum+=std::log(den)+max-z[row.t[j]];out.logits.insert(out.logits.end(),z,z+nv);++out.tokens;}}
+      |                                                                                                         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+In file included from m172-reload.cpp:2:
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:981:45: note: declared here
+  981 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(
+      |                                             ^~~~~~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+m172-reload.cpp:34:338: warning: ‘int32_t llama_decode(llama_context*, llama_batch)’ is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+   34 |   Capture out;double sum=0;for(auto&row:rows){llama_memory_clear(llama_get_memory(ctx),true);auto batch=llama_batch_init(row.t.size()-1,0,1);batch.n_tokens=row.t.size()-1;for(size_t i=0;i+1<row.t.size();i++){batch.token[i]=row.t[i];batch.pos[i]=i;batch.n_seq_id[i]=1;batch.seq_id[i][0]=0;batch.logits[i]=i+1>=row.prompt;}req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);for(size_t j=row.prompt;j<row.t.size();j++){auto*z=llama_get_logits_ith(ctx,j-1);req(z,"LOGITS");req(out.tokens<256,"TOKEN_BUDGET");float max=*std::max_element(z,z+nv);double den=0;for(int k=0;k<nv;k++){req(std::isfinite(z[k]),"NONFINITE_LOGIT");den+=std::exp(double(z[k]-max));}sum+=std::log(den)+max-z[row.t[j]];out.logits.insert(out.logits.end(),z,z+nv);++out.tokens;}}
+      |                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~^~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:1014:34: note: declared here
+ 1014 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |                                  ^~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+m172-reload.cpp:34:379: warning: ‘void llama_batch_free(llama_batch)’ is deprecated: use llama_batch_ext_free instead [-Wdeprecated-declarations]
+   34 |   Capture out;double sum=0;for(auto&row:rows){llama_memory_clear(llama_get_memory(ctx),true);auto batch=llama_batch_init(row.t.size()-1,0,1);batch.n_tokens=row.t.size()-1;for(size_t i=0;i+1<row.t.size();i++){batch.token[i]=row.t[i];batch.pos[i]=i;batch.n_seq_id[i]=1;batch.seq_id[i][0]=0;batch.logits[i]=i+1>=row.prompt;}req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);for(size_t j=row.prompt;j<row.t.size();j++){auto*z=llama_get_logits_ith(ctx,j-1);req(z,"LOGITS");req(out.tokens<256,"TOKEN_BUDGET");float max=*std::max_element(z,z+nv);double den=0;for(int k=0;k<nv;k++){req(std::isfinite(z[k]),"NONFINITE_LOGIT");den+=std::exp(double(z[k]-max));}sum+=std::log(den)+max-z[row.t[j]];out.logits.insert(out.logits.end(),z,z+nv);++out.tokens;}}
+      |                                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~^~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:988:31: note: declared here
+  988 |     DEPRECATED(LLAMA_API void llama_batch_free(struct llama_batch batch),
+      |                               ^~~~~~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+c45a9f037f9b114d7bdaceabd55435cc69050bb8c912bb5911a343917f1b4007  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/compiled/cal.json
+5e8756262c5db8f367ac44761955fa090a4849ce1414f5f89eaec288b659dd62  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/compiled/dev.json
+2ac5349d91ddd72ea70504ec750070e8be0522785121d0f18b4fd72eadcbff6d  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/compiled/train.json
+3e0ea976800aad3c6bf28eb3e0843e13c732d51d2ac489f3211ccb6b307cc973  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/fit-input/fit
+28d834d36c0247ab66d470c7bf37e53e4e28c4c8e77bbc28aac57dfe16546767  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/fit-input/reload
+ac2ece302f50250e2d05d97d29da4c19eeb1f947d0153d602be3f488b483561e  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/fit-input/basis0.gguf
+44ffabc2fb89bce6d0c2f7bacd67432e1f973f019e2e91305ab3e1ed68db1863  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/fit-input/basis1.gguf
+3ed049878340e3769858fbb746175b1f08a78262eed63a6b0cf33948796e91d3  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/fit-input/basis2.gguf
+ccabae3dfdc62742b9093f41ab2deabdde585ebae1b0b7c00e80aec670347c3a  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/fit-input/basis3.gguf
+17f2903ef68130c57658b664ce7cdda6ac8a42be1ba52842b687c8397180150e  /home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/fit-input/directions.npz

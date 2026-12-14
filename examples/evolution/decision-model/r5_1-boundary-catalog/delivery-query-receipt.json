@@ -1,0 +1,54 @@
+{
+  "schema": "dm1-delivery-query-receipt/v1",
+  "status": "ACTUAL_NODE_QUERY_PASS_SCOPED_ONLY",
+  "sourceHead": "ed312e84954eb0a6e46ee81cb8afd08227135cb1",
+  "sourceTree": "c3b49bcf001b15ab853163db353758215e66500e",
+  "jobId": "job_01M95QA9ZK00RW62JH7FJG4HE7",
+  "exitCode": 0,
+  "node": "v24.21.0",
+  "checks": [
+    {
+      "exactBundleFiles": 11,
+      "newSourceBlobsVerified": 4,
+      "existingCatalogVerified": 1,
+      "supplementSHA256": "0342e918f7ae8bc9662cad498eff91d3c852a31312dcb5148d60a54924b61685"
+    },
+    {
+      "status": "PASS",
+      "exactResearchQueries": 96,
+      "historicalQueries": 12,
+      "invalidQueriesRejected": 7,
+      "modeRows": 20,
+      "controlPanels": 144
+    },
+    {
+      "status": "PASS",
+      "resourcePairs": 44,
+      "historical": 12,
+      "technicalQueries": 2,
+      "invalidRejected": 5,
+      "modeRows": 20
+    },
+    {
+      "status": "PASS",
+      "deliveryQueries": 4,
+      "crossScopeRejects": 4,
+      "scopeSeparation": true,
+      "verifiedModels": 32,
+      "reproducedModels": 2
+    }
+  ],
+  "transport": {
+    "firstJob": "job_01M95Q0DSF0091AQMV1NZMPN0Q",
+    "firstResult": "DOWNLOAD_UNEXPECTED_EOF",
+    "secondJob": "job_01M95Q2XG0007JXTAEQ32R25XM",
+    "secondResult": "DOWNLOAD_TIMEOUT",
+    "bundleWriteJob": "job_01M95Q7QJK00RKX89J3E8EPJJT",
+    "resolution": "transfer exact complete files retrieved via GitHub connector to temporary authorized test workspace; verify each Git blob before actual Node tests; cleanup"
+  },
+  "limits": [
+    "7 original test files plus four new evidence source files rechecked; previous source verification retained, not all original sources downloaded again",
+    "no model fit, independent evaluation or business qualification",
+    "all current formal dependencies unchanged"
+  ]
+}

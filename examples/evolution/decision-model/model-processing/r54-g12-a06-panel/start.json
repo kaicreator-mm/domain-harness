@@ -1,0 +1,21 @@
+{
+  "pins": {
+    "modelSha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "modelBytes": 6975879296,
+    "directorySha256": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+    "directorySource": "E26 actual inventory; whole file rehash matches",
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "libraries": 22
+  },
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "wallLimit": 180,
+  "sourceDigest": "874572d73a76a9eecb7062d63c0dfb1762326b3200f9191c6d9f30462f2f6467",
+  "binarySHA256": "02b646a3288bb23c558af69371106100ef64d46dba55322de64ca8dc5a5f93e7"
+}

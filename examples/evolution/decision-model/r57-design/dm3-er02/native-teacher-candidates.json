@@ -1,0 +1,1032 @@
+{
+  "schema": "dh-r57-er02-native-teacher-candidates/v1",
+  "status": "LOCAL_TRAIN_CANDIDATE_PREPARATION_ONLY",
+  "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+  "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+  "rows": [
+    {
+      "caseId": "local-teacher-en-0-q1-0",
+      "family": "local-teacher-en-0-q1",
+      "language": "en",
+      "input": {
+        "text": "Show me the estimated total for this confirmed order.",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-0-q1-1",
+      "family": "local-teacher-en-0-q1",
+      "language": "en",
+      "input": {
+        "text": "Keep the confirmed order as it is; leave the estimate for later.",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-0-q4-0",
+      "family": "local-teacher-en-0-q4",
+      "language": "en",
+      "input": {
+        "text": "Show me the estimated total for this confirmed order.",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-0-q4-1",
+      "family": "local-teacher-en-0-q4",
+      "language": "en",
+      "input": {
+        "text": "Keep the confirmed order as it is; leave the estimate for later.",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-0-q7-0",
+      "family": "local-teacher-en-0-q7",
+      "language": "en",
+      "input": {
+        "text": "Show me the estimated total for this confirmed order.",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-0-q7-1",
+      "family": "local-teacher-en-0-q7",
+      "language": "en",
+      "input": {
+        "text": "Keep the confirmed order as it is; leave the estimate for later.",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-1-q1-0",
+      "family": "local-teacher-en-1-q1",
+      "language": "en",
+      "input": {
+        "text": "Please calculate a preview of the current confirmed total.",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-1-q1-1",
+      "family": "local-teacher-en-1-q1",
+      "language": "en",
+      "input": {
+        "text": "Please leave the current confirmed total unpreviewed.",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-1-q4-0",
+      "family": "local-teacher-en-1-q4",
+      "language": "en",
+      "input": {
+        "text": "Please calculate a preview of the current confirmed total.",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-1-q4-1",
+      "family": "local-teacher-en-1-q4",
+      "language": "en",
+      "input": {
+        "text": "Please leave the current confirmed total unpreviewed.",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-1-q7-0",
+      "family": "local-teacher-en-1-q7",
+      "language": "en",
+      "input": {
+        "text": "Please calculate a preview of the current confirmed total.",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-1-q7-1",
+      "family": "local-teacher-en-1-q7",
+      "language": "en",
+      "input": {
+        "text": "Please leave the current confirmed total unpreviewed.",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-2-q1-0",
+      "family": "local-teacher-en-2-q1",
+      "language": "en",
+      "input": {
+        "text": "I would like a price estimate for the order we confirmed.",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-2-q1-1",
+      "family": "local-teacher-en-2-q1",
+      "language": "en",
+      "input": {
+        "text": "I would rather not see an estimate for the order we confirmed.",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-2-q4-0",
+      "family": "local-teacher-en-2-q4",
+      "language": "en",
+      "input": {
+        "text": "I would like a price estimate for the order we confirmed.",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-2-q4-1",
+      "family": "local-teacher-en-2-q4",
+      "language": "en",
+      "input": {
+        "text": "I would rather not see an estimate for the order we confirmed.",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-2-q7-0",
+      "family": "local-teacher-en-2-q7",
+      "language": "en",
+      "input": {
+        "text": "I would like a price estimate for the order we confirmed.",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-2-q7-1",
+      "family": "local-teacher-en-2-q7",
+      "language": "en",
+      "input": {
+        "text": "I would rather not see an estimate for the order we confirmed.",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-3-q1-0",
+      "family": "local-teacher-en-3-q1",
+      "language": "en",
+      "input": {
+        "text": "Display the tentative total for the confirmed items.",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-3-q1-1",
+      "family": "local-teacher-en-3-q1",
+      "language": "en",
+      "input": {
+        "text": "Hold off on displaying the tentative total for the confirmed items.",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-3-q4-0",
+      "family": "local-teacher-en-3-q4",
+      "language": "en",
+      "input": {
+        "text": "Display the tentative total for the confirmed items.",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-3-q4-1",
+      "family": "local-teacher-en-3-q4",
+      "language": "en",
+      "input": {
+        "text": "Hold off on displaying the tentative total for the confirmed items.",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-3-q7-0",
+      "family": "local-teacher-en-3-q7",
+      "language": "en",
+      "input": {
+        "text": "Display the tentative total for the confirmed items.",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-en-3-q7-1",
+      "family": "local-teacher-en-3-q7",
+      "language": "en",
+      "input": {
+        "text": "Hold off on displaying the tentative total for the confirmed items.",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-0-q1-0",
+      "family": "local-teacher-zh-0-q1",
+      "language": "zh",
+      "input": {
+        "text": "请显示已确认订单的预计金额。",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-0-q1-1",
+      "family": "local-teacher-zh-0-q1",
+      "language": "zh",
+      "input": {
+        "text": "先保留已确认订单，暂时不看预计金额。",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-0-q4-0",
+      "family": "local-teacher-zh-0-q4",
+      "language": "zh",
+      "input": {
+        "text": "请显示已确认订单的预计金额。",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-0-q4-1",
+      "family": "local-teacher-zh-0-q4",
+      "language": "zh",
+      "input": {
+        "text": "先保留已确认订单，暂时不看预计金额。",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-0-q7-0",
+      "family": "local-teacher-zh-0-q7",
+      "language": "zh",
+      "input": {
+        "text": "请显示已确认订单的预计金额。",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-0-q7-1",
+      "family": "local-teacher-zh-0-q7",
+      "language": "zh",
+      "input": {
+        "text": "先保留已确认订单，暂时不看预计金额。",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-1-q1-0",
+      "family": "local-teacher-zh-1-q1",
+      "language": "zh",
+      "input": {
+        "text": "帮我查看当前确认商品的费用预估。",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-1-q1-1",
+      "family": "local-teacher-zh-1-q1",
+      "language": "zh",
+      "input": {
+        "text": "当前确认商品的费用预估先不用显示。",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-1-q4-0",
+      "family": "local-teacher-zh-1-q4",
+      "language": "zh",
+      "input": {
+        "text": "帮我查看当前确认商品的费用预估。",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-1-q4-1",
+      "family": "local-teacher-zh-1-q4",
+      "language": "zh",
+      "input": {
+        "text": "当前确认商品的费用预估先不用显示。",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-1-q7-0",
+      "family": "local-teacher-zh-1-q7",
+      "language": "zh",
+      "input": {
+        "text": "帮我查看当前确认商品的费用预估。",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-1-q7-1",
+      "family": "local-teacher-zh-1-q7",
+      "language": "zh",
+      "input": {
+        "text": "当前确认商品的费用预估先不用显示。",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-2-q1-0",
+      "family": "local-teacher-zh-2-q1",
+      "language": "zh",
+      "input": {
+        "text": "我想看看这笔确认订单的报价预估。",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-2-q1-1",
+      "family": "local-teacher-zh-2-q1",
+      "language": "zh",
+      "input": {
+        "text": "这笔确认订单的报价预估我暂时不想看。",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-2-q4-0",
+      "family": "local-teacher-zh-2-q4",
+      "language": "zh",
+      "input": {
+        "text": "我想看看这笔确认订单的报价预估。",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-2-q4-1",
+      "family": "local-teacher-zh-2-q4",
+      "language": "zh",
+      "input": {
+        "text": "这笔确认订单的报价预估我暂时不想看。",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-2-q7-0",
+      "family": "local-teacher-zh-2-q7",
+      "language": "zh",
+      "input": {
+        "text": "我想看看这笔确认订单的报价预估。",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-2-q7-1",
+      "family": "local-teacher-zh-2-q7",
+      "language": "zh",
+      "input": {
+        "text": "这笔确认订单的报价预估我暂时不想看。",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-3-q1-0",
+      "family": "local-teacher-zh-3-q1",
+      "language": "zh",
+      "input": {
+        "text": "请展示已确认商品的预计合计。",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 1
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-3-q1-1",
+      "family": "local-teacher-zh-3-q1",
+      "language": "zh",
+      "input": {
+        "text": "已确认商品的预计合计晚点再展示。",
+        "confirmedUpdatedQuantity": 1,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-3-q4-0",
+      "family": "local-teacher-zh-3-q4",
+      "language": "zh",
+      "input": {
+        "text": "请展示已确认商品的预计合计。",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 4
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-3-q4-1",
+      "family": "local-teacher-zh-3-q4",
+      "language": "zh",
+      "input": {
+        "text": "已确认商品的预计合计晚点再展示。",
+        "confirmedUpdatedQuantity": 4,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-3-q7-0",
+      "family": "local-teacher-zh-3-q7",
+      "language": "zh",
+      "input": {
+        "text": "请展示已确认商品的预计合计。",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "preview",
+        "quantity": 7
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    },
+    {
+      "caseId": "local-teacher-zh-3-q7-1",
+      "family": "local-teacher-zh-3-q7",
+      "language": "zh",
+      "input": {
+        "text": "已确认商品的预计合计晚点再展示。",
+        "confirmedUpdatedQuantity": 7,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": {
+        "action": "ask",
+        "quantity": null
+      },
+      "split": "TRAIN_CANDIDATE_ONLY",
+      "source": "NATIVE_TEMPLATE",
+      "independentSeal": null,
+      "studentRelease": false
+    }
+  ],
+  "counts": {
+    "rows": 48,
+    "families": 24,
+    "uniqueTexts": 16,
+    "exactTextOverlapWithPrior30Dev": 0,
+    "structuralFactConsistency": 48
+  },
+  "limits": [
+    "Native templates only; same text reused across quantities, not 24 independent language families.",
+    "No independent semantic seal, no claim of generalization, no student release or training.",
+    "Exact-text overlap check only against the prior visible 30-case development diagnostic; no heldout access."
+  ],
+  "dispatch": false,
+  "qualification": false,
+  "studentRelease": false,
+  "newModelCalls": 0
+}

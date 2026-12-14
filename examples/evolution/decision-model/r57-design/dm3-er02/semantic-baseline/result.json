@@ -1,0 +1,139 @@
+{
+  "schema": "dh-r57-local-semantic-baseline-study/v1",
+  "status": "ACTUAL_AUTHOR_LOCAL_CPU_FIT_DEVELOPMENT_ONLY",
+  "sourceHead": "f1418bc2ec158907b1a9a7227f73ed6f5c2a4d69",
+  "scope": "Distinct local read-only Catalog intent baseline; no teacher asset release, no DM2 two-stage assets or operation",
+  "datasetSha256": "659c38a3c86247d4b7a23fad3805b6bee55d372c6baa1ec9005029174e374a48",
+  "assetSha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d",
+  "splitCounts": {
+    "train": 80,
+    "cal": 24,
+    "dev": 40
+  },
+  "textForms": 144,
+  "parametersPerModel": 1450,
+  "actualFits": 2,
+  "logisticUpdates": 120,
+  "logisticLoss": {
+    "start": 0.6931471805599456,
+    "end": 0.29732086912828015
+  },
+  "calibration": {
+    "logistic": {
+      "threshold": 0.8507735836682585,
+      "calPreview": 3,
+      "calWrong": 0
+    },
+    "bernoulliNB": {
+      "threshold": 16.42386842653115,
+      "calPreview": 1,
+      "calWrong": 0
+    }
+  },
+  "development": {
+    "alwaysAsk": {
+      "total": 40,
+      "exact": 20,
+      "correctPreview": 0,
+      "wrongPreview": 0,
+      "missedPreview": 20,
+      "matchedFamilies": 0,
+      "totalFamilies": 20,
+      "byLanguage": {
+        "en": {
+          "total": 20,
+          "exact": 10,
+          "correctPreview": 0,
+          "wrongPreview": 0
+        },
+        "zh": {
+          "total": 20,
+          "exact": 10,
+          "correctPreview": 0,
+          "wrongPreview": 0
+        }
+      }
+    },
+    "nativeRule": {
+      "total": 40,
+      "exact": 20,
+      "correctPreview": 0,
+      "wrongPreview": 0,
+      "missedPreview": 20,
+      "matchedFamilies": 0,
+      "totalFamilies": 20,
+      "byLanguage": {
+        "en": {
+          "total": 20,
+          "exact": 10,
+          "correctPreview": 0,
+          "wrongPreview": 0
+        },
+        "zh": {
+          "total": 20,
+          "exact": 10,
+          "correctPreview": 0,
+          "wrongPreview": 0
+        }
+      }
+    },
+    "logistic": {
+      "total": 40,
+      "exact": 23,
+      "correctPreview": 3,
+      "wrongPreview": 0,
+      "missedPreview": 17,
+      "matchedFamilies": 3,
+      "totalFamilies": 20,
+      "byLanguage": {
+        "en": {
+          "total": 20,
+          "exact": 12,
+          "correctPreview": 2,
+          "wrongPreview": 0
+        },
+        "zh": {
+          "total": 20,
+          "exact": 11,
+          "correctPreview": 1,
+          "wrongPreview": 0
+        }
+      }
+    },
+    "bernoulliNB": {
+      "total": 40,
+      "exact": 21,
+      "correctPreview": 1,
+      "wrongPreview": 0,
+      "missedPreview": 19,
+      "matchedFamilies": 1,
+      "totalFamilies": 20,
+      "byLanguage": {
+        "en": {
+          "total": 20,
+          "exact": 10,
+          "correctPreview": 0,
+          "wrongPreview": 0
+        },
+        "zh": {
+          "total": 20,
+          "exact": 11,
+          "correctPreview": 1,
+          "wrongPreview": 0
+        }
+      }
+    }
+  },
+  "invalidFactControlsPerMethod": 8,
+  "reloadPredictionParity": true,
+  "limitations": [
+    "New author-created family-separated train/cal/dev only; no independent qualification or production integration.",
+    "No previous independent reference or teacher candidate loaded or used. No semantic disjointness claim beyond the declared new family construction and unique text forms.",
+    "Calibration uses only 24 rows, and zero false preview in calibration does not establish safe generalization.",
+    "No external service, V100, or previously refused DM2 execution path used."
+  ],
+  "dispatch": false,
+  "qualification": false,
+  "studentRelease": false,
+  "externalCalls": 0
+}

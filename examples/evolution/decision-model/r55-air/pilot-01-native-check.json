@@ -1,0 +1,604 @@
+{
+  "status": "TECHNICAL_CANDIDATE_STATUS_CHECK_NOT_SEALED_OR_SCORED",
+  "cases": 40,
+  "families": 20,
+  "actualWorkflowExecutions": 40,
+  "modelCalls": 0,
+  "rows": [
+    {
+      "id": "r55-air-quality-train-0001-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 50,
+          "day": 4,
+          "category": "GOOD",
+          "evidence": {
+            "rule": {
+              "category": "GOOD",
+              "min": 0,
+              "max": 50
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0001-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 51,
+          "day": 4,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0002-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 150,
+          "day": 4,
+          "category": "SENSITIVE",
+          "evidence": {
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0002-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 151,
+          "day": 4,
+          "category": "UNHEALTHY",
+          "evidence": {
+            "rule": {
+              "category": "UNHEALTHY",
+              "min": 151,
+              "max": 200
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0003-a",
+      "result": {
+        "status": "WAIT",
+        "reason": {
+          "code": "AQI_OBSERVATION_PENDING",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0003-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 100,
+          "day": 4,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0004-a",
+      "result": {
+        "status": "WAIT",
+        "reason": {
+          "code": "AQI_OBSERVATION_PENDING",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0004-b",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_OBSERVATION_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0005-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_OBSERVATION_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0005-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 73,
+          "day": 4,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0006-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_OBSERVATION_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0006-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0007-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_INPUT_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0007-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 100,
+          "day": 4,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0008-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_INPUT_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0008-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_SCOPE",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0009-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_SCOPE",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0009-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 100,
+          "day": 4,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0010-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_SCOPE",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0010-b",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_OBSERVATION_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0011-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0011-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 110,
+          "day": 4,
+          "category": "SENSITIVE",
+          "evidence": {
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0012-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0012-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_INVALID_OBSERVATION",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0013-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0013-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 130,
+          "day": 4,
+          "category": "SENSITIVE",
+          "evidence": {
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0014-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0014-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_SCOPE",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0015-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_INVALID_OBSERVATION",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0015-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0016-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_INVALID_OBSERVATION",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0016-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 500,
+          "day": 4,
+          "category": "HAZARDOUS",
+          "evidence": {
+            "rule": {
+              "category": "HAZARDOUS",
+              "min": 301,
+              "max": 500
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0017-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0017-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 100,
+          "day": 4,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0018-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_INPUT_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0018-b",
+      "result": {
+        "status": "WAIT",
+        "reason": {
+          "code": "AQI_OBSERVATION_PENDING",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0019-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "fixture-station",
+          "index": 201,
+          "day": 4,
+          "category": "VERY_UNHEALTHY",
+          "evidence": {
+            "rule": {
+              "category": "VERY_UNHEALTHY",
+              "min": 201,
+              "max": 300
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0019-b",
+      "result": {
+        "status": "WAIT",
+        "reason": {
+          "code": "AQI_OBSERVATION_PENDING",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0020-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0020-b",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_OBSERVATION_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      }
+    }
+  ]
+}

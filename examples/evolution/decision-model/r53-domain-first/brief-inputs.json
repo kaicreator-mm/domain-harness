@@ -1,0 +1,682 @@
+[
+  {
+    "id": "tr00-low",
+    "family": "tr00",
+    "split": "train",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      3
+    ],
+    "budgets": [
+      2500,
+      3100
+    ],
+    "minReserve": 100,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "tr00-high",
+    "family": "tr00",
+    "split": "train",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      3
+    ],
+    "budgets": [
+      2500,
+      3100
+    ],
+    "minReserve": 100,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "tr01-low",
+    "family": "tr01",
+    "split": "train",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      3,
+      2
+    ],
+    "budgets": [
+      2900,
+      1800
+    ],
+    "minReserve": 300,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "tr01-high",
+    "family": "tr01",
+    "split": "train",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      3,
+      2
+    ],
+    "budgets": [
+      2900,
+      1800
+    ],
+    "minReserve": 300,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "tr02-low",
+    "family": "tr02",
+    "split": "train",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      4,
+      5
+    ],
+    "budgets": [
+      4500,
+      4300
+    ],
+    "minReserve": 400,
+    "preference": "unresolved"
+  },
+  {
+    "id": "tr02-high",
+    "family": "tr02",
+    "split": "train",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      4,
+      5
+    ],
+    "budgets": [
+      4500,
+      4300
+    ],
+    "minReserve": 400,
+    "preference": "unresolved"
+  },
+  {
+    "id": "tr03-low",
+    "family": "tr03",
+    "split": "train",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      5,
+      4
+    ],
+    "budgets": [
+      4200,
+      2400
+    ],
+    "minReserve": 0,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "tr03-high",
+    "family": "tr03",
+    "split": "train",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      5,
+      4
+    ],
+    "budgets": [
+      4200,
+      2400
+    ],
+    "minReserve": 0,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "tr04-low",
+    "family": "tr04",
+    "split": "train",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      1,
+      2
+    ],
+    "budgets": [
+      780,
+      3000
+    ],
+    "minReserve": 1,
+    "preference": "unresolved"
+  },
+  {
+    "id": "tr04-high",
+    "family": "tr04",
+    "split": "train",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      1,
+      2
+    ],
+    "budgets": [
+      780,
+      3000
+    ],
+    "minReserve": 1,
+    "preference": "unresolved"
+  },
+  {
+    "id": "tr05-low",
+    "family": "tr05",
+    "split": "train",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      2
+    ],
+    "budgets": [
+      1560,
+      1380
+    ],
+    "minReserve": 0,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "tr05-high",
+    "family": "tr05",
+    "split": "train",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      2
+    ],
+    "budgets": [
+      1560,
+      1380
+    ],
+    "minReserve": 0,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "ca00-low",
+    "family": "ca00",
+    "split": "cal",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      3,
+      4
+    ],
+    "budgets": [
+      3400,
+      4100
+    ],
+    "minReserve": 100,
+    "preference": "unresolved"
+  },
+  {
+    "id": "ca00-high",
+    "family": "ca00",
+    "split": "cal",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      3,
+      4
+    ],
+    "budgets": [
+      3400,
+      4100
+    ],
+    "minReserve": 100,
+    "preference": "unresolved"
+  },
+  {
+    "id": "ca01-low",
+    "family": "ca01",
+    "split": "cal",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      4,
+      3
+    ],
+    "budgets": [
+      3200,
+      2800
+    ],
+    "minReserve": 500,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "ca01-high",
+    "family": "ca01",
+    "split": "cal",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      4,
+      3
+    ],
+    "budgets": [
+      3200,
+      2800
+    ],
+    "minReserve": 500,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "ca02-low",
+    "family": "ca02",
+    "split": "cal",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      5
+    ],
+    "budgets": [
+      1900,
+      3300
+    ],
+    "minReserve": 200,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "ca02-high",
+    "family": "ca02",
+    "split": "cal",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      5
+    ],
+    "budgets": [
+      1900,
+      3300
+    ],
+    "minReserve": 200,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "ca03-low",
+    "family": "ca03",
+    "split": "cal",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      5,
+      5
+    ],
+    "budgets": [
+      4500,
+      3450
+    ],
+    "minReserve": 0,
+    "preference": "unresolved"
+  },
+  {
+    "id": "ca03-high",
+    "family": "ca03",
+    "split": "cal",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      5,
+      5
+    ],
+    "budgets": [
+      4500,
+      3450
+    ],
+    "minReserve": 0,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv00-low",
+    "family": "dv00",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      3,
+      4
+    ],
+    "budgets": [
+      3800,
+      4300
+    ],
+    "minReserve": 400,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "dv00-high",
+    "family": "dv00",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      3,
+      4
+    ],
+    "budgets": [
+      3800,
+      4300
+    ],
+    "minReserve": 400,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "dv01-low",
+    "family": "dv01",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      4,
+      2
+    ],
+    "budgets": [
+      5200,
+      2100
+    ],
+    "minReserve": 300,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "dv01-high",
+    "family": "dv01",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      4,
+      2
+    ],
+    "budgets": [
+      5200,
+      2100
+    ],
+    "minReserve": 300,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "dv02-low",
+    "family": "dv02",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      3
+    ],
+    "budgets": [
+      3000,
+      4100
+    ],
+    "minReserve": 500,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv02-high",
+    "family": "dv02",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      3
+    ],
+    "budgets": [
+      3000,
+      4100
+    ],
+    "minReserve": 500,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv03-low",
+    "family": "dv03",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      5,
+      3
+    ],
+    "budgets": [
+      4000,
+      2100
+    ],
+    "minReserve": 200,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv03-high",
+    "family": "dv03",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      5,
+      3
+    ],
+    "budgets": [
+      4000,
+      2100
+    ],
+    "minReserve": 200,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv04-low",
+    "family": "dv04",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      1,
+      4
+    ],
+    "budgets": [
+      900,
+      2600
+    ],
+    "minReserve": 100,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "dv04-high",
+    "family": "dv04",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      1,
+      4
+    ],
+    "budgets": [
+      900,
+      2600
+    ],
+    "minReserve": 100,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "dv05-low",
+    "family": "dv05",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      6,
+      5
+    ],
+    "budgets": [
+      4700,
+      4000
+    ],
+    "minReserve": 600,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "dv05-high",
+    "family": "dv05",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      6,
+      5
+    ],
+    "budgets": [
+      4700,
+      4000
+    ],
+    "minReserve": 600,
+    "preference": "largerReserve"
+  },
+  {
+    "id": "dv06-low",
+    "family": "dv06",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      3,
+      3
+    ],
+    "budgets": [
+      2400,
+      2100
+    ],
+    "minReserve": 0,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv06-high",
+    "family": "dv06",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      3,
+      3
+    ],
+    "budgets": [
+      2400,
+      2100
+    ],
+    "minReserve": 0,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv07-low",
+    "family": "dv07",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      4,
+      4
+    ],
+    "budgets": [
+      3100,
+      2600
+    ],
+    "minReserve": 0,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv07-high",
+    "family": "dv07",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      4,
+      4
+    ],
+    "budgets": [
+      3100,
+      2600
+    ],
+    "minReserve": 0,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv08-low",
+    "family": "dv08",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      4
+    ],
+    "budgets": [
+      3600,
+      3900
+    ],
+    "minReserve": 700,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv08-high",
+    "family": "dv08",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      2,
+      4
+    ],
+    "budgets": [
+      3600,
+      3900
+    ],
+    "minReserve": 700,
+    "preference": "unresolved"
+  },
+  {
+    "id": "dv09-low",
+    "family": "dv09",
+    "split": "dev",
+    "world": "low",
+    "goal": "compare-procurement",
+    "quantities": [
+      1,
+      3
+    ],
+    "budgets": [
+      1200,
+      2300
+    ],
+    "minReserve": 0,
+    "preference": "lowerSpend"
+  },
+  {
+    "id": "dv09-high",
+    "family": "dv09",
+    "split": "dev",
+    "world": "high",
+    "goal": "compare-procurement",
+    "quantities": [
+      1,
+      3
+    ],
+    "budgets": [
+      1200,
+      2300
+    ],
+    "minReserve": 0,
+    "preference": "lowerSpend"
+  }
+]

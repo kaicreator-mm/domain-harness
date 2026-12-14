@@ -1,0 +1,38 @@
+{
+  "schema": "dh-domain-decision-training/v1",
+  "id": "r59-rfe-workshop-reference-projection",
+  "projectionRevision": "1",
+  "contracts": [
+    {
+      "id": "workshop.schedule-goal",
+      "contextKeys": [
+        "currentPolicy",
+        "scenarioOptions",
+        "task",
+        "utterance",
+        "visiblePriorTurn"
+      ],
+      "requiredContextKeys": [
+        "utterance"
+      ],
+      "candidateIds": [
+        "current",
+        "what-if"
+      ],
+      "nativeBoundary": "native independent user confirmation and solver/verification; never create a scenario"
+    }
+  ],
+  "abstainDefinition": "The visible request and context do not establish a unique eligible intent. Ask or defer.",
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "referenceSeal": {
+    "manifestSha256": "428ecbda43c7c1f7561a97a45c7218658e131413fe32f72d5907b83a4d9a1cbe",
+    "policySha256": "e13803dc422e16efb48dc648cd182133dac236809d405793e3055b1cf4a17fab"
+  },
+  "backend": {
+    "kind": "projection-only",
+    "execution": "NO_FIT_NO_MODEL"
+  }
+}

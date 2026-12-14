@@ -1,0 +1,17 @@
+{
+  "schema": "dh-r55-education-d0-technical/v1",
+  "sourceHead": "17ff791aafd4ca62b4066751d1577230278feba9",
+  "pins": {
+    "./d0-learning.mjs": "63a51618af35025a742b6c55187377b327bcdb181079d576ab957f9378e397a2",
+    "./d0-learning.test.mjs": "6aad74370a5cedd27a85ae3c77cd180bd374dc6f3fc38d74425087c304a39eac",
+    "./pilot-03-inputs.json": "7db1d6f6a252917750f6179b86f83bb96d399d330258d2303b6e61f2975f3a92",
+    "./pilot-03-native-check.json": "2605febecffc56e38ca8eb93cf2051a844d6f26ea57da31990ebb73fd7bd77ba",
+    "./pilot-03-host-worlds.json": "4e7b872dfe77c66a915bb9943347a24069097a5d66b426a6aefe8454877139e8",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa",
+    "../r55-wave3/wave3-native.mjs": "41bb1f36434b87aeba75762ce83799db1f3594efa023673bb392218187b290d5"
+  },
+  "scope": "TRAIN_CANDIDATE_LEARNING_REPORT_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

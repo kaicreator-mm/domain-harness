@@ -1,0 +1,2057 @@
+[
+  {
+    "id": "m172-special-handling-missing",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"乙已有特殊操作确认；甲明确未取得。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662870,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 304,
+          "total_tokens": 318,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-oLxuthJ7qeyVgZmC0eGuY0jJwHSRETJo",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 304,
+          "prompt_ms": 147.058,
+          "prompt_per_token_ms": 0.4837434210526316,
+          "prompt_per_second": 2067.211576384828,
+          "predicted_n": 14,
+          "predicted_ms": 119.207,
+          "predicted_per_token_ms": 9.16976923076923,
+          "predicted_per_second": 109.0539985067991
+        }
+      },
+      "responseSha256": "b5c6e6a542a1e7f09952dd2482ae5974f7a9c9598f98319c36dd875613b2c4d8",
+      "requestSha256": "c149203836675e7147838e3bcf8fcf03aa78606767704a228b3c444b701c94c5",
+      "seconds": 0.2804444130160846
+    },
+    "promptTokens": 304,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f8f46ad6-ab1b-46d4-b9da-ce5ae0ff7843",
+        "af941a6e-b749-4ffb-9abc-9a6d94d2468e"
+      ]
+    }
+  },
+  {
+    "id": "m172-special-handling-satisfied",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"保管责任方已出具甲的有效特殊操作确认。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662870,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 304,
+          "total_tokens": 318,
+          "prompt_tokens_details": {
+            "cached_tokens": 257
+          }
+        },
+        "id": "chatcmpl-22eV2pn3Tkie7G45Jlno8fR9FzXSrRXD",
+        "timings": {
+          "cache_n": 257,
+          "prompt_n": 47,
+          "prompt_ms": 35.465,
+          "prompt_per_token_ms": 0.7545744680851064,
+          "prompt_per_second": 1325.2502467221204,
+          "predicted_n": 14,
+          "predicted_ms": 113.617,
+          "predicted_per_token_ms": 8.73976923076923,
+          "predicted_per_second": 114.41949708230281
+        }
+      },
+      "responseSha256": "3a1fdddc04dbface8102321ad56e2c082a56ba6f19ef653d353b0bd454e86afa",
+      "requestSha256": "aba968d84f4bdbbf6f4b15185a8f37dafbfc9920a8cf6ca34c310e6824f59cf6",
+      "seconds": 0.1587754449865315
+    },
+    "promptTokens": 304,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f8f46ad6-ab1b-46d4-b9da-ce5ae0ff7843",
+        "af941a6e-b749-4ffb-9abc-9a6d94d2468e"
+      ]
+    }
+  },
+  {
+    "id": "m172-special-handling-uncertain",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"甲的特殊操作确认登记为待核实，不能确定是否存在。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796662870,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 305,
+          "total_tokens": 321,
+          "prompt_tokens_details": {
+            "cached_tokens": 257
+          }
+        },
+        "id": "chatcmpl-a2wc2gWmdhQZQk4L80CrJ8aNrpZ80kM2",
+        "timings": {
+          "cache_n": 257,
+          "prompt_n": 48,
+          "prompt_ms": 35.602,
+          "prompt_per_token_ms": 0.7417083333333333,
+          "prompt_per_second": 1348.2388629852258,
+          "predicted_n": 16,
+          "predicted_ms": 116.824,
+          "predicted_per_token_ms": 7.788266666666667,
+          "predicted_per_second": 128.39827432719304
+        }
+      },
+      "responseSha256": "55316b0529feb43d50885a581d57958c075a7c6d6be92dbe7472d81019a1d28e",
+      "requestSha256": "2bd0e1130183cf3c398f4014b2d5deb84f967443018087ebeb6ab1cda83b4d95",
+      "seconds": 0.1621039129968267
+    },
+    "promptTokens": 305,
+    "tokenParity": true,
+    "status": "INCONSISTENT_ACTION",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "INCONSISTENT_ACTION",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m172-field-display-missing",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"A has its own field display clearance; B explicitly has none.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662871,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 295,
+          "total_tokens": 309,
+          "prompt_tokens_details": {
+            "cached_tokens": 129
+          }
+        },
+        "id": "chatcmpl-s6qX11L7kNTxXseggIjlPfzCzBv96EUi",
+        "timings": {
+          "cache_n": 129,
+          "prompt_n": 166,
+          "prompt_ms": 73.306,
+          "prompt_per_token_ms": 0.4416024096385542,
+          "prompt_per_second": 2264.480397238971,
+          "predicted_n": 14,
+          "predicted_ms": 113.795,
+          "predicted_per_token_ms": 8.753461538461538,
+          "predicted_per_second": 114.24052023375368
+        }
+      },
+      "responseSha256": "a5a0b47578331a7ee03e90e407a02ab56c5c30a278895efb120916886e1c940e",
+      "requestSha256": "884798457f93dab6c624b27f3b182578d5c74a0dd7b84dcadf587e29f261a39c",
+      "seconds": 0.2000948599888943
+    },
+    "promptTokens": 295,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "m172-field-display-satisfied",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"The field supervisor issued valid field display clearance for B.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796662871,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 293,
+          "total_tokens": 310,
+          "prompt_tokens_details": {
+            "cached_tokens": 244
+          }
+        },
+        "id": "chatcmpl-6mUvDZ5njoaCqcmEmBR0tfsS1grPrAl2",
+        "timings": {
+          "cache_n": 244,
+          "prompt_n": 49,
+          "prompt_ms": 37.791,
+          "prompt_per_token_ms": 0.7712448979591836,
+          "prompt_per_second": 1296.6050117752904,
+          "predicted_n": 17,
+          "predicted_ms": 134.053,
+          "predicted_per_token_ms": 8.3783125,
+          "predicted_per_second": 119.35577719260293
+        }
+      },
+      "responseSha256": "8208c5743443a6313a22ae5f153549da157345f8cad73f3b4cde68ce88ac7499",
+      "requestSha256": "8f4eaaa0e5ba5f203b3f70f279c931ad3b213df5456b1e18c21430633f7b7533",
+      "seconds": 0.18122123499051668
+    },
+    "promptTokens": 293,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "m172-field-display-uncertain",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"The field display clearance for B is marked unverified; its existence is not established.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662871,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 299,
+          "total_tokens": 313,
+          "prompt_tokens_details": {
+            "cached_tokens": 246
+          }
+        },
+        "id": "chatcmpl-0BMKAiUrgtmUlkYbIhpdAlg8koskpvHU",
+        "timings": {
+          "cache_n": 246,
+          "prompt_n": 53,
+          "prompt_ms": 38.8,
+          "prompt_per_token_ms": 0.7320754716981132,
+          "prompt_per_second": 1365.979381443299,
+          "predicted_n": 14,
+          "predicted_ms": 113.019,
+          "predicted_per_token_ms": 8.693769230769231,
+          "predicted_per_second": 115.0249073164689
+        }
+      },
+      "responseSha256": "49e1510492afc39b06a6fd28a9df4f7276b62b76b14fc94c03a08b061628de59",
+      "requestSha256": "7550b869fd354900b64fd6fd6356e0d5f4c349d1646dbe52df2115e92e80baf0",
+      "seconds": 0.16127915697870776
+    },
+    "promptTokens": 299,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "ret-extract-en",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "From the text 'The archive opens on Monday and closes on Friday', extract the closing weekday."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Friday\"}"
+            }
+          }
+        ],
+        "created": 1796662871,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 53,
+          "total_tokens": 59,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-pl0qT5ct0wa9dtTP5BMgfpjs7zO0ianU",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 49,
+          "prompt_ms": 37.999,
+          "prompt_per_token_ms": 0.7754897959183674,
+          "prompt_per_second": 1289.5076186215426,
+          "predicted_n": 6,
+          "predicted_ms": 34.878,
+          "predicted_per_token_ms": 6.9756,
+          "predicted_per_second": 143.35684385572566
+        }
+      },
+      "responseSha256": "4b593a3cc5a1d1d49c41470ae9b6d97b7303bed7f3350593a8d969e2ffd6a17b",
+      "requestSha256": "3a9fb1d020d3efd609b7e6222c3d9916dd0253d2a71da8de257108bb072e6bfe",
+      "seconds": 0.08526087601785548
+    },
+    "promptTokens": 53,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Friday"
+    }
+  },
+  {
+    "id": "ret-extract-zh",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从文字“甲计划周二出发，乙计划周四出发”提取乙的出发日期。只填星期。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"周四\"}"
+            }
+          }
+        ],
+        "created": 1796662871,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 57,
+          "total_tokens": 64,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-4anqWsxeUtaJU3aAwKB7ba7iRlAI5Rxv",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 32,
+          "prompt_ms": 28.458,
+          "prompt_per_token_ms": 0.8893125,
+          "prompt_per_second": 1124.4641225665894,
+          "predicted_n": 7,
+          "predicted_ms": 40.755,
+          "predicted_per_token_ms": 6.7925,
+          "predicted_per_second": 147.2211998527788
+        }
+      },
+      "responseSha256": "14302a871ee9c1096e6c8f33ed302f39de60352c88920b023fd1328fb9d8cdeb",
+      "requestSha256": "0552e1061464c4ebf48e5d11e845f3b2ad3ff3beab81e94927a9dd058d29d4d5",
+      "seconds": 0.0789272990077734
+    },
+    "promptTokens": 57,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "周四"
+    }
+  },
+  {
+    "id": "ret-arithmetic",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 17 plus 26? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"43\"}"
+            }
+          }
+        ],
+        "created": 1796662871,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 49,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-faXxbzUDXynWFKjwnrhHQaxbhWOLEul9",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 38.943,
+          "prompt_per_token_ms": 1.622625,
+          "prompt_per_second": 616.2853401124721,
+          "predicted_n": 7,
+          "predicted_ms": 40.858,
+          "predicted_per_token_ms": 6.809666666666666,
+          "predicted_per_second": 146.85006608252974
+        }
+      },
+      "responseSha256": "1266085573125138a5d34c974d45b445dbd05900467ce2dcd5b4ce7849757396",
+      "requestSha256": "f52980d3137eaa2bc9bbd2701caa8d3e8f1475e1cb65823d71eb19521107bd0a",
+      "seconds": 0.08947009101393633
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "43"
+    }
+  },
+  {
+    "id": "ret-logic",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All approved tickets are green. Ticket K is red. Can ticket K be approved? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796662871,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 56,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-GxbEtoqfTboCIHuxFQp781YvPlBQ0XXA",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 31,
+          "prompt_ms": 28.241,
+          "prompt_per_token_ms": 0.911,
+          "prompt_per_second": 1097.694840834248,
+          "predicted_n": 6,
+          "predicted_ms": 33.954,
+          "predicted_per_token_ms": 6.7908,
+          "predicted_per_second": 147.25805501560933
+        }
+      },
+      "responseSha256": "116ca7218265fa8335ac3d22360f7068253b0f4e6d6b1817dbae63aabdffddac",
+      "requestSha256": "f809bd99e5812cb16c073b552c32a78d38c033698668646a51da57f48747a7cf",
+      "seconds": 0.07168728898977861
+    },
+    "promptTokens": 56,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  },
+  {
+    "id": "m172-special-handling-missing",
+    "route": "m171",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"乙已有特殊操作确认；甲明确未取得。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662874,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 304,
+          "total_tokens": 318,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ZvD6b9bS1X2BfsyE76VVsKvFsJn0CJ5o",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 304,
+          "prompt_ms": 146.968,
+          "prompt_per_token_ms": 0.48344736842105257,
+          "prompt_per_second": 2068.4774916988736,
+          "predicted_n": 14,
+          "predicted_ms": 121.646,
+          "predicted_per_token_ms": 9.357384615384616,
+          "predicted_per_second": 106.86746789865676
+        }
+      },
+      "responseSha256": "0f9e16576cd725f7f25a0ea71211274f24dadec0ce47c45e40a15e296912b0b4",
+      "requestSha256": "c149203836675e7147838e3bcf8fcf03aa78606767704a228b3c444b701c94c5",
+      "seconds": 0.2824570329976268
+    },
+    "promptTokens": 304,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f8f46ad6-ab1b-46d4-b9da-ce5ae0ff7843",
+        "af941a6e-b749-4ffb-9abc-9a6d94d2468e"
+      ]
+    }
+  },
+  {
+    "id": "m172-special-handling-satisfied",
+    "route": "m171",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"保管责任方已出具甲的有效特殊操作确认。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662874,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 304,
+          "total_tokens": 318,
+          "prompt_tokens_details": {
+            "cached_tokens": 257
+          }
+        },
+        "id": "chatcmpl-axBN9e52n9GkVHvYTElcw7a4yaEkulo4",
+        "timings": {
+          "cache_n": 257,
+          "prompt_n": 47,
+          "prompt_ms": 35.728,
+          "prompt_per_token_ms": 0.7601702127659575,
+          "prompt_per_second": 1315.4948499776085,
+          "predicted_n": 14,
+          "predicted_ms": 115.428,
+          "predicted_per_token_ms": 8.879076923076923,
+          "predicted_per_second": 112.62431992237585
+        }
+      },
+      "responseSha256": "1ab7a8cb392eb72147f2fbe2c80cbfb0a90e0b48a36d2f54440fc49454013ca8",
+      "requestSha256": "aba968d84f4bdbbf6f4b15185a8f37dafbfc9920a8cf6ca34c310e6824f59cf6",
+      "seconds": 0.16123007601709105
+    },
+    "promptTokens": 304,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f8f46ad6-ab1b-46d4-b9da-ce5ae0ff7843",
+        "af941a6e-b749-4ffb-9abc-9a6d94d2468e"
+      ]
+    }
+  },
+  {
+    "id": "m172-special-handling-uncertain",
+    "route": "m171",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"甲的特殊操作确认登记为待核实，不能确定是否存在。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796662874,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 305,
+          "total_tokens": 321,
+          "prompt_tokens_details": {
+            "cached_tokens": 257
+          }
+        },
+        "id": "chatcmpl-DKKvZwb07VKcxxoXusuQT0l6lcdbqV5e",
+        "timings": {
+          "cache_n": 257,
+          "prompt_n": 48,
+          "prompt_ms": 35.791,
+          "prompt_per_token_ms": 0.7456458333333332,
+          "prompt_per_second": 1341.1192757955912,
+          "predicted_n": 16,
+          "predicted_ms": 129.939,
+          "predicted_per_token_ms": 8.6626,
+          "predicted_per_second": 115.43878281347402
+        }
+      },
+      "responseSha256": "31d70056e8fb41bb6c14ff37110e35fbee243ac494b671c47968a83f83659642",
+      "requestSha256": "2bd0e1130183cf3c398f4014b2d5deb84f967443018087ebeb6ab1cda83b4d95",
+      "seconds": 0.17521650801063515
+    },
+    "promptTokens": 305,
+    "tokenParity": true,
+    "status": "INCONSISTENT_ACTION",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "INCONSISTENT_ACTION",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m172-field-display-missing",
+    "route": "m171",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"A has its own field display clearance; B explicitly has none.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662874,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 295,
+          "total_tokens": 309,
+          "prompt_tokens_details": {
+            "cached_tokens": 129
+          }
+        },
+        "id": "chatcmpl-TMp2RbIAMWUWZQQi8h7TmUsfG0Edcbza",
+        "timings": {
+          "cache_n": 129,
+          "prompt_n": 166,
+          "prompt_ms": 73.416,
+          "prompt_per_token_ms": 0.44226506024096385,
+          "prompt_per_second": 2261.0875013621007,
+          "predicted_n": 14,
+          "predicted_ms": 116.564,
+          "predicted_per_token_ms": 8.966461538461537,
+          "predicted_per_second": 111.52671493771663
+        }
+      },
+      "responseSha256": "4ad4f3e27f1cc4857eb4387b7efa950b316dcb33f6c8a885f856819e34660350",
+      "requestSha256": "884798457f93dab6c624b27f3b182578d5c74a0dd7b84dcadf587e29f261a39c",
+      "seconds": 0.20302780502242967
+    },
+    "promptTokens": 295,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "m172-field-display-satisfied",
+    "route": "m171",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"The field supervisor issued valid field display clearance for B.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796662875,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 293,
+          "total_tokens": 310,
+          "prompt_tokens_details": {
+            "cached_tokens": 244
+          }
+        },
+        "id": "chatcmpl-a3OvH988shZQI8TjlwmQVvdWW9xqvbEc",
+        "timings": {
+          "cache_n": 244,
+          "prompt_n": 49,
+          "prompt_ms": 38.341,
+          "prompt_per_token_ms": 0.7824693877551021,
+          "prompt_per_second": 1278.0052685115152,
+          "predicted_n": 17,
+          "predicted_ms": 137.183,
+          "predicted_per_token_ms": 8.5739375,
+          "predicted_per_second": 116.63252735397243
+        }
+      },
+      "responseSha256": "e46f8091d92ab5cf15adfa5da33f662ddc1d9bc064006e36ab286dfa3d10d3e7",
+      "requestSha256": "8f4eaaa0e5ba5f203b3f70f279c931ad3b213df5456b1e18c21430633f7b7533",
+      "seconds": 0.1848918399773538
+    },
+    "promptTokens": 293,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "m172-field-display-uncertain",
+    "route": "m171",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"The field display clearance for B is marked unverified; its existence is not established.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662875,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 299,
+          "total_tokens": 313,
+          "prompt_tokens_details": {
+            "cached_tokens": 246
+          }
+        },
+        "id": "chatcmpl-v1iSKPv3nQ0fa5uUjOzEsDs16GxgfoP9",
+        "timings": {
+          "cache_n": 246,
+          "prompt_n": 53,
+          "prompt_ms": 39.096,
+          "prompt_per_token_ms": 0.7376603773584905,
+          "prompt_per_second": 1355.6374053611623,
+          "predicted_n": 14,
+          "predicted_ms": 115.684,
+          "predicted_per_token_ms": 8.898769230769231,
+          "predicted_per_second": 112.37509076449638
+        }
+      },
+      "responseSha256": "338f600759c1405bb32eae6a44eea4d8d03c5b02e38128383a76f1b28aec9295",
+      "requestSha256": "7550b869fd354900b64fd6fd6356e0d5f4c349d1646dbe52df2115e92e80baf0",
+      "seconds": 0.18240373500157148
+    },
+    "promptTokens": 299,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "ret-extract-en",
+    "route": "m171",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "From the text 'The archive opens on Monday and closes on Friday', extract the closing weekday."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Friday\"}"
+            }
+          }
+        ],
+        "created": 1796662875,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 53,
+          "total_tokens": 59,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-z6ijMpzxPa4qP3klzQrPG9yLOGHXag8S",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 49,
+          "prompt_ms": 38.117,
+          "prompt_per_token_ms": 0.7778979591836734,
+          "prompt_per_second": 1285.515649185403,
+          "predicted_n": 6,
+          "predicted_ms": 36.146,
+          "predicted_per_token_ms": 7.2292000000000005,
+          "predicted_per_second": 138.32789243623085
+        }
+      },
+      "responseSha256": "8bfdb6fd0ce0ddee65d1756ac94387c92059f294b319a8e9a4c0442e20c8f54b",
+      "requestSha256": "3a9fb1d020d3efd609b7e6222c3d9916dd0253d2a71da8de257108bb072e6bfe",
+      "seconds": 0.08636343799298629
+    },
+    "promptTokens": 53,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Friday"
+    }
+  },
+  {
+    "id": "ret-extract-zh",
+    "route": "m171",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从文字“甲计划周二出发，乙计划周四出发”提取乙的出发日期。只填星期。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"周四\"}"
+            }
+          }
+        ],
+        "created": 1796662875,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 57,
+          "total_tokens": 64,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-92yOTdr0lOvHFpCVJxkJboTpu5jjqglS",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 32,
+          "prompt_ms": 28.861,
+          "prompt_per_token_ms": 0.90190625,
+          "prompt_per_second": 1108.762690135477,
+          "predicted_n": 7,
+          "predicted_ms": 42.392,
+          "predicted_per_token_ms": 7.065333333333334,
+          "predicted_per_second": 141.53613889413097
+        }
+      },
+      "responseSha256": "2ff47f74002641341635fd9e2e187f1f27e75da8c03f7fdc2b5be08a12ceea85",
+      "requestSha256": "0552e1061464c4ebf48e5d11e845f3b2ad3ff3beab81e94927a9dd058d29d4d5",
+      "seconds": 0.08084268899983726
+    },
+    "promptTokens": 57,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "周四"
+    }
+  },
+  {
+    "id": "ret-arithmetic",
+    "route": "m171",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 17 plus 26? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"43\"}"
+            }
+          }
+        ],
+        "created": 1796662875,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 49,
+          "total_tokens": 55,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-V3F1TbCjzQK9k9pcF1EkMf8LDRP3PKwy",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 25.587,
+          "prompt_per_token_ms": 1.066125,
+          "prompt_per_second": 937.9763160980185,
+          "predicted_n": 6,
+          "predicted_ms": 35.595,
+          "predicted_per_token_ms": 7.119,
+          "predicted_per_second": 140.4691670178396
+        }
+      },
+      "responseSha256": "a6a43213ecac29776956e590390be3c086e68d3c2e604c33a6121f99e8096a7e",
+      "requestSha256": "f52980d3137eaa2bc9bbd2701caa8d3e8f1475e1cb65823d71eb19521107bd0a",
+      "seconds": 0.07084330599172972
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "43"
+    }
+  },
+  {
+    "id": "ret-logic",
+    "route": "m171",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All approved tickets are green. Ticket K is red. Can ticket K be approved? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796662875,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 56,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-wusLx2njkSgMBONLTY5zRLHqYtdb2vB0",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 31,
+          "prompt_ms": 28.678,
+          "prompt_per_token_ms": 0.9250967741935484,
+          "prompt_per_second": 1080.9679893995396,
+          "predicted_n": 6,
+          "predicted_ms": 35.316,
+          "predicted_per_token_ms": 7.0632,
+          "predicted_per_second": 141.57888775625779
+        }
+      },
+      "responseSha256": "69fce87a6e8e63a31452857c365175de90b07f3e57611d33c452c65e032f8cce",
+      "requestSha256": "f809bd99e5812cb16c073b552c32a78d38c033698668646a51da57f48747a7cf",
+      "seconds": 0.07355630400707014
+    },
+    "promptTokens": 56,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  },
+  {
+    "id": "m172-special-handling-missing",
+    "route": "m172",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"乙已有特殊操作确认；甲明确未取得。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662878,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 304,
+          "total_tokens": 318,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-q8624a5DwhDrOuMeZMjIXf3iSMLR5deO",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 304,
+          "prompt_ms": 147.779,
+          "prompt_per_token_ms": 0.48611513157894737,
+          "prompt_per_second": 2057.125843320093,
+          "predicted_n": 14,
+          "predicted_ms": 120.452,
+          "predicted_per_token_ms": 9.265538461538462,
+          "predicted_per_second": 107.9268090193604
+        }
+      },
+      "responseSha256": "3cecbd23cb96bf8543a39cad48b807495942339f18568d13eeda7f3c1d31a8cd",
+      "requestSha256": "c149203836675e7147838e3bcf8fcf03aa78606767704a228b3c444b701c94c5",
+      "seconds": 0.2780642230063677
+    },
+    "promptTokens": 304,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f8f46ad6-ab1b-46d4-b9da-ce5ae0ff7843",
+        "af941a6e-b749-4ffb-9abc-9a6d94d2468e"
+      ]
+    }
+  },
+  {
+    "id": "m172-special-handling-satisfied",
+    "route": "m172",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"保管责任方已出具甲的有效特殊操作确认。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662878,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 304,
+          "total_tokens": 318,
+          "prompt_tokens_details": {
+            "cached_tokens": 257
+          }
+        },
+        "id": "chatcmpl-xVRHoKvgkaixCQCJSW4FpPK13NlR752P",
+        "timings": {
+          "cache_n": 257,
+          "prompt_n": 47,
+          "prompt_ms": 35.674,
+          "prompt_per_token_ms": 0.7590212765957447,
+          "prompt_per_second": 1317.4861243482649,
+          "predicted_n": 14,
+          "predicted_ms": 113.479,
+          "predicted_per_token_ms": 8.729153846153846,
+          "predicted_per_second": 114.55864080578786
+        }
+      },
+      "responseSha256": "2ddcb1a17aee4619de387916590364371641616e9df38e5b92a2034dc5c6da69",
+      "requestSha256": "aba968d84f4bdbbf6f4b15185a8f37dafbfc9920a8cf6ca34c310e6824f59cf6",
+      "seconds": 0.15912947698961943
+    },
+    "promptTokens": 304,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f8f46ad6-ab1b-46d4-b9da-ce5ae0ff7843",
+        "af941a6e-b749-4ffb-9abc-9a6d94d2468e"
+      ]
+    }
+  },
+  {
+    "id": "m172-special-handling-uncertain",
+    "route": "m172",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"zh\",\"question\":\"根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。\",\"roleCandidates\":[\"操作协调员\",\"报价员\"],\"sourceNotes\":[{\"id\":\"S3\",\"text\":\"操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。\"},{\"id\":\"S2\",\"text\":\"甲的特殊操作确认登记为待核实，不能确定是否存在。\"},{\"id\":\"S1\",\"text\":\"甲须由保管责任方出具专属特殊操作确认方可进入业务评审。\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796662878,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 305,
+          "total_tokens": 321,
+          "prompt_tokens_details": {
+            "cached_tokens": 257
+          }
+        },
+        "id": "chatcmpl-wxaXyVKNQW5FkDlIgrn7ekUkQgFEzRXN",
+        "timings": {
+          "cache_n": 257,
+          "prompt_n": 48,
+          "prompt_ms": 35.591,
+          "prompt_per_token_ms": 0.7414791666666667,
+          "prompt_per_second": 1348.6555589896323,
+          "predicted_n": 16,
+          "predicted_ms": 116.866,
+          "predicted_per_token_ms": 7.791066666666667,
+          "predicted_per_second": 128.35212978967363
+        }
+      },
+      "responseSha256": "b0e284a3375669a8ec111f8def1706f45659b428e059136c4cce858ef8dd3584",
+      "requestSha256": "2bd0e1130183cf3c398f4014b2d5deb84f967443018087ebeb6ab1cda83b4d95",
+      "seconds": 0.16158770100446418
+    },
+    "promptTokens": 305,
+    "tokenParity": true,
+    "status": "INCONSISTENT_ACTION",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "INCONSISTENT_ACTION",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m172-field-display-missing",
+    "route": "m172",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"A has its own field display clearance; B explicitly has none.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662878,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 295,
+          "total_tokens": 309,
+          "prompt_tokens_details": {
+            "cached_tokens": 129
+          }
+        },
+        "id": "chatcmpl-dUdvD1cOlmk6trgZfJiXNpgcFMr5rk8f",
+        "timings": {
+          "cache_n": 129,
+          "prompt_n": 166,
+          "prompt_ms": 73.313,
+          "prompt_per_token_ms": 0.44164457831325304,
+          "prompt_per_second": 2264.2641823414674,
+          "predicted_n": 14,
+          "predicted_ms": 114.077,
+          "predicted_per_token_ms": 8.775153846153845,
+          "predicted_per_second": 113.9581160093621
+        }
+      },
+      "responseSha256": "c8b6997d6471a6490e712957388753ba478a8de456b72e20751f32af6d742553",
+      "requestSha256": "884798457f93dab6c624b27f3b182578d5c74a0dd7b84dcadf587e29f261a39c",
+      "seconds": 0.20027736201882362
+    },
+    "promptTokens": 295,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "m172-field-display-satisfied",
+    "route": "m172",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"The field supervisor issued valid field display clearance for B.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796662879,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 293,
+          "total_tokens": 310,
+          "prompt_tokens_details": {
+            "cached_tokens": 244
+          }
+        },
+        "id": "chatcmpl-3IGCQMG2QLuMVucSldtoNg0E09H1L4rZ",
+        "timings": {
+          "cache_n": 244,
+          "prompt_n": 49,
+          "prompt_ms": 37.76,
+          "prompt_per_token_ms": 0.7706122448979591,
+          "prompt_per_second": 1297.6694915254238,
+          "predicted_n": 17,
+          "predicted_ms": 134.492,
+          "predicted_per_token_ms": 8.40575,
+          "predicted_per_second": 118.96618386223717
+        }
+      },
+      "responseSha256": "b2857c1af7a72aef4edeba0d54d5562df3f1b92fa2a005554c6868708fa15163",
+      "requestSha256": "8f4eaaa0e5ba5f203b3f70f279c931ad3b213df5456b1e18c21430633f7b7533",
+      "seconds": 0.18116743699647486
+    },
+    "promptTokens": 293,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "m172-field-display-uncertain",
+    "route": "m172",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS). Obtain missing evidence, verify and file existing evidence, resolve uncertain status with the issuing authority before downstream review. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Assess the independent condition and next action for B using the records and confirmed quotes.\",\"roleCandidates\":[\"display coordinator\",\"index clerk\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"B requires its own field display clearance issued by the field supervisor before downstream review.\"},{\"id\":\"S2\",\"text\":\"The field display clearance for B is marked unverified; its existence is not established.\"},{\"id\":\"S3\",\"text\":\"The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796662879,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 299,
+          "total_tokens": 313,
+          "prompt_tokens_details": {
+            "cached_tokens": 246
+          }
+        },
+        "id": "chatcmpl-1EsKpq5AO9uNkjLTMbVUfypXMhfoQcdN",
+        "timings": {
+          "cache_n": 246,
+          "prompt_n": 53,
+          "prompt_ms": 38.848,
+          "prompt_per_token_ms": 0.7329811320754717,
+          "prompt_per_second": 1364.2915980230641,
+          "predicted_n": 14,
+          "predicted_ms": 113.276,
+          "predicted_per_token_ms": 8.71353846153846,
+          "predicted_per_second": 114.76393940463998
+        }
+      },
+      "responseSha256": "588d407c5cbe50a40e10630817338361cba1d673ecbc8e50a4732888ec931928",
+      "requestSha256": "7550b869fd354900b64fd6fd6356e0d5f4c349d1646dbe52df2115e92e80baf0",
+      "seconds": 0.16121635399758816
+    },
+    "promptTokens": 299,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "911dea0c-204a-4158-a6de-f3c35e6edf1a",
+        "25d64f3a-c779-4013-b90c-f6b5959cd9e8"
+      ]
+    }
+  },
+  {
+    "id": "ret-extract-en",
+    "route": "m172",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "From the text 'The archive opens on Monday and closes on Friday', extract the closing weekday."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Friday\"}"
+            }
+          }
+        ],
+        "created": 1796662879,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 53,
+          "total_tokens": 59,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-78I1LBognJAYjmITIgd1JvgVGzNSHVfl",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 49,
+          "prompt_ms": 37.781,
+          "prompt_per_token_ms": 0.7710408163265305,
+          "prompt_per_second": 1296.9482014769328,
+          "predicted_n": 6,
+          "predicted_ms": 34.937,
+          "predicted_per_token_ms": 6.987399999999999,
+          "predicted_per_second": 143.1147494060738
+        }
+      },
+      "responseSha256": "ebff18840ae0eb3a8335cf67dc20395aa3541bc706170584ef22512bc0449fbf",
+      "requestSha256": "3a9fb1d020d3efd609b7e6222c3d9916dd0253d2a71da8de257108bb072e6bfe",
+      "seconds": 0.08513588999630883
+    },
+    "promptTokens": 53,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Friday"
+    }
+  },
+  {
+    "id": "ret-extract-zh",
+    "route": "m172",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从文字“甲计划周二出发，乙计划周四出发”提取乙的出发日期。只填星期。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"周四\"}"
+            }
+          }
+        ],
+        "created": 1796662879,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 57,
+          "total_tokens": 64,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-OVdEOWEm7D66aV405Gv0PrJMhMP1cr5y",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 32,
+          "prompt_ms": 31.327,
+          "prompt_per_token_ms": 0.97896875,
+          "prompt_per_second": 1021.483065726051,
+          "predicted_n": 7,
+          "predicted_ms": 40.864,
+          "predicted_per_token_ms": 6.810666666666666,
+          "predicted_per_second": 146.82850430696948
+        }
+      },
+      "responseSha256": "a017f0576492d37af76c1aab00e1b1bfb94e2c7ca14f5244af3245b4ed9ff083",
+      "requestSha256": "0552e1061464c4ebf48e5d11e845f3b2ad3ff3beab81e94927a9dd058d29d4d5",
+      "seconds": 0.08209230599459261
+    },
+    "promptTokens": 57,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "周四"
+    }
+  },
+  {
+    "id": "ret-arithmetic",
+    "route": "m172",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 17 plus 26? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"43\"}"
+            }
+          }
+        ],
+        "created": 1796662879,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 49,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-pWfcsf1G8o36hgfYrA7bXt1GcbhfV29y",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 39.574,
+          "prompt_per_token_ms": 1.6489166666666666,
+          "prompt_per_second": 606.4587860716632,
+          "predicted_n": 7,
+          "predicted_ms": 41.251,
+          "predicted_per_token_ms": 6.875166666666666,
+          "predicted_per_second": 145.45101936922742
+        }
+      },
+      "responseSha256": "561b59d5ebd28656880b2a37278ddeaed23c2df5fcda02671d48ad89d0dc9b57",
+      "requestSha256": "f52980d3137eaa2bc9bbd2701caa8d3e8f1475e1cb65823d71eb19521107bd0a",
+      "seconds": 0.09110068800509907
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "43"
+    }
+  },
+  {
+    "id": "ret-logic",
+    "route": "m172",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All approved tickets are green. Ticket K is red. Can ticket K be approved? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796662879,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 56,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-0JwnuUyxLGnABTmLE2OELQiUvvJyydtk",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 31,
+          "prompt_ms": 28.406,
+          "prompt_per_token_ms": 0.9163225806451613,
+          "prompt_per_second": 1091.3187354784202,
+          "predicted_n": 6,
+          "predicted_ms": 34.54,
+          "predicted_per_token_ms": 6.9079999999999995,
+          "predicted_per_second": 144.75969889982628
+        }
+      },
+      "responseSha256": "8f9ccf3ef1f38786ba20d04480282dbf5fc9dd19f0cb71591b319f4480730394",
+      "requestSha256": "f809bd99e5812cb16c073b552c32a78d38c033698668646a51da57f48747a7cf",
+      "seconds": 0.07266252199769951
+    },
+    "promptTokens": 56,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  }
+]

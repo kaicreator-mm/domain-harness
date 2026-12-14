@@ -1,0 +1,258 @@
+{
+  "schema": "dh-r55-adapt05-nonstrict-fresh-result/v1",
+  "status": "ACTUAL_NONSTRICT_BLIND_RESEARCH_EVALUATION_NOT_QUALIFIED",
+  "seal": {
+    "protocolSHA256": "80b6eb5a79d2619b969c09b50802b099fd314d718fe7993c9e26766b9ce9d29c",
+    "arms": {
+      "base": {
+        "rows": 1850,
+        "receiptSHA256": "16c5763c1d27c99db263a89c1686aa6c9d71bba8a80b4ee3f1b9bd709c57a378",
+        "scoresSHA256": "6421fdc10980f2af781ef49a446d0b6db40bb7fa295bf0545a7f7b29d046e919",
+        "gpuSeconds": 145.60420604300452,
+        "peakMiB": 2929,
+        "finalMiB": 0
+      },
+      "unweighted": {
+        "rows": 1850,
+        "receiptSHA256": "66c7135e434cafb0d7540fa21453b10e822a2cf37856eb0f43a6622fd1db3b38",
+        "scoresSHA256": "7d5e35242d8aa8c390379cc549e0f60a828b1ea57167dfbd4a5bd8430394841a",
+        "gpuSeconds": 153.019875056998,
+        "peakMiB": 3443,
+        "finalMiB": 0
+      },
+      "weighted": {
+        "rows": 1850,
+        "receiptSHA256": "c09499dadc21647afd43e5f7a770b7fa0d673e5b5624f30ba7bbccb2bd97034f",
+        "scoresSHA256": "c2d17bcf4977902eca5105f48ee286cebf439b88bf264bcaaa80e27a309d59d0",
+        "gpuSeconds": 157.7171098510007,
+        "peakMiB": 3443,
+        "finalMiB": 0
+      }
+    },
+    "renderMetaSHA256": "6f1538f2316275916a93b13c81c472786e81a170ddf7f6cc699121377e3c853e",
+    "manifestSHA256": "5b5ecf9848899243f0237a28577a95b9fd6780b12911e0ae609e2711482b3c9b",
+    "promptTokenRange": [
+      309,
+      361
+    ],
+    "nativeCalls": 5550,
+    "referenceContentsReadDuringInference": false
+  },
+  "referenceSHA256": "1913a4ccd2fdc1dbea965d0776acceed0a74af049ad82a5e4765e4601a7d8ec1",
+  "referenceOriginalDisposition": "HOLD",
+  "metrics": {
+    "base": {
+      "correct": 1036,
+      "total": 1850,
+      "substantiveCorrect": 40,
+      "substantiveTotal": 138,
+      "classes": {
+        "S": {
+          "correct": 37,
+          "total": 38
+        },
+        "O": {
+          "correct": 0,
+          "total": 78
+        },
+        "I": {
+          "correct": 996,
+          "total": 1712
+        },
+        "U": {
+          "correct": 3,
+          "total": 22
+        }
+      },
+      "macroRecall": 0.4229558869561329,
+      "conditionalCE": 1.161597907811274,
+      "confusion": {
+        "I->I": 996,
+        "I->S": 538,
+        "I->U": 160,
+        "O->S": 64,
+        "S->S": 37,
+        "O->U": 9,
+        "O->I": 5,
+        "I->O": 18,
+        "S->I": 1,
+        "U->I": 16,
+        "U->U": 3,
+        "U->S": 3
+      },
+      "vectors": 81,
+      "aggregates": 128,
+      "conflicts": 0,
+      "conflictsRetained": 0,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "families": {
+        "role_reversal_mandatory_vs_optional": {
+          "total": 620,
+          "correct": 320,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 16
+        },
+        "explicit_none_with_generic_caution_vs_real_obligation": {
+          "total": 640,
+          "correct": 307,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 15
+        },
+        "uncertain_or_conflicting_source_boundary": {
+          "total": 590,
+          "correct": 409,
+          "substantiveTotal": 42,
+          "substantiveCorrect": 9
+        }
+      }
+    },
+    "unweighted": {
+      "correct": 1718,
+      "total": 1850,
+      "substantiveCorrect": 14,
+      "substantiveTotal": 138,
+      "classes": {
+        "S": {
+          "correct": 14,
+          "total": 38
+        },
+        "O": {
+          "correct": 0,
+          "total": 78
+        },
+        "I": {
+          "correct": 1704,
+          "total": 1712
+        },
+        "U": {
+          "correct": 0,
+          "total": 22
+        }
+      },
+      "macroRecall": 0.3409370388588293,
+      "conditionalCE": 0.38840038860230625,
+      "confusion": {
+        "I->I": 1704,
+        "O->I": 78,
+        "S->S": 14,
+        "I->S": 6,
+        "S->I": 24,
+        "I->O": 2,
+        "U->I": 22
+      },
+      "vectors": 357,
+      "aggregates": 362,
+      "conflicts": 0,
+      "conflictsRetained": 0,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "families": {
+        "role_reversal_mandatory_vs_optional": {
+          "total": 620,
+          "correct": 574,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 7
+        },
+        "explicit_none_with_generic_caution_vs_real_obligation": {
+          "total": 640,
+          "correct": 595,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 6
+        },
+        "uncertain_or_conflicting_source_boundary": {
+          "total": 590,
+          "correct": 549,
+          "substantiveTotal": 42,
+          "substantiveCorrect": 1
+        }
+      }
+    },
+    "weighted": {
+      "correct": 1309,
+      "total": 1850,
+      "substantiveCorrect": 40,
+      "substantiveTotal": 138,
+      "classes": {
+        "S": {
+          "correct": 36,
+          "total": 38
+        },
+        "O": {
+          "correct": 4,
+          "total": 78
+        },
+        "I": {
+          "correct": 1269,
+          "total": 1712
+        },
+        "U": {
+          "correct": 0,
+          "total": 22
+        }
+      },
+      "macroRecall": 0.43497219752292304,
+      "conditionalCE": 0.8012639438975331,
+      "confusion": {
+        "I->I": 1269,
+        "I->S": 397,
+        "O->S": 66,
+        "S->S": 36,
+        "O->I": 8,
+        "I->O": 46,
+        "O->O": 4,
+        "S->O": 1,
+        "S->I": 1,
+        "U->I": 14,
+        "U->O": 3,
+        "U->S": 5
+      },
+      "vectors": 176,
+      "aggregates": 213,
+      "conflicts": 0,
+      "conflictsRetained": 0,
+      "exactGroups": 0,
+      "exactExpressions": 0,
+      "families": {
+        "role_reversal_mandatory_vs_optional": {
+          "total": 620,
+          "correct": 438,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 17
+        },
+        "explicit_none_with_generic_caution_vs_real_obligation": {
+          "total": 640,
+          "correct": 398,
+          "substantiveTotal": 48,
+          "substantiveCorrect": 15
+        },
+        "uncertain_or_conflicting_source_boundary": {
+          "total": 590,
+          "correct": 473,
+          "substantiveTotal": 42,
+          "substantiveCorrect": 8
+        }
+      }
+    }
+  },
+  "pairs": {
+    "unweighted": {
+      "repaired": 708,
+      "introduced": 26,
+      "changed": 810,
+      "substantiveRepaired": 0,
+      "substantiveIntroduced": 26
+    },
+    "weighted": {
+      "repaired": 282,
+      "introduced": 9,
+      "changed": 334,
+      "substantiveRepaired": 4,
+      "substantiveIntroduced": 4
+    }
+  },
+  "newFitUpdates": 0,
+  "admitted": 0,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "User authorized nonstrict research only; reference reviewer exposed to historical context, not fresh predictions. Original HOLD preserved; no strict blind or formal split qualification. Native four-label classification, not end-to-end workflow. No U training targets. No post-score tuning on this panel."
+}

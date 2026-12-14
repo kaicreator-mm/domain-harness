@@ -1,0 +1,205 @@
+{
+  "schema": "dh-r5-m05-b-scope-preparation/v1",
+  "status": "SCOPED_TARGET_PREPARATION_ORIGINAL_READY_RELATION_BRIDGE_REQUIRED",
+  "sourceHead": "49ed94faac7af80ae0e6fbd66850f140523cf47d",
+  "technicalTargetJob": "job_01M943NCKZ00M2HQZZ6VNGBC2Q",
+  "original": {
+    "status": "DEPLOYMENT_PINNED_SCOPED_SIMULATOR_ONLY_PENDING_INDEPENDENT_Q",
+    "identity": {
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "role": "DM1",
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+      "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+      "projectionSchemaAdapterDigest": "a255653732d7fe468c3e2b3d50906b681158de62c52424eaaab1a6237a6d33f6",
+      "routeManifestDigest": "1b28cb46a7fa48301856a7d9d705ff1fcc5c7862d1e5733bb064eb726d5600c7",
+      "runtimeRepresentationDigest": "9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a",
+      "routeManifest": {
+        "scopeId": "workshop.forecast-evidence-policy/v1",
+        "role": "DM1",
+        "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+        "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+        "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+        "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "route": "linear-28",
+        "mode": "DEV_ONLY_HYPOTHETICAL_SIMULATOR",
+        "workflow": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9",
+        "solver": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+        "guard": "native candidate binding and exact schedule; max2 evidence,1 solver; no effects"
+      },
+      "files": [
+        {
+          "path": "r4-small-dm1/linear.json",
+          "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+          "bytes": 553
+        },
+        {
+          "path": "r4-small-dm1/forecast-workflow.mjs",
+          "sha256": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9",
+          "bytes": 3631
+        },
+        {
+          "path": "r4-small-dm1/structured-forecast-baseline.mjs",
+          "sha256": "9e2e684a00a88385331f185bbef10ec1d459478fdc00e4003ce93c45447150bb",
+          "bytes": 13297
+        },
+        {
+          "path": "r4-small-dm1/structured-feature-runtime.mjs",
+          "sha256": "aa8ab07173f69af107693144ff273ecb927fe0e62ad8462ed5597b736155677e",
+          "bytes": 2371
+        }
+      ],
+      "developmentEvidenceDigest": "e39935b66fb14c297f19782e3cc49a236f0b8360db3751fbd2606e1c3ebcb90b"
+    },
+    "development": {
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+      "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+      "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "developmentEvidenceDigest": "e39935b66fb14c297f19782e3cc49a236f0b8360db3751fbd2606e1c3ebcb90b",
+      "sourceNode": "M04-B2",
+      "sourcePath": "examples/evolution/decision-model/r5-m04-b2-paired-consolidation.json",
+      "sourceBlob": "534d16d8632923e5cc8eb1e2967a727e8333dce1",
+      "qualification": "NOT_QUALIFIED",
+      "mixedRequirement": "NOT_APPLICABLE",
+      "routeRequirement": "NOT_APPLICABLE",
+      "reason": "Original unchanged standalone additive Workshop simulator scope; historical exact model/solver/SDK development and paired resource comparison reused; original workshop.schedule-goal actual business witness separate."
+    },
+    "applicableReceipts": {
+      "M04_B2": "REQUIRED matched historical exact evidence",
+      "BR05": "NOT_APPLICABLE unchanged original simulator contract",
+      "M04_C": "NOT_APPLICABLE standalone",
+      "M04_X": "NOT_APPLICABLE standalone"
+    },
+    "qualificationPrerequisite": "Independent controller authenticates exact identity and historical source compatibility; then actual sealed Workshop 52-world independent simulator and required actual original Workshop business shadow/witness independently, with frozen R4 policy; do not substitute simulator evidence for actual business. If target identity/evidence mismatch, block affected scope."
+  },
+  "relation": {
+    "status": "ACTUAL_RUNTIME_PREPARED_BRIDGE_PENDING_NOT_Q_READY",
+    "identity": {
+      "mode": "DEV_ONLY",
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+      "route": "cost-mlp",
+      "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+      "role": "DM1",
+      "routeManifestDigest": "61641d6dd3707dffd3c16fa391852e0b46b98601691e35126df76f64fe359930",
+      "projectionSchemaAdapterDigest": "72c0ab66bfe7978e691a8d3afb28df81c3a4362b7525788a84531c8035cbbdff",
+      "runtimeRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+      "routeManifest": {
+        "mode": "DEV_ONLY",
+        "scopeId": "r5.dm1.relation-candidate/v1",
+        "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+        "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+        "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+        "route": "cost-mlp",
+        "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+        "role": "DM1",
+        "guard": "ordinary Workflow + native sim legal mask, zero effects, opaque ID only; synthetic scope; no production",
+        "workflow": "a023317b836e4f0d6066969c9892cd3abac2f4fc94311a39d2722e25cfebe955"
+      },
+      "files": [
+        {
+          "path": "r5-dm1-models.mjs",
+          "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+          "bytes": 11697
+        },
+        {
+          "path": "r5-dm1-br04a-train.mjs",
+          "sha256": "f79926976df8de6296e1dc568f672d3637636baa2799c5a29d87fb9d4c8dc817",
+          "bytes": 5107
+        },
+        {
+          "path": "r5-dm1-br04b-train.mjs",
+          "sha256": "eb67dab9770e599f9e8869e002d893181b4cec1c897da7d979d41918b86da36f",
+          "bytes": 5318
+        },
+        {
+          "path": "r5-dm1-br04a-candidates.json",
+          "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+          "bytes": 170320
+        },
+        {
+          "path": "r5-dm1-br04b-candidates.json",
+          "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+          "bytes": 141111
+        },
+        {
+          "path": "r5-br03-simulator.mjs",
+          "sha256": "464d8729fc3b28610610292ce585ffb1e2a4202b91cb224d8e83de4b1ef0f895",
+          "bytes": 10653
+        },
+        {
+          "path": "r5-dm1-br05-portfolio.json",
+          "sha256": "51f63926c962739fc8622329bc755e28214fff5e61fff45fa125dbd0ce3579ad",
+          "bytes": 61043
+        },
+        {
+          "path": "r5-dm1-portfolio-workflow.mjs",
+          "sha256": "a023317b836e4f0d6066969c9892cd3abac2f4fc94311a39d2722e25cfebe955",
+          "bytes": 7365
+        }
+      ],
+      "developmentEvidence": {
+        "receipt": "e63fa50e2d1894b909bb3ee4c8b994762062f954088f5f08f3dedb76008c6b23",
+        "summary": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+        "priorResearchRuntime": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928"
+      },
+      "qualificationPrerequisite": "Actual matching development adapter/route bridge, then independent qualification; no assumed transfer from research runner."
+    },
+    "researchDevelopment": {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "role": "DM1",
+      "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+      "developmentEvidenceDigest": "e63fa50e2d1894b909bb3ee4c8b994762062f954088f5f08f3dedb76008c6b23",
+      "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+      "researchProjectionSourceSha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+      "researchRuntimeDigest": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928",
+      "sourceReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "limits": "Research-side actual evaluator route; new SDK adapter representation not assumed equivalent."
+    },
+    "applicableReceipts": {
+      "BR05": "REQUIRED",
+      "M04_B2": "original task not substituted; actual equivalent scoped dev adapter bridge required",
+      "M04_C": "NOT_APPLICABLE standalone",
+      "M04_X": "NOT_APPLICABLE standalone"
+    },
+    "qualificationPrerequisite": "Independent actual cal/dev parity through exact ordinary SDK adapter + strongest measured DM0 comparator; record new route/projection/runtime evidence before any independent test. Same candidate weights; no test tuning. Pooled alternate retained research only."
+  },
+  "otherScopes": [
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED",
+      "preferredResearchRoute": "train-frequency-risk-native-cost",
+      "reason": "Known unsafe handled natively. Statistical cost control reaches oracle mean on dev; learning not needed. No real safety claims.",
+      "qualification": "NOT_QUALIFIED",
+      "note": "Research disposition only; does not remove original/registered version obligations or authorize production."
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED",
+      "preferredResearchRoute": "train-category-residual-native-optimizer",
+      "reason": "Demand+optimizer coverage/cost tradeoff, no positive utility. ASK synthetic defer cost not procurement fulfillment; validate economics. Reject all-ASK cost-linear.",
+      "qualification": "NOT_QUALIFIED",
+      "note": "Research disposition only; does not remove original/registered version obligations or authorize production."
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED",
+      "preferredResearchRoute": "train-joint-belief-native-dp",
+      "reason": "Finite belief DP and MLP same dev actions; native cheap nearly equal loss. Native if overhead dominates; no learned gain. Actual returned evidence only; two read/cost units maximum.",
+      "qualification": "NOT_QUALIFIED",
+      "note": "Research disposition only; does not remove original/registered version obligations or authorize production."
+    }
+  ],
+  "limits": "Runtime inventory exact for actual selected source files and inventoried installed JS/JSON/native/WASM package files and Node binary, not entire OS image. Installed SDK 0.11.9; no claim of 0.11.10 final release or another platform. Relation research reference loads shared bundles, not a per-model memory claim. No independent test or adoption."
+}

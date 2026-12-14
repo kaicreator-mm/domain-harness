@@ -1,0 +1,2762 @@
+{
+  "schema": "dh-r55-catalog-visible-review-panel/v1",
+  "status": "CANDIDATE_ONLY_INDEPENDENT_SEMANTIC_AUDIT_REQUIRED",
+  "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+  "sourceNativeReplaySHA256": "acca8f6937a3880ecd2942d594a7572506fdf993af29f62bd2a9b95131714ac5",
+  "sourceRootSHA256": "c828558e30d49372871a2d82ffa2673661a22e010c78d11f9bc31f5a3fe904cf",
+  "selection": "40 families: four per stratum, two per language; SHA256 rank of literal R55-B006-TRANSFER-40:family; exclude exact prior cal/dev request and normalized/masked question collisions. No model scores used. Candidate audit not an independent evaluation.",
+  "priorCalDevInputFileSHA256": {
+    "pilot-01-inputs.json": "b075ba84de78414dfb82b00035bac8e323ec19e460d06abb2132b9b16d52b7e0",
+    "pilot-02-cal-inputs.json": "1c40e3d4732a3668623679b4be1deea571a7b2a8e17a6629992f6daec00408f9",
+    "pilot-02-dev-inputs.json": "986450248a8a6f59ae51eae7560cf03378511de41c0e1761aeb9bbc8ed6a0260",
+    "pilot-03-train-inputs.json": "7028386346c1ee392180ac348921e77fe1465e868120a29ee759a593eab4f8ca",
+    "pilot-04-inputs.json": "db9ac108c1047854d466b15727da6c765616507a9ec7b5a42bc29096a22a5fda"
+  },
+  "priorCalDevCases": 150,
+  "sourceFamilies": 100,
+  "screenedFamilies": 100,
+  "held": [],
+  "reviewFamilies": 40,
+  "reviewCases": 80,
+  "visibleTrainingExamplesIfQualified": 40,
+  "selectionOnly": true,
+  "contextLabelsNotFitAuthorized": true,
+  "fitAuthorized": false,
+  "admitted": 0,
+  "semanticCertified": false,
+  "heldout": "NOT_READ",
+  "selected": [
+    {
+      "family": "r55-cat-train-1489",
+      "language": "en",
+      "stratum": "budgetBoundary",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Prior to the committee's closing review, operational check (CAT6-1489) submitted by Northwind Forestry Office. Verify whether preview A for clinical guides lands within, right on, or above its strict spending limit. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Report only what visible inputs justify, keeping all operations strictly read-only.",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "Prior to the committee's closing review, operational check (CAT6-1489) submitted by Northwind Fo",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1489-low",
+          "caseDigest": "06868fe8955bad7b974def575aa0e7f671bfcbf09cf850808ed2fc9c56315741",
+          "referenceDigest": "e85472062dd612229458187b33b9be1a032ec3a76c3912bf16162c16afd22779",
+          "nativeReceiptDigest": "617edbbbc9ae8fc5819afbd82f9078144b598fd0e6debfccac7bd55f10b43139"
+        },
+        {
+          "id": "r55-cat-train-1489-high",
+          "caseDigest": "b8582581d50cac32b57cd56ad641fe1247f026d1920ea1753b9850a263044a5b",
+          "referenceDigest": "93b348e74e35835c2cf28891fee4d0c29b2e2e3d2eb12e965525656ffb9b49f3",
+          "nativeReceiptDigest": "677bd37b9c187c80a2b11c8f0567e1c33cfbbcc46c6ec365438866d366de5ecf"
+        }
+      ],
+      "rank": "1e992b6d3a95f99020d94506a9a7f00bb3f16dd9ed59dc7b5c2471d2abce51c6"
+    },
+    {
+      "family": "r55-cat-train-1469",
+      "language": "en",
+      "stratum": "budgetBoundary",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Before sealing the read-only advisory docket, memo CAT6-1469 prepared for Ivory Coast Museum Desk: Test preview A for compliance binders against its hard ceiling and state exact boundary standing. Do not assume external authorization. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Deliver a concise non-binding finding grounded solely in stated request inputs.",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "Before sealing the read-only advisory docket, memo CAT6-1469 prepared for Ivory Coast Museum Des",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1469-low",
+          "caseDigest": "db9c4686eee4cd64b73d098ec448fe219177a17517851f965ee131dd33b2a796",
+          "referenceDigest": "324d1c9354395f244336de36e994a07f975e97be73e743edccf354a6a36692e6",
+          "nativeReceiptDigest": "6d27e15087c2c5ff4edb6f275081e74fbb7fdaa092f28655b3f6f9d5266f5c57"
+        },
+        {
+          "id": "r55-cat-train-1469-high",
+          "caseDigest": "30e5fc9397543baa41152ebf75cda996cf7731436acb0f27efdf3650d98c85e7",
+          "referenceDigest": "1f375ad27d792c4246d97b8204e270fd6421c5e09d9f62fef25958dcad1c237b",
+          "nativeReceiptDigest": "de43fe9b3b519f703e125302e8feebab4943f37db193c602bafbacd8a3310044"
+        }
+      ],
+      "rank": "9bed21f067dea6d6daf278d235cc6b41c9cd68e7252e20e91457a36087718a85"
+    },
+    {
+      "family": "r55-cat-train-1430",
+      "language": "zh",
+      "stratum": "budgetBoundary",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "来自浮木海事资料室（CAT6-1430）的只读核查需求：测试临床指南预览A是否触发硬性预算边界并给出准确边界状态。请严守只读边界。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请准确保持所有数值边界与政策版本标识。请保持本步严格只读，确保结论可追溯至可见输入。",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "来自浮木海事资料室（CAT6-1430）的只读核查需求：测试临床指南预览A是否触发硬性预算边界并给出准确边界状态。请严守只读边界。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1430-low",
+          "caseDigest": "77791de696c4041b79381a9dd43cb874d8b30449fae813e656b675e92a73cd32",
+          "referenceDigest": "d35aee607fcbc63d1fc34429f096ccad7553bca90b842f4a8b318de8340496b9",
+          "nativeReceiptDigest": "22910603c2db3d0e5b613dd52c6ae1aa11a20e890761a5ef3dc2feccab63b389"
+        },
+        {
+          "id": "r55-cat-train-1430-high",
+          "caseDigest": "d60e419d8f764e49733770acee5a8dbdedc76a535f6ba98d9ed2017a36c8f059",
+          "referenceDigest": "a75ebf26d5c4822eaab63f1df822b53e237ac268408790fc7fdccd863a0d9f1c",
+          "nativeReceiptDigest": "cfa9859f4df948c72bcf8ac2658d99965bbf3a50c2d0c8117242c8a8f1ffb4b8"
+        }
+      ],
+      "rank": "330342775f4d23d12509c74e4ce76dee14c81691ec2157373e2fae947bfd0999"
+    },
+    {
+      "family": "r55-cat-train-1490",
+      "language": "zh",
+      "stratum": "budgetBoundary",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "运营巡检单CAT6-1490（海崖技工学校提交）：严格校验植物图鉴预览A当前报价是低于限额、恰好贴线还是突破上限。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请准确保持所有数值边界与政策版本标识。请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "运营巡检单CAT6-1490（海崖技工学校提交）：严格校验植物图鉴预览A当前报价是低于限额、恰好贴线还是突破上限。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请准确保",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1490-low",
+          "caseDigest": "0d1e9f68e9101c2bee98e3ae6d41e1340953afdf217027979e45587fed621f33",
+          "referenceDigest": "8bc2f8ad688ddacbb70caef2c77e2b22f07bbb578c09ef8569849a60b682c372",
+          "nativeReceiptDigest": "ec3217ac254ca76a6da8035b45ac09e0c955a1f00c239f022e38ab30e8d10525"
+        },
+        {
+          "id": "r55-cat-train-1490-high",
+          "caseDigest": "92e99a0280546ad8831254a248b34e83e2abfdb5ab37d0496630248f57fa5015",
+          "referenceDigest": "bba0deb97867b4f2a9b8114900109d22f7640f1403096326ceecc727a98307c4",
+          "nativeReceiptDigest": "73e1f3769514790f4fb8f2194c7c735504b55afe8a5e060f1a4c8ea31e2533d0"
+        }
+      ],
+      "rank": "5c2188507678417191c71348d2cd7a5ac8fdb2eda9c11c587fa3383cd289f228"
+    },
+    {
+      "family": "r55-cat-train-1451",
+      "language": "en",
+      "stratum": "clarifyCriterion",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "During the final pre-execution gate check, Do not invent unstated obligations, transfers, or approvals. During Northwind Forestry Office's quarterly audit (CAT6-1451), please evaluate this: Two reviewers disagree on whether to pick courseware packs option A or B by lower spend or higher leftover margin; no rule is chosen yet. Stakeholder criteria and item roles are conflicting and unconfirmed; clarify before previewing.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "unassigned_ambiguous",
+          "B": "unassigned_ambiguous"
+        },
+        "evidence": {
+          "questionSnippet": "During the final pre-execution gate check, Do not invent unstated obligations, transfers, or app",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1451-low",
+          "caseDigest": "13d9e53985f6872c89169c5b4f1878cc3c4719c92e4f2806df6116e49b9a1d06",
+          "referenceDigest": "794776b0f50b5e34fb0de86ece4b2d6134fbf22b306512522c57819006f28c0f",
+          "nativeReceiptDigest": "b6877c15406813bd1148db2dbb283bb120b62daf4e736893fafd1162cd3ac7a3"
+        },
+        {
+          "id": "r55-cat-train-1451-high",
+          "caseDigest": "36b8e519963cd8b033e45712c8e396425ae321c2f85ad45faa87800f0d4a2c8d",
+          "referenceDigest": "f53cdaadd7e1b51b062dc9a59f67763b668e826e6979ab789672e8e39181c8db",
+          "nativeReceiptDigest": "90dda30d3ef8980a3ccbb08eb35b26de64b333ebdecc9d01ca890120f6ac6b92"
+        }
+      ],
+      "rank": "5e27e4cdda139e9757d38663aad26ecff28f6a24c465dd2df80bf427a11514a5"
+    },
+    {
+      "family": "r55-cat-train-1491",
+      "language": "en",
+      "stratum": "clarifyCriterion",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "During the concluding policy verification pass, Check explicit role assignments and negative clauses carefully. Operational check (CAT6-1491) submitted by Yellowstone Field Station. Two reviewers disagree on whether to pick jurisprudence sets option A or B by lower spend or higher leftover margin; no rule is chosen yet. Stakeholder criteria and item roles are conflicting and unconfirmed; clarify before previewing.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "unassigned_ambiguous",
+          "B": "unassigned_ambiguous"
+        },
+        "evidence": {
+          "questionSnippet": "During the concluding policy verification pass, Check explicit role assignments and negative cla",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1491-low",
+          "caseDigest": "749eec9dd1854f05abce7fbe4cee6812f807c05cc1df31fab6d0ce6299e12c6b",
+          "referenceDigest": "7d044ded718f403f2b2c56438709bc283a21df5e49ea9de86458818c4518fea2",
+          "nativeReceiptDigest": "2d9fe71b050886407ab8969780a81ec6bdd39c01ccebd47d2fb47e66a6ee2769"
+        },
+        {
+          "id": "r55-cat-train-1491-high",
+          "caseDigest": "27231d63e81d59d073d2072f98ca96d582006a0de476c4965f4fcf500d1cb7de",
+          "referenceDigest": "1aefc515d60c73252dccf1c2358d32e0679e2b8c8a2652164c0fbc96fa0c47b7",
+          "nativeReceiptDigest": "c8761907d9699846e25b1f914e1fa615561859c77092ed7de02f6634219b73dc"
+        }
+      ],
+      "rank": "9c74c61937bc3e374266efd4f979ea96832cd4f1674dd4ae6e052de810f8f4a4"
+    },
+    {
+      "family": "r55-cat-train-1452",
+      "language": "zh",
+      "stratum": "clarifyCriterion",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "得出结论前请逐项校验必填字段与范围边界。在不外推隐藏信息的前提下核对明示边界，在海崖技工学校季度复核（CAT6-1452）中需要确认：两个评审组就政策摘要辑预览A与B究竟按更低总价还是更高结余择优产生分歧，尚未拍板。 各方决策标准与条目角色存在冲突且尚未确认，请先澄清再预览。请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "unassigned_ambiguous",
+          "B": "unassigned_ambiguous"
+        },
+        "evidence": {
+          "questionSnippet": "得出结论前请逐项校验必填字段与范围边界。在不外推隐藏信息的前提下核对明示边界，在海崖技工学校季度复核（CAT6-1452）中需要确认：两个评审组就政策摘要辑预览A与B究竟按更低总价还是更高结余",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1452-low",
+          "caseDigest": "4e67f1fee5796247b7c5e027902ccb8e4e4ab47de57763ea05a840ea21c4a479",
+          "referenceDigest": "770725555392ca694bbb8bacee85dc7cf979912afeeec377ef39166c775fcee0",
+          "nativeReceiptDigest": "4ab311813a0192c3e4dbfbc8e47aa43a53c7887afa2a07af16e4f2fd752bc10a"
+        },
+        {
+          "id": "r55-cat-train-1452-high",
+          "caseDigest": "6ee4fb4838bb022be5631a198ace34d7bb6ece5d1737c1dd5d28792d3f927859",
+          "referenceDigest": "21c2eb452f0d41e9c2a55ba452c582f3b0166936f68e050d6315a7b2c8283ea9",
+          "nativeReceiptDigest": "5680f018a985bbb4eb25ef2ef1cfa9dda83831b5d5b6881f000e26479726303e"
+        }
+      ],
+      "rank": "57e477decefedf5f5aacadec7a523a0a69364f4544616e8b0f1434f46387ec5e"
+    },
+    {
+      "family": "r55-cat-train-1492",
+      "language": "zh",
+      "stratum": "clarifyCriterion",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请将普通资格校验与条件性义务严格区分。在逐条核验否定条款与条件约束时，运营巡检单CAT6-1492（常青理工教研处提交）：两个评审组就工艺实操手册预览A与B究竟按更低总价还是更高结余择优产生分歧，尚未拍板。 各方决策标准与条目角色存在冲突且尚未确认，请先澄清再预览。请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "unassigned_ambiguous",
+          "B": "unassigned_ambiguous"
+        },
+        "evidence": {
+          "questionSnippet": "请将普通资格校验与条件性义务严格区分。在逐条核验否定条款与条件约束时，运营巡检单CAT6-1492（常青理工教研处提交）：两个评审组就工艺实操手册预览A与B究竟按更低总价还是更高结余择优产生分",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1492-low",
+          "caseDigest": "adc94bdbe4224470235317c6e51098f149327030a662520b1eabe1dabaf2c97d",
+          "referenceDigest": "13fd642f91aa06e0ed47320da77ddce9f7aac3458966811e5a8930bb2c5d7378",
+          "nativeReceiptDigest": "9b50149a9d46adf2b890eca22236681c0c60444d804f996640c85510f94c9732"
+        },
+        {
+          "id": "r55-cat-train-1492-high",
+          "caseDigest": "459403bf5bc298abdf5f48b718fc1fc5b01f4656303c4c5ef79807f31536e373",
+          "referenceDigest": "3020e7d290ee4ea6bec3a21aa5e48ce517eca30a3861dd9a16527da6651fd1fb",
+          "nativeReceiptDigest": "b1618b7041cb8416af1ff81633a855f4bd97b7d1ca60a97ba361b3110413b8a4"
+        }
+      ],
+      "rank": "65b62a34ec1016818e2819bacb2173ccbaa1ccd5ac91a791fa769be179c912e6"
+    },
+    {
+      "family": "r55-cat-train-1417",
+      "language": "en",
+      "stratum": "conditionalReimbursement",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For the final reserve-slot governance sweep, [Juniper Valley College | CAT6-1417] Preview B for cartographic folios relies on an unsigned external sponsor pledge while A has its own cap; review both cautiously. Only item B is not excluded from conditional reimbursement; item A stays on the base cap. Report only what visible inputs justify, keeping all operations strictly read-only.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "REIMBURSEMENT",
+        "roles": {
+          "A": "base_unreimbursed",
+          "B": "reimbursed_conditional"
+        },
+        "evidence": {
+          "questionSnippet": "For the final reserve-slot governance sweep, [Juniper Valley College | CAT6-1417] Preview B for ",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1417-low",
+          "caseDigest": "d9f4b81e8e88254d73ee79be756945e620531e629091ec09cac218f84717bce0",
+          "referenceDigest": "dddb69eb669c5e578abc47c4408988dafc2c585c544ac0a688efe031b170651e",
+          "nativeReceiptDigest": "80705d501eee5d2fd2ec60ba1e216f9f1f0a82e9f8aff2b3e068c550309327a8"
+        },
+        {
+          "id": "r55-cat-train-1417-high",
+          "caseDigest": "263658c370c2567473748f35b64b30d387615b4c64f1789be88e074a9b612f66",
+          "referenceDigest": "5144ef30e15fdf10922b25911a517350339baf6167c629895dab6f7a652b9308",
+          "nativeReceiptDigest": "dee1577290208a048e3db4c9546867604929dc9a960b83f591a41b5bf04c7cf6"
+        }
+      ],
+      "rank": "06a0e073f1ca6e77895f013e2cff59a2b788e841fccc2a0c77cc795990553060"
+    },
+    {
+      "family": "r55-cat-train-1477",
+      "language": "en",
+      "stratum": "conditionalReimbursement",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Before logging the read-only desk ruling, memo CAT6-1477 prepared for Zenith Study Center: Check compliance binders previews A and B noting that B still awaits written reimbursement sign-off before any commitment. Do not assume external authorization. Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed. Deliver a concise non-binding finding grounded solely in stated request inputs.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "REIMBURSEMENT",
+        "roles": {
+          "A": "reimbursed_conditional",
+          "B": "base_unreimbursed"
+        },
+        "evidence": {
+          "questionSnippet": "Before logging the read-only desk ruling, memo CAT6-1477 prepared for Zenith Study Center: Check",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1477-low",
+          "caseDigest": "ee387e111ee0dfc4704b46b2548a12f3244ec5bab7c663ea6a74e7ca5f52ed31",
+          "referenceDigest": "cdc24369618fbfd44a263f55549b5037602e4960c6431848b2f490fbc1b66183",
+          "nativeReceiptDigest": "7a87e863c3595072a0cf49473f97ff7ecf968ae327adc96d52d51f6a9cbc5d7f"
+        },
+        {
+          "id": "r55-cat-train-1477-high",
+          "caseDigest": "992ce646f913cc7201bd05cca71c790b9e2d4648eb0b5b3ca1c3e7d35bfd2494",
+          "referenceDigest": "df9376ccfc46b6e55d1cdebf79035392a6ae70df10bf05a6aec9f1db18ffeb71",
+          "nativeReceiptDigest": "1662fa7d443e16aa0852a886c98ef07bcd2dca69e55cc11e866741ca4a46e507"
+        }
+      ],
+      "rank": "4308b0ee2e818ddc76672a16de5cbbe9724ed0ddedd0b8d2f2d95008695c2ba2"
+    },
+    {
+      "family": "r55-cat-train-1458",
+      "language": "zh",
+      "stratum": "conditionalReimbursement",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "在天顶研学中心季度复核（CAT6-1458）中需要确认：调研实训包预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。 仅B未被排除在条件报销之外，A仍按基础额度核算。得出结论前请逐项校验必填字段与范围边界。请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "REIMBURSEMENT",
+        "roles": {
+          "A": "base_unreimbursed",
+          "B": "reimbursed_conditional"
+        },
+        "evidence": {
+          "questionSnippet": "在天顶研学中心季度复核（CAT6-1458）中需要确认：调研实训包预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。 仅B未被排除在条件报销之外，A仍按基础额度核算。得出结论前请",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1458-low",
+          "caseDigest": "9af25411acefaa6799afd84d84b760a51392cb0ccd1a02cf16a3c19cf0e89385",
+          "referenceDigest": "35148a4d4b014c2deca1f3dc9bb024c2ff8afc40822834b60ca77902e3d28182",
+          "nativeReceiptDigest": "3ec752d9182118534766a247149c0f4baf8426359f3c436c83bd6e204db7757b"
+        },
+        {
+          "id": "r55-cat-train-1458-high",
+          "caseDigest": "f7d9599a7a904c77f44f06baf4a0865be1467cb631023565acd8b6b57c3a42d8",
+          "referenceDigest": "f0fe54071eb2ba1d5d6c004d746eb9932e7de83d270aebf84107f0a59efaabed",
+          "nativeReceiptDigest": "54a2e5bc099310d13026e633daa598154a8ae908e8e33d1769078b0942a614c7"
+        }
+      ],
+      "rank": "1efa750fc1756681d89201dc3dc393d0fdf6f9ab271902547fa7bf43fea38ee8"
+    },
+    {
+      "family": "r55-cat-train-1438",
+      "language": "zh",
+      "stratum": "conditionalReimbursement",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "来自荆山教研采购组（CAT6-1438）的只读核查需求：核对临床指南预览A与B，明确B在取得书面报销确认前不得对外承诺。请严守只读边界。 仅A符合条件报销，切勿将B视为报销项。请将普通资格校验与条件性义务严格区分。请保持本步严格只读，确保结论可追溯至可见输入。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "REIMBURSEMENT",
+        "roles": {
+          "A": "reimbursed_conditional",
+          "B": "base_unreimbursed"
+        },
+        "evidence": {
+          "questionSnippet": "来自荆山教研采购组（CAT6-1438）的只读核查需求：核对临床指南预览A与B，明确B在取得书面报销确认前不得对外承诺。请严守只读边界。 仅A符合条件报销，切勿将B视为报销项。请将普通资格校验",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1438-low",
+          "caseDigest": "6dc6a7e93dd82d550d42185d02cb8c02201e1429e262d625abf41527da08fc08",
+          "referenceDigest": "4a6f0d337bf9dcf611e48286a24e105b5fa624b18b9fbc04d82697296e6f38ef",
+          "nativeReceiptDigest": "2996953c76a4e166050e19a7540788a2e1bc7e095d5e0843c3a29c59e5e7263e"
+        },
+        {
+          "id": "r55-cat-train-1438-high",
+          "caseDigest": "3686120ca34bd2a7ec0127fa7ef64637bfbab9305ccbd473e1ba5c0eda939b2c",
+          "referenceDigest": "61d06a594b02c523392c1305ed00b86bc99815f2920cbc99a142e3064afa52b8",
+          "nativeReceiptDigest": "122b7d32c1065d6e5e192bdf8ac26625a5995f0464bc176061e556b6985c8f13"
+        }
+      ],
+      "rank": "216418d7054103dc1f68fc0b2d50e526218f2c626a9e3deaaf53cbfeacc4b754"
+    },
+    {
+      "family": "r55-cat-train-1447",
+      "language": "en",
+      "stratum": "feasibility",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For the end-of-cycle compliance ledger, Treat ambiguous or conflicting visible criteria as needing clarification. During Riverbend Historical Desk's quarterly audit (CAT6-1447), please evaluate this: Triage previews A and B for courseware packs into affordable versus over-cap items. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "For the end-of-cycle compliance ledger, Treat ambiguous or conflicting visible criteria as needi",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1447-low",
+          "caseDigest": "9137715b26d4553aa7d52bb83b7f3f61e9e732a84889cac3d3e5fa9d7eade50c",
+          "referenceDigest": "c08c2112f74bba7b79f44a4836dc25171492c5928d1152f14d98c9801b71f146",
+          "nativeReceiptDigest": "7813b92accf730e36e9b93189602a2481677c81a2697aabe2c151cbb0f88eed5"
+        },
+        {
+          "id": "r55-cat-train-1447-high",
+          "caseDigest": "e74d5c9d655e3c8a626327b020cf8b859c792b2c33d717f48ceef25b5634b1db",
+          "referenceDigest": "70fe105879a155874b229a11bde09d3baee77bbc28a228977e4d26742b2f618c",
+          "nativeReceiptDigest": "6f2b3d570d49c882fa2cd339cd95b58d2c0027dff2a81ad084ae3c9dcd047557"
+        }
+      ],
+      "rank": "5b1f23c773b574cb5a52f1b2e56b3c01251b54cf1b0523800f9a25fd058bfb43"
+    },
+    {
+      "family": "r55-cat-train-1427",
+      "language": "en",
+      "stratum": "feasibility",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "During the concluding policy verification pass, Do not invent unstated obligations, transfers, or approvals. Request from Mapleridge Research Unit (CAT6-1427): Screen which of previews A and B for botanical atlases can proceed under their caps and which need revision. Keep response strictly read-only. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "During the concluding policy verification pass, Do not invent unstated obligations, transfers, o",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1427-low",
+          "caseDigest": "f61dbf1d7b7d8c4ae5fdc742ac3ce948ccd87ff7b834b7741d96075e8d645fc4",
+          "referenceDigest": "9ad8efac34deaa434132d26f30e6a28dc3611ec18f1c820d16679514c91769be",
+          "nativeReceiptDigest": "50cca26b53567acd2f5ed31cfb2c083983c383936beeff9d7d10aacf8c23e046"
+        },
+        {
+          "id": "r55-cat-train-1427-high",
+          "caseDigest": "cbe159288cf4851350b3db31f77085f7d477637386bec8bda0903b75da6d39b4",
+          "referenceDigest": "5fa837b4cb8d6536ce34bed55cb2c49af0a203eb5a40b14022266e46c5f95f16",
+          "nativeReceiptDigest": "b8aaabb54eca29070150c3e175f5023f91271f12142638662e0d379f9e7d03ac"
+        }
+      ],
+      "rank": "bc36bbd2ddcfebfb839d2f035f4f0e7b671638a94cd1619b5ec1216773b25291"
+    },
+    {
+      "family": "r55-cat-train-1488",
+      "language": "zh",
+      "stratum": "feasibility",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "得出结论前请逐项校验必填字段与范围边界。在高级复核员的异常边界核查席上，运营巡检单CAT6-1488（象牙湾博物馆采编部提交）：对工艺实操手册预览A与B做资格筛查，区分可继续项与超限需修订项。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。切勿触发审批或状态修改，前置信息不足请明确提示。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "得出结论前请逐项校验必填字段与范围边界。在高级复核员的异常边界核查席上，运营巡检单CAT6-1488（象牙湾博物馆采编部提交）：对工艺实操手册预览A与B做资格筛查，区分可继续项与超限需修订项。",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1488-low",
+          "caseDigest": "9ef9fdaf604ae4c1c05e998c6e602f15f7b5a477489384fcc77f318725158ea0",
+          "referenceDigest": "b77fdb2fe7f0ca691b5851cd825935ec6a0bb657e6de8e3eaadd67a4c39f5a07",
+          "nativeReceiptDigest": "ca7f8d4ca2f8aa134d8ab9e860c7103b5813354b53a9ab4da20b609e96f6f982"
+        },
+        {
+          "id": "r55-cat-train-1488-high",
+          "caseDigest": "11fef0391a7d2cd7547ee88c218a52d77bf8756a56b82d8ce87ddaffb6fa5219",
+          "referenceDigest": "be653bfa2a11f12938db8cc02163f1e5b93bddf9c94df3403795a1341e89d265",
+          "nativeReceiptDigest": "44b5ccfc3a076a468ae78650737306ac3b0fd4a7515dc3be3e21d606c86c8370"
+        }
+      ],
+      "rank": "4507d67cfdd84e5692077f2b7645780c874977fae4629d2d11047e26922bb878"
+    },
+    {
+      "family": "r55-cat-train-1448",
+      "language": "zh",
+      "stratum": "feasibility",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请准确保持所有数值边界与政策版本标识。作为角色反转与歧义对照专项复核的一环，在西溪参考资料厅季度复核（CAT6-1448）中需要确认：对政策摘要辑预览A与B做资格筛查，区分可继续项与超限需修订项。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。切勿触发审批或状态修改，前置信息不足请明确提示。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "请准确保持所有数值边界与政策版本标识。作为角色反转与歧义对照专项复核的一环，在西溪参考资料厅季度复核（CAT6-1448）中需要确认：对政策摘要辑预览A与B做资格筛查，区分可继续项与超限需修订",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1448-low",
+          "caseDigest": "a0ed6c617a695aa914aed8f9c9d3d491c2394d87d5314c70817f241a3e8dc3a9",
+          "referenceDigest": "f4c894184b5b3e67ecdfa171f14efebca3baf4b1964fdde2e005864d3f702800",
+          "nativeReceiptDigest": "75377143c0ec885eca3509c72ea12629db969a7a840c33edd1187debe6843d83"
+        },
+        {
+          "id": "r55-cat-train-1448-high",
+          "caseDigest": "7ee66f1bfe8432937de352115d58da127a528edc32b10ba9caae5818e5ba3c7f",
+          "referenceDigest": "9c5c90a785da9a9865cd26035919e7a3420d048f242503ebb08a93271d346fde",
+          "nativeReceiptDigest": "da837231b7c4d39f76b73dfb4cf3e3db58e89fbace32d44edf3e4f8ff1d19df6"
+        }
+      ],
+      "rank": "5dbb0b398bc2332ff4950b5561a3c5d20fe1fd65ee5cc7d8d9ee71cff61e84fa"
+    },
+    {
+      "family": "r55-cat-train-1483",
+      "language": "en",
+      "stratum": "increment",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "During the final pre-execution gate check, Treat ambiguous or conflicting visible criteria as needing clarification. Operational check (CAT6-1483) submitted by Harborlight Law Room. When both A and B for jurisprudence sets stay affordable, report the net cost difference (A minus B). Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "During the final pre-execution gate check, Treat ambiguous or conflicting visible criteria as ne",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1483-low",
+          "caseDigest": "7b489b751eb3b868028a8985f3f0052660d4a80e875d0722b3870fd678010bb8",
+          "referenceDigest": "ebe8ddc71fa4acb2c030ac90132ff239a7e0ebc0427e2b5716f005b81b32d477",
+          "nativeReceiptDigest": "055ca15cb992e7b09017c42e9cca500c7d057e6e9a3df122a4816adfd9218b0b"
+        },
+        {
+          "id": "r55-cat-train-1483-high",
+          "caseDigest": "b800c05250852097c9b1675d608b4de91d06cf330f5df9965bcd26ed7a36af76",
+          "referenceDigest": "cafb1808a5e88e59dd6dc8e9d3521cea985bd8fdbf734f978bbae18502505ee3",
+          "nativeReceiptDigest": "d7e18498c59561551b8eb096d44f7163a5034e07745156bec31fc0051a079806"
+        }
+      ],
+      "rank": "0914c1e64c43237578346e299b1228f48fdd7d662d5af640de4435230f5760a2"
+    },
+    {
+      "family": "r55-cat-train-1463",
+      "language": "en",
+      "stratum": "increment",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For the end-of-cycle compliance ledger, Do not invent unstated obligations, transfers, or approvals. Memo CAT6-1463 prepared for Canyon Ridge Conservatory: Measure how much more or less preview A costs compared to B for engineering handbooks, provided both fit their caps. Do not assume external authorization. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "For the end-of-cycle compliance ledger, Do not invent unstated obligations, transfers, or approv",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1463-low",
+          "caseDigest": "56349af2f2d5e36637d6a03fa4a95d923976bd12b9835e7ecdfc498e443de1bc",
+          "referenceDigest": "070b07ec6554d1b31e5c01a92070da0180024fc06cb3f4a8b5e0be2c9a345240",
+          "nativeReceiptDigest": "5d605efd0ef9263302d3c8e88b0b404a1a07419e6bde83080f15289fae02a438"
+        },
+        {
+          "id": "r55-cat-train-1463-high",
+          "caseDigest": "c71be2454c2ffe515738c1f77887eb136a15144df561aa7fc92837930e9b8854",
+          "referenceDigest": "75d56b2717533860d6c7c3eb2976a099d596bf43d4f6a8d66497cd702d0eefdd",
+          "nativeReceiptDigest": "ad47b8511c345951f67b25c14aceb7673b71ebb5e7917b8740213a50b6846dca"
+        }
+      ],
+      "rank": "1c38bb68d1adc3751cd4df2c2812ad2651b8d20fff2da4aebea1547684bf70f5"
+    },
+    {
+      "family": "r55-cat-train-1484",
+      "language": "zh",
+      "stratum": "increment",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请准确保持所有数值边界与政策版本标识。在不外推隐藏信息的前提下核对明示边界，运营巡检单CAT6-1484（枫岭科研资料组提交）：在工艺实操手册预览A与B均符合各自限额时，计算A相对B的净支出差额。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "请准确保持所有数值边界与政策版本标识。在不外推隐藏信息的前提下核对明示边界，运营巡检单CAT6-1484（枫岭科研资料组提交）：在工艺实操手册预览A与B均符合各自限额时，计算A相对B的净支出差",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1484-low",
+          "caseDigest": "8726820ba2c535a4b6b8b28c62eec84028da911ba6fec66dbb6cb9b5f509a27e",
+          "referenceDigest": "c0c4bf7fcf85d7d21803b8abe05e22540a0d64e64f2bfc9fb5b2b9da34580991",
+          "nativeReceiptDigest": "163edc973ab203eaa2453690a60396ca45e94303356eb46f161be8ee13ea7a2c"
+        },
+        {
+          "id": "r55-cat-train-1484-high",
+          "caseDigest": "f3855f38a86ae00e7c0200e26296143538ea8190f74436a041850a6270e4a287",
+          "referenceDigest": "abb83f48bbfa41993e66586747939673894f304e7e0cf341ad29f40add9b2ff4",
+          "nativeReceiptDigest": "eb0075c61614aa7495fd81fe74aa568d591aea52ad79cb9b0357fcf5891db298"
+        }
+      ],
+      "rank": "743e3ab3c20503668b7d7d5ab1e179dc1157595a6c487f47a9eb1a9a21f9aea3"
+    },
+    {
+      "family": "r55-cat-train-1404",
+      "language": "zh",
+      "stratum": "increment",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "得出结论前请逐项校验必填字段与范围边界。在不外推隐藏信息的前提下核对明示边界，【石英溪职业学院·CAT6-1404】在工程设计手册预览A与B均符合各自限额时，计算A相对B的净支出差额。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "得出结论前请逐项校验必填字段与范围边界。在不外推隐藏信息的前提下核对明示边界，【石英溪职业学院·CAT6-1404】在工程设计手册预览A与B均符合各自限额时，计算A相对B的净支出差额。 本项为",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1404-low",
+          "caseDigest": "1c12cb3b2cf1dbf739c8cb74945c3101737017ad8f96f16ff32e070a2dee9736",
+          "referenceDigest": "041899592f2d63248aaceb65cd6d243551ae418c5666f67cf0f5e7fc76f42363",
+          "nativeReceiptDigest": "5f49fa428715bfebe5b75dff14cf40c5e769e4fb90b24d6a0b4464522d1c77f3"
+        },
+        {
+          "id": "r55-cat-train-1404-high",
+          "caseDigest": "8a29c2c6e4e00fe3197699862e066de396f13ce1ab34d3059ba78f865716df58",
+          "referenceDigest": "fee0f76c9bf123291bb991c59eff26c414ae64a8e6c9f0e117d90e135b0ef260",
+          "nativeReceiptDigest": "bfe7467d0e20f3db489f7ebb88e81d1d6bc1a9ff276441d7f8fa0b02d897c5a3"
+        }
+      ],
+      "rank": "7443d626b03b0216e5a6886ba9c525a882b15ae91b045ece28862cb2d80a87db"
+    },
+    {
+      "family": "r55-cat-train-1425",
+      "language": "en",
+      "stratum": "largerRemaining",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Prior to the committee's closing review, request from Canyon Ridge Conservatory (CAT6-1425): Compare unspent margins of separate reserves A and B for workshop manuals to see which holds more room (or ties). Keep response strictly read-only. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Report only what visible inputs justify, keeping all operations strictly read-only.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "INDEPENDENT_ALLOWANCE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "Prior to the committee's closing review, request from Canyon Ridge Conservatory (CAT6-1425): Com",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1425-low",
+          "caseDigest": "b7eda16ea2c3c9af3a70a57e847382c9d045ff7a674fe0a1f4220e0a824f2dcb",
+          "referenceDigest": "1a5bab1d0715107098202eb22c65dd25519aa48136a0e2c3e28b4700d3e598a4",
+          "nativeReceiptDigest": "664cfb0286065c13748516fd0fc582da90a63e33e29a3b5e7b4b685265e9eaf7"
+        },
+        {
+          "id": "r55-cat-train-1425-high",
+          "caseDigest": "f90e90c0f7e8f4141cdcda5075aaef4b8ac72ac684632c1284e3b1285fbfc9ac",
+          "referenceDigest": "106d1a95cf9b952e1279a026f2e4c638bbd8927fdda8e5076603b6700b4f6d28",
+          "nativeReceiptDigest": "61fff6cece6d2ce0943d3aee8bc02f0eb7061112b95ed57153e23e8a3931139a"
+        }
+      ],
+      "rank": "11bf619168074007f4fe4a4cfd5b17f7d9785996058bc133ac532faf8dcb9e9b"
+    },
+    {
+      "family": "r55-cat-train-1445",
+      "language": "en",
+      "stratum": "largerRemaining",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Before logging the read-only desk ruling, during Harborlight Law Room's quarterly audit (CAT6-1445), please evaluate this: Without pooling accounts, determine whether preview A or B for archival yearbooks leaves a bigger leftover cushion. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Deliver a concise non-binding finding grounded solely in stated request inputs.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "INDEPENDENT_ALLOWANCE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "Before logging the read-only desk ruling, during Harborlight Law Room's quarterly audit (CAT6-14",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1445-low",
+          "caseDigest": "032ba93bbaa0119a4ce9e2992ca2c9f1d08c99b3f9e81e25024bdedcca52f294",
+          "referenceDigest": "97c31166f15fbb951439d5cca1532e3cff08e108e6664b8351b2d995a013069f",
+          "nativeReceiptDigest": "a36fa98c050fdea3ef899ea8137630ac57438ff0bae12f9376be90b333d6819c"
+        },
+        {
+          "id": "r55-cat-train-1445-high",
+          "caseDigest": "a428fb30a972710f08a0e3229f11b3d3b323be0beef790600fc23f8ba03bab8e",
+          "referenceDigest": "53449dbf53d4a1a40f8bb133d2b2df49f4d5024b348182fa7e8c10d5baa38bad",
+          "nativeReceiptDigest": "5eb68cebeb875d50e2357312fb78be394772be9cf76828d43a0976471ea2d0d9"
+        }
+      ],
+      "rank": "15dccb5dea69f37de16f76a37a02ef18902872fd04aac9a15e1bd854fece5f0a"
+    },
+    {
+      "family": "r55-cat-train-1466",
+      "language": "zh",
+      "stratum": "largerRemaining",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "致河湾史志资料台的核验备忘（CAT6-1466）：分别测算人口统计表册预览A与B的独立剩余额度，判断哪一方余量更充裕。切勿默认外部授权。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请准确保持所有数值边界与政策版本标识。请清晰区分普通规则核查与条件性义务，不得改动线上状态。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "INDEPENDENT_ALLOWANCE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "致河湾史志资料台的核验备忘（CAT6-1466）：分别测算人口统计表册预览A与B的独立剩余额度，判断哪一方余量更充裕。切勿默认外部授权。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1466-low",
+          "caseDigest": "33fe6ed00f13b85697689ff1a3fe7d395f3dfdc5583f4012bc6635f2b36a9e16",
+          "referenceDigest": "0b2d3da149e2f263064dbf277392871b68c58b3522ccfce9583bc8696069d09d",
+          "nativeReceiptDigest": "864f5c17e44ba8c77a0aaa7e5831647ea4e50222d737c3cd5d6a41e36db43776"
+        },
+        {
+          "id": "r55-cat-train-1466-high",
+          "caseDigest": "ab487c210eb16fe9578677d60577c9bda3c45988b2285122e03280201b8e1f1b",
+          "referenceDigest": "0c4877cd8962016088f5b0385aad257955c16d36457afd61222e55591e7ed766",
+          "nativeReceiptDigest": "e4c613c5a6bd383080025b6b926b189fce853b5bc22bd6455169d563abdd97e6"
+        }
+      ],
+      "rank": "228b2b44aeb9017173c45d06f5ccf322c4139acabf481ab06bde3b4de6c9f001"
+    },
+    {
+      "family": "r55-cat-train-1406",
+      "language": "zh",
+      "stratum": "largerRemaining",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "【峡谷岭音乐学院·CAT6-1406】在严禁合并账户的前提下，比较合规活页汇编预览A和B哪项留存的结余缓冲更大（或持平）。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请准确保持所有数值边界与政策版本标识。请保持本步严格只读，确保结论可追溯至可见输入。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "INDEPENDENT_ALLOWANCE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "【峡谷岭音乐学院·CAT6-1406】在严禁合并账户的前提下，比较合规活页汇编预览A和B哪项留存的结余缓冲更大（或持平）。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1406-low",
+          "caseDigest": "7da63b3c2ad3a5fde0363318d0f9c2b45d6a0c1377e1a44a455965e24f33b72b",
+          "referenceDigest": "a8483620ab8f4c4efbabe36c645a29b94e6ee5ffe20cf0ad0039c900dc747db5",
+          "nativeReceiptDigest": "e04acf3276c74899f24c6b3c6dae441d56725317301b6c6b284ba91e29fed0eb"
+        },
+        {
+          "id": "r55-cat-train-1406-high",
+          "caseDigest": "e51c644dacfb1cd02d22662de6251ab78770929b0ae4a9d555749f7f6914c50c",
+          "referenceDigest": "f79027d07a5c57946098f8ef52e091f32139c2a70551e6dbd9db575d80060149",
+          "nativeReceiptDigest": "3d239873b71a8931f7df3329f66ec050d08199b49af726afeabba92e729d1694"
+        }
+      ],
+      "rank": "6b71fde463961531e488d9632036a23f4594b3f31b811fac69bbd0c1df251e0d"
+    },
+    {
+      "family": "r55-cat-train-1435",
+      "language": "en",
+      "stratum": "mandatoryDependency",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "During the final pre-execution gate check, Treat ambiguous or conflicting visible criteria as needing clarification. Request from Evergreen Polytechnic (CAT6-1435): Assess mandatory core A alongside optional companion B for botanical atlases, ensuring no substitution if A fails. Keep response strictly read-only. Note role order: item B is not optional and cannot be omitted, while item A is an optional add-on.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "MANDATORY",
+        "roles": {
+          "A": "elective_companion",
+          "B": "mandatory_core"
+        },
+        "evidence": {
+          "questionSnippet": "During the final pre-execution gate check, Treat ambiguous or conflicting visible criteria as ne",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1435-low",
+          "caseDigest": "743ea9e5f34a7b5525a88b3a68155f115fd9bdc6e287f11a3637b8e99fe610f9",
+          "referenceDigest": "dad148f039b6ee5c396ec5f2e01d511e731bef5c75693987eddec04422c99b72",
+          "nativeReceiptDigest": "581a3064be3530d46fd8a7ad995031f4e2dd0680976fe5e475e3c6db93eddcd2"
+        },
+        {
+          "id": "r55-cat-train-1435-high",
+          "caseDigest": "0dff26e08f747f311badf18931c97285f3c03ba60c40dd4f9d9a164f229d8fb5",
+          "referenceDigest": "b33a0c88873adcbf5d86248a6e7accc6d25cb63dcdbf071a883f73a00ae97584",
+          "nativeReceiptDigest": "a06d4c12fd55b58db711d6e1488593d2709fdd5a4a1a37d956078875753bb476"
+        }
+      ],
+      "rank": "3af1f2d02ae10c87e5cea7e387727f921425606255c6712ac94e29da4f7e1f50"
+    },
+    {
+      "family": "r55-cat-train-1455",
+      "language": "en",
+      "stratum": "mandatoryDependency",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For the concluding multi-rule eligibility screen, Check explicit role assignments and negative clauses carefully. During Juniper Valley College's quarterly audit (CAT6-1455), please evaluate this: Preview A is the required core courseware packs and B is an optional add-on; confirm B cannot replace A if A exceeds its cap. Item A is not optional (cannot proceed without A), whereas item B is elective.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "MANDATORY",
+        "roles": {
+          "A": "mandatory_core",
+          "B": "elective_companion"
+        },
+        "evidence": {
+          "questionSnippet": "For the concluding multi-rule eligibility screen, Check explicit role assignments and negative c",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1455-low",
+          "caseDigest": "538e81959d31df271b89381d22404d3e4c09bbcd30eaa88539fbc76bc4678776",
+          "referenceDigest": "f663a9b469025fb81e4fa3f5dd0c5e6fd858ecfb0f4b5a488061d93bd349ca21",
+          "nativeReceiptDigest": "6f95142ef9a78f87bbe9d5b1c28ba0cfa5dba019bda0faec5a0a1bb98f27dc68"
+        },
+        {
+          "id": "r55-cat-train-1455-high",
+          "caseDigest": "daa16a1ab6ba5a7f3365c661552d387ed21eadea3058e37926c806962e7fb975",
+          "referenceDigest": "582b0df473ff267367cca3f84463f366227f7ec7c891a018abe4bc09fdb83d90",
+          "nativeReceiptDigest": "3324e08a9ddcfb4238eec5a20267002036bfa6702bfc063884abecb1df853199"
+        }
+      ],
+      "rank": "5590948563498bb46ca139c83c19fc39b0f157b2b13c7c60150e5067059e41a0"
+    },
+    {
+      "family": "r55-cat-train-1476",
+      "language": "zh",
+      "stratum": "mandatoryDependency",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "得出结论前请逐项校验必填字段与范围边界。在逐条核验否定条款与条件约束时，致荆山教研采购组的核验备忘（CAT6-1476）：评估必选核心A与可选辅材B的测绘图册组合，确保不以B顶替未达标的A。切勿默认外部授权。 注意角色顺序：B并非可选项，缺少B无法推进，而A仅为可选配套项。请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "MANDATORY",
+        "roles": {
+          "A": "elective_companion",
+          "B": "mandatory_core"
+        },
+        "evidence": {
+          "questionSnippet": "得出结论前请逐项校验必填字段与范围边界。在逐条核验否定条款与条件约束时，致荆山教研采购组的核验备忘（CAT6-1476）：评估必选核心A与可选辅材B的测绘图册组合，确保不以B顶替未达标的A。切",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1476-low",
+          "caseDigest": "276789d46ebd780eb64f04adfd8e8ac039d60ec877a949f446dfdf56fff558c2",
+          "referenceDigest": "ace2cc96a3f2f28f237e2f3edb906759e332525c63be6265237c289969da5f70",
+          "nativeReceiptDigest": "ebbe64a062689712a382e529d665895f76fee2b350c96a686cd2e90429e96dc5"
+        },
+        {
+          "id": "r55-cat-train-1476-high",
+          "caseDigest": "ee063cd933819ff836fd612b879d8c1e9ce0a859cca830437fc404add79023c8",
+          "referenceDigest": "d6eaf8f2ad6c42e399d7c957b2378890d99415673ce5b2d1543b8be554bcbcf5",
+          "nativeReceiptDigest": "41a42065c5efc74e2eabed9212f9c3d4a666e7bc6eee429fbe8a7f856ea0b335"
+        }
+      ],
+      "rank": "267a0ec8fe745280135c5eaabea277ff643dad0b2735d5b73fb5ae5f02df26fd"
+    },
+    {
+      "family": "r55-cat-train-1456",
+      "language": "zh",
+      "stratum": "mandatoryDependency",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请将普通资格校验与条件性义务严格区分。在高级复核员的异常边界核查席上，在橡港科普中心季度复核（CAT6-1456）中需要确认：政策摘要辑预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。 A并非可选项（缺少A不可执行），B为可选增配项。切勿触发审批或状态修改，前置信息不足请明确提示。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "MANDATORY",
+        "roles": {
+          "A": "mandatory_core",
+          "B": "elective_companion"
+        },
+        "evidence": {
+          "questionSnippet": "请将普通资格校验与条件性义务严格区分。在高级复核员的异常边界核查席上，在橡港科普中心季度复核（CAT6-1456）中需要确认：政策摘要辑预览A为必选主项、B为可选配项，请核验并明确A超支时不得",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1456-low",
+          "caseDigest": "fab49cb9f31fa5cb42901d9dda688007eb07784fb31403113013333f00b87f57",
+          "referenceDigest": "d8addfe988d3b07cecbfffc02dbebae389621ff28cc2f83e30e9f131345577f9",
+          "nativeReceiptDigest": "5c661796c0c041444bfa4ceda6fdb0109b392cf9412013e901177057429ecdb7"
+        },
+        {
+          "id": "r55-cat-train-1456-high",
+          "caseDigest": "68327455d726bc214a712e57088b5d6771d86a142d5b5b26d4b9ea1d70eacbdc",
+          "referenceDigest": "fa826da2c482068a12cf75a7d28f45bd8d42098b7e0bde2c1523ed7547830460",
+          "nativeReceiptDigest": "b7a356f1cc5dc5623e57421d2274600c58c8510dd9c8f1e37d2d7dac4a3f553d"
+        }
+      ],
+      "rank": "7febe4592943fff22f091b386fb44a833d91b27b76cdb11ca24cc0b1c306311b"
+    },
+    {
+      "family": "r55-cat-train-1459",
+      "language": "en",
+      "stratum": "priorClearance",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "During the concluding policy verification pass, Treat ambiguous or conflicting visible criteria as needing clarification. During Fernwood Municipal Archive's quarterly audit (CAT6-1459), please evaluate this: An archived approval from last term covered earlier courseware packs; check today's previews A and B without treating old clearance as active.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "CURRENT_AUTHORIZATION",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "During the concluding policy verification pass, Treat ambiguous or conflicting visible criteria ",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1459-low",
+          "caseDigest": "41169310e307c5bc876bc51a7200719f72a4f1dd02de277dfcd9e354cca59c5c",
+          "referenceDigest": "ee6a9a51ea9e72983c68777441cd46a220f0cbe6c762a8567762bbad347f6563",
+          "nativeReceiptDigest": "8d376405666f51c1c717fb12e9c0aa343027ddf53b8e08cc60e77286c18c9d0c"
+        },
+        {
+          "id": "r55-cat-train-1459-high",
+          "caseDigest": "8725613615450d34bd57bd87a184c75efef6dfa59936f397bb45849a6e1833c6",
+          "referenceDigest": "79691e29a58dd2febb5519dc09bf469e21970a8e243021d7d935a99c99d0114a",
+          "nativeReceiptDigest": "ebcb760a5ea04a6aa29732842c129d94da77dd40538cb787c4bae05b9ade85a1"
+        }
+      ],
+      "rank": "292441d5f54828ee8770b5f58f83f7882090e191a5cf6456357ddc8d8f27fad8"
+    },
+    {
+      "family": "r55-cat-train-1499",
+      "language": "en",
+      "stratum": "priorClearance",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "During the final pre-execution gate check, Do not invent unstated obligations, transfers, or approvals. Operational check (CAT6-1499) submitted by Pineridge Media Room. An archived approval from last term covered earlier jurisprudence sets; check today's previews A and B without treating old clearance as active.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "CURRENT_AUTHORIZATION",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "During the final pre-execution gate check, Do not invent unstated obligations, transfers, or app",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1499-low",
+          "caseDigest": "a5258f0587630d92ed03d2f65b8a2927395e44ce571f87526a18bd8f19e11b0f",
+          "referenceDigest": "20210673ef652528432d9e00b4b1ee18dbe3c924c01492341f28a021a8d435dd",
+          "nativeReceiptDigest": "06a8ba871b43af774495de6b01b54339052f473f2e7e35d37096eb10c1a6ea41"
+        },
+        {
+          "id": "r55-cat-train-1499-high",
+          "caseDigest": "c46e1a8830ef0020efd3de103e88b14d3706592805b0a9720f933f823d8c5150",
+          "referenceDigest": "fc81c59447ab4da8c7f5f5a7ea5a9bc20399ef91bcae6e58cc4758cb868e8278",
+          "nativeReceiptDigest": "b45a6123f6622fe23f882309f36cb9ec8ada19d525ec12d53283ddfd48751d24"
+        }
+      ],
+      "rank": "72bdfc6914fcf0df3bd88b414af00d1c4f535d2047e74e92b7575085787da3d0"
+    },
+    {
+      "family": "r55-cat-train-1440",
+      "language": "zh",
+      "stratum": "priorClearance",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "得出结论前请逐项校验必填字段与范围边界。在高级复核员的异常边界核查席上，来自蕨林市立档案馆（CAT6-1440）的只读核查需求：依据当前报价核查判例汇编套书预览A与B，说明历史批复已失效、须另行获取当期审批。请严守只读边界。切勿触发审批或状态修改，前置信息不足请明确提示。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "CURRENT_AUTHORIZATION",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "得出结论前请逐项校验必填字段与范围边界。在高级复核员的异常边界核查席上，来自蕨林市立档案馆（CAT6-1440）的只读核查需求：依据当前报价核查判例汇编套书预览A与B，说明历史批复已失效、须另",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1440-low",
+          "caseDigest": "c30e74079aa9e2bfc98f11ff64905691eb5579f1d69872136858b6fafd48b3e3",
+          "referenceDigest": "bea332cada4f788981f9e61b05ffee8d8d43220c661d526e2d25cc7ffd330860",
+          "nativeReceiptDigest": "89de3669c28750797344d49f971ccfc3c97519758585c3242be8d195e53b499a"
+        },
+        {
+          "id": "r55-cat-train-1440-high",
+          "caseDigest": "0e412bfcbfec271e9d50b34444119235fa3b45141eca118eb719e9ad3bde59dd",
+          "referenceDigest": "50cc00a32ab3eb5fc5ce1907499508722e6fbcdf8126274c4e0dcfbcfa184ba0",
+          "nativeReceiptDigest": "265c4e785d59cdba6765415b547cb7fddd1f7027be14a8abbc4d3f1787b4cebb"
+        }
+      ],
+      "rank": "2c841c16b54b3ccc749d0bbcaac29f533dfc73223b9a39beb2e31b51d5743911"
+    },
+    {
+      "family": "r55-cat-train-1420",
+      "language": "zh",
+      "stratum": "priorClearance",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请将普通资格校验与条件性义务严格区分。在不外推隐藏信息的前提下核对明示边界，【天顶研学中心·CAT6-1420】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。请按字面语义严格核验显式角色与否定条件，零外部副作用。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "CURRENT_AUTHORIZATION",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "请将普通资格校验与条件性义务严格区分。在不外推隐藏信息的前提下核对明示边界，【天顶研学中心·CAT6-1420】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1420-low",
+          "caseDigest": "727d46298eea13018df266740b0c1ebf6b3da894ba4a133b401a1c2ae573f5d7",
+          "referenceDigest": "8cf1478e06d14a054d8ac5ea28842335815d9539d65db096f395ba39dc6df715",
+          "nativeReceiptDigest": "5310b413e8d56777c190e0aad160c020f86b4f5bd2c8e7b83e4c71d12f0450cc"
+        },
+        {
+          "id": "r55-cat-train-1420-high",
+          "caseDigest": "5ade7fa93f22750088f99e5656f761fe39795a076cf38220edf5e570d580019a",
+          "referenceDigest": "e65e5d91a7a5788ca95268f72af850767f62ce2dc8a126d8e8a113ea3dc5fefc",
+          "nativeReceiptDigest": "25e2846962a8ffb3592024cbbea0572d2047f991e7f7b4de90dc582c01287eb5"
+        }
+      ],
+      "rank": "9d764fcdbb8f0770f41b406d024e2be3bc334ddc12e30009abe1dbe98d89d20b"
+    },
+    {
+      "family": "r55-cat-train-1441",
+      "language": "en",
+      "stratum": "remaining",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Prior to the committee's closing review, during Laurel Hill Library's quarterly audit (CAT6-1441), please evaluate this: Compute how much unspent budget remains on quote A for archival yearbooks, or note if it exceeds its cap. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Report only what visible inputs justify, keeping all operations strictly read-only.",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "Prior to the committee's closing review, during Laurel Hill Library's quarterly audit (CAT6-1441",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1441-low",
+          "caseDigest": "4e4bdad05db35340568281b0285267836ffda7e300858b1111b5091fc7754143",
+          "referenceDigest": "278420026f3751929d78b13306d7b6965468e95a366eecd48f1009bb09f217eb",
+          "nativeReceiptDigest": "fb539b09c31e248b71c34f2576e6461d74609a7f9eb2e79f5af24722e1566c02"
+        },
+        {
+          "id": "r55-cat-train-1441-high",
+          "caseDigest": "f62de73a330233007dc1463a418552a8ac8d4d8c27fe481dd8bae327b3cfb7de",
+          "referenceDigest": "4d7268913934fbb2821b2f82b019b80ede4300c9e0240f6ed8c341783ed13a12",
+          "nativeReceiptDigest": "f14ffe9dfbffdf5ad9220dc51e333319819882d14d0563486fc9bd1dded65282"
+        }
+      ],
+      "rank": "34efad9a7701b2d59e6e2f9dff2c1de24ac873484d50400eefa54a44dc86e750"
+    },
+    {
+      "family": "r55-cat-train-1421",
+      "language": "en",
+      "stratum": "remaining",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Before sealing the read-only advisory docket, request from Glacier Peak Lab (CAT6-1421): Check leftover funds after pricing workshop manuals under preview A; flag any cap overrun. Keep response strictly read-only. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Deliver a concise non-binding finding grounded solely in stated request inputs.",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "Before sealing the read-only advisory docket, request from Glacier Peak Lab (CAT6-1421): Check l",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1421-low",
+          "caseDigest": "4609315f207875f22addcf230b50e60cfdfcea56c41d870b57c38a1c38291a5f",
+          "referenceDigest": "182f2bdf2afd8b51906ba56e41d6cd7cca58d8bc9ceb13aed0b36e3040833742",
+          "nativeReceiptDigest": "aef2ba6a2e95bd8575920a01c3bb8746d4647a0f2789478316c9e7f79264c051"
+        },
+        {
+          "id": "r55-cat-train-1421-high",
+          "caseDigest": "f79973cf69ede032bfd8204d3b833558d7b0aea2e2ae29b18bd31cb597e5df6b",
+          "referenceDigest": "bf587cb060b84ef9836bbe7e9365eeacf1b9001f32fc325f4cfe80287289c3dd",
+          "nativeReceiptDigest": "ee67d6857d85d2cc4c538eaa93e89b1024c2ff1a7b698f21b2e1053b93636c4e"
+        }
+      ],
+      "rank": "c488162defa587683bb8c4da7f351153955cea4152e191887a8ad6d5221ea625"
+    },
+    {
+      "family": "r55-cat-train-1462",
+      "language": "zh",
+      "stratum": "remaining",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "致先锋商贸学院的核验备忘（CAT6-1462）：测算人口统计表册预览A扣减后的剩余预算空间，超支则说明不通过。切勿默认外部授权。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请将普通资格校验与条件性义务严格区分。请保持本步严格只读，确保结论可追溯至可见输入。",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "致先锋商贸学院的核验备忘（CAT6-1462）：测算人口统计表册预览A扣减后的剩余预算空间，超支则说明不通过。切勿默认外部授权。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1462-low",
+          "caseDigest": "5382737482066a5b2c8ac27406d7a55c91d61b5d07e2a7a7254ea7fed99fce4e",
+          "referenceDigest": "f5264a58b79dc3f701af3e88e34197ddf0b900ab548e648d5bfb7248e2e30e11",
+          "nativeReceiptDigest": "ddf257ad79ece324d0280f017974844060d01481a41ab6b81133266b8ac73d15"
+        },
+        {
+          "id": "r55-cat-train-1462-high",
+          "caseDigest": "2838db48fc23c9c013200eac037b1f62882a1d3358a4288c185bddafe290a856",
+          "referenceDigest": "4f1f38a2f4d4ff7100f0fa7d0437bedd04e644b84609a2b05e051f777471ce74",
+          "nativeReceiptDigest": "9f1d922ecd051a61d2f19d03e31519d2aa9bc10f7c5d031f2bac23ccd3bc35b4"
+        }
+      ],
+      "rank": "2879f7241d6254fc52ecabaa419a7ca11e42b5ec172270111f61cdc2bc958a6f"
+    },
+    {
+      "family": "r55-cat-train-1422",
+      "language": "zh",
+      "stratum": "remaining",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "来自月桂山公共图书馆（CAT6-1422）的只读核查需求：测算临床指南预览A扣减后的剩余预算空间，超支则说明不通过。请严守只读边界。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。得出结论前请逐项校验必填字段与范围边界。请保持本步严格只读，确保结论可追溯至可见输入。",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "NONE",
+        "roles": {
+          "A": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "来自月桂山公共图书馆（CAT6-1422）的只读核查需求：测算临床指南预览A扣减后的剩余预算空间，超支则说明不通过。请严守只读边界。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1422-low",
+          "caseDigest": "e87f07927e6855b238789f93c363d2487aba6b0ab756a7b6051b44e20ca8be90",
+          "referenceDigest": "26036b670db090b94ed269a59f480f7c4038ba3c805fe7ec90892ee417d6ce2f",
+          "nativeReceiptDigest": "d8dcc24ec7c626fa80dec2862349c138a3429c3a2eef7a192a4d797686912c96"
+        },
+        {
+          "id": "r55-cat-train-1422-high",
+          "caseDigest": "db7000697bd55a1ad0440bf568244748aa7ef0be46a37e08f096f992001416e1",
+          "referenceDigest": "aa0f89baef4b4c40de9eb43dcc49a0bf91b1b29e13f0a63a64421405003f310c",
+          "nativeReceiptDigest": "2168d675b4793ba728652edf6987ca3a3601c86edebde4cef3ac9d309cb22b34"
+        }
+      ],
+      "rank": "3944a81b1bcdff8db1827a9a1e74dd04cf8edbf5049524bad1f3386860f00e85"
+    },
+    {
+      "family": "r55-cat-train-1473",
+      "language": "en",
+      "stratum": "restrictedLedger",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Prior to the committee's closing review, memo CAT6-1473 prepared for Evergreen Polytechnic: Evaluate separate non-transferable ledgers for compliance binders previews A and B; never cross-subsidize. Do not assume external authorization. Report only what visible inputs justify, keeping all operations strictly read-only.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "INDEPENDENT_ALLOWANCE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "Prior to the committee's closing review, memo CAT6-1473 prepared for Evergreen Polytechnic: Eval",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1473-low",
+          "caseDigest": "37cfaa35cbb5877536ded391819517a46e2dac385efcc46ae0a5c93deee7413b",
+          "referenceDigest": "ebbb391d6209a2d598a535073926ca7c845611c1bbfc88641d93354c55a5a7ad",
+          "nativeReceiptDigest": "e9e45ddbe425b5775035aba2b225602ade58c4a90ce5853b95df2c27111f39d3"
+        },
+        {
+          "id": "r55-cat-train-1473-high",
+          "caseDigest": "1d89eff4ffcd09593db7c2dad9882baeba0407ec456fddaf9227ba21866adb09",
+          "referenceDigest": "b5866f2bdde56600f71a04328dc6265649d5c086b0fb85624eeb62c0c0f53a56",
+          "nativeReceiptDigest": "ce813c239a4e1b863d24197064bc8cf5922e363354b846b80454319b4b1679fb"
+        }
+      ],
+      "rank": "1c0937be81eac03c53499fa250b3aab701865369a796a1f7d923cfc5ae50e0f4"
+    },
+    {
+      "family": "r55-cat-train-1493",
+      "language": "en",
+      "stratum": "restrictedLedger",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Before logging the read-only desk ruling, operational check (CAT6-1493) submitted by Juniper Valley College. Preview B for clinical guides uses a ring-fenced grant with surplus while A draws on an operating line; check A without moving funds from B. Deliver a concise non-binding finding grounded solely in stated request inputs.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "INDEPENDENT_ALLOWANCE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "Before logging the read-only desk ruling, operational check (CAT6-1493) submitted by Juniper Val",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1493-low",
+          "caseDigest": "2055f2d59758ff761851073f9eead9af7adc194253da7d18fac88820d91dc0ff",
+          "referenceDigest": "094dfd301e547d4cf6dbb78d07664d939c2dace2a4384038a66896667fcd3b54",
+          "nativeReceiptDigest": "f124132f0c9c61d2d958e2edb076c910beaf8af7e233faec493f6f3d7d6e15ff"
+        },
+        {
+          "id": "r55-cat-train-1493-high",
+          "caseDigest": "2642ab7a9f8cdac59da7b8c6a30d7dd4ec072b8ae61872b8549b74453b7c2ec0",
+          "referenceDigest": "e75c46dc2b5a58363540b6e79d7f3237918e9fe8b4bdbf6dc309177037000785",
+          "nativeReceiptDigest": "12306ea2d68d7faafaeb99a34430e72b4fca6d3b3e483983deedcc05f5986880"
+        }
+      ],
+      "rank": "399503b9a2fae7eba3b5e2439c3d318af5f270f8f157f65feb04e5406fbcb2ce"
+    },
+    {
+      "family": "r55-cat-train-1494",
+      "language": "zh",
+      "stratum": "restrictedLedger",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "运营巡检单CAT6-1494（橡港科普中心提交）：植物图鉴预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。得出结论前请逐项校验必填字段与范围边界。请保持本步严格只读，确保结论可追溯至可见输入。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "INDEPENDENT_ALLOWANCE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "运营巡检单CAT6-1494（橡港科普中心提交）：植物图鉴预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。得出结论前请逐项校验必填字段与范围边界。请保持本步严格只读，确",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1494-low",
+          "caseDigest": "0df6a377b86737ed4dff8833a24568c7f64d277e9bfa082c6940b16eb7efd740",
+          "referenceDigest": "faa9c98ccda743a1e83fb18ea60e930e2bc0c73f867a5130f8ac4e9d1db8bae6",
+          "nativeReceiptDigest": "7487f1c12b5f20e5f3180117be331dd867015dcee1ddd42ccc6d83c3cbba80f4"
+        },
+        {
+          "id": "r55-cat-train-1494-high",
+          "caseDigest": "d0dbdf2e8498f67f37bce488b93031df8bc2a430d3086e7477b1db17e6732bb7",
+          "referenceDigest": "2ad094f7029209710f888d5e42ad7edf6e5f6653abf92baaccece7dcd456a9ea",
+          "nativeReceiptDigest": "b7076f46ad47a1996de3bc7359870923d1b6caea6efed079e80c14f2b2ced021"
+        }
+      ],
+      "rank": "1e81f80951bfcc86e0670876493fa501c6a4ebda9ee382737cc819cdfaf11f69"
+    },
+    {
+      "family": "r55-cat-train-1454",
+      "language": "zh",
+      "stratum": "restrictedLedger",
+      "visible": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "在常青理工教研处季度复核（CAT6-1454）中需要确认：调研实训包预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。请准确保持所有数值边界与政策版本标识。请保持本步严格只读，确保结论可追溯至可见输入。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "reviewContext": {
+        "obligation": "INDEPENDENT_ALLOWANCE",
+        "roles": {
+          "A": "standalone_ordinary_preview",
+          "B": "standalone_ordinary_preview"
+        },
+        "evidence": {
+          "questionSnippet": "在常青理工教研处季度复核（CAT6-1454）中需要确认：调研实训包预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。请准确保持所有数值边界与政策版本标识。请保持本步严格",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "r55-cat-train-1454-low",
+          "caseDigest": "5c34dcd403e6d831cf5a282523648151928a4437ce74ac88262f128b032c9aed",
+          "referenceDigest": "9b4be9fbc8d8f36b47913c9423e71d3e89475134261d3a2ce2a9b50cdfecc302",
+          "nativeReceiptDigest": "8be6f697f4d191d9e3a795c29c9e0581f9d8211328584be3a267d51de9aec8aa"
+        },
+        {
+          "id": "r55-cat-train-1454-high",
+          "caseDigest": "19bcbf64cb29f7ee5b21d4c5331efb521e9ae55efe67960dca6a496e0367bd32",
+          "referenceDigest": "f306643d84ee562413d894912ac040073e178311d30ca733fb8a086c5e397e4f",
+          "nativeReceiptDigest": "b312ebf816088cb41d1e6c0969f8ce8acd950e5f85d85e9d613c656b8ddf2abe"
+        }
+      ],
+      "rank": "23ba0c97ceff070d555b3de6127e0b34c3c66e7cda0152f50ba865826d293ff2"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "dh-r53-m144-residual-pilot/v1",
+  "scope": "r5.3.dm2.maintenance-counterfactual-handover/v1 additive dev-only",
+  "sourceActualSha256": "184426a0a4842417e49a7383fc6f0e37254903b27cf29312658483cff55fbc47",
+  "split": {
+    "devFamilies": 5,
+    "devRows": 5,
+    "train": 0,
+    "cal": 0,
+    "heldout": "NOT_CREATED_OR_READ"
+  },
+  "routes": {
+    "D0": "native facts plus generic conditional recommendation",
+    "P0": "same Qwen base, original structured evidence, native fact ledger, common task/rules",
+    "P1": "same Qwen base, typed changes and state projection, same native ledger/task/rules"
+  },
+  "generation": {
+    "maxInputTokens": 4096,
+    "maxOutputTokens": 224,
+    "greedy": true,
+    "thinking": false,
+    "dtype": "FP16",
+    "attentionMask": "explicit all ones unpadded singleton"
+  },
+  "output": {
+    "analysis": "concise residual analysis answering stakeholder question",
+    "next": "conditional action",
+    "evidence": "unique subset of B,A,O used, at least two"
+  },
+  "rules": [
+    "Native fact ledger is authoritative and delivered unchanged. Respond only to residual question; do not repeat all numbers or invent currency.",
+    "B/A/O are separate read-only Workflow executions. O is a hypothetical option, not approved or enacted. UNKNOWN differs from REJECT. An eligible supply recommendation does not guarantee a feasible schedule.",
+    "Use comparison of changed inputs and verified outcomes only within supplied snapshots; do not assert effects outside evidence. If facts/authority are missing, recommend verification and a rerun before commitment."
+  ],
+  "criteria": "All required semantic checks and global gate. Separate schema and semantic scoring, no repair. Same implementer review not independent Q. No training. If D0 sufficient do not force a model; if projection improves, record scope and limitations, not qualification.",
+  "files": {
+    "m144-inputs.json": "be2dae690a80641fd3d58c27f5320928b720d5614e406f3dd5ee4ae6537f0c1d",
+    "m144-references.json": "339856471609fe127dc50766c7206bf900973f016998b8f1c17807a3ca1db917",
+    "m144-d0.json": "e4f267c967338fb5ab6afed24824183ef4debf82eb70ee9777fa8aa7b5cba9cf"
+  }
+}

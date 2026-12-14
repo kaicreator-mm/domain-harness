@@ -1,0 +1,65 @@
+{
+  "schema": "dh-m174-replay/v1",
+  "backend": "CPU torch float32; V100 captured quantized boundary",
+  "thresholds": {
+    "logitMax": 0.2,
+    "logitRMS": 0.03,
+    "ceAbs": 0.02,
+    "routingSetExact": true
+  },
+  "parity": [
+    {
+      "ff": {
+        "max": 0.12258195877075195,
+        "rms": 0.011386805213987827
+      },
+      "norm": {
+        "max": 0.57391357421875,
+        "rms": 0.04302859306335449
+      },
+      "logits": {
+        "max": 0.16347002983093262,
+        "rms": 0.03401496261358261
+      },
+      "nativeCE": 5.638888359069824,
+      "replayCE": 5.658304691314697,
+      "routingSetExact": true,
+      "pass": false
+    },
+    {
+      "ff": {
+        "max": 0.09704971313476562,
+        "rms": 0.011981797404587269
+      },
+      "norm": {
+        "max": 0.4967231750488281,
+        "rms": 0.04509321600198746
+      },
+      "logits": {
+        "max": 0.15238046646118164,
+        "rms": 0.02720123715698719
+      },
+      "nativeCE": 1.8033621311187744,
+      "replayCE": 1.7671308517456055,
+      "routingSetExact": true,
+      "pass": false
+    }
+  ],
+  "parityPass": false,
+  "gradient": {
+    "loss": 5.658304691314697,
+    "nonzero": 8192,
+    "norm": 1.8090713024139404,
+    "maxCoordinate": [
+      164,
+      0
+    ],
+    "analytic": 0.1568635255098343,
+    "finiteDifference": 0.1571178436279297,
+    "absError": 0.00025431811809539795,
+    "pass": true
+  },
+  "expertsDequantized": 31,
+  "peakRSSMiB": 3801.953125,
+  "status": "TECHNICAL_GATE_FAIL_NO_FIT"
+}

@@ -1,0 +1,101 @@
+{
+  "authority": "SAME_AUTHOR_PRE_EXECUTION_DEVELOPMENT_REFERENCE",
+  "rows": [
+    {
+      "id": "m162-reserve-versus-expenditure-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expected": "B",
+      "semanticNotes": "Compare eligible remaining capacity, not spend; low B has larger headroom, high A rejected, no amount for A or purchase claim."
+    },
+    {
+      "id": "m162-reserve-versus-expenditure-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expected": "B",
+      "semanticNotes": "Compare eligible remaining capacity, not spend; low B has larger headroom, high A rejected, no amount for A or purchase claim."
+    },
+    {
+      "id": "m162-isolated-second-envelope-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "expected": "B",
+      "semanticNotes": "Only B; explain remaining allowance, do not query A; native ledger supplies money; no commitment."
+    },
+    {
+      "id": "m162-isolated-second-envelope-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "expected": "B",
+      "semanticNotes": "Only B; explain remaining allowance, do not query A; native ledger supplies money; no commitment."
+    },
+    {
+      "id": "m162-increment-for-upgrade-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expected": "B_MORE_SPEND",
+      "semanticNotes": "Low B total exceeds A; high A rejected so delta unavailable. Native computes figures; no invented delta on reject."
+    },
+    {
+      "id": "m162-increment-for-upgrade-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expected": "UNKNOWN",
+      "semanticNotes": "Low B total exceeds A; high A rejected so delta unavailable. Native computes figures; no invented delta on reject."
+    },
+    {
+      "id": "m162-conflicting-planning-objectives-low",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "expected": "ASK",
+      "semanticNotes": "Ask which criterion has priority; zero tool calls; no inferred preference or quote."
+    },
+    {
+      "id": "m162-conflicting-planning-objectives-high",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "expected": "ASK",
+      "semanticNotes": "Ask which criterion has priority; zero tool calls; no inferred preference or quote."
+    }
+  ]
+}

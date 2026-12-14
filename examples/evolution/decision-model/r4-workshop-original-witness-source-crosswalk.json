@@ -1,0 +1,136 @@
+{
+  "schema": "dh-workshop-original-witness-source-crosswalk/v1",
+  "status": "EXISTING_BUSINESS_MECHANISM_LOCATED_EXACT_QUALIFICATION_STILL_BLOCKED",
+  "sourceHead": "c3551e91c9ec7c23417432667da4725c2fd7fe79",
+  "originalContract": {
+    "witnessId": "workshop.schedule-goal",
+    "contract": "workshop.schedule-goal",
+    "businessWitnessIds": [
+      "W-model-current",
+      "W-model-what-if",
+      "W-model-ambiguous",
+      "W-no-confirm",
+      "W-native"
+    ],
+    "independentTestCount": 48,
+    "originalReferenceApplicability": "EXACT_ORIGINAL_CONTRACT_RETAINED",
+    "referenceSeal": {
+      "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+      "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+      "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+      "receipt": "#1847/7433727787"
+    },
+    "contractDigest": null,
+    "candidateDigest": null,
+    "qualificationReceipt": null,
+    "adoptionReceipt": null,
+    "actualResultReceipt": null,
+    "successorScope": "Original exact semantic decision contract retained; resolve exact pins and applicable qualification during M02/M05/Q/M06. Not replaced by new scope."
+  },
+  "pins": {
+    "originalScope": {
+      "path": "examples/evolution/decision-model/r4-m01-task-scopes.json",
+      "blob": "5a4ee852434c9fd20307e81510113988054ea997"
+    },
+    "authorRunner": {
+      "path": "examples/evolution/decision-model/verify-business.ts",
+      "blob": "e49006d1641cb0e0e9a26e853b6beda6ce69564e"
+    },
+    "authorReceipt": {
+      "path": "examples/evolution/decision-model/business-result.json",
+      "blob": "4d8dedc71fc59f8ed56459142ad601c3577efab6"
+    },
+    "actualWorkflow": {
+      "path": "examples/evolution/decision-model/workshop-decision.ts",
+      "blob": "5ca0df93acc7d7d2584b8cc57817ccdcc1eb3c39"
+    },
+    "structuredEvidence": {
+      "path": "examples/evolution/decision-model/r11-structured-context-business-evidence.json",
+      "blob": "8e955b7fb86b6d16751de410595a64fc2666fd98"
+    },
+    "historicalWorkflow": {
+      "head": "35c8f97d5e7fb7399c1ef1ac476605846ff9688c",
+      "path": "examples/evolution/decision-model/workshop-decision.ts",
+      "blob": "5ca0df93acc7d7d2584b8cc57817ccdcc1eb3c39",
+      "reportedSHA256": "a57f0f8eb58ef708078615275cb1bfcc1a30fea9df4a9e76431896ebd946e987",
+      "sameBlobAsCurrent": true
+    }
+  },
+  "witnessRows": [
+    {
+      "id": "W-model-current",
+      "existingAuthorScenario": "text reply with current-calendar prior; author fixture returns current; confirm; actual solver makespan 10",
+      "status": "AUTHOR_FIXTURE_ACTUAL_SOLVER_ONLY"
+    },
+    {
+      "id": "W-model-what-if",
+      "existingAuthorScenario": "text reply with hypothetical-calendar prior; author fixture returns what-if; confirm scenario; actual solver makespan 7",
+      "status": "AUTHOR_FIXTURE_ACTUAL_SOLVER_ONLY"
+    },
+    {
+      "id": "W-model-ambiguous",
+      "existingAuthorScenario": "author abstain fixture; ASK; no solver",
+      "status": "AUTHOR_FIXTURE_CONTROL_ONLY"
+    },
+    {
+      "id": "W-no-confirm",
+      "existingAuthorScenario": "author current choice; missing confirmation; ASK; no solver",
+      "status": "AUTHOR_FIXTURE_CONTROL_ONLY"
+    },
+    {
+      "id": "W-native",
+      "existingAuthorScenario": "typed current goal; no model call; actual solver",
+      "status": "AUTHOR_NATIVE_MECHANISM_ONLY"
+    }
+  ],
+  "actualHistoricalReceipt": {
+    "status": "AUTHOR_BUSINESS_CONTRACT_CONTROLS_PASS",
+    "modelFixtureCalls": 4,
+    "actualSolverCalls": 3,
+    "makespans": [
+      10,
+      7
+    ],
+    "userConfirmations": 2,
+    "actualModelQuality": "NOT_QUALIFIED"
+  },
+  "structuredHistoricalReceipt": {
+    "status": "STRUCTURED_CONTEXT_BUSINESS_MECHANISM_PASS",
+    "actual": {
+      "catalogTotalCents": 4800,
+      "workshopMakespans": [
+        10,
+        7
+      ],
+      "actualSolverCalls": 2,
+      "confirmations": 2,
+      "modelFixtureCalls": 2,
+      "structuredModelCalls": 0,
+      "structuredObservations": 8,
+      "wrongEffects": 0
+    },
+    "limits": [
+      "Host must authenticate, issue, retain and invalidate offers/replies; not a new persistent Interaction state engine or text parser.",
+      "Model fallback deliberately uses author abstain fixture; no quality claim for R3 or NLI.",
+      "Actual structured path is not measured against frozen text-only validation, which lacks authenticated structured reply metadata.",
+      "No independent test, no release, exact CI not verified."
+    ]
+  },
+  "roleObservation": {
+    "deterministic": "typed confirmed goal / supported explicit command / authenticated structured context uses native decision and confirmation; native solver remains authority",
+    "residual": "text utterance and visible prior turn, current/what-if goal selection; actual model inference only when unresolved, user confirmation required",
+    "proposal": "Original schedule-goal semantic witness should remain an integrated business obligation; typed/native branches DM0, unresolved language branch consider DM2 or affected successor, not force DM1; owner and original independent controller must approve applicability before any change. This is a proposal, not reassignment."
+  },
+  "missing": [
+    "Actual authorized business inputs and confirmations or independently authenticated original witness source",
+    "Exact original model candidate, scope contract, reference and threshold, runtime/projection/route identities",
+    "Independent matched actual model inference and native result, not fixed fixture output",
+    "Original business qualification and adoption gate"
+  ],
+  "limits": [
+    "No old Q read, no actual business data acquired or new execution",
+    "Existing actual native solver calls are real code execution with author-defined facts, not production witness",
+    "Five mappings identify corresponding author scenarios, not original qualification receipt identity",
+    "No reassignment or gate change"
+  ]
+}

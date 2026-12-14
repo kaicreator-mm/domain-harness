@@ -1,0 +1,17 @@
+{
+  "status": "SYNTHETIC_TRUSTED_BINDING_FIXTURE_PASS",
+  "rows": 108,
+  "counts": {
+    "UNKNOWN": 36,
+    "RELATED": 36,
+    "UNRELATED": 36
+  },
+  "fallbackTests": {
+    "missing": 108,
+    "tampered": 108,
+    "incomplete": 108,
+    "wrongSource": 108
+  },
+  "modelCalls": 0,
+  "limits": "Constructed structured facts and independent host-digest assumption; not extraction, authentication or semantic model accuracy; no production admission."
+}

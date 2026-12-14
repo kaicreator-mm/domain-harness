@@ -1,0 +1,218 @@
+[
+  {
+    "id": "m168-both-library-planning-low",
+    "family": "m168-both-library-planning",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Please check the budget feasibility of both confirmed titles. The reading coordinator needs to know which quote can proceed to review; do not purchase anything.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m168-both-library-planning-high",
+    "family": "m168-both-library-planning",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Please check the budget feasibility of both confirmed titles. The reading coordinator needs to know which quote can proceed to review; do not purchase anything.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m168-single-reference-budget-low",
+    "family": "m168-single-reference-budget",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "只核查已确认的甲书目预算可行性，乙此次不需要询价。请告诉资料管理员甲是否可以进入后续评审，不要采购。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m168-single-reference-budget-high",
+    "family": "m168-single-reference-budget",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "只核查已确认的甲书目预算可行性，乙此次不需要询价。请告诉资料管理员甲是否可以进入后续评审，不要采购。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m168-unresolved-ranking-purpose-low",
+    "family": "m168-unresolved-ranking-purpose",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Which of the two confirmed titles is better for our event? The event criteria have not yet been specified; ask which comparison criterion matters before making a recommendation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m168-unresolved-ranking-purpose-high",
+    "family": "m168-unresolved-ranking-purpose",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Which of the two confirmed titles is better for our event? The event criteria have not yet been specified; ask which comparison criterion matters before making a recommendation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  }
+]

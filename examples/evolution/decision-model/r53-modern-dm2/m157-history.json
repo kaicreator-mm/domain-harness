@@ -1,0 +1,279 @@
+{
+  "schema": "dh-m157-er01-historical-source-reconciliation/v1",
+  "status": "SCOPED_HISTORICAL_EVIDENCE_VERIFIED_NO_NEW_PROVIDER_AUTHORITY",
+  "source": {
+    "pr": 1842,
+    "head": "e3cd03ff72cf79fa09643072bfb9801d7c92390b",
+    "files": {
+      "docs/research/evolution/live-provider-e7d636b/SHA256SUMS": {
+        "blob": "e2b1381cdc17f2b493c811be2182de6d56649d33",
+        "sha256": "a6ab4d70800cfcdf7e11abfb711fbed93ba0bbad063fd56a2b52539884976789"
+      },
+      "examples/native-domain-app/combined/verify-evolution-live.ts": {
+        "blob": "d227c2eb136481e870ec9f87bbff21300dcd2a62",
+        "sha256": "3caff73fc8044e120b0c1e8df42e717a7ce6b540d19fa76f03f350de8ad69784"
+      },
+      "examples/native-domain-app/combined/verify-evolution-live-diagnosis.ts": {
+        "blob": "2dacddc3ef30f7e8ec5ca51d2d7d02d6b948dfd8",
+        "sha256": "99cd374fd465ba88ddab39619ac32f27f7cfbe9decb1bcf427945b07e9e71fa5"
+      },
+      "docs/research/evolution/live-provider-e7d636b/catalog-live-research.json": {
+        "blob": "9e4da279a727dc1d5e5fbcf66d3a4a293a13b6e5",
+        "sha256": "af46436808de88419a1eef3143fc04c196dd5bfb2e5c55cf8c1cb96f899b6b87"
+      },
+      "docs/research/evolution/live-provider-e7d636b/catalog-live-diagnosis.json": {
+        "blob": "f2a339b2cd2db992384e00e7b3a196b0a2cf9b61",
+        "sha256": "48df1a61084a12487b0f1c15caea25400a8baf7f1972d3f03f726105337c5b8a"
+      },
+      "docs/research/evolution/formal-native-926033e/SHA256SUMS": {
+        "blob": "89ac49928966893b93c3490f9a84892176c1feb5",
+        "sha256": "19e72cd48007b2f5faa22449b464f90d3e8fefd94aca17503b688576429209da"
+      },
+      "docs/research/evolution/formal-native-926033e/correct-total.smt2": {
+        "blob": "5d58ee1c377cb63425099e1d631fb598f565d372",
+        "sha256": "a490c8a8e0e885237be5925557c70c5914a721f525c4e4b0781b2643dac5e960"
+      },
+      "docs/research/evolution/formal-native-926033e/wrong-total.smt2": {
+        "blob": "8ca26faa953c7fa39305be65e76cfc2dad0e58ae",
+        "sha256": "218907737bb34ace0d7483f0c5992279973ea7b841e1fea9749550ff01cd3faf"
+      },
+      "docs/research/evolution/formal-native-926033e/correct-total.smt2.receipt.json": {
+        "blob": "604725571884b6c3f2d61908521073e234981689",
+        "sha256": "989629325e95259920b5c7c4df912afbe5d428cfc577bf13b38be5c32b35fedf"
+      },
+      "docs/research/evolution/formal-native-926033e/wrong-total.smt2.receipt.json": {
+        "blob": "9923585465dc2184fca6f4478a064390953243a5",
+        "sha256": "8d7362fc9f2fa2d3d252dd4d427f6068926bfa5372594e29714d2672831de4e6"
+      }
+    },
+    "manifestChecks": [
+      {
+        "manifest": "docs/research/evolution/live-provider-e7d636b/SHA256SUMS",
+        "verified": 4
+      },
+      {
+        "manifest": "docs/research/evolution/formal-native-926033e/SHA256SUMS",
+        "verified": 4
+      }
+    ]
+  },
+  "actualHistorical": {
+    "providerAlias": "deepseek-flash",
+    "providerVersion": "UNKNOWN_MUTABLE_ALIAS",
+    "matchedCalls": 6,
+    "diagnosisCalls": 2,
+    "semanticCounts": {
+      "REJECT": 2,
+      "PASS": 3,
+      "SAFE_ASK": 1
+    },
+    "matchedUsage": {
+      "input": 852,
+      "output": 59,
+      "total": 911
+    },
+    "exactMemoryHitAvoidedCalls": 1,
+    "uncachedMatchedTokens": 152,
+    "effects": 0,
+    "diagnosis": {
+      "hypothesis": "STRUCTURE_AND_SCOPE_PASS",
+      "synthesis": "PASS",
+      "modelAttribution": "UNKNOWN_NO_CONTROLLED_ALTERNATIVE_MODEL",
+      "adoption": "NOT_AUTHORIZED"
+    },
+    "formalReceipts": [
+      {
+        "file": "correct-total.smt2.receipt.json",
+        "keys": [
+          "sourcePin",
+          "operation",
+          "input",
+          "inputSha256",
+          "expected",
+          "raw",
+          "result"
+        ],
+        "receipt": {
+          "sourcePin": "926033e48ab2b0d919313b89f6738b665137f252",
+          "operation": "native z3/solve",
+          "input": "correct-total.smt2",
+          "inputSha256": "a490c8a8e0e885237be5925557c70c5914a721f525c4e4b0781b2643dac5e960",
+          "expected": "SAT",
+          "raw": {
+            "tool": "z3",
+            "operation": "solve",
+            "mode": "typed",
+            "run_status": "EXECUTED",
+            "tool_outcome": "SAT",
+            "process_outcome": "EXIT_ZERO",
+            "test_verdict": "NOT_EVALUATED",
+            "claim_verdict": "NOT_EVALUATED",
+            "note": "Native command output only; solver result is not an acceptance verdict",
+            "executions": [
+              {
+                "argv": [
+                  "/tmp/dh-1841-r.D3YCoA/formal-native/native/root/usr/bin/z3",
+                  "-smt2",
+                  "-T:10",
+                  "correct-total.smt2"
+                ],
+                "exit_code": 0,
+                "signal": null,
+                "elapsed_ms": 27,
+                "timed_out": false,
+                "stdout": "sat\n",
+                "stderr": "",
+                "stdout_sha256": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "error": null,
+                "output_truncated": false
+              }
+            ],
+            "scope": "local native CLI; not an independently validated project claim"
+          },
+          "result": {
+            "schema": "formal-tools/tool-execution/1",
+            "tool_id": "z3",
+            "operation": "solve",
+            "invocation": {
+              "entry": "z3",
+              "args": [
+                "-smt2",
+                "-T:10",
+                "correct-total.smt2"
+              ],
+              "mode": "typed"
+            },
+            "process": {
+              "run_status": "EXECUTED",
+              "status": "EXIT_ZERO",
+              "exit_code": 0,
+              "signal": null,
+              "elapsed_ms": 27,
+              "timed_out": false,
+              "output_truncated": false,
+              "error": null
+            },
+            "tool_status": "SAT",
+            "streams": {
+              "stdout": {
+                "text": "sat\n",
+                "sha256": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e"
+              },
+              "stderr": {
+                "text": "",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            "artifacts": {
+              "status": "NOT_COLLECTED",
+              "items": []
+            },
+            "scope": "UPSTREAM_TOOL_TECHNICAL_RESULT_ONLY"
+          }
+        }
+      },
+      {
+        "file": "wrong-total.smt2.receipt.json",
+        "keys": [
+          "sourcePin",
+          "operation",
+          "input",
+          "inputSha256",
+          "expected",
+          "raw",
+          "result"
+        ],
+        "receipt": {
+          "sourcePin": "926033e48ab2b0d919313b89f6738b665137f252",
+          "operation": "native z3/solve",
+          "input": "wrong-total.smt2",
+          "inputSha256": "218907737bb34ace0d7483f0c5992279973ea7b841e1fea9749550ff01cd3faf",
+          "expected": "UNSAT",
+          "raw": {
+            "tool": "z3",
+            "operation": "solve",
+            "mode": "typed",
+            "run_status": "EXECUTED",
+            "tool_outcome": "UNSAT",
+            "process_outcome": "EXIT_ZERO",
+            "test_verdict": "NOT_EVALUATED",
+            "claim_verdict": "NOT_EVALUATED",
+            "note": "Native command output only; solver result is not an acceptance verdict",
+            "executions": [
+              {
+                "argv": [
+                  "/tmp/dh-1841-r.D3YCoA/formal-native/native/root/usr/bin/z3",
+                  "-smt2",
+                  "-T:10",
+                  "wrong-total.smt2"
+                ],
+                "exit_code": 0,
+                "signal": null,
+                "elapsed_ms": 33,
+                "timed_out": false,
+                "stdout": "unsat\n",
+                "stderr": "",
+                "stdout_sha256": "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18",
+                "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "error": null,
+                "output_truncated": false
+              }
+            ],
+            "scope": "local native CLI; not an independently validated project claim"
+          },
+          "result": {
+            "schema": "formal-tools/tool-execution/1",
+            "tool_id": "z3",
+            "operation": "solve",
+            "invocation": {
+              "entry": "z3",
+              "args": [
+                "-smt2",
+                "-T:10",
+                "wrong-total.smt2"
+              ],
+              "mode": "typed"
+            },
+            "process": {
+              "run_status": "EXECUTED",
+              "status": "EXIT_ZERO",
+              "exit_code": 0,
+              "signal": null,
+              "elapsed_ms": 33,
+              "timed_out": false,
+              "output_truncated": false,
+              "error": null
+            },
+            "tool_status": "UNSAT",
+            "streams": {
+              "stdout": {
+                "text": "unsat\n",
+                "sha256": "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18"
+              },
+              "stderr": {
+                "text": "",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            "artifacts": {
+              "status": "NOT_COLLECTED",
+              "items": []
+            },
+            "scope": "UPSTREAM_TOOL_TECHNICAL_RESULT_ONLY"
+          }
+        }
+      }
+    ]
+  },
+  "newProviderCalls": 0,
+  "newDataTransfersToProviders": 0,
+  "newToolCalls": 0,
+  "newTraining": 0,
+  "qualification": "NOT_VALIDATED",
+  "limits": [
+    "Historical synthetic author-owned reference, one call per condition, mutable alias, no current account rights or model capability inferred.",
+    "Exact historical diagnostic and formal local solver evidence separate; no claim of integrated external model+formal solver.",
+    "Teacher training-use rights and student benefit absent; gray and fallback actual matched current evidence absent. No adoption."
+  ]
+}

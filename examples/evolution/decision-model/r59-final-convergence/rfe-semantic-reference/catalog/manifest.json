@@ -1,0 +1,34 @@
+{
+  "schema": "dh-r59-rfe-semantic-reference-candidate/v1",
+  "status": "FROZEN_EXECUTOR_AUTHORED_NOT_YET_ADMITTED_TO_CANDIDATE_EVALUATION",
+  "scopeId": "r59.sim.catalog.preview-intent/v1",
+  "contractDigest": "35ad31a212c2f968816a1cd96fa27efcd0552f4263b9a6d906a3298ce6a335b1",
+  "originalPolicySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+  "scopePolicySha256": "ec3890139c65119511bdf17c250b8b4269d2d0a59c9e1c221d693086b1a930c7",
+  "files": {
+    "independent-test/inputs.json": {
+      "sha256": "5fb3f4a05962d450fb265584a455077a317cef8d416d825ecf9a50ef8ac7f9e7",
+      "rows": 48
+    },
+    "scorer-only/references.json": {
+      "sha256": "e632c8192f82b482cb2cadcb8ef02b4a92243e7fcbc5898b329ed347d3b7b842",
+      "rows": 48
+    }
+  },
+  "coverage": {
+    "rows": 48,
+    "families": 24,
+    "clear": 30,
+    "ambiguous": 18,
+    "contextPairs": 8,
+    "en": 24,
+    "zh": 24
+  },
+  "source": "New synthetic authored utterance families, no historical test payload accessed; actual repo contract definitions and demo ISBN retained.",
+  "rights": "Personal synthetic project research; no external dataset, personal or business records.",
+  "isolation": "Inputs separate from scorer-only references. Same executor authored both; repository location is not an ACL. No candidate exposed to these files may use them as fresh unseen evaluation. Verify candidate lineage and actual semantic/family disjointness before admission. Not independent-person blind.",
+  "purpose": "Candidate reference to cover currently unverified 48-row local scope availability; global historical eligible count remains unknown; not a quantified global absence.",
+  "candidateDigest": null,
+  "admission": false,
+  "qualification": false
+}

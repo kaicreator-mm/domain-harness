@@ -1,0 +1,60 @@
+{
+  "schema": "dh-r54-e61-negative-receipt/v1",
+  "status": "BLOCKED_ATTEMPT_REVIEW",
+  "dispatch": {
+    "head": "21d7b200502fef2604b40fb33c217b93a661f766",
+    "blob": "858a4a2ab95d9e456688e91dafb6aaeba60bef90",
+    "comment": 7518512956
+  },
+  "job": "job_01M9AXJAJ500B9ENC5H9EZFD7E",
+  "exit": 1,
+  "readbackJob": "job_01M9AXKSD500E8X7VKRKDQAWYD",
+  "readbackExit": 0,
+  "actual": {
+    "status": "BLOCKED_ATTEMPT_REVIEW",
+    "error": "ValueError: BOS",
+    "rows": [],
+    "gpuAttemptsConsumed": 1,
+    "actualCalls": 0,
+    "gpuWallSeconds": 1.240188838000904,
+    "peakMiB": 2175,
+    "headroomMiB": 13970,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "baseAfter": {
+      "minicpm5-2b": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "gemma-4-12b": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "minicpm5-15b-a2.5b": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+    },
+    "files": {
+      "dispatch.json": "2cf7f61cd2e3c21b05a1b55375a12058c98698ea62ea60b6c319a6c7f9819ec6",
+      "verified-assets.json": "340fa0842a64582a9262350830f2075b6f5bb053215762464c167db5e16a5e8e",
+      "start.json": "2e5a372873b4db41ded6281385dd4227c45c730e148c217d4476e451bf2c7997",
+      "gpu.csv": "87f93c65b0d68b957e194b45d24bc404f998b2cd3440389fd60d8a55e6d2bc2f",
+      "minicpm5-2b/template.json": "5aa5674ef45f42f0f5b2ffa5d704e7066ed5acc122357214ef8af24b2251a0e2",
+      "minicpm5-2b/server.log": "23f88a6a86f9739db4c8ebb3708fc3badf9006727ab8eb763a60d42d93c0ebba",
+      "minicpm5-2b/args.json": "62d46cba2e82bd2b4e491107813fe87a90a885a9180ffb9cf3d155e4e93c819e",
+      "minicpm5-2b/request.json": "1836823838b8bbf3a799b6365ed975adb16397b2c7fdbd0d691d61e750df7ec9"
+    },
+    "fitUpdates": 0,
+    "business": "NOT_RUN",
+    "heldout": "NOT_READ",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "rawReceiptSHA256": "4bdb530111c70fcbd512e062cb119e6a9fa9ebb429ee6bbee6f308c5ab3881a3",
+  "rawContractLogSHA256": "8bdc07bdefe9309081becb16990f4c924947385403c6a7690ed4ba8a2889021e",
+  "contractTests": 10,
+  "readbackFiles": 8,
+  "log": "READBACK 8 4bdb530111c70fcbd512e062cb119e6a9fa9ebb429ee6bbee6f308c5ab3881a3 8bdc07bdefe9309081becb16990f4c924947385403c6a7690ed4ba8a2889021e\nTEMPLATE {\n  \"rendered\": \"<s><|im_start|>user\\nReturn a JSON object with one field named status and value ready. Do not add explanation.<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n\",\n  \"bare\": [\n    0,\n    130072,\n    8448,\n    220,\n    32717,\n    280,\n    43754,\n    2140,\n    401,\n    678,\n    2632,\n    8476,\n    6198,\n    316,\n    1886,\n    6066,\n    35,\n    4203,\n    492,\n    1804,\n    10005,\n    35,\n    130073,\n    220,\n    130072,\n    130071,\n    220,\n    8,\n    130063,\n    9,\n    130063\n  ],\n  \"auto\": [\n    0,\n    130072,\n    8448,\n    220,\n    32717,\n    280,\n    43754,\n    2140,\n    401,\n    678,\n    2632,\n    8476,\n    6198,\n    316,\n    1886,\n    6066,\n    35,\n    4203,\n    492,\n    1804,\n    10005,\n    35,\n    130073,\n    220,\n    130072,\n    130071,\n    220,\n    8,\n    130063,\n    9,\n    130063\n  ]\n}\n\n0.00.095.889 I llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 0\n0.00.095.890 I llama_model_loader: - kv  30:               tokenizer.ggml.add_bos_token bool             = false\n0.00.095.890 I llama_model_loader: - kv  32:               tokenizer.ggml.add_eos_token bool             = false\n0.00.544.497 I srv          init: init: chat template, example_format: '<s><|im_start|>system\n0.00.544.811 I srv          init: init: chat template, thinking = 0\n0.00.544.834 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n",
+  "diagnosis": "2B actual rendered <s>, bare==auto, exactly one BOS0, GGUF metadata add_bos=false. Shared code incorrectly assumed auto=[BOS]+bare for all. Fix profile-specific native insertion policy and require raw metadata and token equality; preserve failed attempt. No generation occurred; other models not loaded."
+}

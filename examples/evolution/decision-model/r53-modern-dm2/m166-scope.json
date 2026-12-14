@@ -1,0 +1,45 @@
+{
+  "schema": "dh-r53-m166-multitoken-domain-fit/v1",
+  "status": "FROZEN_RECEIPT_DERIVED_DATA_AND_BOUNDED_FIT",
+  "sourceHead": "d9e936cf985ffed1848fc0691ac142c47476f550",
+  "pins": {
+    "examples/evolution/decision-model/r53-modern-dm2/m165-head-probe.cpp": "cafb0b7dd87bec12a0bbcdf1875d190e1b95fcec",
+    "examples/evolution/decision-model/r53-modern-dm2/m165_head_fit.py": "3fa7e70de13376a55c8bac3243eea76d123b2405",
+    "examples/evolution/decision-model/r53-modern-dm2/m164_model_run.py": "4ecd48d86894a4912cfe182d15a43030737388b1",
+    "examples/evolution/decision-model/r53-modern-dm2/m165-terminal.json": "5f4f14921839921949a75bd8067394510fddc213",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-dev-inputs.json": "9ccf92b13cf7dc1e4b211df0d6b3d8e5b7bb4047",
+    "examples/evolution/decision-model/r53-modern-dm2/m161-dev-inputs.json": "6d6a96e489f96d76307eb133c7467c19c9765171",
+    "examples/evolution/decision-model/r53-modern-dm2/m162-dev-inputs.json": "10b51f6198123e42ca679df2d17d83eba5299b73",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-dev-inputs.json": "71fcadd75530f86c485697ebea6e1ce25d7aa206",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-dev-inputs.json": "f7c8a77c7347c61f500001c8029401a039683a6c"
+  },
+  "splits": {
+    "train": {
+      "families": 6,
+      "rows": 12
+    },
+    "cal": {
+      "families": 2,
+      "rows": 4
+    },
+    "dev": {
+      "families": 2,
+      "rows": 4
+    },
+    "heldout": "NOT_READ",
+    "dedup": "family and normalized question disjoint from M153/M161–164; conceptual transfer motifs deliberately shared; not exhaustive semantic dedup"
+  },
+  "method": "Generate actual native receipts from confirmed scope, validate expected statuses and draft schema, compile matched D2 system/user prompts and same-author target JSON. Exact fixed chat template no tools and thinking disabled; tokenize combined sequence, verify prefix; supervise assistant JSON plus actual end-of-turn token only; no prompt tokens trained. Capture actual Q4 logits/hidden states for all target tokens, fit output-only LoRA rank4 on train only; cal loss measurement, no selection on dev, no old dev. Dev references not used by training runner. No business quality claim from loss.",
+  "budget": {
+    "maxNativeCalls": 40,
+    "maxFitGPUAttempts": 1,
+    "maxGPULeaseWallSeconds": 240,
+    "maxContext": 1024,
+    "maxTrainCalTargetTokens": 2400,
+    "rank": 4,
+    "updates": 96,
+    "batch": 16,
+    "downloadBytes": 0
+  },
+  "gate": "Actual source receipt checks, distinct families, assistant-only mask and end token, finite updates and decreased train CE, actual GGUF reload parity on fixed captured prefixes, base SHA unchanged, no business quality/adoption. Cal loss reported irrespective of direction. Next matched autoregressive dev evaluation."
+}

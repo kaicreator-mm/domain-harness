@@ -1,0 +1,60 @@
+{
+  "schema": "dh-r55-residual01-model-diagnostic/v1",
+  "status": "FROZEN_RESIDUAL01_SOURCE_DIAGNOSTIC",
+  "sourceHead": "8411356837f4b522897bb2ba60c1fa54ae8f311b",
+  "reviewComment": 7543387948,
+  "referenceSHA256": "f8dd3fe3df3b4584482cfb7beab636abbfdf5bc668672ad24ffa52845fee6966",
+  "models": [
+    {
+      "id": "gemma-4-12b",
+      "identity": {
+        "architecture": "gemma4_unified",
+        "ggufArchitecture": "gemma4",
+        "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+        "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+        "bytes": 6975879296,
+        "quantization": "QAT_Q4_0",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "bos": 2,
+      "autoBos": true,
+      "layers": 49
+    }
+  ],
+  "nodeVersion": "v24.21.0",
+  "scope": "source-only auxiliary diagnostic; 12 whole causal groups, one first per component/domain. No fit, no independent evaluation claim, no native call. Fixed labels offline; no post-score prompt repair. Diagnostic only under prior finite engineering authorization and owner continuation.",
+  "pins": {
+    "residual01-model-diagnostic-inputs.json": "e4ae71e0355743114b387ee33b75aff84c293a4b4c69e98516d7a78d0fb692af",
+    "residual01-model-diagnostic-controller.mjs": "7d31933e8eff991f5b76991bb9a0d7c0a50a2e818d7e8d93f608d72e4266a795",
+    "residual01-model-diagnostic-gpu-lease.py": "b1a8bf3ce94e36d2557547cbc50a2fa5eed015c7132b8883ec8b90608ee933d4",
+    "residual01-model-diagnostic-orchestrate.py": "c5db994ebba6edab7ea533c40b4c503214148da54f7d4f0c8f9be6866fd91f99",
+    "../r52-dm2-compact/compact.mjs": "0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7",
+    "../r55-catalog/visible-span-index.mjs": "31f02c5f01220e4ee21ca422eaacec1f4117e0a8558553ec07ee2b174206f818",
+    "../r55-catalog/hybrid-transport-v2.mjs": "73face625104f40fc4b4e091acaef1c63a504c3057853f0f85fca24555bb73a5",
+    "../model-processing/native_execution.py": "3ad2cca90fc37b1b17ad61e2dbd903e752efc1011dfc523111a52bcf2e820f8e",
+    "../model-processing/native-execution-profiles.json": "5c7d8bfe6a34070bce3dd5a6edabeb855c4c7b3eab259005fbd64bab0ddd18c9",
+    "../model-processing/model-profiles.json": "0d09e552967ad327cd9f604abb02b8dd833c8cc9dd5b4c663cdcc30f158c69d4",
+    "../model-processing/m154_runtime.py": "f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19",
+    "../model-processing/m154_mc03.py": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f"
+  },
+  "caps": {
+    "exposures": 48,
+    "modelCalls": 48,
+    "endpointCalls": 192,
+    "promptTokens": 196608,
+    "completionTokens": 7680,
+    "nativeCalls": 0,
+    "serverLoads": 1,
+    "gpuSeconds": 300,
+    "retries": 0
+  },
+  "admissionWaitSeconds": 30,
+  "fit": false,
+  "heldout": "NOT_READ",
+  "dev": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "E67": "BLOCKED_NOT_RUN"
+}

@@ -1,0 +1,223 @@
+{
+  "schema": "dh-v01110-r59-research-first-execution/v1",
+  "status": "OWNER_APPROVED_SCOPED_PROCEDURAL_AMENDMENT_ACTIVE_ON_EXACT_READBACK",
+  "ads": "4.18.0",
+  "version": "0.11.10",
+  "owner": "#1847/7698021887",
+  "baseHead": "92be5e7b2323723cdf8cf4273bc6509ec48baacc",
+  "baseTree": "9f0ab424ccc9dfe8536c4431a0100e1fbb5df79e",
+  "authority": "Explicit Owner-directed limited deviation to earlier human-separation and manual approval clauses, not an independent verdict or global ADS amendment.",
+  "scope": "R5.9 simulated personal research engineering only; retain original Product/L2 architecture and 8-node management / 68-node original obligations, no new stage or version.",
+  "sourcePins": {
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_FINAL_CONVERGENCE_REVIEW.json": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_SIMULATED_WITNESS_DELTA_REVIEW.json": "a439487741a9f643ce42a24bb7d39225fca32528",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_EXISTING_DATA_FIRST_DELTA_REVIEW.json": "4413bc2739484c7171bfcc5f737afe603e48c1ce",
+    "examples/evolution/decision-model/r59-final-convergence/activation.json": "d2dc0ed49d4cdf8f6add40fdc896645382203242",
+    "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json": "3fed57ea21e1af1fdb7973cd4a6b890e12be4fd1",
+    "examples/evolution/decision-model/r59-final-convergence/existing-data-first-activation.json": "ae1c5b8b33e19467dd40e7b35058eb2964c0e565",
+    "examples/evolution/decision-model/r59-final-convergence/existing-data-first-reuse-batch.json": "cb8885d1bf11e0ef78804a3b6eb1a8879cdef150",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "601e52e402227748808c0f0e2ea3c15162d364e2",
+    "examples/evolution/decision-model/r59-final-convergence/successor-gate-reconciliation.json": "f557fedb16b0f98cee4577d54c9b502e53401b1c",
+    "examples/evolution/decision-model/r59-final-convergence/successor-threshold-inheritance-preparation.json": "0900643dd66f6d44dbad1f65667babcbf7537b9e",
+    "examples/evolution/decision-model/r59-final-convergence/a01-workshop-identity-and-witness-handoff.json": "ac98ca1adfc17d0cecc94599d1d3738c76c73921",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-profile.json": "48e170869910a6a9af67af14bb5af91f4d9b4404",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-profile-handoff.json": "c41c9a553bd951902c3370e43d7e6f45c1c3938a",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-preflight-receipt.json": "c8896f822963a4c604620c28fccc323f2a3f6c47",
+    "examples/evolution/decision-model/r58-design/research-ledger.json": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516",
+    "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5"
+  },
+  "historicalReceipts": [
+    "#1847/7696978781",
+    "#1847/7697449350",
+    "#1847/7697725600",
+    "#1847/7697916466"
+  ],
+  "supersession": {
+    "humanProcess": "Within R5.9, replace mandatory distinct custodian, author, reviewer, per-scope independent approval/independent node signoff with executor-operated evidence gates; prior design and review are historical; no repeat review of this owner-approved process amendment.",
+    "scopeOnly": "Supersede only waiting for separate people/agents or manual project approvals, not factual findings, real rights, exact identity, objective data eligibility, test thresholds or required external authority.",
+    "final": "Single cumulative version-level quality check with actual regressions, exact Woodpecker CI, obligations/negative evidence reconciliation, actual model and workflow results; no mandatory additional independent actor. Owner retains separate release decision. Do not label self-check independent-person acceptance.",
+    "priorRequests": "Close human waiting dependency of #1847/7697449350, #1847/7689900385, #1847/7689257402; consume returned evidence #1847/7697916466 and act directly on missing evidence."
+  },
+  "execution": {
+    "authorization": "One Owner project-internal authorization to execute normal permitted research, data verification, scoped training and simulated engineering evaluation/adoption when objective gates pass; no extra manual per-batch grant. Actual rights/source and existing technical constraints remain mandatory; no blanket access to protected/external records or unauthorized providers.",
+    "reuse": "Prioritize exact historical receipts; validate source/asset/version/hash/manifest, exact purpose/split/contract, rights/custody, exposure and family/source/semantic disjointness; record direct PASS/HOLD/REJECT in one evidence ledger. Existing R58 verification-only receipt not silently upgraded; new fit only on separately technically eligible exact data and applicable reference seal under owner policy.",
+    "evaluationIsolation": "Independent data, not mandatory independent person. Freeze reference and thresholds before training/eval; separate authoring/evaluation phase and data location; scorer-only expected/latent data, inference and trainer receive allowlisted inputs only; record provenance and exposure. If same executor has seen labels, do not claim person-blind; evaluation must be frozen nonadaptive, do not select/tune using test, new changed candidate needs clean eligible panel. Unknown/exposed lineage HOLD for affected blind scope; gap-only new synthetic reference may be authored directly, no human wait. Use actual native tool facts and objective oracle; semantic judgment recorded with method/limitations, never falsely claim independent external validation.",
+    "quality": "Preserve all numeric and nonnumeric frozen gates, 48+48 tests/10 separate shadows, 24 families/30 clear/18 ambiguous/8 context pairs each, both orders, language, B52/L32 separate, applicable distinct R57 64 DEV gate, utility/actual DM2 result consumption and native/base/tuned comparison, zero unauthorized effects, C/X, role/DM3 teacher benefit and conditional dependencies. Original quality policy exact digest; if semantics changed, demonstrably equivalent or stricter objective crosswalk before affected evaluation; no self-awarded PASS based on missing evidence.",
+    "closure": "Executor closes a node only on actual applicable exit receipts and deterministic checks or documented finite authorized negative disposition without positive qualification. No dependency released from failure/NOT_RUN. Sandbox adoption only after exact objective qualification and current host/Owner authority, then actual future-task feedback/rollback; production remains excluded. One final cumulative quality check, exact CI, separate Owner release. No fabricated completion.",
+    "restrictions": "Preserve prior platform refusal and do not retry or use alternate execution of refused operation. Distinguish actual platform restriction from project-internal approval. No broader SDK design, new bulk data, or peripheral tests."
+  },
+  "units": [
+    {
+      "id": "R00",
+      "priorAction": "Inherit completed preparation; no repeat.",
+      "process": "Inherit completed preparation"
+    },
+    {
+      "id": "A01",
+      "priorAction": "Authenticate exact historical DM1 candidate/Q applicability and admit existing Workshop reference first; fill only gaps, independent Q/authorized adoption.",
+      "process": "Execute permitted scope directly against actual objective gates, no separate reviewer wait"
+    },
+    {
+      "id": "A02",
+      "priorAction": "Reuse matching existing data and actual permitted model evidence; retain DM2 actual-result loop and applicable development/independent Q; no fit before exact authority.",
+      "process": "Execute permitted scope directly against actual objective gates, no separate reviewer wait"
+    },
+    {
+      "id": "A03",
+      "priorAction": "Reuse exact purpose evidence, no new provider if not necessary, explicit independent applicable disposition.",
+      "process": "Execute permitted scope directly against actual objective gates, no separate reviewer wait"
+    },
+    {
+      "id": "B01",
+      "priorAction": "Reuse actual native/representation guards, only required exact C/X missing receipts.",
+      "process": "Execute permitted scope directly against actual objective gates, no separate reviewer wait"
+    },
+    {
+      "id": "B02",
+      "priorAction": "Reserve eligible historical unconsumed future families; collect actual post-adoption feedback/rollback by role immediately.",
+      "process": "Actual post-qualified sandbox adoption then feedback/rollback, direct objective evidence"
+    },
+    {
+      "id": "C01",
+      "priorAction": "Reuse existing distinct-contract independent reference if exact; otherwise minimal gap-only authoring and existing config/compiler actual validation.",
+      "process": "Execute permitted scope directly against actual objective gates, no separate reviewer wait"
+    },
+    {
+      "id": "Z01",
+      "priorAction": "Cumulative exact receipts, applicable original obligations, regression/exact Woodpecker CI, independent final acceptance and separate release.",
+      "process": "Single final version-level evidence and quality check, exact CI, separate Owner release"
+    }
+  ],
+  "batchReconciliation": {
+    "receipt": "#1847/7697916466",
+    "rows": [
+      {
+        "id": "EDF-CATALOG-SEM",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_OR_GAP_ONLY_REFERENCE",
+        "prior": "#1847/7697916466 row1",
+        "historical": {
+          "train": 40,
+          "cal": 12,
+          "val": 16,
+          "test": 48,
+          "families": 24
+        },
+        "remaining": "Register exact successor contract, check actual bytes/rights/lineage/exposure and eligible strata; same executor may prepare fresh gap-only synthetic reference in isolated evaluation path. Do not claim old test blind.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-WORKSHOP-SEM",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_OR_GAP_ONLY_REFERENCE",
+        "prior": "#1847/7697916466 row2",
+        "historical": {
+          "train": 40,
+          "cal": 12,
+          "val": 16,
+          "test": 48,
+          "families": 24
+        },
+        "remaining": "Same direct evidence check; preserve separate semantic contract, 48 cases and five shadows; B52 not a semantic substitute.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-WORKSHOP-B",
+        "state": "REUSE_EXACT_B52_SCOPED_RESULT_NOW",
+        "prior": "#1856/7457117090; #1847/7697916466 row3",
+        "historical": {
+          "worlds": 52,
+          "complete": 43,
+          "ask": 9
+        },
+        "knownIneligibleFresh": 52,
+        "remaining": "No B52 rerun. Exact candidate/representation and actual isolated successor business witness plus applicable quality/utility before adoption; consumed B52 cannot be fresh for changed candidate.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-CATALOG-L",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_ACTUAL_DM2_PATH_RESTRICTION_RETAINED",
+        "prior": "#1847/7697916466 row4",
+        "historical": {
+          "test": 32,
+          "families": 16,
+          "actualCalls": 44
+        },
+        "remaining": "Exact contract/split/candidate evidence, permitted actual DM2 loop and original independent data gates, distinct 64 scenario R57 DEV gate. No rerun or alternative route for refused operation.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-C01",
+        "state": "REUSE_EXISTING_PROFILE_AND_PREFLIGHT_NOW",
+        "prior": "#1847/7697725600; #1847/7697916466 row5",
+        "historical": {
+          "baselineTests": 5,
+          "newTests": 5,
+          "developerFamilies": 6
+        },
+        "knownIneligibleFresh": 6,
+        "remaining": "Register exact maintenance.route contract/request projection and applicable reference; match existing eligible family or author only measured gap. No third GPU fit or generic compiler changes.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-B02",
+        "state": "READY_RESERVATION_EVIDENCE_CHECK_ACTUAL_CONSUMPTION_AFTER_ADOPTION",
+        "prior": "#1847/7697916466 row6",
+        "knownIneligibleTrainRows": 8400,
+        "knownIneligibleTrainFamilySlots": 4200,
+        "remaining": "Do not repurpose B005/B006 training data. Reserve eligible family-disjoint future worlds; execute only after actual scoped Q and sandbox adoption; verify actual feedback and rollback.",
+        "newEligible": null,
+        "newGrant": 0
+      }
+    ],
+    "priorHumanWait": "SUPERSEDED",
+    "eligibleCount": "UNKNOWN_PENDING_ACTUAL_TECHNICAL_CHECK",
+    "measuredGap": "UNKNOWN",
+    "newDataGrants": 0,
+    "historicalScopedReuse": 1,
+    "historicalDevConfigReuse": 1,
+    "reason": "Actual data admissibility facts not established by metadata return. Do not fabricate grant or trigger speculative generation."
+  },
+  "accounting": {
+    "delivered": 1,
+    "total": 8,
+    "legacyComplete": 47,
+    "legacyTerminal": 48,
+    "legacyTotal": 68,
+    "researchDelivered": 11,
+    "researchTotal": 11
+  },
+  "qualification": false,
+  "adoption": false,
+  "production": false,
+  "release": false,
+  "experience": [
+    {
+      "id": "R59-RFE-01",
+      "result": "LIVE_HEAD_AND_CUSTODIAN_RETURN_RECONCILED",
+      "evidence": [
+        "#1847/7697916466",
+        "#1847/7697725600"
+      ],
+      "lesson": "Latest batch returned six dispositions; remove procedural waiting without mistaking missing evidence for approval."
+    },
+    {
+      "id": "R59-RFE-02",
+      "result": "OWNER_APPROVAL_AND_17_SOURCE_PINS_RECONCILED",
+      "evidence": [
+        "#1847/7698021887",
+        "92be5e7b2323723cdf8cf4273bc6509ec48baacc"
+      ],
+      "lesson": "Use bounded owner amendment, not self-issued independent acceptance; preserve data separation and exact threshold gates."
+    },
+    {
+      "id": "R59-RFE-03",
+      "result": "SIX_ROWS_RECLASSIFIED_FOR_DIRECT_EXECUTION",
+      "lesson": "Known historical consumed B52, six developer cases and 8400 reserved train rows remain ineligible as fresh blind reference; unknown counts require direct checks, not human approval."
+    }
+  ]
+}

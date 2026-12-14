@@ -1,0 +1,14 @@
+{
+  "schema":"dh-r55-catalog-semantic-adjudication/v1",
+  "parentHead":"07f58aaa98355f9342affff7d376f9c09c8daebd",
+  "claimComment":7524194846,
+  "status":"PARTIAL_IMPLEMENTER_ADJUDICATION_NOT_SEALED",
+  "decisions":[
+    {"families":["r55-cat-train-0008","r55-cat-dev-0016"],"disposition":"RETAIN_CONTRAST_CANDIDATE","reason":"Identical requests but different objective: separate eligibility versus A mandatory, B optional and no substitution; contrast is meaningful, independence still not established."},
+    {"families":["r55-cat-cal-0009","r55-cat-dev-0030"],"disposition":"QUARANTINE_CAL_CANDIDATE_BEFORE_SEAL","reason":"Same parameters, same hard-cap/equality rule and boundary classification; translation/wording not a new causal family.","quarantined":["r55-cat-cal-0009-low","r55-cat-cal-0009-high"],"replacement":"PENDING_PRE_SCORE_SEMANTIC_REVIEW"}
+  ],
+  "quarantineEnforcement":"Recorded disposition only; future seal/dispatch consumer must enforce. No source dataset mutation.",
+  "dev64":"FROZEN_SELECTION_UNCHANGED_NOT_SCORED",
+  "remaining":"17 coarse topology groups need semantic review; 58 families implicated, not automatic leakage.",
+  "trainingAuthorized":false
+}

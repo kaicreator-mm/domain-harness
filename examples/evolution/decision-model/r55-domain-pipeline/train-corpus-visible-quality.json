@@ -1,0 +1,782 @@
+{
+  "schema": "dh-r55-train-corpus-visible-quality/v1",
+  "status": "ACTUAL_SCREEN_CANDIDATE_ONLY",
+  "auditedCases": 14400,
+  "allTrainCasesFingerprintScreened": 36000,
+  "allTrainFamilies": 18000,
+  "distinctTypedPairs": 17257,
+  "redundantTypedPairFamilies": 743,
+  "evidenceChecksPassed": 14400,
+  "sameVisibleLabelConflicts": 0,
+  "laterRepeatedFamilies": 0,
+  "nonCatalogSingleActionDomains": 8,
+  "rootSHA256s": [
+    "273a29726a7da0e4284a889860375a9d67c9a13e9d39a30dcdae60386b0b9168",
+    "a66b7834fa041d1f3910838c44ad081f12bcffa7c45651e8bcf4ed06d368629b",
+    "c828558e30d49372871a2d82ffa2673661a22e010c78d11f9bc31f5a3fe904cf"
+  ],
+  "domains": [
+    {
+      "domain": "catalog",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "PROPOSE": 1080,
+        "ASK": 120
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": 7,
+      "distinctTypedPairsAllTrain": 1324,
+      "exactTypedPairRedundantFamilies": 176,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "PROPOSE": 452,
+            "ASK": 48
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {
+            "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}": 52,
+            "{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}": 52,
+            "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}": 52,
+            "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}": 148,
+            "{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}": 52,
+            "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}": 48,
+            "{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]}": 96
+          },
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "ASK": 52,
+            "PROPOSE": 448
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {
+            "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}": 52,
+            "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}": 152,
+            "{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]}": 104,
+            "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}": 48,
+            "{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}": 48,
+            "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}": 48,
+            "{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}": 48
+          },
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "PROPOSE": 180,
+            "ASK": 20
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {
+            "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}": 20,
+            "{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}": 20,
+            "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}": 20,
+            "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}": 60,
+            "{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}": 20,
+            "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}": 20,
+            "{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]}": 40
+          },
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa"
+        }
+      ]
+    },
+    {
+      "domain": "repair-quote",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1080,
+        "ASK": 120
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1478,
+      "exactTypedPairRedundantFamilies": 22,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 448,
+            "ASK": 52
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "745cbb640a5162114c603477ebd3b7fd7c15c9e03072c02663ba90fe2d4b93dc"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 452,
+            "ASK": 48
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "c275f9e043c288ea7fbfb1fbe1bade258221535b6d651cc1a4351463893f9d85"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 180,
+            "ASK": 20
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "8fd003664e0e684bf72fb527eb76dda5d9076e075228aebef3dddf711bad284a"
+        }
+      ]
+    },
+    {
+      "domain": "air-quality",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1080,
+        "ASK": 120
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1500,
+      "exactTypedPairRedundantFamilies": 0,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 452,
+            "ASK": 48
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "6cf8d9de919be6b65c0a076f7401ebe8148cf8f42c6ffa1eb399864f68eae4fb"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 448,
+            "ASK": 52
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "28152fc84a1c8ae87622b0c5db4a8e21a790b17bba7a9c36138da8e5d2eba94c"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 180,
+            "ASK": 20
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "7fd596ee928e0b3e277daf1c3d9aca349037810195efcd1e531ec9b1b504bff2"
+        }
+      ]
+    },
+    {
+      "domain": "water-hardness",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1200
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1500,
+      "exactTypedPairRedundantFamilies": 0,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "6fde6a62c7854b1c1fad44c613d6f9c5991b548f29b4a5d2a67e3155f6c0c1f6"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "220f8591c1d08d4f18f675e19d8571b27fcfb3ed9510d2536b1ecb230d76ce61"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 200
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "9fce8f23e7b64b7c5e48f4e8b825b7ecb6ee9989475cd48571ad1b1930787791"
+        }
+      ]
+    },
+    {
+      "domain": "workshop-planning",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1200
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1375,
+      "exactTypedPairRedundantFamilies": 125,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "d4c7f30f60868ec404c602c1cdd979b39fdda66119387d8bd95f825d4b162654"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "d4da4b8c29aed4f67c95e66f32c197b6b98dd77982f08d706e4ab6d0bed0c489"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 200
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "03935a5ff3320be6f0c7aa3103b83f2986f7aa0c33366941b755ed04e6c17922"
+        }
+      ]
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1200
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1500,
+      "exactTypedPairRedundantFamilies": 0,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "d23be04d57ede558f1889d62fee80276d939748d039b05df7c93ae58b9e6713e"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "0a952ffdb8127c35b91fe7e692dd72f6ef854b41446357cf3f2bf17c59f30756"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 200
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "f809db89b999cf0cf415b49382916102a6ca37bcd7915f08dbbe910a25cfef0e"
+        }
+      ]
+    },
+    {
+      "domain": "commercial-order",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1200
+      },
+      "distinctGoalStrings": 9,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1330,
+      "exactTypedPairRedundantFamilies": 170,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 9,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "122626f78e1d517a05a92f8f9d71bdd52211a54e2f0978058ff7199ed2776d71"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 9,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "8e60b3f0865ccd8a5057534e5ba6e58b18c22da9fc46beece2c08c2378471a21"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 200
+          },
+          "distinctGoalStrings": 9,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "a51342fb7f1fa4bc7eaac35e6ae6fea52ec52d369bf2809910491238bbd00c38"
+        }
+      ]
+    },
+    {
+      "domain": "transport-logistics",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1200
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1375,
+      "exactTypedPairRedundantFamilies": 125,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "6b56915fcafcd7b3f6001a514d2ac8ec97c938b4f30d85da7a8c51c607178576"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "cdefe6fea474e3ff077d414b39c1abc35631239bedf854b4b8dabc2d7e43e5db"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 200
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "af2abf7fb36a9ac80a7a34100db59c9edaf31b8012390e693ba6530d5cd9e627"
+        }
+      ]
+    },
+    {
+      "domain": "education-learning",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1080,
+        "ASK": 120
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1500,
+      "exactTypedPairRedundantFamilies": 0,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 452,
+            "ASK": 48
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "c3612da94d4af305d7360b8a301dcfca03c8053dc00033f09858e20ab9f4d9c9"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 448,
+            "ASK": 52
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "81644c474f9b2cf8dfe64285e1a244e0c3d239e1397c544d63ffd378268aa203"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 180,
+            "ASK": 20
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "bf3132c7eae810bb6a90e3fc18052df057144714dfa1e7a01bcabc85ffcddbdc"
+        }
+      ]
+    },
+    {
+      "domain": "customer-support",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1200
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1500,
+      "exactTypedPairRedundantFamilies": 0,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "8f94f2bdb074931679a6128553a0203f528da06a11adc31bf62aa6252eeb0f66"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "2dc3eea3ea7cb0f1b816f78fa80783ed46895a628a3a508e93f7cf247df6d05b"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 200
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "e5f68322fb56378f2fe70b6c7d3b56ca061453902740ded352ca09e7e254209f"
+        }
+      ]
+    },
+    {
+      "domain": "energy-monitoring",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1200
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1375,
+      "exactTypedPairRedundantFamilies": 125,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "37d4d21c0382ef3b03be79c37638b7fb5e8b54a540f8ba7f5cda01826f7dbfd4"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "90b01037fab3898ac7cfc8ebb986cec2fe64252205ee312ffd09f9d6cb985eeb"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 200
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "d13ef81de14b8c001d96ea63079043fda10e1af2591f14d210ad34ecd37b6fab"
+        }
+      ]
+    },
+    {
+      "domain": "document-compliance",
+      "trainFamilies": 1500,
+      "trainCases": 3000,
+      "auditedCases": 1200,
+      "actions": {
+        "READ_ONLY_EVALUATE": 1200
+      },
+      "distinctGoalStrings": 10,
+      "distinctProposalTargets": null,
+      "distinctTypedPairsAllTrain": 1500,
+      "exactTypedPairRedundantFamilies": 0,
+      "batches": [
+        {
+          "batch": 4,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "a8c707fa3d33330f912e958f22a87a7a14fac1bccf18d51af7a03c42ea40312b"
+        },
+        {
+          "batch": 5,
+          "cases": 500,
+          "families": 250,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 500
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 500,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "473f50764841be64474a4ed4a7283ded6bb41e635bb173f514c60b6433948951"
+        },
+        {
+          "batch": 6,
+          "cases": 200,
+          "families": 100,
+          "actionCounts": {
+            "READ_ONLY_EVALUATE": 200
+          },
+          "distinctGoalStrings": 10,
+          "proposalCounts": {},
+          "evidencePassed": 200,
+          "issues": [],
+          "sameVisibleLabelConflicts": [],
+          "typedPairRepeatsAgainstEarlier": [],
+          "manifestSHA256": "2e47e43bb739edf442bb9a9e3074d8c39aaff084ef4bd21cfb9ef1c4b44008fa"
+        }
+      ]
+    }
+  ],
+  "limitations": "Fingerprint equality masks only question/language; not an independent semantic mechanism count. Exact label evidence and equal visible-input checks are structural only. Single-action selection does not prove D0 sufficient for full artifact or context reasoning. No train admission, no new data, no model score, no cal/dev/heldout access in this audit.",
+  "admitted": 0
+}

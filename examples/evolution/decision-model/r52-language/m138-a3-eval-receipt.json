@@ -1,0 +1,76 @@
+{
+  "schema": "dh-r52-m134-a3-language-evaluation/v1",
+  "a3RecipeSha256": "03fba9f946aa16754ec7a93436dbd07570d6e978e2d60e21a166a5ce1e4f87de",
+  "status": "ACTUAL_ADAPTED_LANGUAGE_EVAL_NOT_QUALIFIED",
+  "route": "A3",
+  "fitReceiptSha256": "f8a74c549c342288651e627409ffe904af4f447fb358abe95e980d2e00ee89d0",
+  "adapterSha256": "4f4c7d85aab29b11129109a61536d6418591f14705c3ce545529369aec020177",
+  "recipeSha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
+  "baseRevision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+  "basePins": {
+    "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "runnerSha256": "09520ba1726cbb603b09084c07ec68b45408e61ba0ee23d89590b6758e23710e",
+  "split": "dev",
+  "counts": {
+    "action": 28,
+    "focus": 16,
+    "callSet": 28,
+    "facts": 28,
+    "structural": 16,
+    "explicitCorrectAsk": 0,
+    "domainCases": 36,
+    "families": 18,
+    "generalCases": 6,
+    "preGenerations": 18,
+    "postGenerations": 30,
+    "nativeCalls": 50,
+    "screenRejected": 30,
+    "effects": 0
+  },
+  "byLanguage": {
+    "my": {
+      "action": 10,
+      "focus": 2,
+      "callSet": 10,
+      "facts": 10,
+      "structural": 2,
+      "explicitCorrectAsk": 0
+    },
+    "en": {
+      "action": 8,
+      "focus": 8,
+      "callSet": 8,
+      "facts": 8,
+      "structural": 8,
+      "explicitCorrectAsk": 0
+    },
+    "zh": {
+      "action": 10,
+      "focus": 6,
+      "callSet": 10,
+      "facts": 10,
+      "structural": 6,
+      "explicitCorrectAsk": 0
+    }
+  },
+  "preScoreSha256": "f60e8278d193e5cc31becf86b88d19d610c7a6a3927b4fb4ebdd3fefdff22d3f",
+  "rowsSha256": "1a69123df070a7abc872c2fc049b7349ca17f780fc882d8decb768a78332b6dd",
+  "peakAllocatedBytes": 10884328960,
+  "seconds": 163.0905695320107,
+  "training": 0,
+  "heldout": "NOT_READ",
+  "semanticGate": "PENDING_IMPLEMENTER_REVIEW",
+  "limits": [
+    "Burmese model inputs unchanged; en envelope only for existing language-independent binding and numeric screen. Does not establish native Burmese host support.",
+    "Known self-authored six general probes and six domain families; no broad language or independent claim.",
+    "General answer prompt fixed before execution, no reference in prompt. Source retention comparator reuses exact M127 zero en/zh baseline."
+  ]
+}

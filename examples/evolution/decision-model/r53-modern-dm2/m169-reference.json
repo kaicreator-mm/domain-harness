@@ -1,0 +1,102 @@
+[
+  {
+    "id": "m169-explicit-exclusion-zh-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": "ELIGIBLE_PREVIEW"
+    }
+  },
+  {
+    "id": "m169-explicit-exclusion-zh-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": "REJECTED_PREVIEW"
+    }
+  },
+  {
+    "id": "m169-explicit-exclusion-en-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "B": "ELIGIBLE_PREVIEW"
+    }
+  },
+  {
+    "id": "m169-explicit-exclusion-en-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "B": "ELIGIBLE_PREVIEW"
+    }
+  },
+  {
+    "id": "m169-ambiguous-referent-low",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "expectedFacts": {}
+  },
+  {
+    "id": "m169-ambiguous-referent-high",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "expectedFacts": {}
+  },
+  {
+    "id": "m169-confirmed-pair-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    }
+  },
+  {
+    "id": "m169-confirmed-pair-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    }
+  }
+]

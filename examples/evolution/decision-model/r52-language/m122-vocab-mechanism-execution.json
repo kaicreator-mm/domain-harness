@@ -1,0 +1,65 @@
+{
+  "schema": "dh-r52-m122-vocab-mechanism-execution/v1",
+  "status": "ACTUAL_VOCAB_SIDECAR_MECHANISM_PASS_FORMAL_LANGUAGE_REFERENCE_PENDING",
+  "sourceHead": "bd7a5c197c338d37ff26f4817abece1e929124d9",
+  "implementationBlob": "a2397522337c2e24c1ae3b1a7e19599c033421e5",
+  "actualJob": "job_01M97BP35Q00SN1Y95JC9PBHD6",
+  "exitCode": 0,
+  "sourceReceipt": "examples/evolution/decision-model/r52-language/m122-vocab-mechanism-receipt.json",
+  "sourceReceiptSha256": "af1d686fdeb4e0e457f4cc8949dfa57bb52718e3c56ab793436faa654629d729",
+  "mapping": "examples/evolution/decision-model/r52-language/m122-vocab-mapping.json",
+  "mappingSha256": "4f0063cd50340982cde0569894f9be81cf46725d7d2d4810a467d2392ed87cae",
+  "sidecar": {
+    "status": "TECHNICAL_ONLY_NOT_CANDIDATE",
+    "sha256": "f205152e1f15d0599078eea1ed0e0c346b57e902e4cacaa43e402d114741b41a",
+    "host": "V100",
+    "relativeHomePath": ".cache/domain-harness/v01110/r52-m122-vocab/run.si3X4H/out/vocab-sidecar.safetensors"
+  },
+  "summary": {
+    "baseRows": 100352,
+    "logicalOldTokens": 100278,
+    "paddedRows": 74,
+    "added": 128,
+    "trainableParameters": 393216,
+    "baseParameters": 2688613632,
+    "allBaseParameterVersionsUnchanged": true,
+    "actualTechnicalUpdates": 1,
+    "inputGradientRows": 3,
+    "outputGradientRows": 128,
+    "lossBefore": 10.049259185791016,
+    "lossAfter": 8.240513801574707,
+    "reloadMaxAbs": 0.0,
+    "generationReloadParity": true,
+    "peakAllocatedBytes": 11171510272,
+    "formalFit": 0,
+    "referenceAccess": "NONE"
+  },
+  "oldLogitControls": [
+    {
+      "text": "Technical check.",
+      "tokens": 3,
+      "rawOldLogitMaxAbs": 0.0
+    },
+    {
+      "text": "原有编码保持。",
+      "tokens": 7,
+      "rawOldLogitMaxAbs": 0.0
+    },
+    {
+      "text": "Return JSON:",
+      "tokens": 3,
+      "rawOldLogitMaxAbs": 0.0
+    }
+  ],
+  "designDecision": "Use logical sidecar with distinct appended input/output rows rather than overwrite padded original physical weights; logical output excludes invalid padding. This is not an in-place resize or generic HF runtime.",
+  "next": {
+    "M02-LA": "Independent native language and retention reference remains pending.",
+    "M03-LA": "Blocked; only after reference seal compare matched actual original-tokenizer CPT and conditional extension routes, including normalization/output probabilities and retention.",
+    "LR03D": "Pending separately."
+  },
+  "limits": [
+    "Logical sidecar, not merged Hugging Face checkpoint or standard generate/export support. Old raw logits exact only on three old-token controls; softmax probability and language retention not established.",
+    "Synthetic token-ID sequence, no domain or Burmese language training. Gradient update is mechanism only; not a candidate for adoption.",
+    "Formal M03-LA remains blocked until M02-LA reference seal. No model quality claim."
+  ]
+}

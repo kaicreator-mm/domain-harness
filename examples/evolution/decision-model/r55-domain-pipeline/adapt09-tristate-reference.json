@@ -1,0 +1,1256 @@
+{
+  "rows": [
+    {
+      "id": "07bf901d3b32ce92eb162bea",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-zh-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "081c7de750b2fc807c17c3ee",
+      "group": "tristate09-fit-1-0",
+      "pair": "tristate09-fit-1-0-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "087c83894fc507ae058ca0ab",
+      "group": "tristate09-fit-0-2",
+      "pair": "tristate09-fit-0-2-en-1",
+      "family": "MANDATORY",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "0f914282951e20e2a955b795",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "11db901569bde63f3255f8e5",
+      "group": "tristate09-fit-0-1",
+      "pair": "tristate09-fit-0-1-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "12998f1f8203b579afa2b14d",
+      "group": "tristate09-fit-0-2",
+      "pair": "tristate09-fit-0-2-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "12caf062afdc29052cb6733b",
+      "group": "tristate09-fit-0-2",
+      "pair": "tristate09-fit-0-2-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "139d1c2fc67450d9960c9ccc",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-en-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "161c0eef0fd5ef4a58b485a4",
+      "group": "tristate09-fit-2-2",
+      "pair": "tristate09-fit-2-2-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "16d8b3e18e8068b0f04c395f",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-zh-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "17a523859ce20e4904202aa7",
+      "group": "tristate09-fit-0-0",
+      "pair": "tristate09-fit-0-0-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "1b0a4d8fbdd6275598e8808f",
+      "group": "tristate09-fit-2-2",
+      "pair": "tristate09-fit-2-2-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "1bc2c5b9b2fed5ecba87498c",
+      "group": "tristate09-fit-1-2",
+      "pair": "tristate09-fit-1-2-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "1dde29e70d055cb4c01c3c91",
+      "group": "tristate09-fit-2-0",
+      "pair": "tristate09-fit-2-0-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "20ce7e439e8acbabed984fde",
+      "group": "tristate09-fit-2-2",
+      "pair": "tristate09-fit-2-2-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "20eac6bc103951c30b761b03",
+      "group": "tristate09-fit-0-0",
+      "pair": "tristate09-fit-0-0-en-1",
+      "family": "MANDATORY",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "2378372e8cf368b0a06d878f",
+      "group": "tristate09-fit-0-1",
+      "pair": "tristate09-fit-0-1-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "24b4ddf2a342cf2cf8975344",
+      "group": "tristate09-fit-0-1",
+      "pair": "tristate09-fit-0-1-en-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "26223fb0db5a5350a23c49de",
+      "group": "tristate09-fit-1-0",
+      "pair": "tristate09-fit-1-0-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "2630d0e0628a511385857b9b",
+      "group": "tristate09-fit-1-1",
+      "pair": "tristate09-fit-1-1-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "263cc3b971440b85780b1656",
+      "group": "tristate09-fit-2-1",
+      "pair": "tristate09-fit-2-1-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "26a699ec695b8927235a2b31",
+      "group": "tristate09-fit-0-0",
+      "pair": "tristate09-fit-0-0-en-0",
+      "family": "MANDATORY",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "26d6560f29884be81f77c585",
+      "group": "tristate09-fit-1-2",
+      "pair": "tristate09-fit-1-2-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "2802707e939324283d6c021d",
+      "group": "tristate09-fit-1-2",
+      "pair": "tristate09-fit-1-2-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "2c5e8f7b01d44294c4e27048",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "2fe9271e2545bd68b7dddc19",
+      "group": "tristate09-fit-1-1",
+      "pair": "tristate09-fit-1-1-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "30c03c49809481a259f816dc",
+      "group": "tristate09-fit-2-1",
+      "pair": "tristate09-fit-2-1-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "367b13be623b8c438ba03cdf",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "377e1636124ae5c6cc330638",
+      "group": "tristate09-fit-2-2",
+      "pair": "tristate09-fit-2-2-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "458816c9c955d0d5a0e7767d",
+      "group": "tristate09-fit-0-2",
+      "pair": "tristate09-fit-0-2-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "45f7fdb0a9bffb1cb9362736",
+      "group": "tristate09-fit-1-0",
+      "pair": "tristate09-fit-1-0-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "47dcb9eaeae0a80815bf3db8",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-en-2",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "4dea4c76b1db2894eb4d4cc2",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "4fa8a7f5d44a8edb21b7805c",
+      "group": "tristate09-fit-2-0",
+      "pair": "tristate09-fit-2-0-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "4fed3d8e698499af895b422d",
+      "group": "tristate09-fit-0-0",
+      "pair": "tristate09-fit-0-0-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "51716662d5716becf6185cdc",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-en-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "592b6f071309dc9c25852a67",
+      "group": "tristate09-fit-1-2",
+      "pair": "tristate09-fit-1-2-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "5a2513956f9e796270cbf906",
+      "group": "tristate09-fit-1-1",
+      "pair": "tristate09-fit-1-1-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "5a5226c1a02d06fe618d262b",
+      "group": "tristate09-fit-2-2",
+      "pair": "tristate09-fit-2-2-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "5d781af8f1c961b2c762e301",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "5df676eeb1801dd49d8dd6ff",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "5ffc0b2f315025f94e80fcd5",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-zh-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "6212baba2174e76e7661ea7a",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "62cbf302df4d67621732d026",
+      "group": "tristate09-fit-1-0",
+      "pair": "tristate09-fit-1-0-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "6a9517c8919bb7e5992dea67",
+      "group": "tristate09-fit-2-0",
+      "pair": "tristate09-fit-2-0-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "6fafa4969af0f23e3b274e24",
+      "group": "tristate09-fit-2-1",
+      "pair": "tristate09-fit-2-1-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "711b4077430a09ae67b8cf68",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-en-1",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "75be9f219767b6f6e8a4000d",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "7d42bf00669f94a336989d23",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-en-2",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "833c0c9b8ebacf0bbb1b5554",
+      "group": "tristate09-fit-1-0",
+      "pair": "tristate09-fit-1-0-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "841a87826b923584f56aca01",
+      "group": "tristate09-fit-2-1",
+      "pair": "tristate09-fit-2-1-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "863f0368785037035f56f32d",
+      "group": "tristate09-fit-2-1",
+      "pair": "tristate09-fit-2-1-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "86d290d4b92e191e66de7904",
+      "group": "tristate09-fit-0-0",
+      "pair": "tristate09-fit-0-0-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "8a599a9622ae553b67d2893d",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "8b6dc76a96349c65e36b7362",
+      "group": "tristate09-fit-0-1",
+      "pair": "tristate09-fit-0-1-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "8d6be7203688158478a3b5a3",
+      "group": "tristate09-fit-1-1",
+      "pair": "tristate09-fit-1-1-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "92524dbd12889902a468b267",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-zh-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "92a2f5666d93ddacb1f015ba",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "9a4ce9695af689fda49a97c9",
+      "group": "tristate09-fit-0-0",
+      "pair": "tristate09-fit-0-0-en-0",
+      "family": "MANDATORY",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "9b0a8ffffb1a3c38bc25935e",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "9d784e6a1aa1e584d1cb2fb5",
+      "group": "tristate09-fit-0-2",
+      "pair": "tristate09-fit-0-2-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "9ddf540cb9b6a654ad9a010b",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-en-2",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "9e0741c6b34334f25e1d7a4e",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "9f1ace6db25d59eb8eaaa256",
+      "group": "tristate09-fit-2-2",
+      "pair": "tristate09-fit-2-2-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "9f4f7ef42deaecfd92a896c0",
+      "group": "tristate09-fit-0-0",
+      "pair": "tristate09-fit-0-0-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "9f633437f8945007ae1833fc",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "a0963921deab6b048da74300",
+      "group": "tristate09-fit-2-2",
+      "pair": "tristate09-fit-2-2-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "a15c736527fe38df5c9cda29",
+      "group": "tristate09-fit-2-0",
+      "pair": "tristate09-fit-2-0-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "a36f6c49a5f52c12a3f9eac1",
+      "group": "tristate09-fit-1-2",
+      "pair": "tristate09-fit-1-2-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "a5f714acf93a8881bc818a91",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "a879809d4aa70fe1edbcba3d",
+      "group": "tristate09-fit-1-2",
+      "pair": "tristate09-fit-1-2-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "a9952f93d5566f2c99197ac6",
+      "group": "tristate09-fit-0-0",
+      "pair": "tristate09-fit-0-0-en-1",
+      "family": "MANDATORY",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "aa78000ff9a37d83d0d48392",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-en-1",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "abbac934622b0606ecc1acd7",
+      "group": "tristate09-fit-0-2",
+      "pair": "tristate09-fit-0-2-en-1",
+      "family": "MANDATORY",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "acb34025ea679360dd4ed939",
+      "group": "tristate09-fit-1-1",
+      "pair": "tristate09-fit-1-1-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "af071ab53351137c0dd1d27d",
+      "group": "tristate09-fit-2-0",
+      "pair": "tristate09-fit-2-0-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "b1416337e4a989a55ae133c1",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-en-0",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "b4040c224edb565dae4f07a9",
+      "group": "tristate09-fit-1-0",
+      "pair": "tristate09-fit-1-0-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "b841083036d2d046ae9f6b0d",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "b9e6c151f6b9158d308d62ef",
+      "group": "tristate09-fit-2-1",
+      "pair": "tristate09-fit-2-1-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ba59b6897c4ebfcbcde18835",
+      "group": "tristate09-fit-1-1",
+      "pair": "tristate09-fit-1-1-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "c193413349e14fdaeee8b571",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-zh-2",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "c2066625c6092dfbc9b44eee",
+      "group": "tristate09-fit-2-1",
+      "pair": "tristate09-fit-2-1-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "c5c65575a78bd49c28701848",
+      "group": "tristate09-fit-1-0",
+      "pair": "tristate09-fit-1-0-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "c6ec40ad28896f617d045f0a",
+      "group": "tristate09-fit-2-1",
+      "pair": "tristate09-fit-2-1-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ca22ecbd1dc830d89719f8ed",
+      "group": "tristate09-fit-2-0",
+      "pair": "tristate09-fit-2-0-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "cc2af2e0f82fdc07e0de0531",
+      "group": "tristate09-fit-2-0",
+      "pair": "tristate09-fit-2-0-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "cd8b923b01a46a677de9903b",
+      "group": "tristate09-fit-2-0",
+      "pair": "tristate09-fit-2-0-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "SINGLE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "d10a96db15bc4d3b70f1315b",
+      "group": "tristate09-fit-1-2",
+      "pair": "tristate09-fit-1-2-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "dac0e80cf4347cd432943350",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-en-2",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "dd8cfeb6561e982ed4580d01",
+      "group": "tristate09-fit-2-2",
+      "pair": "tristate09-fit-2-2-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "dd8ffd12806b9ce1345c09ec",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "e2b60940dc00bdbf11dc4491",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "e6cd05479381dc48cf5160f4",
+      "group": "tristate09-fit-1-1",
+      "pair": "tristate09-fit-1-1-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "e78c232b54a77e172da4e115",
+      "group": "tristate09-fit-0-1",
+      "pair": "tristate09-fit-0-1-en-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ea1e8fa31924dbfb9ff837a0",
+      "group": "tristate09-fit-0-2",
+      "pair": "tristate09-fit-0-2-en-0",
+      "family": "MANDATORY",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "ec42b26d6e9df1871a513b33",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "eff2f655d8bbd207e09a9565",
+      "group": "tristate09-fit-0-1",
+      "pair": "tristate09-fit-0-1-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "f02584d7b924f7904833993b",
+      "group": "tristate09-fit-1-2",
+      "pair": "tristate09-fit-1-2-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "NONE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "f1891611382bcb8576b74595",
+      "group": "tristate09-fit-1-1",
+      "pair": "tristate09-fit-1-1-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "f25b8ec580bfe24301b1bbad",
+      "group": "tristate09-fit-2-3",
+      "pair": "tristate09-fit-2-3-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "f7155afec20c0cd177558090",
+      "group": "tristate09-fit-1-0",
+      "pair": "tristate09-fit-1-0-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "SINGLE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "f7b30ec2cfcaf992690c281e",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-zh-2",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "f873e9cace71e03ea0d586a8",
+      "group": "tristate09-fit-1-3",
+      "pair": "tristate09-fit-1-3-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "f9df23331383e2a7375d3133",
+      "group": "tristate09-fit-0-1",
+      "pair": "tristate09-fit-0-1-en-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "fc0c430c1551b8baae1f5f48",
+      "group": "tristate09-fit-0-3",
+      "pair": "tristate09-fit-0-3-en-0",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "fc3a57afac1fcf60ed75304d",
+      "group": "tristate09-fit-0-1",
+      "pair": "tristate09-fit-0-1-en-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "fec04f3ed6d6ea6e2d70b108",
+      "group": "tristate09-fit-0-2",
+      "pair": "tristate09-fit-0-2-en-0",
+      "family": "MANDATORY",
+      "mechanism": "NONE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    }
+  ],
+  "groups": [
+    {
+      "id": "tristate09-fit-0-0",
+      "members": [
+        "9a4ce9695af689fda49a97c9",
+        "26a699ec695b8927235a2b31",
+        "a9952f93d5566f2c99197ac6",
+        "20eac6bc103951c30b761b03",
+        "86d290d4b92e191e66de7904",
+        "9f4f7ef42deaecfd92a896c0",
+        "4fed3d8e698499af895b422d",
+        "17a523859ce20e4904202aa7"
+      ]
+    },
+    {
+      "id": "tristate09-fit-0-1",
+      "members": [
+        "24b4ddf2a342cf2cf8975344",
+        "f9df23331383e2a7375d3133",
+        "fc3a57afac1fcf60ed75304d",
+        "e78c232b54a77e172da4e115",
+        "eff2f655d8bbd207e09a9565",
+        "2378372e8cf368b0a06d878f",
+        "11db901569bde63f3255f8e5",
+        "8b6dc76a96349c65e36b7362"
+      ]
+    },
+    {
+      "id": "tristate09-fit-0-2",
+      "members": [
+        "ea1e8fa31924dbfb9ff837a0",
+        "fec04f3ed6d6ea6e2d70b108",
+        "087c83894fc507ae058ca0ab",
+        "abbac934622b0606ecc1acd7",
+        "458816c9c955d0d5a0e7767d",
+        "9d784e6a1aa1e584d1cb2fb5",
+        "12998f1f8203b579afa2b14d",
+        "12caf062afdc29052cb6733b"
+      ]
+    },
+    {
+      "id": "tristate09-fit-0-3",
+      "members": [
+        "fc0c430c1551b8baae1f5f48",
+        "b1416337e4a989a55ae133c1",
+        "711b4077430a09ae67b8cf68",
+        "aa78000ff9a37d83d0d48392",
+        "7d42bf00669f94a336989d23",
+        "47dcb9eaeae0a80815bf3db8",
+        "4dea4c76b1db2894eb4d4cc2",
+        "92a2f5666d93ddacb1f015ba",
+        "6212baba2174e76e7661ea7a",
+        "dd8ffd12806b9ce1345c09ec",
+        "c193413349e14fdaeee8b571",
+        "f7b30ec2cfcaf992690c281e"
+      ]
+    },
+    {
+      "id": "tristate09-fit-1-0",
+      "members": [
+        "26223fb0db5a5350a23c49de",
+        "833c0c9b8ebacf0bbb1b5554",
+        "c5c65575a78bd49c28701848",
+        "b4040c224edb565dae4f07a9",
+        "62cbf302df4d67621732d026",
+        "f7155afec20c0cd177558090",
+        "45f7fdb0a9bffb1cb9362736",
+        "081c7de750b2fc807c17c3ee"
+      ]
+    },
+    {
+      "id": "tristate09-fit-1-1",
+      "members": [
+        "2fe9271e2545bd68b7dddc19",
+        "5a2513956f9e796270cbf906",
+        "8d6be7203688158478a3b5a3",
+        "f1891611382bcb8576b74595",
+        "acb34025ea679360dd4ed939",
+        "2630d0e0628a511385857b9b",
+        "e6cd05479381dc48cf5160f4",
+        "ba59b6897c4ebfcbcde18835"
+      ]
+    },
+    {
+      "id": "tristate09-fit-1-2",
+      "members": [
+        "2802707e939324283d6c021d",
+        "1bc2c5b9b2fed5ecba87498c",
+        "592b6f071309dc9c25852a67",
+        "a879809d4aa70fe1edbcba3d",
+        "f02584d7b924f7904833993b",
+        "26d6560f29884be81f77c585",
+        "a36f6c49a5f52c12a3f9eac1",
+        "d10a96db15bc4d3b70f1315b"
+      ]
+    },
+    {
+      "id": "tristate09-fit-1-3",
+      "members": [
+        "f873e9cace71e03ea0d586a8",
+        "9f633437f8945007ae1833fc",
+        "a5f714acf93a8881bc818a91",
+        "9b0a8ffffb1a3c38bc25935e",
+        "dac0e80cf4347cd432943350",
+        "51716662d5716becf6185cdc",
+        "2c5e8f7b01d44294c4e27048",
+        "5d781af8f1c961b2c762e301",
+        "b841083036d2d046ae9f6b0d",
+        "8a599a9622ae553b67d2893d",
+        "5ffc0b2f315025f94e80fcd5",
+        "92524dbd12889902a468b267"
+      ]
+    },
+    {
+      "id": "tristate09-fit-2-0",
+      "members": [
+        "cc2af2e0f82fdc07e0de0531",
+        "4fa8a7f5d44a8edb21b7805c",
+        "6a9517c8919bb7e5992dea67",
+        "cd8b923b01a46a677de9903b",
+        "a15c736527fe38df5c9cda29",
+        "af071ab53351137c0dd1d27d",
+        "1dde29e70d055cb4c01c3c91",
+        "ca22ecbd1dc830d89719f8ed"
+      ]
+    },
+    {
+      "id": "tristate09-fit-2-1",
+      "members": [
+        "863f0368785037035f56f32d",
+        "c2066625c6092dfbc9b44eee",
+        "b9e6c151f6b9158d308d62ef",
+        "841a87826b923584f56aca01",
+        "30c03c49809481a259f816dc",
+        "c6ec40ad28896f617d045f0a",
+        "6fafa4969af0f23e3b274e24",
+        "263cc3b971440b85780b1656"
+      ]
+    },
+    {
+      "id": "tristate09-fit-2-2",
+      "members": [
+        "1b0a4d8fbdd6275598e8808f",
+        "a0963921deab6b048da74300",
+        "5a5226c1a02d06fe618d262b",
+        "dd8cfeb6561e982ed4580d01",
+        "20ce7e439e8acbabed984fde",
+        "161c0eef0fd5ef4a58b485a4",
+        "377e1636124ae5c6cc330638",
+        "9f1ace6db25d59eb8eaaa256"
+      ]
+    },
+    {
+      "id": "tristate09-fit-2-3",
+      "members": [
+        "ec42b26d6e9df1871a513b33",
+        "75be9f219767b6f6e8a4000d",
+        "5df676eeb1801dd49d8dd6ff",
+        "f25b8ec580bfe24301b1bbad",
+        "139d1c2fc67450d9960c9ccc",
+        "9ddf540cb9b6a654ad9a010b",
+        "9e0741c6b34334f25e1d7a4e",
+        "0f914282951e20e2a955b795",
+        "e2b60940dc00bdbf11dc4491",
+        "367b13be623b8c438ba03cdf",
+        "16d8b3e18e8068b0f04c395f",
+        "07bf901d3b32ce92eb162bea"
+      ]
+    }
+  ],
+  "scope": "AUTHOR_TRAIN_ONLY",
+  "qualification": "NOT_QUALIFIED"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "dh-r54-cpm15-currentness/v1",
+  "status": "STATIC_CURRENTNESS_PASS_HISTORICAL_TECH_REUSE_CANDIDATE",
+  "sourceHead": "4355d8c8eda2a012fd7b553dd85dbe4d61823b0f",
+  "job": "job_01M9AQJ38F00R6BSND726P6E7H",
+  "exitCode": 0,
+  "actual": {
+    "assets": [
+      {
+        "bytes": 9115883936,
+        "name": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+        "seconds": 16.0973592190021,
+        "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+      },
+      {
+        "bytes": 16656,
+        "name": "llama-server",
+        "seconds": 0.000486384000396356,
+        "sha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+      },
+      {
+        "bytes": 39962391,
+        "name": "source.tar.gz",
+        "seconds": 0.06983122800011188,
+        "sha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b"
+      },
+      {
+        "bytes": 3819,
+        "name": "linkage-01.json",
+        "seconds": 0.0004888920011580922,
+        "sha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+      },
+      {
+        "bytes": 942,
+        "name": "acquire-03.json",
+        "seconds": 0.0001439929983462207,
+        "sha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47"
+      },
+      {
+        "bytes": 724,
+        "name": "build-01.json",
+        "seconds": 0.00011410400111344643,
+        "sha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b"
+      }
+    ],
+    "fit": "NOT_RUN",
+    "gpu": "NOT_RUN",
+    "libraries": 22,
+    "priorStatus": "TECH_PASS",
+    "priorTechReceiptSHA256": "cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3",
+    "status": "STATIC_CURRENTNESS_PASS"
+  },
+  "prior": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json",
+    "blob": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+    "model": "minicpm5-15b-a2.5b",
+    "context": 4096,
+    "offloadedLayers": "29/29",
+    "peakMiB": 9541,
+    "headroomMiB": 6604,
+    "reloadPass": true,
+    "qualification": "NOT_EVALUATED"
+  },
+  "method": "Read-only full weight rehash under existing shared transfer lock; source, binary, acquisition/build and linkage receipts and all 22 current linked libraries verified on V100 host CPU. Existing M158 native receipt re-read, prior status and exact identity agree. No exclusive GPU lease or native rerun.",
+  "command": "ssh -o BatchMode=yes -o ConnectTimeout=12 -p 22022 cc@localhost 'python3 -' <<'PY'\nimport pathlib,hashlib,json,os,subprocess,re,fcntl,time\nv=pathlib.Path.home()/\".cache/domain-harness/v01110\"\na=v/\"m153-minicpm5-q4\";rt=v/\"m154-minicpm5-runtime\"\ndef check(p,want,size=None):\n t=time.monotonic();h=hashlib.sha256()\n with p.open(\"rb\") as f:\n  s=os.fstat(f.fileno())\n  for b in iter(lambda:f.read(8*1024*1024),b\"\"):h.update(b)\n  z=os.fstat(f.fileno())\n  assert (s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(z.st_size,z.st_mtime_ns,z.st_ctime_ns),str(p)\n assert h.hexdigest()==want and (size is None or s.st_size==size),str(p)\n return dict(name=p.name,sha256=h.hexdigest(),bytes=s.st_size,seconds=time.monotonic()-t)\nout=[]\nwith (v/\"tm02-dense-acquisition/download.lock\").open(\"rb\") as lock:\n fcntl.flock(lock,fcntl.LOCK_SH|fcntl.LOCK_NB)\n out.append(check(a/\"MiniCPM5-15B-A2.5B-Q4_K_M.gguf\",\"658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523\",9115883936))\nfor p,h in [(rt/\"build-sm70/bin/llama-server\",\"b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147\"),(rt/\"source.tar.gz\",\"7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b\"),(rt/\"linkage-01.json\",\"e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b\"),(a/\"acquire-03.json\",\"fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47\"),(rt/\"build-01.json\",\"e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b\")]:out.append(check(p,h))\nr=json.loads((rt/\"linkage-01.json\").read_bytes());libs=r[\"librarySha256\"]\nenv={**os.environ,\"LD_LIBRARY_PATH\":str(pathlib.Path.home()/\".cache/mt-pruning/r20-r1/conda/lib\")+\":\"+str(pathlib.Path.home()/\".cache/mt-pruning/r20-r1/conda/lib64\")}\nraw=subprocess.check_output([\"ldd\",str(rt/\"build-sm70/bin/llama-server\")],env=env,text=True,timeout=15)\nassert \"not found\" not in raw and set(re.findall(r\"=>\\s+(/\\S+)\\s+\\(\",raw))==set(libs) and len(libs)==22\nfor p,h in libs.items():check(pathlib.Path(p),h)\nprior=json.loads((v/\"m158-mc01/attempt-2/technical-receipt.json\").read_bytes())\nassert prior[\"status\"]==\"TECH_PASS\" and prior[\"modelSha256\"]==out[0][\"sha256\"] and prior[\"serverSha256\"]==out[1][\"sha256\"] and prior[\"sourceArchiveSha256\"]==out[2][\"sha256\"] and prior[\"linkageReceiptSha256\"]==out[3][\"sha256\"]\nprint(json.dumps(dict(status=\"STATIC_CURRENTNESS_PASS\",assets=out,libraries=len(libs),priorTechReceiptSHA256=hashlib.sha256((v/\"m158-mc01/attempt-2/technical-receipt.json\").read_bytes()).hexdigest(),priorStatus=prior[\"status\"],gpu=\"NOT_RUN\",fit=\"NOT_RUN\"),sort_keys=True),flush=True)\nPY",
+  "disposition": "Reuse candidate: prior A03 actual evidence currentness proven. Do not redispatch existing matching terminal runtime. Reconcile applicable A02/C02 static prerequisite and then publish exact A03 reuse; not fresh technical execution or business qualification. Review historical M175-M180 adapter scope separately.",
+  "gpu": "NOT_RUN",
+  "fit": "NOT_RUN",
+  "business": "NOT_RUN",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}

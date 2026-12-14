@@ -1,0 +1,33 @@
+{
+  "activeItemReceiptDigests": [
+    "c778c3cee06e4691e1fc3cad6677e37dbd503738f361b776d918eb8ca0cf246b",
+    "11d24f7f521fc54b7f093c34cd145a297cdc684a36c84b7dc198797fc5e4f2cc",
+    "7accc914dcf683d294da8ef28fba2b57e060f27ef5d2209bc7188c6998f4b5da",
+    "9098229b48fae466cfbc67ac3ab6632f20b60a8fdf7c567998c13b89d7e92ab6"
+  ],
+  "coverageDigest": "90c422b0d214e26f43d29ca3192160691772a5cd44e03d11d0f8025fabc78ee1",
+  "dependencyReceiptDigests": [
+    "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+  ],
+  "disposition": "DELIVERED_ARTIFACT",
+  "manifestDigest": "59e7dabeec4088bb8379a8b6414e20615699f892e000de2705c1ecf7438e7df2",
+  "receiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+  "reviewReceipt": {
+    "comment": 7673765470,
+    "exactHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+    "issue": 1847,
+    "pr": 1855,
+    "reviewer": "kaicreator-mm",
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-unit-acceptance/v1",
+  "unitExitChecklist": {
+    "allRequiredItemsReviewed": true,
+    "authorityAndOriginalObligationsRetained": true,
+    "exactSourceAndContentIdentity": true,
+    "fourPurposeContractsReviewed": true,
+    "nativeComparatorsAndNeedRecorded": true
+  },
+  "unitId": "E01"
+}

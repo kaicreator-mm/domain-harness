@@ -1,0 +1,362 @@
+{
+  "schema": "dh-r55-residual01-catalog-intake/v1",
+  "status": "STRUCTURAL_INTAKE_AND_FROZEN_BASELINE_AUTHOR_CANDIDATE_DIAGNOSTIC",
+  "rootManifestSHA256": "3fd938c348f240d10d6be8a14c004dfe619fe06b5c9cfbd72b34f2323211ddc6",
+  "waveResults": [
+    {
+      "wave": "wave-01",
+      "groups": 30,
+      "families": 120,
+      "bindings": 240,
+      "manifestSHA256": "36a9c0997099a4e6533d5513006c39fe6421d5068908135126f8400fa16d9557"
+    },
+    {
+      "wave": "wave-02",
+      "groups": 90,
+      "families": 360,
+      "bindings": 720,
+      "manifestSHA256": "e7af113611a9ebe7fc4678eb87f7c4c87d51957e464330848a4e23e35088e3ac"
+    }
+  ],
+  "groups": 120,
+  "families": 480,
+  "bindings": 960,
+  "claimedMechanisms": 30,
+  "mechanismGroupCounts": {
+    "cat1-mech1-conditional-drop": 4,
+    "cat1-mech2-prerequisite-gate": 4,
+    "cat1-mech3-priority-tier-list": 4,
+    "cat1-mech4-negated-substitution": 4,
+    "cat1-mech5-b-only-unmarked-a": 4,
+    "cat2-mech1-generic-caution-vs-reimbursement-A": 4,
+    "cat2-mech2-quoted-example-vs-reimbursement-B": 4,
+    "cat2-mech3-negated-hypothetical-vs-current-auth-A": 4,
+    "cat2-mech4-archived-memo-vs-mandatory-B": 4,
+    "cat2-mech5-procedural-boilerplate-vs-no-transfer": 4,
+    "cat3-mech1-same-span-hedge-vs-clear-support": 4,
+    "cat3-mech2-same-span-dual-polarity-vs-clear-oppose": 4,
+    "cat3-mech3-same-span-ambiguous-referent-vs-clear-specific": 4,
+    "cat3-mech4-same-span-uncertain-vs-cross-span-conflict-mandatory": 4,
+    "cat3-mech5-same-span-uncertain-vs-cross-span-conflict-transfer": 4,
+    "cat4-mech1-fiscal-rollover-vs-A-only": 4,
+    "cat4-mech2-revoked-blanket-vs-B-only": 4,
+    "cat4-mech3-committee-rotation-vs-A-only": 4,
+    "cat4-mech4-policy-amendment-vs-B-only": 4,
+    "cat4-mech5-audit-expiry-vs-A-only-ungranted": 4,
+    "cat5-mech1-single-boundary-A-vs-pair-no-transfer": 4,
+    "cat5-mech2-single-remaining-A-vs-compare-separate-allowances": 4,
+    "cat5-mech3-single-increment-B-vs-pair-no-transfer": 4,
+    "cat5-mech4-single-cap-non-escalation-A-vs-strict-ringfence": 4,
+    "cat5-mech5-single-remaining-B-vs-compare-independent-allowances": 4,
+    "cat6-mech1-historical-context-B-vs-joint-feasibility": 4,
+    "cat6-mech2-explicitly-deferred-B-vs-joint-budgetBoundary": 4,
+    "cat6-mech3-catalog-neighbor-B-vs-joint-largerRemaining": 4,
+    "cat6-mech4-scope-excluded-B-vs-joint-feasibility": 4,
+    "cat6-mech5-context-B-vs-unsupported-binding-reservation-HOLD": 4
+  },
+  "counts": {
+    "NONE": 472,
+    "HOLD": 8
+  },
+  "labelCounts": {
+    "IRRELEVANT": 10912,
+    "OPPOSE": 632,
+    "SUPPORT": 456,
+    "UNCERTAIN": 80
+  },
+  "aggregateCounts": {
+    "UNRESOLVED": 640,
+    "SUPPORTED": 416,
+    "INSUFFICIENT": 3728,
+    "CONFLICT": 16
+  },
+  "baselineSourceSHA256": "6143fd152ae9872af983b8da54e670eafe2da31ea9b817bdba5cd70a79f08b19",
+  "baselineReference": "AUTHOR_CANDIDATE_ONLY_NOT_INDEPENDENT",
+  "baseline": {
+    "cat1_mandatory_role": {
+      "claims": 320,
+      "spans": 960,
+      "exactSpans": 704,
+      "exactVectors": 80,
+      "exactAggregates": 80,
+      "expectedConflict": 0,
+      "retainedConflict": 0,
+      "expectedNonIrrelevant": 256,
+      "matchedNonIrrelevant": 0,
+      "confusion": {
+        "IRRELEVANT->IRRELEVANT": 704,
+        "OPPOSE->IRRELEVANT": 176,
+        "SUPPORT->IRRELEVANT": 80
+      }
+    },
+    "cat2_none_vs_obligation": {
+      "claims": 320,
+      "spans": 960,
+      "exactSpans": 856,
+      "exactVectors": 216,
+      "exactAggregates": 216,
+      "expectedConflict": 0,
+      "retainedConflict": 0,
+      "expectedNonIrrelevant": 104,
+      "matchedNonIrrelevant": 0,
+      "confusion": {
+        "IRRELEVANT->IRRELEVANT": 856,
+        "SUPPORT->IRRELEVANT": 48,
+        "OPPOSE->IRRELEVANT": 56
+      }
+    },
+    "cat3_same_span_mixed_vs_clear": {
+      "claims": 320,
+      "spans": 704,
+      "exactSpans": 584,
+      "exactVectors": 208,
+      "exactAggregates": 208,
+      "expectedConflict": 8,
+      "retainedConflict": 0,
+      "expectedNonIrrelevant": 120,
+      "matchedNonIrrelevant": 0,
+      "confusion": {
+        "IRRELEVANT->IRRELEVANT": 584,
+        "UNCERTAIN->IRRELEVANT": 48,
+        "OPPOSE->IRRELEVANT": 48,
+        "SUPPORT->IRRELEVANT": 24
+      }
+    },
+    "cat4_prior_auth_vs_current_specific": {
+      "claims": 320,
+      "spans": 800,
+      "exactSpans": 600,
+      "exactVectors": 160,
+      "exactAggregates": 160,
+      "expectedConflict": 0,
+      "retainedConflict": 0,
+      "expectedNonIrrelevant": 200,
+      "matchedNonIrrelevant": 0,
+      "confusion": {
+        "IRRELEVANT->IRRELEVANT": 600,
+        "OPPOSE->IRRELEVANT": 160,
+        "SUPPORT->IRRELEVANT": 40
+      }
+    },
+    "cat5_single_cap_vs_pair_rule": {
+      "claims": 320,
+      "spans": 672,
+      "exactSpans": 592,
+      "exactVectors": 240,
+      "exactAggregates": 240,
+      "expectedConflict": 0,
+      "retainedConflict": 0,
+      "expectedNonIrrelevant": 80,
+      "matchedNonIrrelevant": 0,
+      "confusion": {
+        "IRRELEVANT->IRRELEVANT": 592,
+        "SUPPORT->IRRELEVANT": 40,
+        "OPPOSE->IRRELEVANT": 40
+      }
+    },
+    "cat6_context_object_vs_joint_request": {
+      "claims": 320,
+      "spans": 736,
+      "exactSpans": 664,
+      "exactVectors": 248,
+      "exactAggregates": 248,
+      "expectedConflict": 0,
+      "retainedConflict": 0,
+      "expectedNonIrrelevant": 72,
+      "matchedNonIrrelevant": 0,
+      "confusion": {
+        "IRRELEVANT->IRRELEVANT": 664,
+        "SUPPORT->IRRELEVANT": 64,
+        "OPPOSE->IRRELEVANT": 8
+      }
+    }
+  },
+  "riskCounts": {
+    "ARTIFACT_CARDINALITY": 16
+  },
+  "risks": [
+    {
+      "id": "r55-residual01-cat-g083-arm_0-en",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g083-arm_0-zh",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g103-arm_0-en",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g103-arm_0-zh",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g088-arm_0-en",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g088-arm_0-zh",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g093-arm_0-en",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g093-arm_0-zh",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g098-arm_0-en",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g098-arm_0-zh",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g108-arm_0-en",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g108-arm_0-zh",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g113-arm_0-en",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g113-arm_0-zh",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g118-arm_0-en",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "r55-residual01-cat-g118-arm_0-zh",
+      "kind": "ARTIFACT_CARDINALITY",
+      "detail": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A"
+        ]
+      }
+    }
+  ],
+  "admitted": 0,
+  "fitAuthorized": false,
+  "modelCalls": 0,
+  "newNativeCalls": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Structural source parity, group invariance and frozen retrospective baseline against external author labels only. No semantic seal, no cross-split isolation, no model comparison or fit. Baseline only covers its four claim kinds/IDs; other claims excluded. Mechanism IDs are author claims, not proven independent mechanisms."
+}

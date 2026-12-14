@@ -1,0 +1,39 @@
+{
+  "schema": "dh-r55-visible-span-index-receipt/v1",
+  "status": "ACTUAL_TRAIN_SOURCE_INDEX_VERIFIED",
+  "tests": 16,
+  "cases": 1200,
+  "families": 600,
+  "spans": 2278,
+  "holdFamilies": 92,
+  "batches": [
+    {
+      "batch": 4,
+      "families": 250,
+      "cases": 500,
+      "spans": 812,
+      "holdFamilies": 24,
+      "existingWitnessesBound": 24
+    },
+    {
+      "batch": 5,
+      "families": 250,
+      "cases": 500,
+      "spans": 1054,
+      "holdFamilies": 50,
+      "existingWitnessesBound": 74
+    },
+    {
+      "batch": 6,
+      "families": 100,
+      "cases": 200,
+      "spans": 412,
+      "holdFamilies": 18,
+      "existingWitnessesBound": 26
+    }
+  ],
+  "semanticCertified": false,
+  "dispatchAllowed": false,
+  "fitAuthorized": false,
+  "limits": "Generic punctuation partition, not semantic parsing. Existing hold spans mapped to enclosing source segments; no label correction or authorization. No model calls."
+}

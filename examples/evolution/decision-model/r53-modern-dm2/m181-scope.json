@@ -1,0 +1,10 @@
+{
+  "schema": "dh-m181-native-renderer-scope/v1",
+  "prior": "38034342a370dfdadfda83e22d3a5e5e3e5de5b5",
+  "sourceAudit": "m180-native-workflow-audit.json",
+  "sourceSHA256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+  "goal": "Stronger native baseline: bind exact workflow receipt, separate request from verified outcome and unverified notes, preserve status/explicit reason/rule/source, restrict report from executing work or inferring causality/safety. Use archived actual native outcomes, no new GPU/training or heldout.",
+  "checks": "19 actual repair/water receipts, 6 synthetic note fixtures, 8 negative/idempotence checks; note fixtures not independent or real source.",
+  "stop": "No residual training until genuine notes and independently source-linked expected business artifacts show incremental synthesis need over this baseline. No new qualification gate; no modification of original witness.",
+  "limits": "Research artifact, not production runtime/authentication. External trusted digest and scope selection required; no evidence of production identity or actual customer notes."
+}

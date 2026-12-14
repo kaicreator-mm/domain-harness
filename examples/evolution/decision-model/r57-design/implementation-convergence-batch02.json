@@ -1,0 +1,170 @@
+{
+  "schema": "dh-r57-convergence-batch02/v1",
+  "sourceHead": "cd9bc298cb08d558962e02dbb2b290d162aad846",
+  "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+  "status": "SCOPE_EVIDENCE_RECONCILED_AGGREGATE_HOLD",
+  "actualVerification": {
+    "job": "job_01M9QK0V6V003SMJD45WCY73SQ",
+    "exit": 0,
+    "result": {
+      "sourceHead": "cd9bc298cb08d558962e02dbb2b290d162aad846",
+      "sourceBlobs": {
+        "r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+        "r5-dm1-m05b-scope-preparation.json": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+        "r5-dm1-target-preparation-receipt.json": "def1b6c8c36299d62c4255b7ec8df6a78f2e87cd",
+        "r5-m04-b2-paired-consolidation.json": "534d16d8632923e5cc8eb1e2967a727e8333dce1",
+        "r52-relation-node22/m106-exact-target-summary.json": "58786c6c9d83d64ddca4b5fdab18ed518e82f79d",
+        "r57-design/dm3-er02/local-scope-register.json": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1"
+      },
+      "M05B": {
+        "scopeId": "workshop.forecast-evidence-policy/v1",
+        "identityMatches": 9,
+        "contractRecomputed": true,
+        "pairedEvidenceChecks": 11,
+        "historicalReloadChangedReturn": true,
+        "relationTargetBridgeMatches": true,
+        "relationRealizedCalWorseDevTied": true,
+        "otherNegativeScopes": 3,
+        "scopeDisposition": "DEPLOYMENT_PINNED_CANDIDATE_FOR_INDEPENDENT_AUTHENTICATION_NOT_QUALIFIED",
+        "aggregateClosure": false
+      },
+      "ER02": {
+        "contractDigestsRecomputed": 4,
+        "optional": 3,
+        "notApplicable": 1,
+        "originalWitnesses": [
+          {
+            "id": "catalog.preview-intent",
+            "shadow": 5,
+            "test": 48
+          },
+          {
+            "id": "workshop.schedule-goal",
+            "shadow": 5,
+            "test": 48
+          }
+        ],
+        "requiredOriginalApplicabilityResolved": false,
+        "aggregateClosure": false
+      },
+      "protectedPayloadsRead": 0,
+      "newModelCalls": 0,
+      "newFits": 0
+    }
+  },
+  "dm1": {
+    "producer": "M05-B",
+    "receiptType": "DEPLOYMENT_PINNED_CANDIDATE_PENDING_INDEPENDENT_AUTHENTICATION",
+    "identity": {
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "role": "DM1",
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+      "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+      "projectionSchemaAdapterDigest": "a255653732d7fe468c3e2b3d50906b681158de62c52424eaaab1a6237a6d33f6",
+      "routeManifestDigest": "1b28cb46a7fa48301856a7d9d705ff1fcc5c7862d1e5733bb064eb726d5600c7",
+      "runtimeRepresentationDigest": "9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a",
+      "developmentEvidenceDigest": "e39935b66fb14c297f19782e3cc49a236f0b8360db3751fbd2606e1c3ebcb90b"
+    },
+    "predecessor": {
+      "node": "M04-B2",
+      "blob": "534d16d8632923e5cc8eb1e2967a727e8333dce1",
+      "disposition": "REUSED_EXACT_SCOPE_EVIDENCE"
+    },
+    "applicability": {
+      "M04_B2": "REQUIRED matched historical exact evidence",
+      "BR05": "NOT_APPLICABLE unchanged original simulator contract",
+      "M04_C": "NOT_APPLICABLE standalone",
+      "M04_X": "NOT_APPLICABLE standalone"
+    },
+    "sourceFileVerification": "job_01M9QJRPFK0019RPE4408VNTQP EXIT0 4/4",
+    "witnessCrosswalk": {
+      "id": "workshop.schedule-goal",
+      "relation": "ADDITIVE_SIMULATOR_NOT_REPLACEMENT",
+      "originalBusinessWitness": "RETAINED_BLOCKED"
+    },
+    "negativeScopes": [
+      {
+        "scopeId": "r5.dm1.relation-candidate/v1",
+        "disposition": "TECHNICAL_PARITY_NO_REALIZED_GAIN_NOT_SELECTED_BY_THIS_RECEIPT"
+      },
+      {
+        "scopeId": "r5.dm1.device-risk/v1",
+        "disposition": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+      },
+      {
+        "scopeId": "r5.dm1.inventory-quantity/v1",
+        "disposition": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+      },
+      {
+        "scopeId": "r5.dm1.evidence-choice/v1",
+        "disposition": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+      }
+    ],
+    "remaining": "Authenticate candidate deployment receipt for original unchanged simulator scope; original required real business witness and independent Q not satisfied; aggregate coverage and scope selection must be adjudicated without inventing a pass.",
+    "aggregateComplete": false,
+    "qualification": false,
+    "adoption": false
+  },
+  "dm3": {
+    "producer": "ER02",
+    "registeredLocalScopeDispositions": [
+      {
+        "purpose": "TEACHER",
+        "need": "OPTIONAL",
+        "evidence": "48/48 reviewed train candidates, not released, student gain untested"
+      },
+      {
+        "purpose": "DIAGNOSIS",
+        "need": "OPTIONAL",
+        "evidence": "archived interventions, no independent model causal attribution"
+      },
+      {
+        "purpose": "GRAY",
+        "need": "OPTIONAL",
+        "evidence": "64 independent negative rule study; E5 development has wrong previews, no quality pass; adapter smoke complete"
+      },
+      {
+        "purpose": "FALLBACK",
+        "need": "NOT_APPLICABLE",
+        "evidence": "local missing-fact ASK, no demonstrated necessary provider in this bounded contract"
+      }
+    ],
+    "originalWitnesses": [
+      {
+        "id": "catalog.preview-intent",
+        "shadow": 5,
+        "test": 48
+      },
+      {
+        "id": "workshop.schedule-goal",
+        "shadow": 5,
+        "test": 48
+      }
+    ],
+    "requiredOriginalPurposeApplicability": "UNRESOLVED; no inferred need/no-use from missing authority or local additive evidence",
+    "action": "Do not reopen consumed panels, generate 144 new rows, or run further model experiments just to close ER02. Obtain targeted original-scope necessity and exact crosswalk disposition, preserve M04-X/M07 actual witness requirements. Existing independent metadata 96 rows is not a fresh eligible DM3 test by itself.",
+    "aggregateComplete": false,
+    "providerAuthorized": false,
+    "studentRelease": false
+  },
+  "assessment": {
+    "topology": "No cycle; scoped readiness already supported",
+    "structuralRisk": "Aggregate completion does not expose progress of valid scoped research and original production obligations continue to hold node; M05-B simulator freeze must not be confused with product Q; ER02 original applicability still unresolved, not a proven impossible contract.",
+    "recommendation": "Prepare R5.8 targeted completion-mechanism proposal if Owner wants to separate research delivery from unresolved production obligations. No activation or threshold change. Do not repeat these checks absent source change."
+  },
+  "experience": {
+    "id": "R57-CONVERGENCE-02",
+    "lesson": "Exact deployment identity and local purpose registration can be verified and delivered as scoped evidence without granting qualification. Preserve original required witness as a distinct obligation; separate research completion, negative capability and production qualification in aggregate metrics."
+  },
+  "counts": {
+    "complete": 47,
+    "terminal": 48,
+    "total": 68,
+    "dm2Complete": 12
+  },
+  "newData": 0,
+  "newFits": 0,
+  "release": false
+}

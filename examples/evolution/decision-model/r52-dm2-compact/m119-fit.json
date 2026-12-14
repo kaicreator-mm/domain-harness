@@ -1,0 +1,109 @@
+{
+  "schema": "dh-r52-m119-fit-mechanism/v1",
+  "status": "ACTUAL_BATCHED_NEUTRAL_ADAPTER_FIT_RELOAD_PASS_NOT_DOMAIN_TRAINING",
+  "basePins": {
+    "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "rowsSha256": "0ec19cabc74077990b251957096b97a8b03bf0fad0033e3387a6f309b2417611",
+  "planSha256": "b7ea091f2f656dfeb0b914be1042da6c3e59bd9014ad7952dec80cce3c760e2d",
+  "runnerSha256": "4c2f7a905eb5e344a9eec2bda795a8bc89e8e7f484687f72c177bbd28450bd2f",
+  "actual": {
+    "plan": {
+      "rank": 2,
+      "steps": 4,
+      "batch": 2,
+      "lr": 0.005,
+      "maxTokens": 256,
+      "seed": 119,
+      "objective": "OUTPUT_ONLY_FROZEN_BACKBONE_RESIDUAL"
+    },
+    "consumed": [
+      {
+        "id": "literal-0",
+        "encodedSha256": "4caf98a15624447d6e79f5816ddc16b795adb04f85805ae8795cff5d6c955a27",
+        "targetTokens": 5
+      },
+      {
+        "id": "literal-1",
+        "encodedSha256": "bd75a174e042e046ff4120d487a4d761f02bf43cd1a21f65c9c3b630d132e8a5",
+        "targetTokens": 5
+      },
+      {
+        "id": "literal-2",
+        "encodedSha256": "818a18da34b22f042f5e37d338188e1072b818567173d20a3589d8166917445d",
+        "targetTokens": 5
+      },
+      {
+        "id": "literal-3",
+        "encodedSha256": "eb014355f218bbc06de78832764f8a9b3d7026f34609fe632620d2c5dcab8cc5",
+        "targetTokens": 5
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "ids": [
+          "literal-0",
+          "literal-1"
+        ],
+        "loss": 1.6176996231079102,
+        "gradientNorm": 0.5676921606063843
+      },
+      {
+        "step": 2,
+        "ids": [
+          "literal-2",
+          "literal-3"
+        ],
+        "loss": 1.517952561378479,
+        "gradientNorm": 2.9841973781585693
+      },
+      {
+        "step": 3,
+        "ids": [
+          "literal-0",
+          "literal-1"
+        ],
+        "loss": 0.7891532778739929,
+        "gradientNorm": 3.8864316940307617
+      },
+      {
+        "step": 4,
+        "ids": [
+          "literal-2",
+          "literal-3"
+        ],
+        "loss": 0.22691559791564941,
+        "gradientNorm": 1.1361231803894043
+      }
+    ],
+    "actualUpdates": 4,
+    "trainableParameters": 6144,
+    "lossBefore": 1.629229187965393,
+    "lossAfter": 0.10903928428888321,
+    "reloadLoss": 0.10903928428888321,
+    "reloadMaxAbs": 0.0,
+    "generationReloadParity": true,
+    "generatedTokens": [
+      220,
+      16,
+      13,
+      15,
+      220,
+      16
+    ],
+    "adapterSha256": "2a9be4e0a9970691fede9db0f4db7d8a07276b5b9fd56750de178b89a8b1864c"
+  },
+  "gpu": "Tesla V100-SXM2-16GB",
+  "torch": "2.5.1+cu121",
+  "peakAllocatedBytes": 10802470400,
+  "seconds": 8.20159757998772,
+  "formalFit": 0,
+  "referenceAccess": "NONE",
+  "qualification": "NOT_QUALIFIED"
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "dh-r54-e72-primary-source-reconciliation/v1",
+  "status": "PASS_SCOPED_PRIMARY_RFQ_SOURCE_ARITHMETIC_MC02_PENDING",
+  "claim": {
+    "issue": 1857,
+    "comment": 7520540545
+  },
+  "parentHead": "5e15b99b2ccde791b9935f3c7bc1dce3a607f88a",
+  "parentTree": "24952a1f7311e596c5e899c82e05ba1c41716bd1",
+  "priorIntakeBlob": "90e531000b006dd37b48dcdf8f7d985a628a4198",
+  "canonicalDagBlob": "2a926f25f2064c4c8bf52573758dfbcd0ddebe77",
+  "source": {
+    "family": "PH-DEPED-AURORA-2025-08-264",
+    "issuer": "Department of Education Schools Division of Aurora",
+    "rfq": "2025-08-264",
+    "originalNotice": {
+      "reference": "12364383",
+      "date": "2025-09-04",
+      "url": "https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=12364383"
+    },
+    "repost": {
+      "reference": "12385552",
+      "date": "2025-09-18",
+      "url": "https://depedaurora.ph/aurora/2025/09/18/request-for-quotation-procurement-of-supplementary-learning-resources-for-manhs-and-bnhs-school-libraries-2/"
+    },
+    "pdf": {
+      "url": "https://depedaurora.ph/aurora/wp-content/uploads/2025/09/2025-08-264-E.-NERI-Learning-ResourceswAttachmentsREPOSTING.pdf",
+      "pages": 10,
+      "visuallyInspectedZeroBasedPages": [
+        0,
+        1,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rawSHA256": "NOT_OBTAINED",
+      "documentType": "official public procurement request with technical specifications and approved estimate; not signed supplier offer or award",
+      "budgetMinor": 72958075,
+      "currency": "PHP",
+      "minorUnitScale": 2
+    }
+  },
+  "actual": {
+    "method": "Manual visual comparison of official PDF rows followed by executed ECMAScript integer multiplication, category summation and ISBN shape/check-digit validation; not actual SDK/model evaluation, no repeat of E67",
+    "rows": 35,
+    "lineArithmeticMatched": 35,
+    "groups": [
+      {
+        "group": "learning",
+        "rows": 23,
+        "calculatedMinor": 42614300,
+        "printedMinor": 42614300
+      },
+      {
+        "group": "professional",
+        "rows": 3,
+        "calculatedMinor": 3763800,
+        "printedMinor": 3763800
+      },
+      {
+        "group": "general",
+        "rows": 7,
+        "calculatedMinor": 21383975,
+        "printedMinor": 21383975
+      },
+      {
+        "group": "nontext",
+        "rows": 2,
+        "calculatedMinor": 5196000,
+        "printedMinor": 5196000
+      }
+    ],
+    "calculatedMinor": 72958075,
+    "printedMinor": 72958075,
+    "isbnShapeAndChecksumPass": 30,
+    "isbnRejected": [
+      {
+        "row": 9,
+        "observedNormalized": "9786214254625",
+        "reason": "CHECKSUM"
+      },
+      {
+        "row": 17,
+        "observedNormalized": "9780716614200",
+        "reason": "CHECKSUM"
+      },
+      {
+        "row": 31,
+        "observedNormalized": "97897103280605",
+        "reason": "LENGTH"
+      }
+    ],
+    "nonISBN": 2,
+    "checksumLimitation": "Checksum does not establish actual assignment; do not silently correct identifiers."
+  },
+  "sourceDiscrepancies": [
+    {
+      "source": "Third-party Vietnam Cao Bang/Phu Tho",
+      "disposition": "PRIMARY_FILES_ACCESS_RESTRICTED",
+      "reason": "Visible plan/notice/award crosswalk but downloadable original documents require login/client; no bypass. Phu Tho technical criteria referenced but not retrieved."
+    },
+    {
+      "source": "PhilGEPS repost listing versus issuer PDF",
+      "disposition": "UNRESOLVED_TIME_CONFLICT",
+      "reason": "Search listing shows 2025-09-23 01:00 AM while issuer PDF p2 shows noon; no time-zone assumption or current actionable tender claim."
+    },
+    {
+      "source": "PhilGEPS extracted item table versus official PDF",
+      "disposition": "USE_VISUALLY_VERIFIED_SOURCE_FOR_INTAKE",
+      "reason": "Text rendition contains garbled prices/identifiers; e.g. second row total and dictionary total visually resolved in issuer PDF. Retain provenance; no inferred correction of actual printed invalid ISBN."
+    }
+  ],
+  "businessBoundary": {
+    "DM0": [
+      "Exact minor-unit arithmetic, documented ceiling, explicit validity and technical compliance predicates, currentness/authority ASK/REJECT, ISBN validation; never treat estimated unit price as supplier quote."
+    ],
+    "DM2Candidate": "Interpret unstructured compliance evidence and conditional recommendation with source-bound rationale where deterministic mapping demonstrably insufficient. Actual supplier evidence, competing offers and evaluator decisions not yet found; hypothesis only.",
+    "existingSDK": "BookCatalogElement only handles exact ISBN, quantity, revision, price and per-request budget; RFQ package ceiling, currency, set vs copy, non-text items, technical compliance, offer timestamps and partial quote selection not established compatible. Do not silently project package budget onto each item.",
+    "familyIsolation": "Original and repost same RFQ family; all line variants remain together; one family is not train/cal/dev independence.",
+    "policy": "No new dataset or external model transfer. Public posting alone is not blanket training-use authorization.",
+    "originalWitness": "Preserved; new scope not admitted or substituted."
+  },
+  "next": "Stop broad public source searches for this family. Obtain authentic same-case supplier response and evaluation/award evidence with authorized reuse; otherwise explicitly retain as research candidate and prepare a bounded owner-approved source-grounded scenario approach distinct from independent real witness. Do not infer residual from metadata discrepancy or known arithmetic.",
+  "newDatasetRows": 0,
+  "newSDKCalls": 0,
+  "newModelCalls": 0,
+  "gpuAttempts": 0,
+  "fitUpdates": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO",
+  "canonicalProgress": "44/68 unchanged",
+  "E67": "BLOCKED_NOT_RUN"
+}

@@ -1,0 +1,187 @@
+{
+ "schema": "dh-r57-m04-l2-blocker-recovery/v1",
+ "verifiedAtHead": "f829fd34c0cd48d8d53be5ff61205fa2f3d14ac9",
+ "scopeProposal": {
+  "status": "PREPARED_NOT_DISPATCHED",
+  "activeDagBlob": "c7d6c80e62df2df76bfdb5fcfabc58b6c37515de",
+  "arms": 3,
+  "firstBatchFitUpdates": 0,
+  "missingAdmission": [
+   "exact cumulative spent/cap receipt across 16 dimensions",
+   "validated successor operation path",
+   "source/family overlap audit and frozen execution implementation",
+   "separate unseen panel for M04-QL only"
+  ],
+  "budgetRequestFlags": {
+   "reset": false,
+   "authorizedCapBound": false,
+   "priorSpentBound": false
+  }
+ },
+ "devPinsVerified": {
+  "development-source.py": "c1dfdbfacc39ee55c5ea94c1552c0989a87139f3fc7401c3356abe2dbe533570",
+  "dev-input.json": "6716d7f863469462e00a586144832f2a3bd4b77c8219d00a7e6d38751189ea50",
+  "dev-source.json": "dcecc2b24f9cb79123a3eefc2b292e620e7aa83a8d73aad7fe20e55547bb593a",
+  "dev-reference.json": "306440d87622347e2e9d547d20c3052cd79c25b639dece4738d525e659a19713"
+ },
+ "costInventorySummaryAnchors": {
+  "r56-education-typed-route01": [
+   "education-typed-route"
+  ],
+  "r56-education-evidence-paired01": [
+   "education-evidence-paired"
+  ],
+  "r56-education-evidence-reload01": [
+   "education-evidence-paired"
+  ],
+  "r56-education-standalone-multicap01": [
+   "education-concept-grounding"
+  ]
+ },
+ "selectedAssetAnchors": {
+  "baseManifestSHA256": [
+   "education-concept-grounding",
+   "education-reference-route",
+   "encoder-quant-export"
+  ],
+  "bundleContractSHA256": [
+   "education-concept-grounding"
+  ],
+  "typed_head": [
+   "education-concept-grounding",
+   "education-typed-route"
+  ],
+  "typed_lora": [
+   "education-concept-grounding",
+   "education-typed-route"
+  ],
+  "evidence_lora": [
+   "education-concept-grounding",
+   "education-evidence-paired"
+  ]
+ },
+ "observedSubsetRecomputed": {
+  "observedOptimizerUpdates": 306,
+  "observedLoRAUpdates": 153,
+  "maxReportedTorchReservedMiB": 3330.0,
+  "observedWallSecondsSumWhereReported": 39.639486597967334,
+  "wallSecondsReportedRuns": 4
+ },
+ "cumulativeLedger": {
+  "status": "PARTIAL_HISTORICAL_COST_INVENTORY_NOT_AUTHORIZED_LEDGER",
+  "dimensions": 16,
+  "spent": "UNKNOWN_NOT_ZERO",
+  "authorizedCap": "UNKNOWN_NO_AUTHORIZED_CAP_FOUND",
+  "remaining": "UNKNOWN_NOT_DERIVABLE",
+  "mutation": "NONE"
+ },
+ "reconciliationEvidencePins": {
+  "portfolio": "4c19fbfa160b6e66ce62fdcd9f1728270f001ce5fdbb8c34026f9695710bc692",
+  "quant": "b9e30b5f6192051fb3f515744124169fa4508f701b04922cd98eafb10c18034c",
+  "depth": "bba8dc0e0d66c55826dd91b69f06c1c58c53a0453b9eb80006e6712d1450db1b",
+  "typed": "1d4487b504a7a50fffea1f8e43f06ec4dfea6879cf2bd6062a7aeee59e02d5f6",
+  "evidence": "170c8694c863072c0ca2858d8a2e026b010023ae7638cdd492fc32da2992abc4",
+  "source": "8df7ac9e4c7948cd6a2f6df116d17d65dc1245c292c2ef8db1073c1acba4b59a",
+  "shared": "5c99e4352536a0355606fb69acd6e0c39fdc83c0a6141271dd721f03dd1bad98",
+  "workflow": "2fe32f10e1245d1bb08c1b617e0bc682a42c5f408ce1c465c1e6de99221e521c",
+  "negative": "2a74faf6cb55fe60f83fa05c899db10c374621456833aa27db67408d63e9650e",
+  "claims": "9955761d19df37aa64cfb5d1846a159e075200835a1312468e8dc2e502402868",
+  "method": "9a2ff41751d27621a8eff23466a9be74154526dd8ee383b8f50128b9a84aa500",
+  "cards": "bd0f07d187414a5d807d9865a910834c6f124a0be04acb3b6873478d2ae48626",
+  "owner": "25eae24a7857a443396b56a25f3cd547fbe5df587efa6b0aeb7848ae1a651ab6"
+ },
+ "canonicalActiveDagBlob": "c7d6c80e62df2df76bfdb5fcfabc58b6c37515de",
+ "overlapAuditPriorPins": {
+  "r56-education-typed-route01/fit.json": [
+   "education-typed-route",
+   "portfolio-intermediate-fit"
+  ],
+  "r56-education-typed-route01/cal.json": [
+   "education-typed-route"
+  ],
+  "r56-education-typed-route01/dev.json": [
+   "education-typed-route"
+  ],
+  "r56-education-evidence-paired01/fit.json": [
+   "education-evidence-paired",
+   "shallow-evidence"
+  ],
+  "r56-education-evidence-paired01/cal.json": [
+   "education-evidence-paired"
+  ],
+  "r56-education-evidence-paired01/dev.json": [
+   "education-evidence-paired"
+  ]
+ },
+ "m04l2Files": [
+  "blocker-recovery-verify.py",
+  "dev-input.json",
+  "dev-reference.json",
+  "dev-source.json",
+  "development-source.py",
+  "overlap-audit.json",
+  "scope-proposal.json"
+ ],
+ "gateInputs": {
+  "nodeStatus": "IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP",
+  "authority": "RESEARCH_ONLY",
+  "blockedOperation": true,
+  "budgetAuthorized": false,
+  "ledgerSpentCapBound": false,
+  "firstFailingGate": "EXECUTION_HOLD",
+  "secondFailingGate": "BUDGET_OR_LEDGER",
+  "gateSource": "examples/evolution/decision-model/r56-design/closure-policy.mjs"
+ },
+ "localEnvironment": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "node": "v24.21.0",
+  "python": "3.14.7",
+  "r57ActivationTest": "PASS(exit0)",
+  "npmDependenciesRequired": "NO (r57 verification scripts are node/python stdlib only)",
+  "sdkPackagePresent": true
+ },
+ "session": {
+  "newModelCalls": 0,
+  "newNativeCalls": 0,
+  "newFitUpdates": 0,
+  "newTrainingTasks": 0,
+  "newEvaluationPanels": 0,
+  "dispatch": false,
+  "qualification": false,
+  "blockedOperationRetriedOrBypassed": false,
+  "ledgerMutated": false,
+  "thresholdChanged": false,
+  "dagNodeStatusChanged": false
+ },
+ "blockers": {
+  "security": {
+   "item": "two-stage M04-L2 execution implementation blocked by OpenAI safety checks; never executed or committed",
+   "anchor": "#1857/7658393447",
+   "disposition": "NOT_RETRIED_NOT_BYPASSED",
+   "clearableBy": "owner-authorized authenticated receipt only; standing directive prohibits retry/bypass"
+  },
+  "authorization": {
+   "item": "no exact authorized cumulative spent/cap receipt across all 16 dimensions and no validated successor operation admission",
+   "anchor": "scope-proposal.missingAdmission[0:2]; #1857/7658603787",
+   "disposition": "UNKNOWN_PRESERVED_NO_ZERO_FILL_NO_RESET_NO_INFERRED_AUTHORIZATION"
+  },
+  "resource": {
+   "item": "V100 under existing lease coordination; last observed 0MiB/0% idle with no reservation or preemption (2026-12-12)",
+   "anchor": "#1857/7658393447,#1857/7658603787",
+   "disposition": "NO_RESOURCE_BLOCKER_AT_LAST_EVIDENCE; lease coordination unchanged"
+  },
+  "environment": {
+   "item": "V100 SSH banner timeout transient occurred 2026-12-12 and was recovered; local Windows environment verified this session",
+   "anchor": "#1857/7658393447",
+   "disposition": "RECOVERED_AT_LAST_EVIDENCE; LOCAL_CHECKS_PASS"
+  }
+ },
+ "remainingBlockers": [
+  "security: execution implementation stays blocked; any rewrite requires new owner-authorized admission, no retry/bypass of the intercepted attempt",
+  "authorization: 16-dim cumulative spent/cap cannot be reconstructed from the four selected summaries; needs authenticated cumulative ledger or owner ledger decision",
+  "admission: frozen execution implementation, validated successor operation path and M04-QL separate unseen panel remain outstanding"
+ ],
+ "status": "LOCAL_VERIFICATION_PASS_BLOCKERS_UNCHANGED",
+ "dispatch": false,
+ "qualification": false
+}

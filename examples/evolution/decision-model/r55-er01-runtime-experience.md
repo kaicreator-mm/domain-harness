@@ -1,0 +1,5 @@
+# ER01 public runtime contract increment (2026-12-11)
+
+Actual public-document observations are recorded with URLs in the options matrix. Distinguish version identity from serving behavior, JSON syntax from schema validation, and schema validation from independent business correctness. DeepSeek mutable aliases and whitespace outputs, OpenAI explicit refusal/incomplete handling, Anthropic pinned dateless IDs with mutable infrastructure, and Gemini schema-subset limitations motivate a shared offline fail-closed normalized-envelope inspection. Do not equate a generic normalized envelope with a provider-specific authenticated response. No automatic retry or dispatch, even after local validation. Existing account/output-use rights, data projection, budget, independent verification and actual need remain separate gates.
+
+CPU job job_01M9JQWH0R00JWQ30ZSRRA22QF EXIT0: four public option records, 14 negative and one positive local technical fixture. Fixtures are not newly generated business data and no provider was called. No quality or current account permission inferred. ER01 remains partial; ER02/ER03I not activated. ADAPT10 HOLD unchanged. DM2 priority retained.

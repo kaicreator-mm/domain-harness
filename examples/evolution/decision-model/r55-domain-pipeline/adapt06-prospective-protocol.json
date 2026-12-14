@@ -1,0 +1,58 @@
+{
+  "schema": "dh-r55-adapt06-prospective-author-control/v1",
+  "scope": "AUTHOR_PROSPECTIVE_DIAGNOSTIC",
+  "sourceHead": "64dbb87f69494142d27fff28900edad80d6dc3f1",
+  "pins": {
+    "adapt06-prospective-native.cpp": "5d9e0521f7d165eb9cc5b97a09f4bf59977170a44f7c098cf4389ba022451af3",
+    "adapt06-prospective-render.py": "a6371134112250b23e9ec43a839c044f9d5852d537755f9ce177365617f5e854",
+    "adapt06-prospective-run.py": "010da4ee20f586f03069a59898573325ce6c3a55c659db3efc460c8bd05d7a5b",
+    "adapt06-prospective-visible.json": "9fbd65af33e408903670a127518dd200d37174e6af4da3659add65d77a82addd",
+    "adapt06-prospective-assess.py": "b69aa0e3c35e38d692adf63dc1674bdc2bed427496f96b3e844030e540f86c1b"
+  },
+  "referenceSHA256": "243653c2574cd359117a20ff87f6e3578bbcd7e0431e8ba6014582a5d95019e2",
+  "lineageSHA256": "818af8cdabdd6291374a4cfa977635c3ba6864cf79e063909c7bf8013cacdc5e",
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "adapters": {
+    "ordinary": "23973128ec9e484f1415df472f9a466de9af0fe9728bd386ea26969b8604aff7",
+    "cost": "dc60d1116096505ce474b81abcf00afa4762d9a9ce27cec82cfe8ceed4b2545c"
+  },
+  "arms": [
+    "base",
+    "ordinary",
+    "cost"
+  ],
+  "rowsPerArm": 128,
+  "groups": 16,
+  "gpuSecondsCapPerArm": 120,
+  "loadsPerArm": 1,
+  "retry": 0,
+  "costMatrix": [
+    [
+      0,
+      2,
+      1,
+      1
+    ],
+    [
+      3,
+      0,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      0,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      0
+    ]
+  ],
+  "fitAuthorized": false,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "New author-controlled prospective synthetic diagnostic, not independent label seal or formal heldout. Canonical contract, no scored panel reuse, reference never staged on V100; no future tuning on panel."
+}

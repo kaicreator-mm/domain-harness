@@ -1,0 +1,494 @@
+{
+  "coverageKeys": [
+    {
+      "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+      "itemId": "registry",
+      "receiptDigest": "529f619f1dfb3a0d2b343247b7a1bd1f254d8d455037c734c28d0deffca993e8",
+      "scopeId": "r58.a02.registry-and-admission/v1"
+    },
+    {
+      "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+      "itemId": "admission-control",
+      "receiptDigest": "e906e6a9f31c8c77e03213bcfda0e86df508e0e4249f0b5fe3049bedbb3d2b74",
+      "scopeId": "r58.a02.registry-and-admission/v1"
+    },
+    {
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "itemId": "existing-asset-reuse",
+      "receiptDigest": "d2f794cedc2b433cf405f8a33457747119be3bf0c1055d504371c2807efe67c5",
+      "scopeId": "r5.1.dm1.tabular-risk/v1"
+    },
+    {
+      "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+      "itemId": "custody-and-gaps",
+      "receiptDigest": "573416dec8f6bd20269a4043a313cb3bf46db81741aad9f551ce1f7eaee016b2",
+      "scopeId": "r58.a02.registry-and-admission/v1"
+    }
+  ],
+  "items": [
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "assetCount": 1,
+          "quarantine": [
+            {
+              "reason": "no exact matching admission",
+              "selector": "all unregistered or mismatched asset/version/scope/purpose/split"
+            },
+            {
+              "reason": "not admitted",
+              "selector": "candidate-only Catalog and Gemini QA"
+            },
+            {
+              "reason": "custodian-only or metadata-only",
+              "selector": "independent references and restricted branches"
+            }
+          ],
+          "registryDigest": "83c9c0e05cd2d6aec89a67a8c3e71cb30a30ee6c6664d95defca920c1f60e9b2",
+          "source": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51"
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "c863f6c995180f4027fdf12972b7339d5246d2f2",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-frozen-manifest.json"
+        },
+        {
+          "blob": "1524d9dbb73ac98af0a883fff2867e5ed27cae56",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-registry.json"
+        },
+        {
+          "blob": "148b9d5980fd7f181e4a9fe394ed79b1b287f096",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-actual-verification-delta.json"
+        },
+        {
+          "blob": "b1780063242d4d4714f3fae9d272c80a745a6f9f",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-admission-control-delta.json"
+        },
+        {
+          "blob": "766f980df68007d412cf4ae653c8c12685655ee2",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-controller-integration-delta.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "c9cd4bc89a1baa2b31f534c20e1534f617d65c0c1d75984bf65566220dafd173",
+      "itemId": "registry",
+      "limitations": [
+        "Exact train-only reuse verification; no new fit, distribution, protected reference or production qualification.",
+        "P2: alternate JS result accepted, full per-predicate source equivalence not established."
+      ],
+      "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+      "receiptDigest": "529f619f1dfb3a0d2b343247b7a1bd1f254d8d455037c734c28d0deffca993e8",
+      "remainingObligations": [
+        "Exact train-only reuse verification; no new fit, distribution, protected reference or production qualification.",
+        "P2: alternate JS result accepted, full per-predicate source equivalence not established."
+      ],
+      "reviewReceipt": {
+        "comment": 7674879894,
+        "exactHead": "c5b526a9f2755fc41cacdce87a78e73316ef388c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent A02 item acceptance #1847/7674879894; real exact scoped decision under separately issued policy #1847/7674886811.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r58.a02.registry-and-admission/v1",
+      "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+      "supersedes": null,
+      "unitId": "A02"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "actualDecision": {
+            "actualCLI": true,
+            "config": "controller-owned ephemeral isolated directory mode 0700; policy mode 0600; trusted digest from independent issue comment; no durable server policy installed",
+            "decision": {
+              "allowed": true,
+              "assetKey": [
+                "r5.1.dm1.tabular-risk/train-export",
+                "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+                "r5.1.dm1.tabular-risk/v1",
+                "TRAIN_ONLY_REUSE_VERIFICATION",
+                "train"
+              ],
+              "authorityDigest": "c684dbd2a0fb96edbd16da828a9f2fc31f7d3b1038ca3f73fc68bb66104d45ca",
+              "dataRead": false,
+              "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+              "disposition": "ADMITTED_SCOPED",
+              "fitAuthorized": false,
+              "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+              "newFit": false,
+              "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+              "redistributionAuthorized": false,
+              "registryDigest": "83c9c0e05cd2d6aec89a67a8c3e71cb30a30ee6c6664d95defca920c1f60e9b2",
+              "reviewComment": 7674879894,
+              "split": "train"
+            },
+            "exit": 0,
+            "experience": {
+              "id": "R58-A02-AUTHORIZED-10",
+              "lesson": "Install exact independent policy in controller-owned configuration, execute real request through CLI, archive decision separately from immutable registry; admission is purpose-specific and does not authorize training."
+            },
+            "job": "job_01M9R00GVM003KAQWSJD7NR5QG",
+            "limitations": [
+              "Review-authorized verification only; no durable server policy installed; exact registry remains immutable; scoped decision not blanket training or redistribution admission.",
+              "Alternative JS actual verification accepted with P2: full executed source/per-predicate equivalence not recorded; no Python actual verification claim."
+            ],
+            "policy": {
+              "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+              "grants": [
+                {
+                  "disposition": "ADMITTED_SCOPED",
+                  "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+                  "request": {
+                    "assetId": "r5.1.dm1.tabular-risk/train-export",
+                    "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+                    "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+                    "scopeId": "r5.1.dm1.tabular-risk/v1",
+                    "sha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+                    "sourceCommitOrDriveId": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+                    "split": "train",
+                    "version": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51"
+                  },
+                  "verificationReceiptDigest": "1b8a625d5441be00dcd7e895130b94da9700f8f9b17c99f673895b35cd5e639f"
+                }
+              ],
+              "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+              "registryDigest": "83c9c0e05cd2d6aec89a67a8c3e71cb30a30ee6c6664d95defca920c1f60e9b2",
+              "review": {
+                "comment": 7674879894,
+                "exactHead": "c5b526a9f2755fc41cacdce87a78e73316ef388c",
+                "issue": 1847,
+                "pr": 1855,
+                "role": "INDEPENDENT_NON_IMPLEMENTER",
+                "verdict": "ACCEPT_SCOPED"
+              },
+              "schema": "dh-r58-reviewed-admission-policy/v1"
+            },
+            "policyComment": 7674886811,
+            "policyDigest": "c684dbd2a0fb96edbd16da828a9f2fc31f7d3b1038ca3f73fc68bb66104d45ca",
+            "rawAssetRead": false,
+            "request": {
+              "assetId": "r5.1.dm1.tabular-risk/train-export",
+              "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+              "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+              "scopeId": "r5.1.dm1.tabular-risk/v1",
+              "sha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+              "sourceCommitOrDriveId": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+              "split": "train",
+              "version": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51"
+            },
+            "reviewComment": 7674879894,
+            "schema": "dh-r58-a02-actual-admission-decision/v1",
+            "sourceHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c"
+          },
+          "checks": 35,
+          "controllerJob": "job_01M9QYEMCY00TE2ZCD69PTTFTA",
+          "gateJob": "job_01M9QX3MNQ00PSBHWVWY9AZMPA"
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "c863f6c995180f4027fdf12972b7339d5246d2f2",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-frozen-manifest.json"
+        },
+        {
+          "blob": "1524d9dbb73ac98af0a883fff2867e5ed27cae56",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-registry.json"
+        },
+        {
+          "blob": "148b9d5980fd7f181e4a9fe394ed79b1b287f096",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-actual-verification-delta.json"
+        },
+        {
+          "blob": "b1780063242d4d4714f3fae9d272c80a745a6f9f",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-admission-control-delta.json"
+        },
+        {
+          "blob": "766f980df68007d412cf4ae653c8c12685655ee2",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-controller-integration-delta.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "0c3e6871e85e015690be4d8cce82a84e2bc9acfa69dbfb2986acaba2457483a5",
+      "itemId": "admission-control",
+      "limitations": [
+        "Exact train-only reuse verification; no new fit, distribution, protected reference or production qualification.",
+        "P2: alternate JS result accepted, full per-predicate source equivalence not established."
+      ],
+      "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+      "receiptDigest": "e906e6a9f31c8c77e03213bcfda0e86df508e0e4249f0b5fe3049bedbb3d2b74",
+      "remainingObligations": [
+        "Exact train-only reuse verification; no new fit, distribution, protected reference or production qualification.",
+        "P2: alternate JS result accepted, full per-predicate source equivalence not established."
+      ],
+      "reviewReceipt": {
+        "comment": 7674879894,
+        "exactHead": "c5b526a9f2755fc41cacdce87a78e73316ef388c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent A02 item acceptance #1847/7674879894; real exact scoped decision under separately issued policy #1847/7674886811.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r58.a02.registry-and-admission/v1",
+      "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+      "supersedes": null,
+      "unitId": "A02"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "actualDecision": {
+            "allowed": true,
+            "assetKey": [
+              "r5.1.dm1.tabular-risk/train-export",
+              "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+              "r5.1.dm1.tabular-risk/v1",
+              "TRAIN_ONLY_REUSE_VERIFICATION",
+              "train"
+            ],
+            "authorityDigest": "c684dbd2a0fb96edbd16da828a9f2fc31f7d3b1038ca3f73fc68bb66104d45ca",
+            "dataRead": false,
+            "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+            "disposition": "ADMITTED_SCOPED",
+            "fitAuthorized": false,
+            "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+            "newFit": false,
+            "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+            "redistributionAuthorized": false,
+            "registryDigest": "83c9c0e05cd2d6aec89a67a8c3e71cb30a30ee6c6664d95defca920c1f60e9b2",
+            "reviewComment": 7674879894,
+            "split": "train"
+          },
+          "actualVerification": {
+            "admissionStatus": "VERIFIED_PENDING_AUTHENTICATED_ADMISSION_AND_REVIEW",
+            "byteLength": 189830,
+            "byteSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+            "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+            "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+            "experience": {
+              "id": "R58-A02-VERIFY-04",
+              "lesson": "Check transport size before dispatch; use actual exact released source for bounded verification without bulk transfer, preserve alternate implementation and nonadmission limits; independent acceptance required for alternate verification."
+            },
+            "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+            "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+            "registryCandidateDigest": "c9d3ec39b02b069545ea59c6eddd636a8e9990bf247efa5772711abeed28ce45",
+            "reviewComment": 7673765470,
+            "schema": "dh-r58-a02-actual-verification-delta/v1",
+            "scopeId": "r5.1.dm1.tabular-risk/v1",
+            "sourceBlob": "508656b7850c0bb8188bf1b235e67698a501e947",
+            "sourceCommitOrDriveId": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+            "sourceHead": "1c0066c18e1e6a0b5e94231d3adb311c133b7304",
+            "sourcePath": "examples/evolution/decision-model/r5_1-d1-05-independent/tabular-risk/train-export.json",
+            "split": "train",
+            "status": "ACTUAL_TRAIN_EXPORT_VERIFIED_ALTERNATE_IMPLEMENTATION_PENDING_REVIEW_NOT_ADMITTED",
+            "transportFailure": "Gateway execute_command stdin limit 65536 characters; 189830-byte source exceeds limit; request rejected before job created. Do not split payload or claim Python verifier execution.",
+            "verification": {
+              "consumptionDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+              "counts": {
+                "binaryOutcome": {
+                  "prefix": 112,
+                  "total": 224,
+                  "unique": 224
+                },
+                "costRegression": {
+                  "prefix": 324,
+                  "total": 648,
+                  "unique": 648
+                }
+              },
+              "crossSplitEvidence": "historical custodian attestation only",
+              "execution": "actual Code Mode JavaScript over exact released Git text, SHA256 known-vector tests and raw row canonical consumption digest",
+              "families": 48,
+              "githubBlobIdentity": "508656b7850c0bb8188bf1b235e67698a501e947",
+              "newFit": false,
+              "protectedSplitsRead": false,
+              "pythonPinnedVerifierExecuted": false
+            }
+          }
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "c863f6c995180f4027fdf12972b7339d5246d2f2",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-frozen-manifest.json"
+        },
+        {
+          "blob": "1524d9dbb73ac98af0a883fff2867e5ed27cae56",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-registry.json"
+        },
+        {
+          "blob": "148b9d5980fd7f181e4a9fe394ed79b1b287f096",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-actual-verification-delta.json"
+        },
+        {
+          "blob": "b1780063242d4d4714f3fae9d272c80a745a6f9f",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-admission-control-delta.json"
+        },
+        {
+          "blob": "766f980df68007d412cf4ae653c8c12685655ee2",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-controller-integration-delta.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "disposition": "DELIVERED_ACTUAL",
+      "evidenceClass": "ACTUAL",
+      "evidenceDigest": "e600d30588edffd20694c31864b185ddf419eeb32dadebdf85ca1a6ba2deb944",
+      "itemId": "existing-asset-reuse",
+      "limitations": [
+        "Exact train-only reuse verification; no new fit, distribution, protected reference or production qualification.",
+        "P2: alternate JS result accepted, full per-predicate source equivalence not established."
+      ],
+      "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+      "receiptDigest": "d2f794cedc2b433cf405f8a33457747119be3bf0c1055d504371c2807efe67c5",
+      "remainingObligations": [
+        "Exact train-only reuse verification; no new fit, distribution, protected reference or production qualification.",
+        "P2: alternate JS result accepted, full per-predicate source equivalence not established."
+      ],
+      "reviewReceipt": {
+        "comment": 7674879894,
+        "exactHead": "c5b526a9f2755fc41cacdce87a78e73316ef388c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent A02 item acceptance #1847/7674879894; real exact scoped decision under separately issued policy #1847/7674886811.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+      "supersedes": null,
+      "unitId": "A02"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "custody": {
+            "access": "released train-only; custodian retains independent reference",
+            "crossSplitEvidence": "historical custodian attestation; no separate-principal ACL proof",
+            "exposure": "previously consumed train; not blind reference",
+            "protectedSplitsRead": false
+          },
+          "limitations": [
+            "no read of custody archive or cal/dev/research/product-Q",
+            "historical cross-split disjointness attested by independent author, not independently recomputed by implementer",
+            "not admitted until reviewed exact manifest and actual verification",
+            "actual alternate verifier completed; independent acceptance and admission pending"
+          ],
+          "quarantine": [
+            {
+              "reason": "no exact matching admission",
+              "selector": "all unregistered or mismatched asset/version/scope/purpose/split"
+            },
+            {
+              "reason": "not admitted",
+              "selector": "candidate-only Catalog and Gemini QA"
+            },
+            {
+              "reason": "custodian-only or metadata-only",
+              "selector": "independent references and restricted branches"
+            }
+          ]
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "c863f6c995180f4027fdf12972b7339d5246d2f2",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-frozen-manifest.json"
+        },
+        {
+          "blob": "1524d9dbb73ac98af0a883fff2867e5ed27cae56",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-registry.json"
+        },
+        {
+          "blob": "148b9d5980fd7f181e4a9fe394ed79b1b287f096",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-actual-verification-delta.json"
+        },
+        {
+          "blob": "b1780063242d4d4714f3fae9d272c80a745a6f9f",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-admission-control-delta.json"
+        },
+        {
+          "blob": "766f980df68007d412cf4ae653c8c12685655ee2",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/a02-controller-integration-delta.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "0a5d43db548650aac6a23b777c4966826160a4ffe80216bb51f084f4cab5336f",
+      "itemId": "custody-and-gaps",
+      "limitations": [
+        "Exact train-only reuse verification; no new fit, distribution, protected reference or production qualification.",
+        "P2: alternate JS result accepted, full per-predicate source equivalence not established."
+      ],
+      "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+      "receiptDigest": "573416dec8f6bd20269a4043a313cb3bf46db81741aad9f551ce1f7eaee016b2",
+      "remainingObligations": [
+        "Exact train-only reuse verification; no new fit, distribution, protected reference or production qualification.",
+        "P2: alternate JS result accepted, full per-predicate source equivalence not established."
+      ],
+      "reviewReceipt": {
+        "comment": 7674879894,
+        "exactHead": "c5b526a9f2755fc41cacdce87a78e73316ef388c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent A02 item acceptance #1847/7674879894; real exact scoped decision under separately issued policy #1847/7674886811.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r58.a02.registry-and-admission/v1",
+      "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+      "supersedes": null,
+      "unitId": "A02"
+    }
+  ],
+  "schema": "dh-r58-item-receipts/v1",
+  "status": "COMPLETE_REVIEWED_COVERAGE",
+  "unitId": "A02"
+}

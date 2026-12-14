@@ -1,0 +1,42 @@
+{
+  "schema": "dh-r58-a02-controller-integration-delta/v1",
+  "sourceHead": "e4bbced71080c7f76c3ff10b74e294d23a3e7ea6",
+  "job": "job_01M9QYEMCY00TE2ZCD69PTTFTA",
+  "exit": 0,
+  "checks": [
+    "real registry default deny",
+    "request cannot supply policy",
+    "duplicate key rejected",
+    "oversized request rejected",
+    "nonfinite JSON rejected",
+    "registry mutation rejected",
+    "manifest mutation rejected",
+    "dependency mutation rejected",
+    "synthetic exact controller grant",
+    "real asset not authorized by fixture grant",
+    "wrong trusted pin denied",
+    "wrong policy dependency denied",
+    "wrong review context denied",
+    "new fit denied",
+    "caller path rejected",
+    "actual registry remains denied",
+    "actual CLI default deny",
+    "actual CLI argv denied"
+  ],
+  "realAdmission": false,
+  "actualAssetRead": false,
+  "registryDigest": "83c9c0e05cd2d6aec89a67a8c3e71cb30a30ee6c6664d95defca920c1f60e9b2",
+  "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+  "dependencyDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+  "trustBoundary": "Controller environment and deployment policy file must be controlled by operator independently of stdin. No authentic policy installed; does not assert separate-principal OS ACL or independently authenticate a reviewer identity itself.",
+  "testBoundary": "Synthetic fixture grant exercises positive route; actual CLI tested default-deny and argv-deny. No actual admission, fit, data read, or new reference access.",
+  "remaining": [
+    "independent focused A02 review and authentic exact scoped policy",
+    "install trusted policy pin and run real scoped controller decision",
+    "independent item/unit acceptance and ledger mutation"
+  ],
+  "experience": {
+    "id": "R58-A02-CONTROLLER-08",
+    "lesson": "Make the authorization boundary executable rather than a helper-only convention: pin registry, frozen manifest and predecessor receipt, isolate policy configuration from request stdin, reject duplicate keys, over-limit payloads and caller paths; test actual entrypoint without real authority and never count fixture success as an actual grant."
+  }
+}

@@ -1,0 +1,1 @@
+{"actualExtendedAssets":8,"historicalAssets":32,"negativeCases":["wrong_threshold","wrong_registration","wrong_reference_manifest","wrong_train_bytes","existing_output","tampered_model","wrong_consumption","heldout_access_receipt","unsafe_asset_path"],"negativeRejected":9,"newFitsInTest":0,"registeredBatches":5,"status":"PASS"}

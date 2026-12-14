@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {inspectCandidates,requireCandidatePurpose} from './candidate-admission.mjs';
+import {digest} from '../r52-dm2-compact/compact.mjs';
+const read=n=>JSON.parse(fs.readFileSync(new URL(n,import.meta.url)));
+const plan=read('family-plan.json'),base=read('semantic-adjudication-01.json'),audit=read('semantic-goal-audit-receipt.json');
+const inputs=['pilot-01-inputs.json','pilot-02-cal-inputs.json','pilot-02-dev-inputs.json'].flatMap(read);
+const original=inspectCandidates(plan,inputs,base);
+assert.equal(original.excludedIds.length,2);
+const flagged=audit.nonDevReviewCandidates;
+assert.equal(flagged.length,20);assert.equal(new Set(flagged).size,flagged.length);
+const byId=new Map(inputs.map(r=>[r.id,r]));
+const extra=flagged.map(f=>{
+ const rows=inputs.filter(r=>r.family===f);assert.equal(rows.length,2);assert(rows.every(r=>r.split==='train'||r.split==='cal'));
+ const groups=audit.goalRoleOutcomeCrossSplitGroups.filter(g=>g.families.includes(f)&&g.families.some(id=>id.includes('-dev-')));
+ assert(groups.length>0);
+ return {families:[f],disposition:'TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT',reason:'Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.',quarantined:rows.map(r=>r.id),relatedDevFamilies:[...new Set(groups.flatMap(g=>g.families.filter(id=>id.includes('-dev-'))))]};
+});
+const overlay={...base,parentHead:'abdcef27978fd0d8c3c7e333424a524a140e437d',claimComment:7525347939,status:'CONSERVATIVE_CANDIDATE_REVIEW_HOLD_NOT_SEALED',decisions:[...base.decisions,...extra],quarantineEnforcement:'Executable candidate-only hold; original data and original adjudication retained. No finding of leakage from topology alone.',remaining:'Individual disposition and richer native mechanisms required before seal; release requires exact adjudication, no automated threshold.',trainingAuthorized:false};
+const current=inspectCandidates(plan,inputs,overlay);assert.equal(current.excludedIds.length,42);assert.equal(current.candidateIds.length,112);assert.deepEqual(current.dev64,original.dev64);assert.equal(current.counts.dev,64);
+assert(current.excludedIds.every(id=>byId.get(id).split!=='dev'));
+for(const p of ['FIT','SEAL','SCORE','DISPATCH'])assert.throws(()=>requireCandidatePurpose(p));
+fs.writeFileSync(new URL('semantic-review-hold-02.json',import.meta.url),JSON.stringify(overlay,null,2)+'\n');
+console.log(JSON.stringify({schema:'dh-r55-catalog-review-hold-receipt/v1',status:'CANDIDATE_ONLY_REVIEW_HOLD_ENFORCED',sourceCases:inputs.length,confirmedQuarantine:2,additionalReviewHold:40,excludedCases:42,remainingCases:112,remainingBySplit:current.counts,dev64Digest:digest(current.dev64),dev64Unchanged:true,scoreAuthorized:false,fitAuthorized:false,dispatchAuthorized:false,heldout:'NOT_READ',candidateIds:current.candidateIds,excludedIds:current.excludedIds},null,2));

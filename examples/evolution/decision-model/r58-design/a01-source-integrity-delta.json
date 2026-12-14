@@ -1,0 +1,44 @@
+{
+  "schema": "dh-r58-a01-source-integrity-delta/v1",
+  "sourceHead": "4a2d392f16eecd479506f6b87855413058038ff0",
+  "sourceIndexBlob": "0ec4d3e165109dcbd0d155fc0bc196b5ef136abc",
+  "manifestDigest": "062ca0c161e0ba1f9cb0c6cff1ad549d228e1c0e562e195a4207e4dde3f9b741",
+  "status": "PREPARATION_VERIFIED_PENDING_MANIFEST_AND_UNIT_REVIEW",
+  "actualTreeReconstruction": {
+    "sourceTree": "ed25c948bed55089fd236baeea5a00e1b0125262",
+    "source": "GitHub recursive Git tree metadata at exact SHA",
+    "algorithm": "Git tree object SHA1 over canonical sorted mode+space+name+NUL+binary child object IDs, prefix tree+space+byte count+NUL; directory names sorted with trailing slash; SHA1 abc known-answer checked",
+    "rootAndSubtrees": 285,
+    "matched": 285,
+    "failed": 0,
+    "files": 3690,
+    "protectedPayloadsRead": 0,
+    "scope": "metadata authenticity against pinned tree; not file payload/semantic verification"
+  },
+  "gateway": [
+    {
+      "jobId": "job_01M9QPTYQ500FRX16CQWFAF1WV",
+      "status": "succeeded",
+      "exitCode": 0,
+      "stdout": "R58_V100_CONNECTED\n0, 0, 16384\n"
+    },
+    {
+      "jobId": "job_01M9QPW64200AANJ9CVHY8AT7Z",
+      "status": "succeeded",
+      "exitCode": 0,
+      "stdout": "{\n  \"status\": \"A01_PREPARED_ITEM_COVERAGE_CHECK_NOT_ACCEPTANCE\",\n  \"manifestDigest\": \"062ca0c161e0ba1f9cb0c6cff1ad549d228e1c0e562e195a4207e4dde3f9b741\",\n  \"treeIndexBlob\": \"0ec4d3e165109dcbd0d155fc0bc196b5ef136abc\",\n  \"groups\": 52,\n  \"files\": 3690,\n  \"dirs\": 284,\n  \"itemTemplates\": 3,\n  \"historicalLocalByteChecks\": 6,\n  \"credit\": 0,\n  \"reviewRequired\": true\n}\n"
+    }
+  ],
+  "priorTransportFailureResolved": true,
+  "reviewBoundary": "A01 exact manifest and unit acceptance not yet returned. Reuse existing preparation only under approved manifest and applicable review. No downstream unit credit or execution.",
+  "experience": {
+    "id": "R58-A01-PREP-03",
+    "lesson": "Reconstruct Git tree hashes from source metadata to detect omissions or changed identities, without reading payloads; retry transport failures only after fresh positive connectivity evidence, preserve failed receipts; source integrity is not data admission."
+  },
+  "counts": {
+    "researchDelivered": 0,
+    "legacyComplete": 47
+  },
+  "gpuAllocated": false,
+  "modelCalls": 0
+}

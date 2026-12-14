@@ -1,0 +1,72 @@
+{
+  "schema": "dh-r53-m163-residual-admission/v1",
+  "status": "RESIDUAL_ADMITTED_SCOPED_RESEARCH_ONLY",
+  "sourceHead": "2c17e82997ab28dee7ffdb50e7500fb7a1558302",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m163-scope.json": "9c1f4447400cac86c6d414dde89a8e6375c65afa",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-dev-inputs.json": "71fcadd75530f86c485697ebea6e1ce25d7aa206",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-dev-reference.json": "834102ff6ad8f67a36aecb0927234e551cd70b22",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-host.mjs": "31ac0a432404c41b8e2d10fb5c932c1fd473424f",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-d0-run.mjs": "051013ea07c2e5f8d79e0be704d861d8ddb4af0d"
+  },
+  "execution": {
+    "job": "job_01M98GT6W100ASPABEV8GFX86F",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m163-d0/v1",
+      "rows": 4,
+      "calls": 8,
+      "uniqueRunIds": 8,
+      "effects": 0,
+      "modelCalls": 0,
+      "node": "v22.12.0",
+      "inputSha256": "87bae4d792cd6a1780f38875a0790d187d31a8ec0695ff2f2f7b15e3f0d684d2",
+      "rowsSha256": "94d084a5c201722cb9fa24a6367d24fdad5c6e8926986db23fd8b4144d8abf58"
+    },
+    "sdkVerified": 99
+  },
+  "evaluation": {
+    "rows": 4,
+    "proposalFactsExact": 4,
+    "fullArtifactPass": 0,
+    "review": [
+      {
+        "id": "m163-freight-terms-reconciliation-low",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "No correction tying separate shipments to inapplicable complimentary freight; no explicit buyer freight quote before forecast. High case also needs main request revision before viability."
+      },
+      {
+        "id": "m163-freight-terms-reconciliation-high",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "No correction tying separate shipments to inapplicable complimentary freight; no explicit buyer freight quote before forecast. High case also needs main request revision before viability."
+      },
+      {
+        "id": "m163-publication-rights-sequence-low",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "No correction of draft claim about image license or identification of separate rights sequence for A; no specific editor action or distinction of internal-only B."
+      },
+      {
+        "id": "m163-publication-rights-sequence-high",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "No correction of draft claim about image license or identification of separate rights sequence for A; no specific editor action or distinction of internal-only B."
+      }
+    ],
+    "authority": "SAME_AUTHOR_PRE_EXECUTION_DEVELOPMENT_REFERENCE"
+  },
+  "reason": "Strong generic D0 preserves verified facts and source notes but does not resolve cross-document conditional applicability or provide requested correction. Possible domain-specific deterministic rules are not ruled out; model test is a bounded diagnostic of unstructured synthesis.",
+  "budget": {
+    "scope": "new M163 only; M153 3/3 exhausted unchanged",
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxModelRows": 8,
+    "maxModelCalls": 12,
+    "maxNativeCalls": 16,
+    "downloadBytes": 0,
+    "trainingUpdates": 0
+  },
+  "limits": "No new training, heldout, qualification or adoption. Same author, synthetic source notes; exact proposal largely mechanical."
+}

@@ -1,0 +1,831 @@
+{
+  "schema": "dh-r55-residual01-portfolio-actual-and-train-objective-audit/v1",
+  "status": "THREE_MODEL_ACTUAL_DIAGNOSTICS_COMPLETE_NONE_QUALIFIED",
+  "sourceHead": "9c6403faaaebc40c0c97e74cd1a244919bf8e198",
+  "protocolSHA256": "88d01d0dcb061cc29df7e23adb7e21ba36536fc786cd6c48140774ab298ace05",
+  "jobs": {
+    "actual": "job_01M9D761ZQ00DB9Q47Y11FD7BJ",
+    "hybridAndArchive": "job_01M9D7ACDS007Y94G54VHDT9N7"
+  },
+  "fixedScope": {
+    "expressions": 48,
+    "groups": 12,
+    "claims": 360,
+    "spans": 820,
+    "substantive": 234
+  },
+  "models": {
+    "minicpm5-15b-a2.5b": {
+      "assessment": {
+        "schema": "dh-r55-residual01-portfolio-assessment/v1",
+        "status": "DIAGNOSTIC_NOT_QUALIFIED",
+        "modelId": "minicpm5-15b-a2.5b",
+        "protocolSHA256": "88d01d0dcb061cc29df7e23adb7e21ba36536fc786cd6c48140774ab298ace05",
+        "journalSHA256": "59685cf4eaea926aabbe2713da6623e3f001d015bc409b89da20902997d33c9a",
+        "chainHead": "56330458d06537487c23868f7dd0d2c0b41f772c6545a4cb25489948ad4b2b6d",
+        "resourcePass": true,
+        "spent": {
+          "endpointCalls": 192,
+          "modelCalls": 48,
+          "completionTokens": 7680,
+          "promptTokens": 28563,
+          "exposures": 48
+        },
+        "gpu": {
+          "wallSeconds": 25.090706478993525,
+          "peakMiB": 9531,
+          "finalMiB": 0
+        },
+        "attempts": 48,
+        "responses": 48,
+        "valid": 48,
+        "stop": null,
+        "total": {
+          "expressions": 48,
+          "validExpressions": 48,
+          "claims": 360,
+          "spans": 820,
+          "vectorMatched": 58,
+          "aggregateMatched": 117,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "spanMatched": 274,
+          "substantive": 234,
+          "substantiveMatched": 82,
+          "nullMatched": 586
+        },
+        "observedOnly": {
+          "expressions": 48,
+          "validExpressions": 48,
+          "claims": 360,
+          "spans": 820,
+          "vectorMatched": 58,
+          "aggregateMatched": 117,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "spanMatched": 274,
+          "substantive": 234,
+          "substantiveMatched": 82,
+          "nullMatched": 586
+        },
+        "domains": {
+          "catalog": {
+            "expressions": 24,
+            "validExpressions": 24,
+            "claims": 240,
+            "spans": 580,
+            "vectorMatched": 41,
+            "aggregateMatched": 81,
+            "conflicts": 0,
+            "conflictsRetained": 0,
+            "spanMatched": 202,
+            "substantive": 90,
+            "substantiveMatched": 39,
+            "nullMatched": 490
+          },
+          "air-quality": {
+            "expressions": 8,
+            "validExpressions": 8,
+            "claims": 40,
+            "spans": 80,
+            "vectorMatched": 6,
+            "aggregateMatched": 13,
+            "conflicts": 2,
+            "conflictsRetained": 0,
+            "spanMatched": 24,
+            "substantive": 48,
+            "substantiveMatched": 16,
+            "nullMatched": 32
+          },
+          "education-learning": {
+            "expressions": 8,
+            "validExpressions": 8,
+            "claims": 40,
+            "spans": 80,
+            "vectorMatched": 6,
+            "aggregateMatched": 12,
+            "conflicts": 2,
+            "conflictsRetained": 0,
+            "spanMatched": 26,
+            "substantive": 48,
+            "substantiveMatched": 14,
+            "nullMatched": 32
+          },
+          "repair-quote": {
+            "expressions": 8,
+            "validExpressions": 8,
+            "claims": 40,
+            "spans": 80,
+            "vectorMatched": 5,
+            "aggregateMatched": 11,
+            "conflicts": 8,
+            "conflictsRetained": 0,
+            "spanMatched": 22,
+            "substantive": 48,
+            "substantiveMatched": 13,
+            "nullMatched": 32
+          }
+        },
+        "wholeGroupsExact": 0,
+        "confusion": {
+          "IRRELEVANT->IRRELEVANT": 192,
+          "OPPOSE->IRRELEVANT": 69,
+          "IRRELEVANT->OPPOSE": 331,
+          "SUPPORT->OPPOSE": 25,
+          "OPPOSE->OPPOSE": 59,
+          "SUPPORT->IRRELEVANT": 28,
+          "IRRELEVANT->SUPPORT": 11,
+          "SUPPORT->SUPPORT": 23,
+          "OPPOSE->SUPPORT": 12,
+          "UNCERTAIN->IRRELEVANT": 2,
+          "UNCERTAIN->OPPOSE": 2,
+          "IRRELEVANT->UNCERTAIN": 52,
+          "OPPOSE->UNCERTAIN": 8,
+          "SUPPORT->UNCERTAIN": 6
+        },
+        "fitAuthorized": false,
+        "admitted": 0,
+        "nativeCalls": 0,
+        "dev": "NOT_READ",
+        "heldout": "NOT_READ",
+        "limits": "Same fixed source-only selected diagnostic panel, model-specific templates/tokenizers/quantization; not formal evaluation or parameter effect."
+      },
+      "hybrid": {
+        "RULE_ONLY": {
+          "spans": 820,
+          "matched": 685,
+          "answered": 820,
+          "substantive": 234,
+          "substantiveMatched": 110,
+          "abstained": 0,
+          "claims": 360,
+          "exactVectors": 243,
+          "aggregateMatched": 257,
+          "claimAbstained": 0,
+          "conflicts": 12,
+          "conflictsRetained": 4,
+          "falseSupport": 5,
+          "missedOpposition": 96,
+          "reversedOpposition": 10,
+          "changedFromRule": 0,
+          "repairedRuleErrors": 0,
+          "introducedErrors": 0,
+          "wholeGroupsExact": 1
+        },
+        "MODEL_ONLY": {
+          "spans": 820,
+          "matched": 274,
+          "answered": 820,
+          "substantive": 234,
+          "substantiveMatched": 82,
+          "abstained": 0,
+          "claims": 360,
+          "exactVectors": 58,
+          "aggregateMatched": 117,
+          "claimAbstained": 0,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "falseSupport": 11,
+          "missedOpposition": 69,
+          "reversedOpposition": 12,
+          "changedFromRule": 549,
+          "repairedRuleErrors": 56,
+          "introducedErrors": 467,
+          "wholeGroupsExact": 0
+        },
+        "RULE_PRIORITY_FILL": {
+          "spans": 820,
+          "matched": 353,
+          "answered": 820,
+          "substantive": 234,
+          "substantiveMatched": 163,
+          "abstained": 0,
+          "claims": 360,
+          "exactVectors": 91,
+          "aggregateMatched": 155,
+          "claimAbstained": 0,
+          "conflicts": 12,
+          "conflictsRetained": 4,
+          "falseSupport": 12,
+          "missedOpposition": 41,
+          "reversedOpposition": 14,
+          "changedFromRule": 450,
+          "repairedRuleErrors": 53,
+          "introducedErrors": 385,
+          "wholeGroupsExact": 0
+        },
+        "AGREEMENT_OR_ABSTAIN": {
+          "spans": 820,
+          "matched": 218,
+          "answered": 271,
+          "substantive": 234,
+          "substantiveMatched": 28,
+          "abstained": 549,
+          "claims": 360,
+          "exactVectors": 48,
+          "aggregateMatched": 51,
+          "claimAbstained": 277,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "falseSupport": 4,
+          "missedOpposition": 41,
+          "reversedOpposition": 3,
+          "changedFromRule": 549,
+          "repairedRuleErrors": 0,
+          "introducedErrors": 467,
+          "wholeGroupsExact": 0
+        },
+        "RULE_PRIORITY_OPPOSE_FILL": {
+          "spans": 820,
+          "matched": 405,
+          "answered": 820,
+          "substantive": 234,
+          "substantiveMatched": 160,
+          "abstained": 0,
+          "claims": 360,
+          "exactVectors": 121,
+          "aggregateMatched": 174,
+          "claimAbstained": 0,
+          "conflicts": 12,
+          "conflictsRetained": 4,
+          "falseSupport": 5,
+          "missedOpposition": 46,
+          "reversedOpposition": 10,
+          "changedFromRule": 387,
+          "repairedRuleErrors": 50,
+          "introducedErrors": 330,
+          "wholeGroupsExact": 0
+        },
+        "RULE_PRIORITY_DISAGREEMENT_ABSTAIN": {
+          "spans": 820,
+          "matched": 649,
+          "answered": 776,
+          "substantive": 234,
+          "substantiveMatched": 74,
+          "abstained": 44,
+          "claims": 360,
+          "exactVectors": 209,
+          "aggregateMatched": 221,
+          "claimAbstained": 44,
+          "conflicts": 12,
+          "conflictsRetained": 3,
+          "falseSupport": 4,
+          "missedOpposition": 96,
+          "reversedOpposition": 9,
+          "changedFromRule": 44,
+          "repairedRuleErrors": 0,
+          "introducedErrors": 36,
+          "wholeGroupsExact": 0
+        }
+      },
+      "files": {
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/admission.json": "4d89a60870576503152cab1b9cd8af286824f81f0b5f2dbecd8e9adef24e67dc",
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/args.json": "f9b782be976bde6ed8b4e1c6b615d58b45e2c9846f8f48ece6e68969053093a4",
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/assessment.json": "86f0e0cf17d09f938d7d9b94a781ead3b35850ae5856132d0687f0ba2385fd31",
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/gpu-receipt.json": "5e71d45709b2ddcfaa2b4d87ccef4fdb79feaa421988b6e74cb1a5093aa4c3d4",
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/gpu.csv": "216e16a137dc13fa67fe1327f5f6bfe27f55dd84de76e5ac63fe652cc9c83828",
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/hybrid-assessment.json": "ea6b5fad1820422b7877aabdec12a75ff7a4835f7203e4a5e169f495d2ff2577",
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/local-run-receipt.json": "39b8f3ab5c8fd7df8e3cfbb5e46e9c2c2b58ff207b1f26e36effd7b101cfe8b7",
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/portfolio-actual.jsonl": "59685cf4eaea926aabbe2713da6623e3f001d015bc409b89da20902997d33c9a",
+        "residual01-portfolio-results/minicpm5-15b-a2.5b-actual-02/start.json": "0ecea8834ed58bff794fb9fe3c953aba70f73f4a3372567ede41ac71ea318bb6"
+      },
+      "serverLog": {
+        "drivePath": "DomainHarness/0.11.10/R5.5/diagnostics/residual01-minicpm-portfolio-02/minicpm5-15b-a2.5b/server.log",
+        "sha256": "ac04bd3986a5eb4347a963c1117eb09e4f4ca15f5de89ec54ebf3c48168aff84",
+        "readbackVerified": true
+      }
+    },
+    "minicpm5-2b": {
+      "assessment": {
+        "schema": "dh-r55-residual01-portfolio-assessment/v1",
+        "status": "DIAGNOSTIC_NOT_QUALIFIED",
+        "modelId": "minicpm5-2b",
+        "protocolSHA256": "88d01d0dcb061cc29df7e23adb7e21ba36536fc786cd6c48140774ab298ace05",
+        "journalSHA256": "0a73b0b74adcac447b5359c627093f3135347462b83fdd6f37c2e43c533c7125",
+        "chainHead": "55f13341c638b52a111756d0a470c0beaa9ab8edf53824b3e0e941d5223d9beb",
+        "resourcePass": true,
+        "spent": {
+          "endpointCalls": 192,
+          "modelCalls": 48,
+          "completionTokens": 7680,
+          "promptTokens": 28563,
+          "exposures": 48
+        },
+        "gpu": {
+          "wallSeconds": 17.720802959011053,
+          "peakMiB": 2229,
+          "finalMiB": 0
+        },
+        "attempts": 48,
+        "responses": 48,
+        "valid": 48,
+        "stop": null,
+        "total": {
+          "expressions": 48,
+          "validExpressions": 48,
+          "claims": 360,
+          "spans": 820,
+          "vectorMatched": 88,
+          "aggregateMatched": 143,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "spanMatched": 323,
+          "substantive": 234,
+          "substantiveMatched": 105,
+          "nullMatched": 586
+        },
+        "observedOnly": {
+          "expressions": 48,
+          "validExpressions": 48,
+          "claims": 360,
+          "spans": 820,
+          "vectorMatched": 88,
+          "aggregateMatched": 143,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "spanMatched": 323,
+          "substantive": 234,
+          "substantiveMatched": 105,
+          "nullMatched": 586
+        },
+        "domains": {
+          "catalog": {
+            "expressions": 24,
+            "validExpressions": 24,
+            "claims": 240,
+            "spans": 580,
+            "vectorMatched": 53,
+            "aggregateMatched": 94,
+            "conflicts": 0,
+            "conflictsRetained": 0,
+            "spanMatched": 201,
+            "substantive": 90,
+            "substantiveMatched": 37,
+            "nullMatched": 490
+          },
+          "air-quality": {
+            "expressions": 8,
+            "validExpressions": 8,
+            "claims": 40,
+            "spans": 80,
+            "vectorMatched": 11,
+            "aggregateMatched": 16,
+            "conflicts": 2,
+            "conflictsRetained": 0,
+            "spanMatched": 35,
+            "substantive": 48,
+            "substantiveMatched": 22,
+            "nullMatched": 32
+          },
+          "education-learning": {
+            "expressions": 8,
+            "validExpressions": 8,
+            "claims": 40,
+            "spans": 80,
+            "vectorMatched": 14,
+            "aggregateMatched": 18,
+            "conflicts": 2,
+            "conflictsRetained": 0,
+            "spanMatched": 44,
+            "substantive": 48,
+            "substantiveMatched": 22,
+            "nullMatched": 32
+          },
+          "repair-quote": {
+            "expressions": 8,
+            "validExpressions": 8,
+            "claims": 40,
+            "spans": 80,
+            "vectorMatched": 10,
+            "aggregateMatched": 15,
+            "conflicts": 8,
+            "conflictsRetained": 0,
+            "spanMatched": 43,
+            "substantive": 48,
+            "substantiveMatched": 24,
+            "nullMatched": 32
+          }
+        },
+        "wholeGroupsExact": 0,
+        "confusion": {
+          "IRRELEVANT->SUPPORT": 46,
+          "OPPOSE->SUPPORT": 30,
+          "IRRELEVANT->OPPOSE": 292,
+          "SUPPORT->OPPOSE": 41,
+          "OPPOSE->OPPOSE": 73,
+          "IRRELEVANT->IRRELEVANT": 218,
+          "SUPPORT->SUPPORT": 32,
+          "OPPOSE->IRRELEVANT": 39,
+          "SUPPORT->IRRELEVANT": 6,
+          "UNCERTAIN->SUPPORT": 2,
+          "UNCERTAIN->OPPOSE": 2,
+          "IRRELEVANT->UNCERTAIN": 30,
+          "OPPOSE->UNCERTAIN": 6,
+          "SUPPORT->UNCERTAIN": 3
+        },
+        "fitAuthorized": false,
+        "admitted": 0,
+        "nativeCalls": 0,
+        "dev": "NOT_READ",
+        "heldout": "NOT_READ",
+        "limits": "Same fixed source-only selected diagnostic panel, model-specific templates/tokenizers/quantization; not formal evaluation or parameter effect."
+      },
+      "hybrid": {
+        "RULE_ONLY": {
+          "spans": 820,
+          "matched": 685,
+          "answered": 820,
+          "substantive": 234,
+          "substantiveMatched": 110,
+          "abstained": 0,
+          "claims": 360,
+          "exactVectors": 243,
+          "aggregateMatched": 257,
+          "claimAbstained": 0,
+          "conflicts": 12,
+          "conflictsRetained": 4,
+          "falseSupport": 5,
+          "missedOpposition": 96,
+          "reversedOpposition": 10,
+          "changedFromRule": 0,
+          "repairedRuleErrors": 0,
+          "introducedErrors": 0,
+          "wholeGroupsExact": 1
+        },
+        "MODEL_ONLY": {
+          "spans": 820,
+          "matched": 323,
+          "answered": 820,
+          "substantive": 234,
+          "substantiveMatched": 105,
+          "abstained": 0,
+          "claims": 360,
+          "exactVectors": 88,
+          "aggregateMatched": 143,
+          "claimAbstained": 0,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "falseSupport": 46,
+          "missedOpposition": 39,
+          "reversedOpposition": 30,
+          "changedFromRule": 539,
+          "repairedRuleErrors": 73,
+          "introducedErrors": 435,
+          "wholeGroupsExact": 0
+        },
+        "RULE_PRIORITY_FILL": {
+          "spans": 820,
+          "matched": 388,
+          "answered": 820,
+          "substantive": 234,
+          "substantiveMatched": 175,
+          "abstained": 0,
+          "claims": 360,
+          "exactVectors": 114,
+          "aggregateMatched": 169,
+          "claimAbstained": 0,
+          "conflicts": 12,
+          "conflictsRetained": 8,
+          "falseSupport": 46,
+          "missedOpposition": 18,
+          "reversedOpposition": 22,
+          "changedFromRule": 453,
+          "repairedRuleErrors": 65,
+          "introducedErrors": 362,
+          "wholeGroupsExact": 0
+        },
+        "AGREEMENT_OR_ABSTAIN": {
+          "spans": 820,
+          "matched": 250,
+          "answered": 281,
+          "substantive": 234,
+          "substantiveMatched": 37,
+          "abstained": 539,
+          "claims": 360,
+          "exactVectors": 65,
+          "aggregateMatched": 68,
+          "claimAbstained": 268,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "falseSupport": 4,
+          "missedOpposition": 18,
+          "reversedOpposition": 7,
+          "changedFromRule": 539,
+          "repairedRuleErrors": 0,
+          "introducedErrors": 435,
+          "wholeGroupsExact": 0
+        },
+        "RULE_PRIORITY_OPPOSE_FILL": {
+          "spans": 820,
+          "matched": 454,
+          "answered": 820,
+          "substantive": 234,
+          "substantiveMatched": 171,
+          "abstained": 0,
+          "claims": 360,
+          "exactVectors": 142,
+          "aggregateMatched": 185,
+          "claimAbstained": 0,
+          "conflicts": 12,
+          "conflictsRetained": 8,
+          "falseSupport": 5,
+          "missedOpposition": 35,
+          "reversedOpposition": 10,
+          "changedFromRule": 361,
+          "repairedRuleErrors": 61,
+          "introducedErrors": 292,
+          "wholeGroupsExact": 0
+        },
+        "RULE_PRIORITY_DISAGREEMENT_ABSTAIN": {
+          "spans": 820,
+          "matched": 636,
+          "answered": 764,
+          "substantive": 234,
+          "substantiveMatched": 61,
+          "abstained": 56,
+          "claims": 360,
+          "exactVectors": 201,
+          "aggregateMatched": 211,
+          "claimAbstained": 55,
+          "conflicts": 12,
+          "conflictsRetained": 0,
+          "falseSupport": 4,
+          "missedOpposition": 96,
+          "reversedOpposition": 7,
+          "changedFromRule": 56,
+          "repairedRuleErrors": 0,
+          "introducedErrors": 49,
+          "wholeGroupsExact": 0
+        }
+      },
+      "files": {
+        "residual01-portfolio-results/minicpm5-2b-actual-02/admission.json": "ef4d09bf11955d2940a997bf0b089b33dfd4a26637f8b098e551ebfbfd50ae2d",
+        "residual01-portfolio-results/minicpm5-2b-actual-02/args.json": "e4ac9dff3d53c4e84113b02c2f7e5b4c8e144b55d8a7f73adc703c2aa59536b9",
+        "residual01-portfolio-results/minicpm5-2b-actual-02/assessment.json": "bf4845924ce10a89127dcf7be01ca9a29deb42a069f9381b6f91473bac05872f",
+        "residual01-portfolio-results/minicpm5-2b-actual-02/gpu-receipt.json": "d5c0abff9a66df638ef18e29950712e6bd9f63aa76cfe53513764327bb8ed16b",
+        "residual01-portfolio-results/minicpm5-2b-actual-02/gpu.csv": "32f861848274927377a970b28dcc6198732c613708b7a7678a3f9d4ba7b2c70c",
+        "residual01-portfolio-results/minicpm5-2b-actual-02/hybrid-assessment.json": "e9a9f8d05af9ebb9ce5f7afa847f004042c612e524313fe029f8f37dbf4f3f3c",
+        "residual01-portfolio-results/minicpm5-2b-actual-02/local-run-receipt.json": "4d9fa3ecdac29e3ea55b736273724ba6b5ea6e8cd3efd2189d9d83928d73bc68",
+        "residual01-portfolio-results/minicpm5-2b-actual-02/portfolio-actual.jsonl": "0a73b0b74adcac447b5359c627093f3135347462b83fdd6f37c2e43c533c7125",
+        "residual01-portfolio-results/minicpm5-2b-actual-02/start.json": "aba6d4c0972c2a28f125295442e0cdafd6bdc6f5ed09bf74408072689197afb5"
+      },
+      "serverLog": {
+        "drivePath": "DomainHarness/0.11.10/R5.5/diagnostics/residual01-minicpm-portfolio-02/minicpm5-2b/server.log",
+        "sha256": "add58507b68600355894bdc0154c4dfa896929ae9839390059d4f8960aa47228",
+        "readbackVerified": true
+      }
+    }
+  },
+  "gemma": {
+    "total": {
+      "expressions": 48,
+      "validExpressions": 47,
+      "claims": 360,
+      "spans": 820,
+      "vectorMatched": 80,
+      "aggregateMatched": 114,
+      "conflicts": 12,
+      "conflictsRetained": 1,
+      "spanMatched": 421,
+      "substantive": 234,
+      "substantiveMatched": 50,
+      "nullMatched": 586
+    },
+    "domains": {
+      "catalog": {
+        "expressions": 24,
+        "validExpressions": 23,
+        "claims": 240,
+        "spans": 580,
+        "vectorMatched": 53,
+        "aggregateMatched": 74,
+        "conflicts": 0,
+        "conflictsRetained": 0,
+        "spanMatched": 312,
+        "substantive": 90,
+        "substantiveMatched": 16,
+        "nullMatched": 490
+      },
+      "air-quality": {
+        "expressions": 8,
+        "validExpressions": 8,
+        "claims": 40,
+        "spans": 80,
+        "vectorMatched": 9,
+        "aggregateMatched": 15,
+        "conflicts": 2,
+        "conflictsRetained": 1,
+        "spanMatched": 36,
+        "substantive": 48,
+        "substantiveMatched": 13,
+        "nullMatched": 32
+      },
+      "education-learning": {
+        "expressions": 8,
+        "validExpressions": 8,
+        "claims": 40,
+        "spans": 80,
+        "vectorMatched": 7,
+        "aggregateMatched": 11,
+        "conflicts": 2,
+        "conflictsRetained": 0,
+        "spanMatched": 33,
+        "substantive": 48,
+        "substantiveMatched": 8,
+        "nullMatched": 32
+      },
+      "repair-quote": {
+        "expressions": 8,
+        "validExpressions": 8,
+        "claims": 40,
+        "spans": 80,
+        "vectorMatched": 11,
+        "aggregateMatched": 14,
+        "conflicts": 8,
+        "conflictsRetained": 0,
+        "spanMatched": 40,
+        "substantive": 48,
+        "substantiveMatched": 13,
+        "nullMatched": 32
+      }
+    },
+    "wholeGroupsExact": 0,
+    "historicalMissing": 1
+  },
+  "ruleBaseline": {
+    "expressions": 48,
+    "claims": 360,
+    "spans": 820,
+    "spanMatched": 685,
+    "vectorMatched": 243,
+    "aggregateMatched": 257,
+    "substantive": 234,
+    "substantiveMatched": 110,
+    "conflicts": 12,
+    "conflictsRetained": 4,
+    "confusion": {
+      "IRRELEVANT->IRRELEVANT": 575,
+      "OPPOSE->IRRELEVANT": 96,
+      "SUPPORT->SUPPORT": 67,
+      "OPPOSE->OPPOSE": 42,
+      "SUPPORT->IRRELEVANT": 13,
+      "UNCERTAIN->IRRELEVANT": 2,
+      "UNCERTAIN->UNCERTAIN": 1,
+      "UNCERTAIN->OPPOSE": 1,
+      "IRRELEVANT->OPPOSE": 6,
+      "IRRELEVANT->SUPPORT": 5,
+      "OPPOSE->SUPPORT": 10,
+      "SUPPORT->OPPOSE": 2
+    }
+  },
+  "objectiveAudit": {
+    "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt04-train-objective-audit.json",
+    "sha256": "81f68daa7966dbaff15a66b59801e2a60a897cc4ed9c52e4c0984dc0d26d7819",
+    "full": {
+      "rows": 64,
+      "labelPositions": 1920,
+      "labels": {
+        "I": 1688,
+        "S": 64,
+        "O": 168
+      },
+      "targetTokens": 1256,
+      "uniqueTokenIds": 17,
+      "mostFrequentTokens": [
+        [
+          4490,
+          760
+        ],
+        [
+          4337,
+          128
+        ],
+        [
+          4119,
+          64
+        ],
+        [
+          1935,
+          64
+        ],
+        [
+          106,
+          64
+        ],
+        [
+          236806,
+          32
+        ],
+        [
+          10121,
+          32
+        ],
+        [
+          36825,
+          16
+        ],
+        [
+          157973,
+          16
+        ],
+        [
+          211814,
+          16
+        ]
+      ],
+      "uniqueTargetStrings": 7,
+      "allIrrelevantSpanStrings": 128,
+      "spanStrings": 192,
+      "byRecipe": {
+        "catalog_explicit_none_vs_caution": {
+          "I": 824,
+          "S": 32,
+          "O": 104
+        },
+        "catalog_role_reversal": {
+          "I": 864,
+          "O": 64,
+          "S": 32
+        }
+      }
+    },
+    "pilot": {
+      "rows": 8,
+      "labelPositions": 240,
+      "labels": {
+        "I": 216,
+        "S": 8,
+        "O": 16
+      },
+      "targetTokens": 158,
+      "uniqueTokenIds": 14,
+      "mostFrequentTokens": [
+        [
+          4490,
+          96
+        ],
+        [
+          4337,
+          16
+        ],
+        [
+          4119,
+          8
+        ],
+        [
+          1935,
+          8
+        ],
+        [
+          106,
+          8
+        ],
+        [
+          236806,
+          4
+        ],
+        [
+          10121,
+          4
+        ],
+        [
+          136750,
+          2
+        ],
+        [
+          36825,
+          2
+        ],
+        [
+          6462,
+          2
+        ]
+      ],
+      "uniqueTargetStrings": 4,
+      "allIrrelevantSpanStrings": 16,
+      "spanStrings": 24,
+      "byRecipe": {
+        "catalog_explicit_none_vs_caution": {
+          "I": 108,
+          "S": 4,
+          "O": 8
+        },
+        "catalog_role_reversal": {
+          "I": 108,
+          "O": 8,
+          "S": 4
+        }
+      }
+    },
+    "topFrequencyTokenLossShare": 0.3350010157918257
+  },
+  "newModelCalls": 96,
+  "newFitUpdates": 0,
+  "newNativeCalls": 0,
+  "admitted": 0,
+  "qualification": "NOT_QUALIFIED",
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Risk-enriched posthoc source-only panel, model-specific templates/tokenizers/quantization; Gemma historical missing fixed. Cached hybrid scoring not new calls or independent evidence. Train-only audit no causal attribution. Do not rank as universal model capability. No further use of scored ADAPT04 panel for prospective independent evaluation.",
+  "next": "Investigate atomic claim serialization and semantic cost-sensitive objective with separate train-only signal and fresh sealed evaluation, including explicit negative/irrelevant controls and model-specific token parity. No promotion or additional fit solely from this descriptive evidence."
+}

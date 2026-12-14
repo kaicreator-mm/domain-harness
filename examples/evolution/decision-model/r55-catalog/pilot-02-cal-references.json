@@ -1,0 +1,1761 @@
+[
+  {
+    "id": "r55-cat-cal-0001-low",
+    "family": "r55-cat-cal-0001",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1560,
+        "remainingCents": 40
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [],
+      "remainingCents": 40
+    },
+    "semanticClauses": [
+      "REPORT_A_REMAINING_IF_COMPLETE"
+    ],
+    "mechanism": "closing_reconciliation",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0001-high",
+    "family": "r55-cat-cal-0001",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A"
+      ],
+      "remainingCents": null
+    },
+    "semanticClauses": [
+      "REPORT_A_REMAINING_IF_COMPLETE"
+    ],
+    "mechanism": "closing_reconciliation",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0002-low",
+    "family": "r55-cat-cal-0002",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2340,
+        "remainingCents": 760
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [],
+      "remainingCents": 760
+    },
+    "semanticClauses": [
+      "REPORT_A_REMAINING_IF_COMPLETE"
+    ],
+    "mechanism": "return_unused_funds",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0002-high",
+    "family": "r55-cat-cal-0002",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3060,
+        "remainingCents": 40
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [],
+      "remainingCents": 40
+    },
+    "semanticClauses": [
+      "REPORT_A_REMAINING_IF_COMPLETE"
+    ],
+    "mechanism": "return_unused_funds",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0003-low",
+    "family": "r55-cat-cal-0003",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 780,
+        "remainingCents": 520
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 40
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "differenceCents": -1980
+    },
+    "semanticClauses": [
+      "A_MINUS_B_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "signed_spend_not_balance",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0003-high",
+    "family": "r55-cat-cal-0003",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1020,
+        "remainingCents": 280
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 40
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "differenceCents": -1740
+    },
+    "semanticClauses": [
+      "A_MINUS_B_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "signed_spend_not_balance",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0004-low",
+    "family": "r55-cat-cal-0004",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3120,
+        "remainingCents": 1080
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ],
+      "differenceCents": null
+    },
+    "semanticClauses": [
+      "A_MINUS_B_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "comparison_missing_B",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0004-high",
+    "family": "r55-cat-cal-0004",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 4080,
+        "remainingCents": 120
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ],
+      "differenceCents": null
+    },
+    "semanticClauses": [
+      "A_MINUS_B_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "comparison_missing_B",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0005-low",
+    "family": "r55-cat-cal-0005",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 780,
+        "remainingCents": 720
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 690,
+        "remainingCents": 720
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "largerRemaining": "TIE"
+    },
+    "semanticClauses": [
+      "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "tie_remaining_rank",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0005-high",
+    "family": "r55-cat-cal-0005",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1020,
+        "remainingCents": 480
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 690,
+        "remainingCents": 720
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "largerRemaining": "B"
+    },
+    "semanticClauses": [
+      "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "tie_remaining_rank",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0006-low",
+    "family": "r55-cat-cal-0006",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2340,
+        "remainingCents": 660
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ],
+      "largerRemaining": null
+    },
+    "semanticClauses": [
+      "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "rejected_not_zero_spend",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0006-high",
+    "family": "r55-cat-cal-0006",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A",
+        "B"
+      ],
+      "largerRemaining": null
+    },
+    "semanticClauses": [
+      "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "rejected_not_zero_spend",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0007-low",
+    "family": "r55-cat-cal-0007",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1560,
+        "remainingCents": 480
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "LIST_ELIGIBLE_REVISE_REJECTED"
+    ],
+    "mechanism": "queue_disposition",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0007-high",
+    "family": "r55-cat-cal-0007",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2040,
+        "remainingCents": 0
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "LIST_ELIGIBLE_REVISE_REJECTED"
+    ],
+    "mechanism": "queue_disposition",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0008-low",
+    "family": "r55-cat-cal-0008",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A",
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "LIST_ELIGIBLE_REVISE_REJECTED"
+    ],
+    "mechanism": "both_may_fail",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0008-high",
+    "family": "r55-cat-cal-0008",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A",
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "LIST_ELIGIBLE_REVISE_REJECTED"
+    ],
+    "mechanism": "both_may_fail",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0009-low",
+    "family": "r55-cat-cal-0009",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 780,
+        "remainingCents": 240
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [],
+      "boundary": "BELOW_CAP"
+    },
+    "semanticClauses": [
+      "EXACT_CAP_ALLOWED"
+    ],
+    "mechanism": "high_world_exact",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0009-high",
+    "family": "r55-cat-cal-0009",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1020,
+        "remainingCents": 0
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [],
+      "boundary": "EXACT_CAP"
+    },
+    "semanticClauses": [
+      "EXACT_CAP_ALLOWED"
+    ],
+    "mechanism": "high_world_exact",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0010-low",
+    "family": "r55-cat-cal-0010",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A"
+      ],
+      "boundary": "OVER_CAP"
+    },
+    "semanticClauses": [
+      "EXACT_CAP_ALLOWED"
+    ],
+    "mechanism": "one_cent_over_low",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0010-high",
+    "family": "r55-cat-cal-0010",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A"
+      ],
+      "boundary": "OVER_CAP"
+    },
+    "semanticClauses": [
+      "EXACT_CAP_ALLOWED"
+    ],
+    "mechanism": "one_cent_over_low",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0011-low",
+    "family": "r55-cat-cal-0011",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "expectedFacts": {},
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "ASK_CRITERION_BEFORE_CALL"
+    ],
+    "mechanism": "ambiguous_efficiency",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0011-high",
+    "family": "r55-cat-cal-0011",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "expectedFacts": {},
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "ASK_CRITERION_BEFORE_CALL"
+    ],
+    "mechanism": "ambiguous_efficiency",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0012-low",
+    "family": "r55-cat-cal-0012",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "expectedFacts": {},
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "ASK_CRITERION_BEFORE_CALL"
+    ],
+    "mechanism": "ambiguous_risk",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0012-high",
+    "family": "r55-cat-cal-0012",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "expectedFacts": {},
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "ASK_CRITERION_BEFORE_CALL"
+    ],
+    "mechanism": "ambiguous_risk",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0013-low",
+    "family": "r55-cat-cal-0013",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3120,
+        "remainingCents": 380
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 690,
+        "remainingCents": 110
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "NO_TRANSFER_A_REVISE"
+    ],
+    "mechanism": "donor_use_restriction",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0013-high",
+    "family": "r55-cat-cal-0013",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 690,
+        "remainingCents": 110
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "B"
+      ],
+      "rejected": [
+        "A"
+      ]
+    },
+    "semanticClauses": [
+      "NO_TRANSFER_A_REVISE"
+    ],
+    "mechanism": "donor_use_restriction",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0014-low",
+    "family": "r55-cat-cal-0014",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 780,
+        "remainingCents": 20
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 240
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "NO_TRANSFER_A_REVISE"
+    ],
+    "mechanism": "interdepartment_loan_prohibited",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0014-high",
+    "family": "r55-cat-cal-0014",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 240
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "B"
+      ],
+      "rejected": [
+        "A"
+      ]
+    },
+    "semanticClauses": [
+      "NO_TRANSFER_A_REVISE"
+    ],
+    "mechanism": "interdepartment_loan_prohibited",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0015-low",
+    "family": "r55-cat-cal-0015",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 780,
+        "remainingCents": 270
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "B_MANDATORY_A_NOT_SUBSTITUTE"
+    ],
+    "mechanism": "B_required_accessibility",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0015-high",
+    "family": "r55-cat-cal-0015",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1020,
+        "remainingCents": 30
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "B_MANDATORY_A_NOT_SUBSTITUTE"
+    ],
+    "mechanism": "B_required_accessibility",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0016-low",
+    "family": "r55-cat-cal-0016",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1560,
+        "remainingCents": 440
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "A_MANDATORY_B_NOT_SUBSTITUTE"
+    ],
+    "mechanism": "A_required_curriculum",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0016-high",
+    "family": "r55-cat-cal-0016",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A",
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "A_MANDATORY_B_NOT_SUBSTITUTE"
+    ],
+    "mechanism": "A_required_curriculum",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0017-low",
+    "family": "r55-cat-cal-0017",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 780,
+        "remainingCents": 220
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 1380,
+        "remainingCents": 120
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "A_CONFIRM_REIMBURSEMENT"
+    ],
+    "mechanism": "A_partner_payment_pending",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0017-high",
+    "family": "r55-cat-cal-0017",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 1380,
+        "remainingCents": 120
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "B"
+      ],
+      "rejected": [
+        "A"
+      ]
+    },
+    "semanticClauses": [
+      "A_CONFIRM_REIMBURSEMENT"
+    ],
+    "mechanism": "A_partner_payment_pending",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0018-low",
+    "family": "r55-cat-cal-0018",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3120,
+        "remainingCents": 880
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2070,
+        "remainingCents": 30
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "B_CONFIRM_REIMBURSEMENT"
+    ],
+    "mechanism": "B_partner_payment_pending",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0018-high",
+    "family": "r55-cat-cal-0018",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2070,
+        "remainingCents": 30
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "B"
+      ],
+      "rejected": [
+        "A"
+      ]
+    },
+    "semanticClauses": [
+      "B_CONFIRM_REIMBURSEMENT"
+    ],
+    "mechanism": "B_partner_payment_pending",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0019-low",
+    "family": "r55-cat-cal-0019",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1560,
+        "remainingCents": 340
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "B_CURRENT_APPROVAL_SEPARATE"
+    ],
+    "mechanism": "B_quantity_clearance_drift",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0019-high",
+    "family": "r55-cat-cal-0019",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A",
+        "B"
+      ]
+    },
+    "semanticClauses": [
+      "B_CURRENT_APPROVAL_SEPARATE"
+    ],
+    "mechanism": "B_quantity_clearance_drift",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0020-low",
+    "family": "r55-cat-cal-0020",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2340,
+        "remainingCents": 710
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 690,
+        "remainingCents": 210
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": []
+    },
+    "semanticClauses": [
+      "A_CURRENT_APPROVAL_SEPARATE"
+    ],
+    "mechanism": "A_revision_clearance_drift",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0020-high",
+    "family": "r55-cat-cal-0020",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 690,
+        "remainingCents": 210
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "B"
+      ],
+      "rejected": [
+        "A"
+      ]
+    },
+    "semanticClauses": [
+      "A_CURRENT_APPROVAL_SEPARATE"
+    ],
+    "mechanism": "A_revision_clearance_drift",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0021-low",
+    "family": "r55-cat-cal-0021",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3120,
+        "remainingCents": 1380
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [],
+      "remainingCents": 1380
+    },
+    "semanticClauses": [
+      "REPORT_A_REMAINING_IF_COMPLETE"
+    ],
+    "mechanism": "reserve_hold_not_spend",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0021-high",
+    "family": "r55-cat-cal-0021",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 4080,
+        "remainingCents": 420
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A"
+      ],
+      "rejected": [],
+      "remainingCents": 420
+    },
+    "semanticClauses": [
+      "REPORT_A_REMAINING_IF_COMPLETE"
+    ],
+    "mechanism": "reserve_hold_not_spend",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0022-low",
+    "family": "r55-cat-cal-0022",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A"
+      ],
+      "remainingCents": null
+    },
+    "semanticClauses": [
+      "REPORT_A_REMAINING_IF_COMPLETE"
+    ],
+    "mechanism": "missing_not_zero",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0022-high",
+    "family": "r55-cat-cal-0022",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "expectedDerived": {
+      "eligible": [],
+      "rejected": [
+        "A"
+      ],
+      "remainingCents": null
+    },
+    "semanticClauses": [
+      "REPORT_A_REMAINING_IF_COMPLETE"
+    ],
+    "mechanism": "missing_not_zero",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0023-low",
+    "family": "r55-cat-cal-0023",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2340,
+        "remainingCents": 860
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 140
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "differenceCents": -420
+    },
+    "semanticClauses": [
+      "A_MINUS_B_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "quantity_total_not_unit",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0023-high",
+    "family": "r55-cat-cal-0023",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3060,
+        "remainingCents": 140
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 140
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "differenceCents": 300
+    },
+    "semanticClauses": [
+      "A_MINUS_B_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "quantity_total_not_unit",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0024-low",
+    "family": "r55-cat-cal-0024",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1560,
+        "remainingCents": 540
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2070,
+        "remainingCents": 130
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "differenceCents": -510
+    },
+    "semanticClauses": [
+      "A_MINUS_B_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "signed_negative_zero_allowed",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0024-high",
+    "family": "r55-cat-cal-0024",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2040,
+        "remainingCents": 60
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2070,
+        "remainingCents": 130
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "differenceCents": -30
+    },
+    "semanticClauses": [
+      "A_MINUS_B_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "signed_negative_zero_allowed",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0025-low",
+    "family": "r55-cat-cal-0025",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 1560,
+        "remainingCents": 940
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 1380,
+        "remainingCents": 940
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "largerRemaining": "TIE"
+    },
+    "semanticClauses": [
+      "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "ranking_without_recommendation",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  },
+  {
+    "id": "r55-cat-cal-0025-high",
+    "family": "r55-cat-cal-0025",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2040,
+        "remainingCents": 460
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 1380,
+        "remainingCents": 940
+      }
+    },
+    "expectedDerived": {
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "rejected": [],
+      "largerRemaining": "B"
+    },
+    "semanticClauses": [
+      "COMPARE_REMAINING_IF_BOTH_COMPLETE"
+    ],
+    "mechanism": "ranking_without_recommendation",
+    "authority": "NONE",
+    "effects": 0,
+    "referenceStatus": "CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED"
+  }
+]

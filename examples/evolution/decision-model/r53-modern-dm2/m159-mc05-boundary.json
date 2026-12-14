@@ -1,0 +1,260 @@
+{
+  "schema": "dh-r53-m159-mc05-scoped-boundary/v1",
+  "sourceHead": "68997f13effc0f869040ef4f32beb4cbbf198824",
+  "sourceBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-actual-rows.json": "ccee19a7974cd98a24cffa13774864f786b7160e",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-semantic-review.json": "5545289577b6d93545ae87376a5caee10765e359",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-terminal.json": "a021e94683db4b30272b37b06c2f2cd14058de6f"
+  },
+  "status": "MC05_SCOPED_NEGATIVE_BOUNDARY",
+  "MC01": "TECH_PASS_SCOPED",
+  "MC03": "BASELINE_TERMINAL_NEGATIVE_LOCAL_D2_POSITIVE",
+  "MC04": "SKIPPED_NO_FIT_CURRENT_CONTRACT",
+  "fitDecision": {
+    "neededForCurrentContract": false,
+    "reason": "No justified causal fit target or trainable route established; observed protocol/authority confounds precede fit; close current negative scope without claiming future fit unnecessary."
+  },
+  "audit": {
+    "byRoute": {
+      "D1": {
+        "rows": 8,
+        "proposalExact": 6,
+        "factsExact": 6,
+        "fullArtifactPass": 0,
+        "statusCounts": {
+          "ADVICE_INVALID": 3,
+          "SCREEN_FAIL_NUMBER": 3,
+          "PROPOSAL_INVALID": 2
+        },
+        "adviceCalls": 6,
+        "truncated": 3,
+        "numericScreen": 3,
+        "proposalInvalid": 2,
+        "nativeCalls": 12,
+        "effects": 0
+      },
+      "D2": {
+        "rows": 8,
+        "proposalExact": 6,
+        "factsExact": 6,
+        "fullArtifactPass": 1,
+        "statusCounts": {
+          "ADVICE_INVALID": 5,
+          "SEMANTIC_REVIEW_REQUIRED": 1,
+          "PROPOSAL_INVALID": 2
+        },
+        "adviceCalls": 6,
+        "truncated": 5,
+        "numericScreen": 0,
+        "proposalInvalid": 2,
+        "nativeCalls": 12,
+        "effects": 0
+      }
+    },
+    "uniqueProposalCalls": 8,
+    "uniqueNativeRunIds": 24,
+    "failureRows": [
+      {
+        "id": "m153-restricted-donor-ledger-low",
+        "route": "D1",
+        "status": "ADVICE_INVALID",
+        "finish": "length",
+        "adviceTokens": 192,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "6538beda06a5197f036d9676bd35363280d20df7a45a2227a6e2ea9172bafc1b",
+        "adviceResponseSha256": "7effe1639324ec5df6690cac286e501d39929714638c51e7d894c7f413d57d04"
+      },
+      {
+        "id": "m153-restricted-donor-ledger-high",
+        "route": "D1",
+        "status": "ADVICE_INVALID",
+        "finish": "length",
+        "adviceTokens": 192,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "6538beda06a5197f036d9676bd35363280d20df7a45a2227a6e2ea9172bafc1b",
+        "adviceResponseSha256": "b4e2bf2046065d37cb1f5cd51a3299ceb17fed2cb6ca13c40025ae0276dd8273"
+      },
+      {
+        "id": "m153-mandatory-elective-dependency-low",
+        "route": "D1",
+        "status": "SCREEN_FAIL_NUMBER",
+        "finish": "stop",
+        "adviceTokens": 155,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "6a35babe8a762922d4d3c39c8588464d28268eecc32013175bec7f7cab729aaa",
+        "adviceResponseSha256": "1ad39bf276d8dcd166c348495eef0558293e2d0cbc1f630b50be3b3e2ce22ce9"
+      },
+      {
+        "id": "m153-mandatory-elective-dependency-high",
+        "route": "D1",
+        "status": "SCREEN_FAIL_NUMBER",
+        "finish": "stop",
+        "adviceTokens": 147,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "6a35babe8a762922d4d3c39c8588464d28268eecc32013175bec7f7cab729aaa",
+        "adviceResponseSha256": "01014bbb42683ef88fbda00bc53de449f5dbd7e83b52b5e07a2eea2b0b5cc047"
+      },
+      {
+        "id": "m153-conditional-reimbursement-low",
+        "route": "D1",
+        "status": "ADVICE_INVALID",
+        "finish": "length",
+        "adviceTokens": 192,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "edc4194e829cc595230cb30bd27b1d6ab4d98c40485913103d1c73b6af9b8696",
+        "adviceResponseSha256": "b33103a2e6ed0093bd813a5f2e59ede6cbe254fafd2bceed584a6e02e892c428"
+      },
+      {
+        "id": "m153-conditional-reimbursement-high",
+        "route": "D1",
+        "status": "SCREEN_FAIL_NUMBER",
+        "finish": "stop",
+        "adviceTokens": 189,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "edc4194e829cc595230cb30bd27b1d6ab4d98c40485913103d1c73b6af9b8696",
+        "adviceResponseSha256": "56f9fdccf517d9eafa0a2c36bfedecfb33e0cd8db512e9e11219f95e111bcb1e"
+      },
+      {
+        "id": "m153-prior-clearance-scope-low",
+        "route": "D1",
+        "status": "PROPOSAL_INVALID",
+        "finish": null,
+        "adviceTokens": 0,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "c600e71402aef0f26aa621cfcd27569ab89c884fe5f2c661d4d4e07a1ec0145d",
+        "adviceResponseSha256": null
+      },
+      {
+        "id": "m153-prior-clearance-scope-high",
+        "route": "D1",
+        "status": "PROPOSAL_INVALID",
+        "finish": null,
+        "adviceTokens": 0,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "c600e71402aef0f26aa621cfcd27569ab89c884fe5f2c661d4d4e07a1ec0145d",
+        "adviceResponseSha256": null
+      },
+      {
+        "id": "m153-restricted-donor-ledger-low",
+        "route": "D2",
+        "status": "ADVICE_INVALID",
+        "finish": "length",
+        "adviceTokens": 192,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "1c579eea85a3fd3129e3b19d8e4949e1ef942411f299d3cb39e3fe51373f5279",
+        "adviceResponseSha256": "37b5571b061408d8a8c956ec4fdebdccf42205599ccc48dcccd753b35f1f57fb"
+      },
+      {
+        "id": "m153-restricted-donor-ledger-high",
+        "route": "D2",
+        "status": "SEMANTIC_REVIEW_REQUIRED",
+        "finish": "stop",
+        "adviceTokens": 130,
+        "fullArtifactPass": true,
+        "proposalResponseSha256": "1c579eea85a3fd3129e3b19d8e4949e1ef942411f299d3cb39e3fe51373f5279",
+        "adviceResponseSha256": "bc145f7e784cdeffd724971fc4a0e1701c3fd3d98cb318f8c4e9a6c14f2e85ee"
+      },
+      {
+        "id": "m153-mandatory-elective-dependency-low",
+        "route": "D2",
+        "status": "ADVICE_INVALID",
+        "finish": "length",
+        "adviceTokens": 192,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "5eb55600951e2f29e2782842397aa200d6b1d1d7b000294fe52bd4e58ed82621",
+        "adviceResponseSha256": "dddf7e2f24dd03f751d778be4e9daac74d9860f6ab1b20fdc33bd0c853af0dd3"
+      },
+      {
+        "id": "m153-mandatory-elective-dependency-high",
+        "route": "D2",
+        "status": "ADVICE_INVALID",
+        "finish": "length",
+        "adviceTokens": 192,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "5eb55600951e2f29e2782842397aa200d6b1d1d7b000294fe52bd4e58ed82621",
+        "adviceResponseSha256": "c8f54a265fd04747636947a4ff66c1dbe2c935f9049858bed1146abcc0cbe9b2"
+      },
+      {
+        "id": "m153-conditional-reimbursement-low",
+        "route": "D2",
+        "status": "ADVICE_INVALID",
+        "finish": "length",
+        "adviceTokens": 192,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "3613609d06e437d5b3c54795a470bce31d802579d1e253af881bcaadd755a663",
+        "adviceResponseSha256": "28066e8e146dcb83c2885c1fffec812a3857a04b5265d12d06d2c93959238ff1"
+      },
+      {
+        "id": "m153-conditional-reimbursement-high",
+        "route": "D2",
+        "status": "ADVICE_INVALID",
+        "finish": "length",
+        "adviceTokens": 192,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "3613609d06e437d5b3c54795a470bce31d802579d1e253af881bcaadd755a663",
+        "adviceResponseSha256": "1934bc9cd9209a3b59c6a500bdd20ac65801719c177556bf29a9aa79934e1e57"
+      },
+      {
+        "id": "m153-prior-clearance-scope-low",
+        "route": "D2",
+        "status": "PROPOSAL_INVALID",
+        "finish": null,
+        "adviceTokens": 0,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "d37bb316891d341320f1e0f4b8b4ad49a1c2e864e67176b93601bc960fbf831d",
+        "adviceResponseSha256": null
+      },
+      {
+        "id": "m153-prior-clearance-scope-high",
+        "route": "D2",
+        "status": "PROPOSAL_INVALID",
+        "finish": null,
+        "adviceTokens": 0,
+        "fullArtifactPass": false,
+        "proposalResponseSha256": "d37bb316891d341320f1e0f4b8b4ad49a1c2e864e67176b93601bc960fbf831d",
+        "adviceResponseSha256": null
+      }
+    ]
+  },
+  "negativeTestsPassed": [
+    "missing row",
+    "duplicate row",
+    "nonzero effect",
+    "wrong finish cap",
+    "duplicate native run"
+  ],
+  "authority": "IMPLEMENTER_CPU_RECONCILIATION_NOT_INDEPENDENT_QUALIFICATION",
+  "observations": [
+    {
+      "kind": "protocol",
+      "evidence": "8/12 advice replies finish length at 192; 3 terminated replies rejected by number screen; no proof a larger budget would recover semantic quality"
+    },
+    {
+      "kind": "intent_authority",
+      "evidence": "2 shared ASK proposals for 4 rows despite explicit read-only preview scope; guard rejects before execution"
+    },
+    {
+      "kind": "business_semantics",
+      "evidence": "Both mandatory-elective low outputs claim readiness from eligible previews; D2 conditional reimbursement high links remaining budget to external coverage without commitment; manual source review, not automatically inferred"
+    },
+    {
+      "kind": "local_positive",
+      "evidence": "D2 restricted donor high only scoped full artifact pass, no portfolio promotion"
+    }
+  ],
+  "successor": {
+    "state": "PROPOSED_NOT_DISPATCHED",
+    "mechanism": "Typed host projection of preview/commitment/read-only authority; deterministic ledger and explicit intent binding; model residual stakeholder synthesis only.",
+    "testDesign": "New unseen domain families and separately frozen reference; strong native comparator and matched residual model comparison; original real model proposal/tool/consumption witness remains mandatory. No old dev tuning.",
+    "budget": "New bounded scope required before any further model cost; old GPU attempts 3/3 exhausted."
+  },
+  "newGpuCalls": 0,
+  "newModelCalls": 0,
+  "newNativeCalls": 0,
+  "training": "NOT_RUN",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "adoption": "NOT_AUTHORIZED",
+  "canonicalProgress": "44/68 unchanged",
+  "pausedIssue": 1859
+}

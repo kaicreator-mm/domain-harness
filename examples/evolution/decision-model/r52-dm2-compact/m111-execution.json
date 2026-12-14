@@ -1,0 +1,71 @@
+{
+  "schema": "dh-r52-m111-dm2-compact-technical-preparation/v1",
+  "status": "ACTUAL_UNIT_FIXTURE_PASS_HISTORICAL_TRAIN_CROSSWALK_PASS_NEW_SDK_REPLAY_PENDING",
+  "sourceHead": "cc25a3567996a41abc56de44b2d37e8efe40de03",
+  "DM1IndependentHandoff": {
+    "head": "c4525932bc667d448b57f3f7561ab0b628fe4cec",
+    "tree": "a1614800be67a71d1463ba8f09d75810fa88d079",
+    "comment": 7464144436,
+    "status": "PENDING_INDEPENDENT_D1_12"
+  },
+  "originalScope": "catalog.grounded-budget-advisory/v1",
+  "originalContractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+  "originalWitnessCrosswalk": [
+    "catalog.preview-intent"
+  ],
+  "implementation": {
+    "entry": "examples/evolution/decision-model/r52-dm2-compact/compact.mjs",
+    "blob": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "sha256": "0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7",
+    "test": "examples/evolution/decision-model/r52-dm2-compact/compact_test.mjs",
+    "testBlob": "e4709f26328e2ec53cc2ed8e46636b7f049d52c7",
+    "testSha256": "d3710d8ba7de096a88e13a556f643064886821dcaf9aa60cb52301ad1e3d98d2",
+    "unitReceipt": "examples/evolution/decision-model/r52-dm2-compact/unit-receipt.json",
+    "unitBlob": "5652fb1d12ba4112de6d660019b3e5db2202fc13",
+    "unitSha256": "db4fdb7f60c64b6e83af4f7f3afbe43004cdded8e03b0651c93f24722669d168",
+    "node": "v22.16.0",
+    "normalPass": 9,
+    "negativeRejected": 19
+  },
+  "sourceCrosswalk": {
+    "receipt": "examples/evolution/decision-model/r52-dm2-compact/train-source-crosswalk.json",
+    "blob": "a09ae9ff82181ccd391be6640d91578b1a9c841a",
+    "oracleHead": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+    "rows": 64,
+    "families": 32,
+    "languages": {
+      "en": 32,
+      "zh": 32
+    },
+    "stages": {
+      "PROPOSE": 64,
+      "ADVISE": 56
+    },
+    "historicalActualReceipts": 88,
+    "complete": 64,
+    "rejected": 24,
+    "asks": 8
+  },
+  "newSDKReplay": {
+    "runner": "examples/evolution/decision-model/r52-dm2-compact/replay_train.mjs",
+    "job": "job_01M96G9TPT00K4HFK8TDJCNTJ5",
+    "exitCode": 1,
+    "status": "NO_VALID_RUN_RECEIPT_REMOTE_TRANSFER_OR_EXECUTION_BLOCKED",
+    "actualVerifiedCalls": 0
+  },
+  "newModelInference": 0,
+  "newFits": 0,
+  "formalScopeRegistration": "NOT_RELEASED",
+  "affectedReference": "PENDING",
+  "mixedRequirement": "UNRESOLVED",
+  "originalProductWitness": "UNCHANGED",
+  "qualification": "NOT_QUALIFIED",
+  "next": "Execute exact train-only SDK replay with available Node22 environment. Resolve LR02 compact projection scope compatibility and mixed applicability before formal affected reference/training; compare native/base/tuned with actual tool feedback, no repetition of rank16 failed recipe.",
+  "limits": [
+    "Local exact compact.mjs fixture with representative historical amount example, not full actual SDK execution.",
+    "64-row exact historical source crosswalk checked separately; no claim compact.mjs executed on all 64 or that new train export exists.",
+    "Remote job EXIT1 without valid receipt; no new native tool calls verified. Historical 88 receipts are not new runs.",
+    "No formal successor scope approval, no independent-test access, no model inference, training, adoption, or qualification.",
+    "Original D1-12 exact review remains pinned to M110; new DM2 preparation does not alter D1 nodes."
+  ]
+}

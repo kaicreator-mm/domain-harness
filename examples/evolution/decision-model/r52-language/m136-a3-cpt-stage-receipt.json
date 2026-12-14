@@ -1,0 +1,312 @@
+{
+  "schema": "dh-r52-m135-a3-cpt-stage/v1",
+  "a3RecipeSha256": "03fba9f946aa16754ec7a93436dbd07570d6e978e2d60e21a166a5ce1e4f87de",
+  "runnerSha256": "ff29c1a2d29e32dbbe22909d234d7a3594ad61d258501b7816faeea4d3979413",
+  "checkpointSha256": "22cf636653ac9b410b15ceef96745776d6e73a5fb9f48f3e6a96ef19eead9d28",
+  "basePins": {
+    "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "sourcePins": {
+    "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "myDomain": "902ffe72d28ed6c2d10356a26dc5afe81553faa09adf00b15fbb22aac967d298",
+    "replay": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "originalTokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "extendedTokenizer": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598"
+  },
+  "phase": {
+    "rows": 96,
+    "updates": 24,
+    "lossBefore": 1.2293847903169488,
+    "lossAfter": 0.9757003389531742,
+    "lossUnit": "weighted per-row NLL/UTF8 bytes",
+    "trace": [
+      {
+        "step": 1,
+        "ids": [
+          "100600:3",
+          "replay:L-focus-one-3-v1:ADVISE",
+          "5438:2",
+          "replay:L-exact-limit-1-v1:PROPOSE"
+        ],
+        "loss": 1.2109321703513463,
+        "gradientNorm": 0.37180235981941223
+      },
+      {
+        "step": 2,
+        "ids": [
+          "52919:0",
+          "replay:L-headroom-4-v2:PROPOSE",
+          "replay:L-margin-3-v1:PROPOSE",
+          "176011:0"
+        ],
+        "loss": 1.2099239577849705,
+        "gradientNorm": 0.5027523636817932
+      },
+      {
+        "step": 3,
+        "ids": [
+          "1606:6",
+          "replay:L-one-rejected-4-v1:ADVISE",
+          "replay:L-one-rejected-1-v1:ADVISE",
+          "replay:L-both-rejected-2-v1:PROPOSE"
+        ],
+        "loss": 1.207247366507848,
+        "gradientNorm": 0.20420970022678375
+      },
+      {
+        "step": 4,
+        "ids": [
+          "replay:L-margin-2-v2:ADVISE",
+          "9821:2",
+          "167334:0",
+          "215376:0"
+        ],
+        "loss": 1.2190635101869702,
+        "gradientNorm": 0.49381428956985474
+      },
+      {
+        "step": 5,
+        "ids": [
+          "replay:L-exact-limit-4-v1:ADVISE",
+          "replay:L-focus-one-4-v1:PROPOSE",
+          "replay:L-headroom-2-v2:ADVISE",
+          "5438:4"
+        ],
+        "loss": 1.21523912747701,
+        "gradientNorm": 0.2018047273159027
+      },
+      {
+        "step": 6,
+        "ids": [
+          "replay:L-delta-3-v1:ADVISE",
+          "replay:L-both-rejected-1-v1:ADVISE",
+          "replay:L-delta-4-v2:PROPOSE",
+          "replay:L-focus-one-1-v2:PROPOSE"
+        ],
+        "loss": 1.0934033195177713,
+        "gradientNorm": 0.03798713907599449
+      },
+      {
+        "step": 7,
+        "ids": [
+          "139216:0",
+          "replay:L-one-rejected-1-v2:PROPOSE",
+          "replay:L-exact-limit-1-v2:ADVISE",
+          "replay:L-headroom-4-v1:ADVISE"
+        ],
+        "loss": 1.2492546737194061,
+        "gradientNorm": 0.1605248600244522
+      },
+      {
+        "step": 8,
+        "ids": [
+          "166609:0",
+          "21556:0",
+          "replay:L-margin-1-v1:ADVISE",
+          "240960:6"
+        ],
+        "loss": 1.1641212354103723,
+        "gradientNorm": 0.5307767391204834
+      },
+      {
+        "step": 9,
+        "ids": [
+          "replay:L-delta-3-v1:PROPOSE",
+          "replay:L-one-rejected-3-v1:PROPOSE",
+          "15472:4",
+          "replay:L-both-rejected-3-v1:PROPOSE"
+        ],
+        "loss": 1.1576847930749257,
+        "gradientNorm": 0.1872262954711914
+      },
+      {
+        "step": 10,
+        "ids": [
+          "23683:0",
+          "60350:0",
+          "174510:0",
+          "replay:L-margin-4-v1:ADVISE"
+        ],
+        "loss": 1.1311255047718682,
+        "gradientNorm": 0.47981083393096924
+      },
+      {
+        "step": 11,
+        "ids": [
+          "96565:0",
+          "231447:0",
+          "162058:0",
+          "replay:L-exact-limit-2-v2:PROPOSE"
+        ],
+        "loss": 1.1215008149544397,
+        "gradientNorm": 0.4784955382347107
+      },
+      {
+        "step": 12,
+        "ids": [
+          "replay:L-delta-2-v2:ADVISE",
+          "replay:L-exact-limit-3-v2:PROPOSE",
+          "178262:0",
+          "replay:L-delta-2-v1:PROPOSE"
+        ],
+        "loss": 1.0800998508930206,
+        "gradientNorm": 0.20766094326972961
+      },
+      {
+        "step": 13,
+        "ids": [
+          "replay:L-one-rejected-4-v1:PROPOSE",
+          "178612:0",
+          "178446:0",
+          "195860:0"
+        ],
+        "loss": 1.1105182816584904,
+        "gradientNorm": 0.5147403478622437
+      },
+      {
+        "step": 14,
+        "ids": [
+          "4198:0",
+          "replay:L-delta-1-v1:PROPOSE",
+          "90495:6",
+          "163791:0"
+        ],
+        "loss": 1.1013158410787582,
+        "gradientNorm": 0.40570250153541565
+      },
+      {
+        "step": 15,
+        "ids": [
+          "21025:0",
+          "replay:L-both-rejected-4-v1:ADVISE",
+          "replay:L-exact-limit-2-v2:ADVISE",
+          "91289:8"
+        ],
+        "loss": 1.1112114439407983,
+        "gradientNorm": 0.2701748311519623
+      },
+      {
+        "step": 16,
+        "ids": [
+          "154713:0",
+          "106323:0",
+          "replay:L-exact-limit-3-v2:ADVISE",
+          "189131:0"
+        ],
+        "loss": 1.0682295113801956,
+        "gradientNorm": 0.45079588890075684
+      },
+      {
+        "step": 17,
+        "ids": [
+          "replay:L-one-rejected-3-v2:ADVISE",
+          "replay:L-focus-one-4-v2:ADVISE",
+          "164967:0",
+          "replay:L-both-rejected-1-v1:PROPOSE"
+        ],
+        "loss": 1.1408937523762384,
+        "gradientNorm": 0.17803969979286194
+      },
+      {
+        "step": 18,
+        "ids": [
+          "52919:3",
+          "144128:0",
+          "replay:L-clarify-4-v1:PROPOSE",
+          "100600:0"
+        ],
+        "loss": 1.0072971483071644,
+        "gradientNorm": 0.43554309010505676
+      },
+      {
+        "step": 19,
+        "ids": [
+          "replay:L-headroom-1-v2:ADVISE",
+          "replay:L-margin-2-v1:PROPOSE",
+          "184018:0",
+          "replay:L-delta-4-v2:ADVISE"
+        ],
+        "loss": 1.0047241648038228,
+        "gradientNorm": 0.21793951094150543
+      },
+      {
+        "step": 20,
+        "ids": [
+          "replay:L-clarify-1-v2:PROPOSE",
+          "175584:0",
+          "replay:L-margin-1-v2:PROPOSE",
+          "replay:L-focus-one-3-v2:PROPOSE"
+        ],
+        "loss": 1.0495118101437886,
+        "gradientNorm": 0.18919537961483002
+      },
+      {
+        "step": 21,
+        "ids": [
+          "replay:L-margin-3-v1:ADVISE",
+          "175490:0",
+          "90495:3",
+          "133731:3"
+        ],
+        "loss": 0.9583869179089863,
+        "gradientNorm": 0.4934692680835724
+      },
+      {
+        "step": 22,
+        "ids": [
+          "replay:L-focus-one-2-v2:PROPOSE",
+          "replay:L-clarify-3-v2:PROPOSE",
+          "21025:2",
+          "177644:0"
+        ],
+        "loss": 1.014597022285064,
+        "gradientNorm": 0.4037567675113678
+      },
+      {
+        "step": 23,
+        "ids": [
+          "replay:L-exact-limit-4-v2:PROPOSE",
+          "13642:2",
+          "15330:0",
+          "replay:L-focus-one-1-v1:ADVISE"
+        ],
+        "loss": 1.0054542124271393,
+        "gradientNorm": 0.4510282278060913
+      },
+      {
+        "step": 24,
+        "ids": [
+          "250476:4",
+          "replay:L-one-rejected-2-v2:PROPOSE",
+          "1606:2",
+          "60499:2"
+        ],
+        "loss": 0.9752149681250254,
+        "gradientNorm": 0.6286948919296265
+      }
+    ],
+    "groups": 3,
+    "targetTokens": 20539
+  },
+  "adapterSha256": "ef4cc1de2e2ff1725de45129f914d9cd0b0e2432c056693714b0981e1f32c2fb",
+  "peakAllocatedBytes": 11270356992,
+  "preflight": {
+    "shortLogitsExact": true,
+    "shortGradientTolerance": {
+      "rtol": 1e-05,
+      "atol": 1e-07
+    },
+    "longestSftId": "my:L-both-rejected-3-v1:ADVISE",
+    "longestSftTokens": 447,
+    "longestSftTargets": 211,
+    "peakAllocatedBytes": 11270356992,
+    "optimizerUpdates": 0,
+    "baseUnchanged": true
+  },
+  "heldout": "NOT_READ"
+}

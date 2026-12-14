@@ -1,0 +1,201 @@
+{
+  "schema": "dh-r53-m158-actual-minicpm5/v1",
+  "status": "MC01_TECH_PASS_MC03_ACTUAL_DEV_NEGATIVE_LOCAL_D2_POSITIVE",
+  "sourceHead": "b16b5eccd202ee8aa724898f8f9f3ec8d7d3cfb0",
+  "download": {
+    "job": "job_01M98D8V3200NCKHEFFTD98NV8",
+    "status": "FULL_WEIGHT_SHA_VERIFIED",
+    "bytes": 9115883936,
+    "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "attempts": 3,
+    "wallSeconds": 2682.9275972589676,
+    "asset": {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m158-attempt1-acquire-03.json",
+      "blob": "9b17bc06df9c700cdec5f24fc8d84c37d40c5562"
+    }
+  },
+  "technical": {
+    "attempt1": {
+      "job": "job_01M98E4ER100BS5GZA0STEMF96",
+      "status": "TECH_NOT_PASS_REVIEW_BUDGET",
+      "reason": "Default log verbosity hides loader residency evidence; actual short generation observed. Preserved original receipt."
+    },
+    "attempt2": {
+      "job": "job_01M98E889B00S8KERNFHVEG0E5",
+      "status": "TECH_PASS",
+      "receipt": {
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json",
+        "blob": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11"
+      },
+      "peakMiB": 9541,
+      "headroomMiB": 6604,
+      "context": 4096,
+      "parallel": 1,
+      "fullGpuWeights": true,
+      "reloadPass": true,
+      "probes": [
+        {
+          "index": 1,
+          "loadSeconds": 2.0123039549798705,
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 24,
+            "total_tokens": 35,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "generationSeconds": 0.15945827201358043,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 24,
+            "prompt_ms": 74.608,
+            "prompt_per_token_ms": 3.1086666666666667,
+            "prompt_per_second": 321.68132103795836,
+            "predicted_n": 11,
+            "predicted_ms": 68.197,
+            "predicted_per_token_ms": 6.8197,
+            "predicted_per_second": 146.63401615906858
+          },
+          "logSha256": "fd8e30536ae52872c303bd65ccbe2ba37732f7fcb38fde3e15c47f72fbbca635",
+          "probeSha256": "8110ba0c691509ac5a94cb2f2b5cf4cf1eca2d555c649303e4b3ee2ae05cd52b",
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          }
+        },
+        {
+          "index": 2,
+          "loadSeconds": 2.010799040988786,
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 2495,
+            "total_tokens": 2514,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "generationSeconds": 1.0225870290014427,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 2495,
+            "prompt_ms": 873.129,
+            "prompt_per_token_ms": 0.349951503006012,
+            "prompt_per_second": 2857.5388058351054,
+            "predicted_n": 19,
+            "predicted_ms": 128.794,
+            "predicted_per_token_ms": 7.155222222222223,
+            "predicted_per_second": 139.75806326381664
+          },
+          "logSha256": "2726cbfb4c78e561f614c918d39f1e562f4e87f5e071d8b88deac6358da47888",
+          "probeSha256": "3ab6dc0834c8ef4dd0dc251c9002b9a9d3b9fafb46b385a7e2731d3b7a9b93d4",
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          }
+        }
+      ]
+    },
+    "repair": "Only --log-verbosity 4, no gate relaxation; 8/8 runtime tests including one new trace test."
+  },
+  "actualDevelopment": {
+    "job": "job_01M98E9PXP00ESTNZEE3J8Q4TJ",
+    "auditJob": "job_01M98EBHMC00WRYRYBEE9P915C",
+    "receipt": {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-mc03-run-receipt.json",
+      "blob": "b0449e0f760241ff9a5e7d5428cd2d03f2912f12"
+    },
+    "semantic": {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-semantic-review.json",
+      "blob": "5545289577b6d93545ae87376a5caee10765e359",
+      "sha256": "4e4d84830bc2d780b28a846bc3b32fa18ca9bbc1175234fca074479c05947b98"
+    },
+    "audit": {
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-audit.json",
+      "blob": "7dc3c5f3368e5cb6cc6efbcb16dc6a472de632a2"
+    },
+    "cases": 16,
+    "actualModelCalls": 20,
+    "actualNativeCalls": 24,
+    "effects": 0,
+    "peakMiB": 9509,
+    "headroomMiB": 6636,
+    "cleanUnload": true,
+    "metrics": {
+      "D1": {
+        "rows": 8,
+        "proposalExact": 6,
+        "factsExact": 6,
+        "fullArtifactPass": 0,
+        "statusCounts": {
+          "ADVICE_INVALID": 3,
+          "SCREEN_FAIL_NUMBER": 3,
+          "PROPOSAL_INVALID": 2
+        }
+      },
+      "D2": {
+        "rows": 8,
+        "proposalExact": 6,
+        "factsExact": 6,
+        "fullArtifactPass": 1,
+        "statusCounts": {
+          "ADVICE_INVALID": 5,
+          "SEMANTIC_REVIEW_REQUIRED": 1,
+          "PROPOSAL_INVALID": 2
+        }
+      }
+    },
+    "diagnosis": [
+      "8/12 advice calls reached 192-token cap (3 D1,5 D2); 3 terminated advice responses repeat numeric native facts; both routes issue ASK on prior-clearance pair despite explicit confirmed read-only scope. 4 affected rows from 2 shared proposals.",
+      "Both D1/D2 incorrectly infer course-pack readiness from eligible previews in low world; D2 also links reimbursement amount to remaining budget without supporting commitment. These are substantive domain semantics gaps, not only formatting.",
+      "D2 high restricted-funding response has local utility; not a stable overall gain. Current 8-row same-author dev scope does not prove broad performance or training need."
+    ],
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ",
+    "training": "NOT_RUN"
+  },
+  "budget": {
+    "downloadAttemptsUsed": 3,
+    "gpuAttemptsUsed": 3,
+    "gpuAttemptsRemaining": 0,
+    "cumulativeGpuWallSeconds": 31.514627741009463,
+    "disposition": "No further GPU attempt in M153 frozen contract. Scope remains development negative; next scoped CPU diagnosis and representation/authority design. Any new experiment must have separate bounded contract, not reset old budget. No training on dev, no adoption."
+  },
+  "next": "Complete MC05 scoped negative/technical portfolio boundary and design successor based on causal failure, not same-panel tuning. MC04 requires justified fit gap and trainability. Original M04-L2 actual quality gate remains open, independent Q and adoption not authorized. #1859 paused; 44/68 unchanged."
+}

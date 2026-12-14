@@ -1,0 +1,76 @@
+{
+  "schema": "dh-r58-registry/v1",
+  "assets": [
+    {
+      "assetId": "r5.1.dm1.tabular-risk/train-export",
+      "version": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+      "sourceTree": "54cae0d76fbb3b479cf21055cef808f540426acb",
+      "path": "examples/evolution/decision-model/r5_1-d1-05-independent/tabular-risk/train-export.json",
+      "blob": "508656b7850c0bb8188bf1b235e67698a501e947",
+      "bytes": 189830,
+      "sha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "sourceManifestBlob": "5b8d20713b2a9b68c8ad557d014579266e37d8e1",
+      "sourceManifestDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "rightsDisposition": "historical independent-author released train-only export, current owner requests bounded research reuse; no inferred new fit or redistribution right",
+      "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+      "split": "train",
+      "familyNamespace": "r5.1.dm1.tabular-risk/v1@67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+      "lineage": {
+        "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+        "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+        "thresholdPolicyDigest": "d7c2af2643ea2042053f1fc3f38c7c25802d640c41ab9d35a348399b476b7770",
+        "sourceReview": {
+          "issue": 1856,
+          "comment": 7447778092
+        }
+      },
+      "consumptionHistory": {
+        "historicalTrainReceiptComment": 7447915682,
+        "trainReceiptBlob": "ba9f15351a97cd152d3940384c9d1bbf107e0af7",
+        "recipe": "tabular-risk-01",
+        "prefixFamilies": 24,
+        "rows": 112,
+        "consumptionDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770"
+      },
+      "referenceCustodian": "historical independent author/controller; only released train export may be read",
+      "admissionStatus": "VERIFIED_SEMANTICS",
+      "limitations": [
+        "no read of custody archive or cal/dev/research/product-Q",
+        "historical cross-split disjointness attested by independent author, not independently recomputed by implementer",
+        "not admitted until reviewed exact manifest and actual verification",
+        "actual alternate verifier completed; independent acceptance and admission pending"
+      ],
+      "sourceCommitOrDriveId": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+      "verificationReceipt": {
+        "head": "60029ce1dd45973e9d4c402eab275cff1d2b4fc3",
+        "blob": "148b9d5980fd7f181e4a9fe394ed79b1b287f096",
+        "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+        "reviewStatus": "PENDING_INDEPENDENT_DELTA",
+        "byteSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+        "consumptionDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770"
+      },
+      "custody": {
+        "access": "released train-only; custodian retains independent reference",
+        "exposure": "previously consumed train; not blind reference",
+        "crossSplitEvidence": "historical custodian attestation; no separate-principal ACL proof",
+        "protectedSplitsRead": false
+      }
+    }
+  ],
+  "quarantine": [
+    {
+      "selector": "all unregistered or mismatched asset/version/scope/purpose/split",
+      "reason": "no exact matching admission"
+    },
+    {
+      "selector": "candidate-only Catalog and Gemini QA",
+      "reason": "not admitted"
+    },
+    {
+      "selector": "independent references and restricted branches",
+      "reason": "custodian-only or metadata-only"
+    }
+  ]
+}

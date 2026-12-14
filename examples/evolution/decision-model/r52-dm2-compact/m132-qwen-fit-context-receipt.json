@@ -1,0 +1,120 @@
+{
+  "schema": "dh-r52-m126-actual-development/v1",
+  "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+  "manifestSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "route": "qwen-fit-context",
+  "split": "dev",
+  "counts": {
+    "action": 20,
+    "focus": 12,
+    "callSet": 20,
+    "facts": 20,
+    "structural": 12,
+    "expectedAsk": 4,
+    "explicitCorrectAsk": 4,
+    "abstain": 0,
+    "cases": 24,
+    "families": 12,
+    "actualModelProposals": 12,
+    "nativeCalls": 26,
+    "effects": 0,
+    "postGenerations": 16,
+    "screenRejected": 6,
+    "semanticGate": "NOT_ESTIMABLE"
+  },
+  "byLanguage": {
+    "en": {
+      "action": 10,
+      "focus": 6,
+      "callSet": 10,
+      "facts": 10,
+      "structural": 6,
+      "abstain": 0
+    },
+    "zh": {
+      "action": 10,
+      "focus": 6,
+      "callSet": 10,
+      "facts": 10,
+      "structural": 6,
+      "abstain": 0
+    }
+  },
+  "runnerSha256": "f53bd593ceb529cb31242b2ad0729f495414b605af8ba51b39a0ac1b9f1d17bb",
+  "preScoreSha256": "e2c8127fe99e87da17e3bdb9940bacaea0782e712f986f59475f6071e993c602",
+  "rowsSha256": "f4b0937fadbeb7494c104d0fd231cca2fdebec53f7c524ef9cd2972c7aae35ff",
+  "resource": {
+    "gpu": "Tesla V100-SXM2-16GB",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.12.1",
+    "baseRepo": "Qwen/Qwen3-1.7B",
+    "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "basePins": {
+      "config.json": {
+        "kind": "git",
+        "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+        "bytes": 726
+      },
+      "generation_config.json": {
+        "kind": "git",
+        "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+        "bytes": 239
+      },
+      "merges.txt": {
+        "kind": "git",
+        "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        "bytes": 1671853
+      },
+      "model-00001-of-00002.safetensors": {
+        "kind": "sha256",
+        "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+        "bytes": 3441185608
+      },
+      "model-00002-of-00002.safetensors": {
+        "kind": "sha256",
+        "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+        "bytes": 622329984
+      },
+      "model.safetensors.index.json": {
+        "kind": "git",
+        "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+        "bytes": 25605
+      },
+      "tokenizer.json": {
+        "kind": "sha256",
+        "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      "tokenizer_config.json": {
+        "kind": "git",
+        "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+        "bytes": 9732
+      },
+      "vocab.json": {
+        "kind": "git",
+        "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "bytes": 2776833
+      }
+    },
+    "parameters": 1720574976,
+    "dtype": "float16",
+    "chatProtocol": "native apply_chat_template enable_thinking=False",
+    "attention": "eager",
+    "generation": "greedy; same 64/112 token caps; strict raw JSON; no repair",
+    "routeRunnerSha256": "e800687caf64ef2246a800707f8ec220f28a0eb068121c439a639e363c1d6c7e",
+    "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+    "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+    "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+    "peakAllocatedBytes": 3598099968
+  },
+  "seconds": 49.844315366994124,
+  "formalFit": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "limits": [
+    "Frozen self-authored development reference, no independent quality claim.",
+    "Raw model output never repaired; pre proposal shared across paired worlds. Structural and numeric screen not full semantic pass.",
+    "Native abstention not explicit correct ASK. Complete LR04A needs actual model routes and semantic assessment."
+  ]
+}

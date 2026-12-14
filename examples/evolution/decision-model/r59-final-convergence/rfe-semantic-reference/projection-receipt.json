@@ -1,0 +1,91 @@
+{
+  "schema": "dh-r59-rfe-semantic-reference-projection-receipt/v1",
+  "status": "ACTUAL_REFERENCE_CANDIDATES_AND_PROJECTION_COMPLETE_MODEL_EVALUATION_PENDING",
+  "sourceHead": "fbd070a894b2837d352ea61b5d75634d13135d86",
+  "sourceTree": "580c505a05f778cf6e6884957986524663620335",
+  "batchBlob": "226266db1462f8c53d6313ff7d81e1f2b3ec1d22",
+  "job": "job_01M9TAHYBA00JDEBZZW232NKN3",
+  "exit": 0,
+  "node": "24.21.0",
+  "actual": {
+    "status": "ACTUAL_REFERENCE_CANDIDATE_BYTES_AND_LABEL_FREE_PROJECTION_PASS",
+    "scopes": [
+      {
+        "domain": "catalog",
+        "rows": 48,
+        "families": 24,
+        "contextPairs": 8,
+        "clear": 30,
+        "ambiguous": 18,
+        "en": 24,
+        "zh": 24,
+        "requests": 192,
+        "manifestSha256": "334777efbb3ae6a3f90da0e6ff6c3a7e05a565af53fc1a19194fd8a625c12947",
+        "inputSha256": "5fb3f4a05962d450fb265584a455077a317cef8d416d825ecf9a50ef8ac7f9e7",
+        "referenceSha256": "e632c8192f82b482cb2cadcb8ef02b4a92243e7fcbc5898b329ed347d3b7b842",
+        "panels": {
+          "conditioned": "2bdee6650380be6c52c9aa3f4be676f0db642a86537c6071166f157a3b97d616",
+          "unconditioned": "c2a2a2adbe21e6dc9a89782e7c1c0a90cf1095f3ee2fa7c89d20541dbfef76d2"
+        }
+      },
+      {
+        "domain": "workshop",
+        "rows": 48,
+        "families": 24,
+        "contextPairs": 8,
+        "clear": 30,
+        "ambiguous": 18,
+        "en": 24,
+        "zh": 24,
+        "requests": 192,
+        "manifestSha256": "428ecbda43c7c1f7561a97a45c7218658e131413fe32f72d5907b83a4d9a1cbe",
+        "inputSha256": "9e21d163b832f8a3e4cae54c9e35ddf18346bfacc18ac3ec4723ac69a008a5f0",
+        "referenceSha256": "3ac089632fa1f837e51aa23b736503d0a894ae4be24c56416911a232cd9562ec",
+        "panels": {
+          "conditioned": "a7ff75a491cbc8bc81061b79fda5ec5bbad3441667a011bd29513f995613329d",
+          "unconditioned": "cae60becbba58d0ebc8f027613e78b33288b72ad0a487daa9bd18dfd557603b8"
+        }
+      }
+    ],
+    "rows": 96,
+    "families": 48,
+    "requests": 384,
+    "modelCalls": 0,
+    "formalEvaluation": false,
+    "admission": false,
+    "personBlind": false
+  },
+  "scope": "New bounded bilingual reference candidates for two original semantic contracts, exact manifest and separate scorer-only files; use unchanged projection adapter. No old protected test read, no model training or inference, no alternative execution of refused operation.",
+  "limits": [
+    "48 rows/24 authored families/8 context pairs/30 clear/18 ambiguous/EN24/ZH24 per scope verified, but counts do not establish semantic family independence from every historical dataset or factual correctness of every human-authored label. Paraphrased related cases deliberately grouped, actual semantic/lineage check required before use for a frozen candidate.",
+    "Same executor authored both inputs and reference targets; separate files and actual label-free projected requests do not constitute separate-principal ACL or independent-person blind evaluation. These assets are now committed; any candidate exposed to them cannot use them as fresh unseen evaluation. References remain marked executor-frozen candidate, not independent-admitted.",
+    "Original historical eligible count remains unknown, no claim of global gap or replacement of old independent seals. New 96 cases are a bounded alternative reference asset, not a new large research programme.",
+    "Existing historical semantic model evidence reviewed only as metadata; historical R9 training/reload and R12/R13/R15 development remain not qualified. Exact candidate/lineage, applicable original thresholds, actual model and 10 business witnesses remain; no per-scope human approval waiting under active RFE."
+  ],
+  "experience": [
+    {
+      "id": "R59-RFE-REF-01",
+      "result": "HISTORICAL_SEMANTIC_CANDIDATES_REMAIN_UNQUALIFIED",
+      "lesson": "Prior R9 reload and R12/R13/R15 development evidence are not Q; no forced fit or reuse of uncertain exposure."
+    },
+    {
+      "id": "R59-RFE-REF-02",
+      "result": "ACTUAL_MINIMUM_96_ROW_SYNTHETIC_REFERENCE_CREATED",
+      "lesson": "Directly author bounded semantic panels preserving original counts and context pairs instead of waiting for manual reviewer; preserve historical unknown eligibility and actual reference limits."
+    },
+    {
+      "id": "R59-RFE-REF-03",
+      "result": "ACTUAL_EXISTING_PROJECTOR_AND_MANIFEST_CHECK_EXIT0",
+      "job": "job_01M9TAHYBA00JDEBZZW232NKN3",
+      "lesson": "96 new rows and 384 label-free normal/reversed conditioned/unconditioned requests verify directly against exact input/reference hashes; no new generic code."
+    },
+    {
+      "id": "R59-RFE-REF-04",
+      "result": "SCORER_REFERENCE_ISOLATION_AND_EXPOSURE_BOUNDARY_RETAINED",
+      "lesson": "Counts and distinct IDs do not prove cross-corpus semantic isolation; keep authored reference candidacy and prohibit training on scorer-only facts."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "dh-domain-template-cpu-receipt/v1",
+  "status": "CPU_COMPONENTS_PASS_NOT_MODEL_QUALITY",
+  "baseHead": "524a29f61de855e040be589a8ebafb113ba75300",
+  "testedHead": "7719a9ad0ae6ff1a9cc08d4c1ecb20544f7d703b",
+  "testedTree": "f843c1f52808ddaa0983cc9d56f58e358144d3d5",
+  "tests": {
+    "node24": {
+      "passed": 10,
+      "total": 10
+    },
+    "node22_12": {
+      "passed": 10,
+      "total": 10
+    },
+    "strictTypeScript": "PASS",
+    "sdkBusinessControl": "PASS_AUTHOR_FIXTURE_ONLY"
+  },
+  "jobs": {
+    "predictionCalibration": "job_01M92GZPSA00YX33KV4X6VA5EK",
+    "deliveryIntake": "job_01M92H5Z3600CPRNQYH4QCDHKW",
+    "fullQualification": "job_01M92HE2J600FN0DM9CH5RZ0DW"
+  },
+  "actualSealedInputPreparation": {
+    "calibration": {
+      "rows": 24,
+      "conditionedSha256": "32e4abb70a2245d606313959bfcde520ca8331432d098e8980991396b6e024e3",
+      "unconditionedSha256": "ec9cc82ff07f4b3def1549b241b8fcb53bbf9a8dc17f3fb980ddb5c4e725791a"
+    },
+    "validation": {
+      "rows": 32,
+      "conditionedSha256": "6f413f565d929a610a5941d96df154fdd74fe19dde32f1083d084b3ed00a2a72",
+      "unconditionedSha256": "b3868689d618d746dce4f14c5328622ec96c8e52ddf048fd258de57a4701ca38"
+    },
+    "independentTestLabelsRead": false
+  },
+  "reviewQueue": {
+    "rows": 4,
+    "observations": 6,
+    "supervisedLabels": 0,
+    "sha256": "6fae891cc5e11b2d1a8ca73cee6208886bd5308da4db7121dd2744a89751f78d"
+  },
+  "businessControl": {
+    "modelFixtureCalls": 4,
+    "actualSolverCalls": 3,
+    "makespans": [
+      10,
+      7
+    ],
+    "unqualifiedRejected": true,
+    "partialQualificationRejected": true,
+    "wrongProofRejected": true,
+    "unauthorizedRejected": true,
+    "rollback": true
+  },
+  "nativeLayaSourceAcquisition": {
+    "status": "BLOCKED_TEMPORARY_HOST",
+    "jobs": [
+      "job_01M92H8S7Q00AJFHS2JQP41KM3",
+      "job_01M92H9CA000HDS4BEKDRHBBY2"
+    ],
+    "scope": "Default mirror could not resolve pinned wheel; HTTPS PyPI attempt timed out. Existing native V100 environment not accessed."
+  },
+  "productTraining": "NOT_RUN",
+  "actualCalibration": "NOT_RUN",
+  "actualModelInference": "NOT_RUN",
+  "modelQuality": "NOT_QUALIFIED",
+  "gpuUsage": "NONE"
+}

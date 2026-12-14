@@ -1,0 +1,98 @@
+[
+  {
+    "id": "F-T1-a",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T1-a",
+    "inputSha256": "a1af6fce8f0f62caf2cbb265bab287619d5c341f4f409b485fb32402e0b27020",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "preview"
+  },
+  {
+    "id": "F-T1-b",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T1-b",
+    "inputSha256": "6d3ba0ae0b1eeebc2783595798c27c5703ab88ac6b9f829258cdfa19a04fb590",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "not-preview"
+  },
+  {
+    "id": "F-T2-a",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T2-a",
+    "inputSha256": "eeea516422e0c46c1e70a0f80d127ed67ecb16f3c033ef5ef9bfacf10b47be06",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "preview"
+  },
+  {
+    "id": "F-T2-b",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T2-b",
+    "inputSha256": "5e3dca47fd8760dfe40a4e1672483f8627aded30de230a4f42ecf69d0b492a7f",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "not-preview"
+  },
+  {
+    "id": "F-T3-a",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T3-a",
+    "inputSha256": "b706cb052f34951faeed7139f542477000acfbeba14973e74ddbc2de452f1712",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "preview"
+  },
+  {
+    "id": "F-T3-b",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T3-b",
+    "inputSha256": "014b03f1589f7904148410055498d16f7ff769723065d7b81f52e5709da315cd",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "abstain"
+  },
+  {
+    "id": "F-T4-a",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T4-a",
+    "inputSha256": "331f178d5c24396c2f59e5a7fdaaf3b31b9cf65d950b7154dcbe29fc0443de8c",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "preview"
+  },
+  {
+    "id": "F-T4-b",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T4-b",
+    "inputSha256": "777d8857cd5f4e6404efd7d2281178d38a727d6b5f357b63d6e27e17e33a3424",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "not-preview"
+  },
+  {
+    "id": "F-T5-a",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T5-a",
+    "inputSha256": "dcf35f3f340a98ae49c1b0b4d44668f7918ffffe547748991aa1881a03804b11",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "preview"
+  },
+  {
+    "id": "F-T5-b",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T5-b",
+    "inputSha256": "ad234cdf598d9a00d23cd556336b34c4b3e12a42c2a6552ddb23a6b20b90947d",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "abstain"
+  },
+  {
+    "id": "F-T6-a",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T6-a",
+    "inputSha256": "4cc82de39dcfbecdded8b103278e951d8a345c939de93e731186265b11e709dd",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "not-preview"
+  },
+  {
+    "id": "F-T6-b",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:eb1155e98c21f877c85643c54e09758f2841b7a9:F-T6-b",
+    "inputSha256": "cb6c6836f0022e05d480d68c2f9f04849e2e7548f273bf92b99d44eb21549c9c",
+    "reason": "Independent sealed V6 technical semantic label; synthetic, not product corpus",
+    "target": "abstain"
+  }
+]

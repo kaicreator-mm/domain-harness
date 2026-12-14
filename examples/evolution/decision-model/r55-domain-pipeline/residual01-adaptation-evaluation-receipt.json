@@ -1,0 +1,22 @@
+{
+  "schema": "dh-r55-adapt04-fresh-eval-receipt/v1",
+  "status": "SOURCE_ONLY_FRESH_EVAL_CANDIDATES_UNSEALED",
+  "groups": 12,
+  "expressions": 48,
+  "claims": 480,
+  "positions": 1690,
+  "exactAndNumericMaskCollisionWithScannedSources": 0,
+  "typedCollisionWithScannedSources": 0,
+  "files": {
+    "evaluation-visible-panel.json": {
+      "sha256": "c5141492d0b2d6bba2d926c3c7545d4e84f5026825cfc363521f94e0208f65d6",
+      "bytes": 216898
+    },
+    "evaluation-lineage.json": {
+      "sha256": "a7aa5f023665cbd4cb8bdd09366bb6b30dea87972eecec910a1047dc758c8ab4",
+      "bytes": 5111
+    }
+  },
+  "fitAuthorized": false,
+  "limits": "Fresh wording authored by implementer, independent semantic label review required. Same parent mechanisms by design; comparison covers scanned auxiliary catalog sources only, not formal cross-split or generalization proof."
+}

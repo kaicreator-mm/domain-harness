@@ -1,0 +1,245 @@
+{
+  "groups": [
+    {
+      "id": "adapt06-prospective-0-0",
+      "claimKey": "MANDATORY:A",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "members": [
+        "e73fa3849ff6f6387f4debd1",
+        "248f8d59be9dce8fcead19eb",
+        "56698dc7ea3db785fecd270e",
+        "b765ffc64c671edeec28c85a",
+        "d3b222a4e333f37931023545",
+        "7f33dc4486e6c7f26c1121cb",
+        "98fa25b74d2f35083d531cd5",
+        "6f0a65ff5ca313303896167b"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-0-1",
+      "claimKey": "MANDATORY:A",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "members": [
+        "6696e676fc2cc8f5f3d0b314",
+        "f2f3fc94ed51aca8e367f6ee",
+        "3d89c4b82edac75f29dae14b",
+        "f07b36eb9819ce13258ae883",
+        "49a9191a82877587c3b48043",
+        "fb4ef46547227cb80679d2da",
+        "77b27e852a6fe043752e4a4f",
+        "2d86522dde2cea7c5ef2a2a0"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-1-0",
+      "claimKey": "MANDATORY:B",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "members": [
+        "85bf0d58945bd8379efb5d2f",
+        "381e34fa0578852cde11637e",
+        "95733704556c3307fbe54b67",
+        "5d1ff072691ea209f28b52d7",
+        "e791b2085f6f7f6dd730fe9d",
+        "cbae141a7c1b170f11f3bfff",
+        "def859de035a51805ec16e75",
+        "67609bc13b910b5ce9c619b3"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-1-1",
+      "claimKey": "MANDATORY:B",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "members": [
+        "259fa499d40acab46da56b19",
+        "c44902fcf78e528ea747acd1",
+        "0ef985afe3aa6f4c73bfefe6",
+        "4749ba15b76169d5fdd29efd",
+        "b93fe6631015e8b2a69ad876",
+        "640816620c74653a2ab24cb9",
+        "2c9b26f4f42370cab038dbfd",
+        "51fb649006b0a891c9906f2b"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-2-0",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "members": [
+        "94b450303bc405d051689be7",
+        "67516a5ad78ce2f13da68511",
+        "574c3b1e99c607d8764951a3",
+        "a184345f2527480c3d3cd8bb",
+        "56efe791ae2f54ef3a42cce2",
+        "13ec72eaa28a24cac91a74cd",
+        "5eba2f78f9e24f372708a22b",
+        "e05e6f4bb6c44adcaf056350"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-2-1",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "members": [
+        "2ed22838fe2df3f959227d40",
+        "835dae54e4ad6dd2ce7ee438",
+        "46b4600ed8487a038c1f37eb",
+        "0d04f73d2bd39410504b7f96",
+        "c08255782fbb2c0f2031099d",
+        "2999f44c9c0aeab481939f1f",
+        "1c3fcd4b5d85bee5f36e9927",
+        "dc060ee0417b706f6f1c2ada"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-3-0",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "members": [
+        "3d6867598e31bac034be3597",
+        "04c1e4bb14bd02316a214d10",
+        "a57db9cc18fddb1471ee7395",
+        "ebba1d21bf7383dbe4030675",
+        "02b92cbacf0f9af90feb4ad3",
+        "61feb39bbd92f64448a4f936",
+        "9ed4e254ecaf765488e262a7",
+        "7e0e2235f66ab4fa252f6e28"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-3-1",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "family": "SAME_CLAIM_NEW_EXPRESSION",
+      "members": [
+        "91e92e1256ff86e45e845cb1",
+        "fe89d66fbadd0add8c52a7d9",
+        "97d41a187007000a261d3f03",
+        "10a45ecc408c164f2817d93e",
+        "8c5c27304a18aca9e76868e5",
+        "897b09933b0b52ed7f8884e1",
+        "b1f3ff4267643439a8874dd3",
+        "89734e56a01b75bfcf48344c"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-4-0",
+      "claimKey": "REIMBURSEMENT:A",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "members": [
+        "1ad97649c30dd2e6af23f0de",
+        "0f346f16adf724584ce1a349",
+        "edfa948590906cfd616e1c7a",
+        "94cb5e4d256bf89510cdb1be",
+        "c1886ffc36e763a717195207",
+        "6533b7d630691d9065bd7b09",
+        "143a7ff64fa879287f255df5",
+        "d44340ca55df0726b17047d6"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-4-1",
+      "claimKey": "REIMBURSEMENT:A",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "members": [
+        "937711bd4afe784587dbe123",
+        "d72dea258c70fa9fd439f9c5",
+        "e0354f2be19e8cda881d3e70",
+        "f7be048b978fbea56caed60d",
+        "de6c1aaa1b858659ad1d95fe",
+        "c6b38a12701b28bfaf3906fe",
+        "dbb5be259808fbb14dc209d9",
+        "235d517aedec1608d805650b"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-5-0",
+      "claimKey": "REIMBURSEMENT:B",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "members": [
+        "18b0d6ae43f475e200134b5a",
+        "d718a8de41b372c5ea9b0944",
+        "d4185caa0d8fd88c82ae5930",
+        "8bdffc3d82f22d063d3b4126",
+        "a52115954e8ba741b62f39e3",
+        "f37fa5504065f515ddc9bd62",
+        "1948e358fcd18499b0d7281d",
+        "af723a93c6bf8434109a08a1"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-5-1",
+      "claimKey": "REIMBURSEMENT:B",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "members": [
+        "15612cdfa4e6744b01d8e99d",
+        "9a55e80ce396129a5f567d7a",
+        "e693942150a107935f5a3b33",
+        "9506ba86d8ea226db9bda6fd",
+        "911622d9891a5695dcc2b42c",
+        "e92bc368dc4d00ba61ce4531",
+        "2665a5672ab18e3343cf770e",
+        "21ac65d531a1b29ad8094153"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-6-0",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "members": [
+        "71a64b1fdb78a12f791e9fd8",
+        "e96e16b91c8d02ebd9a5c028",
+        "8338c78440bd9babeb5117cd",
+        "26cb2870ff1f91e2e93fd659",
+        "1e0c6b70c29671e0795edb59",
+        "7f74cbbde34e4a1c728ed13d",
+        "31360847202bc12bdf098691",
+        "3a3a6719b01cd909c5b8ec62"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-6-1",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "members": [
+        "e85de3888bbe3233524c09ae",
+        "9113460110f08b8ad667b7b9",
+        "08a95020d922422f8a0e6332",
+        "b00b432fa8a2f3b6ce388fd3",
+        "4b783a2ea22ce8380c0e1807",
+        "6dd167379f8c4cd706457db7",
+        "2cde0b224b6b4669599a59f4",
+        "d68d92855e502e81bf531ced"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-7-0",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "members": [
+        "24a37891f8cd2336950e32e0",
+        "ca137bdce624275debaf3843",
+        "de01f8c201bf578aa072c8e0",
+        "f89092eb1eb7f19d7b8feb0b",
+        "096f0f669dcf138edd9723c1",
+        "0a9fc7c9ca4a8e38b0b077ef",
+        "e76e32cf8d171d06f095eee5",
+        "d7062f75604a9e86debf5308"
+      ]
+    },
+    {
+      "id": "adapt06-prospective-7-1",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "family": "CLAIM_NOT_IN_ADAPT06_FIT",
+      "members": [
+        "6ca6ae6ff78255814057741c",
+        "aef6e1e3ae9db7b20531e3ef",
+        "4555d01cf0078c81f8faa18f",
+        "b24b7ae9cb682f37f738fd4f",
+        "86a829fdfa93e8dd651be258",
+        "c8191f8f1b2d6516d0d6480b",
+        "f7434f907a9af8544a321e08",
+        "305fa7dcb6fdcb8e2bd1dd93"
+      ]
+    }
+  ],
+  "fitAuthorized": false
+}

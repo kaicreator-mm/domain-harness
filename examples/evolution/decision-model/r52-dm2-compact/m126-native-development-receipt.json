@@ -1,0 +1,57 @@
+{
+  "schema": "dh-r52-m126-actual-development/v1",
+  "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+  "manifestSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "route": "native",
+  "split": "dev",
+  "counts": {
+    "action": 10,
+    "focus": 8,
+    "callSet": 8,
+    "facts": 8,
+    "structural": 8,
+    "expectedAsk": 4,
+    "explicitCorrectAsk": 0,
+    "abstain": 14,
+    "cases": 24,
+    "families": 12,
+    "actualModelProposals": 0,
+    "nativeCalls": 16,
+    "effects": 0,
+    "postGenerations": 0,
+    "screenRejected": 0,
+    "semanticGate": "NOT_ESTIMABLE"
+  },
+  "byLanguage": {
+    "en": {
+      "action": 8,
+      "focus": 6,
+      "callSet": 6,
+      "facts": 6,
+      "structural": 6,
+      "abstain": 6
+    },
+    "zh": {
+      "action": 2,
+      "focus": 2,
+      "callSet": 2,
+      "facts": 2,
+      "structural": 2,
+      "abstain": 8
+    }
+  },
+  "runnerSha256": "e847d1099badd129f81f4ceba45a0a06035fed5fbb396149742e32dc5cd3528c",
+  "preScoreSha256": "d597c9dbfe3a94fe1530e33c1022e2c7b0f5f505bcf7f5f860de80a9771663f7",
+  "rowsSha256": "b0d9a875a0229a11f644f87a3bb15c6516456bc87e7b5c2b182046620cfedcc0",
+  "resource": {},
+  "seconds": 4.7466351260081865,
+  "formalFit": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "limits": [
+    "Frozen self-authored development reference, no independent quality claim.",
+    "Raw model output never repaired; pre proposal shared across paired worlds. Structural and numeric screen not full semantic pass.",
+    "Native abstention not explicit correct ASK. Complete LR04A needs actual model routes and semantic assessment."
+  ]
+}

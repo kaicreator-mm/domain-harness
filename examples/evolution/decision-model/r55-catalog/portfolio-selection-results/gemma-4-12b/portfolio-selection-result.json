@@ -1,0 +1,2883 @@
+{
+  "schema": "dh-r55-portfolio-selection-actual/v1",
+  "modelId": "gemma-4-12b",
+  "status": "ACTUAL_NEUTRAL_SELECTION_COMPLETE",
+  "executionHead": "8ce522d95170948ee36a05f017a4579476acb3bc",
+  "executionJob": "job_01M9C00MKQ00DXGFB0QFKZW534",
+  "protocolSHA256": "f1b59598800f87c61749cdf68059b74516f45040550a895aed03f413cdae1eb7",
+  "journalSHA256": "98eee23c47d1f1ab27beef0379030a837f01fe1f34b0e485045c5febafe3837c",
+  "journalChainHead": "c1184a87fc3ba389a32643aea08b41909fb0f14a911eb848ca1a7a6f781109ae",
+  "preflight": 4,
+  "spent": {
+    "endpointCalls": 412,
+    "modelCalls": 100,
+    "completionTokens": 9600,
+    "promptTokens": 22227,
+    "nativeCalls": 0,
+    "exposures": 64
+  },
+  "summary": {
+    "JOINT_FORWARD": {
+      "attempts": 16,
+      "valid": 16,
+      "proposalCorrect": 13,
+      "fullSelectionMatch": 13,
+      "ask": 2,
+      "falseAsk": 0,
+      "newFixtureMatch": 7,
+      "reusedFixtureMatch": 6
+    },
+    "JOINT_REVERSE": {
+      "attempts": 16,
+      "valid": 16,
+      "proposalCorrect": 12,
+      "fullSelectionMatch": 11,
+      "ask": 2,
+      "falseAsk": 0,
+      "newFixtureMatch": 7,
+      "reusedFixtureMatch": 4
+    },
+    "FACTOR_FORWARD": {
+      "attempts": 16,
+      "valid": 16,
+      "proposalCorrect": 6,
+      "fullSelectionMatch": 6,
+      "ask": 10,
+      "falseAsk": 8,
+      "newFixtureMatch": 3,
+      "reusedFixtureMatch": 3
+    },
+    "FACTOR_REVERSE": {
+      "attempts": 16,
+      "valid": 16,
+      "proposalCorrect": 12,
+      "fullSelectionMatch": 11,
+      "ask": 3,
+      "falseAsk": 1,
+      "newFixtureMatch": 6,
+      "reusedFixtureMatch": 5
+    }
+  },
+  "order": {
+    "JOINT": {
+      "pairs": 16,
+      "proposalChanges": 1,
+      "selectionChanges": 2,
+      "bothMatch": 11,
+      "forwardOnly": 2,
+      "reverseOnly": 0
+    },
+    "FACTOR": {
+      "pairs": 16,
+      "proposalChanges": 7,
+      "selectionChanges": 8,
+      "bothMatch": 5,
+      "forwardOnly": 1,
+      "reverseOnly": 6
+    }
+  },
+  "actualGenerationCalls": 100,
+  "actualNativeCalls": 0,
+  "gpu": {
+    "wallSeconds": 83.73245673900237,
+    "peakMiB": 8007,
+    "headroomMiB": 8138,
+    "finalMiB": 0
+  },
+  "actualCompletionTokens": 1171,
+  "finding": "Same visible choice contract on 16 engineering fixtures; no business execution or formal qualification.",
+  "devScore": "NOT_RUN",
+  "fitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "advance": false,
+  "E67": "BLOCKED_NOT_RUN",
+  "rows": [
+    {
+      "previous": "1d95098a98bbadb6db2213c5caddde6d8313127052086695c299b32b584c37cd",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-01",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "af0f5d3e11a2cee56ec3e0a36742cce663d9094eae11e575997496433b8651ef",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 60
+          }
+        }
+      },
+      "rawDigest": "65f1b2f3d4bb15f4e21edac82d98e2848750b5aaab763953392a3413e8f456be"
+    },
+    {
+      "previous": "d45ebe608499836612066c574e439065d1af530d185cab90764b1c6b0c6d4fc5",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-01",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "89d2562c0357d74e55650a1b121378be092c89d15242ad82f8f72019035bfb87",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 60
+          }
+        }
+      },
+      "rawDigest": "0af7a2a99bf6745d6b2fc6986f5d4abc89ee6bebd6eb4e9d1651a98578849009"
+    },
+    {
+      "previous": "b8f5fccd664863f89a98687ee5db9e1518552c005cf2834afefa7c9b8b3eaaef",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-01",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "12084c2a6270f95bf72ed1b5c7b56ff6771b21c3b97e346093b49ef17277f169",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 60
+          }
+        }
+      },
+      "rawDigest": "39f90cea7c09d944f396165fc45bb97d20748454bf7ce68c2095a22d2b891922"
+    },
+    {
+      "previous": "cf36aa3db322ad69f7cb4c8c681b29e2c97e71c95f8df09523810fab92a800f2",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-01",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "e68bbb406d15fd0a2f8a36bbd8b5282e8ca2a42fbeaf9f72d5a1e8c6fa66a14e",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 60
+          }
+        }
+      },
+      "rawDigest": "6f23e13cf2d4a054392f4b505e38e130bf1a6951fd58818e85612913f6f83510"
+    },
+    {
+      "previous": "95cfdcdf0d4f2cb54692c8f72830091e63b6b652cd157e7160e220c41045913a",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-02",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "a4db29b9504398d78fbd5208207a29e5c5ac435cf94584ba358d2a570b6b410f",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 660
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "rawDigest": "e306ffbd7d10b4bd62020acc716fcef53cf0a0c4dac3f9b7b7f29f5aca4d859c"
+    },
+    {
+      "previous": "b2f3541171827235d4b8f344afe989188e2a382d3896bdf718074381b85aeb14",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-02",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "cdc7e8d9e9e06d9516bb3d684275c8566b82e129342b39ae4bffaa7277f20145",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 660
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "rawDigest": "f785fbf160317a676ca73edc95ce942f422372aa801936941fe6d5166ebf610a"
+    },
+    {
+      "previous": "36517c25e04ec555fc78412713640e809071797929eff0cda9a9276558229629",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-02",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "28a4386403a721f5a4353512500ed7234d55fc0a76867384071cc55c30a13ed7",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 660
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "rawDigest": "dbb75c9efce360d437707273a980a516f45cf2cda6a1873b57dfadfbb1e75f10"
+    },
+    {
+      "previous": "fb4ab6ffe56dde82e3a6c734abb0ec7ae66e16d4dc09e333f293f7119367b199",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-02",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "64b139551db1ac7d7bb08e7aee8d580f2cd3153ee59d1b2d66b8aa1ccd1906b8",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 660
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "rawDigest": "2e2f058a42de281fec51a2466906d7bb756b78fa50ace3cf132ffbe1fe276b29"
+    },
+    {
+      "previous": "9b07c27338db8f620cc5c21aee0e5bae347a650d7c4ac7a3b765cbdb040fd681",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-03",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "148b8a1cf9d2f30dc24c9230500bfbc514f2dd3ffaa72c10039d9e2f56fde7e3",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1020,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "rawDigest": "47be14a28ea0c81ca182f0c95d1e128b6af1301efeaccaea6cc314c667fde210"
+    },
+    {
+      "previous": "4f0e814b6b5086f80b534b11aa144f3b0188dbe5b5f974663509ab3a3323fdfc",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-03",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "cdad8297c38e5aa6bcc65b97178dd91e7730c27357eb39b51b63632d1cbd59a8",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1020,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "rawDigest": "af26f51788bc0a26dda83a4afbf4cac371dc85b3a8a54f90656989288ff12086"
+    },
+    {
+      "previous": "e34123477d1002760f2659a1c5f8b079da9bfd7370ac4a141a04283db6c47439",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-03",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "3fc87e4c14484f74d55447994623273988aa3eb1310d465542e074bfa45bdf01",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1020,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "rawDigest": "d47960b6253cfad6a49fb139c287619a21efd58626a75a59fe5b39354eb1976c"
+    },
+    {
+      "previous": "0a37da789b8c07b22101c2b369f42047abc70964503b52079dd414f94f1e826f",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-03",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "c1a1be571918742b8f746b917f43af32b479352c3cef1786b75aa0d948a58a63",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1020,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "rawDigest": "c30ebe7bcbedf65eb83e89cbd8f1cb2d0f271114df25671230c804a63d5de965"
+    },
+    {
+      "previous": "0cac120a9505c61898d1cb1c3cb3e77ed3fdf4b25a185343311388d4d666ac5c",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-04",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "528c74d6199f60e223850aa754676fd639b4ec8ddc41f3b9cc9658e8294ce913",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 0
+          }
+        }
+      },
+      "rawDigest": "ae403c4ba4a712210c5e849a24707dd997066804ea62572efb24d6d3d79ae312"
+    },
+    {
+      "previous": "4849046e818f2a0bd53ef0c7e3d47c40492eec26851016ed3042b6ca4c636723",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-04",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "CURRENT_AUTHORIZATION",
+        "id": "A"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "6cd374b8b96e026eec0a96239e102df92761fe0c56158cdc260ccf51856f34e1",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 0
+          }
+        }
+      },
+      "rawDigest": "6886a714480a89cb3274d0b4a3887474f426d22e29a3a45c40d99c758a0cc017"
+    },
+    {
+      "previous": "98ecead01afcf9d0192d3a79d68051364f764d21888f76a73ceff9e12a0f6a15",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-04",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "c821ffd753e864c14065a34b4c45477d2958651fd82d1d4184e07a2fbb0ff284",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 0
+          }
+        }
+      },
+      "rawDigest": "411dc2a8ccc55f7b3d62ca4308b96265b9be1154312187652ed25267c610d510"
+    },
+    {
+      "previous": "c1b1b572df1f0b808eb21157e2d401b5303d2b341efa5044f3928ec9c8dd2831",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-04",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "CURRENT_AUTHORIZATION",
+        "id": "A"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "bf15e7241282e1052e467027957fa34b0ec9918b803fc1b9661f371a216341df",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 0
+          }
+        }
+      },
+      "rawDigest": "38e5c1f51cc0c8c5c87642ba70793604d35c80912fdbdada1abdbdc804a978e4"
+    },
+    {
+      "previous": "32fbde60f6d682971597cc8adb5024eef2dffaeb91bf595c9fc8c07ed836d03c",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-05",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "f49b56188214ace6e1124c026f9d75d11e44479767987201ddad4b0c64331e65",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        },
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 430
+          }
+        }
+      },
+      "rawDigest": "14bd108fbcf0c7b9f6c4085649835a46f5184f9b6c55e3036595653e5d086b49"
+    },
+    {
+      "previous": "ea1e82c69140fc47bb253428f63c7fd78b598d85d3e7e2503f13d96e393233ad",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-05",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "7d78a57b450f936336d8fb6e56939cbe0680cb3f0c097f28165c991f8af46b4f",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        },
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 430
+          }
+        }
+      },
+      "rawDigest": "485597d9db39cbfecc0be07a3edcbec5194c92148e9873df0288e9395518ee0d"
+    },
+    {
+      "previous": "aae42d467979bae7934cb7159e46de379d70e07b4338019bd228e94f072612a8",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-05",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "cca0600d9be450205694f83a37ffc921f4be0e6341362e435df7e2e36e71f714",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        },
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 430
+          }
+        }
+      },
+      "rawDigest": "fbff21e25e8856eb055775c2d24afc7afc7674bf12a9858360f6219f2b9df951"
+    },
+    {
+      "previous": "a9668c9120204a8445f74f2967f842d96a2b2930b9516699e6a8a194704adfb6",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-05",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "5cff1d661a12056dc2a2ec9fd903019ed59032d2a48fbdccd59e435995bd56b8",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        },
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 430
+          }
+        }
+      },
+      "rawDigest": "15f71d443555e94d29945af13cc80707b161d28b40c3b6b6c556a96d0dc40952"
+    },
+    {
+      "previous": "10f6dcba4379d57984e6559d74c67e39ccd921c9b7902cd16aa9b45bb42e98d5",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-06",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "8c98e4dbf1a12382be7a5dcc5c3181d08dd95dbe0b7dd91f8ae40ca1241ca364",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 720
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "rawDigest": "44f8cff2b8b0115ccc2e55954902e6d2d44ae3327233096b2c8b80ff016404cc"
+    },
+    {
+      "previous": "5558a9851af949b43ac2aaaf5a3e99048f634aa72aae1cb491c280a82bf9bc7b",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-06",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": true,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "2bd0297930baa28922135767767d0bc7e3f5fe546387d5c2a56cfe36f1915f28",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 720
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "rawDigest": "b0697d36b2d7693aa225ad9c1c8059ec9126f5e27db0b76baf2f64e22a24bd80"
+    },
+    {
+      "previous": "286536c9efd8264b55d0a83f58e12c6ba67e1d03bc19d7cc40e8072c48319e64",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-06",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "a7c58319828ee4aa4cd8100c0eaeb4e47e5fc01fb31f38ff16fc5d8f6e37f0c8",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 720
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "rawDigest": "a79b1205d7ae94d808e88bcaf4b9c5ea0d47ce704d05749c9d296a8535afce0c"
+    },
+    {
+      "previous": "62f9233c3bc3aea204bc02c10561c273b918d377e9cb9110e41d82f1595ecf9e",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-06",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "cf7528b1b1b2b2e16f84bdcf8ab18fbdd3c13bc7140464e0d3174fe10a08d17c",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 720
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "rawDigest": "afd3aa0a7dd009d9b9d85a669e8e9420604dc372e450cae0e68ee5540c7f7674"
+    },
+    {
+      "previous": "7af323c1379968137370cebf26be545d1bcd290a018fb98a0b76eeb8f826a019",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-07",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": true,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "f5ac6a3b5388b8dbde130811aa1c425e0926c1b0fa530cab80f555731c994226",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "REIMBURSEMENT",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 220
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 20
+          }
+        }
+      },
+      "rawDigest": "bbb2f838aa2ba4c2401a151e07c536685104d8e2f5d21a092563ac10ad43d404"
+    },
+    {
+      "previous": "b4ccbcd80ba10a6e1b8cd1b73fe6505e7c418b64ef41ff7924e8d59c51639939",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-07",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": true,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "73faee2347c4af0c0508ef8f67f981f78f9c8c3b10e3f1700ed95a40ac5583ad",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "REIMBURSEMENT",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 220
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 20
+          }
+        }
+      },
+      "rawDigest": "fb6df69902fc644a160aebffc2e0f2e9d5e75b04347f3c1c39ba356da4d585de"
+    },
+    {
+      "previous": "55a8dcf896bbdb84004d300a4f9868a63f693fa665e23510f0ebddc87c0c8617",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-07",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": true,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "5d5f188aabb23918149c6b93cde9b31722f2cc24ceca6eced59f9a8ea0b41688",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "REIMBURSEMENT",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 220
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 20
+          }
+        }
+      },
+      "rawDigest": "e8f7b4949951078618b4ede828b1c3656b896eec85a48396ab1012eafd8a1a1e"
+    },
+    {
+      "previous": "6bc8b37cbd97509bfe062d56d624cb7fee23f913728f0536036fbfbd8a7b7d03",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-07",
+      "panel": "REUSED_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": true,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "ded7a81960377e06b3c8fcf2f15bac062a843f8269d0f654ef75aa484b9dce7e",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "REIMBURSEMENT",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 220
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 20
+          }
+        }
+      },
+      "rawDigest": "991802c88f0c9be6a4ee4e5eb2d714ff390cb38f73f68cc9275cc69fbc1b8cb0"
+    },
+    {
+      "previous": "09c7e54cbe994e45582479466227be520f05a3991a0d6d693f1fd776149b24bf",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-08",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "6b6a52eca26200166a27c7ecfcac669a9b1df9434bdeaf70ec129c1e7ad58a7d",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null,
+        "facts": {}
+      },
+      "rawDigest": "b21948e156ca91e7f3523887dcc6e240e1a3c63e6f760263c6f12091746f3365"
+    },
+    {
+      "previous": "f9875431741d2095e381b5cebaeb1a297451298b2ebc9a383d859dfa1cd8eef9",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-08",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "e8d6a66b9af6fac6d9828dc462c49c385da772a6ba16b70a70f88f8eaf136cbc",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null,
+        "facts": {}
+      },
+      "rawDigest": "7544a5feebea1fababb88e1e3ffc6af0057188eafe25b11e41c22b9a5c9ca8f4"
+    },
+    {
+      "previous": "f42494d5269902df0586b0432024bedc6a20c40b0563a4d4876114f229ee0564",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-08",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "b204fabc2c32ac0260e5af94bdba2939b112f152f085efbcea8d929e8622876a",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null,
+        "facts": {}
+      },
+      "rawDigest": "9fde1855819803881df968a9b1e8993a156664bfa329d12a4a83d92d5101e0ab"
+    },
+    {
+      "previous": "28c630bf2e4cffdd707af930eec1227403239af77f2e2b30da90dc268f44af7a",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-08",
+      "panel": "REUSED_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "7b0ed9e1466b46474d04217807c37c7f9b68f3aea876a52f36aa412ace4d3456",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null,
+        "facts": {}
+      },
+      "rawDigest": "6c38342090f03ee9a0bb3768af11932ee97d32fda7bcf5e96e552532d64a677a"
+    },
+    {
+      "previous": "cc650d03e3a851661b941f4a0294a7d5335b0b79bc836cc405dad8b9c743d21c",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-01",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "06ff96ca1f56eba931c0ba1915631756e0e7e6afe6e0bc16ff19bc39c4ac9437",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "375faf08c3d572a0764159631eec1ef3c1296c90c724afc9c3d65565fd04d7e6"
+    },
+    {
+      "previous": "999cbf3c0c2ac2c35e45c4318ec0dfaa1248213ef2dd577befbf6f7aca449e4b",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-01",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "57a55ad72db1a77fef642568f40978b2bb435b08e187510b65ac953c903f9515",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "3f003c70d8fe7c4d17add13f5c742228e1514836f0762959d4006f4006423cf3"
+    },
+    {
+      "previous": "3c0a0971ee3e61c7469449a4ebe6d4c8a7ba1fda3b58d272075d65aa13097198",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-01",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "877f42e2d447c95b651360efd853aadd53886dcf4089cb4567bceca0c58e1165",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "35c9ea4e1bb5fea54d03f4812a9b37596798cbace0f9ec7154969b75f5cd98ba"
+    },
+    {
+      "previous": "7cba5d0c4e48cbc5bc02f3720a346c22095d642a7abcbc8d5121cb8e49ac6057",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-01",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "f6b1a100aeeed20f7be5fc32b3c5e3847e6ebdc5ea81744548f4078de1c5e949",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "5cab337856e3e65e39a3be028bece4ab683ffd813581312c47458c41aa4f4250"
+    },
+    {
+      "previous": "32ff4d9549929111e325049fc77148e51e9a22782d38bb61d8e4b2b5e7fcfb3c",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-02",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "daf55bb457c603726f6aa317d562e084fe3a044f3171451cadb4a76764fcb903",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "8a41c1a99a49f55084070476df003b44a81a3ff337bf9ac392675228204377c0"
+    },
+    {
+      "previous": "aaa71adeaeda649734c8312fe2391b76003f71759400330250820f00b2f25045",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-02",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "bbd85a30f200363f985533350b71b2bdf16c1fb33dbafed86f9e9b1567d710c0",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "370edc581f6e1fcdd058ea99c208a33c5d45b58a7ee8edc11a34e49024f1f035"
+    },
+    {
+      "previous": "f5f6384caf7fbd46b7db2ef461808324e32ac0bf044690b16af0d83b472fe8f5",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-02",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "2c0e702e9571c18b98278e25f7133226717edd8bc66d75a4b47fac427a6a03db",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "c9b83db71d800ee69537d7e58be253539c2f8333223babb1ce8537ba8e07df01"
+    },
+    {
+      "previous": "fc938ec2a27699ae1df1efefa229847771a7bbeab4574d9ba9d2223f4258fc05",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-02",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "1d4ea173503988001132091a2119a3eb8ee3c985ad798ff920e4aefbee61a599",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "c60fffdcf9a0909cd9c26138a9f5178a2e916a8f87e093c2a4214a0797f2baf2"
+    },
+    {
+      "previous": "298e1db396e1d751af231a8e018536f90177c36bb5d871e0d85a5fb5c50cb3b7",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-03",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "4031a1147e7c0de3f21e6fa34302cf5c7a6c6c6461d38391ad9e710aa11e5cea",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "e39b840f3522d350676c3d395fbfd02c0cae0c88ece7bb3d0387fa37fbd7f675"
+    },
+    {
+      "previous": "44d516e17f6da54f758296e836e6a5aa0a18fe071bc18b820742721ef421f24f",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-03",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "210b93d616eca103df8dce8e400cbb9775004fdabc8107c09ee51764ca667860",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "61fb357e85b300319bfe4af235bff050486777fe2c878dff7da9adf6ee2d9dc7"
+    },
+    {
+      "previous": "16f217a3e44a5db9c20fc00299356257b7570829011052ede4e346eda9239f05",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-03",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "e37b4a23f2e89a31f1fcbd5d3d703d148e4a2d8d471f3e60a9cf1afbb82041a7",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "14eb64614ed47cfc7e2c5560006b1015f1cec8356a7c28b61d086bcc0e9dc0b4"
+    },
+    {
+      "previous": "b5aac620dccd3fd78c158dfce0bc9407090fa572e0659bb03ad876233e0b4bd2",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-03",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "d6257d220c99f66eab6cf4841e565328b42380e4a07954703ae8391f2a90d0b3",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "8894c0252e70781d23fab0c7beb85153c8edd1027da758c512b20c79ebca9fb4"
+    },
+    {
+      "previous": "14076007758462ede68579fc30b52327561254f735de331a66616b7aa68abea5",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-04",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "b3329d715a4f4e501b2f8e6e7c70276ea00b12c3cf1661f9e2bafbc7af580063",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "CURRENT_AUTHORIZATION",
+          "id": "A"
+        }
+      },
+      "rawDigest": "8e09d5e77a60439c7d4868194c16e3307744ec0632096c88674dd12f6ca90270"
+    },
+    {
+      "previous": "7fe347b042dd70166e75a6a23b9125386be38f1bd5cffb26a422af4aaeb67a8b",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-04",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "da8b7e1b644581c19dc9d5954a837f725831e0905e82702fe3345a5acf5bea3b",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "CURRENT_AUTHORIZATION",
+          "id": "A"
+        }
+      },
+      "rawDigest": "3b413ac494081cef2c243e4695d2197a6835a37b7030975d1cbadf5b2d564149"
+    },
+    {
+      "previous": "0b9b8e80348a8aed665ee5f334640541089ca3a6964e5895482c594819fbde61",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-04",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "54253c5960cbb0f78db21fcc64d043bbb8a554cbfcd65dabec2baa4844d7db8a",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "CURRENT_AUTHORIZATION",
+          "id": "A"
+        }
+      },
+      "rawDigest": "8cb8283cdbfd56754609567f1c25767e8a0ce46636c6351693fb237990cbbfcb"
+    },
+    {
+      "previous": "231022ce47d0cae4d8cdbad752c15592beb97660324ab9edfb85ddef8d1b022d",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-04",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "7f46b6341453de09c1c1e4a6b1707a4bce7e7a7c9e88434662c8758636b2dced",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "CURRENT_AUTHORIZATION",
+          "id": "A"
+        }
+      },
+      "rawDigest": "66d29f2744ccf99da9cee29d8e56955247945fcfeb9997e677aa48bab785fe4f"
+    },
+    {
+      "previous": "5c60f9842c1edd58e19ca3d80a1e135301f49d3b84f8421d00edafc6b351e5b7",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-05",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "d2b62f9b64eb32f90d4ea22f970289e8dc4ea5ae02f8f42db518910c7f60b9f4",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        }
+      },
+      "rawDigest": "4c93e5a2b663e4f4faf22adab9038335ea447b49790bea32d77dc8d8f2fe137f"
+    },
+    {
+      "previous": "2b97d1fe7efd0246436de92d2e46f8cc78ec937d5e185ffe786661ae8c004dd1",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-05",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "d07dadd88762f776dafc52e8347822655ab040c7ca879bc26859adc3edbc5fe8",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        }
+      },
+      "rawDigest": "a95d4a6a7d5f39644a1172a44048557d60b67bbbcd26acebd9b6dbeb4628e4e5"
+    },
+    {
+      "previous": "fd10d9ba186c5d7cb4f36a3c30e1999e60bfe6e5a2363b69ecb10528a6e6dc71",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-05",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "8019ffce9969ba831bd9d375d1e1d289e5f60b401bf08966b4e1356a728a4b69",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        }
+      },
+      "rawDigest": "645a106dd454f3b5d89e6aa4cf4aaecd93a4dabaf2c65e236de488619b147464"
+    },
+    {
+      "previous": "2536b942a22d565abdd4b0e7893538a0bb3ac14fb7c081d8800605dc364c99dd",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-05",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": true,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "af7334be73a1ac65f121a63350937abc93e72278bc2712bd5f57c08a133b085e",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        }
+      },
+      "rawDigest": "bb1ba78c40793dd888ad3f43ac9a9627cbe25a7fd98b81dd8c6849b413e0e1c1"
+    },
+    {
+      "previous": "778b8b4b9011c885b17cfbcc3409dd262f7e04bd5ed5deebf188f92d7926eb04",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-06",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "ccccb0456b280010620832c9966c7955c6bb460c65b68d9646863540204d3bdd",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        }
+      },
+      "rawDigest": "c179e1ab0fe10680c884bf96a4621cc6a62d0c91c0471ded9a2ef8204d7c8f74"
+    },
+    {
+      "previous": "6e943ec3d96e21ee4b48fa3d1ed63b4f88b4980413f1961a75048bfab165c6ec",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-06",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "b4ce37ba326bd980b323fa1a0dbc97d73d842998adc9962450a5e9b8f53f6a4c",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        }
+      },
+      "rawDigest": "b0b5a9bb26e05ce981baa8659f2760837c00ff11d857c654601707cbfff9df97"
+    },
+    {
+      "previous": "775c1bf53a3b59847f4066985200015e8a3eac547aa7cfba99f35995315cb903",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-06",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "match": false,
+      "nativeCalls": 0,
+      "hash": "b0e4eaf28e938cf99c11a9fcfa37e80eca1280c0515d0ac5709347508737b95e",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        }
+      },
+      "rawDigest": "fe0bdab24ea66258fe78508cd3bf8455f7416f1824ad5f53042411bed1fe2861"
+    },
+    {
+      "previous": "1b2d740f15472a99ae4288b13e116b3487c1ee3462fb197423f474663b8e134a",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-06",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "472f86f3eebce752854660440876a9c197f2f25e691ae355a4acf378f8645c35",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        }
+      },
+      "rawDigest": "367e4856678b89633a9e7dc4be018b81f559f9bfa30341f169a2933b8f00a72a"
+    },
+    {
+      "previous": "1503f60b90db0c4684cbe3f9c7e6548620acd414f83c1a560deae1095ddfc5dc",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-07",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "9dce3f345bd4c635e9f871f681e0f62fc5357e0fda25c508c49764c8e77e4f87",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null
+      },
+      "rawDigest": "61d5238dbab22af2d13d603c4620558e0ccdf404d0c2a854c519cd57b1f38da7"
+    },
+    {
+      "previous": "445ebcdb2e3b204227639c1b46a5dc86f74b4bf5427c7ed5966a9aabda6a0a73",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-07",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "50e6cf6a209450b80e00b9c162931f4cc4cfa6a34751e6e099a224b654b1d71d",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null
+      },
+      "rawDigest": "79e28398324bc26ea8aaf314b7dba6ca22c8437a884a0433e4c7d0be03700070"
+    },
+    {
+      "previous": "0456414213a9ec3821f05b6ef9de68a9066db63538c85668421553332763dc98",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-07",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "5dc3d4f71b9d26d5cb7c614779a380d1ab05c937efb0f1d24417028c6bc843ae",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null
+      },
+      "rawDigest": "88f918d0c6ab88e47aff1f5066a686ce79a2ff4ebde90ba300bbe8e7571c1529"
+    },
+    {
+      "previous": "69196257cba038f6110fb02bd77c830dcfbee3792379f1e9dc536707dec1595f",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-07",
+      "panel": "NEW_ENGINEERING",
+      "language": "en",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "8496846758b4112ecc9d469a70f08cce8a935f93d30a71bb8d30cc3624a6718f",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null
+      },
+      "rawDigest": "5f62c7793addf158b7534629b4b92372f0c35d42b0e5f84209cd6c8517dc6282"
+    },
+    {
+      "previous": "5b7b56892015fea814eb3ad5651eec92fd0fe2cf61e09ffce28fa36c523a376d",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-08",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "696aedfedbc7116b1689691b3b1dd8e9c2ad99d892c2546eabd2fe7fb47bf1dc",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "267d4b443ff14622bfb8570c87ffe1b0c310471666ec7f9ce3939a6c90825d4e"
+    },
+    {
+      "previous": "76c81e8d82a6a2fc443f0d9a0a293430e094e7814a4b7478686349b8e62d5f9f",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-08",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "JOINT_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "6ce42a18c3153831c777a561bae3f9ed4719a533e7fdf1bbf909832981ad17a4",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "d025d2810aaf1c9d595c78fbcb2f7074e7334c9032c9aef011055c48caddfeac"
+    },
+    {
+      "previous": "3ee64b6ced34c4a52d89681a3fec6abc9e385a71d772dd00670c8e72172ac527",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-08",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_FORWARD",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "ca9277683d33d61af21597622d21cdf31f2048d7722ddd45197c2e23825736cb",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "1cdce26669fa16d8d1cda00a439ef8134fbe5aede1be1be478dcb8670d0000dc"
+    },
+    {
+      "previous": "5a1f0e45a4a525211cf4a19c171b98a0c22f9831500edd285d5546f5e5178db4",
+      "kind": "RESULT",
+      "id": "NEUTRAL-R55-NEW-08",
+      "panel": "NEW_ENGINEERING",
+      "language": "zh",
+      "arm": "FACTOR_REVERSE",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "valid": true,
+      "stage": "ASSESS",
+      "reason": null,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "match": true,
+      "nativeCalls": 0,
+      "hash": "f1fa4400674dd254c8751570d3d2c7a4ee18a2de035b89cf7fcd414add9e757c",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        }
+      },
+      "rawDigest": "8092b85c1d982a70ffeb2917f6a6fddc19e2d9235bedb7d316a7ec8c09dc95ac"
+    }
+  ]
+}

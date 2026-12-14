@@ -1,0 +1,46 @@
+{
+  "schema": "dh-r52-m136-a3-cpt-execution/v1",
+  "status": "ACTUAL_CPT_STAGE_COMPLETE_EXACT_SFT_RESUME_STARTED",
+  "sourceHead": "066512a132127833078cb9aabf4585f2c2af909c",
+  "actualCptJob": {
+    "id": "job_01M97WDAN2001GB6KH26HM34NS",
+    "exitCode": 0
+  },
+  "actualSftJob": {
+    "id": "job_01M97WN9RY00TDWYCQWFAK9H69",
+    "status": "STARTED_NOT_TERMINAL"
+  },
+  "recipeSha256": "03fba9f946aa16754ec7a93436dbd07570d6e978e2d60e21a166a5ce1e4f87de",
+  "receipt": {
+    "path": "examples/evolution/decision-model/r52-language/m136-a3-cpt-stage-receipt.json",
+    "sha256": "9d7aa3f7a8d11e3471d9a08857f4c7dce7289c379b9ab6c7f4507c63c459007e",
+    "blob": "1e3350539572831e21b5a7e0d91fa424962b739e"
+  },
+  "adapter": {
+    "path": "examples/evolution/decision-model/r52-language/m136-a3-cpt-adapter.safetensors",
+    "sha256": "ef4cc1de2e2ff1725de45129f914d9cd0b0e2432c056693714b0981e1f32c2fb",
+    "blob": "8456bb9b7e19b338bd87ab06958780ad08226e20",
+    "bytes": 2900784,
+    "trainableParameters": 724992,
+    "tensorCount": 8
+  },
+  "phase": {
+    "rows": 96,
+    "updates": 24,
+    "lossBefore": 1.2293847903169488,
+    "lossAfter": 0.9757003389531742,
+    "lossUnit": "weighted per-row NLL/UTF8 bytes",
+    "groups": 3,
+    "targetTokens": 20539
+  },
+  "traceOrderVerified": 24,
+  "peakAllocatedBytes": 11270356992,
+  "actualCptUpdates": 24,
+  "actualSftUpdatesCredited": 0,
+  "heldout": "NOT_READ",
+  "limits": [
+    "CPT checkpoint can be consumed by SFT; not full A3 fit or language qualification.",
+    "A2/A3 byte-normalized losses are not proof of relative semantic ability; tokenizer and output support differ.",
+    "Failed M134 remains historical; 24 verified updates credited only to recovered successful M135 run."
+  ]
+}

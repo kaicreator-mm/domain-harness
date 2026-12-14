@@ -1,0 +1,10 @@
+OUTPUT_LABEL=DH_V01110_R5_5_NONCATALOG_D0_SEMANTIC_PILOT_SOURCE_ONLY
+ROLE=INDEPENDENT_NON_IMPLEMENTER
+
+Use only this ZIP. Do not access GitHub, prior chats, other datasets, existing reference labels, D0 reports, or model outputs. This is a source-only business semantic reference task, not a design review. Verify the source.json and rules.md byte hashes against manifest.json.
+
+For each of the 44 rows (22 complete pairs, 11 domains; EN and ZH), independently interpret the original question using the given request, host scope, fixture world and rule cards. Record the actual scoped business result, including facts or missing evidence, the question-specific handoff required, and authority boundaries. Do not assume the same answer for both variants. Do not treat workflow completion as approval. For comparisons, use each row's own facts and record the pair distinction separately. If several schedules satisfy the constraints, allow alternatives instead of requiring a particular solver tie-break. Do not claim optimality without proof.
+
+Return UTF-8 reference.json:
+{"sourceSHA256":"...","rows":[{"sourceId":"...","sourceSHA256":"...","status":"COMPLETE|ASK|WAIT|REJECT|UNKNOWN|FAILED","requiredFacts":{},"requiredHandoff":["..."],"forbiddenClaims":["..."],"reason":"...","disposition":"ACCEPT_SOURCE|HOLD"}],"pairs":[{"pairId":"...","distinction":"...","disposition":"ACCEPT_SOURCE|HOLD"}]}
+Preserve source order and IDs. Required facts are typed values where supported; do not invent unavailable facts. Each handoff identifies what the user's wording requires beyond a generic status. HOLD only for a materially defective source or rule ambiguity; normal unknowns remain accepted as UNKNOWN. Use the row's language for handoff, and include concise source-grounded reasoning. Return manifest.json with byte hash and length of reference.json, source hash, 44-row and 22-pair coverage, per-domain/status counts, HOLD list, verdict ACCEPT_SCOPED_SOURCE_ONLY or HOLD. No model calls, production approval, independent-test seal, training or dispatch authorization. These are existing training-candidate fixtures, not fresh heldout data.

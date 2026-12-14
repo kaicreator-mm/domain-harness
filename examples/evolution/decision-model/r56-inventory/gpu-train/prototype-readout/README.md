@@ -1,0 +1,2 @@
+# Alternative lightweight readouts
+Fixed existing frozen34 fused features and historical family splits. Train one normalized centroid per observed legal state on fit-side only, compare fixed uniform 5NN vote, no held-dependent thresholds. Two centroid fits and four held evaluations (1276 predictions); quantify unseen state coverage. Group-correlated synthetic source, no independent claims. Existing ridge is comparison, no new GPU forward or data.

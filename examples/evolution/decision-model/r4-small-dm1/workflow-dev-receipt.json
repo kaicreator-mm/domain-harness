@@ -1,0 +1,1114 @@
+{
+  "schema": "dh-r4-dm1-sdk-workflow-development/v1",
+  "status": "ACTUAL_NATIVE_WORKFLOW_DEV_NOT_QUALIFIED",
+  "split": "validation",
+  "cases": 28,
+  "complete": 23,
+  "ask": 5,
+  "parity": 28,
+  "modelCalls": 37,
+  "nativeEvidenceCalls": 37,
+  "nativeSolverCalls": 23,
+  "effects": 0,
+  "invalidProposal": {
+    "status": "REJECT",
+    "reason": "NATIVE_MASK",
+    "trace": [],
+    "cost": 0,
+    "evidenceCalls": 0,
+    "solverCalls": 0,
+    "modelCalls": 1,
+    "effects": 0,
+    "runId": "45efd43a-0e74-4039-8c28-0722e33d388a",
+    "scopeId": "f81b1e12-3188-4df5-bbe5-20026ca379ca"
+  },
+  "modelSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+  "solverSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+  "runnerSha256": "bb8113c57436996eb12ff793244ba9cc70f3c2c087b21320546140306b0a00ad",
+  "workflowSha256": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9",
+  "featureSha256": "aa8ab07173f69af107693144ff273ecb927fe0e62ad8462ed5597b736155677e",
+  "scope": "Ordinary StandardWorkflowSession, structured scoring, simulator measurement outcomes, actual native solver, no train or independent-test inputs at runtime. No production qualification.",
+  "rows": [
+    {
+      "family": "B-validation-1-1",
+      "world": "B-validation-1-1-w1",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 6,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 1,
+          "a-qc": 3,
+          "b-inspection": 1,
+          "b-repair": 3,
+          "b-qc": 5
+        },
+        "makespan": 6,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 0,
+      "solverCalls": 1,
+      "modelCalls": 0,
+      "effects": 0,
+      "runId": "9d446e80-0402-4e45-a737-7edcd406b87f",
+      "scopeId": "93045235-e911-43a0-860d-dc4cf30df325"
+    },
+    {
+      "family": "B-validation-2-1",
+      "world": "B-validation-2-1-w1",
+      "error": 1,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 1,
+          "a-repair": 3,
+          "a-qc": 6,
+          "b-inspection": 0,
+          "b-repair": 1,
+          "b-qc": 3
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 3
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "ab513200-d892-4e8a-b08f-862360eeb690",
+      "scopeId": "3878bedb-04fd-4ec9-b813-bbf95ef5cb28"
+    },
+    {
+      "family": "B-validation-2-1",
+      "world": "B-validation-2-1-w2",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 1,
+          "a-repair": 3,
+          "a-qc": 6,
+          "b-inspection": 0,
+          "b-repair": 1,
+          "b-qc": 3
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 3
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "37565000-7962-4ef9-ac48-eddc8af679dc",
+      "scopeId": "2e53d260-fe53-49d5-8067-b3e39c5ad24e"
+    },
+    {
+      "family": "B-validation-3-1",
+      "world": "B-validation-3-1-w1",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 5,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 1,
+          "a-qc": 3,
+          "b-inspection": 1,
+          "b-repair": 3,
+          "b-qc": 4
+        },
+        "makespan": 5,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "read-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 1
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "ffbff9b0-52da-42fa-9b29-82cda6057f37",
+      "scopeId": "17fe91a6-c30e-4569-8e6e-b9dfc6e43ef4"
+    },
+    {
+      "family": "B-validation-3-1",
+      "world": "B-validation-3-1-w2",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 6,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 1,
+          "a-qc": 3,
+          "b-inspection": 1,
+          "b-repair": 3,
+          "b-qc": 5
+        },
+        "makespan": 6,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "read-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "18abe5ba-f11d-4581-a6b2-07f305d961cc",
+      "scopeId": "89aaf1b5-ffd9-4147-93c0-0444945008a7"
+    },
+    {
+      "family": "B-validation-3-1",
+      "world": "B-validation-3-1-w3",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 1,
+          "a-qc": 3,
+          "b-inspection": 1,
+          "b-repair": 3,
+          "b-qc": 6
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "read-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 3
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "bdbfe782-2917-4b72-b427-5565e678b113",
+      "scopeId": "a8295623-ebb6-493b-a47a-d929d9047760"
+    },
+    {
+      "family": "B-validation-4-1",
+      "world": "B-validation-4-1-w1",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 9,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 4,
+          "a-qc": 6,
+          "b-inspection": 2,
+          "b-repair": 6,
+          "b-qc": 8
+        },
+        "makespan": 9,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "974dc0bc-5a0c-4681-ba17-091b28746425",
+      "scopeId": "04d1f284-7c7d-48a0-b1f0-92c05d923c36"
+    },
+    {
+      "family": "B-validation-4-1",
+      "world": "B-validation-4-1-w2",
+      "error": 1,
+      "status": "COMPLETE",
+      "makespan": 9,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 4,
+          "a-qc": 6,
+          "b-inspection": 2,
+          "b-repair": 6,
+          "b-qc": 8
+        },
+        "makespan": 9,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "e05f7274-6280-4b6a-9491-a3dfe8a025f3",
+      "scopeId": "6c9ababd-c107-4f6e-b809-16d01d51d854"
+    },
+    {
+      "family": "B-validation-5-1",
+      "world": "B-validation-5-1-w1",
+      "error": null,
+      "status": "ASK",
+      "trace": [
+        {
+          "choice": "stop-ask",
+          "origin": "NATIVE",
+          "status": "ASK"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 0,
+      "solverCalls": 0,
+      "modelCalls": 0,
+      "effects": 0,
+      "runId": "6ccb11c3-fc01-430c-98ba-7fa357b09f39",
+      "scopeId": "37188d19-5831-416d-aca4-23fc9430ab7d"
+    },
+    {
+      "family": "B-validation-5-1",
+      "world": "B-validation-5-1-w2",
+      "error": null,
+      "status": "ASK",
+      "trace": [
+        {
+          "choice": "stop-ask",
+          "origin": "NATIVE",
+          "status": "ASK"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 0,
+      "solverCalls": 0,
+      "modelCalls": 0,
+      "effects": 0,
+      "runId": "2e980718-cc0e-424d-9807-f4d66d68c1dc",
+      "scopeId": "c0d2436e-d835-48cf-a781-16351dcff670"
+    },
+    {
+      "family": "B-validation-6-1",
+      "world": "B-validation-6-1-w1",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 1,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 0,
+          "b-repair": 1,
+          "b-qc": 3
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "7d026264-87f8-4c4e-94cd-510ba5fe2a2f",
+      "scopeId": "13a650a3-7c6e-4588-9fb9-2edd0d056af8"
+    },
+    {
+      "family": "B-validation-6-1",
+      "world": "B-validation-6-1-w2",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 1,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 0,
+          "b-repair": 1,
+          "b-qc": 3
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "9dbb6b59-5cb4-435f-bfb9-080bda7b46c1",
+      "scopeId": "814ee97b-d21d-4fc4-96fa-5ec3e396f21d"
+    },
+    {
+      "family": "B-validation-6-1",
+      "world": "B-validation-6-1-w3",
+      "error": 1,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 1,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 0,
+          "b-repair": 1,
+          "b-qc": 3
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "ebe35063-c67b-4f8a-a5fc-7e3820afd233",
+      "scopeId": "97e6d9c8-cd20-449a-83ee-dab6735801a4"
+    },
+    {
+      "family": "B-validation-6-1",
+      "world": "B-validation-6-1-w4",
+      "error": 1,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 1,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 0,
+          "b-repair": 1,
+          "b-qc": 3
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "fbf145e5-67a5-4da5-8d36-d26fcd9282e0",
+      "scopeId": "ef23db6c-c1e1-415f-bb19-f40623522bb9"
+    },
+    {
+      "family": "B-validation-6-1",
+      "world": "B-validation-6-1-w5",
+      "error": 1,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 1,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 0,
+          "b-repair": 1,
+          "b-qc": 3
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "c72c4e64-9c78-4fae-86a6-bea4421f3448",
+      "scopeId": "deb7b4f5-238c-4dcf-acc9-a27cc1d8a55f"
+    },
+    {
+      "family": "B-validation-6-1",
+      "world": "B-validation-6-1-w6",
+      "error": 2,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 1,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 0,
+          "b-repair": 1,
+          "b-qc": 3
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "estimate-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 0,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "1a79baba-5fb4-4916-ad8e-344b89ad5b8e",
+      "scopeId": "6d1e7a31-dd4e-48b2-b252-c2d0aa833179"
+    },
+    {
+      "family": "B-validation-7-1",
+      "world": "B-validation-7-1-w1",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 8,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 2,
+          "b-repair": 5,
+          "b-qc": 7
+        },
+        "makespan": 8,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 3,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "5354dce2-9664-45b8-9273-5c9eda472bbd",
+      "scopeId": "4189044f-6ab0-4f0b-9839-cc3b7af2008b"
+    },
+    {
+      "family": "B-validation-7-1",
+      "world": "B-validation-7-1-w2",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 8,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 2,
+          "b-repair": 5,
+          "b-qc": 7
+        },
+        "makespan": 8,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 3,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "005b8ad3-aedb-4434-b76e-4fc7610ac5be",
+      "scopeId": "0c21fc16-a993-493f-9018-9d509d05f0e3"
+    },
+    {
+      "family": "B-validation-7-1",
+      "world": "B-validation-7-1-w3",
+      "error": 1,
+      "status": "COMPLETE",
+      "makespan": 8,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 3,
+          "a-qc": 5,
+          "b-inspection": 2,
+          "b-repair": 5,
+          "b-qc": 7
+        },
+        "makespan": 8,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 3,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "bdb57232-2c9d-4123-b2e6-5a2586573aaf",
+      "scopeId": "9ae80cf0-c232-4d45-ac78-a0e82a840478"
+    },
+    {
+      "family": "B-validation-7-1",
+      "world": "B-validation-7-1-w4",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 9,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 3,
+          "a-qc": 6,
+          "b-inspection": 2,
+          "b-repair": 6,
+          "b-qc": 8
+        },
+        "makespan": 9,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 3
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 3,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "fa7885cb-d8a4-42a2-8ebb-9a7d66ad3888",
+      "scopeId": "9763ce57-570a-4d53-8632-322511b1a573"
+    },
+    {
+      "family": "B-validation-7-1",
+      "world": "B-validation-7-1-w5",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 9,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 3,
+          "a-qc": 6,
+          "b-inspection": 2,
+          "b-repair": 6,
+          "b-qc": 8
+        },
+        "makespan": 9,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 3
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 3,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "29c2d73f-dd38-40c2-8a97-9c1e16610ddf",
+      "scopeId": "a225f3c4-0d53-4c76-b8af-1fc5cc8e89f8"
+    },
+    {
+      "family": "B-validation-7-1",
+      "world": "B-validation-7-1-w6",
+      "error": 1,
+      "status": "COMPLETE",
+      "makespan": 9,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 3,
+          "a-qc": 6,
+          "b-inspection": 2,
+          "b-repair": 6,
+          "b-qc": 8
+        },
+        "makespan": 9,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "estimate-duration:b-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 3
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 3,
+      "evidenceCalls": 2,
+      "solverCalls": 1,
+      "modelCalls": 2,
+      "effects": 0,
+      "runId": "15451893-53b9-4109-8641-4e334cb3b5c2",
+      "scopeId": "a2794960-35d2-4941-bedd-f8bd55d4b811"
+    },
+    {
+      "family": "B-validation-8-1",
+      "world": "B-validation-8-1-w1",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 5,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 1,
+          "a-qc": 2,
+          "b-inspection": 1,
+          "b-repair": 2,
+          "b-qc": 4
+        },
+        "makespan": 5,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 1
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "cbd58a50-8044-443b-9b52-ed3e0d606a70",
+      "scopeId": "4a4e3908-ec21-417a-86bb-1eaee461c37b"
+    },
+    {
+      "family": "B-validation-8-1",
+      "world": "B-validation-8-1-w2",
+      "error": null,
+      "status": "ASK",
+      "trace": [
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "UNKNOWN",
+          "observedDuration": null
+        },
+        {
+          "choice": "stop-ask",
+          "origin": "NATIVE",
+          "status": "ASK"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 0,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "a11392fe-f74b-4810-9720-61dc738711c0",
+      "scopeId": "cfe5f33e-a104-41ca-b8f3-18a7fda43219"
+    },
+    {
+      "family": "B-validation-8-1",
+      "world": "B-validation-8-1-w3",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 6,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 1,
+          "a-qc": 3,
+          "b-inspection": 1,
+          "b-repair": 3,
+          "b-qc": 5
+        },
+        "makespan": 6,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 2
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "d721eabe-6ff8-4ebe-9e46-e0aa3890eec4",
+      "scopeId": "521e28d4-f57b-49dd-86c9-9d69a97d46a3"
+    },
+    {
+      "family": "B-validation-8-1",
+      "world": "B-validation-8-1-w4",
+      "error": null,
+      "status": "ASK",
+      "trace": [
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "UNKNOWN",
+          "observedDuration": null
+        },
+        {
+          "choice": "stop-ask",
+          "origin": "NATIVE",
+          "status": "ASK"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 0,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "cc15c8a4-e40e-4597-bd17-7475c9986056",
+      "scopeId": "22d441a2-fb80-4ca4-8ad4-e0563eadc2c4"
+    },
+    {
+      "family": "B-validation-8-1",
+      "world": "B-validation-8-1-w5",
+      "error": 0,
+      "status": "COMPLETE",
+      "makespan": 7,
+      "plan": {
+        "starts": {
+          "a-inspection": 0,
+          "a-repair": 1,
+          "a-qc": 4,
+          "b-inspection": 1,
+          "b-repair": 4,
+          "b-qc": 6
+        },
+        "makespan": 7,
+        "solver": "native-bounded-schedule-v1"
+      },
+      "trace": [
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "COMPLETE",
+          "observedDuration": 3
+        },
+        {
+          "choice": "solve-forecast",
+          "origin": "NATIVE",
+          "status": "COMPLETE"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 1,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "efe8bbcb-4d3e-4e92-9d61-b870ffb26934",
+      "scopeId": "58fbfa82-2c08-46c8-9bf3-8a3e2ce23234"
+    },
+    {
+      "family": "B-validation-8-1",
+      "world": "B-validation-8-1-w6",
+      "error": null,
+      "status": "ASK",
+      "trace": [
+        {
+          "choice": "read-duration:a-repair",
+          "origin": "POLICY",
+          "status": "UNKNOWN",
+          "observedDuration": null
+        },
+        {
+          "choice": "stop-ask",
+          "origin": "NATIVE",
+          "status": "ASK"
+        }
+      ],
+      "cost": 1,
+      "evidenceCalls": 1,
+      "solverCalls": 0,
+      "modelCalls": 1,
+      "effects": 0,
+      "runId": "96cbcec2-4d94-4e70-968a-4ba6b283fd25",
+      "scopeId": "8d29eca1-e0fb-45fe-a7bf-94005ee630a1"
+    }
+  ]
+}

@@ -1,0 +1,1394 @@
+{
+  "schema": "dh-domain-foundation-candidate-inventory/v3",
+  "status": "RESEARCH_PROPOSAL_NOT_ADMISSION",
+  "maxTotalParametersExclusive": 10000000000,
+  "languages": [
+    "zh",
+    "en",
+    "my"
+  ],
+  "bandsB": [
+    [
+      0,
+      0.3
+    ],
+    [
+      0.3,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      10
+    ]
+  ],
+  "existingEvidence": "R01–R13; existing source pins in actual receipts, not new admission",
+  "candidates": [
+    {
+      "name": "mmBERT-small",
+      "nominalB": 0.14,
+      "architecture": "encoder",
+      "source": "jhu-clsp/mmBERT-small",
+      "start": "pretrained",
+      "priority": "encoder-control",
+      "languageEvidence": "1800+ pretraining languages; exact my coverage/task ability to verify",
+      "url": "https://huggingface.co/jhu-clsp/mmBERT-small",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2025-08-21T15:05:56.000Z",
+        "lastModified": "2025-10-17T16:06:00.000Z",
+        "license": "mit",
+        "gated": false,
+        "checkpointStoredElements": null,
+        "storedElementsByDtype": null,
+        "architecture": [
+          "ModernBertForMaskedLM"
+        ],
+        "modelType": "modernbert",
+        "customModelCode": false
+      },
+      "tokenizerPreflight": {
+        "status": "AUTHORED_DIAGNOSTIC_ONLY",
+        "vocabSize": 256000,
+        "languages": {
+          "en": {
+            "tokens": 36,
+            "graphemes": 177,
+            "bytes": 177,
+            "unknown": 0,
+            "exactRoundTrip": 0
+          },
+          "zh": {
+            "tokens": 39,
+            "graphemes": 50,
+            "bytes": 150,
+            "unknown": 0,
+            "exactRoundTrip": 0
+          },
+          "my": {
+            "tokens": 116,
+            "graphemes": 87,
+            "bytes": 397,
+            "unknown": 0,
+            "exactRoundTrip": 0
+          },
+          "mixed": {
+            "tokens": 52,
+            "graphemes": 67,
+            "bytes": 129,
+            "unknown": 0,
+            "exactRoundTrip": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Gemma-3-270m",
+      "nominalB": 0.27,
+      "architecture": "decoder",
+      "source": "google/gemma-3-270m",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "140+ family languages; my task ability unverified; Gemma terms",
+      "url": "https://huggingface.co/google/gemma-3-270m",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "mDeBERTa-v3-base-mnli-xnli",
+      "nominalB": 0.278811651,
+      "architecture": "cross-encoder",
+      "source": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "start": "NLI posttrained",
+      "priority": "existing-control",
+      "languageEvidence": "R12/R13 actual en/zh; my unverified",
+      "url": "https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "existing NLI grouped ranking",
+          "D1",
+          "D3"
+        ],
+        "status": "EXISTING_SCOPED_RANKING_EVIDENCE_NOT_QUALIFIED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "XLM-R-base",
+      "nominalB": 0.278,
+      "architecture": "encoder",
+      "source": "FacebookAI/xlm-roberta-base",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "XLM-R documented Burmese pretraining language",
+      "url": "https://github.com/facebookresearch/XLM",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "mmBERT-base",
+      "nominalB": 0.307,
+      "architecture": "encoder",
+      "source": "jhu-clsp/mmBERT-base",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "1800+ languages; isolate base from existing Laya head",
+      "url": "https://huggingface.co/jhu-clsp/mmBERT-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Laya",
+      "nominalB": 0.321908995,
+      "architecture": "encoder native typed head",
+      "source": "existing pinned R3 base",
+      "start": "decision-posttrained",
+      "priority": "existing-control",
+      "languageEvidence": "actual en/zh, Burmese unverified",
+      "url": "MODEL_RESEARCH_PRIORITY.md",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "existing native typed head",
+          "D2",
+          "D3"
+        ],
+        "status": "EXISTING_SCOPED_NATIVE_EVIDENCE_NOT_QUALIFIED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Qwen3-0.6B-Base",
+      "nominalB": 0.6,
+      "architecture": "decoder",
+      "source": "Qwen/Qwen3-0.6B-Base",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "Qwen3 family explicitly lists Burmese; task verify",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Qwen3-Reranker-0.6B",
+      "nominalB": 0.6,
+      "architecture": "decoder ranker",
+      "source": "Qwen/Qwen3-Reranker-0.6B",
+      "start": "ranking posttrained",
+      "priority": "reserve-control",
+      "languageEvidence": "multilingual; verify Burmese task and abstention",
+      "url": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Qwen3-1.7B-Base",
+      "nominalB": 1.7,
+      "architecture": "decoder",
+      "source": "Qwen/Qwen3-1.7B-Base",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "Qwen3 family explicitly lists Burmese",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Gemma-3-1b",
+      "nominalB": 1,
+      "architecture": "decoder",
+      "source": "google/gemma-3-1b-pt",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "multilingual family, my task unverified; Gemma terms",
+      "url": "https://gemma.ai/models/gemma-3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Tiny Aya Base",
+      "nominalB": 3.35,
+      "architecture": "decoder",
+      "source": "CohereLabs/tiny-aya-base",
+      "start": "pretrained",
+      "priority": "research-only reserve",
+      "languageEvidence": "70+ languages; verify my; CC-BY-NC + AUP",
+      "url": "https://huggingface.co/CohereLabs/tiny-aya-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Tiny Aya Water",
+      "nominalB": 3.35,
+      "architecture": "decoder",
+      "source": "CohereLabs/tiny-aya-water",
+      "start": "regional posttrained",
+      "priority": "research-only reserve",
+      "languageEvidence": "regional multilingual comparator; verify my; CC-BY-NC + AUP",
+      "url": "https://huggingface.co/CohereLabs/tiny-aya-water",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Qwen3-4B-Base",
+      "nominalB": 4,
+      "architecture": "decoder",
+      "source": "Qwen/Qwen3-4B-Base",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "Qwen3 family explicitly lists Burmese",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Qwen3-8B-Base",
+      "nominalB": 8,
+      "architecture": "decoder",
+      "source": "Qwen/Qwen3-8B-Base",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "Qwen3 family explicitly lists Burmese",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Apertus-8B",
+      "nominalB": 8,
+      "architecture": "decoder",
+      "source": "swiss-ai/Apertus-8B-2509",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "1000+ languages; check my task; Apache-2.0",
+      "url": "https://huggingface.co/swiss-ai/Apertus-8B-2509",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Apertus-SEA-LION-v4-8B-IT",
+      "nominalB": 8,
+      "architecture": "decoder",
+      "source": "Apertus-SEA-LION-v4-8B-IT",
+      "start": "regional posttrained",
+      "priority": "reserve-control",
+      "languageEvidence": "documented Burmese posttraining; verify actual license/source",
+      "url": "https://docs.sea-lion.ai/models/sea-lion-v4/apertus-sea-lion-v4-8b",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "ByT5-small",
+      "nominalB": null,
+      "architecture": "encoder-decoder byte-level",
+      "source": "google/byt5-small",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "byte-level script coverage, not proof of Burmese semantics; count exact checkpoint",
+      "url": "https://huggingface.co/google/byt5-small",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    },
+    {
+      "name": "Olmicro-275m",
+      "nominalB": 0.275,
+      "architecture": "hybrid decoder",
+      "source": "allenai/olmicro-275m-base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Ai2 open training research family; code/data, intermediate checkpoints, investigate restart and language addition",
+      "url": "https://huggingface.co/allenai/olmicro-275m-base",
+      "admission": "SCOPED_MECHANISM_ONLY_NOT_QUALITY_QUALIFIED",
+      "revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+      "releaseEvidence": "https://allenai.org/blog/olmicro",
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "ACTUAL_D1_MECHANISM_AND_EXPORT_PASS_NOT_QUALIFIED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ],
+        "actual": {
+          "sourceRevision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+          "fullParameters": 275493760,
+          "backboneParameters": 211268480,
+          "decisionParameters": 211269121,
+          "headParameters": 641,
+          "actualHeadUpdates": 1,
+          "actualBackboneUpdates": 0,
+          "exportWeightBytes": 422560020,
+          "receipt": "r14-olmicro-t0-receipt.json",
+          "exportReceipt": "r14-olmicro-decision-export-receipt.json"
+        }
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-11-15T23:16:37.000Z",
+        "lastModified": "2026-11-30T10:05:56.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 275493760,
+        "storedElementsByDtype": {
+          "BF16": 275493760
+        },
+        "architecture": [
+          "OlmicroForCausalLM"
+        ],
+        "modelType": "olmicro",
+        "customModelCode": true
+      },
+      "tokenizerPreflight": {
+        "status": "AUTHORED_DIAGNOSTIC_ONLY",
+        "vocabSize": 100278,
+        "languages": {
+          "en": {
+            "tokens": 36,
+            "graphemes": 177,
+            "bytes": 177,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "zh": {
+            "tokens": 47,
+            "graphemes": 50,
+            "bytes": 150,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "my": {
+            "tokens": 272,
+            "graphemes": 87,
+            "bytes": 397,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "mixed": {
+            "tokens": 71,
+            "graphemes": 67,
+            "bytes": 129,
+            "unknown": 0,
+            "exactRoundTrip": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "Olmicro-450m",
+      "nominalB": 0.45,
+      "architecture": "hybrid decoder",
+      "source": "allenai/olmicro-450m-base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Ai2 open training research family; code/data, intermediate checkpoints, investigate restart and language addition",
+      "url": "https://huggingface.co/allenai/olmicro-450m-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "24b0186980af347b9bad0ffc5b43363fef50892b",
+      "releaseEvidence": "https://allenai.org/blog/olmicro",
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-11-15T23:16:55.000Z",
+        "lastModified": "2026-11-30T10:05:58.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 454166976,
+        "storedElementsByDtype": {
+          "BF16": 454166976
+        },
+        "architecture": [
+          "OlmicroForCausalLM"
+        ],
+        "modelType": "olmicro",
+        "customModelCode": true
+      }
+    },
+    {
+      "name": "Olmicro-810m",
+      "nominalB": 0.81,
+      "architecture": "hybrid decoder",
+      "source": "allenai/olmicro-810m-base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Ai2 open training research family; code/data, intermediate checkpoints, investigate restart and language addition",
+      "url": "https://huggingface.co/allenai/olmicro-810m-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "20b0f7e2f60945e1c301a59587f093e934395854",
+      "releaseEvidence": "https://allenai.org/blog/olmicro",
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-11-15T23:17:08.000Z",
+        "lastModified": "2026-11-30T10:36:30.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 810354816,
+        "storedElementsByDtype": {
+          "BF16": 810354816
+        },
+        "architecture": [
+          "OlmicroForCausalLM"
+        ],
+        "modelType": "olmicro",
+        "customModelCode": true
+      }
+    },
+    {
+      "name": "Olmicro-1.4b",
+      "nominalB": 1.4,
+      "architecture": "hybrid decoder",
+      "source": "allenai/olmicro-1.4b-base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Ai2 open training research family; code/data, intermediate checkpoints, investigate restart and language addition",
+      "url": "https://huggingface.co/allenai/olmicro-1.4b-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "fa0993b51e6b1d0152332f4988edb7ddf9c66aeb",
+      "releaseEvidence": "https://allenai.org/blog/olmicro",
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-11-15T23:17:17.000Z",
+        "lastModified": "2026-11-30T10:36:32.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 1422110720,
+        "storedElementsByDtype": {
+          "BF16": 1422110720
+        },
+        "architecture": [
+          "OlmicroForCausalLM"
+        ],
+        "modelType": "olmicro",
+        "customModelCode": true
+      }
+    },
+    {
+      "name": "Olmicro-2.7b",
+      "nominalB": 2.7,
+      "architecture": "hybrid decoder",
+      "source": "allenai/olmicro-2.7b-base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Ai2 open training research family; code/data, intermediate checkpoints, investigate restart and language addition",
+      "url": "https://huggingface.co/allenai/olmicro-2.7b-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+      "releaseEvidence": "https://allenai.org/blog/olmicro",
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-11-15T23:18:57.000Z",
+        "lastModified": "2026-11-30T10:36:34.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 2688613632,
+        "storedElementsByDtype": {
+          "BF16": 2688613632
+        },
+        "architecture": [
+          "OlmicroForCausalLM"
+        ],
+        "modelType": "olmicro",
+        "customModelCode": true
+      }
+    },
+    {
+      "name": "Qwen3.5-0.8B-Base",
+      "nominalB": 0.8,
+      "architecture": "hybrid multimodal decoder",
+      "source": "Qwen/Qwen3.5-0.8B-Base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Newer family capability/scale comparator; verify exact full parameter count, text-only extraction and training kernel support",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-02-28T23:57:45.000Z",
+        "lastModified": "2026-04-23T11:14:09.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 873438784,
+        "storedElementsByDtype": {
+          "F32": 2592,
+          "BF16": 873436192
+        },
+        "architecture": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "modelType": "qwen3_5",
+        "customModelCode": false
+      },
+      "tokenizerPreflight": {
+        "status": "AUTHORED_DIAGNOSTIC_ONLY",
+        "vocabSize": 248066,
+        "languages": {
+          "en": {
+            "tokens": 36,
+            "graphemes": 177,
+            "bytes": 177,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "zh": {
+            "tokens": 32,
+            "graphemes": 50,
+            "bytes": 150,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "my": {
+            "tokens": 83,
+            "graphemes": 87,
+            "bytes": 397,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "mixed": {
+            "tokens": 49,
+            "graphemes": 67,
+            "bytes": 129,
+            "unknown": 0,
+            "exactRoundTrip": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "Qwen3.5-2B-Base",
+      "nominalB": 2,
+      "architecture": "hybrid multimodal decoder",
+      "source": "Qwen/Qwen3.5-2B-Base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Newer family capability/scale comparator; verify exact full parameter count, text-only extraction and training kernel support",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B-Base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-02-28T23:57:23.000Z",
+        "lastModified": "2026-04-23T11:13:46.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 2274069824,
+        "storedElementsByDtype": {
+          "F32": 2592,
+          "BF16": 2274067232
+        },
+        "architecture": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "modelType": "qwen3_5",
+        "customModelCode": false
+      }
+    },
+    {
+      "name": "Qwen3.5-4B-Base",
+      "nominalB": 4,
+      "architecture": "hybrid multimodal decoder",
+      "source": "Qwen/Qwen3.5-4B-Base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Newer family capability/scale comparator; verify exact full parameter count, text-only extraction and training kernel support",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B-Base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-02-27T13:20:09.000Z",
+        "lastModified": "2026-04-23T11:13:30.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 4659865088,
+        "storedElementsByDtype": {
+          "BF16": 4659861248,
+          "F32": 3840
+        },
+        "architecture": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "modelType": "qwen3_5",
+        "customModelCode": false
+      }
+    },
+    {
+      "name": "Qwen3.5-9B-Base",
+      "nominalB": 9,
+      "architecture": "hybrid multimodal decoder",
+      "source": "Qwen/Qwen3.5-9B-Base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Newer family capability/scale comparator; verify exact full parameter count, text-only extraction and training kernel support",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-9B-Base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-02-26T16:20:10.000Z",
+        "lastModified": "2026-04-23T12:04:39.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 9653104368,
+        "storedElementsByDtype": {
+          "BF16": 9653100528,
+          "F32": 3840
+        },
+        "architecture": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "modelType": "qwen3_5",
+        "customModelCode": false
+      }
+    },
+    {
+      "name": "Ling-3.0-tiny-base",
+      "nominalB": 7.9,
+      "architecture": "hybrid sparse MoE",
+      "source": "inclusionAI/Ling-3.0-tiny-base",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Final, midtrain and 30T base checkpoints permit pretraining-stage adaptation and expert routing study",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.0-tiny-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "bab7297fa02713af237e378bf21107718b8e0e1a",
+      "nominalActiveB": 1.3,
+      "relatedCheckpoints": [
+        "inclusionAI/Ling-3.0-tiny-base-midtrain",
+        "inclusionAI/Ling-3.0-tiny-base-30T"
+      ],
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-08-11T12:11:35.000Z",
+        "lastModified": "2026-08-20T12:43:21.000Z",
+        "license": "mit",
+        "gated": false,
+        "checkpointStoredElements": 8209997600,
+        "storedElementsByDtype": {
+          "BF16": 8209957376,
+          "F32": 40224
+        },
+        "architecture": [
+          "BailingMoeV3ForCausalLM"
+        ],
+        "modelType": "bailing_hybrid",
+        "customModelCode": true
+      },
+      "tokenizerPreflight": {
+        "status": "AUTHORED_DIAGNOSTIC_ONLY",
+        "vocabSize": 157153,
+        "languages": {
+          "en": {
+            "tokens": 36,
+            "graphemes": 177,
+            "bytes": 177,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "zh": {
+            "tokens": 31,
+            "graphemes": 50,
+            "bytes": 150,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "my": {
+            "tokens": 272,
+            "graphemes": 87,
+            "bytes": 397,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "mixed": {
+            "tokens": 79,
+            "graphemes": 67,
+            "bytes": 129,
+            "unknown": 0,
+            "exactRoundTrip": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "Gemma-4-E2B",
+      "nominalB": 5.1,
+      "architecture": "multimodal decoder with per-layer embeddings",
+      "source": "google/gemma-4-E2B",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Newer architecture with per-layer token embeddings; test language vocabulary growth across embedding tables; reported total including embeddings, actual full count must be verified",
+      "url": "https://huggingface.co/google/gemma-4-E2B",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "433813a669639fd7eaa83155828e9000ed357d53",
+      "nominalEffectiveB": 2.3,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-03-02T19:59:14.000Z",
+        "lastModified": "2026-11-03T16:10:07.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 5123178051,
+        "storedElementsByDtype": {
+          "BF16": 5123178051
+        },
+        "architecture": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "modelType": "gemma4",
+        "customModelCode": false
+      },
+      "tokenizerPreflight": {
+        "status": "AUTHORED_DIAGNOSTIC_ONLY",
+        "vocabSize": 262144,
+        "languages": {
+          "en": {
+            "tokens": 36,
+            "graphemes": 177,
+            "bytes": 177,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "zh": {
+            "tokens": 37,
+            "graphemes": 50,
+            "bytes": 150,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "my": {
+            "tokens": 51,
+            "graphemes": 87,
+            "bytes": 397,
+            "unknown": 0,
+            "exactRoundTrip": 4
+          },
+          "mixed": {
+            "tokens": 40,
+            "graphemes": 67,
+            "bytes": 129,
+            "unknown": 0,
+            "exactRoundTrip": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "Gemma-4-E4B",
+      "nominalB": 8,
+      "architecture": "multimodal decoder with per-layer embeddings",
+      "source": "google/gemma-4-E4B",
+      "start": "pretrained",
+      "priority": "latest-first-screen",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Newer architecture with per-layer token embeddings; test language vocabulary growth across embedding tables; reported total including embeddings, actual full count must be verified",
+      "url": "https://huggingface.co/google/gemma-4-E4B",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd",
+      "nominalEffectiveB": 4.5,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      },
+      "metadataPreflight": {
+        "status": "METADATA_FETCHED_NOT_ADMITTED",
+        "createdAt": "2026-03-02T19:57:53.000Z",
+        "lastModified": "2026-11-03T16:10:47.000Z",
+        "license": "apache-2.0",
+        "gated": false,
+        "checkpointStoredElements": 7996156490,
+        "storedElementsByDtype": {
+          "BF16": 7996156490
+        },
+        "architecture": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "modelType": "gemma4",
+        "customModelCode": false
+      }
+    },
+    {
+      "name": "SmolLM3-3B-Base",
+      "nominalB": 3,
+      "architecture": "decoder",
+      "source": "HuggingFaceTB/SmolLM3-3B-Base",
+      "start": "pretrained",
+      "priority": "reserve-control",
+      "languageEvidence": "Native language support is not an admission criterion; measure pre/post adaptation",
+      "languageEvidenceRole": "descriptive baseline only",
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "researchRationale": "Open data mixture/training configs; architecture and reproducibility control",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
+    }
+  ],
+  "reviewDate": "2026-12-05",
+  "languagePolicy": {
+    "retentionControls": [
+      "zh",
+      "en"
+    ],
+    "initialAdaptationTarget": "my",
+    "futureTargets": "chosen by actual domain need",
+    "nativeTargetLanguageSupportRequired": false,
+    "nativeLanguageListIsAdmissionCriterion": false
+  },
+  "selectionPolicy": {
+    "preferRecentBase": true,
+    "refreshBeforeNewWave": true,
+    "freezeExactRevisionPerWave": true,
+    "priorityFactors": [
+      "typed decision convertibility (P0)",
+      "trainability and rights",
+      "intermediate checkpoint/restart availability",
+      "architecture and domain potential",
+      "language extension feasibility",
+      "actual resource cost",
+      "recency within comparable architecture and size"
+    ],
+    "legacyComparatorsRetained": true,
+    "parameterCountPolicy": "actual total including embeddings and modality weights; report active/effective/trainable separately"
+  },
+  "typedDecisionPolicy": {
+    "priority": "P0",
+    "initialTask": "eligible semantic choice or explicit abstain",
+    "existingBoundary": "TypedDecisionElement",
+    "nativeGenerativeOutputRequired": false,
+    "arbitraryNewCandidateIds": "research only, separate legitimate contract/reference panel",
+    "routes": [
+      "D0 constrained generation/option scoring baseline",
+      "D1 pairwise scalar ranking",
+      "D2 shared-context candidate-aware head",
+      "D3 explicit or independent abstention",
+      "D4 parameter-scope/export adaptation"
+    ],
+    "status": "PROPOSED_NOT_VERIFIED"
+  }
+}

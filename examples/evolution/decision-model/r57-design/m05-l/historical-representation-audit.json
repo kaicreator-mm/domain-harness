@@ -1,0 +1,99 @@
+{
+  "schema": "dh-r57-m05-l-historical-representation-audit/v1",
+  "status": "PREPARATION_ONLY_NOT_FROZEN",
+  "sourceRefs": [
+    {
+      "key": "scope",
+      "head": "17dc574fc4308d86e56d069538d8e96929d77c85",
+      "path": "examples/evolution/decision-model/r57-design/m04-l2/scope-proposal.json",
+      "blob": "c51b89df780febcc7dffadf438d54595a4a8993d",
+      "sha256": "0050a36f5ddae36d0f79d050c9ab8f40ad27dfa2b184974116a9618e28040591"
+    },
+    {
+      "key": "shared",
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-concept-grounding/RECEIPT.md",
+      "blob": "d798d290b14a202c052b3c9e635525653f1b0abb",
+      "sha256": "5c99e4352536a0355606fb69acd6e0c39fdc83c0a6141271dd721f03dd1bad98"
+    },
+    {
+      "key": "typed",
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+      "blob": "bb999a1446dee8006f6f5a19bb449a0d68ed912e",
+      "sha256": "1d4487b504a7a50fffea1f8e43f06ec4dfea6879cf2bd6062a7aeee59e02d5f6"
+    },
+    {
+      "key": "evidence",
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+      "blob": "8530e6e009d8f02d725e938cd45d77db2d45eeed",
+      "sha256": "170c8694c863072c0ca2858d8a2e026b010023ae7638cdd492fc32da2992abc4"
+    },
+    {
+      "key": "quant",
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+      "blob": "75c15c771a558ba38ce25547b97b826930d47d46",
+      "sha256": "b9e30b5f6192051fb3f515744124169fa4508f701b04922cd98eafb10c18034c"
+    },
+    {
+      "key": "recipes",
+      "head": "17dc574fc4308d86e56d069538d8e96929d77c85",
+      "path": "examples/evolution/decision-model/r57-design/recipes.json",
+      "blob": "604f97e56c6c2a622eeff73ada7025b2983624a8",
+      "sha256": "657f2870861f0be0a66608e5193712b78d5b55c7e40e805056ab3b090e84399c"
+    }
+  ],
+  "receiptIdentityChecks": {
+    "baseManifestSHA256": "496a016b96ae9ae920d4fee4fae2fa22c45b4a99ac178fb04e794f4b0a86ea1e",
+    "bundleContractSHA256": "1033e2bea36d10da8c65c80c847cdbfe046a50d661c0d36da74b7bbc3ddb2333",
+    "typed_head": "1c2ed325e21fb60ea923333cc1de05da758436619f58a6b4b7f97a9da092f4ba",
+    "typed_lora": "e7c3b2c995dd3dac38a8d2f4c48e7017fa5fcb016ab36410159d1ebf21905907",
+    "evidence_lora": "4bf2e7410c2a07c36f9ffe0e32d52095240b979d9826e015b99de1e61cd7813e"
+  },
+  "sourceReceiptHashMatches": 4,
+  "gitBlobMatches": 6,
+  "representations": [
+    {
+      "representation": "FP16 shared standalone18",
+      "evidence": "historical exact selected asset replay 1280/1280 plus 448/448 switch-back; sequential only",
+      "residentMiB": 2141.634766,
+      "peakMiB": 2420,
+      "disposition": "REFERENCE_ONLY_NOT_SELECTED_OR_QUALIFIED"
+    },
+    {
+      "representation": "Q8",
+      "manifestSha256": "2f0eaf2833be327612f8b380077ca650668d1549b3eb9e68fa348973e5ceac8e",
+      "separateHeadSha256": "50e8c55baad81d648b438d41d4910467f2d3051b8aae8502f5278fac6013f7d9",
+      "residentMiB": 1345.458,
+      "peakReservedMiB": 1504,
+      "evidence": "historical 168/168 separate head reload, no matched typed+evidence bundle quality",
+      "disposition": "TECHNICAL_ONLY_NO_TRANSFER_OF_QUALIFICATION"
+    },
+    {
+      "representation": "Q4",
+      "manifestSha256": "8b8675280edbf8224c6e3916d5cb45f93016ae8dc28091dd28af685a1e199a0c",
+      "separateHeadSha256": "7a6ad7573a1500b9a1f7e07bf2f2b94e63a83aa16ba003c30ee424a943fd5d40",
+      "residentMiB": 950.458,
+      "peakReservedMiB": 1128,
+      "evidence": "historical 168/168 separate head reload, no matched typed+evidence bundle quality",
+      "disposition": "TECHNICAL_ONLY_NO_TRANSFER_OF_QUALIFICATION"
+    }
+  ],
+  "findings": [
+    "shared receipt and training receipts agree with all five scope identity hashes",
+    "packed representations share base manifest lineage but have different head hashes and separate task evidence",
+    "resident and peak measurements are historical with different timing and memory scopes; no equal-scope throughput claim",
+    "no new model bytes read, no new model execution or quality, no frozen candidate"
+  ],
+  "dispatch": false,
+  "qualification": false,
+  "productionAuthorized": false,
+  "execution": {
+    "job": "job_01M9P72VH000FQ41211B7GZGAH",
+    "exit": 0,
+    "priorFailedJob": "job_01M9P722QQ00JA86NV89PZSGRS",
+    "priorFailure": "assertion used 'no' instead of exact historical 'zero backbone or LoRA updates'; corrected receipt text check; no model operation"
+  }
+}

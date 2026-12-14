@@ -1,0 +1,77 @@
+{
+  "schema": "dh-v01110-r59-simulated-witness-ads-activation/v1",
+  "status": "FROZEN_ACTIVE_ON_EXACT_INTEGRATION_READBACK",
+  "ads": "4.18.0",
+  "version": "0.11.10",
+  "ownerConfirmation": "#1847/7689831611",
+  "acceptedDesign": {
+    "head": "743302dc413e8e70a366eb3301e62f1bba019791",
+    "tree": "d8aab2ddd8d4f9917da76509c4078f247574f188",
+    "blob": "a439487741a9f643ce42a24bb7d39225fca32528",
+    "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_SIMULATED_WITNESS_DELTA_REVIEW.json",
+    "review": "#1847/7689497701",
+    "prReview": 6325524522,
+    "verdict": "ACCEPT_SCOPED_DESIGN",
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "affectedStages": [
+    "PRODUCT",
+    "L2",
+    "TASK_DAG"
+  ],
+  "frozenSourcePins": {
+    "docs/product/DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md": "a9f5b909bc24e7a5feb56c13b2b81cb1e451318f",
+    "docs/architecture/DomainHarness_EVOLUTION_ARCHITECTURE.md": "c05ba9920bf4cd1dd4e238e9f39bdabaccedd925",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_FINAL_CONVERGENCE_REVIEW.json": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+    "examples/evolution/decision-model/r59-final-convergence/activation.json": "d2dc0ed49d4cdf8f6add40fdc896645382203242",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "17a39a80490614af4513f7cce14ee75aeeba8225",
+    "examples/evolution/decision-model/r58-design/research-ledger.json": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516",
+    "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+    "examples/evolution/decision-model/r4-workshop-original-witness-source-crosswalk.json": "8c026796daea326d68983c74090dfb6822ca3f0e",
+    "examples/evolution/decision-model/r59-final-convergence/a01-workshop-identity-and-witness-handoff.json": "ac98ca1adfc17d0cecc94599d1d3738c76c73921",
+    "examples/evolution/decision-model/r59-final-convergence/a03-er02-original-purpose-readiness.json": "e7f543817437492af63501933fe1c381c37a45e5",
+    "examples/evolution/decision-model/r57-design/reconciliation.json": "a5efc816bcd7d77bc43179e44c3bbe9e1c260c0a",
+    "examples/evolution/decision-model/r57-design/m04-l2/execution/admission-reconciliation.json": "7e4cb424cd031865c555be251848e67ffa4c86f0",
+    "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-03.json": "3af399714936b43bc7fe575b9f373abee417ebb7"
+  },
+  "predecessorActivation": "examples/evolution/decision-model/r59-final-convergence/activation.json",
+  "activationRule": "Effective after exact nonforce integration and readback; accepted design immutable; only real-source/field-deployment requirement superseded, all other original gates retained. Historical delivery ledger pin is pre-amendment, current ledger is successor.",
+  "preflight": {
+    "verifiedPins": 15,
+    "units": 8,
+    "mapping": 21,
+    "legacyNodes": 68,
+    "staticEdges": 114,
+    "conditionalLanguageEdges": 2,
+    "managementEdges": 12,
+    "legacyComplete": 47,
+    "legacyTerminal": 48,
+    "r58Delivered": 11,
+    "r59Delivered": 1
+  },
+  "deliveryClaim": "SIMULATED_BUSINESS_VALIDATED_ENGINEERING_RELEASE only after all original applicable quality and exact scoped successor gates, independent final acceptance and separate Owner release",
+  "realWorld": "DEFERRED_BY_EXPLICIT_REVIEWED_SCOPE_CHANGE; not PASS or production authority",
+  "dispatchPolicy": "R00 retained; independent successor reference author/custodian and exact threshold mapping preparation, scoped dev preparation and actual non-holdout fixture verification allowed. Before formal fit require applicable independently sealed reference and data admission; before independent test freeze candidate/representation/reference/threshold and verify metric equivalence if changed; before adoption exact independent Q and sandbox authorization; B02 after lawful adoption; no external provider permission.",
+  "qualification": false,
+  "adoption": false,
+  "production": false,
+  "release": false,
+  "merge": false,
+  "experience": [
+    {
+      "id": "R59-SIM-ACT-01",
+      "outcome": "OWNER_CONFIRMATION_RECORDED_AND_15_EXACT_SOURCE_PINS_VERIFIED",
+      "evidence": [
+        "#1847/7689831611",
+        "#1847/7689497701",
+        "PR1855 review6325524522",
+        "743302dc413e8e70a366eb3301e62f1bba019791"
+      ],
+      "lesson": "Freeze accepted delta as separate immutable receipt; preserve original design and base evidence, update execution ledger without reclassifying real-world qualification."
+    }
+  ]
+}

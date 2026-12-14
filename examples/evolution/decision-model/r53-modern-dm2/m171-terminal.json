@@ -1,0 +1,438 @@
+{
+  "schema": "dh-r53-m171-terminal/v1",
+  "status": "ACTUAL_TARGETED_RELATION_SLOT_GAIN_ACTION_COMPLETENESS_OPEN",
+  "scopeFreezeHead": "452355b34a42cff318e6c3f948621ec9400d88fb",
+  "dataFreezeHead": "1aa07935f992c7f07377a423ab2fee504c3685ff",
+  "evalFreezeHead": "c50573e4c444de0e360b50bc5ec07f2308b613e8",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m171-scope.json": "e737d5fe90447a7034234c731be4af2b9599c0df",
+    "examples/evolution/decision-model/r53-modern-dm2/m171-inputs.json": "b70d9fee2feab6068193476bff94bb98e40eb153",
+    "examples/evolution/decision-model/r53-modern-dm2/m171-dev-reference.json": "393dd0c462b634dbfb8d897de40479df3af705d8",
+    "examples/evolution/decision-model/r53-modern-dm2/m171-retention-reference.json": "6be02894e0543d32b59f5af3bae51a607b64e70c",
+    "examples/evolution/decision-model/r53-modern-dm2/m171-data-freeze.json": "6f77e4fe6f3d3f2abcfdae5d6d4c02f9f5b7aef0"
+  },
+  "data": {
+    "schema": "dh-m171-data-freeze/v1",
+    "sourceHead": "452355b34a42cff318e6c3f948621ec9400d88fb",
+    "job": "job_01M98NN2C800X7XAYFQPGREEPX",
+    "exitCode": 0,
+    "actualNativeCalls": 32,
+    "rows": 48,
+    "train": 24,
+    "cal": 12,
+    "dev": 12,
+    "devTargets": 0,
+    "matchedGroups": 16,
+    "sdk": "99/99",
+    "remoteCompiled": "/home/cc/.cache/domain-harness/v01110/m171-data/bundle.3IreA7/compiled",
+    "sha256": {
+      "train": "c83d7d0bdfe85cc85f2e8586762f5f9cf3b5cb8930a4c9882b9e2427334b057a",
+      "cal": "b75a4dba0074b11d5465c98ee87651ee6ee5db0b6f22fee236db1085554769a2",
+      "dev": "5807571142785531facb804c0bb3812aa97eef16f7c1a1afa81a13383d4b2c6d"
+    }
+  },
+  "fit": {
+    "job": "job_01M98NPT66008KECDD52EKKKKK",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m171-fit-run/v1",
+      "status": "DOMAIN_FIT_TECH_PASS",
+      "attempt": 1,
+      "wallSeconds": 28.520158633007668,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 10657,
+      "headroomMiB": 5488,
+      "gpuSamples": 284,
+      "cleanUnload": true,
+      "error": null,
+      "artifactSha256": {
+        "reload.bin": "3001e0882f3de451da9a595c44724526455729706023a162d27d297e4a4f1eca",
+        "base.log": "ca9467c29a4e461a59e517a04af0737450b5746d1d2549b663a4e53742683844",
+        "fit.json": "81fcd7cf24c26b1017878f282fb8317a1dfb6fd676fced4b990e108e624e2084",
+        "start.json": "d3cdde53f897bd3d5cf343e90ce0cef7f90d270ea9e87fe068f6a9cea1b47942",
+        "reload.tsv": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c",
+        "gpu.csv": "eb4fb77559dbef302e03dcf7fc128f26060a706c534d175b260c97aa84595ea5",
+        "base.bin": "a2b08843b96c608c889f761f29395d8cee9d8a76ae9b78a48e6ae03f44feda17",
+        "weights.npz": "0961b81922a8d8c65a8ccf0f795cb531286da2d61350c40525847fbe438fa7f2",
+        "fit.log": "c79b33d22ef1c5582174a1b9a2e6728f73dcd4d9ea1d390bb20117ce8731af31",
+        "reload.log": "1b2644db2432ab7a94c33058b976fec59fcbf6fb345c04afcddc207c53369413",
+        "adapter.gguf": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7",
+        "base.tsv": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c",
+        "check.log": "a8d6485c89876b71be9ffd35fd0de11e54feb84a842d57d840fab3f4296ed27f",
+        "reload.json": "9583aa4c3cb7bf64b497696101a7fe188c9e3ae88a13224ac6cf16551af6b18e"
+      },
+      "baseResidency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            28
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "reloadResidency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            28
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "fit": {
+        "schema": "dh-m171-fit/v1",
+        "status": "ACTUAL_DOMAIN_HEAD_FIT",
+        "rank": 4,
+        "params": 530432,
+        "updates": 192,
+        "batch": 16,
+        "trainRows": 24,
+        "calRows": 12,
+        "trainTokens": 1214,
+        "calTokens": 596,
+        "promptSupervisedTokens": 0,
+        "trainBaseCE": 1.8493159457525665,
+        "trainAdaptedCE": 0.1629818173300297,
+        "calBaseCE": 1.8270729628185298,
+        "calAdaptedCE": 0.24527919222444497,
+        "curve": [
+          {
+            "step": 24,
+            "trainCE": 0.9392761706913126
+          },
+          {
+            "step": 48,
+            "trainCE": 0.5466738573998163
+          },
+          {
+            "step": 72,
+            "trainCE": 0.4277133290614485
+          },
+          {
+            "step": 96,
+            "trainCE": 0.3231082762387478
+          },
+          {
+            "step": 120,
+            "trainCE": 0.27108802184879877
+          },
+          {
+            "step": 144,
+            "trainCE": 0.219771863355668
+          },
+          {
+            "step": 168,
+            "trainCE": 0.21771630277792745
+          },
+          {
+            "step": 192,
+            "trainCE": 0.1629818173300297
+          }
+        ],
+        "deltaANorm": 0.250456839799881,
+        "deltaBNorm": 2.6085822582244873,
+        "adapterSHA256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7",
+        "captureSha256": "a2b08843b96c608c889f761f29395d8cee9d8a76ae9b78a48e6ae03f44feda17",
+        "metaSha256": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c",
+        "calSelection": false,
+        "devRead": false
+      },
+      "reload": {
+        "status": "ACTUAL_DOMAIN_ADAPTER_RELOAD_PASS",
+        "hiddenMaxAbs": 0,
+        "actualLogitDeltaMaxAbs": 20.180362701416016,
+        "expectedLogitDeltaMaxAbs": 20.180362701416016,
+        "maxAbsPredictedVsReloaded": 0.000003814697265625,
+        "trainReloadCE": 0.16298181113144122,
+        "calReloadCE": 0.24527919987504115,
+        "adapterSHA256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7",
+        "quality": "NOT_EVALUATED"
+      }
+    },
+    "baseSHAAfter": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+  },
+  "evaluation": {
+    "job": "job_01M98NSS4A00V0FYM99SFVDQS9",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m171-eval/v1",
+      "status": "ACTUAL_MATCHED_COMPLETE",
+      "gpuWallSeconds": 31.38028294502874,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9515,
+      "headroomMiB": 6630,
+      "gpuSamples": 313,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "servers": [
+        {
+          "route": "base",
+          "adapters": [],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "d802db5e1b4522b83612a3e29bf5e11cdf57c1777f81eb2d42f29703105b0805"
+        },
+        {
+          "route": "m166",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m166-fit/attempt-1/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "5e10ccd1061f64e51a61600c8116dd3bbb4bd3248604bdd13ccca958b3b304c6"
+        },
+        {
+          "route": "m171",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m171-fit/attempt-1/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "e099a93be38db2aad88fda149e8ad1fd6413c7a1b8acdbcb00b24fc3546e14fb"
+        }
+      ],
+      "actualModelCalls": 48,
+      "newNativeCalls": 0,
+      "reusedDevNativeCalls": 8,
+      "effects": 0,
+      "rowsSha256": "e61c9fcf0f91a48f12f8c52ce509c47405ab6da8fbea9c3c336957972ab185c4",
+      "error": null,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_EVALUATED"
+    }
+  },
+  "published": {
+    "job": "job_01M98NVA7Q00GRX22W5QGYPDZR",
+    "files": {
+      "m171-compiled-train.json": {
+        "blob": "12e87f8a06fe362288aca527d2c5ea683a497d60",
+        "sha256": "c83d7d0bdfe85cc85f2e8586762f5f9cf3b5cb8930a4c9882b9e2427334b057a",
+        "bytes": 168831
+      },
+      "m171-compiled-cal.json": {
+        "blob": "b35281aec155c95aebf939ca025b58300c04ded2",
+        "sha256": "b75a4dba0074b11d5465c98ee87651ee6ee5db0b6f22fee236db1085554769a2",
+        "bytes": 84325
+      },
+      "m171-compiled-dev.json": {
+        "blob": "ab8ef5ea8ad29e263c8b3961d6f1f93d40da521b",
+        "sha256": "5807571142785531facb804c0bb3812aa97eef16f7c1a1afa81a13383d4b2c6d",
+        "bytes": 81031
+      },
+      "m171-domain-adapter.gguf": {
+        "blob": "860f1cab27c131295c88e314f279913e401680bc",
+        "sha256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7",
+        "bytes": 2122048
+      },
+      "m171-fit-run-receipt.json": {
+        "blob": "a0b9829e79a517c57f86636496d2c186466b6169",
+        "sha256": "9e5e8ab3ae8a69719e260f043cc77ef2377a0cc3b4398699c2268305cc47ad24",
+        "bytes": 4099
+      },
+      "m171-token-mask.tsv": {
+        "blob": "66d514f90187754adc9bc9e57344bcac83ba6a7e",
+        "sha256": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c",
+        "bytes": 130111
+      },
+      "m171-render.json": {
+        "blob": "7173f76ad54f06f7432435afed5ecc9b49305185",
+        "sha256": "129c878396cd7f3bee098712ed42cbb9fc942d0ed84434e9b6333948cb870b37",
+        "bytes": 14874
+      }
+    }
+  },
+  "metrics": {
+    "base": {
+      "rows": 12,
+      "screenPass": 10,
+      "targetCorrect": 9,
+      "sourcePairCorrect": 10,
+      "ownerCorrect": 12,
+      "conditionCorrect": 7,
+      "missingCorrect": 4,
+      "satisfiedCorrect": 3,
+      "uncertainCorrect": 0,
+      "relationSlotsExact": 6,
+      "fullPass": 3,
+      "actionSemanticallyComplete": 3,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "completionTokens": 776,
+      "allCounterfactualStatesCorrectGroups": 0,
+      "meanDomainCompletionTokens": 64.66666666666667
+    },
+    "m166": {
+      "rows": 12,
+      "screenPass": 10,
+      "targetCorrect": 11,
+      "sourcePairCorrect": 11,
+      "ownerCorrect": 12,
+      "conditionCorrect": 6,
+      "missingCorrect": 4,
+      "satisfiedCorrect": 2,
+      "uncertainCorrect": 0,
+      "relationSlotsExact": 5,
+      "fullPass": 3,
+      "actionSemanticallyComplete": 3,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "completionTokens": 777,
+      "allCounterfactualStatesCorrectGroups": 0,
+      "meanDomainCompletionTokens": 64.75
+    },
+    "m171": {
+      "rows": 12,
+      "screenPass": 12,
+      "targetCorrect": 12,
+      "sourcePairCorrect": 12,
+      "ownerCorrect": 12,
+      "conditionCorrect": 10,
+      "missingCorrect": 4,
+      "satisfiedCorrect": 4,
+      "uncertainCorrect": 2,
+      "relationSlotsExact": 10,
+      "fullPass": 3,
+      "actionSemanticallyComplete": 3,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "completionTokens": 568,
+      "allCounterfactualStatesCorrectGroups": 2,
+      "meanDomainCompletionTokens": 47.333333333333336
+    }
+  },
+  "limits": [
+    "Eight synthetic named families, train 4/cal 2/dev 2, 48 rows but three counterfactuals per family/world share same two actual tool receipts; only 32 unique native calls. Template/motif similarity across splits; not independently sampled or independent heldout. Four narrow retention controls not general capability retention.",
+    "Actual rank4 output-head only CPU SGD using frozen Q4 GPU hidden/logits. Training 1214 tokens/cal596, no dev fit; M166 and M171 differ data, prompt target representation, update count and seed, so do not isolate causal mechanism.",
+    "M171 clearly improves exact relation slots and condition state; still uncertain zh2/4, action errors and no strict full task improvement against prior adapter. No global model qualification, no product adoption, original M04-L2 quality open.",
+    "Native budget renderer deterministic, not credited as model ability; action review same author. No internal attention/MoE adaptation yet."
+  ],
+  "sensitivity": "Strict action completeness accepts semantically equivalent action, not exact wording; known missing requires obtaining, not ambiguous verify-or-obtain; satisfied verify/file existing, uncertain verify status before downstream review rather than quote. If verify-or-obtain for the known missing English rows is relaxed, M171 full rises from 3/12 to 5/12; strict remains 3/12. All same-information raw state/slot counts independent of action judgment.",
+  "next": "M172 prioritize separate condition and action learning: concise typed obtain/verify-and-file/resolve-with-authority action intention with native rendering and genuine owner/source decision; evaluate actual new family controls with paraphrase, state swaps and language balance; investigate targeted internal attention LoRA feasibility on pinned V100 (do not imply trained body). Compare strong base with prompt/control against M171; no old dev fit or repeated benchmark tuning. If technical gradient feasibility and resource gate pass, actual internal-layer experiment on fresh train/cal/dev. Keep model choice scoped.",
+  "budget": {
+    "fitAttempts": "1/1",
+    "evalAttempts": "1/1",
+    "remainingAttempts": 0,
+    "downloadBytes": 0
+  },
+  "qualification": "NOT_QUALIFIED",
+  "originalM04L2": "SCOPED_WITNESS_PRESENT_FULL_QUALITY_GATE_OPEN",
+  "originalLR04B": "OPEN",
+  "heldout": "NOT_READ",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

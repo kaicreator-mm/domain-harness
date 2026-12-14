@@ -1,0 +1,153 @@
+{
+  "schema": "dh-r55-adapt09-linkage-block-receipt/v1",
+  "status": "GPU_IDLE_BUT_RUNTIME_LINKAGE_REQUALIFICATION_REQUIRED",
+  "sourceHead": "e2a90905f969ff152890f958e99c2f423a694382",
+  "jobs": {
+    "gpuCheck": "job_01M9FKDXA600FGPGHGQWD5WSZ4",
+    "attempt": "job_01M9FKF0NV00K1C3PW82ASM6D6",
+    "diagnosis": "job_01M9FKG68800HRVTDHMJ4YC0YA",
+    "audit": "job_01M9FKHF8F00W6KEQ0XG95GM8W"
+  },
+  "auditSHA256": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+  "auditCodeSHA256": "4b9a8b87bab924745ba0aa214a863cd8dc52d5a2a3bbc939b005dfc6466ab42d",
+  "protocolSHA256": "51e866b3db2d00b53b13ff3a306b46aa18a38f0d9547bc56a51a2e1fbeeafdb9",
+  "error": "LINKAGE_DRIFT at rt.assets(), before lease acquisition, base directory creation or model inference",
+  "audit": {
+    "schema": "dh-r55-adapt09-linkage-drift-audit/v1",
+    "status": "RUNTIME_LINKAGE_DRIFT_BLOCKED",
+    "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSHA256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "historicalLinkageSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "missingPaths": [],
+    "extraPaths": [],
+    "unchangedCount": 17,
+    "changed": {
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+        "expected": "9941dc28e68bc5fd788d9cd024c69e68c791d63799e7538a97b6040dd9f50fb6",
+        "actual": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476",
+        "package": {
+          "returncode": 0,
+          "output": "libc6:amd64: /usr/lib/x86_64-linux-gnu/libc.so.6\n"
+        }
+      },
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": {
+        "expected": "403a5f4b5fb7468b8e59dcfaa290d3bccf89722b482c5a0e1802f62fca0a7a15",
+        "actual": "bfff839f584e06fb3210ce4411761cdc5c94817e46b61eaabdb83b5bfdf0ee43",
+        "package": {
+          "returncode": 0,
+          "output": "libc6:amd64: /usr/lib/x86_64-linux-gnu/libdl.so.2\n"
+        }
+      },
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+        "expected": "37b9e6c977b2a0b02a110d93eb8f01b643c9848653f18bd51682c5279ac88f54",
+        "actual": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0",
+        "package": {
+          "returncode": 0,
+          "output": "libc6:amd64: /usr/lib/x86_64-linux-gnu/libm.so.6\n"
+        }
+      },
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": {
+        "expected": "e059c2f9742c5de70a7f813501069ea85bab210b365f8b37fc5c205fc1c097e9",
+        "actual": "3d3a29603c8a8cd39b6207a2efa5feaa21f8a24d28bd6e58f8c250f7d4f6521c",
+        "package": {
+          "returncode": 0,
+          "output": "libc6:amd64: /usr/lib/x86_64-linux-gnu/libpthread.so.0\n"
+        }
+      },
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": {
+        "expected": "3e5e3a0bfbad2c6784dec26e8528839ffc14afe43f2b7311882ec30541f7188b",
+        "actual": "c27c0b79b77d6ec7616d03b5a72f3d73fddf8f7def913638576e8e8529148dd2",
+        "package": {
+          "returncode": 0,
+          "output": "libc6:amd64: /usr/lib/x86_64-linux-gnu/librt.so.1\n"
+        }
+      }
+    },
+    "serverActualLibraryHashes": {
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-base.so.1": "bc285b09bc690157493e35a41c9f20db9c82b6eb7300b044e9a6414656e5646f",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-cpu.so.1": "f125817b91fa55011116dd31cec5c9eb2c4c7c3b87ba6552d30e158fe92e5ab2",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-cuda.so.1": "66606c596c08164fa51ce8d7d33c37cd65e009a841509b7548ef54039109d1bb",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml.so.1": "3da68d272dc59ee0e2613764bc33aa61cc49acc7319045a5b51b95732a14c33b",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libllama-common.so.1": "dbbb340b1165245ea9ef0cf25234894848d6fb5d06205520faf361f59912093a",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libllama-server-impl.so": "4a3847dbedbfefeaf33c6adc9454b7a6d645687cd37aa596cf211c6b96168c7e",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libllama.so.1": "618425e7619c33d12e6f6f694000e50c5f5b6187fde8d0d202208d592e8305ca",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libmtmd.so.1": "1e89b51a295b95e871f43dc27c473965f2c2420f991b0dbce794ad6577880d3d",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libcrypto.so.3": "63259d94e7a46d5a59aab39e6afa4738dbee4eca3c63f94098c672a1e18d7e1b",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libcublas.so.12": "b01cde972600689280a043799b190a3680c1d3ae3248937be4b0939992550080",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libcublasLt.so.12": "66e2a3402de3acc8967cef48fcdcdafdd53277b78270e57658725bdf86c3005f",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libcudart.so.12": "55985215f950f2b181b956347f5cd3186d53f032a3b1e82fec6654c3abe62069",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libgcc_s.so.1": "5444fbe71e8cfe3bd05cdf2b44bd8c2e553e6e7e276977089b5e4e1a1ceed531",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libgomp.so.1": "34324e0835be6e103844d7c416bec42834cf803d3ba8d9519df15ced19914dfe",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libssl.so.3": "9f9fc1f5ab856181716b7dff697daf16aa5b0f47f7add572c491ac31a10ef8f4",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libstdc++.so.6": "10f0d3c46c070acd4abea2ccf2500ff0ec77e9b90154b82ea2720dba05510cb9",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476",
+      "/usr/lib/x86_64-linux-gnu/libcuda.so.1": "a5c77bf2de83c0ec06ecd368d224c3e0d653d658d6f99319921e976f21867b14",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "bfff839f584e06fb3210ce4411761cdc5c94817e46b61eaabdb83b5bfdf0ee43",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "3d3a29603c8a8cd39b6207a2efa5feaa21f8a24d28bd6e58f8c250f7d4f6521c",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "c27c0b79b77d6ec7616d03b5a72f3d73fddf8f7def913638576e8e8529148dd2"
+    },
+    "scorerActualLibraryHashes": {
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-base.so.1": "bc285b09bc690157493e35a41c9f20db9c82b6eb7300b044e9a6414656e5646f",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-cpu.so.1": "f125817b91fa55011116dd31cec5c9eb2c4c7c3b87ba6552d30e158fe92e5ab2",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-cuda.so.1": "66606c596c08164fa51ce8d7d33c37cd65e009a841509b7548ef54039109d1bb",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml.so.1": "3da68d272dc59ee0e2613764bc33aa61cc49acc7319045a5b51b95732a14c33b",
+      "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libllama.so.1": "618425e7619c33d12e6f6f694000e50c5f5b6187fde8d0d202208d592e8305ca",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libcublas.so.12": "b01cde972600689280a043799b190a3680c1d3ae3248937be4b0939992550080",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libcublasLt.so.12": "66e2a3402de3acc8967cef48fcdcdafdd53277b78270e57658725bdf86c3005f",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libcudart.so.12": "55985215f950f2b181b956347f5cd3186d53f032a3b1e82fec6654c3abe62069",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libgcc_s.so.1": "5444fbe71e8cfe3bd05cdf2b44bd8c2e553e6e7e276977089b5e4e1a1ceed531",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libgomp.so.1": "34324e0835be6e103844d7c416bec42834cf803d3ba8d9519df15ced19914dfe",
+      "/home/cc/.cache/mt-pruning/r20-r1/conda/lib/libstdc++.so.6": "10f0d3c46c070acd4abea2ccf2500ff0ec77e9b90154b82ea2720dba05510cb9",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476",
+      "/usr/lib/x86_64-linux-gnu/libcuda.so.1": "a5c77bf2de83c0ec06ecd368d224c3e0d653d658d6f99319921e976f21867b14",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "bfff839f584e06fb3210ce4411761cdc5c94817e46b61eaabdb83b5bfdf0ee43",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "3d3a29603c8a8cd39b6207a2efa5feaa21f8a24d28bd6e58f8c250f7d4f6521c",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "c27c0b79b77d6ec7616d03b5a72f3d73fddf8f7def913638576e8e8529148dd2"
+    },
+    "loaderSHA256": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df",
+    "package": {
+      "returncode": 0,
+      "output": "libc6 2.43-2ubuntu2.8 install ok installed\n"
+    },
+    "packageVerify": {
+      "returncode": 0,
+      "output": ""
+    },
+    "packageHistory": {
+      "returncode": 0,
+      "output": "2026-08-21 19:31:58 upgrade libc6:amd64 2.35-0ubuntu3.14 2.39-0ubuntu8.8\n2026-08-21 22:56:26 upgrade libc6:amd64 2.39-0ubuntu8.8 2.43-2ubuntu2.3\n2024-09-11 14:18:28 install libc6:amd64 <none> 2.35-0ubuntu3\n2024-09-11 14:18:30 upgrade libc6:amd64 2.35-0ubuntu3 2.35-0ubuntu3\n2024-09-11 14:19:32 upgrade libc6:amd64 2.35-0ubuntu3 2.35-0ubuntu3\n2024-09-11 14:21:54 upgrade libc6:amd64 2.35-0ubuntu3 2.35-0ubuntu3.8\n2024-09-11 14:23:42 upgrade libc6:amd64 2.35-0ubuntu3.8 2.35-0ubuntu3.8\n2026-06-08 14:44:15 upgrade libc6:amd64 2.35-0ubuntu3.8 2.35-0ubuntu3.13\n"
+    },
+    "relocationChecks": {
+      "server": {
+        "returncode": 0,
+        "unresolved": []
+      },
+      "scorer": {
+        "returncode": 0,
+        "unresolved": []
+      }
+    },
+    "gpu": {
+      "returncode": 0,
+      "output": "0 MiB, 0 %\n"
+    },
+    "computeApps": {
+      "returncode": 0,
+      "output": ""
+    },
+    "baseExists": false,
+    "actualCaptureCalls": 0,
+    "headFits": 0,
+    "qualification": "NOT_QUALIFIED",
+    "limits": "Read-only linkage and package audit, not proof of ABI/semantic equivalence. No system changes, model calls or admission; no replacement pin authorized."
+  },
+  "actualCaptureCalls": 0,
+  "actualHeadFits": 0,
+  "baseModelFitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "disposition": "Five glibc library hashes drifted, 17 other libraries unchanged, path set unchanged. libc6 installed version 2.43-2ubuntu2.8, dpkg verification empty, server/scorer relocation checks no unresolved symbols. These checks do not establish execution/semantic equivalence. No downgrade, no system modification, no bypass of the historical pin.",
+  "next": "Review and freeze an explicit successor linkage receipt with current library and loader hashes. Under separately recorded bounded technical admission, compare exact historical runtime witness inputs against historical evidence, with explicit backend/ABI drift limits and no semantic fitting. Only after successful scoped requalification authorize unchanged ADAPT09 216 capture inputs and six-head recipe; preserve historical failed attempt and zero inference consumption."
+}

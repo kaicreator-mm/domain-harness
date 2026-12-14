@@ -1,0 +1,1518 @@
+[
+  {
+    "id": "r55-document-compliance-train-0021-a",
+    "family": "r55-document-compliance-train-0021",
+    "split": "train",
+    "stratum": "required-field",
+    "language": "en",
+    "lineage": "document-compliance/train/required-field/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing owner and recorded owner are different document facts.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0021-b",
+    "family": "r55-document-compliance-train-0021",
+    "split": "train",
+    "stratum": "required-field",
+    "language": "en",
+    "lineage": "document-compliance/train/required-field/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing owner and recorded owner are different document facts.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0022-a",
+    "family": "r55-document-compliance-train-0022",
+    "split": "train",
+    "stratum": "required-field",
+    "language": "zh",
+    "lineage": "document-compliance/train/required-field/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少审批字段不能默认为待审批。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0022-b",
+    "family": "r55-document-compliance-train-0022",
+    "split": "train",
+    "stratum": "required-field",
+    "language": "zh",
+    "lineage": "document-compliance/train/required-field/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少审批字段不能默认为待审批。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0023-a",
+    "family": "r55-document-compliance-train-0023",
+    "split": "train",
+    "stratum": "attachment",
+    "language": "en",
+    "lineage": "document-compliance/train/attachment/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The organization-specific attachment must match the current rule.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0023-b",
+    "family": "r55-document-compliance-train-0023",
+    "split": "train",
+    "stratum": "attachment",
+    "language": "en",
+    "lineage": "document-compliance/train/attachment/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The organization-specific attachment must match the current rule.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0024-a",
+    "family": "r55-document-compliance-train-0024",
+    "split": "train",
+    "stratum": "attachment",
+    "language": "zh",
+    "lineage": "document-compliance/train/attachment/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件规则变化后必须重新检查。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0024-b",
+    "family": "r55-document-compliance-train-0024",
+    "split": "train",
+    "stratum": "attachment",
+    "language": "zh",
+    "lineage": "document-compliance/train/attachment/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件规则变化后必须重新检查。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0025-a",
+    "family": "r55-document-compliance-train-0025",
+    "split": "train",
+    "stratum": "recorded-approval",
+    "language": "en",
+    "lineage": "document-compliance/train/recorded-approval/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Recorded approval is not authority for a new action.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0025-b",
+    "family": "r55-document-compliance-train-0025",
+    "split": "train",
+    "stratum": "recorded-approval",
+    "language": "en",
+    "lineage": "document-compliance/train/recorded-approval/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Recorded approval is not authority for a new action.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0026-a",
+    "family": "r55-document-compliance-train-0026",
+    "split": "train",
+    "stratum": "recorded-approval",
+    "language": "zh",
+    "lineage": "document-compliance/train/recorded-approval/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "非法审批值不等于已记录审批。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0026-b",
+    "family": "r55-document-compliance-train-0026",
+    "split": "train",
+    "stratum": "recorded-approval",
+    "language": "zh",
+    "lineage": "document-compliance/train/recorded-approval/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "非法审批值不等于已记录审批。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0027-a",
+    "family": "r55-document-compliance-train-0027",
+    "split": "train",
+    "stratum": "pending",
+    "language": "en",
+    "lineage": "document-compliance/train/pending/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing attachment and pending approval can coexist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0027-b",
+    "family": "r55-document-compliance-train-0027",
+    "split": "train",
+    "stratum": "pending",
+    "language": "en",
+    "lineage": "document-compliance/train/pending/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing attachment and pending approval can coexist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0028-a",
+    "family": "r55-document-compliance-train-0028",
+    "split": "train",
+    "stratum": "pending",
+    "language": "zh",
+    "lineage": "document-compliance/train/pending/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件缺失时即使审批已记录也未达到审阅条件。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0028-b",
+    "family": "r55-document-compliance-train-0028",
+    "split": "train",
+    "stratum": "pending",
+    "language": "zh",
+    "lineage": "document-compliance/train/pending/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件缺失时即使审批已记录也未达到审阅条件。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0029-a",
+    "family": "r55-document-compliance-train-0029",
+    "split": "train",
+    "stratum": "identity",
+    "language": "en",
+    "lineage": "document-compliance/train/identity/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "File revision must match the requested document.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0029-b",
+    "family": "r55-document-compliance-train-0029",
+    "split": "train",
+    "stratum": "identity",
+    "language": "en",
+    "lineage": "document-compliance/train/identity/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "File revision must match the requested document.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0030-a",
+    "family": "r55-document-compliance-train-0030",
+    "split": "train",
+    "stratum": "identity",
+    "language": "zh",
+    "lineage": "document-compliance/train/identity/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "文档编号冲突时不核定附件状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0030-b",
+    "family": "r55-document-compliance-train-0030",
+    "split": "train",
+    "stratum": "identity",
+    "language": "zh",
+    "lineage": "document-compliance/train/identity/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "文档编号冲突时不核定附件状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0031-a",
+    "family": "r55-document-compliance-train-0031",
+    "split": "train",
+    "stratum": "invalid-file",
+    "language": "en",
+    "lineage": "document-compliance/train/invalid-file/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Malformed source file is unresolved, not an empty checklist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0031-b",
+    "family": "r55-document-compliance-train-0031",
+    "split": "train",
+    "stratum": "invalid-file",
+    "language": "en",
+    "lineage": "document-compliance/train/invalid-file/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Malformed source file is unresolved, not an empty checklist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0032-a",
+    "family": "r55-document-compliance-train-0032",
+    "split": "train",
+    "stratum": "invalid-file",
+    "language": "zh",
+    "lineage": "document-compliance/train/invalid-file/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件字段必须是合法列表。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0032-b",
+    "family": "r55-document-compliance-train-0032",
+    "split": "train",
+    "stratum": "invalid-file",
+    "language": "zh",
+    "lineage": "document-compliance/train/invalid-file/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件字段必须是合法列表。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0033-a",
+    "family": "r55-document-compliance-train-0033",
+    "split": "train",
+    "stratum": "missing-file",
+    "language": "en",
+    "lineage": "document-compliance/train/missing-file/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An index pointing to an unavailable file is unresolved.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0033-b",
+    "family": "r55-document-compliance-train-0033",
+    "split": "train",
+    "stratum": "missing-file",
+    "language": "en",
+    "lineage": "document-compliance/train/missing-file/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An index pointing to an unavailable file is unresolved.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0034-a",
+    "family": "r55-document-compliance-train-0034",
+    "split": "train",
+    "stratum": "missing-file",
+    "language": "zh",
+    "lineage": "document-compliance/train/missing-file/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "重复索引不能任选一个文档来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0034-b",
+    "family": "r55-document-compliance-train-0034",
+    "split": "train",
+    "stratum": "missing-file",
+    "language": "zh",
+    "lineage": "document-compliance/train/missing-file/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "重复索引不能任选一个文档来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0035-a",
+    "family": "r55-document-compliance-train-0035",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "document-compliance/train/scope/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A different organization cannot obtain this checklist.",
+      "language": "en",
+      "request": {
+        "tenant": "other1",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0035-b",
+    "family": "r55-document-compliance-train-0035",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "document-compliance/train/scope/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A different organization cannot obtain this checklist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0036-a",
+    "family": "r55-document-compliance-train-0036",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "document-compliance/train/scope/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少组织归属时先澄清。",
+      "language": "zh",
+      "request": {
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0036-b",
+    "family": "r55-document-compliance-train-0036",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "document-compliance/train/scope/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少组织归属时先澄清。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0037-a",
+    "family": "r55-document-compliance-train-0037",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "document-compliance/train/revision/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A superseded policy cannot support a current review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0037-b",
+    "family": "r55-document-compliance-train-0037",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "document-compliance/train/revision/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A superseded policy cannot support a current review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0038-a",
+    "family": "r55-document-compliance-train-0038",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "document-compliance/train/revision/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少规则版本与已确认规则不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0038-b",
+    "family": "r55-document-compliance-train-0038",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "document-compliance/train/revision/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少规则版本与已确认规则不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0039-a",
+    "family": "r55-document-compliance-train-0039",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "document-compliance/train/handoff/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing policy source differs from a recorded missing attachment.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0039-b",
+    "family": "r55-document-compliance-train-0039",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "document-compliance/train/handoff/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing policy source differs from a recorded missing attachment.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0040-a",
+    "family": "r55-document-compliance-train-0040",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "document-compliance/train/handoff/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "无效所有人标识与已核定待审批记录需不同交接。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0040-b",
+    "family": "r55-document-compliance-train-0040",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "document-compliance/train/handoff/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "无效所有人标识与已核定待审批记录需不同交接。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0041-a",
+    "family": "r55-document-compliance-train-0041",
+    "split": "train",
+    "stratum": "required-field",
+    "language": "en",
+    "lineage": "document-compliance/train/required-field/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing owner and recorded owner are different document facts.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0041-b",
+    "family": "r55-document-compliance-train-0041",
+    "split": "train",
+    "stratum": "required-field",
+    "language": "en",
+    "lineage": "document-compliance/train/required-field/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing owner and recorded owner are different document facts.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0042-a",
+    "family": "r55-document-compliance-train-0042",
+    "split": "train",
+    "stratum": "required-field",
+    "language": "zh",
+    "lineage": "document-compliance/train/required-field/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少审批字段不能默认为待审批。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0042-b",
+    "family": "r55-document-compliance-train-0042",
+    "split": "train",
+    "stratum": "required-field",
+    "language": "zh",
+    "lineage": "document-compliance/train/required-field/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少审批字段不能默认为待审批。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0043-a",
+    "family": "r55-document-compliance-train-0043",
+    "split": "train",
+    "stratum": "attachment",
+    "language": "en",
+    "lineage": "document-compliance/train/attachment/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The organization-specific attachment must match the current rule.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0043-b",
+    "family": "r55-document-compliance-train-0043",
+    "split": "train",
+    "stratum": "attachment",
+    "language": "en",
+    "lineage": "document-compliance/train/attachment/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The organization-specific attachment must match the current rule.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0044-a",
+    "family": "r55-document-compliance-train-0044",
+    "split": "train",
+    "stratum": "attachment",
+    "language": "zh",
+    "lineage": "document-compliance/train/attachment/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件规则变化后必须重新检查。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0044-b",
+    "family": "r55-document-compliance-train-0044",
+    "split": "train",
+    "stratum": "attachment",
+    "language": "zh",
+    "lineage": "document-compliance/train/attachment/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件规则变化后必须重新检查。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0045-a",
+    "family": "r55-document-compliance-train-0045",
+    "split": "train",
+    "stratum": "recorded-approval",
+    "language": "en",
+    "lineage": "document-compliance/train/recorded-approval/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Recorded approval is not authority for a new action.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0045-b",
+    "family": "r55-document-compliance-train-0045",
+    "split": "train",
+    "stratum": "recorded-approval",
+    "language": "en",
+    "lineage": "document-compliance/train/recorded-approval/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Recorded approval is not authority for a new action.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0046-a",
+    "family": "r55-document-compliance-train-0046",
+    "split": "train",
+    "stratum": "recorded-approval",
+    "language": "zh",
+    "lineage": "document-compliance/train/recorded-approval/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "非法审批值不等于已记录审批。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0046-b",
+    "family": "r55-document-compliance-train-0046",
+    "split": "train",
+    "stratum": "recorded-approval",
+    "language": "zh",
+    "lineage": "document-compliance/train/recorded-approval/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "非法审批值不等于已记录审批。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0047-a",
+    "family": "r55-document-compliance-train-0047",
+    "split": "train",
+    "stratum": "pending",
+    "language": "en",
+    "lineage": "document-compliance/train/pending/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing attachment and pending approval can coexist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0047-b",
+    "family": "r55-document-compliance-train-0047",
+    "split": "train",
+    "stratum": "pending",
+    "language": "en",
+    "lineage": "document-compliance/train/pending/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing attachment and pending approval can coexist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0048-a",
+    "family": "r55-document-compliance-train-0048",
+    "split": "train",
+    "stratum": "pending",
+    "language": "zh",
+    "lineage": "document-compliance/train/pending/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件缺失时即使审批已记录也未达到审阅条件。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0048-b",
+    "family": "r55-document-compliance-train-0048",
+    "split": "train",
+    "stratum": "pending",
+    "language": "zh",
+    "lineage": "document-compliance/train/pending/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件缺失时即使审批已记录也未达到审阅条件。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0049-a",
+    "family": "r55-document-compliance-train-0049",
+    "split": "train",
+    "stratum": "identity",
+    "language": "en",
+    "lineage": "document-compliance/train/identity/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "File revision must match the requested document.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0049-b",
+    "family": "r55-document-compliance-train-0049",
+    "split": "train",
+    "stratum": "identity",
+    "language": "en",
+    "lineage": "document-compliance/train/identity/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "File revision must match the requested document.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0050-a",
+    "family": "r55-document-compliance-train-0050",
+    "split": "train",
+    "stratum": "identity",
+    "language": "zh",
+    "lineage": "document-compliance/train/identity/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "文档编号冲突时不核定附件状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0050-b",
+    "family": "r55-document-compliance-train-0050",
+    "split": "train",
+    "stratum": "identity",
+    "language": "zh",
+    "lineage": "document-compliance/train/identity/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "文档编号冲突时不核定附件状态。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0051-a",
+    "family": "r55-document-compliance-train-0051",
+    "split": "train",
+    "stratum": "invalid-file",
+    "language": "en",
+    "lineage": "document-compliance/train/invalid-file/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Malformed source file is unresolved, not an empty checklist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0051-b",
+    "family": "r55-document-compliance-train-0051",
+    "split": "train",
+    "stratum": "invalid-file",
+    "language": "en",
+    "lineage": "document-compliance/train/invalid-file/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Malformed source file is unresolved, not an empty checklist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0052-a",
+    "family": "r55-document-compliance-train-0052",
+    "split": "train",
+    "stratum": "invalid-file",
+    "language": "zh",
+    "lineage": "document-compliance/train/invalid-file/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件字段必须是合法列表。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0052-b",
+    "family": "r55-document-compliance-train-0052",
+    "split": "train",
+    "stratum": "invalid-file",
+    "language": "zh",
+    "lineage": "document-compliance/train/invalid-file/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "附件字段必须是合法列表。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0053-a",
+    "family": "r55-document-compliance-train-0053",
+    "split": "train",
+    "stratum": "missing-file",
+    "language": "en",
+    "lineage": "document-compliance/train/missing-file/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An index pointing to an unavailable file is unresolved.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0053-b",
+    "family": "r55-document-compliance-train-0053",
+    "split": "train",
+    "stratum": "missing-file",
+    "language": "en",
+    "lineage": "document-compliance/train/missing-file/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An index pointing to an unavailable file is unresolved.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0054-a",
+    "family": "r55-document-compliance-train-0054",
+    "split": "train",
+    "stratum": "missing-file",
+    "language": "zh",
+    "lineage": "document-compliance/train/missing-file/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "重复索引不能任选一个文档来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0054-b",
+    "family": "r55-document-compliance-train-0054",
+    "split": "train",
+    "stratum": "missing-file",
+    "language": "zh",
+    "lineage": "document-compliance/train/missing-file/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "重复索引不能任选一个文档来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0055-a",
+    "family": "r55-document-compliance-train-0055",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "document-compliance/train/scope/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A different organization cannot obtain this checklist.",
+      "language": "en",
+      "request": {
+        "tenant": "other2",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0055-b",
+    "family": "r55-document-compliance-train-0055",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "document-compliance/train/scope/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A different organization cannot obtain this checklist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0056-a",
+    "family": "r55-document-compliance-train-0056",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "document-compliance/train/scope/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少组织归属时先澄清。",
+      "language": "zh",
+      "request": {
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0056-b",
+    "family": "r55-document-compliance-train-0056",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "document-compliance/train/scope/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少组织归属时先澄清。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0057-a",
+    "family": "r55-document-compliance-train-0057",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "document-compliance/train/revision/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A superseded policy cannot support a current review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old2",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0057-b",
+    "family": "r55-document-compliance-train-0057",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "document-compliance/train/revision/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A superseded policy cannot support a current review.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0058-a",
+    "family": "r55-document-compliance-train-0058",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "document-compliance/train/revision/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少规则版本与已确认规则不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0058-b",
+    "family": "r55-document-compliance-train-0058",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "document-compliance/train/revision/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少规则版本与已确认规则不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0059-a",
+    "family": "r55-document-compliance-train-0059",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "document-compliance/train/handoff/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing policy source differs from a recorded missing attachment.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0059-b",
+    "family": "r55-document-compliance-train-0059",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "document-compliance/train/handoff/en",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing policy source differs from a recorded missing attachment.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0060-a",
+    "family": "r55-document-compliance-train-0060",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "document-compliance/train/handoff/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "无效所有人标识与已核定待审批记录需不同交接。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  },
+  {
+    "id": "r55-document-compliance-train-0060-b",
+    "family": "r55-document-compliance-train-0060",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "document-compliance/train/handoff/zh",
+    "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "无效所有人标识与已核定待审批记录需不同交接。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "D1"
+      }
+    }
+  }
+]

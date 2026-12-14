@@ -1,0 +1,529 @@
+[
+  {
+    "id": "r55-education-learning-train-0001-a",
+    "family": "r55-education-learning-train-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra",
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "prerequisite",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0001-b",
+    "family": "r55-education-learning-train-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [],
+      "ready": true,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "prerequisite",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0002-a",
+    "family": "r55-education-learning-train-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "prerequisite",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0002-b",
+    "family": "r55-education-learning-train-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [],
+      "ready": true,
+      "answerCheck": "MISMATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "prerequisite",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0003-a",
+    "family": "r55-education-learning-train-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [],
+      "ready": true,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "transitive",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0003-b",
+    "family": "r55-education-learning-train-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "transitive",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0004-a",
+    "family": "r55-education-learning-train-0004",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "PREREQUISITE_CYCLE",
+    "mechanism": "transitive",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0004-b",
+    "family": "r55-education-learning-train-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra",
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "transitive",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0005-a",
+    "family": "r55-education-learning-train-0005",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "KNOWLEDGE_UNRESOLVED",
+    "mechanism": "completed",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0005-b",
+    "family": "r55-education-learning-train-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "completed",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0006-a",
+    "family": "r55-education-learning-train-0006",
+    "expectedStatus": "REJECT",
+    "expectedReason": "LEARNING_INPUT_INVALID",
+    "mechanism": "completed",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0006-b",
+    "family": "r55-education-learning-train-0006",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra"
+      ],
+      "ready": false,
+      "answerCheck": "MISMATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "completed",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0007-a",
+    "family": "r55-education-learning-train-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "answer-match",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0007-b",
+    "family": "r55-education-learning-train-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MISMATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "answer-match",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0008-a",
+    "family": "r55-education-learning-train-0008",
+    "expectedStatus": "REJECT",
+    "expectedReason": "ANSWER_INVALID",
+    "mechanism": "answer-match",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0008-b",
+    "family": "r55-education-learning-train-0008",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MISMATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "answer-match",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0009-a",
+    "family": "r55-education-learning-train-0009",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "NOT_SUBMITTED",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "answer-missing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0009-b",
+    "family": "r55-education-learning-train-0009",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MISMATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "answer-missing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0010-a",
+    "family": "r55-education-learning-train-0010",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [],
+      "ready": true,
+      "answerCheck": "NOT_SUBMITTED",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "answer-missing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0010-b",
+    "family": "r55-education-learning-train-0010",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra",
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "NOT_SUBMITTED",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "answer-missing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0011-a",
+    "family": "r55-education-learning-train-0011",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "QUESTION_UNRESOLVED",
+    "mechanism": "item-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0011-b",
+    "family": "r55-education-learning-train-0011",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [],
+      "ready": true,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "item-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0012-a",
+    "family": "r55-education-learning-train-0012",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "QUESTION_UNRESOLVED",
+    "mechanism": "item-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0012-b",
+    "family": "r55-education-learning-train-0012",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "item-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0013-a",
+    "family": "r55-education-learning-train-0013",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "KNOWLEDGE_UNRESOLVED",
+    "mechanism": "topic-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0013-b",
+    "family": "r55-education-learning-train-0013",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra",
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MISMATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "topic-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0014-a",
+    "family": "r55-education-learning-train-0014",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "topic-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0014-b",
+    "family": "r55-education-learning-train-0014",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra",
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "topic-scope",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0015-a",
+    "family": "r55-education-learning-train-0015",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REVISION_UNRESOLVED",
+    "mechanism": "revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0015-b",
+    "family": "r55-education-learning-train-0015",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "NOT_SUBMITTED",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0016-a",
+    "family": "r55-education-learning-train-0016",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0016-b",
+    "family": "r55-education-learning-train-0016",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "REVISION_UNRESOLVED",
+    "mechanism": "revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0017-a",
+    "family": "r55-education-learning-train-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra",
+        "equations"
+      ],
+      "ready": false,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "goal-conflict",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0017-b",
+    "family": "r55-education-learning-train-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [],
+      "ready": true,
+      "answerCheck": "MISMATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "goal-conflict",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0018-a",
+    "family": "r55-education-learning-train-0018",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [
+        "algebra"
+      ],
+      "ready": false,
+      "answerCheck": "MISMATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "goal-conflict",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0018-b",
+    "family": "r55-education-learning-train-0018",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "missing": [],
+      "ready": true,
+      "answerCheck": "MATCH",
+      "grade": "NOT_ASSIGNED"
+    },
+    "mechanism": "goal-conflict",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0019-a",
+    "family": "r55-education-learning-train-0019",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0019-b",
+    "family": "r55-education-learning-train-0019",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "KNOWLEDGE_UNRESOLVED",
+    "mechanism": "handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0020-a",
+    "family": "r55-education-learning-train-0020",
+    "expectedStatus": "ASK",
+    "expectedReason": "MISSING_INPUT",
+    "mechanism": "handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-education-learning-train-0020-b",
+    "family": "r55-education-learning-train-0020",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "QUESTION_UNRESOLVED",
+    "mechanism": "handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]

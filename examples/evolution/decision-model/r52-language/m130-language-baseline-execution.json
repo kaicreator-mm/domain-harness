@@ -1,0 +1,148 @@
+{
+  "schema": "dh-r52-m130-language-baseline-execution/v1",
+  "status": "ACTUAL_LANGUAGE_A0_NEGATIVE_AND_MATCHED_TRAIN_PLAN_READY_QWEN_ACQUISITION_PARTIAL",
+  "sourceHead": "421b7dc6baeca4718e568873f064e14882033083",
+  "actualJob": "job_01M97FNE1Z008NB01BD0P0M5G2",
+  "exitCode": 0,
+  "planPath": "examples/evolution/decision-model/r52-language/m130-paired-train-plan.json",
+  "planSha256": "14613d06500bea52913ddbf5ba69b2c1e87867f2d1ef84c7879b5be2678873e4",
+  "planMetrics": {
+    "cpt": {
+      "original": {
+        "my": {
+          "rows": 186,
+          "bytes": 146353,
+          "tokens": 101347,
+          "maxTokens": 1624,
+          "causalWindows256": 489
+        },
+        "en": {
+          "rows": 60,
+          "bytes": 34724,
+          "tokens": 7722,
+          "maxTokens": 171,
+          "causalWindows256": 60
+        },
+        "zh": {
+          "rows": 60,
+          "bytes": 33712,
+          "tokens": 8734,
+          "maxTokens": 197,
+          "causalWindows256": 60
+        }
+      },
+      "extended": {
+        "my": {
+          "rows": 186,
+          "bytes": 146353,
+          "tokens": 54495,
+          "maxTokens": 876,
+          "causalWindows256": 316
+        },
+        "en": {
+          "rows": 60,
+          "bytes": 34724,
+          "tokens": 7722,
+          "maxTokens": 171,
+          "causalWindows256": 60
+        },
+        "zh": {
+          "rows": 60,
+          "bytes": 33712,
+          "tokens": 8734,
+          "maxTokens": 197,
+          "causalWindows256": 60
+        }
+      }
+    },
+    "sft": {
+      "original": {
+        "en": {
+          "rows": 60,
+          "bytes": 34724,
+          "tokens": 7722,
+          "maxTokens": 171,
+          "targetTokens": 1643
+        },
+        "zh": {
+          "rows": 60,
+          "bytes": 33712,
+          "tokens": 8734,
+          "maxTokens": 197,
+          "targetTokens": 2002
+        },
+        "my": {
+          "rows": 60,
+          "bytes": 51732,
+          "tokens": 23356,
+          "maxTokens": 745,
+          "targetTokens": 7123
+        }
+      },
+      "extended": {
+        "en": {
+          "rows": 60,
+          "bytes": 34724,
+          "tokens": 7722,
+          "maxTokens": 171,
+          "targetTokens": 1643
+        },
+        "zh": {
+          "rows": 60,
+          "bytes": 33712,
+          "tokens": 8734,
+          "maxTokens": 197,
+          "targetTokens": 2002
+        },
+        "my": {
+          "rows": 60,
+          "bytes": 51732,
+          "tokens": 15554,
+          "maxTokens": 447,
+          "targetTokens": 4313
+        }
+      }
+    }
+  },
+  "a0ReceiptPath": "examples/evolution/decision-model/r52-language/m130-a0-receipt.json",
+  "a0ReceiptSha256": "b7ac0e7eed7fc13733f590ec628210b498569f23ac5b91a0b7a6431c81e8744b",
+  "a0Counts": {
+    "action": 8,
+    "focus": 0,
+    "callSet": 8,
+    "facts": 8,
+    "structural": 0,
+    "explicitCorrectAsk": 0,
+    "domainCases": 12,
+    "families": 6,
+    "generalCases": 6,
+    "preGenerations": 6,
+    "postGenerations": 10,
+    "nativeCalls": 18,
+    "screenRejected": 10,
+    "effects": 0
+  },
+  "a0GeneralPass": 0,
+  "a0DomainPass": 0,
+  "semanticReview": "examples/evolution/decision-model/r52-language/m130-a0-semantic-review.json",
+  "semanticReviewSha256": "dfc992d34307e908bb64647d578f649e6007bd1a28f27ad2ad4e6c895e54fc89",
+  "qwenAcquisition": "examples/evolution/decision-model/r52-dm2-compact/m130-qwen-acquisition.json",
+  "qwenAcquisitionBlob": "2b275602c6630f2ad12583b861960ac552347ef5",
+  "qwenRoutes": "IMPLEMENTED_SYNTAX_CHECKED_NOT_RUN",
+  "trainingUpdates": 0,
+  "heldout": "NOT_READ",
+  "next": {
+    "LR04B": "Resume exact Qwen weights; compare native non-thinking instruct zero/context same M125 development cases; no claim of same dtype/prompt protocol; no further Olmicro residual repeats.",
+    "M03-LA": "A0 negative establishes actual language bottleneck. Freeze A1/A2 matched training recipe with actual source-language replay and memory-bounded internal-layer adaptation; A3 conditional on A2 evidence and M122 sidecar. Do not repeat A0 or paired compilation."
+  },
+  "limits": [
+    "Burmese model inputs unchanged; en envelope only for existing language-independent binding and numeric screen. Does not establish native Burmese host support.",
+    "Known self-authored six general probes and six domain families; no broad language or independent claim.",
+    "General answer prompt fixed before execution, no reference in prompt. Source retention comparator reuses exact M127 zero en/zh baseline.",
+    "Same source text exposure, different token counts. For future CPT, match raw text rows and report actual compute, use bounded causal windows and byte-normalized language loss; no training or recipe architecture selection in this compiler.",
+    "A1 task-only, A2 original tokenizer CPT then SFT, conditional A3 extended tokenizer CPT then same SFT. Final recipe must freeze exact optimizer/parameter groups/updates after A0; no claim of language improvement.",
+    "Original language replay is training text only; retention evaluation uses frozen original en/zh dev.",
+    "Qwen acquisition timed out; partial file is not usable model. No Qwen actual inference or fit. Native model-specific prompt wrapper/dtype difference is part of the deployment route, not isolated architecture causal effect.",
+    "Actual A0 review by implementer, not native-human certification or independent final. No heldout or product qualification."
+  ]
+}

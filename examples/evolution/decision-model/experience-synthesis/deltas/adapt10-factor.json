@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-34",
+      "version": "R5.5",
+      "topic": "ADAPT10 命题与绑定条件监督的类别不均衡负结果",
+      "trigger": "完整模型和轻量绑定在作者前瞻控制上呈现可能互补的边界",
+      "observedEvidenceSummary": "新36证据×6声明共216训练坐标，6头冻结；组留一平坦/条件Block29 113/149、final113/144，来源家族107/147、108/140；均低于多数类171且条件宏召回均下降。Block29来源家族命题141/216，绑定35/54。",
+      "method": "跨命题和实体构造同证据多声明训练控制，仅在命题真匹配监督绑定，固定平坦/条件对照，按源证据及组隔离，类别召回和多数类基线共同核验，分因子诊断非部署结果。",
+      "applicability": "当前三已知声明家族、合成训练池和固定质心监督",
+      "contraindications": "类别偏斜导致总分增加不代表语义质量提升；来源家族留一仍见声明身份；oracle绑定替换会抑制命题假阳性，不是部署上界；无独立泛化与校准。",
+      "action": "保留负结果及全部冻结头，在新训练控制上改善绑定与命题，纳入强轻量及多数类基线，独立参考先于部署。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "86335af1a1a21e0da430d383eec360096d1bfe00",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-factor-train-disposition.json",
+          "sha256": "218132c71efc7958ebb18f8932b97571a32d332c6dc7c4b71857adf076aef166"
+        },
+        {
+          "sourceHead": "86335af1a1a21e0da430d383eec360096d1bfe00",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-factor-actual/result.json",
+          "sha256": "990eed3cc1e2da5360518a3f66f33e4667145992e4bc712b02b8ad8701d8acd7"
+        },
+        {
+          "sourceHead": "86335af1a1a21e0da430d383eec360096d1bfe00",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-factor-actual/base/receipt.json",
+          "sha256": "d65e9ebcbe25a252bd9eefa09ca936ad5cc5437c83f1b050f7d5c66d90666194"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "class balance, feature layer, binding mask, grouping, recipe or scope changed"
+      ]
+    }
+  ]
+}

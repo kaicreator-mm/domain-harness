@@ -1,0 +1,78 @@
+m171-scope.json e737d5fe90447a7034234c731be4af2b9599c0df 588fb56d8db22a671f23074a9c595b7a40592ba46bd9b3e2dafbabe75597b55f
+m171-capture.cpp cfd30c1972cda6d99e5a13df799d9ea866db46d7 ae63708f61ed3e2517c60860876964fa37db6bfd67b8670eec2e152ce9ac8687
+m171_fit.py fdd3a596faf063870668a0ffeb4acc4eb35a7454 1988336cd3ba1aece06da9291cfca66bf7fb8c3f5e6116f306e4331d6eb503e8
+m171_common.py 2529207d5807ccf39e63d3af45fd3346f46519f8 d08326df560771c0137f59cf18af9cf016ae39c8ae4850caf414d3dec1b348d6
+m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056 f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19
+m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2 d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f
+m158-attempt2-technical-receipt.json 8e80fe09ef2526b68f77c647bfd153f0cfef0d11 cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3
+ARTIFACT_DIR=/home/cc/.cache/domain-harness/v01110/m171-fit/bundle.JUeEi9
+m171-capture.cpp: In function ‘int main(int, char**)’:
+m171-capture.cpp:36:29: warning: ‘llama_batch llama_batch_init(int32_t, int32_t, int32_t)’ is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]
+   36 |  auto batch=llama_batch_init(all.size()-1,0,1);batch.n_tokens=all.size()-1;
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from m171-capture.cpp:2:
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:981:45: note: declared here
+  981 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(
+      |                                             ^~~~~~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+m171-capture.cpp:38:18: warning: ‘int32_t llama_decode(llama_context*, llama_batch)’ is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+   38 |  req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);
+      |      ~~~~~~~~~~~~^~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:1014:34: note: declared here
+ 1014 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |                                  ^~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+m171-capture.cpp:38:59: warning: ‘void llama_batch_free(llama_batch)’ is deprecated: use llama_batch_ext_free instead [-Wdeprecated-declarations]
+   38 |  req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);
+      |                                           ~~~~~~~~~~~~~~~~^~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:988:31: note: declared here
+  988 |     DEPRECATED(LLAMA_API void llama_batch_free(struct llama_batch batch),
+      |                               ^~~~~~~~~~~~~~~~
+/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+d47f22bce70744d8c991f4609a1f9f2317941a17e8f7bc9c6b7dad552a06e7d2  capture
+129c878396cd7f3bee098712ed42cbb9fc942d0ed84434e9b6333948cb870b37  rendered/render.json
+ASSET_PINS={'modelSha256': '658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523', 'runtimeCommit': 'e18d1b21505423004e48b85403e3c699407e97c1', 'serverSha256': 'b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147', 'sourceArchiveSha256': '7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b', 'acquisitionReceiptSha256': 'fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47', 'buildReceiptSha256': 'e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b', 'linkageReceiptSha256': 'e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b'}
+FIT_RECEIPT={"schema": "dh-m171-fit-run/v1", "status": "DOMAIN_FIT_TECH_PASS", "attempt": 1, "wallSeconds": 28.520158633007668, "initial": {"name": "Tesla V100-SXM2-16GB", "totalMiB": 16384, "usedMiB": 0, "freeMiB": 16145}, "peakMiB": 10657, "headroomMiB": 5488, "gpuSamples": 284, "cleanUnload": true, "error": null, "artifactSha256": {"reload.bin": "3001e0882f3de451da9a595c44724526455729706023a162d27d297e4a4f1eca", "base.log": "ca9467c29a4e461a59e517a04af0737450b5746d1d2549b663a4e53742683844", "fit.json": "81fcd7cf24c26b1017878f282fb8317a1dfb6fd676fced4b990e108e624e2084", "start.json": "d3cdde53f897bd3d5cf343e90ce0cef7f90d270ea9e87fe068f6a9cea1b47942", "reload.tsv": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c", "gpu.csv": "eb4fb77559dbef302e03dcf7fc128f26060a706c534d175b260c97aa84595ea5", "base.bin": "a2b08843b96c608c889f761f29395d8cee9d8a76ae9b78a48e6ae03f44feda17", "weights.npz": "0961b81922a8d8c65a8ccf0f795cb531286da2d61350c40525847fbe438fa7f2", "fit.log": "c79b33d22ef1c5582174a1b9a2e6728f73dcd4d9ea1d390bb20117ce8731af31", "reload.log": "1b2644db2432ab7a94c33058b976fec59fcbf6fb345c04afcddc207c53369413", "adapter.gguf": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7", "base.tsv": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c", "check.log": "a8d6485c89876b71be9ffd35fd0de11e54feb84a842d57d840fab3f4296ed27f", "reload.json": "9583aa4c3cb7bf64b497696101a7fe188c9e3ae88a13224ac6cf16551af6b18e"}, "baseResidency": {"offloadedLayers": [["29", "29"]], "modelBuffersMiB": [["CUDA0", 8688.67]], "kvBuffersMiB": [["CUDA0", 28.0]], "gpuModelMiB": 8688.67, "fullGpuWeights": true}, "reloadResidency": {"offloadedLayers": [["29", "29"]], "modelBuffersMiB": [["CUDA0", 8688.67]], "kvBuffersMiB": [["CUDA0", 28.0]], "gpuModelMiB": 8688.67, "fullGpuWeights": true}, "fit": {"schema": "dh-m171-fit/v1", "status": "ACTUAL_DOMAIN_HEAD_FIT", "rank": 4, "params": 530432, "updates": 192, "batch": 16, "trainRows": 24, "calRows": 12, "trainTokens": 1214, "calTokens": 596, "promptSupervisedTokens": 0, "trainBaseCE": 1.8493159457525665, "trainAdaptedCE": 0.1629818173300297, "calBaseCE": 1.8270729628185298, "calAdaptedCE": 0.24527919222444497, "curve": [{"step": 24, "trainCE": 0.9392761706913126}, {"step": 48, "trainCE": 0.5466738573998163}, {"step": 72, "trainCE": 0.4277133290614485}, {"step": 96, "trainCE": 0.3231082762387478}, {"step": 120, "trainCE": 0.27108802184879877}, {"step": 144, "trainCE": 0.219771863355668}, {"step": 168, "trainCE": 0.21771630277792745}, {"step": 192, "trainCE": 0.1629818173300297}], "deltaANorm": 0.250456839799881, "deltaBNorm": 2.6085822582244873, "adapterSHA256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7", "captureSha256": "a2b08843b96c608c889f761f29395d8cee9d8a76ae9b78a48e6ae03f44feda17", "metaSha256": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c", "calSelection": false, "devRead": false}, "reload": {"status": "ACTUAL_DOMAIN_ADAPTER_RELOAD_PASS", "hiddenMaxAbs": 0.0, "actualLogitDeltaMaxAbs": 20.180362701416016, "expectedLogitDeltaMaxAbs": 20.180362701416016, "maxAbsPredictedVsReloaded": 3.814697265625e-06, "trainReloadCE": 0.16298181113144122, "calReloadCE": 0.24527919987504115, "adapterSHA256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7", "quality": "NOT_EVALUATED"}}
+base.log TAIL= node 'Qcur_rope-27' (ROPE)
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'Kcur_rope-27' (ROPE)
+llama_graph_n_input_tensors: input tensor '                 inp_mixed_slots' [i64, ne = {  1024,     1,     1,     1 }] is used by node ' (view)' (SET_ROWS)
+llama_graph_n_input_tensors: input tensor '                  inp_mixed_embd' [f32, ne = {  2048,  1024,     1,     1 }] is used by node 'node_2' (DUP)
+llama_graph_n_input_tensors: input tensor '                inp_mixed_tokens' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'node_1' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                         out_ids' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'node_2414' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                         out_ids' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'node_2415' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                      inp_tokens' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'embd' (GET_ROWS)
+sched_reserve:      CUDA0 compute buffer size =   548.03 MiB
+sched_reserve:  CUDA_Host compute buffer size =    22.03 MiB
+sched_reserve: graph: nodes = 2478, splits = 1, input objects = 4, input tensors = 9
+sched_reserve: reserve took 13.78 ms, sched copies = 1
+~llama_context:      CUDA0 compute buffer size is 548.0312 MiB, matches expectation of 548.0312 MiB
+~llama_context:  CUDA_Host compute buffer size is  22.0312 MiB, matches expectation of  22.0312 MiB
+CAPTURE_ROWS=36
+
+fit.log TAIL={"schema": "dh-m171-fit/v1", "status": "ACTUAL_DOMAIN_HEAD_FIT", "rank": 4, "params": 530432, "updates": 192, "batch": 16, "trainRows": 24, "calRows": 12, "trainTokens": 1214, "calTokens": 596, "promptSupervisedTokens": 0, "trainBaseCE": 1.8493159457525665, "trainAdaptedCE": 0.1629818173300297, "calBaseCE": 1.8270729628185298, "calAdaptedCE": 0.24527919222444497, "curve": [{"step": 24, "trainCE": 0.9392761706913126}, {"step": 48, "trainCE": 0.5466738573998163}, {"step": 72, "trainCE": 0.4277133290614485}, {"step": 96, "trainCE": 0.3231082762387478}, {"step": 120, "trainCE": 0.27108802184879877}, {"step": 144, "trainCE": 0.219771863355668}, {"step": 168, "trainCE": 0.21771630277792745}, {"step": 192, "trainCE": 0.1629818173300297}], "deltaANorm": 0.250456839799881, "deltaBNorm": 2.6085822582244873, "adapterSHA256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7", "captureSha256": "a2b08843b96c608c889f761f29395d8cee9d8a76ae9b78a48e6ae03f44feda17", "metaSha256": "73f331cdf94ae950c769adc50b6284616cefd70f2e8a907ecee00d748b7e474c", "calSelection": false, "devRead": false}
+
+reload.log TAIL=ode 'Qcur_rope-27' (ROPE)
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'Kcur_rope-27' (ROPE)
+llama_graph_n_input_tensors: input tensor '                 inp_mixed_slots' [i64, ne = {  1024,     1,     1,     1 }] is used by node ' (view)' (SET_ROWS)
+llama_graph_n_input_tensors: input tensor '                  inp_mixed_embd' [f32, ne = {  2048,  1024,     1,     1 }] is used by node 'node_2' (DUP)
+llama_graph_n_input_tensors: input tensor '                inp_mixed_tokens' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'node_1' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                         out_ids' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'node_2414' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                         out_ids' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'node_2415' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                      inp_tokens' [i32, ne = {  1024,     1,     1,     1 }] is used by node 'embd' (GET_ROWS)
+sched_reserve:      CUDA0 compute buffer size =  1058.03 MiB
+sched_reserve:  CUDA_Host compute buffer size =    22.03 MiB
+sched_reserve: graph: nodes = 2482, splits = 1, input objects = 4, input tensors = 9
+sched_reserve: reserve took 17.80 ms, sched copies = 1
+~llama_context:      CUDA0 compute buffer size is 1058.0312 MiB, matches expectation of 1058.0312 MiB
+~llama_context:  CUDA_Host compute buffer size is  22.0312 MiB, matches expectation of  22.0312 MiB
+CAPTURE_ROWS=36
+
+check.log TAIL={"status": "ACTUAL_DOMAIN_ADAPTER_RELOAD_PASS", "hiddenMaxAbs": 0.0, "actualLogitDeltaMaxAbs": 20.180362701416016, "expectedLogitDeltaMaxAbs": 20.180362701416016, "maxAbsPredictedVsReloaded": 3.814697265625e-06, "trainReloadCE": 0.16298181113144122, "calReloadCE": 0.24527919987504115, "adapterSHA256": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7", "quality": "NOT_EVALUATED"}
+
+BASE_SHA_AFTER=658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523

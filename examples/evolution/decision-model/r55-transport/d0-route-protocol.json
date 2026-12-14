@@ -1,0 +1,17 @@
+{
+  "schema": "dh-r55-transport-d0-technical/v1",
+  "sourceHead": "3dfbeeea67b6f1adab4793cca1086d5ec3e52444",
+  "pins": {
+    "./d0-route.mjs": "5d4cfc186c2da0b281728097ea450290d30972881062854ee58cc755af162b53",
+    "./d0-route.test.mjs": "736352c5d4437c83d419059666827bb23a2b6e35cede321e50d1090b2c576e48",
+    "./pilot-03-inputs.json": "b71e9d97edd871a54aa0de65634cbc9058e4bd4376213ce5ad35d72d565ca278",
+    "./pilot-03-native-check.json": "ff39ef7d431527a6e9c17105404d6c0d603edcd02f94e7f644d2ca047b14c0b5",
+    "./pilot-03-host-worlds.json": "ef511b99cd465228e86ae3093fcf3d9494f87c625a1bcc1d8dc925d56c08aaf5",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa",
+    "../r55-wave3/wave3-native.mjs": "41bb1f36434b87aeba75762ce83799db1f3594efa023673bb392218187b290d5"
+  },
+  "scope": "TRAIN_CANDIDATE_ROUTE_REPORT_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

@@ -1,0 +1,179 @@
+{
+  "status": "NATIVE_CAPTURE_PARITY_PASS_GENERATION_DIFFERENCE",
+  "historicalRows": 24,
+  "nativeLabelLogitParity": 24,
+  "historicalGrammarMatch": 21,
+  "maxLogitError": 4.9609383268034435e-09,
+  "rows": [
+    {
+      "id": "vis-d36f5316e72b:1:0",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 4.667967345994839e-09
+    },
+    {
+      "id": "vis-d36f5316e72b:1:3",
+      "native": "O",
+      "historicalGrammar": "O",
+      "same": true,
+      "maxLogitError": 4.1113281668003765e-09
+    },
+    {
+      "id": "vis-d36f5316e72b:1:1",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 4.692381594395556e-09
+    },
+    {
+      "id": "vis-f5de8b49c279:1:0",
+      "native": "I",
+      "historicalGrammar": "I",
+      "same": true,
+      "maxLogitError": 4.609375992004061e-09
+    },
+    {
+      "id": "vis-f5de8b49c279:1:3",
+      "native": "O",
+      "historicalGrammar": "O",
+      "same": true,
+      "maxLogitError": 4.667967345994839e-09
+    },
+    {
+      "id": "vis-f5de8b49c279:1:1",
+      "native": "U",
+      "historicalGrammar": "I",
+      "same": false,
+      "maxLogitError": 4.5507810852996045e-09
+    },
+    {
+      "id": "vis-dece84a657e4:1:8",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 4.780272178095402e-09
+    },
+    {
+      "id": "vis-dece84a657e4:1:0",
+      "native": "S",
+      "historicalGrammar": "I",
+      "same": false,
+      "maxLogitError": 3.740233012194949e-09
+    },
+    {
+      "id": "vis-dece84a657e4:1:1",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 2.2314452507998794e-09
+    },
+    {
+      "id": "vis-6dee1038326d:1:8",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 2.368164331301159e-09
+    },
+    {
+      "id": "vis-6dee1038326d:1:0",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 1.4843735129943525e-09
+    },
+    {
+      "id": "vis-6dee1038326d:1:1",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 3.3349607519994606e-09
+    },
+    {
+      "id": "vis-1b740372569f:1:1",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 4.931639097094376e-09
+    },
+    {
+      "id": "vis-1b740372569f:1:0",
+      "native": "S",
+      "historicalGrammar": "I",
+      "same": false,
+      "maxLogitError": 3.1884752615951584e-09
+    },
+    {
+      "id": "vis-1b740372569f:1:3",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 2.421874256697265e-09
+    },
+    {
+      "id": "vis-22ad39cbb761:1:1",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 2.9296884918039723e-09
+    },
+    {
+      "id": "vis-22ad39cbb761:1:0",
+      "native": "I",
+      "historicalGrammar": "I",
+      "same": true,
+      "maxLogitError": 4.6289052590964275e-09
+    },
+    {
+      "id": "vis-22ad39cbb761:1:3",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 4.829100674896836e-09
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:2",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 4.013671173197508e-09
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:0",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 4.9609383268034435e-09
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:3",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 2.373045759895831e-09
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:2",
+      "native": "U",
+      "historicalGrammar": "U",
+      "same": true,
+      "maxLogitError": 3.2373037583965925e-09
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:0",
+      "native": "S",
+      "historicalGrammar": "S",
+      "same": true,
+      "maxLogitError": 3.852537844295512e-09
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:3",
+      "native": "U",
+      "historicalGrammar": "U",
+      "same": true,
+      "maxLogitError": 4.389647756397608e-09
+    }
+  ],
+  "freshEvaluationCalls": 0,
+  "limits": "Four-label argmax is a native classification interface, not a guarantee of grammar-constrained generation equivalence. Train-only historical scope."
+}

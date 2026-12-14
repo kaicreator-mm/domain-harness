@@ -1,0 +1,28 @@
+{
+  "schema": "dh-m156-deployment-bundle/v1",
+  "status": "EXACT_BUNDLE_PREPARED_NO_MODEL_EXECUTION",
+  "sourceHead": "57b7310fa35c36a6460ec26be7dd6df9be5c9a15",
+  "fileCounts": {
+    "execution": 15,
+    "evaluation": 6
+  },
+  "manifestSha256": {
+    "execution": "6788499b6a0734d1a1ed842d427d8b5163af384217fa3f661ce3e341911d7bd7",
+    "evaluation": "c2cb2b1d07aca0ff07dfe4a08cddffe16a7656a931b7628539f5b7fb0f5daeb3"
+  },
+  "sdk": {
+    "version": "0.11.9",
+    "root": "/home/cc/.cache/domain-harness/v01110/product-05d86775/node_modules/@kaicreator/domain-harness",
+    "fileCount": 99,
+    "manifestSha256": "0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed",
+    "nodeVersion": "v22.12.0",
+    "nodeSha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9"
+  },
+  "sdkImport": "PASS",
+  "launcherHelp": "PASS",
+  "referenceFilesInExecution": 0,
+  "modelCalls": 0,
+  "newToolCalls": 0,
+  "heldout": "NOT_READ",
+  "artifactDir": "/home/cc/.cache/domain-harness/v01110/m156-deployment/bundle.lXGVUs"
+}

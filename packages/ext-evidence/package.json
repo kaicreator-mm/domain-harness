@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/dh-ext-evidence",
-  "version": "0.11.9",
+  "version": "0.11.10",
   "description": "Bounded source-bound value lineage recorder",
   "type": "module",
   "engines": {
@@ -22,7 +22,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@kaicreator/domain-harness": "0.11.9",
-    "@kaicreator/dh-ext-data": "0.11.9"
+    "@kaicreator/domain-harness": "0.11.10",
+    "@kaicreator/dh-ext-data": "0.11.10"
   }
 }

@@ -1,3 +1,9 @@
+# R5.7 current research precedence
+
+R5.7 affected research freeze: [accepted design](DomainHarness_v0.11.10_TASK_DAG_R5_7_DM2_REVIEW.md), [freeze](DomainHarness_v0.11.10_R5_7_DM2_FREEZE.md). DM2 builds models for runtime semantic/typed processing, not open-ended generation or new runtime construction. DM3 owns generation within separate authority. Actual representative simulation PASS counts research; negative comparative deliverables can close without quality promotion. Existing production qualification, adoption, release, permissions and historical holds unchanged. Historical material follows.
+
+---
+
 # DomainHarness 0.11.10 · 类型决策模型微调与进化（项目建设阶段）
 STATUS=OWNER_SCOPE_RECORDED_NOT_IMPLEMENTATION_ADMISSION
 OWNER_DECISION=INSERT_V01110_SHIFT_EXISTING_LATER_STAGES
@@ -44,3 +50,20 @@ Owner now confirms inserting a dedicated 0.11.10 type-decision model evolution s
 - M07: actual subsequent Task Workflow consumption and business result feedback; preserve baseline and scope limits. Complete .10 model-specific qualification distinct from dynamic-result solidification (.11) and existing-domain-asset evolution (.12); reuse model evidence and do not repeat it.
 
 This is an Owner stage scope record, not yet .10 L1/L2/Oracle admission or model quality. .10 implementation planning after .9 foundational contract readiness; independent data preparation may overlap where safe. No training started by this document. Full Backend/Forge/Simulator products remain independent, scoped according to real need.
+
+## Owner clarification — reusable domain training capability
+0.11.10 delivers experience-based and template-driven training of decision models for concrete domains, not only a single type classifier/model. M01–M07 include reusable domain contract selection, evidence/label construction, profile-driven train preparation and professional model adapter, independent quality/calibration, deployment/adoption, and actual training experience record. Catalog/Workshop and Laya are initial real witnesses. Demonstrate adding a different decision contract through configuration and document model/backend limitations; actual two-domain training and business validation remain necessary. No generic platform or additional SDK Runtime, no change to .11/.12.
+
+## Current owner-directed research scope and execution plan (2026-12-05)
+The initial Laya/roughly300M scope above is historical and is broadened by the subsequent owner decisions. Keep M01–M07 and .11/.12 boundaries, research-first reusable domain model construction: recent trainable <10B foundations and new-language extension (language-facing/mixed), plus structured typed Domain App models trained from scratch (first learned B witness 100K–1M with smaller and deterministic controls). Prioritize knowledge use, tool selection/binding and actual result-dependent multi-step decisions. No forced winner, release, or unqualified adoption. Existing language contracts/seals and R01–R15.2 actual evidence retained. Canonical execution order and state are now DomainHarness_v0.11.10_TASK_DAG.md v2 and companion JSON; all subordinate research plans follow DAG. First M01-B0 actual residual task inventory; not immediate training. Existing reference/quality and actual model consumption requirements retained, no new SDK runtime.
+
+## Three model roles — research refinement
+DM1 <=100M structured residual embedded model, first 100K–1M from-scratch; DM2 few-B domain workhorse using pretrained base adaptation, dynamic content/knowledge/workflow and residual natural-language intent; DM3 approved external strong LLM for evolution, gray data/teacher and exceptional fallback, not ordinary processing. Deterministic Workflow remains default when sufficient. See DOMAIN_MODEL_ROLE_ARCHITECTURE.md and canonical Task DAG v3. B/L/C remain research input/implementation tracks, not three runtime tiers. No new runtime, no .11/.12 scope transfer, no forced external call or provider selection. Actual capability unverified; M01-B0 next, M01-L2 parallel task inventory.
+
+## 版本最高目标与实施原则（Owner 重申，2026-12-05）
+**0.11.10 的目标不是选择一个最强的通用模型，也不是只交付一个微调后的模型，而是研究并验证如何为具体领域生成最适合、能力尽可能强的领域模型，最终形成可复用、可执行、可迁移的模型建设方法、模板、工具和经验。** “生成模型”包括从零训练、选择已有基模、语言扩展、领域知识与流程训练、结构改造、工具使用、蒸馏、评价、优化、部署及实际业务消费；根据领域需求和资源选择其中必要的环节，不要求所有模型使用同一套训练配方。DM1 从小型自主训练开始，DM2 以合适的已有基模进行专项训练为主，DM3 为经过验证的教师/进化/灰度/兜底能力来源而非在线主力。最强以实际领域任务质量、可靠性、泛化和成本为准，不以通用排行榜或单个 checkpoint 为准。实际可用模型及业务消费仍是方法有效性的验证，不得以文档或训练技术成功替代模型质量。
+**实施原则：优先复用之前的研究及有效成果，不重复研究。** 每个 DAG 节点实施前先盘点已有研究、论文/工具、代码、数据与独立参考、实验配置、模型资产、正负结果和经验方法；明确直接复用、适配复用、仅参考或确有缺口需新增研究的范围及依据。继承 .9/E08、V6 技术封存及 R01–R15.2 等可适用证据，并继续查阅项目内其他已有相关研究；保持精确版本/数据/任务语义/环境/评价边界。可直接复用的结果不重跑，可复用的工具不重写；仅对新目标、变化的前提、真实能力瓶颈或证据缺口执行最小必要增量研究。负结果也复用，不能无依据重复旧实验；不能将文本意图研究直接视为结构化决策或动态内容能力合格，不得复用不匹配标签或污染独立测试。若已有确定性 Workflow/规则/求解器足够，不新增模型。将复用来源、适用性、实际增量、结果与方法论写入节点交付证据、training-experience.json（实际观察）、FOUNDATION_RESEARCH_METHOD.md（方法/提案分明）及 #1847；不增设泛化的审核流程或重复审批。保留 DAG v3 的依赖、优先级、独立参考与质量门槛、下一步 M01-B0 / 并行 M01-L2；不因原则补充重置进度，不强行关闭研究，不改变 .11/.12 或发布安排。
+
+
+## Owner 已确认的 R5.3 MiniCPM5 优先增量（M151-FREEZE，2026-12-07）
+Owner #1847/7482919085；独审 #1860/7482559917 ACCEPT_SCOPED；精确受审设计 46587ed09abd8ca1ec4f1e03344f3582971f43b3 / 952624ae2f2b6fc742be6d183f313e209cc53562，ADS 4.18.0 @ 2c395c55569fe2edf3f4135f12d3d069e526d0b7。**本节仅对新DM2研究范围优先于历史 few-B / <10B / 原Q8偏好等尺寸与目标形态表述；旧范围、receipt、角色职责和原质量/工具/授权/语言/独立Q全部保留。** 总参数严格<30B仅研究筛选，MiniCPM5-15B-A2.5B优先而非预定采用；最终Q4单张16GB完整GPU推理，实际代表负载、峰值+余量、重载、无强制CPU/SSD权重卸载/多卡/Q3规避；训练硬件可不同。MC02真实领域合同14字段、实际SDK/Workflow证据、强D0残余和有限资源预算先于成本型MC01；低成本只读预检可并行。MC03实际工具链和领域评价，MC04按因果缺口条件训练，MC05明确正负/无需模型边界，原M05-L→M04-QL→M06-L及M04-T/M07不豁免。#1859全暂停。Product/L2/Task DAG受影响范围由Owner明确冻结；不代表模型或实现已合格。正式DAG仍68节点/114静态边+2条件边/44完成。见 [冻结记录](https://github.com/kaicreator-mm/domain-harness/blob/implementation/v0.11.10-decision-model/docs/product/DomainHarness_v0.11.10_R5_3_MINICPM5_FREEZE.md) 与不可变已审核候选。

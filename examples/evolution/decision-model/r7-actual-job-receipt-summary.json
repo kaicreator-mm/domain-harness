@@ -1,0 +1,212 @@
+{
+  "schema": "dh-r7-actual-job-receipt-summary/v1",
+  "scope": "Actual completed V100 training and development evaluation job output. Summary transcribed from terminal job receipts, full remote evidence assembly/readback not completed due SSH banner timeout. Not an independent qualification.",
+  "trainingJob": "job_01M92XDFYP000R1GPWWM1QS5FB",
+  "trainingJobStatus": "succeeded",
+  "evaluationJobs": [
+    "job_01M92XJBX900Z2PMQ314951FHW",
+    "job_01M92XM5RK00AF37ACPHFCPVTD"
+  ],
+  "evaluationJobStatus": "succeeded",
+  "assemblyJob": "job_01M92XXGX100N8AJM3XC7R1CD5",
+  "probeJob": "job_01M92XYGPM00FP4R8X2QBP7MZQ",
+  "assemblyStatus": "COMPLETE_ACTUAL_READBACK",
+  "trainRows": 114,
+  "updatesEach": 174,
+  "actualUpdates": 696,
+  "developmentRequests": 896,
+  "independentTest": "NOT_RUN",
+  "quality": "NOT_QUALIFIED",
+  "variants": {
+    "depth1": {
+      "parameters": 321908995,
+      "gate": null,
+      "seconds": 51.454808802001935,
+      "memory": {
+        "allocated": 6494152192,
+        "reserved": 6578765824
+      },
+      "changedTensors": 165,
+      "losses": [
+        1.1182988395816402,
+        0.5563679251395035,
+        0.07277511963344252,
+        0.05610476751053533,
+        0.00557362347777843,
+        0.113709364019244
+      ],
+      "actualUpdates": 174,
+      "skipped": 0,
+      "workflow": "COMPLETE",
+      "receiptSha256": "037472aff61e950ccdff468dc267781767fd56a283e73e3d622b7d86a4adeaf0",
+      "workflowSha256": "fe11f647ec97ccc9773dcfa014e169ac8c6b9cd680154d035b7c4307c36777f8",
+      "deltaSha256": "24f995460b122cba156eeb1dbff9ccf46de9b2d7af59eb5bef987dfa82cb68c2",
+      "modelSha256": "bd39a8ff108d463febf853b93673ddfc2cd2e72257f1552244e71bd215fe51dc",
+      "conditioned": {
+        "catalog": 26,
+        "workshop": 25,
+        "total": 51,
+        "highConfidenceWrong": 9,
+        "assessmentSha256": "d76f42154f20fa77323fc5db84cab56757eec5248aad67f4fc4f4ce28f1843c8"
+      },
+      "unconditioned": {
+        "catalog": 21,
+        "workshop": 23,
+        "total": 44,
+        "highConfidenceWrong": 18,
+        "assessmentSha256": "4e0cfeeced81cdcb5508624a80e58e288ee946fde05096903ae0d1ddaac55b5b"
+      },
+      "developmentStatus": "DEVELOPMENT_SCREEN_NOT_READY"
+    },
+    "loop2": {
+      "parameters": 321908995,
+      "gate": null,
+      "seconds": 53.146673133996956,
+      "memory": {
+        "allocated": 6492399104,
+        "reserved": 6578765824
+      },
+      "changedTensors": 165,
+      "losses": [
+        1.0914700143692786,
+        0.4555028892171226,
+        0.07695901334181948,
+        0.018513958864118343,
+        0.0326057925689775,
+        0.010681383711236262
+      ],
+      "actualUpdates": 174,
+      "skipped": 0,
+      "workflow": "COMPLETE",
+      "receiptSha256": "8a8f66e564d34f2871fc118fa00ec984688436223b3252d3135b0e13275389ae",
+      "workflowSha256": "b7899a4a43a77fadd078ebed58097a4b20032274b1f642bb6e758f139608babf",
+      "deltaSha256": "e2dd20c32951fda512b610281864ba69b492ba04602c87ab9b28c9e8807e2238",
+      "modelSha256": "979a0c9ee08a2abde02ab424b29c5ebc37b8320ece8a02a99c9789a2fb4951dc",
+      "conditioned": {
+        "catalog": 24,
+        "workshop": 22,
+        "total": 46,
+        "highConfidenceWrong": 11,
+        "assessmentSha256": "6eb22aa202253ffc73e624b7f5ad30a449b1a23c666cf5af4381ea7dd978b9db"
+      },
+      "unconditioned": {
+        "catalog": 22,
+        "workshop": 21,
+        "total": 43,
+        "highConfidenceWrong": 18,
+        "assessmentSha256": "e68df6e75cf8f361f7dbef0f22db808199b54cee437a6b1d54627f4594422254"
+      },
+      "developmentStatus": "DEVELOPMENT_SCREEN_NOT_READY"
+    },
+    "ngram": {
+      "parameters": 322531588,
+      "gate": 0.0016349691431969404,
+      "seconds": 53.60057622000022,
+      "memory": {
+        "allocated": 6503467520,
+        "reserved": 6591348736
+      },
+      "changedTensors": 169,
+      "losses": [
+        1.1223747944622708,
+        0.5441824685161313,
+        0.044473809902985176,
+        0.00647381103851754,
+        4.182776324132407e-8,
+        5.542180154181727e-8
+      ],
+      "actualUpdates": 174,
+      "skipped": 0,
+      "workflow": "COMPLETE",
+      "receiptSha256": "e0c290cf7466ad7b864d1a93466def64a09727f478c663334200800e2fcb0d8c",
+      "workflowSha256": "2ded6711f30ccf12d9ce2396f0a97c097d934832c1ce85b8fb9199214d8a75c3",
+      "deltaSha256": "30b6bae943e3cf0e7155ca7f73a1e3084d3cb4a915783c192e0ffcfaf1141212",
+      "modelSha256": "0fd14d50726f0d83e829623b91691e25e3ec9f1443908dfb240c63c4b7ca5f13",
+      "conditioned": {
+        "catalog": 25,
+        "workshop": 23,
+        "total": 48,
+        "highConfidenceWrong": 14,
+        "assessmentSha256": "22619988e12c5f29ae60305d6b427106e28339068f9fe880cc2d256d8900ae72"
+      },
+      "unconditioned": {
+        "catalog": 21,
+        "workshop": 20,
+        "total": 41,
+        "highConfidenceWrong": 22,
+        "assessmentSha256": "58767e4179356035457571f882e23ad6a2787c6305e26ef0d20bf975f39fdb65"
+      },
+      "developmentStatus": "DEVELOPMENT_SCREEN_NOT_READY"
+    },
+    "unigram": {
+      "parameters": 322531588,
+      "gate": -0.0007298418204300106,
+      "seconds": 59.33301976900111,
+      "memory": {
+        "allocated": 6503467520,
+        "reserved": 6591348736
+      },
+      "changedTensors": 169,
+      "losses": [
+        1.122485611391695,
+        0.5737953974554936,
+        0.049039831745474896,
+        0.014586528292666077,
+        0.0005838344226022928,
+        0.000002154085091632396
+      ],
+      "actualUpdates": 174,
+      "skipped": 0,
+      "workflow": "COMPLETE",
+      "receiptSha256": "7383e7ab23a7ac69dccbb3b325f84ecf34444ad0a3e74cc5edc4962e94695d7b",
+      "workflowSha256": "ca4785cd9e50360b9a5610bb95c4594dc63ebfb60171d560b736858717d32a7b",
+      "deltaSha256": "70d43f0bde88a44fc4ae8c11bfc337f3bd103aefae1a5fbcf95344c993fe703e",
+      "modelSha256": "ab72c5ede625ea2c6afb3323782f521a4b30f4075db22d6fa7e3f66105c4a2c7",
+      "conditioned": {
+        "catalog": 26,
+        "workshop": 23,
+        "total": 49,
+        "highConfidenceWrong": 11,
+        "assessmentSha256": "4def7e2e4ea9ec9df55662f616ceaf994c61939ae86aa76a6900848fbe05a4b9"
+      },
+      "unconditioned": {
+        "catalog": 23,
+        "workshop": 20,
+        "total": 43,
+        "highConfidenceWrong": 20,
+        "assessmentSha256": "83efc03ea3bc2892f4628fc72ee6dc13b04b7d2b6bf1b2a552c85d48acf68a2d"
+      },
+      "developmentStatus": "DEVELOPMENT_SCREEN_NOT_READY"
+    }
+  },
+  "matched": {
+    "loop2": {
+      "conditionedSha256": "6947a9e6fa90b4d734ffc9ffaccd61751ea70a0311d91f39e4bb44e2c577da73",
+      "unconditionedSha256": "61ccbe511b47ef048d2ef1b122c5bc3de418d3d872d54657dc7d00389f3b4a68",
+      "conditioned": {
+        "fixed": 2,
+        "regressed": 7
+      },
+      "unconditioned": {
+        "fixed": 3,
+        "regressed": 4
+      }
+    },
+    "ngram": {
+      "conditionedSha256": "34086065ce6b9cea0c4e1055ce8d8bf08e60634b9995b1f118ab56163147eed3",
+      "unconditionedSha256": "ae247bfade88c8c0258be5483e969f8a405b91c715217663212ba713bfea08a4",
+      "conditioned": {
+        "fixed": 2,
+        "regressed": 3
+      },
+      "unconditioned": {
+        "fixed": 2,
+        "regressed": 4
+      }
+    }
+  },
+  "decision": "Reject N1 and L1 adoption and do not run NL combination; R3/depth1 remains best observed conditioned model, unqualified. This is evidence against these bounded implementations/configurations, not all N-gram or Loop Transformer approaches. Full evidence assembly recovered, all four checkpoint bytes and prior receipt hashes matched; no repeated training or inference. Next prioritize novel domain semantic data and context/generalization, not repeated architecture or hyperparameter sweeps.",
+  "aggregateSha256": "4468a80bf44e0ec4d8d12142284b30dea05c35bac707d49941a443f5b90a3b51",
+  "aggregateRecoveryJob": "job_01M92YCBF200ATDN56W9WJB2VV",
+  "aggregateReadbackJob": "job_01M92YDPC600F2Q2JWHCXD7826"
+}

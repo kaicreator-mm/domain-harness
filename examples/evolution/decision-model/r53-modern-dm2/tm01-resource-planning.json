@@ -1,0 +1,158 @@
+{
+  "schema": "dh-r53-tm01-lr05-resource-planning/v1",
+  "status": "ACTUAL_CPU_ARITHMETIC_AND_SOURCE_AUDIT_PASS_NO_DISPATCH",
+  "sourceHead": "f2c0951f164a1ccf385aa78918eeb1a757f05442",
+  "sourceTree": "8f3a159962603c5cbe297250996edc49f45ced3c",
+  "sourceBlobs": {
+    "portfolio": "c3ce1943e9cf1cdbc996b85e4ea0226e35e5c5a4",
+    "architecture": "a4d1a4ff6b3a3246c378acab03f8a2e432a61ce8",
+    "dag": "a3cf0b2400339a431298c43aa4f932a7ca1b6872"
+  },
+  "execution": {
+    "runtime": "ECMAScript V8",
+    "checks": 14,
+    "passed": 14,
+    "estimates": [
+      {
+        "id": "minicpm5-2b",
+        "context": 1024,
+        "concurrency": 1,
+        "bytesPerScalar": 2,
+        "weightFileBytes": 1561318368,
+        "kvWindowBoundedBytes": 44040192,
+        "kvFullAllocationScenarioBytes": 44040192,
+        "filePlusWindowKVBytes": 1605358560,
+        "filePlusFullKVBytes": 1605358560,
+        "status": "ESTIMATE_ONLY_NOT_RUNTIME_QUALIFIED",
+        "assumption": "Separate K and V arrays, declared KV heads applied to all layers; no shared K/V storage credit; full-context scenario does not include padding, scratch, activation, allocator, driver or other buffers."
+      },
+      {
+        "id": "minicpm5-2b",
+        "context": 4096,
+        "concurrency": 1,
+        "bytesPerScalar": 2,
+        "weightFileBytes": 1561318368,
+        "kvWindowBoundedBytes": 176160768,
+        "kvFullAllocationScenarioBytes": 176160768,
+        "filePlusWindowKVBytes": 1737479136,
+        "filePlusFullKVBytes": 1737479136,
+        "status": "ESTIMATE_ONLY_NOT_RUNTIME_QUALIFIED",
+        "assumption": "Separate K and V arrays, declared KV heads applied to all layers; no shared K/V storage credit; full-context scenario does not include padding, scratch, activation, allocator, driver or other buffers."
+      },
+      {
+        "id": "minicpm5-2b",
+        "context": 8192,
+        "concurrency": 1,
+        "bytesPerScalar": 2,
+        "weightFileBytes": 1561318368,
+        "kvWindowBoundedBytes": 352321536,
+        "kvFullAllocationScenarioBytes": 352321536,
+        "filePlusWindowKVBytes": 1913639904,
+        "filePlusFullKVBytes": 1913639904,
+        "status": "ESTIMATE_ONLY_NOT_RUNTIME_QUALIFIED",
+        "assumption": "Separate K and V arrays, declared KV heads applied to all layers; no shared K/V storage credit; full-context scenario does not include padding, scratch, activation, allocator, driver or other buffers."
+      },
+      {
+        "id": "minicpm5-2b",
+        "context": 16384,
+        "concurrency": 1,
+        "bytesPerScalar": 2,
+        "weightFileBytes": 1561318368,
+        "kvWindowBoundedBytes": 704643072,
+        "kvFullAllocationScenarioBytes": 704643072,
+        "filePlusWindowKVBytes": 2265961440,
+        "filePlusFullKVBytes": 2265961440,
+        "status": "ESTIMATE_ONLY_NOT_RUNTIME_QUALIFIED",
+        "assumption": "Separate K and V arrays, declared KV heads applied to all layers; no shared K/V storage credit; full-context scenario does not include padding, scratch, activation, allocator, driver or other buffers."
+      },
+      {
+        "id": "gemma-4-12b",
+        "context": 1024,
+        "concurrency": 1,
+        "bytesPerScalar": 2,
+        "weightFileBytes": 6975879296,
+        "kvWindowBoundedBytes": 469762048,
+        "kvFullAllocationScenarioBytes": 469762048,
+        "filePlusWindowKVBytes": 7445641344,
+        "filePlusFullKVBytes": 7445641344,
+        "status": "ESTIMATE_ONLY_NOT_RUNTIME_QUALIFIED",
+        "assumption": "Separate K and V arrays, declared KV heads applied to all layers; no shared K/V storage credit; full-context scenario does not include padding, scratch, activation, allocator, driver or other buffers."
+      },
+      {
+        "id": "gemma-4-12b",
+        "context": 4096,
+        "concurrency": 1,
+        "bytesPerScalar": 2,
+        "weightFileBytes": 6975879296,
+        "kvWindowBoundedBytes": 872415232,
+        "kvFullAllocationScenarioBytes": 1879048192,
+        "filePlusWindowKVBytes": 7848294528,
+        "filePlusFullKVBytes": 8854927488,
+        "status": "ESTIMATE_ONLY_NOT_RUNTIME_QUALIFIED",
+        "assumption": "Separate K and V arrays, declared KV heads applied to all layers; no shared K/V storage credit; full-context scenario does not include padding, scratch, activation, allocator, driver or other buffers."
+      },
+      {
+        "id": "gemma-4-12b",
+        "context": 8192,
+        "concurrency": 1,
+        "bytesPerScalar": 2,
+        "weightFileBytes": 6975879296,
+        "kvWindowBoundedBytes": 1409286144,
+        "kvFullAllocationScenarioBytes": 3758096384,
+        "filePlusWindowKVBytes": 8385165440,
+        "filePlusFullKVBytes": 10733975680,
+        "status": "ESTIMATE_ONLY_NOT_RUNTIME_QUALIFIED",
+        "assumption": "Separate K and V arrays, declared KV heads applied to all layers; no shared K/V storage credit; full-context scenario does not include padding, scratch, activation, allocator, driver or other buffers."
+      },
+      {
+        "id": "gemma-4-12b",
+        "context": 16384,
+        "concurrency": 1,
+        "bytesPerScalar": 2,
+        "weightFileBytes": 6975879296,
+        "kvWindowBoundedBytes": 2483027968,
+        "kvFullAllocationScenarioBytes": 7516192768,
+        "filePlusWindowKVBytes": 9458907264,
+        "filePlusFullKVBytes": 14492072064,
+        "status": "ESTIMATE_ONLY_NOT_RUNTIME_QUALIFIED",
+        "assumption": "Separate K and V arrays, declared KV heads applied to all layers; no shared K/V storage credit; full-context scenario does not include padding, scratch, activation, allocator, driver or other buffers."
+      }
+    ]
+  },
+  "historicalMoE": {
+    "source": "m158 technical attempt2",
+    "peakMiB": 9541,
+    "headroomMiB": 6604,
+    "context": 4096,
+    "parallel": 1,
+    "status": "HISTORICAL_ACTUAL_TECH_PASS_NOT_MATCHED_DENSE_MEASUREMENT"
+  },
+  "sourceAudit": [
+    {
+      "issue": 1785,
+      "url": "https://github.com/kaicreator-mm/domain-harness/issues/1785",
+      "classification": "PUBLIC_HISTORICAL_MAINTENANCE_CONTRACT_NOT_NEW_RESIDUAL",
+      "reason": "Authoritative calendar interval change and fixed objective, deterministic constraint solving; no new free-form domain note; public input only, no hidden evaluation read."
+    },
+    {
+      "issue": 1759,
+      "url": "https://github.com/kaicreator-mm/domain-harness/issues/1759",
+      "classification": "ACTUAL_HISTORICAL_ENGINEERING_FAILURE_NOT_DM2_BUSINESS_WITNESS",
+      "reason": "Async SDK policy/notification callback failure; real counterexamples but deterministic SDK remediation and engineering diagnosis, not fresh original M04-L2 domain residual."
+    }
+  ],
+  "limits": [
+    "KV estimates are scalar payload scenarios, not guaranteed lower or upper bounds for actual backend allocation; Gemma assumes 8 KV heads for all layers, separate K/V; actual backend may share or allocate differently.",
+    "GGUF file bytes are not GPU tensor bytes; no new GPU check, weight acquisition, model generation, fit, qualification or source reference seal.",
+    "No claim that no residual exists elsewhere; this bounded issue search did not identify an admissible fresh scope.",
+    "LR05 partial reusable resource calculation only; MC02 scope and authorization remain pending, no changes to canonical DAG."
+  ],
+  "newModelCalls": 0,
+  "newNativeCalls": 0,
+  "newTrainingUpdates": 0,
+  "newWeightBytes": 0,
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "next": "Obtain genuine source-linked fresh original M04-L2 residual and strong D0 or record native-only boundary; after existing MC02 admission freeze bounded 2B first, separately Gemma; actual full weight and KV residency, load/reload and measured peak required. Reuse MoE, no training until evidenced gap."
+}

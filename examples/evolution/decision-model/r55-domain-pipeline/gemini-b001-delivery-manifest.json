@@ -1,0 +1,494 @@
+{
+  "schema": "dh-r55-batch-manifest/v1",
+  "outputLabel": "DH_V01110_R5_5_GEMINI_MULTIDOMAIN_SYNTHETIC_CANDIDATE_BATCH_01",
+  "batch": "BATCH-001",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSha256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "status": "CANDIDATE_NOT_SEALED",
+  "qualification": "NOT_QUALIFIED",
+  "generatedAt": "2026-12-08T21:33:03.180023+00:00",
+  "totals": {
+    "domainsCompleted": 12,
+    "candidateCases": 6000,
+    "pairedFamilies": 3000,
+    "declaredMechanismClusters": 120,
+    "exactDuplicates": 0,
+    "semanticDuplicateRisks": 123,
+    "allLocalChecksPassed": true
+  },
+  "driveTargetFolder": "https://drive.google.com/drive/folders/1WBphUeqikLThSwla8vBpoKEk-ji0IFRp",
+  "files": {
+    "catalog/capability-gaps.json": {
+      "sha256": "9daed0c64771bc14f55b267a2de58a5eae9127f2517bd98be77fc2dab0934c5b",
+      "bytes": 579
+    },
+    "catalog/family-index.json": {
+      "sha256": "c0e49da848eb84b4bbbb005650286916769c0dea081918501a9211964d5570f7",
+      "bytes": 157331
+    },
+    "catalog/generation-method.md": {
+      "sha256": "48ff3540d9ed189599ce4247fb7a8fb76277d6bcd71630c019a7014528fcd440",
+      "bytes": 991
+    },
+    "catalog/generator/gen_wave1.py": {
+      "sha256": "f5ad10c8e95b4b9552c64f3468d19cc57da35bb48cb206c3b9d26dacdd42d6f0",
+      "bytes": 85824
+    },
+    "catalog/inputs.json": {
+      "sha256": "2dad79bf4fe463aad3dd9f83846d4137ee2420a1d81b65656c18e9ac6b0a435c",
+      "bytes": 594963
+    },
+    "catalog/manifest.json": {
+      "sha256": "78d29cc5a9bedbf63c4ec97f9343a29e9e7d41d6e7f4923dc2503eb4586a1be7",
+      "bytes": 3060
+    },
+    "catalog/mechanism-register.json": {
+      "sha256": "9aed8d314276094092451b461ccd3288bda538bef03d27c6d7040e0930d8945b",
+      "bytes": 2863
+    },
+    "catalog/quality-report.json": {
+      "sha256": "aca4345e03f04c2e781c8bbaef8f44c97d21cd35d70e5c638a421f49e869eaea",
+      "bytes": 3306
+    },
+    "catalog/references.json": {
+      "sha256": "a4e238cec537cfb15fec162a6492d33a1b0e264292d97f84af0dcab9b44b226e",
+      "bytes": 426517
+    },
+    "repair-quote/capability-gaps.json": {
+      "sha256": "6cb9e1f8f042f8c0eba3eacc649eee3842af1eae0833d2aa0c4ab437245c16b2",
+      "bytes": 511
+    },
+    "repair-quote/family-index.json": {
+      "sha256": "d5592cc19d6292125d52fc88f30e281f582989502fa907698ac1e037c19b94c2",
+      "bytes": 127507
+    },
+    "repair-quote/generation-method.md": {
+      "sha256": "23f3c8ea64bd4d8c578343169c2bff7315e8de897ea93f50a6d44e4eb3807462",
+      "bytes": 560
+    },
+    "repair-quote/generator/gen_wave1.py": {
+      "sha256": "f5ad10c8e95b4b9552c64f3468d19cc57da35bb48cb206c3b9d26dacdd42d6f0",
+      "bytes": 85824
+    },
+    "repair-quote/inputs.json": {
+      "sha256": "8119ed219fc22b6b75144e2612e2663ed0e97e03186871da7a3e6fe482418038",
+      "bytes": 405872
+    },
+    "repair-quote/manifest.json": {
+      "sha256": "84dfb3c901fb7d6cd11933df5054086ff861e1df921f4cc4ee07da0eb2933434",
+      "bytes": 3051
+    },
+    "repair-quote/mechanism-register.json": {
+      "sha256": "4af905e537012adfd90a8108995a3dad59dc1f88f27f8a15e5dc0e8356cc5395",
+      "bytes": 2272
+    },
+    "repair-quote/quality-report.json": {
+      "sha256": "0cbdd6eeb882be4b295e4b65c0296682dda04114a766211c88d24e26b9149228",
+      "bytes": 3658
+    },
+    "repair-quote/references.json": {
+      "sha256": "ec6c59082fd58442701faafded506cbc369cb7fe7d85856ae2db26ceb87024ef",
+      "bytes": 255929
+    },
+    "air-quality/capability-gaps.json": {
+      "sha256": "3160472edad56bb1e8a510b176a90e7b3e9362f7726203cfa050eec293eef87f",
+      "bytes": 521
+    },
+    "air-quality/family-index.json": {
+      "sha256": "ddf033a2d38e408627445423b6a5e8f947985324b061de746227efcf7e10b6d2",
+      "bytes": 125809
+    },
+    "air-quality/generation-method.md": {
+      "sha256": "7243bcc69b31c6f3d29a2083447c55c411f6832cb8f728126deb3e2c4b156672",
+      "bytes": 494
+    },
+    "air-quality/generator/gen_wave1.py": {
+      "sha256": "f5ad10c8e95b4b9552c64f3468d19cc57da35bb48cb206c3b9d26dacdd42d6f0",
+      "bytes": 85824
+    },
+    "air-quality/inputs.json": {
+      "sha256": "bfbdf2915fa265e8db183e9f485a988b20599de6b067e90cfd294c98bdd2aac8",
+      "bytes": 389842
+    },
+    "air-quality/manifest.json": {
+      "sha256": "80da3570262f2a3f694259152b01f69c91f588c53b42b35547892c2c784b7b35",
+      "bytes": 3049
+    },
+    "air-quality/mechanism-register.json": {
+      "sha256": "fa88f111b668f16f6ff5ea2236ae760f624d95051c6633ad4f75ea7fd4dce239",
+      "bytes": 2352
+    },
+    "air-quality/quality-report.json": {
+      "sha256": "b46e517a4e75e7082245a30256b9e73a4f0d1c5d2a2b98ffc2e09d5ebb23ecf0",
+      "bytes": 3665
+    },
+    "air-quality/references.json": {
+      "sha256": "393bfdb7aa3fde6062dd9091d4c61aea5d012aea20682c8bb2101592c61acad2",
+      "bytes": 291928
+    },
+    "water-hardness/capability-gaps.json": {
+      "sha256": "fcd42c33965e58bd3d72b8fc72f29e2b86d004045e223751acb409bab90ac33a",
+      "bytes": 496
+    },
+    "water-hardness/family-index.json": {
+      "sha256": "d6c15b6c7aa0faae1997de173c9350053a74db3ed3cddd84d1a95c7e6ad4f82b",
+      "bytes": 130499
+    },
+    "water-hardness/generation-method.md": {
+      "sha256": "56f1952daab5a556d7962d16eadd90d821ceb6edef8032c2d37388472ad2d1d6",
+      "bytes": 597
+    },
+    "water-hardness/generator/gen_wave1.py": {
+      "sha256": "f5ad10c8e95b4b9552c64f3468d19cc57da35bb48cb206c3b9d26dacdd42d6f0",
+      "bytes": 85824
+    },
+    "water-hardness/host-worlds.json": {
+      "sha256": "0edf7f362d55b605651a827e7f45865fd5c84c5053739306b6a3b3fafbe58f57",
+      "bytes": 236871
+    },
+    "water-hardness/inputs.json": {
+      "sha256": "3cc2a9a3e2a7aeacf4611b98be8544be559cdfd3e3e1328c20336f25423dacbb",
+      "bytes": 320018
+    },
+    "water-hardness/manifest.json": {
+      "sha256": "133fa04d4b969a34f251a3230f96b19128ed0337032e2100f12682faab664967",
+      "bytes": 3194
+    },
+    "water-hardness/mechanism-register.json": {
+      "sha256": "415ab03df3dc0b1506365f70c9f3f517fb1ea5a3a4f0ec9ba7e419be60810050",
+      "bytes": 2271
+    },
+    "water-hardness/quality-report.json": {
+      "sha256": "bbfb5d6ba3688382129be7972c9a8ae419411d18dfee939e084c72ad16c0af72",
+      "bytes": 3655
+    },
+    "water-hardness/references.json": {
+      "sha256": "a9efc5eb697d215cc490d2a294ffde0ac74e031118141d50c2a8295eb836c0e7",
+      "bytes": 378051
+    },
+    "workshop-planning/capability-gaps.json": {
+      "sha256": "455c1d63fb439ede69f6454238a6998b8ed7bd8dc64d2c03f4f0869cf57cf097",
+      "bytes": 516
+    },
+    "workshop-planning/family-index.json": {
+      "sha256": "bff42c163093664532fdf128d5710a07321b147ab2ff00c9b8c07b773d5ed313",
+      "bytes": 135773
+    },
+    "workshop-planning/generation-method.md": {
+      "sha256": "b490ebd6b9277a437d230c90e7d2136f46bb6cdfb934c03623895e7e6aa8d177",
+      "bytes": 583
+    },
+    "workshop-planning/generator/gen_wave2.py": {
+      "sha256": "a50c4ca4fd99950ecf850a66a38e366794df93c549cec6889910df45aaf891a6",
+      "bytes": 53739
+    },
+    "workshop-planning/host-worlds.json": {
+      "sha256": "4e3f79e0ff72df4d71179beff31cce0c509bda4efbbc2aa7a516e1f7f6e82426",
+      "bytes": 22003
+    },
+    "workshop-planning/inputs.json": {
+      "sha256": "e0feccebf5d9c4a63dc40865b5e475d0d44aab0280f93fa588cc94253107a4a0",
+      "bytes": 1092535
+    },
+    "workshop-planning/manifest.json": {
+      "sha256": "5b3d72b66302c4550ceb9726bfdc83bd2396b47909b7217c8b96c27e9964ac11",
+      "bytes": 3266
+    },
+    "workshop-planning/mechanism-register.json": {
+      "sha256": "fb0e32ccfa8c4973d7a3db694734f1fa826d56090901663a8b3b005cdcd05d88",
+      "bytes": 2396
+    },
+    "workshop-planning/quality-report.json": {
+      "sha256": "0f96b03e3500549d8212e70e482365a0c044788130ccb7fc8bf13a6630116d09",
+      "bytes": 3673
+    },
+    "workshop-planning/references.json": {
+      "sha256": "da16396d3c677e7da35556a189113cd572695eab7bbb438fea92a6ea24713ec8",
+      "bytes": 242151
+    },
+    "inventory-fulfillment/capability-gaps.json": {
+      "sha256": "9d7b5439f0822d479e54127e9b317f44d201ba8e1522da70c9ed80b0e1fd9aa1",
+      "bytes": 282
+    },
+    "inventory-fulfillment/family-index.json": {
+      "sha256": "55df61819a6a050df15126d2a9b23ead87a9fa3db04a617d311919f267a92a84",
+      "bytes": 144975
+    },
+    "inventory-fulfillment/generation-method.md": {
+      "sha256": "f236b7dea675132d5519e76c44b9012723d52286ccc943a689485359a8a211b5",
+      "bytes": 563
+    },
+    "inventory-fulfillment/generator/gen_wave2.py": {
+      "sha256": "a50c4ca4fd99950ecf850a66a38e366794df93c549cec6889910df45aaf891a6",
+      "bytes": 53739
+    },
+    "inventory-fulfillment/host-worlds.json": {
+      "sha256": "8c52eda9750d0ac20b52a47b592ad3609411e4f3ee93d1fa7d0d006258623023",
+      "bytes": 56417
+    },
+    "inventory-fulfillment/inputs.json": {
+      "sha256": "81acc5b0f2cbb351523f9fd5f5765820bdf0362deaaa251ccc8d72ba9fdcbff3",
+      "bytes": 344516
+    },
+    "inventory-fulfillment/manifest.json": {
+      "sha256": "724705ee06b18e0f7f847ad8df39a5af6c6ade6b8c95a8aa6dfb6a571f7474a1",
+      "bytes": 3207
+    },
+    "inventory-fulfillment/mechanism-register.json": {
+      "sha256": "55c6e39f8e0585282af6664d95eed237fd0c0be7b521f7d951131b95cc51e3b6",
+      "bytes": 2350
+    },
+    "inventory-fulfillment/quality-report.json": {
+      "sha256": "add7516015dd6039b599839bc4e0eee714d3478d47720ca12be4a00884b052e4",
+      "bytes": 3705
+    },
+    "inventory-fulfillment/references.json": {
+      "sha256": "0f3be7767af0abcbbed0b31be3614be6d35bebd87b5b70063ab38459c7597e3c",
+      "bytes": 236963
+    },
+    "commercial-order/capability-gaps.json": {
+      "sha256": "1ec43f73b584b3ad1129ac7b213a1bcacf5ab88f0618091195cf10f8f3222d88",
+      "bytes": 299
+    },
+    "commercial-order/family-index.json": {
+      "sha256": "5fff5dd01b3d81f68dcd3055a0ea3fe1b2e1d347138e344e8ccb290795f87f12",
+      "bytes": 139917
+    },
+    "commercial-order/generation-method.md": {
+      "sha256": "9fe7e1cf3206896417a2e10d478fae6de6b62bfdb37c207c0687cf1ab02125ab",
+      "bytes": 570
+    },
+    "commercial-order/generator/gen_wave2.py": {
+      "sha256": "a50c4ca4fd99950ecf850a66a38e366794df93c549cec6889910df45aaf891a6",
+      "bytes": 53739
+    },
+    "commercial-order/host-worlds.json": {
+      "sha256": "9991900877388ee1778f7e03e98ba8ccc4c1a874da4f7135fc5690bba56b978d",
+      "bytes": 21503
+    },
+    "commercial-order/inputs.json": {
+      "sha256": "dadb25ba3fdfaabdd7c84954c8de3c4cdf4e523ead4fbdc1d3937be50838ab90",
+      "bytes": 316677
+    },
+    "commercial-order/manifest.json": {
+      "sha256": "e35aa7179e449f02d2ea01670109c0cfe309f41226292e85000f1813503bdbad",
+      "bytes": 3197
+    },
+    "commercial-order/mechanism-register.json": {
+      "sha256": "932b680099c7b2b9ba9c67a5d6d8efa6bb1eed7f50827121c4cca1d064525fed",
+      "bytes": 2616
+    },
+    "commercial-order/quality-report.json": {
+      "sha256": "9b58a0d472c1af0e7d8fe669e07f420905dd76515b07d6a076cf50e19c9cad77",
+      "bytes": 3632
+    },
+    "commercial-order/references.json": {
+      "sha256": "99843824fec9f3ce1e40b2f546743270a2858270e89b1e6d0fcd2f6fedf767ae",
+      "bytes": 216413
+    },
+    "transport-logistics/capability-gaps.json": {
+      "sha256": "ad26db398e5f4d0f434064fe748592c04716388ab8c920ca399bddb0b27e1c83",
+      "bytes": 299
+    },
+    "transport-logistics/family-index.json": {
+      "sha256": "59198f487bc0cb5bc1c51f30774d60130f027296a00f79e890d7d9f3ef7e48fa",
+      "bytes": 141721
+    },
+    "transport-logistics/generation-method.md": {
+      "sha256": "5da2fbaf46e7ee1f1ed030c5014fb85580fce9ba035d543050c78542f5bbd78f",
+      "bytes": 243
+    },
+    "transport-logistics/generator/gen_wave3.py": {
+      "sha256": "b04853a4aff5873448a2077a1e3171575b6eea9b395b315cc88c52914dcdc668",
+      "bytes": 85621
+    },
+    "transport-logistics/host-worlds.json": {
+      "sha256": "535994b88400d91d394f1d0ed0553452f5d8ac51c300c3b0d42ad666afe3341e",
+      "bytes": 294725
+    },
+    "transport-logistics/inputs.json": {
+      "sha256": "dd20f0179bf7ff7dfbfc34895a0e0497d89414888d27469cb1f5366a9b42dc6e",
+      "bytes": 375605
+    },
+    "transport-logistics/manifest.json": {
+      "sha256": "324c0b6f3e6c4e3ce75e571f9f7dfde1871f33a6d7cd12332436288702168b49",
+      "bytes": 3204
+    },
+    "transport-logistics/mechanism-register.json": {
+      "sha256": "6dba1bd881ff157ffb0c3138f129a1ec830af046157cfde10518a6deee5611ae",
+      "bytes": 2500
+    },
+    "transport-logistics/quality-report.json": {
+      "sha256": "6576adfa140b24b984a98cafd52ae21a6f8f4e226bbb0ef6f2767bfe5bcff1ea",
+      "bytes": 3680
+    },
+    "transport-logistics/references.json": {
+      "sha256": "97098f3895550ad5832db8f75de283f1479804e0555a85fb54f48a2213982a31",
+      "bytes": 265815
+    },
+    "education-learning/capability-gaps.json": {
+      "sha256": "d0a6699295671879b968d3d818a04dedb9764c3696bf16d5dadc5f9c77ab3967",
+      "bytes": 259
+    },
+    "education-learning/family-index.json": {
+      "sha256": "6539cf406b458cdb36aafec630aa7683037535f69a21cf123118464896159be2",
+      "bytes": 143399
+    },
+    "education-learning/generation-method.md": {
+      "sha256": "3737cef3f83ed72ac235a642b4d38a502a5898bb7dcc8a69f2ea0f9681d657e1",
+      "bytes": 245
+    },
+    "education-learning/generator/gen_wave3.py": {
+      "sha256": "b04853a4aff5873448a2077a1e3171575b6eea9b395b315cc88c52914dcdc668",
+      "bytes": 85621
+    },
+    "education-learning/host-worlds.json": {
+      "sha256": "24b523b24ee27e9b578309f1a9a93b541c54e4512513cbe36f6c5c91586b78a4",
+      "bytes": 314223
+    },
+    "education-learning/inputs.json": {
+      "sha256": "378e21b82d240f9eda1cc4ec9d991795100eb72e6e914944804d7c3158f4180d",
+      "bytes": 374162
+    },
+    "education-learning/manifest.json": {
+      "sha256": "39cbcc738746c046db762298ac7c381323cb28d697bba74cefe7a885aa09fee9",
+      "bytes": 3202
+    },
+    "education-learning/mechanism-register.json": {
+      "sha256": "9b19c04090b238d5216c2435d6a880abfa0351cce751b1a343431894f7f1cc53",
+      "bytes": 2673
+    },
+    "education-learning/quality-report.json": {
+      "sha256": "bc9edefcd7df51d18c0c5a24b33537481421bac83514ee1fb5b21ab8a0fceaaf",
+      "bytes": 3721
+    },
+    "education-learning/references.json": {
+      "sha256": "7bcf4fb0a0e31b0696e57aaa7f274c2f7c05ffd1c95f3fe2c2f772f66f3c6ea2",
+      "bytes": 323559
+    },
+    "customer-support/capability-gaps.json": {
+      "sha256": "e81c23d106c9dd85a448517891637ea7bce327cad5ce948c8d7ee6870da2e376",
+      "bytes": 311
+    },
+    "customer-support/family-index.json": {
+      "sha256": "15c1eb1820dbfaa340bd17c2844a84b84c672a55a7f47c57688469248a91bce5",
+      "bytes": 137021
+    },
+    "customer-support/generation-method.md": {
+      "sha256": "e9e04d909938ab5b46c89db66fa5025f56d88d1691133a89b678ba87a73debdd",
+      "bytes": 246
+    },
+    "customer-support/generator/gen_wave3.py": {
+      "sha256": "b04853a4aff5873448a2077a1e3171575b6eea9b395b315cc88c52914dcdc668",
+      "bytes": 85621
+    },
+    "customer-support/host-worlds.json": {
+      "sha256": "aba76ee8f4e787d5bae34a4cbe9b08b6db58d565ace79421d2095ad1cb7c9248",
+      "bytes": 432885
+    },
+    "customer-support/inputs.json": {
+      "sha256": "23e3db0bec3d3af80166ead2d2992d06db60aaba12634bb479c7548d9da48de1",
+      "bytes": 320302
+    },
+    "customer-support/manifest.json": {
+      "sha256": "52140c394dfce9ed6cb775a3f06bc6d5f540a7092d0fdd38fa42ee49a4bb96d1",
+      "bytes": 3198
+    },
+    "customer-support/mechanism-register.json": {
+      "sha256": "ba1e90c35118883ed3cad3699544d76f4c8935f70fb968c3f410df38a701ec5d",
+      "bytes": 2500
+    },
+    "customer-support/quality-report.json": {
+      "sha256": "5847a225c984e461dff7fc42fa4a6b037dcc6dd464a1c3da55381cf7cff0292c",
+      "bytes": 3652
+    },
+    "customer-support/references.json": {
+      "sha256": "bef34d829a2f662a5ab3629902753cfbde5512f884f7ee642029ac7b112d46af",
+      "bytes": 302229
+    },
+    "energy-monitoring/capability-gaps.json": {
+      "sha256": "6ef69402834f97b3c113a6facecc01b77e0eb8f7fd1632e09d11dc345ce0ea52",
+      "bytes": 290
+    },
+    "energy-monitoring/family-index.json": {
+      "sha256": "2c4babc24860186c03eb4ddced80ef07edb7c656701121f3570f9f56dce5f2fd",
+      "bytes": 138847
+    },
+    "energy-monitoring/generation-method.md": {
+      "sha256": "882dfa94319971ce367ae7b7e19f344ea0c6dfea78536c3af2df5e15824dfdcc",
+      "bytes": 242
+    },
+    "energy-monitoring/generator/gen_wave3.py": {
+      "sha256": "b04853a4aff5873448a2077a1e3171575b6eea9b395b315cc88c52914dcdc668",
+      "bytes": 85621
+    },
+    "energy-monitoring/host-worlds.json": {
+      "sha256": "af46adbd48ba332ced4f0d55f8d34354d3e7947fcf95327de1558d2b44688eb9",
+      "bytes": 293311
+    },
+    "energy-monitoring/inputs.json": {
+      "sha256": "f86322f2defc857b4b20057a3ac26f978da3c4cbbd9af33756b90ba3e2437f2c",
+      "bytes": 325055
+    },
+    "energy-monitoring/manifest.json": {
+      "sha256": "8ba10d9659314f1f9809e1d61b395ce733012c48ae9d7cd1f669755d6e343244",
+      "bytes": 3200
+    },
+    "energy-monitoring/mechanism-register.json": {
+      "sha256": "7ebd297d15e71744141fca5a5bd09640d6853a7a445cd6a7068ea4a14b5921df",
+      "bytes": 2573
+    },
+    "energy-monitoring/quality-report.json": {
+      "sha256": "d3184f269a88cbc842c966e1bf1ee1cee42df7a3c09f246146dca56aa00ab342",
+      "bytes": 3660
+    },
+    "energy-monitoring/references.json": {
+      "sha256": "218979cc4d53580d003b22ddc3400fd0f44877755b9d9d4ce5d82ef05d6e36ea",
+      "bytes": 288935
+    },
+    "document-compliance/capability-gaps.json": {
+      "sha256": "c69f266466966318d1391074cfca199f89de359459e7a4083bf1ea2ab2eeaa12",
+      "bytes": 324
+    },
+    "document-compliance/family-index.json": {
+      "sha256": "48a7185e8ab6e5c1e0d8a0624b4294548b3d2f9b9152c5c153137de21b524791",
+      "bytes": 142997
+    },
+    "document-compliance/generation-method.md": {
+      "sha256": "6c7ef8173379b585736b8d6845226da8214e7f25d97e6280d9f1e70f5ff72b0f",
+      "bytes": 247
+    },
+    "document-compliance/generator/gen_wave3.py": {
+      "sha256": "b04853a4aff5873448a2077a1e3171575b6eea9b395b315cc88c52914dcdc668",
+      "bytes": 85621
+    },
+    "document-compliance/host-worlds.json": {
+      "sha256": "78479485cb80f4e8838138f43d25d232648a368dfcde4b45628ea8206f967aa7",
+      "bytes": 651447
+    },
+    "document-compliance/inputs.json": {
+      "sha256": "7aff2db4df9040c7ff3907ae068a083b8b9660361355fffb4b40ae34dbd35d1e",
+      "bytes": 317138
+    },
+    "document-compliance/manifest.json": {
+      "sha256": "ae8a29f031618a50733b2093392e613b4173b5545ddbfba72ab40a6527f7ba37",
+      "bytes": 3204
+    },
+    "document-compliance/mechanism-register.json": {
+      "sha256": "fa170bce184ea0c688f254ffa95a5ce70af2e12e8c16449cdb604e0e4eb455a7",
+      "bytes": 2646
+    },
+    "document-compliance/quality-report.json": {
+      "sha256": "4ad7155d51af6e4807656671f853b6a3daaa6b550fdea5eebec673d3c2070289",
+      "bytes": 3697
+    },
+    "document-compliance/references.json": {
+      "sha256": "a6b5b1c394a14b31a7cf26b8c840bc6b688ea73fcabbdb2941468dc92635b157",
+      "bytes": 288702
+    },
+    "summary.json": {
+      "sha256": "d7d29f9958b38a03850fa9023e461396fd53d3e4fda1d434c6a0ccd45f2bb703",
+      "bytes": 11177
+    }
+  }
+}

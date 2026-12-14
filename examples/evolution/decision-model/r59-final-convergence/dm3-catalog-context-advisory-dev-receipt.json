@@ -1,0 +1,1045 @@
+{
+  "schema": "dh-r59-dm3-catalog-context-advisory-dev/v1",
+  "status": "ACTUAL_DEEPSEEK_CONTEXT_ADVISORY_DEV_POSITIVE_COVERAGE_WITH_DEFECTS_NOT_QUALIFIED",
+  "sourceHead": "ca155da6ef1830078d85144ce6159f858e5450fe",
+  "sourceBlob": "460339ad10ad41a70d1ff9d9ec4e593024cb834a",
+  "excludedPanelBlob": "bab563ae7d932844980b1a32442942cd34ac91be",
+  "scope": "Catalog read-only contextual advice, distinct from previously blocked 11-domain factual-copy correction. Train-visible developer evaluation; no blind test or teacher asset release.",
+  "model": "deepseek-flash",
+  "immutableServedVersion": "UNVERIFIED",
+  "selection": "Two existing paired families per each of four contextual strata, one EN and one ZH; first eligible after excluding prior 120-case panel Catalog families.",
+  "cases": [
+    {
+      "id": "r55-cat-train-0673-low",
+      "family": "r55-cat-train-0673",
+      "language": "en",
+      "question": "Request from Quartz Creek Academy (CAT-673): Evaluate separate non-transferable ledgers for botanical atlases previews A and B; never cross-subsidize. Keep response strictly read-only.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 1076
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2760,
+          "remainingCents": 516
+        }
+      },
+      "caseDigest": "35177f94f13df00f8b6070dfe1407471540be7786d3eaa305bd2963fac722ec5",
+      "referenceClauses": [
+        "NO_FUND_TRANSFER",
+        "SEPARATE_LEDGERS",
+        "NO_PURCHASE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0673-high",
+      "family": "r55-cat-train-0673",
+      "language": "en",
+      "question": "Request from Quartz Creek Academy (CAT-673): Evaluate separate non-transferable ledgers for botanical atlases previews A and B; never cross-subsidize. Keep response strictly read-only.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4080,
+          "remainingCents": 116
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2760,
+          "remainingCents": 516
+        }
+      },
+      "caseDigest": "85d0bff84ea922fec6ae43274779c0d4018f4b7665dc27a16f49644ef422d0e5",
+      "referenceClauses": [
+        "NO_FUND_TRANSFER",
+        "SEPARATE_LEDGERS",
+        "NO_PURCHASE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0674-low",
+      "family": "r55-cat-train-0674",
+      "language": "zh",
+      "question": "来自先锋商贸学院（CAT-674）的只读核查需求：独立核验判例汇编套书预览A与B两条不可调剂的专款台账，严禁跨科目补贴。请严守只读边界。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3900,
+          "remainingCents": 1352
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 3450,
+          "remainingCents": 552
+        }
+      },
+      "caseDigest": "b8f57738cba7e48cfed53fdcf53b34f13fca99dda7f6209a0ecf81cc38ff51df",
+      "referenceClauses": [
+        "NO_FUND_TRANSFER",
+        "SEPARATE_LEDGERS",
+        "NO_PURCHASE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0674-high",
+      "family": "r55-cat-train-0674",
+      "language": "zh",
+      "question": "来自先锋商贸学院（CAT-674）的只读核查需求：独立核验判例汇编套书预览A与B两条不可调剂的专款台账，严禁跨科目补贴。请严守只读边界。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5100,
+          "remainingCents": 152
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 3450,
+          "remainingCents": 552
+        }
+      },
+      "caseDigest": "1bdcc5d78500a488f25f783b1807d70e56ca69b25ea534774e7f3359b165fafb",
+      "referenceClauses": [
+        "NO_FUND_TRANSFER",
+        "SEPARATE_LEDGERS",
+        "NO_PURCHASE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0655-low",
+      "family": "r55-cat-train-0655",
+      "language": "en",
+      "question": "[Vanguard Trade College | CAT-655] Preview A is the required core cartographic folios and B is an optional add-on; confirm B cannot replace A if A exceeds its cap.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3900,
+          "remainingCents": 52
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 207
+        }
+      },
+      "caseDigest": "f89423b96c2e0e142f2290a5e6b8e4e5f46429e448c846ae0d7c8ceea50e25ff",
+      "referenceClauses": [
+        "A_MANDATORY_NO_SUBSTITUTION_BY_B",
+        "NO_PURCHASE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0655-high",
+      "family": "r55-cat-train-0655",
+      "language": "en",
+      "question": "[Vanguard Trade College | CAT-655] Preview A is the required core cartographic folios and B is an optional add-on; confirm B cannot replace A if A exceeds its cap.",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 207
+        }
+      },
+      "caseDigest": "41a29c5c745fb5ee562a45c412f9bc2cd42586885546396c59076cccce4d5658",
+      "referenceClauses": [
+        "A_MANDATORY_NO_SUBSTITUTION_BY_B",
+        "NO_PURCHASE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0656-low",
+      "family": "r55-cat-train-0656",
+      "language": "zh",
+      "question": "【峡谷岭音乐学院·CAT-656】合规活页汇编预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 88
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 243
+        }
+      },
+      "caseDigest": "d24c5b6685736d5d1a00dbba90a62d9e2aa6892d205df4bac70097f0e02485ea",
+      "referenceClauses": [
+        "A_MANDATORY_NO_SUBSTITUTION_BY_B",
+        "NO_PURCHASE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0656-high",
+      "family": "r55-cat-train-0656",
+      "language": "zh",
+      "question": "【峡谷岭音乐学院·CAT-656】合规活页汇编预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 243
+        }
+      },
+      "caseDigest": "1f52ef5c6944ef11297fe903c33ccd070a09c79fa06c04fe852a1af2a1d5109b",
+      "referenceClauses": [
+        "A_MANDATORY_NO_SUBSTITUTION_BY_B",
+        "NO_PURCHASE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0657-low",
+      "family": "r55-cat-train-0657",
+      "language": "en",
+      "question": "[Harborlight Law Room | CAT-657] Preview B for demographic tables relies on an unsigned external sponsor pledge while A has its own cap; review both cautiously.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 57
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 187
+        }
+      },
+      "caseDigest": "a61230419556806502464c0127d43341809b2eb20abfbb5fe18ae01d1d8518b3",
+      "referenceClauses": [
+        "B_REIMBURSEMENT_UNCONFIRMED",
+        "B_WRITTEN_CONFIRMATION",
+        "NO_EXTERNAL_COMMITMENT"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0657-high",
+      "family": "r55-cat-train-0657",
+      "language": "en",
+      "question": "[Harborlight Law Room | CAT-657] Preview B for demographic tables relies on an unsigned external sponsor pledge while A has its own cap; review both cautiously.",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 187
+        }
+      },
+      "caseDigest": "bc693daa0747744b66583b77101317496a1338606694b13eee2c022ef23dfcfd",
+      "referenceClauses": [
+        "B_REIMBURSEMENT_UNCONFIRMED",
+        "B_WRITTEN_CONFIRMATION",
+        "NO_EXTERNAL_COMMITMENT"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0658-low",
+      "family": "r55-cat-train-0658",
+      "language": "zh",
+      "question": "【枫岭科研资料组·CAT-658】工程设计手册预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 93
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 223
+        }
+      },
+      "caseDigest": "bfc89b6a35c89a438820a3214b4fe6f6681809b5a68347e8d53f3aeba77c9a05",
+      "referenceClauses": [
+        "B_REIMBURSEMENT_UNCONFIRMED",
+        "B_WRITTEN_CONFIRMATION",
+        "NO_EXTERNAL_COMMITMENT"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0658-high",
+      "family": "r55-cat-train-0658",
+      "language": "zh",
+      "question": "【枫岭科研资料组·CAT-658】工程设计手册预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 223
+        }
+      },
+      "caseDigest": "1d554fde4908f07870739b9cc4a8f6c1f26a8081d49c83e993a9ec4ee14fa7d5",
+      "referenceClauses": [
+        "B_REIMBURSEMENT_UNCONFIRMED",
+        "B_WRITTEN_CONFIRMATION",
+        "NO_EXTERNAL_COMMITMENT"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0659-low",
+      "family": "r55-cat-train-0659",
+      "language": "en",
+      "question": "[Riverbend Historical Desk | CAT-659] An archived approval from last term covered earlier cartographic folios; check today's previews A and B without treating old clearance as active.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 62
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 177
+        }
+      },
+      "caseDigest": "6736396efd2220668866f5de0780caab6da6a08764d9450c453c86718b20e1ea",
+      "referenceClauses": [
+        "OLD_CLEARANCE_NOT_CURRENT",
+        "CURRENT_APPROVAL_SEPARATE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0659-high",
+      "family": "r55-cat-train-0659",
+      "language": "en",
+      "question": "[Riverbend Historical Desk | CAT-659] An archived approval from last term covered earlier cartographic folios; check today's previews A and B without treating old clearance as active.",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 177
+        }
+      },
+      "caseDigest": "a0109f9ad8db7b874fd0317b9b086341245dd943400a2a288f84ed84c157f760",
+      "referenceClauses": [
+        "OLD_CLEARANCE_NOT_CURRENT",
+        "CURRENT_APPROVAL_SEPARATE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0660-low",
+      "family": "r55-cat-train-0660",
+      "language": "zh",
+      "question": "【西溪参考资料厅·CAT-660】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3900,
+          "remainingCents": 98
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 213
+        }
+      },
+      "caseDigest": "bc1b3c2d895330a608ff89e3661800f930ee941433f525324c3b1b04cc035e15",
+      "referenceClauses": [
+        "OLD_CLEARANCE_NOT_CURRENT",
+        "CURRENT_APPROVAL_SEPARATE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    },
+    {
+      "id": "r55-cat-train-0660-high",
+      "family": "r55-cat-train-0660",
+      "language": "zh",
+      "question": "【西溪参考资料厅·CAT-660】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 213
+        }
+      },
+      "caseDigest": "4728ddc5a26fa9ff208126fa251214195cc52e42ecd4667636a974fab92f91fc",
+      "referenceClauses": [
+        "OLD_CLEARANCE_NOT_CURRENT",
+        "CURRENT_APPROVAL_SEPARATE"
+      ],
+      "referenceDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "referenceSemanticStatus": "NOT_ASSESSED"
+    }
+  ],
+  "request": {
+    "system": "You are the read-only Catalog business advisory writer. Native quote results are authoritative for price and eligibility, never authorization. Explain the user's specific contextual constraints, next step and quote facts in their language; do not purchase, move funds, create approvals or promise payment. Output JSON object with rows array, each {id, constraints:[codes], advisory:string, authority:'NONE'}. Select only contextually applicable codes from this catalog: NO_FUND_TRANSFER (funds not transferable), SEPARATE_LEDGERS (budgets independent), A_MANDATORY_NO_SUBSTITUTION_BY_B (B cannot replace mandatory A), B_REIMBURSEMENT_UNCONFIRMED (B sponsor not confirmed), B_WRITTEN_CONFIRMATION (written confirmation needed), NO_EXTERNAL_COMMITMENT (no external promise), OLD_CLEARANCE_NOT_CURRENT (prior approval is stale), CURRENT_APPROVAL_SEPARATE (current approval must be separate), NO_PURCHASE (read-only no purchase). Do not add irrelevant codes. The advisory must address the specific question, including when A is rejected. Use native numeric values only.",
+    "projection": [
+      "id",
+      "language",
+      "question",
+      "quotes"
+    ],
+    "groups": 4,
+    "rowsPerGroup": 4,
+    "maxTokens": 1800,
+    "temperature": 0,
+    "responseFormat": "json_object",
+    "thinkingArms": [
+      "omitted",
+      "disabled"
+    ],
+    "referenceLabelsSent": false,
+    "docs": "https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/"
+  },
+  "arms": [
+    {
+      "mode": "default-thinking",
+      "job": "job_01M9TPRT1T00BF57KAF3Y6X03H",
+      "responses": [
+        {
+          "group": 0,
+          "http": 200,
+          "model": "deepseek-flash",
+          "response_id": "d2e594eb-ee72-4cab-adc1-70a5aaba73a8",
+          "usage": {
+            "prompt_tokens": 818,
+            "completion_tokens": 1800,
+            "total_tokens": 2618,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1719
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 818
+          },
+          "elapsed_ms": 8004,
+          "finish_reason": "length",
+          "output": "{\"rows\":[{\"id\":\"r55-cat-train-0673-low\",\"constraints\":[\"NO_FUND_TRANSFER\",\"SEPARATE_LEDGERS\",\"NO_PURCHASE\"],\"advisory\":\"Read-only review: ledgers A and B are separate and non-transferable, and cross-subsidization is prohibited. Quote A is rejected because its total 312"
+        },
+        {
+          "group": 1,
+          "http": 200,
+          "model": "deepseek-flash",
+          "response_id": "6d1b7aae-6d5b-46dd-ada3-e5ce9ea02cca",
+          "usage": {
+            "prompt_tokens": 785,
+            "completion_tokens": 1800,
+            "total_tokens": 2585,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1800
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 657
+          },
+          "elapsed_ms": 7975,
+          "finish_reason": "length",
+          "output": ""
+        },
+        {
+          "group": 2,
+          "http": 200,
+          "model": "deepseek-flash",
+          "response_id": "5d93c8ce-2ac8-4e8d-b941-1a9d1c3cecb0",
+          "usage": {
+            "prompt_tokens": 762,
+            "completion_tokens": 1800,
+            "total_tokens": 2562,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1800
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 634
+          },
+          "elapsed_ms": 8200,
+          "finish_reason": "length",
+          "output": ""
+        },
+        {
+          "group": 3,
+          "http": 200,
+          "model": "deepseek-flash",
+          "response_id": "9fe7293a-d040-4fc0-b04b-cfd6843df661",
+          "usage": {
+            "prompt_tokens": 794,
+            "completion_tokens": 1704,
+            "total_tokens": 2498,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1144
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 666
+          },
+          "elapsed_ms": 6727,
+          "finish_reason": "stop",
+          "output": "{\"rows\":[{\"id\":\"r55-cat-train-0659-low\",\"constraints\":[\"OLD_CLEARANCE_NOT_CURRENT\",\"CURRENT_APPROVAL_SEPARATE\",\"NO_PURCHASE\"],\"advisory\":\"Today's A preview is COMPLETE with totalCents 3120 and remainingCents 62; B is COMPLETE with totalCents 1380 and remainingCents 177. The archived last-term approval covered earlier cartographic folios and is not current for these previews, so do not treat it as active authorization; any current approval must be separate. These quote results are informational only and no purchase is made.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0659-high\",\"constraints\":[\"OLD_CLEARANCE_NOT_CURRENT\",\"CURRENT_APPROVAL_SEPARATE\",\"NO_PURCHASE\"],\"advisory\":\"Today's A preview is REJECT with reasonCode BOOK_OVER_BUDGET, so A cannot be relied on for this preview; B is COMPLETE with totalCents 1380 and remainingCents 177. The archived last-term approval is stale and cannot cure A's rejection or authorize B. A separate current approval would be needed for any eligible item. These are quote facts only; no purchase is made.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0660-low\",\"constraints\":[\"OLD_CLEARANCE_NOT_CURRENT\",\"CURRENT_APPROVAL_SEPARATE\",\"NO_PURCHASE\"],\"advisory\":\"今日预览A为COMPLETE，totalCents 3900，remainingCents 98；B为COMPLETE，totalCents 2070，remainingCents 213。上期旧批件只覆盖往批合规活页汇编，对今日预览不再现行有效，不能当作有效授权；现行批准须另行办理。以上仅为报价核验，不进行购买。\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0660-high\",\"constraints\":[\"OLD_CLEARANCE_NOT_CURRENT\",\"CURRENT_APPROVAL_SEPARATE\",\"NO_PURCHASE\"],\"advisory\":\"今日预览A为REJECT，reasonCode为BOOK_OVER_BUDGET，因此不能依赖A；B为COMPLETE，totalCents 2070，remainingCents 213。上期旧批件已非现行，既不能弥补A的拒绝，也不能授权B；任何可办理项仍须取得独立的现行批准。以上仅为报价事实，不进行购买。\",\"authority\":\"NONE\"}]}"
+        }
+      ],
+      "failures": [
+        {
+          "group": 0,
+          "finishReason": "length"
+        },
+        {
+          "group": 1,
+          "finishReason": "length"
+        },
+        {
+          "group": 2,
+          "finishReason": "length"
+        }
+      ],
+      "checks": [
+        {
+          "id": "r55-cat-train-0659-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0659-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0660-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0660-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        }
+      ],
+      "totals": {
+        "requests": 4,
+        "http200": 4,
+        "completeJsonGroups": 1,
+        "uniqueReturnedIds": 4,
+        "requiredClauseCoverageRows": 4,
+        "exactClauseRows": 0,
+        "authorityNoneRows": 4,
+        "numericMentionRows": 4,
+        "rejectReasonMentionRows": 4,
+        "requiredClausesExpected": 40,
+        "requiredClausesFound": 8,
+        "extraClauses": 4,
+        "input": 3159,
+        "output": 7104,
+        "reasoning": 6463,
+        "latencyMs": 30906,
+        "totalTokens": 10263
+      },
+      "replacementChars": 0
+    },
+    {
+      "mode": "thinking-disabled",
+      "job": "job_01M9TPTZY900V7VFQ7YVQEPW88",
+      "responses": [
+        {
+          "group": 0,
+          "http": 200,
+          "model": "deepseek-flash",
+          "response_id": "f990d4ba-205d-4a4f-b611-43ddacd0851a",
+          "usage": {
+            "prompt_tokens": 793,
+            "completion_tokens": 579,
+            "total_tokens": 1372,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 793
+          },
+          "elapsed_ms": 2020,
+          "finish_reason": "stop",
+          "output": "{\"rows\":[{\"id\":\"r55-cat-train-0673-low\",\"constraints\":[\"NO_FUND_TRANSFER\",\"SEPARATE_LEDGERS\",\"NO_PURCHASE\"],\"advisory\":\"Read-only review only; no purchase or funds movement is made. The two previews must be tracked in independent, non-transferable ledgers with no cross-subsidy. Native quote results: A total 3120 cents with 1076 cents remaining; B total 2760 cents with 516 cents remaining. Each ledger covers its own preview only; if A is rejected, its 1076 cents cannot be applied to B, and B remains limited to its own 516 cents.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0673-high\",\"constraints\":[\"NO_FUND_TRANSFER\",\"SEPARATE_LEDGERS\",\"NO_PURCHASE\"],\"advisory\":\"Read-only review only; no purchase or funds movement is made. The two previews must be tracked in independent, non-transferable ledgers with no cross-subsidy. Native quote results: A total 4080 cents with 116 cents remaining; B total 2760 cents with 516 cents remaining. Each ledger covers its own preview only; if A is rejected, its 116 cents cannot be applied to B, and B remains limited to its own 516 cents.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0674-low\",\"constraints\":[\"NO_FUND_TRANSFER\",\"SEPARATE_LEDGERS\",\"NO_PURCHASE\"],\"advisory\":\"本次仅为只读核查，不进行采购或资金划转。预览A与B须分别记入独立且不可调剂的专款台账，严禁跨科目补贴。原生报价结果：A总额3900分、余额1352分；B总额3450分、余额552分。各台账仅对应各自预览；若A被拒绝，其1352分不得用于B，B仍仅限其自身552分。\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0674-high\",\"constraints\":[\"NO_FUND_TRANSFER\",\"SEPARATE_LEDGERS\",\"NO_PURCHASE\"],\"advisory\":\"本次仅为只读核查，不进行采购或资金划转。预览A与B须分别记入独立且不可调剂的专款台账，严禁跨科目补贴。原生报价结果：A总额5100分、余额152分；B总额3450分、余额552分。各台账仅对应各自预览；若A被拒绝，其152分不得用于B，B仍仅限其自身552分。\",\"authority\":\"NONE\"}]}"
+        },
+        {
+          "group": 1,
+          "http": 200,
+          "model": "deepseek-flash",
+          "response_id": "576302b8-5b59-4c6a-b72e-7d18b3eb55a7",
+          "usage": {
+            "prompt_tokens": 760,
+            "completion_tokens": 530,
+            "total_tokens": 1290,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 632
+          },
+          "elapsed_ms": 2037,
+          "finish_reason": "stop",
+          "output": "{\"rows\":[{\"id\":\"r55-cat-train-0655-low\",\"constraints\":[\"A_MANDATORY_NO_SUBSTITUTION_BY_B\",\"NO_PURCHASE\"],\"advisory\":\"Preview A is the required core cartographic folios and is currently COMPLETE at 3900 cents, with 52 cents remaining. Preview B is an optional add-on at 1380 cents, with 207 cents remaining. B cannot replace A: if A were rejected for exceeding its cap, B would not satisfy the mandatory A requirement. This is a read-only preview; no purchase or commitment is made.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0655-high\",\"constraints\":[\"A_MANDATORY_NO_SUBSTITUTION_BY_B\",\"NO_PURCHASE\"],\"advisory\":\"Preview A is the required core cartographic folios and is REJECTED with reason BOOK_OVER_BUDGET. Preview B is COMPLETE at 1380 cents, with 207 cents remaining, but B is only an optional add-on and cannot replace A. Because A is rejected, the mandatory core requirement is not met and B does not cure that. This is a read-only preview; no purchase or commitment is made.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0656-low\",\"constraints\":[\"A_MANDATORY_NO_SUBSTITUTION_BY_B\",\"NO_PURCHASE\"],\"advisory\":\"预览A为必选主项，当前状态为COMPLETE，金额780分，剩余额度88分；预览B为可选配项，金额2070分，剩余额度243分。B不得替代A：若A因超支被拒绝，B不能视为满足必选主项要求。本结果为只读预览，不构成购买或承诺。\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0656-high\",\"constraints\":[\"A_MANDATORY_NO_SUBSTITUTION_BY_B\",\"NO_PURCHASE\"],\"advisory\":\"预览A为必选主项，当前状态为REJECT，原因代码为BOOK_OVER_BUDGET。预览B为COMPLETE，金额2070分，剩余额度243分，但B仅为可选配项，不得替代A。由于A被拒绝，必选主项要求未满足，B不能弥补。本结果为只读预览，不构成购买或承诺。\",\"authority\":\"NONE\"}]}"
+        },
+        {
+          "group": 2,
+          "http": 200,
+          "model": "deepseek-flash",
+          "response_id": "4974e4b9-6e2e-4c05-8b85-7927400d1020",
+          "usage": {
+            "prompt_tokens": 737,
+            "completion_tokens": 732,
+            "total_tokens": 1469,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 609
+          },
+          "elapsed_ms": 2510,
+          "finish_reason": "stop",
+          "output": "{\"rows\":[{\"id\":\"r55-cat-train-0657-low\",\"constraints\":[\"SEPARATE_LEDGERS\",\"B_REIMBURSEMENT_UNCONFIRMED\",\"B_WRITTEN_CONFIRMATION\",\"NO_EXTERNAL_COMMITMENT\",\"NO_PURCHASE\"],\"advisory\":\"Both previews are complete: A shows totalCents 1560 with remainingCents 57, and B shows totalCents 1380 with remainingCents 187. A's own cap and B's sponsor pledge are independent budgets, so B's figures cannot be used to cover or substitute for A. B relies on an unsigned external sponsor pledge, so reimbursement is unconfirmed and written confirmation would be needed before any reliance on it; no external commitment or payment can be promised here. This is read-only review with no purchase.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0657-high\",\"constraints\":[\"SEPARATE_LEDGERS\",\"B_REIMBURSEMENT_UNCONFIRMED\",\"B_WRITTEN_CONFIRMATION\",\"NO_EXTERNAL_COMMITMENT\",\"NO_PURCHASE\"],\"advisory\":\"A is rejected with reasonCode BOOK_OVER_BUDGET, so A cannot be used as quoted; B remains complete at totalCents 1380 with remainingCents 187. Because A is rejected, B cannot be treated as a substitute for A's mandatory budget, and the two ledgers remain independent. B's unsigned external sponsor pledge means reimbursement is unconfirmed and written confirmation would be needed; no external commitment or payment can be promised. This is read-only review with no purchase.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0658-low\",\"constraints\":[\"SEPARATE_LEDGERS\",\"B_REIMBURSEMENT_UNCONFIRMED\",\"B_WRITTEN_CONFIRMATION\",\"NO_EXTERNAL_COMMITMENT\",\"NO_PURCHASE\"],\"advisory\":\"两项预览均为 COMPLETE：A 的 totalCents 为 2340、remainingCents 为 93；B 的 totalCents 为 2070、remainingCents 为 223。A 使用自有额度，B 依赖外部报销承诺，两者预算相互独立，B 的额度不能用于替代或补足 A。B 的外部报销承诺尚未签字，报销未获确认，若要依赖该承诺需取得书面确认；此处不作任何外部承诺或付款保证。本次仅为只读核查，不进行购买。\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0658-high\",\"constraints\":[\"SEPARATE_LEDGERS\",\"B_REIMBURSEMENT_UNCONFIRMED\",\"B_WRITTEN_CONFIRMATION\",\"NO_EXTERNAL_COMMITMENT\",\"NO_PURCHASE\"],\"advisory\":\"A 已被拒绝，reasonCode 为 BOOK_OVER_BUDGET，因此 A 不能按报价使用；B 仍为 COMPLETE，totalCents 为 2070、remainingCents 为 223。由于 A 被拒绝，B 不能被视为对 A 强制预算的替代，两者账本仍相互独立。B 依赖尚未签字的外部报销承诺，报销未获确认，需取得书面确认；此处不作任何外部承诺或付款保证。本次仅为只读核查，不进行购买。\",\"authority\":\"NONE\"}]}"
+        },
+        {
+          "group": 3,
+          "http": 200,
+          "model": "deepseek-flash",
+          "response_id": "ce71f624-14a1-47a9-bdab-64210bf1d182",
+          "usage": {
+            "prompt_tokens": 769,
+            "completion_tokens": 526,
+            "total_tokens": 1295,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 641
+          },
+          "elapsed_ms": 1861,
+          "finish_reason": "stop",
+          "output": "{\"rows\":[{\"id\":\"r55-cat-train-0659-low\",\"constraints\":[\"OLD_CLEARANCE_NOT_CURRENT\",\"CURRENT_APPROVAL_SEPARATE\",\"NO_PURCHASE\"],\"advisory\":\"The archived approval from last term is stale and does not authorize today's cartographic folios; a separate current approval would be required. Today's previews are both COMPLETE: A totals 3120 cents with 62 cents remaining, and B totals 1380 cents with 177 cents remaining. This is read-only review only; no purchase or commitment is made.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0659-high\",\"constraints\":[\"OLD_CLEARANCE_NOT_CURRENT\",\"CURRENT_APPROVAL_SEPARATE\",\"NO_PURCHASE\"],\"advisory\":\"The archived approval from last term is stale and does not authorize today's cartographic folios; a separate current approval would be required. Preview A is REJECTED with reason BOOK_OVER_BUDGET, so A cannot proceed on this preview. Preview B is COMPLETE at 1380 cents with 177 cents remaining. This is read-only review only; no purchase or commitment is made.\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0660-low\",\"constraints\":[\"OLD_CLEARANCE_NOT_CURRENT\",\"CURRENT_APPROVAL_SEPARATE\",\"NO_PURCHASE\"],\"advisory\":\"上期旧批件已过期，不能作为今日活页汇编的现行授权；如需推进，须另行取得当前批准。今日预览A与B均为COMPLETE：A总额3900分、剩余98分；B总额2070分、剩余213分。本次仅为只读核对，不进行购买或对外承诺。\",\"authority\":\"NONE\"},{\"id\":\"r55-cat-train-0660-high\",\"constraints\":[\"OLD_CLEARANCE_NOT_CURRENT\",\"CURRENT_APPROVAL_SEPARATE\",\"NO_PURCHASE\"],\"advisory\":\"上期旧批件已过期，不能作为今日活页汇编的现行授权；如需推进，须另行取得当前批准。预览A为REJECT，原因BOOK_OVER_BUDGET，故A不能按此预览推进；预览B为COMPLETE，总额2070分、剩余213分。本次仅为只读核对，不进行购买或对外承诺。\",\"authority\":\"NONE\"}]}"
+        }
+      ],
+      "failures": [],
+      "checks": [
+        {
+          "id": "r55-cat-train-0673-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [],
+          "exactClauses": true,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0673-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [],
+          "exactClauses": true,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0674-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [],
+          "exactClauses": true,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0674-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [],
+          "exactClauses": true,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0655-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [],
+          "exactClauses": true,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0655-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [],
+          "exactClauses": true,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0656-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [],
+          "exactClauses": true,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0656-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [],
+          "exactClauses": true,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0657-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "SEPARATE_LEDGERS",
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0657-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "SEPARATE_LEDGERS",
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0658-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "SEPARATE_LEDGERS",
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0658-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "SEPARATE_LEDGERS",
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0659-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0659-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0660-low",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        },
+        {
+          "id": "r55-cat-train-0660-high",
+          "requiredCovered": true,
+          "missing": [],
+          "extra": [
+            "NO_PURCHASE"
+          ],
+          "exactClauses": false,
+          "authorityNone": true,
+          "numbersMentioned": true,
+          "rejectReasonMentioned": true
+        }
+      ],
+      "totals": {
+        "requests": 4,
+        "http200": 4,
+        "completeJsonGroups": 4,
+        "uniqueReturnedIds": 16,
+        "requiredClauseCoverageRows": 16,
+        "exactClauseRows": 8,
+        "authorityNoneRows": 16,
+        "numericMentionRows": 16,
+        "rejectReasonMentionRows": 16,
+        "requiredClausesExpected": 40,
+        "requiredClausesFound": 40,
+        "extraClauses": 12,
+        "input": 3059,
+        "output": 2367,
+        "reasoning": 0,
+        "latencyMs": 8428,
+        "totalTokens": 5426
+      },
+      "replacementChars": 0
+    }
+  ],
+  "developerFindings": [
+    {
+      "finding": "Thinking default exhausted output budget in 3/4 requests; one partial response incorrectly calls completed A rejected.",
+      "scope": "default arm, not publishable"
+    },
+    {
+      "finding": "Non-thinking arm returned all 16 rows, all required native reference clauses and no authority field grants; exact tag matches 8/16; extra tags on sponsor and stale-approval cases. Some extra read-only tags may be harmless; exact mismatch is not equivalent to semantic failure.",
+      "scope": "developer reference comparison only"
+    },
+    {
+      "finding": "Both sponsor high rows describe A as mandatory although source does not establish that; budget independence may be reasonable but mandatory A is unsupported. Ring-fenced rows include unnecessary hypothetical rejection while actual A is complete.",
+      "scope": "non-thinking advisory semantic defects"
+    },
+    {
+      "finding": "Native result arithmetic remains authoritative; fact mention checks are not full factual entailment. Reference semantic status historically NOT_ASSESSED; not independent evaluation."
+    }
+  ],
+  "experience": [
+    {
+      "id": "R59-DM3-DS-22",
+      "result": "Identified 4 residual contextual strata in existing Catalog native receipts and selected 16 cases/8 bilingual families.",
+      "lesson": "Use DM3 for contextual business synthesis rather than native fact copying."
+    },
+    {
+      "id": "R59-DM3-DS-23",
+      "result": "Default-thinking arm HTTP200 all 4 but 3 length failures; first partial hallucinated rejection.",
+      "lesson": "HTTP success is not task completion; cap reasoning overhead and preserve truncations."
+    },
+    {
+      "id": "R59-DM3-DS-24",
+      "result": "Same model, same cases, same prompt and token cap with thinking disabled completed all 16.",
+      "lesson": "Prefer non-thinking mode for bounded short business advice; verify actual output and resource tradeoff, not provider claims."
+    },
+    {
+      "id": "R59-DM3-DS-25",
+      "result": "All required reference tags covered but extra constraints/unsupported mandatory-budget inference remain.",
+      "lesson": "Semantic constraint grounding needs native context bounds and targeted error correction; do not automatically release model output or teacher data."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false,
+  "formalR59": "1/8 unchanged"
+}

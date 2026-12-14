@@ -1,0 +1,2333 @@
+{
+  "r55-customer-support-train-0001-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0001-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0002-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0002-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0003-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0003-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0004-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0004-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0005-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0005-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0006-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0006-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0007-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0007-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0008-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ],
+        [
+          "T1",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0008-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0009-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0009-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ],
+        [
+          "missing",
+          "KB2"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0010-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ],
+        [
+          "network",
+          "KB2"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0010-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0011-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0011-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          45
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0012-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0012-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0013-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0013-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0014-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0014-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0015-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0015-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0016-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0016-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0017-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0017-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0018-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0018-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0019-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0019-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0020-a": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  },
+  "r55-customer-support-train-0020-b": {
+    "tables": {
+      "tickets": [
+        [
+          "T1",
+          "OPEN",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T2",
+          "WAITING",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T3",
+          "CLOSED",
+          "P1",
+          10,
+          "network"
+        ],
+        [
+          "T4",
+          "OPEN",
+          "P2",
+          10,
+          "missing"
+        ],
+        [
+          "T5",
+          "OPEN",
+          "P2",
+          10,
+          "network"
+        ]
+      ],
+      "knowledge": [
+        [
+          "network",
+          "KB1"
+        ]
+      ],
+      "sla": [
+        [
+          "P1",
+          30
+        ],
+        [
+          "P2",
+          60
+        ]
+      ]
+    },
+    "files": {}
+  }
+}

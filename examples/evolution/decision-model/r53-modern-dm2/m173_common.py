@@ -1,0 +1,4 @@
+import json
+def messages(x):
+ v={"language":x["task"]["language"],"question":x["task"]["question"],"sourceNotes":x["notes"],"roleCandidates":x["roles"],"actualPreviewEvidence":x["execution"]["projection"]["residualInput"]["evidence"]}
+ return [{"role":"system","content":"Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."},{"role":"user","content":json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(",",":"))}]

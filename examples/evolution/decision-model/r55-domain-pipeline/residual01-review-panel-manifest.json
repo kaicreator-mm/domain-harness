@@ -1,0 +1,116 @@
+{
+  "schema": "dh-r55-residual01-review-pack/v1",
+  "sourceHead": "d3b71f486b1ec8c4e07dfdd03d9e722ecf50de1e",
+  "files": {
+    "visible-review-panel.json": {
+      "sha256": "3fe50a33cc4ec3d2b046f46eff32d386fa48f1ce34103dcd5af7fd2662ec9673",
+      "bytes": 872948
+    },
+    "lineage-canonical-register.json": {
+      "sha256": "8ce97f3835c4109349377a02ad4961ec0f4d33f168123ab4a47ffd87b4b901b2",
+      "bytes": 286472
+    }
+  },
+  "groups": 192,
+  "expressions": 768,
+  "panelGroups": 66,
+  "panelExpressions": 264,
+  "panelClaims": 2100,
+  "panelSpans": 4880,
+  "componentCounts": [
+    {
+      "id": "C01",
+      "groups": 20,
+      "parents": [
+        "catalog:cat1_mandatory_role"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C02",
+      "groups": 20,
+      "parents": [
+        "catalog:cat2_none_vs_obligation"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C03",
+      "groups": 20,
+      "parents": [
+        "catalog:cat3_same_span_mixed_vs_clear"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C04",
+      "groups": 20,
+      "parents": [
+        "catalog:cat4_prior_auth_vs_current_specific"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C05",
+      "groups": 20,
+      "parents": [
+        "catalog:cat5_single_cap_vs_pair_rule"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C06",
+      "groups": 20,
+      "parents": [
+        "catalog:cat6_context_object_vs_joint_request"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C07",
+      "groups": 54,
+      "parents": [
+        "multi:M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+        "multi:M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+        "multi:M4_explicit_intent_param_conflict_vs_aligned"
+      ],
+      "domains": [
+        "air-quality",
+        "education-learning",
+        "repair-quote"
+      ]
+    },
+    {
+      "id": "C08",
+      "groups": 18,
+      "parents": [
+        "multi:M3_generic_caution_vs_explicit_clarification_condition"
+      ],
+      "domains": [
+        "air-quality",
+        "education-learning",
+        "repair-quote"
+      ]
+    }
+  ],
+  "counts": {
+    "air-quality": 28,
+    "catalog": 156,
+    "education-learning": 52,
+    "repair-quote": 28
+  },
+  "fitAuthorized": false,
+  "admitted": 0
+}

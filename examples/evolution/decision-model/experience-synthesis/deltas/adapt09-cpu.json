@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-22",
+      "version": "R5.5",
+      "topic": "ADAPT09 三态提示、CPU前缀诊断与收据恢复",
+      "trigger": "完整GPU被其他实际任务占用，三态相关性仍需诊断",
+      "observedEvidenceSummary": "固定36坐标、72视图CPU Prefix30，Block29原始/关系/双视图组留一21/24/23、家族留一21/21/22；PrefixNorm 20/24/23及21/22/22。PrefixNorm关系家族留一R7/I7/U8各12，配对8/18、完整组4/12。221.8秒、峰值RSS1441892KiB，无词表节点。收据打包发生变量覆盖，冻结评分重放完全一致，仅修复capture字段，未重复推理。",
+      "method": "GPU繁忙时可在资源允许范围内做严格限定的CPU诊断；按后端及模型结构分离证据，保留双视图成本。评分失败与推理失败分离，重放原评分及核验哈希，最小修复证据字段，保留失败输出。",
+      "applicability": "同一冻结训练池的固定子集、已验证的CPU前缀运行路径及原始特征可复现评分",
+      "contraindications": "PrefixNorm不是完整模型最终层；CPU子集不能满足原216次GPU协议，不能证明独立泛化、双视图稳定收益或部署资格；不得篡改冻结原评分或重复耗费推理。",
+      "action": "GPU可用时执行原216次协议并冻结全部六头；准备阶段不占GPU；保持原始结果和修正结果可追溯。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "9cd73ab967b2b1f7ea2b6e8529c21e563109c953",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-cpu-prefix-disposition.json",
+          "sha256": "7a9c5ed84a67248805e2082a91291424e0c7397ca3a6c4416b213ea6209e4a45"
+        },
+        {
+          "sourceHead": "9cd73ab967b2b1f7ea2b6e8529c21e563109c953",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-cpu-actual/result-corrected.json",
+          "sha256": "a0a507176991d2ae20f7632edde64179e06c43feaa84bd0795dc0a13ee807e04"
+        },
+        {
+          "sourceHead": "9cd73ab967b2b1f7ea2b6e8529c21e563109c953",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-cpu-receipt-recover.py",
+          "sha256": "b190a63aaaf8454025efa2417b30d6cf7223899caab17df28cd6c00df9f6c2bc"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "runtime/backend/model depth, feature view, training groups or scoring contract changed"
+      ]
+    }
+  ]
+}

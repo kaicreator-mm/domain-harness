@@ -1,0 +1,15 @@
+{
+  "sourcePins": {
+    "examples/native-domain-app/maintenance/plan.ts": "6f0629e845f4d736b6f14b5ebd70976783779671",
+    "examples/qualification/procurement-witness/procurement.ts": "b578da5f6c40df69c7d46691f792260a42c011d3",
+    "examples/qualification/procurement-witness/offers.ts": "a1de248cd8ad1faeb1ba5b4249bac5b7fae4d06e",
+    "examples/qualification/workshop/plan.ts": "f8b1fc35445bd3227013306db0a7c419aefe9f73",
+    "examples/qualification/workshop/solver.py": "05fedb63670e007eec7cd0a443c88dbd4f920aae",
+    "examples/evolution/decision-model/r52-dm2-compact/qwen_route.py": "21ce4d4d19589da70db9cd248ac4174123d77ee2"
+  },
+  "rules": [
+    "Urgent service delivery deadline is 2 days; normal is 5. Eligible supply must meet demand with at most 3 extra units and total cost at most 2000. Choose lowest known eligible cost. Unknown supplier facts stop procurement, not a proof of infeasibility.",
+    "The actual purchase delivery days close the repair machine on days before delivery. Workshop scheduling uses inspection-before-repair-before-QC, machine capacity and verified durations. Do not infer schedule or date when the solver has not executed.",
+    "A verified plan is a read-only plan, not a purchasing authorization or a promised completion date. Reverify affected supplier facts and current task constraints before commitments. A changed cost alone does not imply a changed delivery or schedule; a solver-verified unchanged makespan must be reported as such."
+  ]
+}

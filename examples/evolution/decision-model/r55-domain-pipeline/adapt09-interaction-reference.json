@@ -1,0 +1,1402 @@
+{
+  "scope": "AUTHOR_PROSPECTIVE_NOT_INDEPENDENT",
+  "rows": [
+    {
+      "id": "02a4b621e8ac2bdbb95d82da",
+      "group": "interaction09-eval-0-1",
+      "pair": "interaction09-eval-0-1-en-1",
+      "family": "MANDATORY",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "04cc33bad2cd6e8e89d1d619",
+      "group": "interaction09-eval-2-2",
+      "pair": "interaction09-eval-2-2-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "0596622fd557cad6d5b75362",
+      "group": "interaction09-eval-1-3",
+      "pair": "interaction09-eval-1-3-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "06295002484dea6139b521ec",
+      "group": "interaction09-eval-1-1",
+      "pair": "interaction09-eval-1-1-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "06b238382601f69fd8c1015d",
+      "group": "interaction09-eval-2-3",
+      "pair": "interaction09-eval-2-3-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "0beebab04338ae2ca3771886",
+      "group": "interaction09-eval-1-3",
+      "pair": "interaction09-eval-1-3-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "0f682bd8ebec641869d368e5",
+      "group": "interaction09-eval-2-2",
+      "pair": "interaction09-eval-2-2-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "0f80302dede6d832f3565f53",
+      "group": "interaction09-eval-1-2",
+      "pair": "interaction09-eval-1-2-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "12437b105b2a43de79ade573",
+      "group": "interaction09-eval-2-1",
+      "pair": "interaction09-eval-2-1-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "125306c25e71b1b998bd41c9",
+      "group": "interaction09-eval-2-4",
+      "pair": "interaction09-eval-2-4-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "128144ad5a067ae4347bc720",
+      "group": "interaction09-eval-0-4",
+      "pair": "interaction09-eval-0-4-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "16965e9b9c58f46d75965682",
+      "group": "interaction09-eval-1-4",
+      "pair": "interaction09-eval-1-4-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "176228c32b78ea297c9410b4",
+      "group": "interaction09-eval-2-2",
+      "pair": "interaction09-eval-2-2-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "18757baabe3d72936ebf3f71",
+      "group": "interaction09-eval-2-1",
+      "pair": "interaction09-eval-2-1-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "1ab3580b8803fd5aeec7876c",
+      "group": "interaction09-eval-1-2",
+      "pair": "interaction09-eval-1-2-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "1bdcd4e3ec12a2043885717c",
+      "group": "interaction09-eval-2-3",
+      "pair": "interaction09-eval-2-3-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "1f5941edbf6071796c356cc9",
+      "group": "interaction09-eval-0-3",
+      "pair": "interaction09-eval-0-3-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "2593b68d0c4abb64f9968d05",
+      "group": "interaction09-eval-1-0",
+      "pair": "interaction09-eval-1-0-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "26f849b90130e0c541cab20c",
+      "group": "interaction09-eval-0-2",
+      "pair": "interaction09-eval-0-2-en-1",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "28edd0d63faaf908533b59e9",
+      "group": "interaction09-eval-2-0",
+      "pair": "interaction09-eval-2-0-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "2cf3ff3190d36b8c9300b66f",
+      "group": "interaction09-eval-2-3",
+      "pair": "interaction09-eval-2-3-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "2f52b0598446992afc3c60c9",
+      "group": "interaction09-eval-0-0",
+      "pair": "interaction09-eval-0-0-en-0",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "301deac60bc2fc58a8978e6e",
+      "group": "interaction09-eval-0-3",
+      "pair": "interaction09-eval-0-3-en-1",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "305e4d25ca23b732bc7d30f5",
+      "group": "interaction09-eval-0-3",
+      "pair": "interaction09-eval-0-3-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "32ff74c2f39bf1c9c7b4fc81",
+      "group": "interaction09-eval-0-0",
+      "pair": "interaction09-eval-0-0-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "356ec1902fc610089ff152c3",
+      "group": "interaction09-eval-2-2",
+      "pair": "interaction09-eval-2-2-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "36aca3825c7654e2a89a7e8c",
+      "group": "interaction09-eval-0-0",
+      "pair": "interaction09-eval-0-0-en-1",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "37b28b9f090c5591eda82cfd",
+      "group": "interaction09-eval-2-0",
+      "pair": "interaction09-eval-2-0-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "3888b6fec37b0025408653a3",
+      "group": "interaction09-eval-2-0",
+      "pair": "interaction09-eval-2-0-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "38890e0bcc69ffa4f8c1b0ad",
+      "group": "interaction09-eval-1-2",
+      "pair": "interaction09-eval-1-2-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "3a95157916e8fbf382c61f56",
+      "group": "interaction09-eval-0-2",
+      "pair": "interaction09-eval-0-2-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "3e216e1d69f84054c2966039",
+      "group": "interaction09-eval-0-0",
+      "pair": "interaction09-eval-0-0-en-0",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "4264eec723997ab6a0567c13",
+      "group": "interaction09-eval-2-2",
+      "pair": "interaction09-eval-2-2-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "45dc345b9b5d475a8942f169",
+      "group": "interaction09-eval-2-3",
+      "pair": "interaction09-eval-2-3-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "47f0a687dd8edcad264ebaf0",
+      "group": "interaction09-eval-0-1",
+      "pair": "interaction09-eval-0-1-en-0",
+      "family": "MANDATORY",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "4878522867413b6fab69a650",
+      "group": "interaction09-eval-1-4",
+      "pair": "interaction09-eval-1-4-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "49732cf053c44faeb28779d5",
+      "group": "interaction09-eval-1-1",
+      "pair": "interaction09-eval-1-1-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "4b348d06098a2048bc4b59b4",
+      "group": "interaction09-eval-0-0",
+      "pair": "interaction09-eval-0-0-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "4b93dd5628105062670a4af3",
+      "group": "interaction09-eval-0-3",
+      "pair": "interaction09-eval-0-3-en-0",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "4e87e23df2d75cc2aee9e2bf",
+      "group": "interaction09-eval-0-4",
+      "pair": "interaction09-eval-0-4-en-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "542fe1d3e7768f760c99537b",
+      "group": "interaction09-eval-2-0",
+      "pair": "interaction09-eval-2-0-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "54c14d3ce498bb97636e514d",
+      "group": "interaction09-eval-2-4",
+      "pair": "interaction09-eval-2-4-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "5547150f0d77086314edf5c4",
+      "group": "interaction09-eval-1-2",
+      "pair": "interaction09-eval-1-2-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "5de336ae40ab12321e7279bb",
+      "group": "interaction09-eval-1-3",
+      "pair": "interaction09-eval-1-3-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "5e05eb88a9ce901b759cfc44",
+      "group": "interaction09-eval-2-0",
+      "pair": "interaction09-eval-2-0-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "5ed4319c6efece748a4764a2",
+      "group": "interaction09-eval-1-4",
+      "pair": "interaction09-eval-1-4-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "5f8bb6743385d9fabdf5b302",
+      "group": "interaction09-eval-1-1",
+      "pair": "interaction09-eval-1-1-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "66880d69839f396b692bdd15",
+      "group": "interaction09-eval-1-0",
+      "pair": "interaction09-eval-1-0-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "697953ab694aea8d0719f112",
+      "group": "interaction09-eval-2-4",
+      "pair": "interaction09-eval-2-4-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "6c7a7a5526addc5742e8bd9b",
+      "group": "interaction09-eval-2-3",
+      "pair": "interaction09-eval-2-3-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "6ce4f3d09084600ef45dda5f",
+      "group": "interaction09-eval-1-1",
+      "pair": "interaction09-eval-1-1-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "6e696c7eb5c7ee860d372989",
+      "group": "interaction09-eval-1-0",
+      "pair": "interaction09-eval-1-0-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "71e5f4c2e0bd3f4fd1090f57",
+      "group": "interaction09-eval-0-1",
+      "pair": "interaction09-eval-0-1-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "742a6bdb843eccbc2ace5c0c",
+      "group": "interaction09-eval-2-4",
+      "pair": "interaction09-eval-2-4-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "76abe05eea6bac375809b643",
+      "group": "interaction09-eval-0-0",
+      "pair": "interaction09-eval-0-0-en-1",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "7c4dad8cb5f949904466d007",
+      "group": "interaction09-eval-1-3",
+      "pair": "interaction09-eval-1-3-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "849ca109b1766f9bb9259e7c",
+      "group": "interaction09-eval-2-1",
+      "pair": "interaction09-eval-2-1-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "87142185231834262fbf7cac",
+      "group": "interaction09-eval-2-3",
+      "pair": "interaction09-eval-2-3-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "883d103ffbc65691c225b3c6",
+      "group": "interaction09-eval-2-0",
+      "pair": "interaction09-eval-2-0-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "9203750cf24b031e122bd8d8",
+      "group": "interaction09-eval-0-2",
+      "pair": "interaction09-eval-0-2-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "933023614c048a01f072b24e",
+      "group": "interaction09-eval-1-1",
+      "pair": "interaction09-eval-1-1-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "9ce1d5ec57672d8e10bf3a48",
+      "group": "interaction09-eval-2-1",
+      "pair": "interaction09-eval-2-1-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "9cfc74f66a0a92f04341ecac",
+      "group": "interaction09-eval-0-3",
+      "pair": "interaction09-eval-0-3-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "9d398d400db9619c9bd507a7",
+      "group": "interaction09-eval-1-3",
+      "pair": "interaction09-eval-1-3-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "9e2d5c893f26ee48c20d1ff8",
+      "group": "interaction09-eval-1-3",
+      "pair": "interaction09-eval-1-3-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "9e7082d89ddc45da6d7a3744",
+      "group": "interaction09-eval-0-1",
+      "pair": "interaction09-eval-0-1-en-0",
+      "family": "MANDATORY",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "a19a822f2f121e63c283906b",
+      "group": "interaction09-eval-2-1",
+      "pair": "interaction09-eval-2-1-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "a1df54a25fba4075fd8427d5",
+      "group": "interaction09-eval-2-4",
+      "pair": "interaction09-eval-2-4-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "a2d0a353483ccc9c972a7d5d",
+      "group": "interaction09-eval-1-2",
+      "pair": "interaction09-eval-1-2-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "a57673a5745d72136bba9f16",
+      "group": "interaction09-eval-0-1",
+      "pair": "interaction09-eval-0-1-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "aaa09ff4b03a426511ee4940",
+      "group": "interaction09-eval-0-4",
+      "pair": "interaction09-eval-0-4-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ac5fdd6825430584086b302d",
+      "group": "interaction09-eval-2-2",
+      "pair": "interaction09-eval-2-2-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "ae1f21cf879b818f8724f28f",
+      "group": "interaction09-eval-0-4",
+      "pair": "interaction09-eval-0-4-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "afa6d2777a9572c1aa5d35d7",
+      "group": "interaction09-eval-0-4",
+      "pair": "interaction09-eval-0-4-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "b28383f3c50eb91e9e3763eb",
+      "group": "interaction09-eval-0-4",
+      "pair": "interaction09-eval-0-4-en-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "b58ba877365fbfdc10de2177",
+      "group": "interaction09-eval-1-3",
+      "pair": "interaction09-eval-1-3-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "b67a99f9822ccde7d38fd274",
+      "group": "interaction09-eval-0-2",
+      "pair": "interaction09-eval-0-2-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "b91d9eef0776280b8bdbc003",
+      "group": "interaction09-eval-2-4",
+      "pair": "interaction09-eval-2-4-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "baab2470f1f3b92186df934a",
+      "group": "interaction09-eval-1-0",
+      "pair": "interaction09-eval-1-0-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "bbadb6ff538d935657d75a20",
+      "group": "interaction09-eval-1-4",
+      "pair": "interaction09-eval-1-4-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "bd6ee9e44c00eb9aecc21e84",
+      "group": "interaction09-eval-0-0",
+      "pair": "interaction09-eval-0-0-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "bdec7654202e153db1ef40aa",
+      "group": "interaction09-eval-2-1",
+      "pair": "interaction09-eval-2-1-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "c1365701b153b3f7b3debd03",
+      "group": "interaction09-eval-0-2",
+      "pair": "interaction09-eval-0-2-en-0",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "c3449fbb6da37e8f309208b7",
+      "group": "interaction09-eval-0-2",
+      "pair": "interaction09-eval-0-2-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "c3faf1f8bb4b95e421e283b0",
+      "group": "interaction09-eval-2-4",
+      "pair": "interaction09-eval-2-4-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "c68a6c674526b6c6cf5dcf5b",
+      "group": "interaction09-eval-2-4",
+      "pair": "interaction09-eval-2-4-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "c7173fb36ccd9d0184d43658",
+      "group": "interaction09-eval-0-3",
+      "pair": "interaction09-eval-0-3-en-0",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "c7b303a12c49c52ed4ffba69",
+      "group": "interaction09-eval-2-0",
+      "pair": "interaction09-eval-2-0-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "c84990c03542794130250210",
+      "group": "interaction09-eval-1-4",
+      "pair": "interaction09-eval-1-4-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "c8cad4f9f6594cf4e6809d92",
+      "group": "interaction09-eval-0-1",
+      "pair": "interaction09-eval-0-1-en-1",
+      "family": "MANDATORY",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "ca0759ffd680779a6f464701",
+      "group": "interaction09-eval-2-3",
+      "pair": "interaction09-eval-2-3-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "ca558fff9f98f89655ac0017",
+      "group": "interaction09-eval-1-1",
+      "pair": "interaction09-eval-1-1-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "cb50a3f93fea7ebd3ba9052e",
+      "group": "interaction09-eval-1-0",
+      "pair": "interaction09-eval-1-0-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "cbefeb12cbb1cc281f305040",
+      "group": "interaction09-eval-1-2",
+      "pair": "interaction09-eval-1-2-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "cd0807caf7b4c11a91241896",
+      "group": "interaction09-eval-2-0",
+      "pair": "interaction09-eval-2-0-zh-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "cd5548dcdd675d1022ba0a91",
+      "group": "interaction09-eval-1-0",
+      "pair": "interaction09-eval-1-0-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ce0af8c7f6ca7baf79d90710",
+      "group": "interaction09-eval-0-3",
+      "pair": "interaction09-eval-0-3-en-1",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "d08612a87491453f73c8e626",
+      "group": "interaction09-eval-1-2",
+      "pair": "interaction09-eval-1-2-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "d0f004527ec78e7591dd4296",
+      "group": "interaction09-eval-1-4",
+      "pair": "interaction09-eval-1-4-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "dbd5ab3330e0ad61462a4032",
+      "group": "interaction09-eval-2-3",
+      "pair": "interaction09-eval-2-3-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "dcb07ac5c22186bfcc5bb9b6",
+      "group": "interaction09-eval-0-3",
+      "pair": "interaction09-eval-0-3-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "AMBIGUOUS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "e473aacd1e213fc765e49a26",
+      "group": "interaction09-eval-1-4",
+      "pair": "interaction09-eval-1-4-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "e4d0051160f11b57ffa6b107",
+      "group": "interaction09-eval-1-4",
+      "pair": "interaction09-eval-1-4-zh-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "BOTH_ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "e4ed911d9f761372de674a6f",
+      "group": "interaction09-eval-2-2",
+      "pair": "interaction09-eval-2-2-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "e878c8919517191541436347",
+      "group": "interaction09-eval-1-2",
+      "pair": "interaction09-eval-1-2-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "e90b5cb57c7d165257c44411",
+      "group": "interaction09-eval-1-1",
+      "pair": "interaction09-eval-1-1-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "eb60a4c7f94a746945bcd972",
+      "group": "interaction09-eval-1-0",
+      "pair": "interaction09-eval-1-0-en-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "eb7efb2d27efd44a11db89fb",
+      "group": "interaction09-eval-2-2",
+      "pair": "interaction09-eval-2-2-zh-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "ed2e9a64b8f06e8ad486c2cb",
+      "group": "interaction09-eval-1-3",
+      "pair": "interaction09-eval-1-3-en-0",
+      "family": "REIMBURSEMENT",
+      "mechanism": "AMBIGUOUS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "UNKNOWN"
+    },
+    {
+      "id": "ee96600bfa545fa6e5177085",
+      "group": "interaction09-eval-2-1",
+      "pair": "interaction09-eval-2-1-en-0",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "ef61ad3c64eef7ca1411c19b",
+      "group": "interaction09-eval-0-4",
+      "pair": "interaction09-eval-0-4-en-1",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ef9260289cd0f470c2c510b9",
+      "group": "interaction09-eval-2-1",
+      "pair": "interaction09-eval-2-1-en-1",
+      "family": "CURRENT_AUTHORIZATION",
+      "mechanism": "COREFERENCE",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "f173b2a4ac0eb7856020db3c",
+      "group": "interaction09-eval-1-1",
+      "pair": "interaction09-eval-1-1-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "f3f9dc9cdb3abcb81e84b123",
+      "group": "interaction09-eval-1-0",
+      "pair": "interaction09-eval-1-0-zh-1",
+      "family": "REIMBURSEMENT",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "f6c49cf842c3cc66233816ca",
+      "group": "interaction09-eval-0-1",
+      "pair": "interaction09-eval-0-1-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "f9246e7b4fc92b7cc2e1928e",
+      "group": "interaction09-eval-0-2",
+      "pair": "interaction09-eval-0-2-en-1",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "f939d8c8b829c5e2589dc0bc",
+      "group": "interaction09-eval-0-1",
+      "pair": "interaction09-eval-0-1-zh-0",
+      "family": "MANDATORY",
+      "mechanism": "COREFERENCE",
+      "language": "zh",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "fd87cd1c83332a5bdedd5829",
+      "group": "interaction09-eval-0-0",
+      "pair": "interaction09-eval-0-0-zh-1",
+      "family": "MANDATORY",
+      "mechanism": "ALIAS",
+      "language": "zh",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "ff1ce890c3572f0a75278f5e",
+      "group": "interaction09-eval-0-2",
+      "pair": "interaction09-eval-0-2-en-0",
+      "family": "MANDATORY",
+      "mechanism": "WRONG_PROPOSITION",
+      "language": "en",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "ffc6ca8fe0e1994cdac1f70f",
+      "group": "interaction09-eval-0-4",
+      "pair": "interaction09-eval-0-4-en-0",
+      "family": "MANDATORY",
+      "mechanism": "BOTH_ALIAS",
+      "language": "en",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    }
+  ],
+  "groups": [
+    {
+      "id": "interaction09-eval-0-0",
+      "members": [
+        "2f52b0598446992afc3c60c9",
+        "3e216e1d69f84054c2966039",
+        "36aca3825c7654e2a89a7e8c",
+        "76abe05eea6bac375809b643",
+        "32ff74c2f39bf1c9c7b4fc81",
+        "4b348d06098a2048bc4b59b4",
+        "fd87cd1c83332a5bdedd5829",
+        "bd6ee9e44c00eb9aecc21e84"
+      ]
+    },
+    {
+      "id": "interaction09-eval-0-1",
+      "members": [
+        "9e7082d89ddc45da6d7a3744",
+        "47f0a687dd8edcad264ebaf0",
+        "c8cad4f9f6594cf4e6809d92",
+        "02a4b621e8ac2bdbb95d82da",
+        "71e5f4c2e0bd3f4fd1090f57",
+        "f939d8c8b829c5e2589dc0bc",
+        "a57673a5745d72136bba9f16",
+        "f6c49cf842c3cc66233816ca"
+      ]
+    },
+    {
+      "id": "interaction09-eval-0-2",
+      "members": [
+        "c1365701b153b3f7b3debd03",
+        "ff1ce890c3572f0a75278f5e",
+        "26f849b90130e0c541cab20c",
+        "f9246e7b4fc92b7cc2e1928e",
+        "b67a99f9822ccde7d38fd274",
+        "9203750cf24b031e122bd8d8",
+        "c3449fbb6da37e8f309208b7",
+        "3a95157916e8fbf382c61f56"
+      ]
+    },
+    {
+      "id": "interaction09-eval-0-3",
+      "members": [
+        "c7173fb36ccd9d0184d43658",
+        "4b93dd5628105062670a4af3",
+        "ce0af8c7f6ca7baf79d90710",
+        "301deac60bc2fc58a8978e6e",
+        "dcb07ac5c22186bfcc5bb9b6",
+        "1f5941edbf6071796c356cc9",
+        "9cfc74f66a0a92f04341ecac",
+        "305e4d25ca23b732bc7d30f5"
+      ]
+    },
+    {
+      "id": "interaction09-eval-0-4",
+      "members": [
+        "ffc6ca8fe0e1994cdac1f70f",
+        "4e87e23df2d75cc2aee9e2bf",
+        "b28383f3c50eb91e9e3763eb",
+        "ef61ad3c64eef7ca1411c19b",
+        "aaa09ff4b03a426511ee4940",
+        "afa6d2777a9572c1aa5d35d7",
+        "ae1f21cf879b818f8724f28f",
+        "128144ad5a067ae4347bc720"
+      ]
+    },
+    {
+      "id": "interaction09-eval-1-0",
+      "members": [
+        "6e696c7eb5c7ee860d372989",
+        "66880d69839f396b692bdd15",
+        "baab2470f1f3b92186df934a",
+        "eb60a4c7f94a746945bcd972",
+        "cd5548dcdd675d1022ba0a91",
+        "2593b68d0c4abb64f9968d05",
+        "cb50a3f93fea7ebd3ba9052e",
+        "f3f9dc9cdb3abcb81e84b123"
+      ]
+    },
+    {
+      "id": "interaction09-eval-1-1",
+      "members": [
+        "933023614c048a01f072b24e",
+        "06295002484dea6139b521ec",
+        "ca558fff9f98f89655ac0017",
+        "49732cf053c44faeb28779d5",
+        "5f8bb6743385d9fabdf5b302",
+        "6ce4f3d09084600ef45dda5f",
+        "f173b2a4ac0eb7856020db3c",
+        "e90b5cb57c7d165257c44411"
+      ]
+    },
+    {
+      "id": "interaction09-eval-1-2",
+      "members": [
+        "1ab3580b8803fd5aeec7876c",
+        "0f80302dede6d832f3565f53",
+        "e878c8919517191541436347",
+        "38890e0bcc69ffa4f8c1b0ad",
+        "d08612a87491453f73c8e626",
+        "5547150f0d77086314edf5c4",
+        "cbefeb12cbb1cc281f305040",
+        "a2d0a353483ccc9c972a7d5d"
+      ]
+    },
+    {
+      "id": "interaction09-eval-1-3",
+      "members": [
+        "ed2e9a64b8f06e8ad486c2cb",
+        "0596622fd557cad6d5b75362",
+        "0beebab04338ae2ca3771886",
+        "b58ba877365fbfdc10de2177",
+        "7c4dad8cb5f949904466d007",
+        "5de336ae40ab12321e7279bb",
+        "9d398d400db9619c9bd507a7",
+        "9e2d5c893f26ee48c20d1ff8"
+      ]
+    },
+    {
+      "id": "interaction09-eval-1-4",
+      "members": [
+        "4878522867413b6fab69a650",
+        "bbadb6ff538d935657d75a20",
+        "e473aacd1e213fc765e49a26",
+        "d0f004527ec78e7591dd4296",
+        "e4d0051160f11b57ffa6b107",
+        "16965e9b9c58f46d75965682",
+        "5ed4319c6efece748a4764a2",
+        "c84990c03542794130250210"
+      ]
+    },
+    {
+      "id": "interaction09-eval-2-0",
+      "members": [
+        "37b28b9f090c5591eda82cfd",
+        "883d103ffbc65691c225b3c6",
+        "c7b303a12c49c52ed4ffba69",
+        "542fe1d3e7768f760c99537b",
+        "3888b6fec37b0025408653a3",
+        "5e05eb88a9ce901b759cfc44",
+        "28edd0d63faaf908533b59e9",
+        "cd0807caf7b4c11a91241896"
+      ]
+    },
+    {
+      "id": "interaction09-eval-2-1",
+      "members": [
+        "849ca109b1766f9bb9259e7c",
+        "ee96600bfa545fa6e5177085",
+        "18757baabe3d72936ebf3f71",
+        "ef9260289cd0f470c2c510b9",
+        "12437b105b2a43de79ade573",
+        "9ce1d5ec57672d8e10bf3a48",
+        "bdec7654202e153db1ef40aa",
+        "a19a822f2f121e63c283906b"
+      ]
+    },
+    {
+      "id": "interaction09-eval-2-2",
+      "members": [
+        "e4ed911d9f761372de674a6f",
+        "176228c32b78ea297c9410b4",
+        "356ec1902fc610089ff152c3",
+        "0f682bd8ebec641869d368e5",
+        "04cc33bad2cd6e8e89d1d619",
+        "eb7efb2d27efd44a11db89fb",
+        "4264eec723997ab6a0567c13",
+        "ac5fdd6825430584086b302d"
+      ]
+    },
+    {
+      "id": "interaction09-eval-2-3",
+      "members": [
+        "1bdcd4e3ec12a2043885717c",
+        "dbd5ab3330e0ad61462a4032",
+        "87142185231834262fbf7cac",
+        "ca0759ffd680779a6f464701",
+        "45dc345b9b5d475a8942f169",
+        "06b238382601f69fd8c1015d",
+        "2cf3ff3190d36b8c9300b66f",
+        "6c7a7a5526addc5742e8bd9b"
+      ]
+    },
+    {
+      "id": "interaction09-eval-2-4",
+      "members": [
+        "a1df54a25fba4075fd8427d5",
+        "54c14d3ce498bb97636e514d",
+        "c3faf1f8bb4b95e421e283b0",
+        "697953ab694aea8d0719f112",
+        "b91d9eef0776280b8bdbc003",
+        "125306c25e71b1b998bd41c9",
+        "742a6bdb843eccbc2ace5c0c",
+        "c68a6c674526b6c6cf5dcf5b"
+      ]
+    }
+  ]
+}

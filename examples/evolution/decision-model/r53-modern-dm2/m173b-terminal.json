@@ -1,0 +1,133 @@
+{
+  "schema": "dh-r53-m173b-terminal/v1",
+  "status": "ACTUAL_UNMERGED_STACK_RELOAD_PASS_NO_DELEGATION_BUSINESS_GAIN",
+  "sourceHead": "b61f0f5e56328f27e373c712cb0f190cd656d391",
+  "priorMergedReceipt": "examples/evolution/decision-model/r53-modern-dm2/m173-terminal.json",
+  "priorMergedStatus": "FAIL_PRESERVED",
+  "newFit": false,
+  "stackManifestSHA256": "f421c6a699330f615c3cb44bbce9000fd32358e39e850f961b6c5fffc0489ea8",
+  "reload": {
+    "job": "job_01M98R3EKT00D1AQM2S0F4N6ZB",
+    "exit": 0,
+    "trainMaxLogitError": 0.00000762939453125,
+    "calMaxLogitError": 0.00000572204589844,
+    "zeroScaleError": 0,
+    "trainCE": 0.297982882029,
+    "calCE": 0.388994192987,
+    "peakMiB": 9669,
+    "wallSeconds": 15.956358105002437,
+    "cleanUnload": true
+  },
+  "evaluation": {
+    "job": "job_01M98R4ZEX00NZMK6RDB7XAVRH",
+    "exit": 0,
+    "actualModelCalls": 48,
+    "matchedRequests": 16,
+    "tokenParity": 48,
+    "fullGPULayers": "29/29+KV",
+    "activeNonzeroAdapters": 11,
+    "peakMiB": 9515,
+    "headroomMiB": 6630,
+    "wallSeconds": 15.056309527019039,
+    "cleanUnload": true,
+    "rowsSHA256": "0dc7a91bd627d798124c98743c792ee5a58d3f25e599ed10e5e43deaecd60772",
+    "metrics": {
+      "base": {
+        "condition": 9,
+        "action": 10,
+        "joint": 8,
+        "delegated": {
+          "total": 6,
+          "action": 4,
+          "joint": 4
+        },
+        "escalate": {
+          "total": 6,
+          "action": 6,
+          "joint": 4
+        },
+        "pairedBothCorrect": 3,
+        "retentionExact": 4,
+        "retentionTotal": 4
+      },
+      "m171": {
+        "condition": 8,
+        "action": 10,
+        "joint": 7,
+        "delegated": {
+          "total": 6,
+          "action": 4,
+          "joint": 4
+        },
+        "escalate": {
+          "total": 6,
+          "action": 6,
+          "joint": 3
+        },
+        "pairedBothCorrect": 2,
+        "retentionExact": 4,
+        "retentionTotal": 4
+      },
+      "m173": {
+        "condition": 8,
+        "action": 10,
+        "joint": 7,
+        "delegated": {
+          "total": 6,
+          "action": 4,
+          "joint": 4
+        },
+        "escalate": {
+          "total": 6,
+          "action": 6,
+          "joint": 3
+        },
+        "pairedBothCorrect": 2,
+        "retentionExact": 4,
+        "retentionTotal": 4
+      }
+    },
+    "routeIdentity": "m173 label in raw rows denotes unmerged M173B, not failed merged M173"
+  },
+  "publication": {
+    "job": "job_01M98R6KS500EBM47SWTHV4BJJ",
+    "artifacts": {
+      "m173b-stack-reload-receipt.json": {
+        "blob": "945897bd82c45189742ce68bde8150b7a59f9fd2",
+        "sha256": "33dfd803d13530317b868ee455e6e2b213333993e3b869e2e88accdfbfe0e2c1",
+        "bytes": 1931
+      },
+      "m173b-stack-reload-result.json": {
+        "blob": "f24998c49babe2f1176e9282b07eb861aeba4744",
+        "sha256": "d142382ee1618e964f7a5d52c6d090533bbbbe39cc55bf76b4da560fcb91945a",
+        "bytes": 544
+      },
+      "m173b-eval-receipt.json": {
+        "blob": "aaaf9c44f355b556444c2e98b5b8a68cea8cf104",
+        "sha256": "ad7b477b2f16f9701321e0178da94a8579aab2dd154b617852bdf7f1e41921f0",
+        "bytes": 5546
+      },
+      "m173b-eval-actual-rows.json": {
+        "blob": "72f12aad8194db898381d86edbdc817a1760062a",
+        "sha256": "0dc7a91bd627d798124c98743c792ee5a58d3f25e599ed10e5e43deaecd60772",
+        "bytes": 150411
+      },
+      "m173b-score.log": {
+        "blob": "970bacd170cccd0f5306747941cca2f11d627052",
+        "sha256": "4d49b7da06255b7c65d1ef590747f8be9cfb5e7de5bbe3f75392287137462595",
+        "bytes": 968
+      }
+    }
+  },
+  "limits": [
+    "Six same-author synthetic named families; 12 dev rows in 2 families and four reused retention controls. Actual SDK quote receipts, no external effects; no independent business outcome or heldout.",
+    "No standard LoRA or QLoRA; 16 scalar coefficients in fixed rank-one directions. Loss reduction does not imply decision gain. Base beats both adapted routes by 1 joint correct; escalation already 6/6 for base.",
+    "No matched same-panel output-head retraining; M171 comparator is prior head adapter, not a controlled comparison of optimization methods."
+  ],
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "originalGates": "UNCHANGED",
+  "progress": "44/68",
+  "pausedIssue": 1859,
+  "next": "M174 prioritize frozen-prefix differentiable last-block feasibility with measured memory/runtime and a matched train-only head baseline, or error-focused data/objective under fresh families. Avoid expanding random scalar directions just for lower CE; investigate conditional action errors against strong base, no M173 dev fit."
+}

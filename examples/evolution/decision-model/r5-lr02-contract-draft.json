@@ -1,0 +1,150 @@
+{
+  "schema": "dh-r5-lr02-contract-draft/v1",
+  "status": "SUPERSEDED_FOR_COMPACT_RESEARCH_BY_LR02_SCOPE_REGISTRATION",
+  "originalScope": "catalog.grounded-budget-advisory/v1",
+  "originalContractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+  "originalWitnessCrosswalk": [
+    "catalog.preview-intent"
+  ],
+  "scopeClass": "UNRESOLVED affected successor vs additive new scope; original exact witness cannot be waived",
+  "sourceEvidence": {
+    "trainOnlyCompiler": {
+      "rows": 64,
+      "stages": {
+        "PROPOSE": 64,
+        "ADVISE": 56
+      },
+      "languages": {
+        "en": 32,
+        "zh": 32
+      },
+      "receipt": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json"
+    },
+    "devNegative": {
+      "cases": 16,
+      "baseNecessaryGate": 0,
+      "tunedNecessaryGate": 0,
+      "tunedFocusAll": "feasibility",
+      "correctCallSet": 8,
+      "correctAsk": 0,
+      "requiredAsk": 2,
+      "postSchemaAndFocus": 2,
+      "receipt": "examples/evolution/decision-model/r4-dm2-domain/dev/diagnostics.json"
+    },
+    "compactTechnicalReplay": {
+      "receipt": "examples/evolution/decision-model/r52-dm2-compact/m113-execution.json",
+      "actualToolCalls": 88,
+      "actualParity": 88,
+      "asks": 8,
+      "stagedTrainExamples": 120,
+      "sourceRows": 64,
+      "noModelInference": true,
+      "noFormalFit": true
+    }
+  },
+  "candidatePins": [
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "repoSize": "4.08 GB",
+      "mode": "instruct",
+      "license": "Apache-2.0",
+      "config": "not fetched at exact raw URL"
+    },
+    {
+      "model": "Qwen/Qwen3-1.7B-Base",
+      "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "repoSize": "3.45 GB",
+      "mode": "base",
+      "license": "Apache-2.0",
+      "config": {
+        "architecture": "Qwen3ForCausalLM",
+        "hidden": 2048,
+        "layers": 28,
+        "heads": 16,
+        "kvHeads": 8,
+        "vocab": 151936,
+        "maxPositions": 32768,
+        "checkpointDtype": "bfloat16",
+        "transformers": "4.51.0"
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "repoSize": "8.06 GB",
+      "mode": "instruct",
+      "license": "Apache-2.0",
+      "config": "not fetched at exact raw URL"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+      "repoSize": "6.17 GB",
+      "mode": "instruct",
+      "license": "Apache-2.0",
+      "config": {
+        "architecture": "SmolLM3ForCausalLM",
+        "hidden": 2048,
+        "layers": 36,
+        "heads": 16,
+        "kvHeads": 4,
+        "vocab": 128256,
+        "maxPositions": 65536,
+        "checkpointDtype": "bfloat16",
+        "transformers": "4.54.0.dev0"
+      }
+    }
+  ],
+  "proposalDraft": {
+    "schema": {
+      "action": [
+        "ASK",
+        "PROPOSE"
+      ],
+      "focus": "existing independent task focus taxonomy retained; compact semantic ID only; unknown ASK, not invented label",
+      "requestIds": "one or two opaque IDs selected from native confirmed allowlist, ASK empty"
+    },
+    "modelMustNotGenerate": [
+      "authority token",
+      "invented request IDs",
+      "raw price or quantity bindings",
+      "future tool results",
+      "unverified amounts"
+    ],
+    "native": "Map IDs to exact existing confirmed requests, currentness/read-only guard, actual existing catalog_preview and verifyCurrent; native owns numeric calculations and verified facts, never infer total from rejection.",
+    "post": "DM2 consumes actual tool result; dynamic explanation must address residual focus. Native numbers/status remain authoritative; independent semantic check; deterministic grounded facts do not substitute for actual model result consumption."
+  },
+  "comparators": [
+    "native explicit typed focus and exact tool or ASK",
+    "pinned Olmicro base with compact projection",
+    "same base adapted on independently sealed train-only scope",
+    "conditional pinned Qwen3 1.7B if prior route insufficient"
+  ],
+  "metrics": [
+    "semantic focus",
+    "ASK",
+    "exact complete call set",
+    "native actual results consumed",
+    "verified facts and amounts",
+    "dynamic semantic relevance",
+    "zero effects",
+    "cost and latency",
+    "en/zh and applicable Burmese retention"
+  ],
+  "budget": {
+    "maxDistinctCalls": 2,
+    "maxModelTurns": 3,
+    "repeatCalls": false
+  },
+  "mixedRequirement": "UNRESOLVED, fail closed until scope registration and applicable C receipt",
+  "languageRequirement": "original English/Chinese retained and separate Burmese M02-LA/M03-LA witness retained; new scope language applicability required",
+  "teacherBenefitRequirement": "none assumed; any future teacher use follows M22",
+  "limits": "Draft only. No changes to original independent test or existing labels. New semantic/projection contract requires affected independent reference before formal training; LR02 not complete. Original legacy contract and unresolved mixed requirement retained as historical; compact research alone has explicit scoped disposition. No formal training before LR03D/I.",
+  "activeResearchRegistration": {
+    "path": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
+    "blob": "662fff1c176a291bca3f1623a885186537525000",
+    "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+    "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "dh-r55-adapt09-linkage-successor/v1",
+  "sourceHead": "f245417e849b2a41065759714e600dec305e76ab",
+  "scope": "ADAPT09_BASE_CAPTURE_ONLY",
+  "pins": {
+    "adapt09-linkage-successor.py": "99cb53392f3178c3b74100e83293981abbf4cae5ec7db996998aa0900f1489c4",
+    "adapt09-linkage-audit.json": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+    "adapt09-tristate-protocol.json": "51e866b3db2d00b53b13ff3a306b46aa18a38f0d9547bc56a51a2e1fbeeafdb9",
+    "adapt09-linkage-witness-receipt.json": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da",
+    "preflight.json": "9631ace987af20c7d4793c040d1e26cb590cb1afe994a0db91f22788917d4b20"
+  },
+  "rows": 216,
+  "retry": 0,
+  "baseModelFitAuthorized": false,
+  "supervisedHeads": "original six fixed centroid recipe",
+  "historicalLinkagePreserved": true,
+  "qualification": "NOT_QUALIFIED"
+}

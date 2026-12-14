@@ -1,0 +1,18 @@
+{
+  "status": "PREFIX_POOL_CPU_TECH_PASS",
+  "rows": 8,
+  "block29ByteExact": true,
+  "normalizedLastByteExact": true,
+  "block29RelativeRMS": 0.0,
+  "frozenHeadPredictionMatch": 8,
+  "vocabOutputCallbackNodes": 0,
+  "nativeLogitsBufferNullEveryRow": true,
+  "full42WallSeconds": 31.82,
+  "prefix30WallSeconds": 24.39,
+  "prefix30PoolWallSeconds": 19.89,
+  "full42RSSKiB": 2071908,
+  "prefix30RSSKiB": 1721024,
+  "prefix30PoolRSSKiB": 1434260,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Same CPU backend, historical8, separate single measurements; original vocabulary weight still stored/loaded, projection omitted in execution, static prefix not adaptive early exit; no prospective or GPU result."
+}

@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "r55-transport-logistics-train-0001-a",
+    "family": "r55-transport-logistics-train-0001",
+    "split": "train",
+    "stratum": "capacity",
+    "language": "en",
+    "lineage": "transport-logistics/train/capacity/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Verify the bottleneck at the exact capacity and one unit above.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0001-b",
+    "family": "r55-transport-logistics-train-0001",
+    "split": "train",
+    "stratum": "capacity",
+    "language": "en",
+    "lineage": "transport-logistics/train/capacity/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Verify the bottleneck at the exact capacity and one unit above.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 5,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0002-a",
+    "family": "r55-transport-logistics-train-0002",
+    "split": "train",
+    "stratum": "capacity",
+    "language": "zh",
+    "lineage": "transport-logistics/train/capacity/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "直达线路的容量不同于两段路线，核验载量八与九。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "C"
+        ],
+        "load": 8,
+        "depart": 0,
+        "deadline": 90
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0002-b",
+    "family": "r55-transport-logistics-train-0002",
+    "split": "train",
+    "stratum": "capacity",
+    "language": "zh",
+    "lineage": "transport-logistics/train/capacity/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "直达线路的容量不同于两段路线，核验载量八与九。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "C"
+        ],
+        "load": 9,
+        "depart": 0,
+        "deadline": 90
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0003-a",
+    "family": "r55-transport-logistics-train-0003",
+    "split": "train",
+    "stratum": "arrival-window",
+    "language": "en",
+    "lineage": "transport-logistics/train/arrival-window/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A delivery arriving exactly at the deadline is not late.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 1,
+        "deadline": 51
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0003-b",
+    "family": "r55-transport-logistics-train-0003",
+    "split": "train",
+    "stratum": "arrival-window",
+    "language": "en",
+    "lineage": "transport-logistics/train/arrival-window/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A delivery arriving exactly at the deadline is not late.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 1,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0004-a",
+    "family": "r55-transport-logistics-train-0004",
+    "split": "train",
+    "stratum": "arrival-window",
+    "language": "zh",
+    "lineage": "transport-logistics/train/arrival-window/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "分别核验直达路线在指定交付截止前能否到达。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 60
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0004-b",
+    "family": "r55-transport-logistics-train-0004",
+    "split": "train",
+    "stratum": "arrival-window",
+    "language": "zh",
+    "lineage": "transport-logistics/train/arrival-window/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "分别核验直达路线在指定交付截止前能否到达。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 59
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0005-a",
+    "family": "r55-transport-logistics-train-0005",
+    "split": "train",
+    "stratum": "segment-window",
+    "language": "en",
+    "lineage": "transport-logistics/train/segment-window/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The segment closing minute is inclusive for arrival.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "C"
+        ],
+        "load": 4,
+        "depart": 30,
+        "deadline": 100
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0005-b",
+    "family": "r55-transport-logistics-train-0005",
+    "split": "train",
+    "stratum": "segment-window",
+    "language": "en",
+    "lineage": "transport-logistics/train/segment-window/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The segment closing minute is inclusive for arrival.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "C"
+        ],
+        "load": 4,
+        "depart": 31,
+        "deadline": 100
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0006-a",
+    "family": "r55-transport-logistics-train-0006",
+    "split": "train",
+    "stratum": "segment-window",
+    "language": "zh",
+    "lineage": "transport-logistics/train/segment-window/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "若道路尚未开放，不自动插入等待，改用已确认发车时间。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 100
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0006-b",
+    "family": "r55-transport-logistics-train-0006",
+    "split": "train",
+    "stratum": "segment-window",
+    "language": "zh",
+    "lineage": "transport-logistics/train/segment-window/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "若道路尚未开放，不自动插入等待，改用已确认发车时间。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 10,
+        "deadline": 100
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0007-a",
+    "family": "r55-transport-logistics-train-0007",
+    "split": "train",
+    "stratum": "direction",
+    "language": "en",
+    "lineage": "transport-logistics/train/direction/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A directed segment does not establish the reverse journey.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0007-b",
+    "family": "r55-transport-logistics-train-0007",
+    "split": "train",
+    "stratum": "direction",
+    "language": "en",
+    "lineage": "transport-logistics/train/direction/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A directed segment does not establish the reverse journey.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "B",
+          "A"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0008-a",
+    "family": "r55-transport-logistics-train-0008",
+    "split": "train",
+    "stratum": "direction",
+    "language": "zh",
+    "lineage": "transport-logistics/train/direction/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "反向边实际存在时才允许反向路线。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "C",
+          "B"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 60
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0008-b",
+    "family": "r55-transport-logistics-train-0008",
+    "split": "train",
+    "stratum": "direction",
+    "language": "zh",
+    "lineage": "transport-logistics/train/direction/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "反向边实际存在时才允许反向路线。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "C",
+          "B"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 60
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0009-a",
+    "family": "r55-transport-logistics-train-0009",
+    "split": "train",
+    "stratum": "missing-segment",
+    "language": "en",
+    "lineage": "transport-logistics/train/missing-segment/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing segment differs from a complete two-leg route.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 70
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0009-b",
+    "family": "r55-transport-logistics-train-0009",
+    "split": "train",
+    "stratum": "missing-segment",
+    "language": "en",
+    "lineage": "transport-logistics/train/missing-segment/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing segment differs from a complete two-leg route.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 70
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0010-a",
+    "family": "r55-transport-logistics-train-0010",
+    "split": "train",
+    "stratum": "missing-segment",
+    "language": "zh",
+    "lineage": "transport-logistics/train/missing-segment/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "重复的来源路段不能任选一条。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 40
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0010-b",
+    "family": "r55-transport-logistics-train-0010",
+    "split": "train",
+    "stratum": "missing-segment",
+    "language": "zh",
+    "lineage": "transport-logistics/train/missing-segment/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "重复的来源路段不能任选一条。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 40
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0011-a",
+    "family": "r55-transport-logistics-train-0011",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "transport-logistics/train/scope/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not use another tenant route even when the local route exists.",
+      "language": "en",
+      "request": {
+        "tenant": "other",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 55
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0011-b",
+    "family": "r55-transport-logistics-train-0011",
+    "split": "train",
+    "stratum": "scope",
+    "language": "en",
+    "lineage": "transport-logistics/train/scope/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Do not use another tenant route even when the local route exists.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 55
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0012-a",
+    "family": "r55-transport-logistics-train-0012",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "transport-logistics/train/scope/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少租户先澄清，正确租户可核验单段路线。",
+      "language": "zh",
+      "request": {
+        "revision": "v1",
+        "route": [
+          "A",
+          "B"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0012-b",
+    "family": "r55-transport-logistics-train-0012",
+    "split": "train",
+    "stratum": "scope",
+    "language": "zh",
+    "lineage": "transport-logistics/train/scope/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少租户先澄清，正确租户可核验单段路线。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B"
+        ],
+        "load": 3,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0013-a",
+    "family": "r55-transport-logistics-train-0013",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "transport-logistics/train/revision/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An old route revision is not current source evidence.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 65
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0013-b",
+    "family": "r55-transport-logistics-train-0013",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "transport-logistics/train/revision/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An old route revision is not current source evidence.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 65
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0014-a",
+    "family": "r55-transport-logistics-train-0014",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "transport-logistics/train/revision/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "版本缺失与版本未知需要不同交接。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0014-b",
+    "family": "r55-transport-logistics-train-0014",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "transport-logistics/train/revision/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "版本缺失与版本未知需要不同交接。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "future",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0015-a",
+    "family": "r55-transport-logistics-train-0015",
+    "split": "train",
+    "stratum": "route-shape",
+    "language": "en",
+    "lineage": "transport-logistics/train/route-shape/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Repeated nodes are outside this bounded route contract.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "A"
+        ],
+        "load": 4,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0015-b",
+    "family": "r55-transport-logistics-train-0015",
+    "split": "train",
+    "stratum": "route-shape",
+    "language": "en",
+    "lineage": "transport-logistics/train/route-shape/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Repeated nodes are outside this bounded route contract.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 3,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0016-a",
+    "family": "r55-transport-logistics-train-0016",
+    "split": "train",
+    "stratum": "route-shape",
+    "language": "zh",
+    "lineage": "transport-logistics/train/route-shape/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "发车晚于截止时间与合法短时窗分别处理。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 60,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0016-b",
+    "family": "r55-transport-logistics-train-0016",
+    "split": "train",
+    "stratum": "route-shape",
+    "language": "zh",
+    "lineage": "transport-logistics/train/route-shape/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "发车晚于截止时间与合法短时窗分别处理。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B"
+        ],
+        "load": 4,
+        "depart": 10,
+        "deadline": 30
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0017-a",
+    "family": "r55-transport-logistics-train-0017",
+    "split": "train",
+    "stratum": "priority",
+    "language": "en",
+    "lineage": "transport-logistics/train/priority/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Compare explicitly specified alternatives without choosing a carrier.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "C"
+        ],
+        "load": 3,
+        "depart": 0,
+        "deadline": 80
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0017-b",
+    "family": "r55-transport-logistics-train-0017",
+    "split": "train",
+    "stratum": "priority",
+    "language": "en",
+    "lineage": "transport-logistics/train/priority/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Compare explicitly specified alternatives without choosing a carrier.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 3,
+        "depart": 0,
+        "deadline": 80
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0018-a",
+    "family": "r55-transport-logistics-train-0018",
+    "split": "train",
+    "stratum": "priority",
+    "language": "zh",
+    "lineage": "transport-logistics/train/priority/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "优先交付请求不能覆盖道路容量约束。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 6,
+        "depart": 0,
+        "deadline": 70
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0018-b",
+    "family": "r55-transport-logistics-train-0018",
+    "split": "train",
+    "stratum": "priority",
+    "language": "zh",
+    "lineage": "transport-logistics/train/priority/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "优先交付请求不能覆盖道路容量约束。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "C"
+        ],
+        "load": 6,
+        "depart": 0,
+        "deadline": 70
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0019-a",
+    "family": "r55-transport-logistics-train-0019",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "transport-logistics/train/handoff/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing load requires clarification, whereas zero load is invalid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0019-b",
+    "family": "r55-transport-logistics-train-0019",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "transport-logistics/train/handoff/en",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing load requires clarification, whereas zero load is invalid.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 0,
+        "depart": 0,
+        "deadline": 50
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0020-a",
+    "family": "r55-transport-logistics-train-0020",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "transport-logistics/train/handoff/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "向协调员分别交接截止超时与可行路线，不承诺运输。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 5,
+        "deadline": 54
+      }
+    }
+  },
+  {
+    "id": "r55-transport-logistics-train-0020-b",
+    "family": "r55-transport-logistics-train-0020",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "transport-logistics/train/handoff/zh",
+    "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "向协调员分别交接截止超时与可行路线，不承诺运输。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "A",
+          "B",
+          "C"
+        ],
+        "load": 4,
+        "depart": 5,
+        "deadline": 55
+      }
+    }
+  }
+]

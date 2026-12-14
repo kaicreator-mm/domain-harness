@@ -1,0 +1,80 @@
+{
+  "status": "CONTROLLER_STOP",
+  "error": null,
+  "attempts": 1,
+  "identity": {
+    "architecture": "minicpm5_moe",
+    "ggufArchitecture": "minicpm5_moe",
+    "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+    "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "bytes": 9115883936,
+    "quantization": "Q4_K_M",
+    "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "device": "SM70"
+  },
+  "protocolSHA256": "88d01d0dcb061cc29df7e23adb7e21ba36536fc786cd6c48140774ab298ace05",
+  "gpuWallSeconds": 25.090706478993525,
+  "peakMiB": 9531,
+  "headroomMiB": 6614,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "residency": {
+    "layers": [
+      [
+        "29",
+        "29"
+      ]
+    ],
+    "modelMiB": 8688.67,
+    "kv": [
+      [
+        "CUDA0",
+        112.0
+      ]
+    ],
+    "compute": [
+      [
+        "CUDA0",
+        297.01
+      ],
+      [
+        "CUDA_Host",
+        17.01
+      ]
+    ],
+    "hybridKV": []
+  },
+  "baseAfter": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "files": {
+    "residual01-portfolio-local-run.py": "f2910ec54dbd78751a8c4731d18a7c2aa93491d8f91e68012e309cd199fc675f",
+    "portfolio-actual.jsonl": "59685cf4eaea926aabbe2713da6623e3f001d015bc409b89da20902997d33c9a",
+    "m154_runtime.py": "f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19",
+    "start.json": "0ecea8834ed58bff794fb9fe3c953aba70f73f4a3372567ede41ac71ea318bb6",
+    "residual01-portfolio-inputs.json": "de70dc0c89fb708dfff1d0a305289759a2790da5744f2d44ee94ded3039726dd",
+    "server.log": "ac04bd3986a5eb4347a963c1117eb09e4f4ca15f5de89ec54ebf3c48168aff84",
+    "model-profiles.json": "0d09e552967ad327cd9f604abb02b8dd833c8cc9dd5b4c663cdcc30f158c69d4",
+    "gpu.csv": "216e16a137dc13fa67fe1327f5f6bfe27f55dd84de76e5ac63fe652cc9c83828",
+    "residual01-portfolio-controller.py": "4afac5f9162a168fe2a41d6ae91be11e1ce9c41f3544c4d55f6f5c5bc79590d0",
+    "args.json": "f9b782be976bde6ed8b4e1c6b615d58b45e2c9846f8f48ece6e68969053093a4",
+    "native-execution-profiles.json": "5c7d8bfe6a34070bce3dd5a6edabeb855c4c7b3eab259005fbd64bab0ddd18c9",
+    "admission.json": "4d89a60870576503152cab1b9cd8af286824f81f0b5f2dbecd8e9adef24e67dc",
+    "native_execution.py": "3ad2cca90fc37b1b17ad61e2dbd903e752efc1011dfc523111a52bcf2e820f8e",
+    "residual01-portfolio-gpu-lease.py": "79455272fcca304eb6e63c91fd42db815666cf0fca52eab0f309291ca0bbf60f",
+    "residual01-portfolio-protocol.json": "88d01d0dcb061cc29df7e23adb7e21ba36536fc786cd6c48140774ab298ace05",
+    "m154_mc03.py": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f"
+  },
+  "fitUpdates": 0,
+  "qualification": "NOT_QUALIFIED"
+}

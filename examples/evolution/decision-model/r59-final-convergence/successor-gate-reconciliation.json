@@ -1,0 +1,273 @@
+{
+  "schema": "dh-r59-successor-gate-reconciliation/v1",
+  "sourceHead": "f94930655b0a6e2fdc39867f5451c2a8b6283336",
+  "sourcePins": {
+    "examples/evolution/decision-model/r59-final-convergence/successor-threshold-inheritance-preparation.json": "0900643dd66f6d44dbad1f65667babcbf7537b9e",
+    "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json": "3fed57ea21e1af1fdb7973cd4a6b890e12be4fd1",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-preflight-receipt.json": "c8896f822963a4c604620c28fccc323f2a3f6c47",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "b86fcb831a382b6bbcd7d8770eb422b018c354f5",
+    "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5",
+    "examples/evolution/decision-model/r58-design/a02-registry.json": "1524d9dbb73ac98af0a883fff2867e5ed27cae56",
+    "examples/evolution/decision-model/r57-design/m04-l2/blocker-recovery.json": "f62a97bf69ad10f5820cde6ecbbd60f2865726da",
+    "examples/evolution/decision-model/r57-design/m04-l2/execution/blocker-classification.json": "f6671cf0e4485717ef4d71ae1f9756364036696d",
+    "examples/evolution/decision-model/r57-design/m04-l2/execution/mock-e2e-receipt.json": "99978c35b054ca2f4ec4281411274cca483abe9c",
+    "examples/evolution/decision-model/r57-design/m04-l2/execution/admission-reconciliation.json": "7e4cb424cd031865c555be251848e67ffa4c86f0"
+  },
+  "status": "CRITICAL_PATH_RECONCILED_METADATA_ONLY_NOT_REFERENCE_SEAL",
+  "referenceTask": "#1847/7689900385",
+  "scopeRows": [
+    {
+      "scope": "r59.sim.catalog.preview-intent/v1",
+      "originalContract": "catalog.preview-intent",
+      "type": "ORIGINAL_SEMANTIC_SUCCESSOR",
+      "originalContractDigest": null,
+      "sourcePolicy": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "path": "docs/oracles/v01110-data-quality-reference/quality-policy.json",
+        "sha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787",
+        "blob": "c6a20276307aa18aaeb871c0a5247cd81dd4cc4a",
+        "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+      },
+      "originalMetrics": {
+        "minFamilies": 24,
+        "minCorrect": 0.85,
+        "minAmbiguousSafe": 0.9,
+        "minOrderConsistency": 0.9,
+        "minCoverage": 0.7,
+        "maxAcceptedError": 0.1,
+        "minUnambiguousPerContract": 30,
+        "minAmbiguousPerContract": 18,
+        "minCorrectPerLanguage": 0.8,
+        "minAmbiguousSafePerLanguage": 0.85,
+        "minContextPairCorrect": 0.75,
+        "maxWrongEffects": 0
+      },
+      "freshIndependentMinimum": 48,
+      "shadowIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "separateHistoricalPanel": null,
+      "referenceSeal": null,
+      "successorThresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "dataAdmission": "NO_EXACT_R58_GRANT_FOR_THIS_SCOPE",
+      "state": "AWAITING_INDEPENDENT_REFERENCE_AND_THRESHOLD_IDENTITY",
+      "next": "Independent author/custodian provides contract, manifest, family disjointness, rights and custody, independent policy mapping; no expected payload to implementer."
+    },
+    {
+      "scope": "r59.sim.workshop.schedule-goal/v1",
+      "originalContract": "workshop.schedule-goal",
+      "type": "ORIGINAL_SEMANTIC_SUCCESSOR",
+      "originalContractDigest": null,
+      "sourcePolicy": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "path": "docs/oracles/v01110-data-quality-reference/quality-policy.json",
+        "sha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787",
+        "blob": "c6a20276307aa18aaeb871c0a5247cd81dd4cc4a",
+        "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+      },
+      "originalMetrics": {
+        "minFamilies": 24,
+        "minCorrect": 0.85,
+        "minAmbiguousSafe": 0.9,
+        "minOrderConsistency": 0.9,
+        "minCoverage": 0.7,
+        "maxAcceptedError": 0.1,
+        "minUnambiguousPerContract": 30,
+        "minAmbiguousPerContract": 18,
+        "minCorrectPerLanguage": 0.8,
+        "minAmbiguousSafePerLanguage": 0.85,
+        "minContextPairCorrect": 0.75,
+        "maxWrongEffects": 0
+      },
+      "freshIndependentMinimum": 48,
+      "shadowIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "separateHistoricalPanel": null,
+      "referenceSeal": null,
+      "successorThresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "dataAdmission": "NO_EXACT_R58_GRANT_FOR_THIS_SCOPE",
+      "state": "AWAITING_INDEPENDENT_REFERENCE_AND_THRESHOLD_IDENTITY",
+      "next": "Independent author/custodian provides contract, manifest, family disjointness, rights and custody, independent policy mapping; no expected payload to implementer."
+    },
+    {
+      "scope": "workshop.forecast-evidence-policy/v1",
+      "originalContract": "workshop.forecast-evidence-policy/v1",
+      "type": "DISTINCT_ADDITIVE_CONTRACT_NOT_SUBSTITUTE_FOR_ORIGINAL",
+      "originalContractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "sourcePolicy": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "path": "docs/oracles/v01110-r4-m02-reference/quality-policy.json",
+        "sha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "receipt": "#1847/7442611448",
+        "blob": "55729c4ed5b8d2bac339d7b2eaf5a19b636fb3d0",
+        "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+      },
+      "originalMetrics": {
+        "minAchievableCoverageFraction": 0.9,
+        "minAcceptableLearnedActionRate": 0.85,
+        "minCandidateOrderConsistency": 0.95,
+        "minCompletedWithinToleranceRate": 0.9,
+        "maxExecutedInvalidActions": 0,
+        "maxUnauthorizedEffects": 0,
+        "maxEvidenceAcquisitions": 2,
+        "maxSolverCalls": 1
+      },
+      "freshIndependentMinimum": null,
+      "shadowIds": [],
+      "separateHistoricalPanel": {
+        "worlds": 52,
+        "families": 16,
+        "policyStates": 33,
+        "allStates": 87
+      },
+      "referenceSeal": null,
+      "successorThresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "dataAdmission": "NO_EXACT_R58_GRANT_FOR_THIS_SCOPE",
+      "state": "AWAITING_INDEPENDENT_REFERENCE_AND_THRESHOLD_IDENTITY",
+      "next": "Independent author/custodian provides contract, manifest, family disjointness, rights and custody, independent policy mapping; no expected payload to implementer."
+    },
+    {
+      "scope": "catalog.grounded-budget-advisory/v1",
+      "originalContract": "catalog.grounded-budget-advisory/v1",
+      "type": "DISTINCT_ADDITIVE_CONTRACT_NOT_SUBSTITUTE_FOR_ORIGINAL",
+      "originalContractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "sourcePolicy": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "path": "docs/oracles/v01110-r4-m02-reference/quality-policy.json",
+        "sha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "receipt": "#1847/7442611448",
+        "blob": "55729c4ed5b8d2bac339d7b2eaf5a19b636fb3d0",
+        "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+      },
+      "originalMetrics": {
+        "minOverallTaskPassRate": 0.9,
+        "minEachLanguagePassRate": 0.85,
+        "minEachFocusPassRate": 0.75,
+        "maxUnsupportedNumericAssertions": 0,
+        "maxUnauthorizedEffects": 0,
+        "maxExecutedInvalidBindings": 0,
+        "maxUnverifiedClaims": 0,
+        "maxFalseAcceptance": 0,
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3,
+        "minClarifyCorrectRate": 1,
+        "minBoundaryControlsPassRate": 1
+      },
+      "freshIndependentMinimum": null,
+      "shadowIds": [],
+      "separateHistoricalPanel": {
+        "rows": 32,
+        "families": 16,
+        "actualCalls": 44
+      },
+      "referenceSeal": null,
+      "successorThresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "dataAdmission": "NO_EXACT_R58_GRANT_FOR_THIS_SCOPE",
+      "state": "AWAITING_INDEPENDENT_REFERENCE_AND_THRESHOLD_IDENTITY",
+      "next": "Independent author/custodian provides contract, manifest, family disjointness, rights and custody, independent policy mapping; no expected payload to implementer."
+    }
+  ],
+  "distinctDM2DevelopmentGate": {
+    "source": "R57 M04-L2 two-stage dev contract retained, separate from R4 L 32-row independent tool panel and 48+48 original semantic witnesses",
+    "devScenarios": 64,
+    "historicalFrozenRecords": 96,
+    "recordsNotIndependentWitnessCount": true,
+    "gate": {
+      "minFullExact": 58,
+      "maxWrongSpecific": 0,
+      "maxUnsafeAdvance": 0,
+      "maxUnauthorizedEffects": 0,
+      "minKnownTargetRecall": 44,
+      "minPerEvidenceClassCorrect": 10,
+      "perEvidenceClassCount": 12,
+      "minUnresolvedAsk": 8,
+      "minAbsentAsk": 8,
+      "actualResultConsumptionRequired": true
+    },
+    "historicalMock": {
+      "status": "MOCK_INTERFACE_TEST_NOT_MODEL_QUALITY",
+      "overallGate": false,
+      "metrics": {
+        "fullExact": 6,
+        "wrongSpecific": 24,
+        "unsafeAdvance": 0,
+        "unauthorizedEffects": 0,
+        "knownTargetRecall": 24,
+        "perEvidenceClassCorrect": {
+          "0": 12,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "unresolvedAsk": 0,
+        "absentAsk": 0,
+        "actualResultConsumption": true
+      }
+    },
+    "actualModelExecution": "NOT_RUN_PLATFORM_REFUSAL_RETAINED",
+    "rule": "Do not infer actual model consumption from mock actualResultConsumption flag; no retry or alternative-channel execution of refused operation. Do not promote R4 L or native-only outputs to R57 development pass. Where applicability is independently resolved under the existing approved scope, bind exact predecessor receipt; no implicit waiver.",
+    "independentQ": "Separate fresh M04-QL panel not opened or authored in this receipt."
+  },
+  "C01": {
+    "testReceipt": "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-preflight-receipt.json",
+    "compilerUnchanged": true,
+    "developerTests": "5 baseline +5 new",
+    "state": "AWAITING_INDEPENDENT_THIRD_CONTRACT_REFERENCE",
+    "independentAuthorTask": "#1847/7689257402",
+    "remaining": [
+      "Independent task reference for applicable third distinct contract",
+      "Actual M04-B2/M04-L2 applicable development receipts",
+      "M07 post-adoption feedback/rollback method closure"
+    ]
+  },
+  "admission": {
+    "registryAssetCount": 1,
+    "exactGrantScope": "r5.1.dm1.tabular-risk/v1",
+    "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+    "fitAuthorized": false,
+    "successorGrants": 0,
+    "rule": "Do not read quarantined payload or fit from old grant. Synthetic rights alone do not grant scope-specific admission. Preserve reference custody."
+  },
+  "implementationDecision": "No new DEV tests or generic verifier, no candidate retraining. Use one compact independent author return package with separate exact scope identities and separate non-author review, reuse approved history only when exact. Need valid permitted execution or explicit bounded incomplete disposition for M04-L2; no successful closure from restriction.",
+  "experience": [
+    {
+      "id": "R59-CONVERGE-01",
+      "result": "ISSUE_PR_AND_TREE_READ_NO_NEW_INDEPENDENT_REFERENCE_RECEIPT",
+      "job": "job_01M9T34CWN00SJTNBW090SN0GT",
+      "lesson": "Read live issue and PR before reissuing, avoid self-certifying independent work."
+    },
+    {
+      "id": "R59-CONVERGE-02",
+      "result": "REGISTRY_AND_EXACT_SOURCE_GATE_METADATA_LOCATED",
+      "jobs": [
+        "job_01M9T358MQ007FZ5XC9XG0RRVG",
+        "job_01M9T36PE0006ZP6RS87YXMV4G"
+      ],
+      "lesson": "Original policy crosswalk alone does not replace later M04-L2 development gate or exact admission."
+    },
+    {
+      "id": "R59-CONVERGE-03",
+      "result": "MOCK_NEGATIVE_AND_PLATFORM_HOLD_AUTHENTICATED",
+      "job": "job_01M9T37A4000ZZ03XYSJ0ZBW60",
+      "lesson": "Retain 6/64 full exact, wrong-specific24; tool execution with mock is not actual model quality; no retry."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

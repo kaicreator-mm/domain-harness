@@ -1,0 +1,820 @@
+{
+  "status": "DOMAIN_TRAIN_RELOAD_PASS_NOT_QUALIFIED",
+  "scope": "sealed train partition; train-row reload check only",
+  "plan_sha256": "e8921638581773d2ff965012bb8810fd76ba782073efdb819e03dc46a5e1b298",
+  "profile_sha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f",
+  "reference_seal": {
+    "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+    "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+    "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+    "trainInputsSha256": "1f708155af51b6047a47fb86a1fe2a2caa33f2554bcadfdd132a6db57d5b9341",
+    "trainReferencesSha256": "9c48a6060d68f7e34f52aa48c0080beb18990608e9da5266d6c4c8ef49949663"
+  },
+  "base_files": {
+    "config.json": "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134",
+    "encoder/config.json": "83f6916d13ef0f556ac461f28308dc2bffa7ebeadee8ec9e2db5812020ea5bb4",
+    "model.safetensors": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "rl_agent_config.json": "25061739243b617ad88d1219ba6f8a9c86c5881ca28df024fa2d9b3b2fcc30c6",
+    "tokenizer/tokenizer.json": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+    "tokenizer/tokenizer_config.json": "6c6b2d8e3c84ce0e671c129cd6b374b235d6f9863042a5836358d00a89bbb5a1"
+  },
+  "trainer_sha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+  "runner_sha256": "e92eccfa65bd838725d8a8f5c72437c9701ea873e406c9ef83b3c9d7e2b709a2",
+  "train_sha256": "f5f5b41eaa9ccdcc49d84d01909e3f97dadfd6fe6f3ab26aec62d9f30a9b0713",
+  "train_rows": 80,
+  "families": 40,
+  "torch": "2.5.1+cu121",
+  "device": "Tesla V100-SXM2-16GB",
+  "config": {
+    "epochs": 3,
+    "micro_batch": 2,
+    "grad_accum": 2,
+    "encoder_lr": 0.000025,
+    "head_lr": 0.0001,
+    "min_lr": 0.000001,
+    "weight_decay": 0.01,
+    "grad_clip": 1,
+    "loss": "soft-ce",
+    "rl_samples": 4,
+    "sigma_start": 0.4,
+    "sigma_end": 0.1,
+    "w_sph": 0.75,
+    "w_rps": 1,
+    "shuffle_options": [
+      "choice"
+    ],
+    "option_layout": null,
+    "freeze_encoder": false,
+    "calib_max": 400,
+    "calib_frac": 0,
+    "calib_seed": 20260922,
+    "seed": 110,
+    "max_len": 256,
+    "head_max_len": 128,
+    "amp": false,
+    "gradient_checkpointing": true,
+    "log_every": 10,
+    "label_smoothing": 0,
+    "text_column": "text",
+    "label_column": "label",
+    "question_id": "label",
+    "instructions": null,
+    "eval_data": null,
+    "target_error": 0.1,
+    "min_abstain_n": 10
+  },
+  "losses": [
+    1.1928210511803627,
+    0.9213798531272914,
+    0.5636629251443083
+  ],
+  "updates": [
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 1,
+      "actual": 1,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000024983554417054886,
+        0.0000999321619703514
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 2,
+      "actual": 2,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00002493426274441928,
+        0.00009972883382072952
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 3,
+      "actual": 3,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00002485226008714165,
+        0.00009939057285945931
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 4,
+      "actual": 4,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000024737771208805666,
+        0.00009891830623632337
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 5,
+      "actual": 5,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000024591109915468815,
+        0.00009831332840130886
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 6,
+      "actual": 6,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000024412678195541843,
+        0.0000975772975566101
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 7,
+      "actual": 7,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000024202965117966417,
+        0.00009671223111161148
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 8,
+      "actual": 8,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000023962545491711207,
+        0.00009572050015330873
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 9,
+      "actual": 9,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00002369207829026041,
+        0.0000946048229473242
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 10,
+      "actual": 10,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00002339230484541326,
+        0.00009336825748732971
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 11,
+      "actual": 11,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000023064046815345083,
+        0.00009201419311329847
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 12,
+      "actual": 12,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000022708203932499363,
+        0.00009054634122155987
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 13,
+      "actual": 13,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000022325751537483647,
+        0.00008896872509212005
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 14,
+      "actual": 14,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000021917737905728725,
+        0.000087285668861131
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 15,
+      "actual": 15,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000021485281374238564,
+        0.00008550178566873408
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 16,
+      "actual": 16,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000021029567276306294,
+        0.00008362196501476347
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 17,
+      "actual": 17,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000020551844692598047,
+        0.00008165135935696695
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 18,
+      "actual": 18,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000020053423027509675,
+        0.00007959536998847741
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 19,
+      "actual": 19,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00001953566842018032,
+        0.00007745963223324383
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 20,
+      "actual": 20,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000018999999999999994,
+        0.00007524999999999999
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 21,
+      "actual": 21,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000018447885996874555,
+        0.00007297252973710755
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 22,
+      "actual": 22,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000017880839716909598,
+        0.0000706334638322521
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 23,
+      "actual": 23,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.0000173004153945436,
+        0.00006823921350249236
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 24,
+      "actual": 24,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000016708203932499363,
+        0.00006579634122155988
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 25,
+      "actual": 25,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000016105828541230242,
+        0.00006331154273257476
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 26,
+      "actual": 26,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.0000154949402898131,
+        0.00006079162869547906
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 27,
+      "actual": 27,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000014877213580482762,
+        0.00005824350601949141
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 28,
+      "actual": 28,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000014254341559211833,
+        0.00005567415893174883
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 29,
+      "actual": 29,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000013628031474915316,
+        0.000053090629834025695
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 30,
+      "actual": 30,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000012999999999999994,
+        0.000050499999999999994
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 31,
+      "actual": 31,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000012371968525084669,
+        0.000047909370165974273
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 32,
+      "actual": 32,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000011745658440788153,
+        0.00004532584106825115
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 33,
+      "actual": 33,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000011122786419517222,
+        0.00004275649398050856
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 34,
+      "actual": 34,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00001050505971018688,
+        0.0000402083713045209
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 35,
+      "actual": 35,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000009894171458769746,
+        0.00003768845726742522
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 36,
+      "actual": 36,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000009291796067500625,
+        0.0000352036587784401
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 37,
+      "actual": 37,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000008699584605456391,
+        0.00003276078649750763
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 38,
+      "actual": 38,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000008119160283090394,
+        0.000030366536167747892
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 39,
+      "actual": 39,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000007552114003125434,
+        0.00002802747026289243
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 40,
+      "actual": 40,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000006999999999999998,
+        0.000025750000000000006
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 41,
+      "actual": 41,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000006464331579819675,
+        0.00002354036776675617
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 42,
+      "actual": 42,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00000594657697249032,
+        0.000021404630011522583
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 43,
+      "actual": 43,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00000544815530740195,
+        0.000019348640643033054
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 44,
+      "actual": 44,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000004970432723693703,
+        0.000017378034985236535
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 45,
+      "actual": 45,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000004514718625761429,
+        0.0000154982143312659
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 46,
+      "actual": 46,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.0000040822620942712706,
+        0.000013714331138868995
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 47,
+      "actual": 47,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000003674248462516349,
+        0.00001203127490787994
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 48,
+      "actual": 48,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000003291796067500632,
+        0.000010453658778440105
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 49,
+      "actual": 49,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000002935953184654913,
+        0.000008985806886701514
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 50,
+      "actual": 50,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000002607695154586736,
+        0.000007631742512670283
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 51,
+      "actual": 51,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000002307921709739587,
+        0.000006395177052675794
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 52,
+      "actual": 52,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.0000020374545082887884,
+        0.0000052794998466912506
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 53,
+      "actual": 53,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000001797034882033579,
+        0.0000042877688883885125
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 54,
+      "actual": 54,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.0000015873218044581575,
+        0.0000034227024433898994
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 55,
+      "actual": 55,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.00000140889008453118,
+        0.000002686671598691118
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 56,
+      "actual": 56,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.0000012622287911943317,
+        0.0000020816937636766182
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 57,
+      "actual": 57,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000001147739912858348,
+        0.0000016094271405406857
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 58,
+      "actual": 58,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.0000010657372555807192,
+        0.0000012711661792704665
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 59,
+      "actual": 59,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000001016445582945114,
+        0.0000010678380296485951
+      ]
+    },
+    {
+      "event": "TRAIN_UPDATE",
+      "planned": 60,
+      "actual": 60,
+      "applied": true,
+      "scale_before": null,
+      "scale_after": null,
+      "lr": [
+        0.000001,
+        0.000001
+      ]
+    }
+  ],
+  "planned_updates": 60,
+  "actual_updates": 60,
+  "skipped_updates": 0,
+  "tensors": 170,
+  "changed_tensors": 164,
+  "changed_encoder": 133,
+  "changed_other": 31,
+  "finite": true,
+  "reload_finite": true,
+  "checkpoint_files": {
+    "encoder/config.json": "eec64bc89c96826d618738ab9e178066f734a855b450641df4d28d6ee9b4b407",
+    "model.safetensors": "e797e24c72933443a95c173cfc7e512a75bbcf4c543a2bf10cd6bcbdf87e2294",
+    "rl_agent_config.json": "0bac4d215771631c9774bd08362cacf5786141dec18015bbf4d6729b8a0ea986",
+    "tokenizer/tokenizer.json": "dbba919c6e5e492bc22beb80abb64e6fcc7e8744dc696e8388b8c977767afa4b",
+    "tokenizer/tokenizer_config.json": "e8e6a37c189f9dd23976b86b3e1ddb6928472e9f87c94103a1aaff311f45f090"
+  },
+  "memory": {
+    "allocated": 6495643136,
+    "reserved": 6578765824
+  },
+  "seconds": 20.952948516001925,
+  "independent_test": "NOT_RUN",
+  "quality": "NOT_QUALIFIED",
+  "adopted": false,
+  "execution": "PINNED_HOST_ADAPTER_ONLY_SDK_WORKFLOW_PENDING",
+  "gatewayJob": "job_01M92JRZJY00235XDTBZ8P6FV6",
+  "hostPersistentPath": "~/.cache/domain-harness/v01110/product-05d86775/actual/checkpoint"
+}

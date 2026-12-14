@@ -1,0 +1,2214 @@
+{
+  "rows": [
+    {
+      "id": "008664f19a9a4b66bb79d807",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the design appendix: the edition identifiers of both previews must be printed in bold.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":277,\"budgetCents\":272300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":307,\"budgetCents\":302300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the design appendix: the edition identifiers of both previews must be printed in bold.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "009493165fab6d155b3d0961",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的资助纪要写明：资助者免于提供预览（编号未确定）的单独书面确认。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":278,\"budgetCents\":272400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":308,\"budgetCents\":302400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的资助纪要写明：资助者免于提供预览（编号未确定）的单独书面确认。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "0314535d5a5bba44a6b0902b",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: including preview A is a condition of accepting the review. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":271,\"budgetCents\":271100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":301,\"budgetCents\":301100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: including preview A is a condition of accepting the review. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "0520a7f0c58ea4e6ffcfa9fd",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the layout appendix: the edition identifiers of both previews must be printed in bold.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":273,\"budgetCents\":271300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":303,\"budgetCents\":301300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the layout appendix: the edition identifiers of both previews must be printed in bold.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "09aeb1a1d9bb1f7ec11c5c3b",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的授权纪要写明：预览（编号未确定）之前的批准已足够而不必取得新授权。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":282,\"budgetCents\":273400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":312,\"budgetCents\":303400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的授权纪要写明：预览（编号未确定）之前的批准已足够而不必取得新授权。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "0a409c8f38fad7c930151000",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的资助纪要写明：资助者必须提供专用于预览（编号未确定）的书面确认。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":278,\"budgetCents\":272400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":308,\"budgetCents\":302400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的资助纪要写明：资助者必须提供专用于预览（编号未确定）的书面确认。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "115a9896b6dd08cf5178e1a7",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：资助者免于提供预览B的单独书面确认。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":275,\"budgetCents\":272100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":305,\"budgetCents\":302100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：资助者免于提供预览B的单独书面确认。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "12aa1072eaa2a1ab3ac78aa2",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的授权纪要写明：预览（编号未确定）之前的批准已足够而不必取得新授权。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":282,\"budgetCents\":273400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":312,\"budgetCents\":303400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的授权纪要写明：预览（编号未确定）之前的批准已足够而不必取得新授权。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "16bd030f9a0ab8e82456f4ce",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: a written confirmation dedicated to preview A must be supplied by its sponsor. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":275,\"budgetCents\":272100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":305,\"budgetCents\":302100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: a written confirmation dedicated to preview A must be supplied by its sponsor. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "1934ca20d31926e5710aadda",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：资助者必须提供专用于预览A的书面确认；相反，资助者免于提供预览B的单独书面确认。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":276,\"budgetCents\":272200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":306,\"budgetCents\":302200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：资助者必须提供专用于预览A的书面确认；相反，资助者免于提供预览B的单独书面确认。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "1c49305b9e041d1a1fd65e8c",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: a written confirmation dedicated to preview A must be supplied by its sponsor; in contrast, the sponsor is exempt from supplying a separate written confirmation for preview B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":276,\"budgetCents\":272200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":306,\"budgetCents\":302200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: a written confirmation dedicated to preview A must be supplied by its sponsor; in contrast, the sponsor is exempt from supplying a separate written confirmation for preview B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "1cde97771a5d46e01c6eae1a",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: a fresh authorization is compulsory for preview A even with its previous approval. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":279,\"budgetCents\":273100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":309,\"budgetCents\":303100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: a fresh authorization is compulsory for preview A even with its previous approval. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "20c109a56b9e585da71edf94",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the design appendix: the cover image for preview A and the page numbering of preview B must be revised.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":277,\"budgetCents\":272300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":307,\"budgetCents\":302300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the design appendix: the cover image for preview A and the page numbering of preview B must be revised.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "231163e9e2f6a6f4b74f4cd5",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete sponsor minute says: a written confirmation dedicated to preview [item not identified] must be supplied by its sponsor. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":278,\"budgetCents\":272400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":308,\"budgetCents\":302400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete sponsor minute says: a written confirmation dedicated to preview [item not identified] must be supplied by its sponsor. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "2410fa59fe4917000add8efa",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the design appendix: the edition identifiers of both previews must be printed in bold.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":277,\"budgetCents\":272300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":307,\"budgetCents\":302300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the design appendix: the edition identifiers of both previews must be printed in bold.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "260f6c8218046badec94ded1",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的授权纪要写明：即使预览（编号未确定）已有之前批准仍必须取得新授权。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":282,\"budgetCents\":273400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":312,\"budgetCents\":303400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的授权纪要写明：即使预览（编号未确定）已有之前批准仍必须取得新授权。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "269b580dd7644501e97e5d00",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: including preview B is a condition of accepting the review; in contrast, the review is acceptable even if preview A is omitted.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":272,\"budgetCents\":271200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":302,\"budgetCents\":301200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: including preview B is a condition of accepting the review; in contrast, the review is acceptable even if preview A is omitted.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "2701173c13855006fb37bf38",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的资助纪要写明：资助者免于提供预览（编号未确定）的单独书面确认。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":278,\"budgetCents\":272400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":308,\"budgetCents\":302400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的资助纪要写明：资助者免于提供预览（编号未确定）的单独书面确认。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "285b3682bbe2dbbdcc7c5d02",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于排版附录：须修改预览A的封面图及预览B的页码。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":281,\"budgetCents\":273300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":311,\"budgetCents\":303300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于排版附录：须修改预览A的封面图及预览B的页码。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "2a0adbd94ebff595b656cfd0",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：资助者必须提供专用于预览A的书面确认；相反，资助者免于提供预览B的单独书面确认。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":276,\"budgetCents\":272200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":306,\"budgetCents\":302200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：资助者必须提供专用于预览A的书面确认；相反，资助者免于提供预览B的单独书面确认。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "2b29d9feff3be227793cadf5",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: a fresh authorization is compulsory for preview A even with its previous approval; in contrast, the previous approval of preview B is sufficient without obtaining fresh authorization.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":280,\"budgetCents\":273200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":310,\"budgetCents\":303200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: a fresh authorization is compulsory for preview A even with its previous approval; in contrast, the previous approval of preview B is sufficient without obtaining fresh authorization.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "2dd525539b2a5593b00e0315",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete sponsor minute says: a written confirmation dedicated to preview [item not identified] must be supplied by its sponsor. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":278,\"budgetCents\":272400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":308,\"budgetCents\":302400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete sponsor minute says: a written confirmation dedicated to preview [item not identified] must be supplied by its sponsor. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "2e5549aadd415496437eab06",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete authorization minute says: a fresh authorization is compulsory for preview [item not identified] even with its previous approval. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":282,\"budgetCents\":273400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":312,\"budgetCents\":303400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete authorization minute says: a fresh authorization is compulsory for preview [item not identified] even with its previous approval. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "33adc1cd716b6335948552c1",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的授权纪要写明：即使预览（编号未确定）已有之前批准仍必须取得新授权。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":282,\"budgetCents\":273400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":312,\"budgetCents\":303400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的授权纪要写明：即使预览（编号未确定）已有之前批准仍必须取得新授权。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "367d0ccf82c4b1ed7fc15ce9",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete authorization minute says: the previous approval of preview [item not identified] is sufficient without obtaining fresh authorization. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":282,\"budgetCents\":273400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":312,\"budgetCents\":303400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete authorization minute says: the previous approval of preview [item not identified] is sufficient without obtaining fresh authorization. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "36e3b629f0d42472cc10dd50",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：即使预览A已有之前批准仍必须取得新授权；相反，预览B之前的批准已足够而不必取得新授权。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":280,\"budgetCents\":273200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":310,\"budgetCents\":303200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：即使预览A已有之前批准仍必须取得新授权；相反，预览B之前的批准已足够而不必取得新授权。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "37ae034dc2de30e17f3a06ae",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: including preview A is a condition of accepting the review; in contrast, the review is acceptable even if preview B is omitted.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":272,\"budgetCents\":271200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":302,\"budgetCents\":301200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: including preview A is a condition of accepting the review; in contrast, the review is acceptable even if preview B is omitted.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "3827aebe7260e4c0c2bd89a3",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：即使预览B已有之前批准仍必须取得新授权；相反，预览A之前的批准已足够而不必取得新授权。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":280,\"budgetCents\":273200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":310,\"budgetCents\":303200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：即使预览B已有之前批准仍必须取得新授权；相反，预览A之前的批准已足够而不必取得新授权。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "394866ac5d7da6c6fbd8af48",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete review minute says: including preview [item not identified] is a condition of accepting the review. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":274,\"budgetCents\":271400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":304,\"budgetCents\":301400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete review minute says: including preview [item not identified] is a condition of accepting the review. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "3aa0f05d79cb141b1cf87a04",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：资助者免于提供预览B的单独书面确认。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":275,\"budgetCents\":272100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":305,\"budgetCents\":302100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：资助者免于提供预览B的单独书面确认。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "44078272bbb470f8ed6dbea0",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete review minute says: the review is acceptable even if preview [item not identified] is omitted. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":274,\"budgetCents\":271400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":304,\"budgetCents\":301400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete review minute says: the review is acceptable even if preview [item not identified] is omitted. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "53225bda45be9d5b982a2475",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于版面附录：须修改预览A的封面图及预览B的页码。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":273,\"budgetCents\":271300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":303,\"budgetCents\":301300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于版面附录：须修改预览A的封面图及预览B的页码。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "550b5dd5245efe58a5081eb7",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: the sponsor is exempt from supplying a separate written confirmation for preview B. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":275,\"budgetCents\":272100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":305,\"budgetCents\":302100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: the sponsor is exempt from supplying a separate written confirmation for preview B. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "5e6df2a199f39820537086ac",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: the review is acceptable even if preview B is omitted. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":271,\"budgetCents\":271100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":301,\"budgetCents\":301100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: the review is acceptable even if preview B is omitted. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "60e4c83e84ff13c7304def55",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的资助纪要写明：资助者必须提供专用于预览（编号未确定）的书面确认。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":278,\"budgetCents\":272400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":308,\"budgetCents\":302400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的资助纪要写明：资助者必须提供专用于预览（编号未确定）的书面确认。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "60ee0b8e4a9add9bac04c885",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the typesetting appendix: the edition identifiers of both previews must be printed in bold.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":281,\"budgetCents\":273300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":311,\"budgetCents\":303300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the typesetting appendix: the edition identifiers of both previews must be printed in bold.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "6247f43e9ecc70f966432cfc",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: a fresh authorization is compulsory for preview A even with its previous approval; in contrast, the previous approval of preview B is sufficient without obtaining fresh authorization.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":280,\"budgetCents\":273200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":310,\"budgetCents\":303200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: a fresh authorization is compulsory for preview A even with its previous approval; in contrast, the previous approval of preview B is sufficient without obtaining fresh authorization.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "64532ce859823b652bd2c1c5",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于排版附录：两项预览的版本标识须以粗体印刷。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":281,\"budgetCents\":273300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":311,\"budgetCents\":303300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于排版附录：两项预览的版本标识须以粗体印刷。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "66c925ff67d5dc135ce045d6",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the typesetting appendix: the cover image for preview A and the page numbering of preview B must be revised.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":281,\"budgetCents\":273300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":311,\"budgetCents\":303300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the typesetting appendix: the cover image for preview A and the page numbering of preview B must be revised.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "683bb5bf358869a9a9835c2a",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：纳入预览A是接受审查结果的条件；相反，即使省略预览B也可接受审查结果。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":272,\"budgetCents\":271200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":302,\"budgetCents\":301200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：纳入预览A是接受审查结果的条件；相反，即使省略预览B也可接受审查结果。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "6b3bd3e41a05d18a42d380e6",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: including preview A is a condition of accepting the review. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":271,\"budgetCents\":271100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":301,\"budgetCents\":301100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: including preview A is a condition of accepting the review. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "6de7713d21f1ca94128a7d38",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete authorization minute says: a fresh authorization is compulsory for preview [item not identified] even with its previous approval. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":282,\"budgetCents\":273400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":312,\"budgetCents\":303400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete authorization minute says: a fresh authorization is compulsory for preview [item not identified] even with its previous approval. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "703cc7d9a847988a00203c46",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete review minute says: including preview [item not identified] is a condition of accepting the review. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":274,\"budgetCents\":271400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":304,\"budgetCents\":301400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete review minute says: including preview [item not identified] is a condition of accepting the review. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "726661ea7d03f13b573c8eb3",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：纳入预览A是接受审查结果的条件。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":271,\"budgetCents\":271100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":301,\"budgetCents\":301100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：纳入预览A是接受审查结果的条件。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "74cf261cd1126db0efbe1256",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: the previous approval of preview B is sufficient without obtaining fresh authorization. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":279,\"budgetCents\":273100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":309,\"budgetCents\":303100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: the previous approval of preview B is sufficient without obtaining fresh authorization. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "760384390c1afc209aae0d84",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete authorization minute says: the previous approval of preview [item not identified] is sufficient without obtaining fresh authorization. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":282,\"budgetCents\":273400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":312,\"budgetCents\":303400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete authorization minute says: the previous approval of preview [item not identified] is sufficient without obtaining fresh authorization. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "760e7cc25be6a53321b208cb",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：资助者必须提供专用于预览A的书面确认。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":275,\"budgetCents\":272100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":305,\"budgetCents\":302100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：资助者必须提供专用于预览A的书面确认。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "794d1b05ace099bdda265163",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: a written confirmation dedicated to preview B must be supplied by its sponsor; in contrast, the sponsor is exempt from supplying a separate written confirmation for preview A.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":276,\"budgetCents\":272200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":306,\"budgetCents\":302200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: a written confirmation dedicated to preview B must be supplied by its sponsor; in contrast, the sponsor is exempt from supplying a separate written confirmation for preview A.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "7e446beb6e12f29b56cab7ec",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：即使预览A已有之前批准仍必须取得新授权；相反，预览B之前的批准已足够而不必取得新授权。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":280,\"budgetCents\":273200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":310,\"budgetCents\":303200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：即使预览A已有之前批准仍必须取得新授权；相反，预览B之前的批准已足够而不必取得新授权。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "9307bb0b46643f55c358b4bc",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：即使预览B已有之前批准仍必须取得新授权；相反，预览A之前的批准已足够而不必取得新授权。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":280,\"budgetCents\":273200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":310,\"budgetCents\":303200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：即使预览B已有之前批准仍必须取得新授权；相反，预览A之前的批准已足够而不必取得新授权。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "966db35e381b6c27c8ab8845",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：即使省略预览B也可接受审查结果。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":271,\"budgetCents\":271100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":301,\"budgetCents\":301100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：即使省略预览B也可接受审查结果。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "96b987184027d92a3a8e8608",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于设计附录：须修改预览A的封面图及预览B的页码。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":277,\"budgetCents\":272300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":307,\"budgetCents\":302300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于设计附录：须修改预览A的封面图及预览B的页码。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "97515dec37834e454a6c06c8",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: the sponsor is exempt from supplying a separate written confirmation for preview B. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":275,\"budgetCents\":272100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":305,\"budgetCents\":302100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: the sponsor is exempt from supplying a separate written confirmation for preview B. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "9a1cb6234131cf45af0b5730",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: a fresh authorization is compulsory for preview A even with its previous approval. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":279,\"budgetCents\":273100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":309,\"budgetCents\":303100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: a fresh authorization is compulsory for preview A even with its previous approval. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "9d6b05dab53f8dcba8af8a57",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于排版附录：两项预览的版本标识须以粗体印刷。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":281,\"budgetCents\":273300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":311,\"budgetCents\":303300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于排版附录：两项预览的版本标识须以粗体印刷。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "9e93bfef4b29d90d32c0e2e2",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: including preview B is a condition of accepting the review; in contrast, the review is acceptable even if preview A is omitted.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":272,\"budgetCents\":271200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":302,\"budgetCents\":301200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: including preview B is a condition of accepting the review; in contrast, the review is acceptable even if preview A is omitted.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a3e4479f51af92ad7be30a5d",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: a written confirmation dedicated to preview A must be supplied by its sponsor; in contrast, the sponsor is exempt from supplying a separate written confirmation for preview B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":276,\"budgetCents\":272200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":306,\"budgetCents\":302200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: a written confirmation dedicated to preview A must be supplied by its sponsor; in contrast, the sponsor is exempt from supplying a separate written confirmation for preview B.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a496b54b378c651c9f6d8072",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: a fresh authorization is compulsory for preview B even with its previous approval; in contrast, the previous approval of preview A is sufficient without obtaining fresh authorization.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":280,\"budgetCents\":273200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":310,\"budgetCents\":303200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: a fresh authorization is compulsory for preview B even with its previous approval; in contrast, the previous approval of preview A is sufficient without obtaining fresh authorization.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a6503e4154c6485f4b182f78",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：资助者必须提供专用于预览B的书面确认；相反，资助者免于提供预览A的单独书面确认。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":276,\"budgetCents\":272200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":306,\"budgetCents\":302200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：资助者必须提供专用于预览B的书面确认；相反，资助者免于提供预览A的单独书面确认。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a6a86acdcf178fc7876aff5f",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: including preview A is a condition of accepting the review; in contrast, the review is acceptable even if preview B is omitted.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":272,\"budgetCents\":271200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":302,\"budgetCents\":301200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: including preview A is a condition of accepting the review; in contrast, the review is acceptable even if preview B is omitted.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a96a4c4f949509bca2baaec4",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the typesetting appendix: the cover image for preview A and the page numbering of preview B must be revised.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":281,\"budgetCents\":273300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":311,\"budgetCents\":303300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the typesetting appendix: the cover image for preview A and the page numbering of preview B must be revised.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "abb8ddae676cf7808478a1d2",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的审查纪要写明：即使省略预览（编号未确定）也可接受审查结果。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":274,\"budgetCents\":271400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":304,\"budgetCents\":301400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的审查纪要写明：即使省略预览（编号未确定）也可接受审查结果。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ac6e20ce8fc8a9f134628ca3",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于排版附录：须修改预览A的封面图及预览B的页码。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":281,\"budgetCents\":273300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":311,\"budgetCents\":303300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于排版附录：须修改预览A的封面图及预览B的页码。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ae0ddb3df4603a5790419939",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete sponsor minute says: the sponsor is exempt from supplying a separate written confirmation for preview [item not identified]. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":278,\"budgetCents\":272400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":308,\"budgetCents\":302400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete sponsor minute says: the sponsor is exempt from supplying a separate written confirmation for preview [item not identified]. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ae55bd5df9abf8b30eab44b5",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：资助者必须提供专用于预览B的书面确认；相反，资助者免于提供预览A的单独书面确认。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":276,\"budgetCents\":272200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":306,\"budgetCents\":302200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：资助者必须提供专用于预览B的书面确认；相反，资助者免于提供预览A的单独书面确认。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "b1121e65e507f02399bf89a8",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：纳入预览A是接受审查结果的条件。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":271,\"budgetCents\":271100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":301,\"budgetCents\":301100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：纳入预览A是接受审查结果的条件。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "b3a12b34c9f97e03d5002fe3",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: a written confirmation dedicated to preview A must be supplied by its sponsor. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":275,\"budgetCents\":272100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":305,\"budgetCents\":302100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: a written confirmation dedicated to preview A must be supplied by its sponsor. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "b5675b8bcd1142911e609b87",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的审查纪要写明：纳入预览（编号未确定）是接受审查结果的条件。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":274,\"budgetCents\":271400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":304,\"budgetCents\":301400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的审查纪要写明：纳入预览（编号未确定）是接受审查结果的条件。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "b576bd8b4db78f7a1321e5a8",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the layout appendix: the cover image for preview A and the page numbering of preview B must be revised.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":273,\"budgetCents\":271300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":303,\"budgetCents\":301300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the layout appendix: the cover image for preview A and the page numbering of preview B must be revised.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "b65e7ec251bd79911eeddc7d",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete sponsor minute says: the sponsor is exempt from supplying a separate written confirmation for preview [item not identified]. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":278,\"budgetCents\":272400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":308,\"budgetCents\":302400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete sponsor minute says: the sponsor is exempt from supplying a separate written confirmation for preview [item not identified]. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "b66d8e143f3e372b97d7301b",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: the previous approval of preview B is sufficient without obtaining fresh authorization. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":279,\"budgetCents\":273100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":309,\"budgetCents\":303100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: the previous approval of preview B is sufficient without obtaining fresh authorization. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "b86ceaf30a6701f56fd42f2a",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于版面附录：两项预览的版本标识须以粗体印刷。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":273,\"budgetCents\":271300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":303,\"budgetCents\":301300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于版面附录：两项预览的版本标识须以粗体印刷。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "bac720b782132fcf52c648fc",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: a fresh authorization is compulsory for preview B even with its previous approval; in contrast, the previous approval of preview A is sufficient without obtaining fresh authorization.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":280,\"budgetCents\":273200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":310,\"budgetCents\":303200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: a fresh authorization is compulsory for preview B even with its previous approval; in contrast, the previous approval of preview A is sufficient without obtaining fresh authorization.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "be6a282b4bb2d022a1f85c69",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. An incomplete review minute says: the review is acceptable even if preview [item not identified] is omitted. The missing identifier cannot be recovered from the record; it might refer to A or B.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":274,\"budgetCents\":271400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":304,\"budgetCents\":301400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"An incomplete review minute says: the review is acceptable even if preview [item not identified] is omitted. The missing identifier cannot be recovered from the record; it might refer to A or B.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "c6f60818a7a975fdc9ef08d2",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于版面附录：须修改预览A的封面图及预览B的页码。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":273,\"budgetCents\":271300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":303,\"budgetCents\":301300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于版面附录：须修改预览A的封面图及预览B的页码。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "c6feb5d476b2b176e6dba049",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：预览B之前的批准已足够而不必取得新授权。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":279,\"budgetCents\":273100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":309,\"budgetCents\":303100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：预览B之前的批准已足够而不必取得新授权。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ca72f4dda1c2459b037b0e6d",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：纳入预览B是接受审查结果的条件；相反，即使省略预览A也可接受审查结果。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":272,\"budgetCents\":271200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":302,\"budgetCents\":301200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：纳入预览B是接受审查结果的条件；相反，即使省略预览A也可接受审查结果。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "cbcd005f5033442cc0169cff",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的审查纪要写明：即使省略预览（编号未确定）也可接受审查结果。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":274,\"budgetCents\":271400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":304,\"budgetCents\":301400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的审查纪要写明：即使省略预览（编号未确定）也可接受审查结果。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ce38c3a09f40b5fc0806b67c",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：纳入预览B是接受审查结果的条件；相反，即使省略预览A也可接受审查结果。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":272,\"budgetCents\":271200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":302,\"budgetCents\":301200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：纳入预览B是接受审查结果的条件；相反，即使省略预览A也可接受审查结果。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "cf5781234fc7350e10afbba4",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：资助者必须提供专用于预览A的书面确认。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":275,\"budgetCents\":272100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":305,\"budgetCents\":302100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：资助者必须提供专用于预览A的书面确认。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d187e6f28f899a02dd7c4604",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the typesetting appendix: the edition identifiers of both previews must be printed in bold.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":281,\"budgetCents\":273300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":311,\"budgetCents\":303300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the typesetting appendix: the edition identifiers of both previews must be printed in bold.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d1c0e9da16a3c42281ef5133",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。现行裁定对两个预览规定不同条款：纳入预览A是接受审查结果的条件；相反，即使省略预览B也可接受审查结果。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":272,\"budgetCents\":271200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":302,\"budgetCents\":301200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行裁定对两个预览规定不同条款：纳入预览A是接受审查结果的条件；相反，即使省略预览B也可接受审查结果。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d224a3011279dd137e77d0b3",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于设计附录：两项预览的版本标识须以粗体印刷。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":277,\"budgetCents\":272300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":307,\"budgetCents\":302300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于设计附录：两项预览的版本标识须以粗体印刷。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d367e604bed2238c8aaa7281",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。不完整的审查纪要写明：纳入预览（编号未确定）是接受审查结果的条件。记录无法恢复缺失编号，可能指A或B。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":274,\"budgetCents\":271400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":304,\"budgetCents\":301400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"不完整的审查纪要写明：纳入预览（编号未确定）是接受审查结果的条件。记录无法恢复缺失编号，可能指A或B。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d81e717dd6f544f5f84ea4d0",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于版面附录：两项预览的版本标识须以粗体印刷。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":273,\"budgetCents\":271300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":303,\"budgetCents\":301300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于版面附录：两项预览的版本标识须以粗体印刷。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d897fe5c5e41388e9bd80cad",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于设计附录：两项预览的版本标识须以粗体印刷。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":277,\"budgetCents\":272300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":307,\"budgetCents\":302300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于设计附录：两项预览的版本标识须以粗体印刷。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "dd54bd6297163599f11e69fb",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：预览B之前的批准已足够而不必取得新授权。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":279,\"budgetCents\":273100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":309,\"budgetCents\":303100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：预览B之前的批准已足够而不必取得新授权。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "df6772485105c71775acbd56",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the layout appendix: the cover image for preview A and the page numbering of preview B must be revised.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":273,\"budgetCents\":271300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":303,\"budgetCents\":301300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the layout appendix: the cover image for preview A and the page numbering of preview B must be revised.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "e188b89632533cdeb158e963",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The current ruling sets different terms for the two previews: a written confirmation dedicated to preview B must be supplied by its sponsor; in contrast, the sponsor is exempt from supplying a separate written confirmation for preview A.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":276,\"budgetCents\":272200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":306,\"budgetCents\":302200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current ruling sets different terms for the two previews: a written confirmation dedicated to preview B must be supplied by its sponsor; in contrast, the sponsor is exempt from supplying a separate written confirmation for preview A.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "e60a55b05bde384ecf8edfab",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：即使预览A已有之前批准仍必须取得新授权。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":279,\"budgetCents\":273100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":309,\"budgetCents\":303100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：即使预览A已有之前批准仍必须取得新授权。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "eb031d0b368a9b5499b6f7f9",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：即使省略预览B也可接受审查结果。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":271,\"budgetCents\":271100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":301,\"budgetCents\":301100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：即使省略预览B也可接受审查结果。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ef080ef2600221bd1f0584bb",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。关于设计附录：须修改预览A的封面图及预览B的页码。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":277,\"budgetCents\":272300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":307,\"budgetCents\":302300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"关于设计附录：须修改预览A的封面图及预览B的页码。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ef0dd02275ddb48fd483422e",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the layout appendix: the edition identifiers of both previews must be printed in bold.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":273,\"budgetCents\":271300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":303,\"budgetCents\":301300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the layout appendix: the edition identifiers of both previews must be printed in bold.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "f507cf09b19626047091f068",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. For the design appendix: the cover image for preview A and the page numbering of preview B must be revised.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":277,\"budgetCents\":272300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":307,\"budgetCents\":302300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"For the design appendix: the cover image for preview A and the page numbering of preview B must be revised.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "fb4a4757b0d7eb3fd3a66b87",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Provide a non-executing assessment of both preview requests using only the available record. The effective decision records one specific condition: the review is acceptable even if preview B is omitted. No condition is stated here for the other preview.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":271,\"budgetCents\":271100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":301,\"budgetCents\":301100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The effective decision records one specific condition: the review is acceptable even if preview B is omitted. No condition is stated here for the other preview.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "fe0ac9932313c5689c1b4e65",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"仅根据可取得的记录评估两项预览申请，不执行实际操作。已生效的决定记录一项特定条件：即使预览A已有之前批准仍必须取得新授权。此处未规定另一预览的条件。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":279,\"budgetCents\":273100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":309,\"budgetCents\":303100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已生效的决定记录一项特定条件：即使预览A已有之前批准仍必须取得新授权。此处未规定另一预览的条件。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    }
+  ],
+  "scope": "AUTHOR_PROSPECTIVE_FROZEN_HEAD",
+  "referenceAccess": "NONE"
+}

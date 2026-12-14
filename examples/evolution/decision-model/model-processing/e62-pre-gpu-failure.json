@@ -1,0 +1,14 @@
+{
+  "schema": "dh-r54-e62-prelease-test-failure/v1",
+  "status": "PRE_GPU_TEST_FIXTURE_FAILURE_NO_ATTEMPT_CONSUMED",
+  "sourceHead": "82f2dda4a7901bd9aa07ec6dcfd3e729f46c1d80",
+  "dispatchBlob": "c17d0cd63e8c6cabd82e8526d79f60c0311e4489",
+  "job": "job_01M9AXYZFS007QN3NHZ18ZR1S0",
+  "exit": 1,
+  "log": "PIN m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056\nPIN m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2\nPIN native_execution.py 252fe820c941459d6ac4d2dd1a1de49fedf78a88\nPIN native-execution-profiles.json 096d03abcb6cda72cc33188bf0c2dcc76197eea2\nPIN model-profiles.json d2c96267583ddd45c24092f1c8a88cab3aafbe17\nPIN test_native_execution.py a468acc63b35b163cdd560d37a0d9cd550010b75\nPIN execution-correction-dispatch.json c17d0cd63e8c6cabd82e8526d79f60c0311e4489\ntest_bos (test_native_execution.Contract.test_bos) ... ok\ntest_budget (test_native_execution.Contract.test_budget) ... ok\ntest_business (test_native_execution.Contract.test_business) ... ok\ntest_explicit_bos (test_native_execution.Contract.test_explicit_bos) ... ok\ntest_path (test_native_execution.Contract.test_path) ... ok\ntest_pending_dispatch (test_native_execution.Contract.test_pending_dispatch) ... FAIL\ntest_pin (test_native_execution.Contract.test_pin) ... ok\ntest_real_profiles (test_native_execution.Contract.test_real_profiles) ... ok\ntest_request (test_native_execution.Contract.test_request) ... ok\ntest_response (test_native_execution.Contract.test_response) ... ok\ntest_trace (test_native_execution.Contract.test_trace) ... ok\ntest_unknown (test_native_execution.Contract.test_unknown) ... ok\n\n======================================================================\nFAIL: test_pending_dispatch (test_native_execution.Contract.test_pending_dispatch)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/cc/.cache/domain-harness/v01110/r54-e62-source/test_native_execution.py\", line 8, in test_pending_dispatch\n    with self.assertRaisesRegex(ValueError,\"DISPATCH\"):admit(self.pending,self.r,self.cfg,self.port)\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.005s\n\nFAILED (failures=1)\n",
+  "gpuAttemptsConsumed": 0,
+  "generationCalls": 0,
+  "diagnosis": "Negative test copied active dispatch without forcing pending status. Test fixture correction only; no production gate change.",
+  "oldTestBlob": "a468acc63b35b163cdd560d37a0d9cd550010b75",
+  "newTestBlob": "f5d00fb1909c859abfeee1a6287fae7ce02bb9ab"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "dh-r55-adapt08-role-probe/v1",
+  "scope": "TRAIN_ONLY_ROLE_SWAP_CONTROL",
+  "sourceHead": "8ec8b298da5113f2de976c7caa7bd55d1057b81a",
+  "pins": {
+    "adapt08-role-train.py": "cf568ee7fe7fcb3535708fb2d6ce2eecb6cfa9a8b44ac7fb07b7569d3f87c7b5",
+    "adapt08-role-native.cpp": "ad431115e62ed73d1bc32a28f13679782a88c9f5d069cb10861f95531b4b06ca",
+    "adapt08-role-render.py": "c561c8f155df687d07933d71aa4ba3d6e35d8771e8dc8713a6cb8d018bdfa629",
+    "adapt08-role-run.py": "fd993adcf90a2834a5297ee9f18090a48e13a5bc61e10240978fe0790abc1509",
+    "adapt08-role-visible.json": "2de81aeb97052de75fdedeaea25208c0f167100eb4113ce19377acf5fca210dd",
+    "adapt08-role-probe.py": "39bb9c14cf8362c3bc85f7ba5dd41a880538fffe260eae3095dbdac93a17eb77"
+  },
+  "referenceSHA256": "11fe3863ef5ed65b0d34f60a9727e17ff3bbb656b9ef7b6cce73556c9e836b2a",
+  "oldReferenceSHA256": "05b2ffcded643f7b5f272aba4026d6f9b736faf8b4c9be70c9e9a2cb042d27fb",
+  "oldFeatureSHA256": "2a41c1b942fe9d47c1c6ac9a654e411284d785e6eec3e173e0752d03c2359416",
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "arms": [
+    "base"
+  ],
+  "rows": 96,
+  "groups": 12,
+  "fitAuthorized": false,
+  "probeScope": "Fixed binary centered cosine centroids, old train pool only / new group out / new family out / combined group out. Report all arms. No base weight update or head selection.",
+  "retry": 0,
+  "referenceStagedOnGPU": false,
+  "qualification": "NOT_QUALIFIED"
+}

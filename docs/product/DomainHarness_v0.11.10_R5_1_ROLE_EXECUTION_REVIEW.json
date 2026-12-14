@@ -1,0 +1,145 @@
+{
+  "schema": "dh-r5-1-role-projection-candidate/v1",
+  "status": "NOT_ACTIVE",
+  "baseRoleRegisterBlob": "b0683eeb6333feb7f9d9c3274332e5e58afa5180",
+  "baseActiveDAGBlob": "52493a8981b8ba91bf9c0c34eb42b9e39aa0f936",
+  "groups": {
+    "DM1": {
+      "issue": 1856,
+      "nodes": [
+        "M01-B0",
+        "M02-B",
+        "M03-B0",
+        "M03-B1",
+        "M04-B1",
+        "M03-B2",
+        "M04-B2",
+        "M05-B",
+        "M04-QB",
+        "M06-B",
+        "BR01",
+        "BR02",
+        "BR03D",
+        "BR03I",
+        "BR04A",
+        "BR04B",
+        "BR05",
+        "D1-01",
+        "D1-02",
+        "D1-03",
+        "D1-04",
+        "D1-05",
+        "D1-F01",
+        "D1-F02",
+        "D1-F03",
+        "D1-F04",
+        "D1-F05",
+        "D1-F06",
+        "D1-F07",
+        "D1-F08",
+        "D1-07",
+        "D1-08",
+        "D1-09",
+        "D1-10",
+        "D1-11",
+        "D1-12"
+      ],
+      "completed": [
+        "M01-B0",
+        "M02-B",
+        "M03-B0",
+        "M03-B1",
+        "M04-B1",
+        "M03-B2",
+        "M04-B2",
+        "BR01",
+        "BR02",
+        "BR03D",
+        "BR03I",
+        "BR04A",
+        "BR04B",
+        "BR05"
+      ]
+    },
+    "DM2": {
+      "issue": 1857,
+      "nodes": [
+        "M01-L2",
+        "M02-L2",
+        "M02-LA",
+        "M03-LP",
+        "M03-L2",
+        "M04-L2",
+        "M03-LA",
+        "M05-L",
+        "M04-QL",
+        "M06-L",
+        "LR01",
+        "LR02",
+        "LR03D",
+        "LR03I",
+        "LR04A",
+        "LR04B",
+        "LR05"
+      ],
+      "completed": [
+        "M01-L2",
+        "M02-L2",
+        "M03-LP",
+        "M03-L2",
+        "LR01"
+      ]
+    },
+    "DM3": {
+      "issue": 1858,
+      "nodes": [
+        "ER01",
+        "ER02",
+        "ER03D",
+        "ER03I",
+        "ER04T",
+        "ER04D",
+        "ER04F",
+        "ER05",
+        "ER06Q",
+        "ER06V"
+      ],
+      "completed": []
+    },
+    "SHARED": {
+      "issue": 1847,
+      "nodes": [
+        "M01-R"
+      ],
+      "completed": [
+        "M01-R"
+      ]
+    },
+    "INTEGRATION": {
+      "issue": 1847,
+      "nodes": [
+        "M04-C",
+        "M04-X",
+        "M04-T",
+        "M07"
+      ],
+      "completed": []
+    }
+  },
+  "preAdmissionPreparation": [
+    "D1-01",
+    "D1-02"
+  ],
+  "newResearchReadyAfterAdmission": [
+    "D1-01",
+    "D1-02"
+  ],
+  "originalScopeFrontierUnchanged": [
+    "M02-LA",
+    "M04-L2",
+    "M05-B",
+    "LR02",
+    "ER01"
+  ],
+  "activation": "After independent acceptance and Owner admission, atomically promote candidate JSON/MD and role projection, recompute actual frontier, retain status history; do not infer node complete from preparation. Existing R5 role register authoritative before activation."
+}

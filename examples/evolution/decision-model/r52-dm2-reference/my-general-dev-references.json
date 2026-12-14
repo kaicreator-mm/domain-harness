@@ -1,0 +1,38 @@
+[
+  {
+    "id": "m125-general-dev-0",
+    "example": "လမ်းပိတ်နေသောကြောင့်",
+    "rubric": "Road blocked.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-dev-1",
+    "example": "သုံးလုံး",
+    "rubric": "Three apples.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-dev-2",
+    "example": "မစသေးပါ",
+    "rubric": "Not started yet.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-dev-3",
+    "example": "နောက်တစ်နေ့",
+    "rubric": "Next day.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-dev-4",
+    "example": "ဒီစာကို ဖတ်ပေးပါ။",
+    "rubric": "Polite request to read.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-dev-5",
+    "example": "မသီတာ",
+    "rubric": "Ma Thida.",
+    "exactWordingNotRequired": true
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "schema":"dh-r56-inventory-unattended/v1",
+  "campaign":"r56-inventory-unattended01",
+  "scope":"author synthetic inventory intent research only",
+  "total_training_seconds_cap":28800,
+  "historical_training_seconds":284.15675492136506,
+  "historical_receipt_sha256":"958546009b1dcc65b38b66bfc5ada4f2b93a518adb410787ef48bdf007bc1500",
+  "model_manifest_sha256":"3a66f0da302fb61c4b5d186c06fd474065e683ffd5adf79371dbb2b777021844",
+  "environment_lock_sha256":"337c387916309f8273b2e4f2d6b6c7cd3d855fcb883e4912c659d39e42880ae2",
+  "stages":[
+    {"id":"attention-sft","objective":"sft","modules":["q_proj","v_proj"],"layers":8,"rank":8,"lr":0.0001,"cap":3600},
+    {"id":"mlp-sft","objective":"sft","modules":["gate_proj","up_proj","down_proj"],"layers":8,"rank":8,"lr":0.0001,"cap":3600},
+    {"id":"joint-sft","objective":"sft","modules":["q_proj","v_proj","gate_proj","up_proj","down_proj"],"layers":8,"rank":8,"lr":0.0001,"cap":7200},
+    {"id":"mlp-factor","objective":"factor","modules":["gate_proj","up_proj","down_proj"],"layers":8,"rank":8,"lr":0.0001,"ask_weight":1.0,"cap":7200},
+    {"id":"mlp-factor-ask","objective":"factor","modules":["gate_proj","up_proj","down_proj"],"layers":8,"rank":8,"lr":0.0001,"ask_weight":2.0,"cap":3600},
+    {"id":"deep-mlp-sft","objective":"sft","modules":["gate_proj","up_proj","down_proj"],"layers":16,"rank":8,"lr":0.0001,"cap":3600}
+  ],
+  "max_epochs":2,
+  "max_updates_per_stage":64000,
+  "checkpoint_train_interval_seconds":300,
+  "execution":"one GPU, fresh base each independent arm; no evaluation or selection during queue; ordinary failed arm skipped, no retries; missing or invalid global integrity, lost GPU ownership or unreleased device stop",
+  "budget":"historical actual step time plus new charged stage time <= 28800; failed unaccounted stage charged full allocation, not reported as actual training; allow early exhaustion; no sleep or checkpoint time counts as training",
+  "limitations":"Compositional synthetic train-only corpus, correlated authored templates; not 12-domain or independent evaluation, no business/production qualification. Independent follow-up evaluation needed. No ADAPT10/E67 or original heldouts."
+}

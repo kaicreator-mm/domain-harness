@@ -1,0 +1,394 @@
+{
+  "schema": "dh-r58-l01-registered-scope-and-fit-crosswalk/v1",
+  "status": "ACTUAL_METADATA_RECONCILIATION_MANIFEST_ROSTER_NOT_YET_FROZEN",
+  "sourceHead": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+  "dependencyReceiptDigests": [
+    "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+    "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480"
+  ],
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r4-m01-task-scopes.json",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "blob": "5a4ee852434c9fd20307e81510113988054ea997"
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "blob": "662fff1c176a291bca3f1623a885186537525000"
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-dm2-compact/m129-fit-evaluation-execution.json",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "blob": "e61ed227cebed15e4bc9c983f5a6236743d3f5f1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-dm2-compact/m132-qwen-fit-execution.json",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "blob": "d2b22f313a6a830c50f7a3b0a02f0327e2c9669f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "blob": "651ecef5b7811461b7fef148f734989451644fd6"
+    }
+  ],
+  "registeredScopes": [
+    {
+      "scopeId": "catalog.grounded-budget-advisory/v1",
+      "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "source": {
+        "path": "examples/evolution/decision-model/r4-m01-task-scopes.json",
+        "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+        "blob": "5a4ee852434c9fd20307e81510113988054ea997"
+      },
+      "state": "ORIGINAL_REGISTERED_SCOPE_FULL_LOOP_NOT_ESTABLISHED_BY_PERMITTED_EXACT_EVIDENCE"
+    },
+    {
+      "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+      "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+      "source": {
+        "path": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
+        "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+        "blob": "662fff1c176a291bca3f1623a885186537525000"
+      },
+      "state": "REGISTERED_COMPACT_SCOPE_HISTORICAL_ACTUAL_FIT_RELOAD_AND_NEGATIVE_DEVELOPMENT_COMPARISON"
+    }
+  ],
+  "r55ScopePlans": [
+    {
+      "domain": "air",
+      "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-air/scope.json",
+      "blob": "ca89c2b5efa4874b088ebb140e1ade9d780788db",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7524602634
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "catalog",
+      "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-catalog/scope.json",
+      "blob": "171e31a6c9df011004a6d2d55ddec81516a99087",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7523706524
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "compliance",
+      "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-compliance/scope.json",
+      "blob": "3416734ebf96d7055021adbf6ce381d247f811bd",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7527738616
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "education",
+      "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-education/scope.json",
+      "blob": "07edcd8771841087e906f1edcc2734354d4cab5f",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7527738616
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "energy",
+      "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-energy/scope.json",
+      "blob": "d79a255d5470abab73b9bd5c85998bd62bc96c3c",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7527738616
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "inventory",
+      "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-inventory/scope.json",
+      "blob": "635d8195800c9a3673f056322ef3e30bd01d4bad",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7527522267
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "order",
+      "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-order/scope.json",
+      "blob": "b456e6c8dae0a78ffc1270d52f51fe20959459e6",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7527522267
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "repair",
+      "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-repair/scope.json",
+      "blob": "b1ec87cba0b852a36ba59da74b64c3dbcd9ac180",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7524602634
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "support",
+      "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-support/scope.json",
+      "blob": "1412f7737bac0e455e6e4434aa2f160ecac16ddb",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7527738616
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "transport",
+      "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-transport/scope.json",
+      "blob": "83f48288353d153dc305e8b9451bd7d8929ee178",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7527738616
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "water",
+      "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-water/scope.json",
+      "blob": "f4324372b3272011b75e58a6ed4527488c843a0b",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7524721557
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    },
+    {
+      "domain": "workshop",
+      "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+      "path": "examples/evolution/decision-model/r55-workshop/scope.json",
+      "blob": "0f2f6c9669b44b92e30496da716975fe5fed46ff",
+      "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+      "claim": {
+        "issue": 1857,
+        "comment": 7527522267
+      },
+      "contractDigest": null,
+      "status": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING",
+      "actualFit": "NOT_ESTABLISHED_FOR_EXACT_CONTRACT",
+      "admission": "NOT_ESTABLISHED",
+      "disposition": "NO_NEW_EXECUTION"
+    }
+  ],
+  "historicalActualComparison": {
+    "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+    "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+    "association": "Historical compact study M129/M132; exact scope association and inheritance to current role require focused review; not new data admission.",
+    "arms": [
+      {
+        "id": "M129",
+        "model": "Olmicro",
+        "status": "ACTUAL_FROZEN_FIRST_FIT_AND_CAL_DEV_COMPLETE_NEGATIVE_QUALITY_LR04B_OPEN",
+        "source": {
+          "path": "examples/evolution/decision-model/r52-dm2-compact/m129-fit-evaluation-execution.json",
+          "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+          "blob": "e61ed227cebed15e4bc9c983f5a6236743d3f5f1"
+        },
+        "job": "job_01M97EKESW00MQD08X7WJ6PNME",
+        "exit": 0,
+        "fit": {
+          "actualUpdates": 60,
+          "trainableParameters": 24576,
+          "rows": 120,
+          "lossBefore": 1.352973275902596,
+          "lossAfter": 0.49312001305886266,
+          "reloadMaxAbs": 0,
+          "generationReloadParity": true,
+          "baseUnchanged": true,
+          "adapterSha256": "36ee3231feaa516a20a9fe56e0db4995d2c98f5286f6cb10f3aedda97bd90b4f",
+          "recipeSha256": "66a81fabe3935d1a6034a506a73c3e3ee9ea702bf5aed3fb3d6d3cd7005eddd8",
+          "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+          "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544"
+        },
+        "comparison": {
+          "native": {
+            "structural": 8,
+            "semantic": 4
+          },
+          "zero": {
+            "structural": 8,
+            "semantic": 0
+          },
+          "context": {
+            "structural": 8,
+            "semantic": 6
+          },
+          "adapted": {
+            "structural": 10,
+            "semantic": 1
+          }
+        },
+        "actualUniqueNativeCalls": 70,
+        "actualModelProposals": 24,
+        "actualModelPostGenerations": 42,
+        "effects": 0,
+        "limits": [
+          "Self-authored known cal/dev, paired price worlds; no independent test or product qualification.",
+          "Single fitted route on Olmicro; does not establish cross-foundation suitability.",
+          "Torch fallback due to missing FLA acceleration; runtime timing not production qualification."
+        ]
+      },
+      {
+        "id": "M132",
+        "model": "Qwen3 historical alternate",
+        "status": "ACTUAL_QWEN_INTERNAL_LORA_COMPLETE_NEGATIVE_INCREMENTAL_QUALITY",
+        "source": {
+          "path": "examples/evolution/decision-model/r52-dm2-compact/m132-qwen-fit-execution.json",
+          "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+          "blob": "d2b22f313a6a830c50f7a3b0a02f0327e2c9669f"
+        },
+        "job": "job_01M97HBMH900RFDJNFJYVS62MD",
+        "exit": 0,
+        "fit": {
+          "actualUpdates": 60,
+          "trainableParameters": 196608,
+          "rows": 120,
+          "lossBefore": 2.960263233970513,
+          "lossAfter": 1.132937225523744,
+          "reloadMaxAbs": 0,
+          "generationReloadParity": true,
+          "baseUnchanged": true,
+          "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+          "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+          "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+          "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544"
+        },
+        "comparison": {
+          "zero": {
+            "structure": 4,
+            "semantic": 0
+          },
+          "context": {
+            "structure": 14,
+            "semantic": 12
+          },
+          "fit-zero": {
+            "structure": 6,
+            "semantic": 0
+          },
+          "fit-context": {
+            "structure": 12,
+            "semantic": 9
+          }
+        },
+        "actualUniqueNativeCalls": 54,
+        "actualModelProposals": 24,
+        "actualModelPostGenerations": 32,
+        "effects": 0,
+        "limits": [
+          "Last-block MLP only, 120 training stages, one recipe; cannot infer all internal LoRA fails.",
+          "Reload parity measured on one training-row control, actual evaluation uses loaded artifact. Known development only, implementer semantic review; no final independent test.",
+          "Structured ASK is not user-facing clarification text. No model adoption or Q."
+        ]
+      }
+    ],
+    "disposition": "HISTORICAL_NEGATIVE_INCREMENTAL_QUALITY_NO_AUTOMATIC_SELECTION",
+    "roleBoundary": "Historical generation/tool continuation is not a grant to DM2 generation under R5.8; current DM2 role semantic encoding/classification only. Original complete workflow obligations remain."
+  },
+  "remaining": [
+    "Establish exact registered roster: review 12 R55 plan identities and whether later registered scope contracts exist; do not omit required scopes or use plan blob as contract digest.",
+    "Reconcile later permitted R55/R56/R57 fit/reload/comparison receipts to exact scope and role; no protected or restricted branch access.",
+    "Original DM2 scope full-loop requirement remains incomplete unless permitted exact evidence establishes it; restricted M04-L2 report metadata only.",
+    "Freeze reviewed manifest and require scoped data authorization before any new execution. A02 grant is only DM1 verification."
+  ],
+  "actualPreparation": {
+    "job": "job_01M9R74R4Z00PMXB6BZGSAD6XW",
+    "exit": 0,
+    "result": {
+      "candidateScopePlans": 12,
+      "historicalFitReceipts": 2,
+      "historicalNativeCalls": 124,
+      "historicalUpdates": 120,
+      "manifestFrozen": false,
+      "newFits": 0,
+      "newPayloadReads": 0,
+      "registeredContractDigestsVerified": 2,
+      "reloadParity": true,
+      "sameHistoricalTrainAndReferencePins": true
+    },
+    "limits": "Checked canonical two contract digests, 12 plan identities and historical summary receipt consistency; no raw data, weights, model run or independent evaluation."
+  },
+  "experience": {
+    "id": "R58-L01-REGISTERED-SCOPE-15",
+    "lesson": "Distinguish formal scope contract digest from a frozen simulation plan blob. Link actual fit, reload and negative comparisons to exact contract, preserve old full-loop obligation and role changes, never treat train loss reduction as deployment utility or count partial coverage as L01 completion."
+  }
+}

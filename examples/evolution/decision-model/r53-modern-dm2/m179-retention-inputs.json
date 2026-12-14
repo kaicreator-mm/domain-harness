@@ -1,0 +1,18 @@
+[
+  {
+    "id": "m179-ret-en",
+    "question": "The main hall closes on Monday and the annex closes on Friday. Which day does the annex close?"
+  },
+  {
+    "id": "m179-ret-zh",
+    "question": "从“甲有十二支笔，乙有八支笔”提取乙的笔数。仅输出阿拉伯数字。"
+  },
+  {
+    "id": "m179-ret-arith",
+    "question": "What is 57 plus 26? Return the number as a string."
+  },
+  {
+    "id": "m179-ret-logic",
+    "question": "All approved receipts carry a signature. Receipt R is unsigned. Is R approved under this rule? Answer yes or no."
+  }
+]

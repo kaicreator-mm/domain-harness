@@ -1,0 +1,295 @@
+{
+  "dependencyEdges": [
+    {
+      "from": "A01",
+      "limitationUse": "NONE",
+      "mode": "ARTIFACT_REQUIRED",
+      "requires": "DM2 permitted evidence index",
+      "to": "L01"
+    },
+    {
+      "from": "A02",
+      "limitationUse": "NONE",
+      "mode": "ARTIFACT_REQUIRED",
+      "requires": "admission for any data actually used; no-use work may document limits but not execute",
+      "to": "L01"
+    },
+    {
+      "from": "A02",
+      "limitationUse": "NONE",
+      "mode": "ARTIFACT_REQUIRED",
+      "requires": "data registry and scoped admission/custody records",
+      "to": "E02"
+    },
+    {
+      "from": "E01",
+      "limitationUse": "NONE",
+      "mode": "ARTIFACT_REQUIRED",
+      "requires": "four purpose contracts and scope roster",
+      "to": "E02"
+    }
+  ],
+  "experience": {
+    "id": "R58-SUCCESSOR-PREFLIGHT-12",
+    "lesson": "Use already accepted A01 index to identify exact follow-up source pointers while dependency confirmation is pending. Distinguish metadata navigation from execution/manifest freeze; no duplicate payload scan or fabricated dependency release."
+  },
+  "inventoryLimits": {
+    "data": {
+      "candidates": 37800,
+      "externalAdmittedRecorded": 0,
+      "independent64": "consumed prior rules",
+      "local144": "train80/cal24/dev40 consumed",
+      "source": "R5.7 verified historical metadata, not admission",
+      "teacher48": "reviewed train candidates only",
+      "trainFamilies": 18000,
+      "trainFingerprinted": 36000
+    },
+    "sideBranches": [
+      {
+        "head": "267122693a00ea64d62a2a08175bca512b302b69",
+        "limits": "restricted DM2 report, no execution/integration",
+        "state": "REPORTED_METADATA_ONLY",
+        "tree": "7b2ee3f02bb56d3bc8b62c37d6a51f48a2b05084"
+      },
+      {
+        "head": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+        "limits": "independent reference custodian only",
+        "state": "REPORTED_METADATA_ONLY",
+        "tree": "bce3b15293ac26723b4699265931efc49c8e41c1"
+      },
+      {
+        "head": "4218856999d5eecef88f0a61954004e272156d59",
+        "limits": "E5 local engineering evidence; no qualification",
+        "state": "REPORTED_METADATA_ONLY",
+        "tree": "e70dd9d8cded9e227253cda7a61cd4012c12ed1f"
+      }
+    ]
+  },
+  "limitations": [
+    "No L01/E02 manifest proposed or frozen; no successor actual work, model run, raw asset/reference read, admission, or progress credit. Source index pointer discovery only; current applicability and completeness not established."
+  ],
+  "nextAction": {
+    "E02": "After A02 credit, reconcile teacher candidate48, consumed reference64, local144 and gaps using authorized metadata; no teacher release or raw reference reads.",
+    "L01": "After A02 credit, derive exact registered roster, separately verify permitted historical actual receipts and no-use limits, require new scoped data authorization for any execution; restricted branch metadata is not actual evidence."
+  },
+  "pendingA02Receipt": "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+  "pointerCount": 17,
+  "requiredTemplates": {
+    "E02": [
+      {
+        "evidenceClass": "DISPOSITION",
+        "itemId": "teacher-review-reuse",
+        "required": true,
+        "scopeSelector": "TEACHER"
+      },
+      {
+        "evidenceClass": "ARTIFACT",
+        "itemId": "reference-history",
+        "required": true,
+        "scopeSelector": "GRAY"
+      },
+      {
+        "evidenceClass": "ARTIFACT",
+        "itemId": "admission-and-gaps",
+        "required": true,
+        "scopeSelector": "DM3"
+      }
+    ],
+    "L01": [
+      {
+        "evidenceClass": "ACTUAL",
+        "itemId": "fit-reload-comparison",
+        "required": true,
+        "scopeSelector": "DM2_REGISTERED"
+      },
+      {
+        "evidenceClass": "DISPOSITION",
+        "itemId": "full-loop-boundary",
+        "required": true,
+        "scopeSelector": "DM2_REGISTERED"
+      },
+      {
+        "evidenceClass": "ARTIFACT",
+        "itemId": "recipe-and-handoff",
+        "required": true,
+        "scopeSelector": "DM2"
+      }
+    ]
+  },
+  "schema": "dh-r58-a01-successor-handoff/v1",
+  "sourceHead": "855d8a44707ecbad6f7f8216d0e0e1d4527231a8",
+  "sourcePins": [
+    {
+      "blob": "0ec4d3e165109dcbd0d155fc0bc196b5ef136abc",
+      "head": "855d8a44707ecbad6f7f8216d0e0e1d4527231a8",
+      "path": "examples/evolution/decision-model/r58-design/a01-git-tree-index.json"
+    },
+    {
+      "blob": "473a1f307c9a6eb486e78e21d539313b0f545559",
+      "head": "855d8a44707ecbad6f7f8216d0e0e1d4527231a8",
+      "path": "examples/evolution/decision-model/r58-design/a01-source-inventory-preparation.json"
+    },
+    {
+      "blob": "76abd437d1fc2f610ce0711043027b6a43eea4dc",
+      "head": "855d8a44707ecbad6f7f8216d0e0e1d4527231a8",
+      "path": "examples/evolution/decision-model/r58-design/task-dag-candidate.json"
+    },
+    {
+      "blob": "eb1a7c3ddc91c302f5667dbc19da00aef9aaf004",
+      "head": "855d8a44707ecbad6f7f8216d0e0e1d4527231a8",
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json"
+    },
+    {
+      "blob": "ebe3389b0ea1d783b8c3c860918453ad29e490a6",
+      "head": "855d8a44707ecbad6f7f8216d0e0e1d4527231a8",
+      "path": "examples/evolution/decision-model/r58-design/e01-unit-acceptance.json"
+    },
+    {
+      "blob": "87e6fe362d2abbaea36026524d1e51a5a4ab1b2b",
+      "head": "855d8a44707ecbad6f7f8216d0e0e1d4527231a8",
+      "path": "examples/evolution/decision-model/r58-design/a02-unit-acceptance.json"
+    }
+  ],
+  "status": "A01_METADATA_ONLY_PREPARATION_NO_SUCCESSOR_EXECUTION",
+  "worklists": {
+    "E02": {
+      "referenceHistory": [
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "efeafc22e78033cbfffa2c65145f9ba3bdc93f3a",
+          "bytes": 2363,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/gray-independent-evaluation-experience.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "4be2b2946e53c2e635d0ebc06108055df2ede437",
+          "bytes": 3132,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/gray-independent-evaluation.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "b647e22cc1e2f0fc89a328e3ebc15bab59edebfe",
+          "bytes": 2165,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/semantic-baseline/experience.json"
+        }
+      ],
+      "scope": [
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1",
+          "bytes": 17732,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-scope-register.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+          "bytes": 7527,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+        }
+      ],
+      "teacher": [
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "47b7f4769d7c994534a70944b621ac8f849febe4",
+          "bytes": 3671,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/independent-reference/independent-reference-seal.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "437b35399247da2fb3aae8265e94740981e8bade",
+          "bytes": 1499,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-preparation-experience.json"
+        }
+      ]
+    },
+    "L01": {
+      "history": [
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "ed147e2a0d206106e0869cfd081568f42383d438",
+          "bytes": 3944,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r52-dm2-compact/m119-implementation-closure.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "ead2ea75f3e2108417db57103e7b48c8582644fe",
+          "bytes": 1507,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-local-handoff-receipt.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "9c126186f0de9b8a5dabd2169f9bad490f3a217e",
+          "bytes": 6246,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r57-design/implementation-convergence.json"
+        }
+      ],
+      "limits": [
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "ab10205992045e91708a721a6b7dd9357cbfe457",
+          "bytes": 95723,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/R5_2_DM2_REUSE_AND_ADAPTATION_METHOD.md"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "51309943854fb7289e8a797631e0b1300dfd6e0a",
+          "bytes": 34865,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md"
+        }
+      ],
+      "registration": [
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "662fff1c176a291bca3f1623a885186537525000",
+          "bytes": 17317,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "c3ce1943e9cf1cdbc996b85e4ea0226e35e5c5a4",
+          "bytes": 11703,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/THREE_MODEL_PORTFOLIO.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "e7b6566ee7f08eaef985612afa6036878f4e28e4",
+          "bytes": 8564,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m180-scope-disposition.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "171e31a6c9df011004a6d2d55ddec81516a99087",
+          "bytes": 9291,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r55-catalog/scope.json"
+        },
+        {
+          "access": "METADATA_POINTER_ONLY_NOT_REVALIDATED_OR_AUTHORIZED",
+          "blob": "3416734ebf96d7055021adbf6ce381d247f811bd",
+          "bytes": 6678,
+          "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+          "path": "examples/evolution/decision-model/r55-compliance/scope.json"
+        }
+      ]
+    }
+  },
+  "actualMetadataCheck": {
+    "job": "job_01M9R0B8YF00VQ7NZZQ21NQBWW",
+    "exit": 0
+  }
+}

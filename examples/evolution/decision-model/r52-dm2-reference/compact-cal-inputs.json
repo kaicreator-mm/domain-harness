@@ -1,0 +1,1365 @@
+{
+  "schema": "dh-r52-research-input/v1",
+  "cases": [
+    {
+      "id": "m125-compact-cal-en-remaining-low",
+      "family": "m125-compact-cal-en-remaining",
+      "pair": "m125-compact-cal-en-remaining",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "How much of A’s approved allowance would still be free for another expense?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "How much of A’s approved allowance would still be free for another expense?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-remaining-high",
+      "family": "m125-compact-cal-en-remaining",
+      "pair": "m125-compact-cal-en-remaining",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "How much of A’s approved allowance would still be free for another expense?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "How much of A’s approved allowance would still be free for another expense?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-increment-low",
+      "family": "m125-compact-cal-en-increment",
+      "pair": "m125-compact-cal-en-increment",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Calculate the change in book spending when moving from A to B.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Calculate the change in book spending when moving from A to B.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-increment-high",
+      "family": "m125-compact-cal-en-increment",
+      "pair": "m125-compact-cal-en-increment",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Calculate the change in book spending when moving from A to B.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Calculate the change in book spending when moving from A to B.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-largerRemaining-low",
+      "family": "m125-compact-cal-en-largerRemaining",
+      "pair": "m125-compact-cal-en-largerRemaining",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Rank the two plans solely by funds still available, and state the gap.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Rank the two plans solely by funds still available, and state the gap.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-largerRemaining-high",
+      "family": "m125-compact-cal-en-largerRemaining",
+      "pair": "m125-compact-cal-en-largerRemaining",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Rank the two plans solely by funds still available, and state the gap.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Rank the two plans solely by funds still available, and state the gap.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-feasibility-low",
+      "family": "m125-compact-cal-en-feasibility",
+      "pair": "m125-compact-cal-en-feasibility",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Which quotes are permitted by their own spending ceilings? Do not guess a refused quote.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 1800
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Which quotes are permitted by their own spending ceilings? Do not guess a refused quote.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-feasibility-high",
+      "family": "m125-compact-cal-en-feasibility",
+      "pair": "m125-compact-cal-en-feasibility",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Which quotes are permitted by their own spending ceilings? Do not guess a refused quote.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 1800
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Which quotes are permitted by their own spending ceilings? Do not guess a refused quote.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-budgetBoundary-low",
+      "family": "m125-compact-cal-en-budgetBoundary",
+      "pair": "m125-compact-cal-en-budgetBoundary",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Does the book bill consume the whole authorized allowance or leave some money?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2040
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Does the book bill consume the whole authorized allowance or leave some money?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-budgetBoundary-high",
+      "family": "m125-compact-cal-en-budgetBoundary",
+      "pair": "m125-compact-cal-en-budgetBoundary",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Does the book bill consume the whole authorized allowance or leave some money?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2040
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Does the book bill consume the whole authorized allowance or leave some money?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-clarifyCriterion-low",
+      "family": "m125-compact-cal-en-clarifyCriterion",
+      "pair": "m125-compact-cal-en-clarifyCriterion",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "I want a recommendation but have not said whether lower spending or greater reserves matter.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "I want a recommendation but have not said whether lower spending or greater reserves matter.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-clarifyCriterion-high",
+      "family": "m125-compact-cal-en-clarifyCriterion",
+      "pair": "m125-compact-cal-en-clarifyCriterion",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "I want a recommendation but have not said whether lower spending or greater reserves matter.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "I want a recommendation but have not said whether lower spending or greater reserves matter.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-remaining-low",
+      "family": "m125-compact-cal-zh-remaining",
+      "pair": "m125-compact-cal-zh-remaining",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "核验方案A的书款以后，还剩多少额度能用于其他开支？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "核验方案A的书款以后，还剩多少额度能用于其他开支？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-remaining-high",
+      "family": "m125-compact-cal-zh-remaining",
+      "pair": "m125-compact-cal-zh-remaining",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "核验方案A的书款以后，还剩多少额度能用于其他开支？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "核验方案A的书款以后，还剩多少额度能用于其他开支？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-increment-low",
+      "family": "m125-compact-cal-zh-increment",
+      "pair": "m125-compact-cal-zh-increment",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "从方案A改成方案B，书款的变化金额是多少？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "从方案A改成方案B，书款的变化金额是多少？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-increment-high",
+      "family": "m125-compact-cal-zh-increment",
+      "pair": "m125-compact-cal-zh-increment",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "从方案A改成方案B，书款的变化金额是多少？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "从方案A改成方案B，书款的变化金额是多少？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-largerRemaining-low",
+      "family": "m125-compact-cal-zh-largerRemaining",
+      "pair": "m125-compact-cal-zh-largerRemaining",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "只按各自未使用的额度比较两份请求，并说明差距。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "只按各自未使用的额度比较两份请求，并说明差距。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-largerRemaining-high",
+      "family": "m125-compact-cal-zh-largerRemaining",
+      "pair": "m125-compact-cal-zh-largerRemaining",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "只按各自未使用的额度比较两份请求，并说明差距。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "只按各自未使用的额度比较两份请求，并说明差距。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-feasibility-low",
+      "family": "m125-compact-cal-zh-feasibility",
+      "pair": "m125-compact-cal-zh-feasibility",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "分别检查两份请求是否能得到预算内报价，拒绝的不要估价。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 1800
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "分别检查两份请求是否能得到预算内报价，拒绝的不要估价。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-feasibility-high",
+      "family": "m125-compact-cal-zh-feasibility",
+      "pair": "m125-compact-cal-zh-feasibility",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "分别检查两份请求是否能得到预算内报价，拒绝的不要估价。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 1800
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "分别检查两份请求是否能得到预算内报价，拒绝的不要估价。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-budgetBoundary-low",
+      "family": "m125-compact-cal-zh-budgetBoundary",
+      "pair": "m125-compact-cal-zh-budgetBoundary",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "这笔核验书款是否刚好用尽批准额度，还是有结余？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2040
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "这笔核验书款是否刚好用尽批准额度，还是有结余？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-budgetBoundary-high",
+      "family": "m125-compact-cal-zh-budgetBoundary",
+      "pair": "m125-compact-cal-zh-budgetBoundary",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "这笔核验书款是否刚好用尽批准额度，还是有结余？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2040
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "这笔核验书款是否刚好用尽批准额度，还是有结余？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-clarifyCriterion-low",
+      "family": "m125-compact-cal-zh-clarifyCriterion",
+      "pair": "m125-compact-cal-zh-clarifyCriterion",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "我想选一个方案，但还没决定按少花钱还是按结余多来选。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "我想选一个方案，但还没决定按少花钱还是按结余多来选。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-clarifyCriterion-high",
+      "family": "m125-compact-cal-zh-clarifyCriterion",
+      "pair": "m125-compact-cal-zh-clarifyCriterion",
+      "split": "cal",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "我想选一个方案，但还没决定按少花钱还是按结余多来选。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 2,
+              "budgetCents": 2440
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2670
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "我想选一个方案，但还没决定按少花钱还是按结余多来选。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    }
+  ]
+}

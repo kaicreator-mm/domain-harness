@@ -1,0 +1,25 @@
+{
+  "status": "AUTHOR_BUSINESS_CONTRACT_CONTROLS_PASS",
+  "modelFixtureCalls": 4,
+  "actualSolverCalls": 3,
+  "makespans": [
+    10,
+    7
+  ],
+  "userConfirmations": 2,
+  "unlabeledObservations": 4,
+  "unqualifiedRejected": true,
+  "unauthorizedRejected": true,
+  "immutableSelection": true,
+  "rollback": true,
+  "actualModelQuality": "NOT_QUALIFIED",
+  "source": "author contract controls only; no tuned model inference",
+  "job": "job_01M92E91KF005RA2Y90ARZD52A",
+  "node": "22.12.0",
+  "previousFailures": [
+    "TYPED_DECISION_CONTROL_REQUIRED",
+    "missing WorkflowControlOptions fields",
+    "WORKFLOW_WORK_BUDGET"
+  ],
+  "remedy": "reuse managed control, bounded work allowance, terminal freshness validation; unchanged SDK"
+}

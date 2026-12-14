@@ -1,0 +1,69 @@
+{
+  "schema": "dh-r52-m128-fit-preflight-execution/v1",
+  "status": "ACTUAL_TRAIN_ONLY_PREFLIGHT_PASS_GPU_LEASE_BLOCKED_RAW_READBACK_PENDING",
+  "sourceHead": "6edb489858fd0039295dd12b176f5ebfaaa00bb7",
+  "recipeSha256": "66a81fabe3935d1a6034a506a73c3e3ee9ea702bf5aed3fb3d6d3cd7005eddd8",
+  "implementationBlobs": {
+    "fit": "22b4d49ed9f9eb3718a5b691621c81f85a1c825e",
+    "preflight": "30e831708020281bb4a94c976473d54d70607469",
+    "adaptedEvaluation": "f7a5d58fc3209b183aecf77b26c6f25a45d4a8ba"
+  },
+  "jobs": [
+    {
+      "id": "job_01M97E2QAX009BK0QAD7E51T9D",
+      "exit": 75,
+      "result": "SHARED_GPU_LEASE_BUSY_BEFORE_MODEL_LOAD"
+    },
+    {
+      "id": "job_01M97E5CHF00ST2G5N5ZKCG15F",
+      "exit": 1,
+      "result": "Git blob NUL encoding error; fixed using bytes([0]), pin unchanged"
+    },
+    {
+      "id": "job_01M97E6W6T0091N88TY513BHF3",
+      "exit": 0,
+      "result": "TRAIN_ONLY_CPU_PREFLIGHT_PASS; GPU 11771 MiB, shared lease held"
+    },
+    {
+      "id": "job_01M97E8ZYG004HYF8HRR9T8Z5M",
+      "exit": 255,
+      "result": "SSH banner timeout on original receipt transfer"
+    },
+    {
+      "id": "job_01M97E9VZJ000M25A5S3G89EQ0",
+      "exit": 1,
+      "result": "SSH banner timeout on bounded retry; empty pipe checksum rejected"
+    }
+  ],
+  "rawReceipt": {
+    "host": "V100",
+    "relativeHomePath": ".cache/domain-harness/v01110/r52-m128-fit/pre.FKyGGZ/preflight.json",
+    "sha256ReportedByActualJob": "caac1661b1bddfbcc1980d960a028b76a19f3b966a78b722f3dd86c769d96821",
+    "gitReadback": "PENDING_SSH_RECOVERY",
+    "evidence": "Actual gateway stdout and exit 0; full original bytes not read back; no fabricated audit/schedule."
+  },
+  "summary": {
+    "rows": 120,
+    "families": 32,
+    "groups": 11,
+    "equalWeightSumPerGroup": 10.909090909090908,
+    "promptTokens": 12811,
+    "targetTokens": 3645,
+    "maxTokens": 197,
+    "exactTargetRoundtrip": 120,
+    "plannedBatches": 60,
+    "plannedExposures": 240,
+    "microbatchGradientMaxAbs": 1.3877787807814457e-17,
+    "actualDomainUpdates": 0,
+    "actualAdaptedEvaluation": 0,
+    "calDevTraining": 0,
+    "heldout": "NOT_READ"
+  },
+  "limits": [
+    "Actual CPU exact encoding/schedule and synthetic tiny weighted gradient equivalence; not actual pretrained domain training.",
+    "Adapted evaluation route syntax checked, not run with actual adapter.",
+    "Full original receipt pending SSH recovery, summary from successful execution stdout only.",
+    "M127 recipe and all gates unchanged."
+  ],
+  "next": "Read and verify raw receipt on tunnel recovery; acquire shared lease, run exact frozen domain_fit_m128.py, then adapted cal/dev. Include m127-development-reconciliation.json in exact staged prerequisites. Do not rerun successful preflight."
+}

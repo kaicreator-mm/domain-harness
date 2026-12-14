@@ -1,0 +1,70 @@
+{
+  "schema": "dh-r53-m155-runtime-build-and-preparation/v1",
+  "status": "MC01_RUNTIME_BUILD_PASS_DOWNLOAD_RUNNING_MC03_LAUNCH_AND_AUDIT_PREPARED",
+  "sourceHead": "00fb0e14db4a31a1ae5255e9c6053f8864af14d5",
+  "download": {
+    "job": "job_01M98BDAE80016KF76SQD1E418",
+    "attempt": 2,
+    "lastObserved": "RUNNING_LOCK_HELD",
+    "checkpointBytes": 4093640704,
+    "expectedBytes": 9115883936,
+    "prefixSha256": "f7b79216df42f79d14073a04839ddf80c1dff2e1b678082db209cd1084b0e2be",
+    "attemptElapsedSeconds": 1178.7012809290027,
+    "priorAttemptSeconds": 28.062450311001157,
+    "terminal": "NOT_OBSERVED",
+    "fullShaVerified": false,
+    "readbackJob": "job_01M98CJ5V700AXE0MP7TWEMNJE"
+  },
+  "build": {
+    "job": "job_01M98BF9M200M3YE8AJ0KC22QS",
+    "terminal": "BUILD_PASS_STATIC_ONLY",
+    "exitCode": 0,
+    "attempt": 1,
+    "sourceCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "linkageJob": "job_01M98CF8JP007KDDF1E97CKDZ2",
+    "verifiedOptions": 16,
+    "linkedLibraries": 22,
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "cliSha256": "24e014d4aa96a70a198270505a93e7408ef86831e9ac8b14badce90e03f11cbb",
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime",
+    "gpuInference": "NOT_RUN"
+  },
+  "preparation": {
+    "mc01Launcher": "7928cc86bdb585e284843c4db4fe81dab3f72f1f",
+    "mc03Launcher": "76a97d8aeb5f566d7615f57931dd2b241c75924c",
+    "runtime": "e24fea6f8c656eae62629185e1459883aae3e1cf",
+    "audit": "dc42d2d9ccdf0242f46a6ece2e0752bf34321ff9",
+    "unitTests": {
+      "job": "job_01M98CHBHV00SZN90RGGJ04XKE",
+      "exitCode": 0,
+      "pass": 28,
+      "total": 28,
+      "logSha256": "2a792d4870fe5db7e7fd8ae8a751689dc8aead9eba8e9097e42b6ba3a4898431",
+      "artifactDir": "/home/cc/.cache/domain-harness/v01110/m155-mc03-prep/final.TweHod"
+    },
+    "historicalAudit": {
+      "job": "job_01M98CDAP000V64TXEV5WXFHBN",
+      "exitCode": 0,
+      "rows": 8,
+      "factsExact": 8,
+      "uniqueActualRuns": 16,
+      "newToolCalls": 0,
+      "receiptSha256": "5de5efb083bd85559c8d1d0d58e900d697dc7d13683749b3f447895473ec7a12"
+    },
+    "limits": "Unit tests and historical D0 actual binding audit only. MC03 actual model evidence audit path not yet tested on model execution. No new development data, no new tool calls, no training, no heldout. Two MC01 attempts max preserves one of original three GPU attempts for MC03; every retry requires contiguous prior terminal receipts. Pin exact current build linkage; a repair build must produce new exact verified pins, not bypass linkage. Driver-reserved memory included in headroom."
+  },
+  "gpu": {
+    "lastObservedMiB": 0,
+    "actualInference": 0,
+    "actualTraining": 0
+  },
+  "durableEvidence": {
+    "examples/evolution/decision-model/r53-modern-dm2/m155-build-01.json": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+    "examples/evolution/decision-model/r53-modern-dm2/m155-linkage-01.json": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "examples/evolution/decision-model/r53-modern-dm2/m155-unit.log": "2a792d4870fe5db7e7fd8ae8a751689dc8aead9eba8e9097e42b6ba3a4898431",
+    "examples/evolution/decision-model/r53-modern-dm2/m155-d0-audit.json": "5de5efb083bd85559c8d1d0d58e900d697dc7d13683749b3f447895473ec7a12"
+  },
+  "next": "Wait only on existing bounded download job; in next execution check its terminal and full weight SHA, use current exact build+linkage and managed MC01 launcher under shared lease, then MC03 exact TECH_PASS and remaining budget. No duplicate download/build. Original M04-L2/independent Q not qualified, #1859 paused, 44/68."
+}

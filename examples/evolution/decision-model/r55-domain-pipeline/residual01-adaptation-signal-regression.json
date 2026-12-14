@@ -1,0 +1,7 @@
+{
+  "status": "REGRESSION_PASS",
+  "historicalTrainPositions": 12,
+  "historicalTrainCE": 4.818831203231183,
+  "oldTrainCE": 4.818831203231183,
+  "noNewModelOrFit": true
+}

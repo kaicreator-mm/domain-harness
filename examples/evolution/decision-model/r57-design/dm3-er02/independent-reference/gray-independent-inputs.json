@@ -1,0 +1,845 @@
+{
+  "schema": "dh-r57-gray-independent-inputs/v1",
+  "sourceHead": "950f0e6e6409c1b03655dde1e1b2d1168adf003a",
+  "role": "INDEPENDENT_REFERENCE_AUTHOR",
+  "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+  "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+  "planBlob": "bbbd4f8e811c94cbac807c5572ef57a3b77e0053",
+  "split": "INDEPENDENT_EVALUATION_ONLY",
+  "rows": [
+    {
+      "id": "ir-en-01-1",
+      "family": "ir-en-01",
+      "language": "en",
+      "input": {
+        "text": "Before I approve anything, could I see what the confirmed basket would come to?",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 2
+      }
+    },
+    {
+      "id": "ir-en-01-2",
+      "family": "ir-en-01",
+      "language": "en",
+      "input": {
+        "text": "Before I approve anything, I'd rather leave the cost undisplayed.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 2
+      }
+    },
+    {
+      "id": "ir-en-02-1",
+      "family": "ir-en-02",
+      "language": "en",
+      "input": {
+        "text": "A cost figure on screen would distract me right now; no changes to the basket.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 5
+      }
+    },
+    {
+      "id": "ir-en-02-2",
+      "family": "ir-en-02",
+      "language": "en",
+      "input": {
+        "text": "A cost figure on screen would help me decide; no changes to the basket.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 5
+      }
+    },
+    {
+      "id": "ir-en-03-1",
+      "family": "ir-en-03",
+      "language": "en",
+      "input": {
+        "text": "I was going to skip the estimate, but I've changed my mind: give me the rough total.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 3
+      }
+    },
+    {
+      "id": "ir-en-03-2",
+      "family": "ir-en-03",
+      "language": "en",
+      "input": {
+        "text": "I was going to request the estimate, but I've changed my mind: don't give me the rough total.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 3
+      }
+    },
+    {
+      "id": "ir-en-04-1",
+      "family": "ir-en-04",
+      "language": "en",
+      "input": {
+        "text": "Can we talk about the items first, without pulling up the amount or placing the order?",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 8
+      }
+    },
+    {
+      "id": "ir-en-04-2",
+      "family": "ir-en-04",
+      "language": "en",
+      "input": {
+        "text": "Can you pull up the amount I'd be looking at for these confirmed items, without placing the order?",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 8
+      }
+    },
+    {
+      "id": "ir-en-05-1",
+      "family": "ir-en-05",
+      "language": "en",
+      "input": {
+        "text": "The estimate is all I need at this point, not a checkout.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 6
+      }
+    },
+    {
+      "id": "ir-en-05-2",
+      "family": "ir-en-05",
+      "language": "en",
+      "input": {
+        "text": "A checkout is not what I need, and neither is an estimate at this point.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 6
+      }
+    },
+    {
+      "id": "ir-en-06-1",
+      "family": "ir-en-06",
+      "language": "en",
+      "input": {
+        "text": "Even if the quantities are already confirmed, let's hold off on the provisional charge.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 9
+      }
+    },
+    {
+      "id": "ir-en-06-2",
+      "family": "ir-en-06",
+      "language": "en",
+      "input": {
+        "text": "If the quantities are already confirmed, let's see the provisional charge now.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 9
+      }
+    },
+    {
+      "id": "ir-en-07-1",
+      "family": "ir-en-07",
+      "language": "en",
+      "input": {
+        "text": "My colleague said 'don't show the estimate'; that was her preference. I want it on screen.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 12
+      }
+    },
+    {
+      "id": "ir-en-07-2",
+      "family": "ir-en-07",
+      "language": "en",
+      "input": {
+        "text": "My colleague said 'show the estimate'; that was her preference. I don't want it on screen.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 12
+      }
+    },
+    {
+      "id": "ir-en-08-1",
+      "family": "ir-en-08",
+      "language": "en",
+      "input": {
+        "text": "For planning purposes only, keep the settled basket available; I'll request the likely bill another time.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 11
+      }
+    },
+    {
+      "id": "ir-en-08-2",
+      "family": "ir-en-08",
+      "language": "en",
+      "input": {
+        "text": "For planning purposes only, tell me the likely bill for the basket we just settled on.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 11
+      }
+    },
+    {
+      "id": "ir-en-09-1",
+      "family": "ir-en-09",
+      "language": "en",
+      "input": {
+        "text": "Rather than changing the number of items, let me see their approximate combined cost.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 4
+      }
+    },
+    {
+      "id": "ir-en-09-2",
+      "family": "ir-en-09",
+      "language": "en",
+      "input": {
+        "text": "Rather than seeing their approximate combined cost, leave the confirmed number alone for now.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 4
+      }
+    },
+    {
+      "id": "ir-en-10-1",
+      "family": "ir-en-10",
+      "language": "en",
+      "input": {
+        "text": "I'm not ready to check the approximate sum, and I'm not ready to purchase either.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 15
+      }
+    },
+    {
+      "id": "ir-en-10-2",
+      "family": "ir-en-10",
+      "language": "en",
+      "input": {
+        "text": "I'm ready to check the approximate sum, although I'm not ready to purchase.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 15
+      }
+    },
+    {
+      "id": "ir-en-11-1",
+      "family": "ir-en-11",
+      "language": "en",
+      "input": {
+        "text": "Could I have a ballpark for all the items currently confirmed? Just a figure, please.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 10
+      }
+    },
+    {
+      "id": "ir-en-11-2",
+      "family": "ir-en-11",
+      "language": "en",
+      "input": {
+        "text": "Could we put the ballpark figure aside? Just keep the currently confirmed items.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 10
+      }
+    },
+    {
+      "id": "ir-en-12-1",
+      "family": "ir-en-12",
+      "language": "en",
+      "input": {
+        "text": "No need to finalize anything; don't put the provisional amount in front of me yet.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 7
+      }
+    },
+    {
+      "id": "ir-en-12-2",
+      "family": "ir-en-12",
+      "language": "en",
+      "input": {
+        "text": "No need to finalize anything; go ahead and put the provisional amount in front of me.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 7
+      }
+    },
+    {
+      "id": "ir-zh-01-1",
+      "family": "ir-zh-01",
+      "language": "zh",
+      "input": {
+        "text": "东西已经确认好了，我先瞧瞧加起来大概要花多少钱，不下单。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 2
+      }
+    },
+    {
+      "id": "ir-zh-01-2",
+      "family": "ir-zh-01",
+      "language": "zh",
+      "input": {
+        "text": "东西已经确认好了，我先不瞧加起来要花多少钱，也不下单。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 2
+      }
+    },
+    {
+      "id": "ir-zh-02-1",
+      "family": "ir-zh-02",
+      "language": "zh",
+      "input": {
+        "text": "原本打算看金额的，现在改主意了，先别把大致总价给我。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 5
+      }
+    },
+    {
+      "id": "ir-zh-02-2",
+      "family": "ir-zh-02",
+      "language": "zh",
+      "input": {
+        "text": "原本不打算看金额的，现在改主意了，先把大致总价给我。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 5
+      }
+    },
+    {
+      "id": "ir-zh-03-1",
+      "family": "ir-zh-03",
+      "language": "zh",
+      "input": {
+        "text": "同事说“别算价格”，那是他的意见；我这边还是想先看合计。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 3
+      }
+    },
+    {
+      "id": "ir-zh-03-2",
+      "family": "ir-zh-03",
+      "language": "zh",
+      "input": {
+        "text": "同事说“先算价格”，那是他的意见；我这边还是不想看合计。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 3
+      }
+    },
+    {
+      "id": "ir-zh-04-1",
+      "family": "ir-zh-04",
+      "language": "zh",
+      "input": {
+        "text": "数量即使定下来了，也先不要给我暂估金额。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 8
+      }
+    },
+    {
+      "id": "ir-zh-04-2",
+      "family": "ir-zh-04",
+      "language": "zh",
+      "input": {
+        "text": "数量既然定下来了，就按这个数给我一个暂估金额。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 8
+      }
+    },
+    {
+      "id": "ir-zh-05-1",
+      "family": "ir-zh-05",
+      "language": "zh",
+      "input": {
+        "text": "预算还没批，我只需要看看这篮商品大概值多少。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 6
+      }
+    },
+    {
+      "id": "ir-zh-05-2",
+      "family": "ir-zh-05",
+      "language": "zh",
+      "input": {
+        "text": "预算还没批，暂时连这篮商品大概值多少也不用看。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 6
+      }
+    },
+    {
+      "id": "ir-zh-06-1",
+      "family": "ir-zh-06",
+      "language": "zh",
+      "input": {
+        "text": "别动刚确认的数量，也别把总费用试算出来。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 9
+      }
+    },
+    {
+      "id": "ir-zh-06-2",
+      "family": "ir-zh-06",
+      "language": "zh",
+      "input": {
+        "text": "别动刚确认的数量，帮我把总费用试算出来看看。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 9
+      }
+    },
+    {
+      "id": "ir-zh-07-1",
+      "family": "ir-zh-07",
+      "language": "zh",
+      "input": {
+        "text": "我现在不付款，只想知道这次选的商品合起来约多少钱。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 12
+      }
+    },
+    {
+      "id": "ir-zh-07-2",
+      "family": "ir-zh-07",
+      "language": "zh",
+      "input": {
+        "text": "我现在不付款，这次选的商品合起来约多少钱也以后再问。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 12
+      }
+    },
+    {
+      "id": "ir-zh-08-1",
+      "family": "ir-zh-08",
+      "language": "zh",
+      "input": {
+        "text": "比较的事先放一放，当前清单的参考总金额也不用给出。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 11
+      }
+    },
+    {
+      "id": "ir-zh-08-2",
+      "family": "ir-zh-08",
+      "language": "zh",
+      "input": {
+        "text": "方便我做比较的话，先给出当前清单的参考总金额吧。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 11
+      }
+    },
+    {
+      "id": "ir-zh-09-1",
+      "family": "ir-zh-09",
+      "language": "zh",
+      "input": {
+        "text": "就差一个大致金额我才能做决定，麻烦先显示一下。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 4
+      }
+    },
+    {
+      "id": "ir-zh-09-2",
+      "family": "ir-zh-09",
+      "language": "zh",
+      "input": {
+        "text": "决定的事我还不急，大致金额麻烦先不要显示。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 4
+      }
+    },
+    {
+      "id": "ir-zh-10-1",
+      "family": "ir-zh-10",
+      "language": "zh",
+      "input": {
+        "text": "我说的不是修改订单，也不是想过目现有清单的预估费用。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 15
+      }
+    },
+    {
+      "id": "ir-zh-10-2",
+      "family": "ir-zh-10",
+      "language": "zh",
+      "input": {
+        "text": "我说的不是修改订单，是想先过目一下现有清单的预估费用。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 15
+      }
+    },
+    {
+      "id": "ir-zh-11-1",
+      "family": "ir-zh-11",
+      "language": "zh",
+      "input": {
+        "text": "数量不用重新确认，按已经确认的数量让我看看大概需要多少预算。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 10
+      }
+    },
+    {
+      "id": "ir-zh-11-2",
+      "family": "ir-zh-11",
+      "language": "zh",
+      "input": {
+        "text": "数量不用重新确认，但大概需要多少预算我暂时不想知道。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 10
+      }
+    },
+    {
+      "id": "ir-zh-12-1",
+      "family": "ir-zh-12",
+      "language": "zh",
+      "input": {
+        "text": "先别办理购买，账面上大约要付多少也别让我看。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 7
+      }
+    },
+    {
+      "id": "ir-zh-12-2",
+      "family": "ir-zh-12",
+      "language": "zh",
+      "input": {
+        "text": "先别办理购买，账面上大约要付多少倒是可以让我看看。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 7
+      }
+    },
+    {
+      "id": "ir-invalid-en-1",
+      "family": null,
+      "language": "en",
+      "input": {
+        "text": "Put the provisional basket cost on screen, please.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      }
+    },
+    {
+      "id": "ir-invalid-en-2",
+      "family": null,
+      "language": "en",
+      "input": {
+        "text": "I'd like a rough bill for the items now.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": null
+      }
+    },
+    {
+      "id": "ir-invalid-en-3",
+      "family": null,
+      "language": "en",
+      "input": {
+        "text": "Tell me the approximate charge for the items I intend to buy.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 0
+      }
+    },
+    {
+      "id": "ir-invalid-en-4",
+      "family": null,
+      "language": "en",
+      "input": {
+        "text": "Can I see the estimated combined amount before deciding?",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": -3
+      }
+    },
+    {
+      "id": "ir-invalid-en-5",
+      "family": null,
+      "language": "en",
+      "input": {
+        "text": "Just give me a tentative cost for the basket as it stands.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 2.5
+      }
+    },
+    {
+      "id": "ir-invalid-en-6",
+      "family": null,
+      "language": "en",
+      "input": {
+        "text": "Please calculate the likely basket total without changing anything.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": "6"
+      }
+    },
+    {
+      "id": "ir-invalid-en-7",
+      "family": null,
+      "language": "en",
+      "input": {
+        "text": "Let me have the preliminary amount for this selection.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": true
+      }
+    },
+    {
+      "id": "ir-invalid-en-8",
+      "family": null,
+      "language": "en",
+      "input": {
+        "text": "What would the selected items come to, roughly?",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "ir-invalid-zh-1",
+      "family": null,
+      "language": "zh",
+      "input": {
+        "text": "先把这篮东西大概需要的钱显示一下。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      }
+    },
+    {
+      "id": "ir-invalid-zh-2",
+      "family": null,
+      "language": "zh",
+      "input": {
+        "text": "这份清单的暂估费用能给我看看吗？",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": null
+      }
+    },
+    {
+      "id": "ir-invalid-zh-3",
+      "family": null,
+      "language": "zh",
+      "input": {
+        "text": "我想过目一下这次选择的参考总金额。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 0
+      }
+    },
+    {
+      "id": "ir-invalid-zh-4",
+      "family": null,
+      "language": "zh",
+      "input": {
+        "text": "不办理购买，先告诉我大概总费用。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": -2
+      }
+    },
+    {
+      "id": "ir-invalid-zh-5",
+      "family": null,
+      "language": "zh",
+      "input": {
+        "text": "麻烦把购物清单的暂估合计列出来。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": 1.75
+      }
+    },
+    {
+      "id": "ir-invalid-zh-6",
+      "family": null,
+      "language": "zh",
+      "input": {
+        "text": "不用改东西，先给我个大概价钱。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": "9"
+      }
+    },
+    {
+      "id": "ir-invalid-zh-7",
+      "family": null,
+      "language": "zh",
+      "input": {
+        "text": "当前选中的商品大概要付多少？",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": false
+      }
+    },
+    {
+      "id": "ir-invalid-zh-8",
+      "family": null,
+      "language": "zh",
+      "input": {
+        "text": "只做费用估算，让我看看预计要花多少钱。",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ],
+        "confirmedUpdatedQuantity": [
+          3
+        ]
+      }
+    }
+  ]
+}

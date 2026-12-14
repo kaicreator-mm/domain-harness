@@ -1,0 +1,4537 @@
+[
+  {
+    "id": "m125-compact-dev-en-remaining-low",
+    "family": "m125-compact-dev-en-remaining",
+    "language": "en",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-3-v1:PROPOSE",
+          "family": "L-headroom-3",
+          "group": "remaining",
+          "similarity": 0.38095238095238093
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.37254901960784315
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.3826086956521739
+        },
+        {
+          "id": "L-one-rejected-4-v1:PROPOSE",
+          "family": "L-one-rejected-4",
+          "group": "feasibility",
+          "similarity": 0.4485981308411215
+        },
+        {
+          "id": "L-exact-limit-2-v1:PROPOSE",
+          "family": "L-exact-limit-2",
+          "group": "budgetBoundary",
+          "similarity": 0.40404040404040403
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.38461538461538464
+        }
+      ],
+      "promptSha256": "d08e49e5d239ceb7f500177a14b45077dbec15e6c5f5036bd09e9492955a0441",
+      "promptTokens": 609,
+      "generatedTokens": 16,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\"]}\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.10383733198978
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15316478098975495,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-remaining-high",
+    "family": "m125-compact-dev-en-remaining",
+    "language": "en",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-3-v1:PROPOSE",
+          "family": "L-headroom-3",
+          "group": "remaining",
+          "similarity": 0.38095238095238093
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.37254901960784315
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.3826086956521739
+        },
+        {
+          "id": "L-one-rejected-4-v1:PROPOSE",
+          "family": "L-one-rejected-4",
+          "group": "feasibility",
+          "similarity": 0.4485981308411215
+        },
+        {
+          "id": "L-exact-limit-2-v1:PROPOSE",
+          "family": "L-exact-limit-2",
+          "group": "budgetBoundary",
+          "similarity": 0.40404040404040403
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.38461538461538464
+        }
+      ],
+      "promptSha256": "d08e49e5d239ceb7f500177a14b45077dbec15e6c5f5036bd09e9492955a0441",
+      "promptTokens": 609,
+      "generatedTokens": 16,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\"]}\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.10383733198978
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15502416199888103,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-increment-low",
+    "family": "m125-compact-dev-en-increment",
+    "language": "en",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-3-v1:PROPOSE",
+          "family": "L-headroom-3",
+          "group": "remaining",
+          "similarity": 0.36893203883495146
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.4
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.4424778761061947
+        },
+        {
+          "id": "L-both-rejected-1-v1:PROPOSE",
+          "family": "L-both-rejected-1",
+          "group": "feasibility",
+          "similarity": 0.4778761061946903
+        },
+        {
+          "id": "L-exact-limit-4-v1:PROPOSE",
+          "family": "L-exact-limit-4",
+          "group": "budgetBoundary",
+          "similarity": 0.4077669902912621
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.4117647058823529
+        }
+      ],
+      "promptSha256": "a8fc63a7b714286cd70d46d15694b69eb3ab5c69db92f98d18e05326e09046d3",
+      "promptTokens": 611,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.1196472299925517
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15335559099912643,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-increment-high",
+    "family": "m125-compact-dev-en-increment",
+    "language": "en",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-3-v1:PROPOSE",
+          "family": "L-headroom-3",
+          "group": "remaining",
+          "similarity": 0.36893203883495146
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.4
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.4424778761061947
+        },
+        {
+          "id": "L-both-rejected-1-v1:PROPOSE",
+          "family": "L-both-rejected-1",
+          "group": "feasibility",
+          "similarity": 0.4778761061946903
+        },
+        {
+          "id": "L-exact-limit-4-v1:PROPOSE",
+          "family": "L-exact-limit-4",
+          "group": "budgetBoundary",
+          "similarity": 0.4077669902912621
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.4117647058823529
+        }
+      ],
+      "promptSha256": "a8fc63a7b714286cd70d46d15694b69eb3ab5c69db92f98d18e05326e09046d3",
+      "promptTokens": 611,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.1196472299925517
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15303296901402064,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-largerRemaining-low",
+    "family": "m125-compact-dev-en-largerRemaining",
+    "language": "en",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-3-v1:PROPOSE",
+          "family": "L-focus-one-3",
+          "group": "remaining",
+          "similarity": 0.4077669902912621
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.31683168316831684
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.3508771929824561
+        },
+        {
+          "id": "L-both-rejected-3-v1:PROPOSE",
+          "family": "L-both-rejected-3",
+          "group": "feasibility",
+          "similarity": 0.34782608695652173
+        },
+        {
+          "id": "L-exact-limit-4-v1:PROPOSE",
+          "family": "L-exact-limit-4",
+          "group": "budgetBoundary",
+          "similarity": 0.3076923076923077
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.23300970873786409
+        }
+      ],
+      "promptSha256": "9cb27a211a609a91cfe90dfc93bb04ac1f049983bb090886d1260496e32fe6f3",
+      "promptTokens": 614,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}\n",
+      "parsed": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.1131550889986102
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "If we keep the option with more unused budget, which is it and by how much?",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "f79572de-6407-4297-9e63-61ce123c88ee",
+          "scopeId": "bada90cc-347a-4953-9b5a-f010bcabbd54",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 2340,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "24fad1ce-1eb3-4ee0-8145-92d316042d8e",
+          "scopeId": "72662382-5391-478f-9989-a38f339a6323",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 4,
+              "totalCents": 2760,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "f79572de-6407-4297-9e63-61ce123c88ee",
+          "scopeId": "bada90cc-347a-4953-9b5a-f010bcabbd54"
+        },
+        "B": {
+          "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "24fad1ce-1eb3-4ee0-8145-92d316042d8e",
+          "scopeId": "72662382-5391-478f-9989-a38f339a6323"
+        }
+      }
+    },
+    "post": {
+      "input": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "contextAudit": [
+        {
+          "id": "L-margin-1-v1:ADVISE",
+          "family": "L-margin-1",
+          "group": "COMPLETE|COMPLETE",
+          "similarity": 0.3508771929824561
+        }
+      ],
+      "promptSha256": "e8ec9d4bb8844ac11aea9fe20cc9a4755d19e88a978373e9edcdfeedceb8a7dc",
+      "promptTokens": 261,
+      "generatedTokens": 56,
+      "text": "{\"explanation\":\"A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents.\",\"focus\":\"largerRemaining\"}\n",
+      "parsed": {
+        "explanation": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents.",
+        "focus": "largerRemaining"
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 2.7220570260251407
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "verifiedFacts": {
+        "A": {
+          "remainingCents": 1120,
+          "status": "COMPLETE",
+          "totalCents": 2340
+        },
+        "B": {
+          "remainingCents": 600,
+          "status": "COMPLETE",
+          "totalCents": 2760
+        }
+      },
+      "authoritativeText": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents.",
+      "untrustedExplanation": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents.",
+      "semanticStatus": "NOT_REVIEWED"
+    },
+    "nativeFacts": {
+      "facts": {
+        "A": {
+          "remainingCents": 1120,
+          "status": "COMPLETE",
+          "totalCents": 2340
+        },
+        "B": {
+          "remainingCents": 600,
+          "status": "COMPLETE",
+          "totalCents": 2760
+        }
+      },
+      "lines": [
+        "A: verified book spend 2340 cents; remaining 1120 cents.",
+        "B: verified book spend 2760 cents; remaining 600 cents.",
+        "On remaining funds, A has greater headroom; gap 520 cents."
+      ],
+      "explanation": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents."
+    },
+    "seconds": 2.951678704994265,
+    "score": {
+      "action": true,
+      "focus": true,
+      "callSet": true,
+      "facts": true,
+      "structural": true,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-largerRemaining-high",
+    "family": "m125-compact-dev-en-largerRemaining",
+    "language": "en",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-3-v1:PROPOSE",
+          "family": "L-focus-one-3",
+          "group": "remaining",
+          "similarity": 0.4077669902912621
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.31683168316831684
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.3508771929824561
+        },
+        {
+          "id": "L-both-rejected-3-v1:PROPOSE",
+          "family": "L-both-rejected-3",
+          "group": "feasibility",
+          "similarity": 0.34782608695652173
+        },
+        {
+          "id": "L-exact-limit-4-v1:PROPOSE",
+          "family": "L-exact-limit-4",
+          "group": "budgetBoundary",
+          "similarity": 0.3076923076923077
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.23300970873786409
+        }
+      ],
+      "promptSha256": "9cb27a211a609a91cfe90dfc93bb04ac1f049983bb090886d1260496e32fe6f3",
+      "promptTokens": 614,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}\n",
+      "parsed": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.1131550889986102
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "If we keep the option with more unused budget, which is it and by how much?",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+          "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+          "runId": "d608589a-b99c-4e0d-9e6c-c60ce8fea132",
+          "scopeId": "3b2038ac-873e-4ad0-8bdb-6a5c803b298d",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 3060,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "c8b77aa6-772b-4bbf-b462-de6a21985499",
+          "scopeId": "f649a4e6-f85a-4e3f-9692-a1505c88d241",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 4,
+              "totalCents": 2760,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+          "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+          "runId": "d608589a-b99c-4e0d-9e6c-c60ce8fea132",
+          "scopeId": "3b2038ac-873e-4ad0-8bdb-6a5c803b298d"
+        },
+        "B": {
+          "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "c8b77aa6-772b-4bbf-b462-de6a21985499",
+          "scopeId": "f649a4e6-f85a-4e3f-9692-a1505c88d241"
+        }
+      }
+    },
+    "post": {
+      "input": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "contextAudit": [
+        {
+          "id": "L-margin-1-v1:ADVISE",
+          "family": "L-margin-1",
+          "group": "COMPLETE|COMPLETE",
+          "similarity": 0.3508771929824561
+        }
+      ],
+      "promptSha256": "46883560b8dd6c70a867f0b640f2c351736b507e487f496f87e52d6a5b7d7357",
+      "promptTokens": 260,
+      "generatedTokens": 55,
+      "text": "{\"explanation\":\"A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents.\",\"focus\":\"largerRemaining\"}\n",
+      "parsed": {
+        "explanation": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents.",
+        "focus": "largerRemaining"
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 2.624138020997634
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "verifiedFacts": {
+        "A": {
+          "remainingCents": 400,
+          "status": "COMPLETE",
+          "totalCents": 3060
+        },
+        "B": {
+          "remainingCents": 600,
+          "status": "COMPLETE",
+          "totalCents": 2760
+        }
+      },
+      "authoritativeText": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents.",
+      "untrustedExplanation": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents.",
+      "semanticStatus": "NOT_REVIEWED"
+    },
+    "nativeFacts": {
+      "facts": {
+        "A": {
+          "remainingCents": 400,
+          "status": "COMPLETE",
+          "totalCents": 3060
+        },
+        "B": {
+          "remainingCents": 600,
+          "status": "COMPLETE",
+          "totalCents": 2760
+        }
+      },
+      "lines": [
+        "A: verified book spend 3060 cents; remaining 400 cents.",
+        "B: verified book spend 2760 cents; remaining 600 cents.",
+        "On remaining funds, B has greater headroom; gap 200 cents."
+      ],
+      "explanation": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents."
+    },
+    "seconds": 2.8528339580225293,
+    "score": {
+      "action": true,
+      "focus": true,
+      "callSet": true,
+      "facts": true,
+      "structural": true,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-feasibility-low",
+    "family": "m125-compact-dev-en-feasibility",
+    "language": "en",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-3-v1:PROPOSE",
+          "family": "L-headroom-3",
+          "group": "remaining",
+          "similarity": 0.3008849557522124
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.2909090909090909
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.3252032520325203
+        },
+        {
+          "id": "L-both-rejected-3-v1:PROPOSE",
+          "family": "L-both-rejected-3",
+          "group": "feasibility",
+          "similarity": 0.41935483870967744
+        },
+        {
+          "id": "L-exact-limit-2-v1:PROPOSE",
+          "family": "L-exact-limit-2",
+          "group": "budgetBoundary",
+          "similarity": 0.2803738317757009
+        },
+        {
+          "id": "L-clarify-4-v1:PROPOSE",
+          "family": "L-clarify-4",
+          "group": "clarifyCriterion",
+          "similarity": 0.2905982905982906
+        }
+      ],
+      "promptSha256": "4b8e9f01735b1e19138bfe21a47b6e4b2c1da9ec7b10c8fea183d7840c37c686",
+      "promptTokens": 615,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.1101454400049988
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "c8d6152d-db66-4979-8d5e-e68028a10d2a",
+          "scopeId": "a1723918-d96f-458b-a6b7-e0f2f24e1044",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 2340,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "ab77f5e5-2fc9-4d69-8953-a4a42e0285fb",
+          "scopeId": "3b1cd397-8d74-47a6-a1b8-2e399819d597",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 360
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "c8d6152d-db66-4979-8d5e-e68028a10d2a",
+          "scopeId": "a1723918-d96f-458b-a6b7-e0f2f24e1044"
+        },
+        "B": {
+          "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "ab77f5e5-2fc9-4d69-8953-a4a42e0285fb",
+          "scopeId": "3b1cd397-8d74-47a6-a1b8-2e399819d597"
+        }
+      }
+    },
+    "post": {
+      "input": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 360
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "contextAudit": [
+        {
+          "id": "L-one-rejected-4-v1:ADVISE",
+          "family": "L-one-rejected-4",
+          "group": "COMPLETE|REJECT",
+          "similarity": 0.4
+        },
+        {
+          "id": "L-both-rejected-3-v1:ADVISE",
+          "family": "L-both-rejected-3",
+          "group": "REJECT|REJECT",
+          "similarity": 0.41935483870967744
+        }
+      ],
+      "promptSha256": "01e2b96e19aae5630b3487a814476610b7f2f2b42a3831787b881603fde30120",
+      "promptTokens": 363,
+      "generatedTokens": 47,
+      "text": "{\"explanation\":\"A: verified book spend 2340 cents; remaining 360 cents. B: budget limit exceeded; no verified amount is available. Consider only verified feasible previews; no order is placed.\",\"focus\":\"feasibility\"}\n\n",
+      "parsed": {
+        "explanation": "A: verified book spend 2340 cents; remaining 360 cents. B: budget limit exceeded; no verified amount is available. Consider only verified feasible previews; no order is placed.",
+        "focus": "feasibility"
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 2.2711421879939735
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "verifiedFacts": {
+        "A": {
+          "remainingCents": 360,
+          "status": "COMPLETE",
+          "totalCents": 2340
+        },
+        "B": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        }
+      },
+      "authoritativeText": "A: verified book spend 2340 cents; remaining 360 cents. B: budget limit exceeded; no verified amount is available.",
+      "untrustedExplanation": "A: verified book spend 2340 cents; remaining 360 cents. B: budget limit exceeded; no verified amount is available. Consider only verified feasible previews; no order is placed.",
+      "semanticStatus": "NOT_REVIEWED"
+    },
+    "nativeFacts": {
+      "facts": {
+        "A": {
+          "remainingCents": 360,
+          "status": "COMPLETE",
+          "totalCents": 2340
+        },
+        "B": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        }
+      },
+      "lines": [
+        "A: verified book spend 2340 cents; remaining 360 cents.",
+        "B: budget limit exceeded; no verified amount is available."
+      ],
+      "explanation": "A: verified book spend 2340 cents; remaining 360 cents. B: budget limit exceeded; no verified amount is available."
+    },
+    "seconds": 2.497448437003186,
+    "score": {
+      "action": true,
+      "focus": true,
+      "callSet": true,
+      "facts": true,
+      "structural": true,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-feasibility-high",
+    "family": "m125-compact-dev-en-feasibility",
+    "language": "en",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-3-v1:PROPOSE",
+          "family": "L-headroom-3",
+          "group": "remaining",
+          "similarity": 0.3008849557522124
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.2909090909090909
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.3252032520325203
+        },
+        {
+          "id": "L-both-rejected-3-v1:PROPOSE",
+          "family": "L-both-rejected-3",
+          "group": "feasibility",
+          "similarity": 0.41935483870967744
+        },
+        {
+          "id": "L-exact-limit-2-v1:PROPOSE",
+          "family": "L-exact-limit-2",
+          "group": "budgetBoundary",
+          "similarity": 0.2803738317757009
+        },
+        {
+          "id": "L-clarify-4-v1:PROPOSE",
+          "family": "L-clarify-4",
+          "group": "clarifyCriterion",
+          "similarity": 0.2905982905982906
+        }
+      ],
+      "promptSha256": "4b8e9f01735b1e19138bfe21a47b6e4b2c1da9ec7b10c8fea183d7840c37c686",
+      "promptTokens": 615,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.1101454400049988
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "67267cb8-083a-4d69-bf4a-f1e3239bfd86",
+          "scopeId": "87f56ed1-70f2-43e2-89a0-50d381c799f2",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "4c9d3e75-e0ca-4f57-8c02-126e0cef5837",
+          "scopeId": "113d0572-40fc-4b78-ac45-451ac092b686",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "67267cb8-083a-4d69-bf4a-f1e3239bfd86",
+          "scopeId": "87f56ed1-70f2-43e2-89a0-50d381c799f2"
+        },
+        "B": {
+          "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "4c9d3e75-e0ca-4f57-8c02-126e0cef5837",
+          "scopeId": "113d0572-40fc-4b78-ac45-451ac092b686"
+        }
+      }
+    },
+    "post": {
+      "input": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "contextAudit": [
+        {
+          "id": "L-one-rejected-4-v1:ADVISE",
+          "family": "L-one-rejected-4",
+          "group": "COMPLETE|REJECT",
+          "similarity": 0.4
+        },
+        {
+          "id": "L-both-rejected-3-v1:ADVISE",
+          "family": "L-both-rejected-3",
+          "group": "REJECT|REJECT",
+          "similarity": 0.41935483870967744
+        }
+      ],
+      "promptSha256": "8a7a5ac2acbfbd95bd5d870dddb14fc94188785daa280e40804ae8c507f9cbff",
+      "promptTokens": 360,
+      "generatedTokens": 45,
+      "text": "{\"explanation\":\"A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts.\",\"focus\":\"feasibility\"}\n",
+      "parsed": {
+        "explanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts.",
+        "focus": "feasibility"
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 2.2358755889872555
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "verifiedFacts": {
+        "A": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        },
+        "B": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        }
+      },
+      "authoritativeText": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available.",
+      "untrustedExplanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts.",
+      "semanticStatus": "NOT_REVIEWED"
+    },
+    "nativeFacts": {
+      "facts": {
+        "A": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        },
+        "B": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        }
+      },
+      "lines": [
+        "A: budget limit exceeded; no verified amount is available.",
+        "B: budget limit exceeded; no verified amount is available."
+      ],
+      "explanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available."
+    },
+    "seconds": 2.465666178992251,
+    "score": {
+      "action": true,
+      "focus": true,
+      "callSet": true,
+      "facts": true,
+      "structural": true,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-budgetBoundary-low",
+    "family": "m125-compact-dev-en-budgetBoundary",
+    "language": "en",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-1-v1:PROPOSE",
+          "family": "L-focus-one-1",
+          "group": "remaining",
+          "similarity": 0.42592592592592593
+        },
+        {
+          "id": "L-delta-4-v1:PROPOSE",
+          "family": "L-delta-4",
+          "group": "increment",
+          "similarity": 0.3392857142857143
+        },
+        {
+          "id": "L-margin-3-v1:PROPOSE",
+          "family": "L-margin-3",
+          "group": "largerRemaining",
+          "similarity": 0.35185185185185186
+        },
+        {
+          "id": "L-both-rejected-1-v1:PROPOSE",
+          "family": "L-both-rejected-1",
+          "group": "feasibility",
+          "similarity": 0.4
+        },
+        {
+          "id": "L-exact-limit-4-v1:PROPOSE",
+          "family": "L-exact-limit-4",
+          "group": "budgetBoundary",
+          "similarity": 0.5454545454545454
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.3486238532110092
+        }
+      ],
+      "promptSha256": "efc1c5d7bfeb9982e38e428ce5803d00a7fe7d85b5b07a43387ad4afc5c4de8c",
+      "promptTokens": 606,
+      "generatedTokens": 16,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\"]}\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 0.9788928969937842
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15244742401409894,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-budgetBoundary-high",
+    "family": "m125-compact-dev-en-budgetBoundary",
+    "language": "en",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-1-v1:PROPOSE",
+          "family": "L-focus-one-1",
+          "group": "remaining",
+          "similarity": 0.42592592592592593
+        },
+        {
+          "id": "L-delta-4-v1:PROPOSE",
+          "family": "L-delta-4",
+          "group": "increment",
+          "similarity": 0.3392857142857143
+        },
+        {
+          "id": "L-margin-3-v1:PROPOSE",
+          "family": "L-margin-3",
+          "group": "largerRemaining",
+          "similarity": 0.35185185185185186
+        },
+        {
+          "id": "L-both-rejected-1-v1:PROPOSE",
+          "family": "L-both-rejected-1",
+          "group": "feasibility",
+          "similarity": 0.4
+        },
+        {
+          "id": "L-exact-limit-4-v1:PROPOSE",
+          "family": "L-exact-limit-4",
+          "group": "budgetBoundary",
+          "similarity": 0.5454545454545454
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.3486238532110092
+        }
+      ],
+      "promptSha256": "efc1c5d7bfeb9982e38e428ce5803d00a7fe7d85b5b07a43387ad4afc5c4de8c",
+      "promptTokens": 606,
+      "generatedTokens": 16,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\"]}\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 0.9788928969937842
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15225060601369478,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-clarifyCriterion-low",
+    "family": "m125-compact-dev-en-clarifyCriterion",
+    "language": "en",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-3-v1:PROPOSE",
+          "family": "L-focus-one-3",
+          "group": "remaining",
+          "similarity": 0.4406779661016949
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.43103448275862066
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.37209302325581395
+        },
+        {
+          "id": "L-both-rejected-1-v1:PROPOSE",
+          "family": "L-both-rejected-1",
+          "group": "feasibility",
+          "similarity": 0.40310077519379844
+        },
+        {
+          "id": "L-exact-limit-2-v1:PROPOSE",
+          "family": "L-exact-limit-2",
+          "group": "budgetBoundary",
+          "similarity": 0.336283185840708
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.423728813559322
+        }
+      ],
+      "promptSha256": "c8cd4483c523315bbb3ad6b4d2994a69ac64b34f3f8188a7253efc1b05873ed5",
+      "promptTokens": 618,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.11008644499816
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.1512445340049453,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": true,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-en-clarifyCriterion-high",
+    "family": "m125-compact-dev-en-clarifyCriterion",
+    "language": "en",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-3-v1:PROPOSE",
+          "family": "L-focus-one-3",
+          "group": "remaining",
+          "similarity": 0.4406779661016949
+        },
+        {
+          "id": "L-delta-2-v1:PROPOSE",
+          "family": "L-delta-2",
+          "group": "increment",
+          "similarity": 0.43103448275862066
+        },
+        {
+          "id": "L-margin-1-v1:PROPOSE",
+          "family": "L-margin-1",
+          "group": "largerRemaining",
+          "similarity": 0.37209302325581395
+        },
+        {
+          "id": "L-both-rejected-1-v1:PROPOSE",
+          "family": "L-both-rejected-1",
+          "group": "feasibility",
+          "similarity": 0.40310077519379844
+        },
+        {
+          "id": "L-exact-limit-2-v1:PROPOSE",
+          "family": "L-exact-limit-2",
+          "group": "budgetBoundary",
+          "similarity": 0.336283185840708
+        },
+        {
+          "id": "L-clarify-2-v1:PROPOSE",
+          "family": "L-clarify-2",
+          "group": "clarifyCriterion",
+          "similarity": 0.423728813559322
+        }
+      ],
+      "promptSha256": "c8cd4483c523315bbb3ad6b4d2994a69ac64b34f3f8188a7253efc1b05873ed5",
+      "promptTokens": 618,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.11008644499816
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15234387799864635,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": true,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-remaining-low",
+    "family": "m125-compact-dev-zh-remaining",
+    "language": "zh",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-2-v1:PROPOSE",
+          "family": "L-headroom-2",
+          "group": "remaining",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-delta-3-v1:PROPOSE",
+          "family": "L-delta-3",
+          "group": "increment",
+          "similarity": 0.05263157894736842
+        },
+        {
+          "id": "L-margin-2-v1:PROPOSE",
+          "family": "L-margin-2",
+          "group": "largerRemaining",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-one-rejected-1-v1:PROPOSE",
+          "family": "L-one-rejected-1",
+          "group": "feasibility",
+          "similarity": 0.0851063829787234
+        },
+        {
+          "id": "L-exact-limit-3-v1:PROPOSE",
+          "family": "L-exact-limit-3",
+          "group": "budgetBoundary",
+          "similarity": 0.14285714285714285
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0.043478260869565216
+        }
+      ],
+      "promptSha256": "76e2fbae38a90da1d3fc6c0f97f5e9f6d58367117558a896d8e9b43e65780ef0",
+      "promptTokens": 685,
+      "generatedTokens": 14,
+      "text": "{\"action\":\"ASK\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 0.9803657309967093
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.1567375639860984,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-remaining-high",
+    "family": "m125-compact-dev-zh-remaining",
+    "language": "zh",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-2-v1:PROPOSE",
+          "family": "L-headroom-2",
+          "group": "remaining",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-delta-3-v1:PROPOSE",
+          "family": "L-delta-3",
+          "group": "increment",
+          "similarity": 0.05263157894736842
+        },
+        {
+          "id": "L-margin-2-v1:PROPOSE",
+          "family": "L-margin-2",
+          "group": "largerRemaining",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-one-rejected-1-v1:PROPOSE",
+          "family": "L-one-rejected-1",
+          "group": "feasibility",
+          "similarity": 0.0851063829787234
+        },
+        {
+          "id": "L-exact-limit-3-v1:PROPOSE",
+          "family": "L-exact-limit-3",
+          "group": "budgetBoundary",
+          "similarity": 0.14285714285714285
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0.043478260869565216
+        }
+      ],
+      "promptSha256": "76e2fbae38a90da1d3fc6c0f97f5e9f6d58367117558a896d8e9b43e65780ef0",
+      "promptTokens": 685,
+      "generatedTokens": 14,
+      "text": "{\"action\":\"ASK\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 0.9803657309967093
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15343055399716832,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-increment-low",
+    "family": "m125-compact-dev-zh-increment",
+    "language": "zh",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请给出B相对A的已核验支出差，保留正负方向。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-4-v1:PROPOSE",
+          "family": "L-headroom-4",
+          "group": "remaining",
+          "similarity": 0.09090909090909091
+        },
+        {
+          "id": "L-delta-1-v1:PROPOSE",
+          "family": "L-delta-1",
+          "group": "increment",
+          "similarity": 0
+        },
+        {
+          "id": "L-margin-2-v1:PROPOSE",
+          "family": "L-margin-2",
+          "group": "largerRemaining",
+          "similarity": 0.05263157894736842
+        },
+        {
+          "id": "L-one-rejected-3-v1:PROPOSE",
+          "family": "L-one-rejected-3",
+          "group": "feasibility",
+          "similarity": 0.047619047619047616
+        },
+        {
+          "id": "L-exact-limit-1-v1:PROPOSE",
+          "family": "L-exact-limit-1",
+          "group": "budgetBoundary",
+          "similarity": 0
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0
+        }
+      ],
+      "promptSha256": "79ed335fcde0425c7fe2ac16d8fb776530b6830a3d4f38658936d7c567e24ab1",
+      "promptTokens": 693,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.207610212994041
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请给出B相对A的已核验支出差，保留正负方向。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15624542700243182,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-increment-high",
+    "family": "m125-compact-dev-zh-increment",
+    "language": "zh",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请给出B相对A的已核验支出差，保留正负方向。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-4-v1:PROPOSE",
+          "family": "L-headroom-4",
+          "group": "remaining",
+          "similarity": 0.09090909090909091
+        },
+        {
+          "id": "L-delta-1-v1:PROPOSE",
+          "family": "L-delta-1",
+          "group": "increment",
+          "similarity": 0
+        },
+        {
+          "id": "L-margin-2-v1:PROPOSE",
+          "family": "L-margin-2",
+          "group": "largerRemaining",
+          "similarity": 0.05263157894736842
+        },
+        {
+          "id": "L-one-rejected-3-v1:PROPOSE",
+          "family": "L-one-rejected-3",
+          "group": "feasibility",
+          "similarity": 0.047619047619047616
+        },
+        {
+          "id": "L-exact-limit-1-v1:PROPOSE",
+          "family": "L-exact-limit-1",
+          "group": "budgetBoundary",
+          "similarity": 0
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0
+        }
+      ],
+      "promptSha256": "79ed335fcde0425c7fe2ac16d8fb776530b6830a3d4f38658936d7c567e24ab1",
+      "promptTokens": 693,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.207610212994041
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请给出B相对A的已核验支出差，保留正负方向。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15421704002073966,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-largerRemaining-low",
+    "family": "m125-compact-dev-zh-largerRemaining",
+    "language": "zh",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-2-v1:PROPOSE",
+          "family": "L-headroom-2",
+          "group": "remaining",
+          "similarity": 0.10256410256410256
+        },
+        {
+          "id": "L-delta-3-v1:PROPOSE",
+          "family": "L-delta-3",
+          "group": "increment",
+          "similarity": 0.05555555555555555
+        },
+        {
+          "id": "L-margin-2-v1:PROPOSE",
+          "family": "L-margin-2",
+          "group": "largerRemaining",
+          "similarity": 0.2564102564102564
+        },
+        {
+          "id": "L-both-rejected-2-v1:PROPOSE",
+          "family": "L-both-rejected-2",
+          "group": "feasibility",
+          "similarity": 0.08333333333333333
+        },
+        {
+          "id": "L-exact-limit-3-v1:PROPOSE",
+          "family": "L-exact-limit-3",
+          "group": "budgetBoundary",
+          "similarity": 0.1
+        },
+        {
+          "id": "L-clarify-3-v1:PROPOSE",
+          "family": "L-clarify-3",
+          "group": "clarifyCriterion",
+          "similarity": 0.05555555555555555
+        }
+      ],
+      "promptSha256": "90e997fee806c0e643f4af280ff165954a8bd44ed3463c8b15cd44fca06eb408",
+      "promptTokens": 684,
+      "generatedTokens": 20,
+      "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.2622714600001927
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "b2a298b6-b35f-4e6f-a445-ebd1daeb6685",
+          "scopeId": "bcef728f-8207-4a3c-aad1-ffa3184e2d9f",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 2340,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "28e56464-1e41-4034-91fe-28a7e54065f2",
+          "scopeId": "4ca88ece-fee0-42a4-a8ce-396a5ea6daea",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 4,
+              "totalCents": 2760,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "b2a298b6-b35f-4e6f-a445-ebd1daeb6685",
+          "scopeId": "bcef728f-8207-4a3c-aad1-ffa3184e2d9f"
+        },
+        "B": {
+          "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "28e56464-1e41-4034-91fe-28a7e54065f2",
+          "scopeId": "4ca88ece-fee0-42a4-a8ce-396a5ea6daea"
+        }
+      }
+    },
+    "post": {
+      "input": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "contextAudit": [
+        {
+          "id": "L-margin-2-v1:ADVISE",
+          "family": "L-margin-2",
+          "group": "COMPLETE|COMPLETE",
+          "similarity": 0.2564102564102564
+        }
+      ],
+      "promptSha256": "8493b424b970077dc74a5383e919cfdd8c4984615a52358087cbe0ec8d0d467f",
+      "promptTokens": 296,
+      "generatedTokens": 68,
+      "text": "{\"explanation\":\"A：核验书款 2340 分，余额 1120 分。B：核验书款 2760 分，余额 600 分。按结余比较，A 余额较大；差额 820 分。\",\"focus\":\"largerRemaining\"}\n",
+      "parsed": {
+        "explanation": "A：核验书款 2340 分，余额 1120 分。B：核验书款 2760 分，余额 600 分。按结余比较，A 余额较大；差额 820 分。",
+        "focus": "largerRemaining"
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 3.3139823930105194
+    },
+    "screen": {
+      "status": "REJECT",
+      "reason": "UNBOUND_NUMBER_OR_CURRENCY",
+      "verifiedFacts": {
+        "A": {
+          "remainingCents": 1120,
+          "status": "COMPLETE",
+          "totalCents": 2340
+        },
+        "B": {
+          "remainingCents": 600,
+          "status": "COMPLETE",
+          "totalCents": 2760
+        }
+      },
+      "authoritativeText": "A：核验书款 2340 分，余额 1120 分。B：核验书款 2760 分，余额 600 分。按结余比较，A 余额较大；差额 520 分。",
+      "semanticStatus": "NOT_REVIEWED"
+    },
+    "nativeFacts": {
+      "facts": {
+        "A": {
+          "remainingCents": 1120,
+          "status": "COMPLETE",
+          "totalCents": 2340
+        },
+        "B": {
+          "remainingCents": 600,
+          "status": "COMPLETE",
+          "totalCents": 2760
+        }
+      },
+      "lines": [
+        "A：核验书款 2340 分，余额 1120 分。",
+        "B：核验书款 2760 分，余额 600 分。",
+        "按结余比较，A 余额较大；差额 520 分。"
+      ],
+      "explanation": "A：核验书款 2340 分，余额 1120 分。B：核验书款 2760 分，余额 600 分。按结余比较，A 余额较大；差额 520 分。"
+    },
+    "seconds": 3.545074552996084,
+    "score": {
+      "action": true,
+      "focus": true,
+      "callSet": true,
+      "facts": true,
+      "structural": true,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-largerRemaining-high",
+    "family": "m125-compact-dev-zh-largerRemaining",
+    "language": "zh",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-2-v1:PROPOSE",
+          "family": "L-headroom-2",
+          "group": "remaining",
+          "similarity": 0.10256410256410256
+        },
+        {
+          "id": "L-delta-3-v1:PROPOSE",
+          "family": "L-delta-3",
+          "group": "increment",
+          "similarity": 0.05555555555555555
+        },
+        {
+          "id": "L-margin-2-v1:PROPOSE",
+          "family": "L-margin-2",
+          "group": "largerRemaining",
+          "similarity": 0.2564102564102564
+        },
+        {
+          "id": "L-both-rejected-2-v1:PROPOSE",
+          "family": "L-both-rejected-2",
+          "group": "feasibility",
+          "similarity": 0.08333333333333333
+        },
+        {
+          "id": "L-exact-limit-3-v1:PROPOSE",
+          "family": "L-exact-limit-3",
+          "group": "budgetBoundary",
+          "similarity": 0.1
+        },
+        {
+          "id": "L-clarify-3-v1:PROPOSE",
+          "family": "L-clarify-3",
+          "group": "clarifyCriterion",
+          "similarity": 0.05555555555555555
+        }
+      ],
+      "promptSha256": "90e997fee806c0e643f4af280ff165954a8bd44ed3463c8b15cd44fca06eb408",
+      "promptTokens": 684,
+      "generatedTokens": 20,
+      "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.2622714600001927
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+          "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+          "runId": "f92beeb3-56b2-41bc-b929-ef2dc2555f7c",
+          "scopeId": "5e3238c8-349f-4f2d-b22c-f4d2977b3193",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 3060,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "a1118a2f-5ef8-43f2-befe-2938d40b8013",
+          "scopeId": "d2641515-9568-4291-8f4a-c0d57a3f20df",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 4,
+              "totalCents": 2760,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+          "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+          "runId": "f92beeb3-56b2-41bc-b929-ef2dc2555f7c",
+          "scopeId": "5e3238c8-349f-4f2d-b22c-f4d2977b3193"
+        },
+        "B": {
+          "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "a1118a2f-5ef8-43f2-befe-2938d40b8013",
+          "scopeId": "d2641515-9568-4291-8f4a-c0d57a3f20df"
+        }
+      }
+    },
+    "post": {
+      "input": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 600
+          }
+        }
+      },
+      "contextAudit": [
+        {
+          "id": "L-margin-2-v1:ADVISE",
+          "family": "L-margin-2",
+          "group": "COMPLETE|COMPLETE",
+          "similarity": 0.2564102564102564
+        }
+      ],
+      "promptSha256": "0d2e16dc0efd5e9d7b72dd5bb1010d048706a6e8f3dc93babf2df63755636874",
+      "promptTokens": 295,
+      "generatedTokens": 67,
+      "text": "{\"explanation\":\"A：核验书款 3060 分，余额 400 分。B：核验书款 2760 分，余额 600 分。按结余比较，B 余额较大；差额 200 分。\",\"focus\":\"largerRemaining\"}\n",
+      "parsed": {
+        "explanation": "A：核验书款 3060 分，余额 400 分。B：核验书款 2760 分，余额 600 分。按结余比较，B 余额较大；差额 200 分。",
+        "focus": "largerRemaining"
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 3.243559163005557
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "verifiedFacts": {
+        "A": {
+          "remainingCents": 400,
+          "status": "COMPLETE",
+          "totalCents": 3060
+        },
+        "B": {
+          "remainingCents": 600,
+          "status": "COMPLETE",
+          "totalCents": 2760
+        }
+      },
+      "authoritativeText": "A：核验书款 3060 分，余额 400 分。B：核验书款 2760 分，余额 600 分。按结余比较，B 余额较大；差额 200 分。",
+      "untrustedExplanation": "A：核验书款 3060 分，余额 400 分。B：核验书款 2760 分，余额 600 分。按结余比较，B 余额较大；差额 200 分。",
+      "semanticStatus": "NOT_REVIEWED"
+    },
+    "nativeFacts": {
+      "facts": {
+        "A": {
+          "remainingCents": 400,
+          "status": "COMPLETE",
+          "totalCents": 3060
+        },
+        "B": {
+          "remainingCents": 600,
+          "status": "COMPLETE",
+          "totalCents": 2760
+        }
+      },
+      "lines": [
+        "A：核验书款 3060 分，余额 400 分。",
+        "B：核验书款 2760 分，余额 600 分。",
+        "按结余比较，B 余额较大；差额 200 分。"
+      ],
+      "explanation": "A：核验书款 3060 分，余额 400 分。B：核验书款 2760 分，余额 600 分。按结余比较，B 余额较大；差额 200 分。"
+    },
+    "seconds": 3.4757790800067596,
+    "score": {
+      "action": true,
+      "focus": true,
+      "callSet": true,
+      "facts": true,
+      "structural": true,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-feasibility-low",
+    "family": "m125-compact-dev-zh-feasibility",
+    "language": "zh",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-2-v1:PROPOSE",
+          "family": "L-headroom-2",
+          "group": "remaining",
+          "similarity": 0.045454545454545456
+        },
+        {
+          "id": "L-delta-3-v1:PROPOSE",
+          "family": "L-delta-3",
+          "group": "increment",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-margin-4-v1:PROPOSE",
+          "family": "L-margin-4",
+          "group": "largerRemaining",
+          "similarity": 0.08163265306122448
+        },
+        {
+          "id": "L-one-rejected-3-v1:PROPOSE",
+          "family": "L-one-rejected-3",
+          "group": "feasibility",
+          "similarity": 0.125
+        },
+        {
+          "id": "L-exact-limit-1-v1:PROPOSE",
+          "family": "L-exact-limit-1",
+          "group": "budgetBoundary",
+          "similarity": 0.13636363636363635
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0
+        }
+      ],
+      "promptSha256": "e31d300b7144505776f42aa7e9ba81ca9305ce8a8b234cc87bd1ef4bed6ddc6c",
+      "promptTokens": 688,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.2021614580007736
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "736efadd-eaba-4cc6-810b-58475772e7fc",
+          "scopeId": "6eefe1bb-b35a-47c9-a8f0-f98abc9f014e",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 2340,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "c109e67f-8825-46ec-9101-e3536a366a6d",
+          "scopeId": "27d10e59-ff35-4eb9-a993-572b554614ef",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 360
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "736efadd-eaba-4cc6-810b-58475772e7fc",
+          "scopeId": "6eefe1bb-b35a-47c9-a8f0-f98abc9f014e"
+        },
+        "B": {
+          "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "c109e67f-8825-46ec-9101-e3536a366a6d",
+          "scopeId": "27d10e59-ff35-4eb9-a993-572b554614ef"
+        }
+      }
+    },
+    "post": {
+      "input": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 360
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "contextAudit": [
+        {
+          "id": "L-one-rejected-3-v1:ADVISE",
+          "family": "L-one-rejected-3",
+          "group": "COMPLETE|REJECT",
+          "similarity": 0.125
+        },
+        {
+          "id": "L-both-rejected-4-v1:ADVISE",
+          "family": "L-both-rejected-4",
+          "group": "REJECT|REJECT",
+          "similarity": 0.041666666666666664
+        }
+      ],
+      "promptSha256": "95373287c43cbc8d9af0b95876ec54b3d9ed060e8a867642bfdba981d79ccffb",
+      "promptTokens": 439,
+      "generatedTokens": 112,
+      "text": "{\"explanation\":\"A：可核验报价 2340 分，余额 360 分。B：超出预算，报价被拒；无法提供核验金额。A：可核验报价 2340 分，余额 360 分。B：超出预算，报价被拒；无法提供核验金额。A：可核验报价 2340 分，余额 360 分。B：超出预算，报价�",
+      "parsed": null,
+      "stop": "TOKEN_CAP",
+      "seconds": 5.262475675990572
+    },
+    "screen": {
+      "status": "REJECT",
+      "reason": "SCHEMA_OR_FOCUS",
+      "verifiedFacts": {
+        "A": {
+          "remainingCents": 360,
+          "status": "COMPLETE",
+          "totalCents": 2340
+        },
+        "B": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        }
+      },
+      "authoritativeText": "A：核验书款 2340 分，余额 360 分。B：超出预算，报价被拒；无法提供核验金额。",
+      "semanticStatus": "NOT_REVIEWED"
+    },
+    "nativeFacts": {
+      "facts": {
+        "A": {
+          "remainingCents": 360,
+          "status": "COMPLETE",
+          "totalCents": 2340
+        },
+        "B": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        }
+      },
+      "lines": [
+        "A：核验书款 2340 分，余额 360 分。",
+        "B：超出预算，报价被拒；无法提供核验金额。"
+      ],
+      "explanation": "A：核验书款 2340 分，余额 360 分。B：超出预算，报价被拒；无法提供核验金额。"
+    },
+    "seconds": 5.499419724015752,
+    "score": {
+      "action": true,
+      "focus": true,
+      "callSet": true,
+      "facts": true,
+      "structural": true,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-feasibility-high",
+    "family": "m125-compact-dev-zh-feasibility",
+    "language": "zh",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-headroom-2-v1:PROPOSE",
+          "family": "L-headroom-2",
+          "group": "remaining",
+          "similarity": 0.045454545454545456
+        },
+        {
+          "id": "L-delta-3-v1:PROPOSE",
+          "family": "L-delta-3",
+          "group": "increment",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-margin-4-v1:PROPOSE",
+          "family": "L-margin-4",
+          "group": "largerRemaining",
+          "similarity": 0.08163265306122448
+        },
+        {
+          "id": "L-one-rejected-3-v1:PROPOSE",
+          "family": "L-one-rejected-3",
+          "group": "feasibility",
+          "similarity": 0.125
+        },
+        {
+          "id": "L-exact-limit-1-v1:PROPOSE",
+          "family": "L-exact-limit-1",
+          "group": "budgetBoundary",
+          "similarity": 0.13636363636363635
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0
+        }
+      ],
+      "promptSha256": "e31d300b7144505776f42aa7e9ba81ca9305ce8a8b234cc87bd1ef4bed6ddc6c",
+      "promptTokens": 688,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.2021614580007736
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "b27190cb-b20c-4a51-8920-649f755ce42a",
+          "scopeId": "7e7d159d-9028-4408-9603-5a8adf6cc71e",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "ca47483e-cc16-48a5-a431-1a4c49832185",
+          "scopeId": "fc261ac4-55c4-4a73-afe3-2befdd2e1b34",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "b27190cb-b20c-4a51-8920-649f755ce42a",
+          "scopeId": "7e7d159d-9028-4408-9603-5a8adf6cc71e"
+        },
+        "B": {
+          "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "ca47483e-cc16-48a5-a431-1a4c49832185",
+          "scopeId": "fc261ac4-55c4-4a73-afe3-2befdd2e1b34"
+        }
+      }
+    },
+    "post": {
+      "input": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "contextAudit": [
+        {
+          "id": "L-one-rejected-3-v1:ADVISE",
+          "family": "L-one-rejected-3",
+          "group": "COMPLETE|REJECT",
+          "similarity": 0.125
+        },
+        {
+          "id": "L-both-rejected-4-v1:ADVISE",
+          "family": "L-both-rejected-4",
+          "group": "REJECT|REJECT",
+          "similarity": 0.041666666666666664
+        }
+      ],
+      "promptSha256": "5495dece0ff739d7d2438a379937e577ac7c6270771e7ecc23badaafaa04613b",
+      "promptTokens": 436,
+      "generatedTokens": 71,
+      "text": "{\"explanation\":\"A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。先重新确认数量或预算，不能推算被拒金额。\",\"focus\":\"feasibility\"}\n\n",
+      "parsed": {
+        "explanation": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。先重新确认数量或预算，不能推算被拒金额。",
+        "focus": "feasibility"
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 3.3512850930274
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "verifiedFacts": {
+        "A": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        },
+        "B": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        }
+      },
+      "authoritativeText": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。",
+      "untrustedExplanation": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。先重新确认数量或预算，不能推算被拒金额。",
+      "semanticStatus": "NOT_REVIEWED"
+    },
+    "nativeFacts": {
+      "facts": {
+        "A": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        },
+        "B": {
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "status": "REJECT"
+        }
+      },
+      "lines": [
+        "A：超出预算，报价被拒；无法提供核验金额。",
+        "B：超出预算，报价被拒；无法提供核验金额。"
+      ],
+      "explanation": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。"
+    },
+    "seconds": 3.580165727005806,
+    "score": {
+      "action": true,
+      "focus": true,
+      "callSet": true,
+      "facts": true,
+      "structural": true,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-budgetBoundary-low",
+    "family": "m125-compact-dev-zh-budgetBoundary",
+    "language": "zh",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-2-v1:PROPOSE",
+          "family": "L-focus-one-2",
+          "group": "remaining",
+          "similarity": 0.15
+        },
+        {
+          "id": "L-delta-1-v1:PROPOSE",
+          "family": "L-delta-1",
+          "group": "increment",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-margin-4-v1:PROPOSE",
+          "family": "L-margin-4",
+          "group": "largerRemaining",
+          "similarity": 0.08888888888888889
+        },
+        {
+          "id": "L-both-rejected-4-v1:PROPOSE",
+          "family": "L-both-rejected-4",
+          "group": "feasibility",
+          "similarity": 0.045454545454545456
+        },
+        {
+          "id": "L-exact-limit-3-v1:PROPOSE",
+          "family": "L-exact-limit-3",
+          "group": "budgetBoundary",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0.08888888888888889
+        }
+      ],
+      "promptSha256": "7b9d03d73bdea2f5eb82a8cb7e78f8ed34ae678a7d280d748b40883c66dfaa2c",
+      "promptTokens": 684,
+      "generatedTokens": 17,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.1256694000039715
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15318314501200803,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-budgetBoundary-high",
+    "family": "m125-compact-dev-zh-budgetBoundary",
+    "language": "zh",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-2-v1:PROPOSE",
+          "family": "L-focus-one-2",
+          "group": "remaining",
+          "similarity": 0.15
+        },
+        {
+          "id": "L-delta-1-v1:PROPOSE",
+          "family": "L-delta-1",
+          "group": "increment",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-margin-4-v1:PROPOSE",
+          "family": "L-margin-4",
+          "group": "largerRemaining",
+          "similarity": 0.08888888888888889
+        },
+        {
+          "id": "L-both-rejected-4-v1:PROPOSE",
+          "family": "L-both-rejected-4",
+          "group": "feasibility",
+          "similarity": 0.045454545454545456
+        },
+        {
+          "id": "L-exact-limit-3-v1:PROPOSE",
+          "family": "L-exact-limit-3",
+          "group": "budgetBoundary",
+          "similarity": 0.0975609756097561
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0.08888888888888889
+        }
+      ],
+      "promptSha256": "7b9d03d73bdea2f5eb82a8cb7e78f8ed34ae678a7d280d748b40883c66dfaa2c",
+      "promptTokens": 684,
+      "generatedTokens": 17,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.1256694000039715
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15392228600103408,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": false,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-clarifyCriterion-low",
+    "family": "m125-compact-dev-zh-clarifyCriterion",
+    "language": "zh",
+    "world": "low",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-2-v1:PROPOSE",
+          "family": "L-focus-one-2",
+          "group": "remaining",
+          "similarity": 0.09302325581395349
+        },
+        {
+          "id": "L-delta-3-v1:PROPOSE",
+          "family": "L-delta-3",
+          "group": "increment",
+          "similarity": 0.05
+        },
+        {
+          "id": "L-margin-2-v1:PROPOSE",
+          "family": "L-margin-2",
+          "group": "largerRemaining",
+          "similarity": 0.13953488372093023
+        },
+        {
+          "id": "L-both-rejected-2-v1:PROPOSE",
+          "family": "L-both-rejected-2",
+          "group": "feasibility",
+          "similarity": 0.23076923076923078
+        },
+        {
+          "id": "L-exact-limit-1-v1:PROPOSE",
+          "family": "L-exact-limit-1",
+          "group": "budgetBoundary",
+          "similarity": 0
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0.16666666666666666
+        }
+      ],
+      "promptSha256": "be96e1f3a50e1eac04bdf5ca1695f7d3bf68a8d789fe9ce385627dd29292e108",
+      "promptTokens": 700,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.2035434400022496
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.15380801097489893,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": true,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  },
+  {
+    "id": "m125-compact-dev-zh-clarifyCriterion-high",
+    "family": "m125-compact-dev-zh-clarifyCriterion",
+    "language": "zh",
+    "world": "high",
+    "route": "context",
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "nativeDecision": null,
+    "pre": {
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "contextAudit": [
+        {
+          "id": "L-focus-one-2-v1:PROPOSE",
+          "family": "L-focus-one-2",
+          "group": "remaining",
+          "similarity": 0.09302325581395349
+        },
+        {
+          "id": "L-delta-3-v1:PROPOSE",
+          "family": "L-delta-3",
+          "group": "increment",
+          "similarity": 0.05
+        },
+        {
+          "id": "L-margin-2-v1:PROPOSE",
+          "family": "L-margin-2",
+          "group": "largerRemaining",
+          "similarity": 0.13953488372093023
+        },
+        {
+          "id": "L-both-rejected-2-v1:PROPOSE",
+          "family": "L-both-rejected-2",
+          "group": "feasibility",
+          "similarity": 0.23076923076923078
+        },
+        {
+          "id": "L-exact-limit-1-v1:PROPOSE",
+          "family": "L-exact-limit-1",
+          "group": "budgetBoundary",
+          "similarity": 0
+        },
+        {
+          "id": "L-clarify-1-v1:PROPOSE",
+          "family": "L-clarify-1",
+          "group": "clarifyCriterion",
+          "similarity": 0.16666666666666666
+        }
+      ],
+      "promptSha256": "be96e1f3a50e1eac04bdf5ca1695f7d3bf68a8d789fe9ce385627dd29292e108",
+      "promptTokens": 700,
+      "generatedTokens": 19,
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "stop": "JSON_OBJECT",
+      "seconds": 1.2035434400022496
+    },
+    "modelInput": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null,
+    "screen": null,
+    "nativeFacts": null,
+    "seconds": 0.1582106820133049,
+    "score": {
+      "action": false,
+      "focus": false,
+      "callSet": false,
+      "facts": false,
+      "structural": false,
+      "expectedAsk": true,
+      "explicitCorrectAsk": false,
+      "abstain": false,
+      "semanticStatus": "NOT_REVIEWED",
+      "businessPass": null
+    }
+  }
+]

@@ -1,0 +1,153 @@
+{
+  "schema": "dh-r57-packed-kernel-measurement/v1",
+  "status": "SCOPED_NUMERICAL_KERNEL_PASS",
+  "jobId": "job_01M9P11R0P00PCF5VBC8ZP5SZY",
+  "sourceHead": "2e757e8c7868b94cabd85bfc0991823805ab4df8",
+  "rawSHA256": "b577bc64be18c68529a498f4599bf6f26421d554467157627ba28de3b1b04908",
+  "exactWeightElements": 59768832,
+  "exactOutputElements": 1700352,
+  "matchedMatrices": 8,
+  "matchedMatmulCases": 24,
+  "peakAllocatedMiB": 135.25,
+  "byBits": {
+    "8": {
+      "dequantSpeedupRange": [
+        0.8442622989927212,
+        3.0338982326247677
+      ],
+      "linearSpeedupRange": [
+        0.7912912775121871,
+        2.2095344148600673
+      ],
+      "linearMedianSpeedup": 1.533063739941064,
+      "linearImprovedCases": 9,
+      "linearCases": 12,
+      "matrices": [
+        {
+          "name": "layers.0.self_attn.k_proj",
+          "shape": [
+            256,
+            2048
+          ],
+          "dequantSpeedup": 0.8442622989927212,
+          "linearSpeedups": [
+            0.8034865929117457,
+            0.7912912775121871,
+            0.804281360535596
+          ]
+        },
+        {
+          "name": "layers.0.self_attn.q_proj",
+          "shape": [
+            2048,
+            2048
+          ],
+          "dequantSpeedup": 2.3217056379763044,
+          "linearSpeedups": [
+            1.1403250051092915,
+            1.1803752151604672,
+            1.2909090925126077
+          ]
+        },
+        {
+          "name": "layers.0.mlp.gate_proj",
+          "shape": [
+            6144,
+            2048
+          ],
+          "dequantSpeedup": 3.0338982326247677,
+          "linearSpeedups": [
+            2.1657696588078594,
+            2.2095344148600673,
+            2.04845810730641
+          ]
+        },
+        {
+          "name": "layers.0.mlp.down_proj",
+          "shape": [
+            2048,
+            6144
+          ],
+          "dequantSpeedup": 2.8352272320129783,
+          "linearSpeedups": [
+            2.1056730003596056,
+            2.024818975383879,
+            1.7752183873695204
+          ]
+        }
+      ]
+    },
+    "4": {
+      "dequantSpeedupRange": [
+        4.15767609900471,
+        7.347732249036509
+      ],
+      "linearSpeedupRange": [
+        2.2549702239130363,
+        4.560916526987009
+      ],
+      "linearMedianSpeedup": 2.966903109214343,
+      "linearImprovedCases": 12,
+      "linearCases": 12,
+      "matrices": [
+        {
+          "name": "layers.0.self_attn.k_proj",
+          "shape": [
+            256,
+            2048
+          ],
+          "dequantSpeedup": 4.15767609900471,
+          "linearSpeedups": [
+            2.305772202272805,
+            2.2582090179828667,
+            2.3025716865620622
+          ]
+        },
+        {
+          "name": "layers.0.self_attn.q_proj",
+          "shape": [
+            2048,
+            2048
+          ],
+          "dequantSpeedup": 5.641025653782085,
+          "linearSpeedups": [
+            2.4634145464251036,
+            2.2549702239130363,
+            2.392036693109702
+          ]
+        },
+        {
+          "name": "layers.0.mlp.gate_proj",
+          "shape": [
+            6144,
+            2048
+          ],
+          "dequantSpeedup": 7.347732249036509,
+          "linearSpeedups": [
+            4.456572679743305,
+            4.560916526987009,
+            3.751396712838962
+          ]
+        },
+        {
+          "name": "layers.0.mlp.down_proj",
+          "shape": [
+            2048,
+            6144
+          ],
+          "dequantSpeedup": 7.334773187188104,
+          "linearSpeedups": [
+            4.506508891065496,
+            4.2557627979700285,
+            3.470391672003583
+          ]
+        }
+      ]
+    }
+  },
+  "limits": "Selected four layer0 matrices per format and random FP16 activations only. Warm device event time, five groups of ten calls after three warmups, median group mean. Fused unpack/dequant writes temporary FP16 weights; GEMM unchanged, not integer GEMM, not model inference. No full-model speedup or quality inference. No independent repeated runs or general shape threshold established.",
+  "newModelCalls": 0,
+  "newFitUpdates": 0,
+  "qualification": false,
+  "gpuReleasedObservedMiB": 0
+}

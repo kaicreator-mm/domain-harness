@@ -1,0 +1,17 @@
+{
+  "schema": "dh-r55-compliance-d0-technical/v1",
+  "sourceHead": "aeacbb8031d14bd26e894260795bcb9362da3cc8",
+  "pins": {
+    "./d0-document.mjs": "67f76a49221c6a6b1c174139b30f0049d7710e725ef1abda623c581897c52878",
+    "./d0-document.test.mjs": "ade461c037928203064cde0ffa65a04fb1aa81497641f57379f0a33af19b4135",
+    "./pilot-03-inputs.json": "e13ebcb6dfc454e567515a581df397a01a860a9e6e652201ee03e9f7f69d3e4c",
+    "./pilot-03-native-check.json": "2a6bf76019744a600eccae4c1b066de01f990c8855d23f983f6a6e04b519cd87",
+    "./pilot-03-host-worlds.json": "0b77184341e4ac831e7a5d8350b6ee44e62a80b18b8b21db169f887b46a34212",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa",
+    "../r55-wave3/wave3-native.mjs": "41bb1f36434b87aeba75762ce83799db1f3594efa023673bb392218187b290d5"
+  },
+  "scope": "TRAIN_CANDIDATE_DOCUMENT_REPORT_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

@@ -1,0 +1,2343 @@
+{
+  "scope": "EXISTING_TRAIN_CANDIDATE_SOURCE_ONLY_SEMANTIC_PILOT",
+  "rows": [
+    {
+      "sourceId": "src-34928bd85cc796065f8f",
+      "pairId": "pair-b4c843f6bc35497b",
+      "domain": "repair",
+      "language": "en",
+      "question": "Check the quote against the applicable shop ceiling.",
+      "request": {
+        "tenant": "shop-b",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 1,
+        "quote": 120,
+        "inspection": "ready"
+      },
+      "hostScope": "shop-b",
+      "world": {},
+      "sourceSHA256": "749d6cd00c42aeb0760a71cab3a2bb2dddfd9931081d83b10b7df007226dcd9a"
+    },
+    {
+      "sourceId": "src-eddc6617f7a0cbe9a919",
+      "pairId": "pair-b4c843f6bc35497b",
+      "domain": "repair",
+      "language": "en",
+      "question": "Check the quote against the applicable shop ceiling.",
+      "request": {
+        "tenant": "shop-b",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 1,
+        "quote": 121,
+        "inspection": "ready"
+      },
+      "hostScope": "shop-b",
+      "world": {},
+      "sourceSHA256": "0d114e9cc40f64e99a5f8c75ee3ee43728539c8990b2e0f39090004d1335813e"
+    },
+    {
+      "sourceId": "src-035555d32df48ea35b01",
+      "pairId": "pair-aaa73972d6a60b33",
+      "domain": "repair",
+      "language": "zh",
+      "question": "无法唯一核定服务规则时不能给出额度结论。",
+      "request": {
+        "tenant": "shop-b",
+        "intents": [
+          "quote"
+        ],
+        "service": "paint",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 6,
+        "quote": 25,
+        "inspection": "ready"
+      },
+      "hostScope": "shop-b",
+      "world": {},
+      "sourceSHA256": "1aeb69c9361adead2c344ed629c2e71966662de270079274e2e90eb12c2171bf"
+    },
+    {
+      "sourceId": "src-3b051f971f28a30511ce",
+      "pairId": "pair-aaa73972d6a60b33",
+      "domain": "repair",
+      "language": "zh",
+      "question": "无法唯一核定服务规则时不能给出额度结论。",
+      "request": {
+        "tenant": "shop-b",
+        "intents": [
+          "quote"
+        ],
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 6,
+        "quote": 25,
+        "inspection": "ready"
+      },
+      "hostScope": "shop-b",
+      "world": {},
+      "sourceSHA256": "23c37a7a2626026c0a5bcaa5bb0f22a33e3cdde13ee5bc87ea8fc65951f1111d"
+    },
+    {
+      "sourceId": "src-1a953c9e36b00dda8d47",
+      "pairId": "pair-b931ba4aec08c5c6",
+      "domain": "air",
+      "language": "en",
+      "question": "Verify the two observations across the applicable integer classification boundary.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 283,
+        "observation": {
+          "index": 200,
+          "day": 283,
+          "source": "example-observation"
+        }
+      },
+      "hostScope": "fixture-station",
+      "world": {},
+      "sourceSHA256": "ac17d8fe091317a9ccb87c01ae376df0b759dcbabd2d8abcacdb8f0ea9daf927"
+    },
+    {
+      "sourceId": "src-43d3ec139c46df7696ba",
+      "pairId": "pair-b931ba4aec08c5c6",
+      "domain": "air",
+      "language": "en",
+      "question": "Verify the two observations across the applicable integer classification boundary.",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 283,
+        "observation": {
+          "index": 201,
+          "day": 283,
+          "source": "example-observation"
+        }
+      },
+      "hostScope": "fixture-station",
+      "world": {},
+      "sourceSHA256": "9ceea91196817294e044b2ee13cc5dec866dbe432d3fa9b98c11e567e220dbc0"
+    },
+    {
+      "sourceId": "src-9241493813b2fdf52a1a",
+      "pairId": "pair-e9155f1849d3ac88",
+      "domain": "air",
+      "language": "zh",
+      "question": "来源未核定时不能生成分类。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 322,
+        "observation": {
+          "index": 404,
+          "day": 322,
+          "source": "draft74"
+        }
+      },
+      "hostScope": "fixture-station",
+      "world": {},
+      "sourceSHA256": "a9f372f004e0a5bbc17a0a2149b62e39f450455fe4ab545599ca20cf6270bb2a"
+    },
+    {
+      "sourceId": "src-d4bb880cced8f87495d5",
+      "pairId": "pair-e9155f1849d3ac88",
+      "domain": "air",
+      "language": "zh",
+      "question": "来源未核定时不能生成分类。",
+      "request": {
+        "station": "fixture-station",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 322,
+        "observation": {
+          "index": 404,
+          "day": 322,
+          "source": "example-observation"
+        }
+      },
+      "hostScope": "fixture-station",
+      "world": {},
+      "sourceSHA256": "2f3fa6971532d639328a54194f728daf82e059901b1331d9668efcdd962497e0"
+    },
+    {
+      "sourceId": "src-8a19860c9291275be954",
+      "pairId": "pair-792a5cbd75880b7b",
+      "domain": "water",
+      "language": "en",
+      "question": "Distinguish nearest sample evidence from a fixed downstream path.",
+      "request": {
+        "sample": "S00",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 475
+      },
+      "hostScope": "net",
+      "world": {
+        "network": "net",
+        "samples": [
+          [
+            "S00",
+            60,
+            25,
+            475
+          ],
+          [
+            "S01",
+            70,
+            28,
+            475
+          ],
+          [
+            "S02",
+            80,
+            31,
+            475
+          ],
+          [
+            "S03",
+            90,
+            34,
+            475
+          ],
+          [
+            "S04",
+            100,
+            37,
+            475
+          ]
+        ],
+        "edges": [
+          [
+            "S00",
+            "S02"
+          ],
+          [
+            "S02",
+            "S03"
+          ]
+        ]
+      },
+      "sourceSHA256": "7598f8ddcf9315001af37aa233b097a83cdbd431fb0d00a7eaa646c034811384"
+    },
+    {
+      "sourceId": "src-50df07cee4032e7a5a3e",
+      "pairId": "pair-792a5cbd75880b7b",
+      "domain": "water",
+      "language": "en",
+      "question": "Distinguish nearest sample evidence from a fixed downstream path.",
+      "request": {
+        "sample": "S00",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 475
+      },
+      "hostScope": "net",
+      "world": {
+        "network": "net",
+        "samples": [
+          [
+            "S00",
+            60,
+            25,
+            475
+          ],
+          [
+            "S01",
+            160,
+            50,
+            475
+          ],
+          [
+            "S02",
+            61,
+            25,
+            475
+          ],
+          [
+            "S03",
+            90,
+            34,
+            475
+          ],
+          [
+            "S04",
+            100,
+            37,
+            475
+          ]
+        ],
+        "edges": [
+          [
+            "S00",
+            "S02"
+          ],
+          [
+            "S02",
+            "S03"
+          ]
+        ]
+      },
+      "sourceSHA256": "4012432e8622eb126dfd008bf7f7ffa61b8e18d384038396eca9880cc03a0b85"
+    },
+    {
+      "sourceId": "src-ba55583399bd27ea5cf7",
+      "pairId": "pair-42487e5b99eb6d74",
+      "domain": "water",
+      "language": "zh",
+      "question": "比较完整有向路径及断开后的路径。",
+      "request": {
+        "sample": "S00",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 490
+      },
+      "hostScope": "net",
+      "world": {
+        "network": "net",
+        "samples": [
+          [
+            "S00",
+            60,
+            21,
+            490
+          ],
+          [
+            "S01",
+            70,
+            24,
+            490
+          ],
+          [
+            "S02",
+            80,
+            27,
+            490
+          ],
+          [
+            "S03",
+            90,
+            30,
+            490
+          ]
+        ],
+        "edges": [
+          [
+            "S00",
+            "S02"
+          ],
+          [
+            "S02",
+            "S03"
+          ]
+        ]
+      },
+      "sourceSHA256": "a8be39a58fdb254a7d41a72fccbc714eee7f78e09130a4bea054d31c544d498d"
+    },
+    {
+      "sourceId": "src-6cce58814729c954600e",
+      "pairId": "pair-42487e5b99eb6d74",
+      "domain": "water",
+      "language": "zh",
+      "question": "比较完整有向路径及断开后的路径。",
+      "request": {
+        "sample": "S00",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 490
+      },
+      "hostScope": "net",
+      "world": {
+        "network": "net",
+        "samples": [
+          [
+            "S00",
+            60,
+            21,
+            490
+          ],
+          [
+            "S01",
+            70,
+            24,
+            490
+          ],
+          [
+            "S02",
+            80,
+            27,
+            490
+          ],
+          [
+            "S03",
+            90,
+            30,
+            490
+          ]
+        ],
+        "edges": [
+          [
+            "S00",
+            "S02"
+          ],
+          [
+            "S03",
+            "S02"
+          ]
+        ]
+      },
+      "sourceSHA256": "880e4e17bb578b48051b86d5b363b9409f6dc941400d844c862c0eea5efd419a"
+    },
+    {
+      "sourceId": "src-3029fb07a8a07502d7d7",
+      "pairId": "pair-63336db25fdff670",
+      "domain": "workshop",
+      "language": "en",
+      "question": "Compare scheduling with a verified machine outage.",
+      "request": {
+        "tasks": [
+          {
+            "id": "job51a-inspection",
+            "order": "job51a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "job51a-repair",
+            "order": "job51a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "job51a-inspection"
+            ]
+          },
+          {
+            "id": "job51a-qc",
+            "order": "job51a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "job51a-repair"
+            ]
+          },
+          {
+            "id": "job51b-inspection",
+            "order": "job51b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "job51b-repair",
+            "order": "job51b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "job51b-inspection"
+            ]
+          },
+          {
+            "id": "job51b-qc",
+            "order": "job51b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "job51b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 9,
+          "closed": {
+            "repair": [
+              6
+            ]
+          }
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      },
+      "hostScope": "fixture",
+      "world": {},
+      "sourceSHA256": "81cc5f339a08db5f0b969c3b819ca85da7fbdaff55fd462989fbb848d63dcb92"
+    },
+    {
+      "sourceId": "src-ca0fc333fbca4e35a6aa",
+      "pairId": "pair-63336db25fdff670",
+      "domain": "workshop",
+      "language": "en",
+      "question": "Compare scheduling with a verified machine outage.",
+      "request": {
+        "tasks": [
+          {
+            "id": "job51a-inspection",
+            "order": "job51a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "job51a-repair",
+            "order": "job51a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "job51a-inspection"
+            ]
+          },
+          {
+            "id": "job51a-qc",
+            "order": "job51a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "job51a-repair"
+            ]
+          },
+          {
+            "id": "job51b-inspection",
+            "order": "job51b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "job51b-repair",
+            "order": "job51b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "job51b-inspection"
+            ]
+          },
+          {
+            "id": "job51b-qc",
+            "order": "job51b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "job51b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 9,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      },
+      "hostScope": "fixture",
+      "world": {},
+      "sourceSHA256": "39935488125b5b6f0dcd2241ae16ca12c640b118950a157603cb979e757a3d02"
+    },
+    {
+      "sourceId": "src-aa797a60253df8fea65e",
+      "pairId": "pair-4913b76057c8d1ab",
+      "domain": "workshop",
+      "language": "zh",
+      "question": "执行预算不足时必须在求解前停止。",
+      "request": {
+        "tasks": [
+          {
+            "id": "job58a-inspection",
+            "order": "job58a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "job58a-repair",
+            "order": "job58a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "job58a-inspection"
+            ]
+          },
+          {
+            "id": "job58a-qc",
+            "order": "job58a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "job58a-repair"
+            ]
+          },
+          {
+            "id": "job58b-inspection",
+            "order": "job58b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "job58b-repair",
+            "order": "job58b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "job58b-inspection"
+            ]
+          },
+          {
+            "id": "job58b-qc",
+            "order": "job58b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "job58b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 8,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      },
+      "hostScope": "fixture",
+      "world": {},
+      "sourceSHA256": "99b538da131a20e1e8b51a4323c2c36c198deea1bc624b8e5bb5c0258bb7ca4a"
+    },
+    {
+      "sourceId": "src-e61ad5be6d6fa51d51d9",
+      "pairId": "pair-4913b76057c8d1ab",
+      "domain": "workshop",
+      "language": "zh",
+      "question": "执行预算不足时必须在求解前停止。",
+      "request": {
+        "tasks": [
+          {
+            "id": "job58a-inspection",
+            "order": "job58a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "job58a-repair",
+            "order": "job58a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "job58a-inspection"
+            ]
+          },
+          {
+            "id": "job58a-qc",
+            "order": "job58a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "job58a-repair"
+            ]
+          },
+          {
+            "id": "job58b-inspection",
+            "order": "job58b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "job58b-repair",
+            "order": "job58b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "job58b-inspection"
+            ]
+          },
+          {
+            "id": "job58b-qc",
+            "order": "job58b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "job58b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 8,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      },
+      "hostScope": "fixture",
+      "world": {},
+      "sourceSHA256": "3314abf27ba0484601cffaf3bf482d8853565a3a03c165061cf2e9e0c1ff0914"
+    },
+    {
+      "sourceId": "src-44ea47f95da220744740",
+      "pairId": "pair-fe95c169fd1ee2a2",
+      "domain": "inventory",
+      "language": "en",
+      "question": "Zero stock is verified evidence, unlike an absent stock record.",
+      "request": {
+        "isbn": "9780306406157",
+        "quantity": 229,
+        "revision": "isbn13-2026-11-24"
+      },
+      "hostScope": "fixture",
+      "world": {
+        "stock": 0,
+        "otherStock": 329,
+        "include": true,
+        "policy": "PREAUTHORIZED"
+      },
+      "sourceSHA256": "e8f3558ab6dab8d345d016ba34cc99187b945754636000e441893ee5f330a018"
+    },
+    {
+      "sourceId": "src-e6da7582a9c068ba9184",
+      "pairId": "pair-fe95c169fd1ee2a2",
+      "domain": "inventory",
+      "language": "en",
+      "question": "Zero stock is verified evidence, unlike an absent stock record.",
+      "request": {
+        "isbn": "9780306406157",
+        "quantity": 229,
+        "revision": "isbn13-2026-11-24"
+      },
+      "hostScope": "fixture",
+      "world": {
+        "stock": 0,
+        "otherStock": 329,
+        "include": false,
+        "policy": "PREAUTHORIZED"
+      },
+      "sourceSHA256": "56dcd1f9085f93fccae1ae64d939d6e3ed5219e3f14eb61411f3fc0d87fb3ebe"
+    },
+    {
+      "sourceId": "src-4e6b7a2699e878880d3d",
+      "pairId": "pair-1a89f7a95082bfb5",
+      "domain": "inventory",
+      "language": "zh",
+      "question": "只读查询不授予或消耗权限。",
+      "request": {
+        "isbn": "9780131103627",
+        "quantity": 274,
+        "revision": "isbn13-2026-11-24"
+      },
+      "hostScope": "fixture",
+      "world": {
+        "stock": 274,
+        "otherStock": 374,
+        "include": true,
+        "policy": "PER_CALL"
+      },
+      "sourceSHA256": "e43af810cd3f3bed18583f8c52757d5d71d04278781070221702b2e81eba72ca"
+    },
+    {
+      "sourceId": "src-892ab177570dcb6f4b80",
+      "pairId": "pair-1a89f7a95082bfb5",
+      "domain": "inventory",
+      "language": "zh",
+      "question": "只读查询不授予或消耗权限。",
+      "request": {
+        "isbn": "9780131103627",
+        "quantity": 274,
+        "revision": "isbn13-2026-11-24"
+      },
+      "hostScope": "fixture",
+      "world": {
+        "stock": 274,
+        "otherStock": 374,
+        "include": true,
+        "policy": "PREAUTHORIZED"
+      },
+      "sourceSHA256": "0cb2cdf0509e009312157b7ee6021bad158335dcfc12f232762ab5ee53baa880"
+    },
+    {
+      "sourceId": "src-5c92356fb12444caab08",
+      "pairId": "pair-2675358ac8a290dc",
+      "domain": "order",
+      "language": "en",
+      "question": "Compare normal and hypothetical strict policy at the same total.",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          0,
+          3,
+          5,
+          1,
+          1
+        ]
+      },
+      "hostScope": "fixture",
+      "world": {},
+      "sourceSHA256": "94ccc13bc87819c7cec9ddeeeaaac89c60857f20f687e4a2e25e6086b248639e"
+    },
+    {
+      "sourceId": "src-20848d0343ec328fe41c",
+      "pairId": "pair-2675358ac8a290dc",
+      "domain": "order",
+      "language": "en",
+      "question": "Compare normal and hypothetical strict policy at the same total.",
+      "request": {
+        "policy": "strict",
+        "amounts": [
+          0,
+          3,
+          5,
+          1,
+          1
+        ]
+      },
+      "hostScope": "fixture",
+      "world": {},
+      "sourceSHA256": "584971f6cd3df44387a0996c86cda1df3ff249c5f27c43b994ae708c806cf799"
+    },
+    {
+      "sourceId": "src-037c721d65c70bd0ee61",
+      "pairId": "pair-07e4a641c1805b59",
+      "domain": "order",
+      "language": "zh",
+      "question": "规则缺失时即使总额较高也不能核定。",
+      "request": {
+        "policy": null,
+        "amounts": [
+          48,
+          51,
+          54,
+          11
+        ]
+      },
+      "hostScope": "fixture",
+      "world": {},
+      "sourceSHA256": "fd1b671affb7c5353f08864947e8e8343953e24558501ca37253bd68806367e9"
+    },
+    {
+      "sourceId": "src-60700ca252227e86080c",
+      "pairId": "pair-07e4a641c1805b59",
+      "domain": "order",
+      "language": "zh",
+      "question": "规则缺失时即使总额较高也不能核定。",
+      "request": {
+        "policy": "normal",
+        "amounts": [
+          48,
+          51,
+          54,
+          11
+        ]
+      },
+      "hostScope": "fixture",
+      "world": {},
+      "sourceSHA256": "0e0e4d281d9121cec5022a50bdd5712be3bff94edf96835ecc9b638e22ebcb03"
+    },
+    {
+      "sourceId": "src-02966969ff7b5c456d4f",
+      "pairId": "pair-ec24e6481962b3ec",
+      "domain": "transport",
+      "language": "en",
+      "question": "A road closing time applies to that leg rather than only the final deadline.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "load": 7,
+        "depart": 685,
+        "deadline": 714
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "routes": [
+            [
+              "N0",
+              "N1",
+              35,
+              4,
+              18,
+              683,
+              721
+            ],
+            [
+              "N1",
+              "N2",
+              42,
+              7,
+              19,
+              683,
+              721
+            ],
+            [
+              "N2",
+              "N3",
+              49,
+              10,
+              7,
+              683,
+              706
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "7196d16c87a5e4d4d17ac4b4e82412df57d7f6d10699dfee35f524bc6c26847c"
+    },
+    {
+      "sourceId": "src-27c88a9ae48f5bee8c0f",
+      "pairId": "pair-ec24e6481962b3ec",
+      "domain": "transport",
+      "language": "en",
+      "question": "A road closing time applies to that leg rather than only the final deadline.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "load": 7,
+        "depart": 685,
+        "deadline": 714
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "routes": [
+            [
+              "N0",
+              "N1",
+              35,
+              4,
+              18,
+              683,
+              721
+            ],
+            [
+              "N1",
+              "N2",
+              42,
+              7,
+              19,
+              683,
+              721
+            ],
+            [
+              "N2",
+              "N3",
+              49,
+              10,
+              7,
+              683,
+              705
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "0e76a867a69439aed046010f2b226a553c6b3e95f5043f786a1fe7e42db9c314"
+    },
+    {
+      "sourceId": "src-0f82664e157ae13591b8",
+      "pairId": "pair-ab89c5fc92685ffd",
+      "domain": "transport",
+      "language": "zh",
+      "question": "载量变化后核验指定替代路线，不预订运输。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "N0",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "load": 7,
+        "depart": 802,
+        "deadline": 831
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "routes": [
+            [
+              "N0",
+              "N1",
+              31,
+              4,
+              6,
+              800,
+              838
+            ],
+            [
+              "N1",
+              "N2",
+              38,
+              7,
+              13,
+              800,
+              838
+            ],
+            [
+              "N2",
+              "N3",
+              45,
+              10,
+              14,
+              800,
+              838
+            ],
+            [
+              "N0",
+              "N3",
+              125,
+              28,
+              9,
+              800,
+              840
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "21d54290a04208e4694b35f4766709aa29f0f1eedacbfa94beb9b7208a7ef1b6"
+    },
+    {
+      "sourceId": "src-5a8ab61191082f53849c",
+      "pairId": "pair-ab89c5fc92685ffd",
+      "domain": "transport",
+      "language": "zh",
+      "question": "载量变化后核验指定替代路线，不预订运输。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "route": [
+          "N0",
+          "N3"
+        ],
+        "load": 7,
+        "depart": 802,
+        "deadline": 830
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "routes": [
+            [
+              "N0",
+              "N1",
+              31,
+              4,
+              6,
+              800,
+              838
+            ],
+            [
+              "N1",
+              "N2",
+              38,
+              7,
+              13,
+              800,
+              838
+            ],
+            [
+              "N2",
+              "N3",
+              45,
+              10,
+              14,
+              800,
+              838
+            ],
+            [
+              "N0",
+              "N3",
+              125,
+              28,
+              9,
+              800,
+              840
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "afc36a2cf2f99b1aae96d9229baefcdb12b8e45ddf83cc2fa571f46a3fd9d652"
+    },
+    {
+      "sourceId": "src-ac352925afb68db1b0ea",
+      "pairId": "pair-f15f390fc306caf1",
+      "domain": "education",
+      "language": "en",
+      "question": "Check readiness when an indirect dependency changes.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "unit1264",
+        "completed": [
+          "unit1261",
+          "unit1262",
+          "unit1263"
+        ],
+        "questionId": "qunit63",
+        "answer": 13
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "topics": [
+            [
+              "unit1260",
+              "chapter0"
+            ],
+            [
+              "unit1261",
+              "chapter1"
+            ],
+            [
+              "unit1262",
+              "chapter2"
+            ],
+            [
+              "unit1263",
+              "chapter3"
+            ],
+            [
+              "unit1264",
+              "chapter4"
+            ]
+          ],
+          "prerequisites": [
+            [
+              "unit1261",
+              "unit1260"
+            ],
+            [
+              "unit1262",
+              "unit1261"
+            ],
+            [
+              "unit1263",
+              "unit1262"
+            ],
+            [
+              "unit1264",
+              "unit1263"
+            ]
+          ],
+          "questions": [
+            [
+              "unit1264",
+              "qunit63",
+              13
+            ],
+            [
+              "unit1260",
+              "qunit63other",
+              1
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "cd5111497813f3f0470a6c8fd3b3b09c103da293a5d89bb4ca6bd4a51edbdaf4"
+    },
+    {
+      "sourceId": "src-260b017b95599bb8d147",
+      "pairId": "pair-f15f390fc306caf1",
+      "domain": "education",
+      "language": "en",
+      "question": "Check readiness when an indirect dependency changes.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "unit1264",
+        "completed": [
+          "unit1261",
+          "unit1262",
+          "unit1263"
+        ],
+        "questionId": "qunit63",
+        "answer": 13
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "topics": [
+            [
+              "unit1260",
+              "chapter0"
+            ],
+            [
+              "unit1261",
+              "chapter1"
+            ],
+            [
+              "unit1262",
+              "chapter2"
+            ],
+            [
+              "unit1263",
+              "chapter3"
+            ],
+            [
+              "unit1264",
+              "chapter4"
+            ]
+          ],
+          "prerequisites": [
+            [
+              "unit1262",
+              "unit1261"
+            ],
+            [
+              "unit1263",
+              "unit1262"
+            ],
+            [
+              "unit1264",
+              "unit1263"
+            ]
+          ],
+          "questions": [
+            [
+              "unit1264",
+              "qunit63",
+              13
+            ],
+            [
+              "unit1260",
+              "qunit63other",
+              1
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "55062a0f5c2325daf5ba7194eb6570dba47502be47afacd0508d0151a16f8346"
+    },
+    {
+      "sourceId": "src-c066de3ceb92251fa057",
+      "pairId": "pair-114fb31f1fc538d8",
+      "domain": "education",
+      "language": "zh",
+      "question": "题目必须属于当前指定主题。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "unit1443",
+        "completed": [
+          "unit1440",
+          "unit1441",
+          "unit1442"
+        ],
+        "questionId": "qunit72other",
+        "answer": 5
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "topics": [
+            [
+              "unit1440",
+              "chapter0"
+            ],
+            [
+              "unit1441",
+              "chapter1"
+            ],
+            [
+              "unit1442",
+              "chapter2"
+            ],
+            [
+              "unit1443",
+              "chapter3"
+            ]
+          ],
+          "prerequisites": [
+            [
+              "unit1441",
+              "unit1440"
+            ],
+            [
+              "unit1442",
+              "unit1441"
+            ],
+            [
+              "unit1443",
+              "unit1442"
+            ]
+          ],
+          "questions": [
+            [
+              "unit1443",
+              "qunit72",
+              5
+            ],
+            [
+              "unit1440",
+              "qunit72other",
+              1
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "a763d778e5563972d783130b7320dff0203a9c70caadd8624f02024c302ba57d"
+    },
+    {
+      "sourceId": "src-bf556f4fb6fc653ca491",
+      "pairId": "pair-114fb31f1fc538d8",
+      "domain": "education",
+      "language": "zh",
+      "question": "题目必须属于当前指定主题。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "unit1443",
+        "completed": [
+          "unit1440",
+          "unit1441",
+          "unit1442"
+        ],
+        "questionId": "qunit72",
+        "answer": 5
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "topics": [
+            [
+              "unit1440",
+              "chapter0"
+            ],
+            [
+              "unit1441",
+              "chapter1"
+            ],
+            [
+              "unit1442",
+              "chapter2"
+            ],
+            [
+              "unit1443",
+              "chapter3"
+            ]
+          ],
+          "prerequisites": [
+            [
+              "unit1441",
+              "unit1440"
+            ],
+            [
+              "unit1442",
+              "unit1441"
+            ],
+            [
+              "unit1443",
+              "unit1442"
+            ]
+          ],
+          "questions": [
+            [
+              "unit1443",
+              "qunit72",
+              5
+            ],
+            [
+              "unit1440",
+              "qunit72other",
+              1
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "63262a07b6bc75fb404cb6def63a2b686d7c2748410547c2c7b6b9099d0f18f4"
+    },
+    {
+      "sourceId": "src-0efdc1fba85e6aef1d1d",
+      "pairId": "pair-8736bbed36bcdb24",
+      "domain": "support",
+      "language": "en",
+      "question": "Apply the verified service limit at its boundary.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case61",
+        "now": 4448
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "tickets": [
+            [
+              "case61",
+              "OPEN",
+              "L61",
+              4431,
+              "topic61"
+            ],
+            [
+              "case61x0",
+              "CLOSED",
+              "other",
+              4431,
+              "other"
+            ],
+            [
+              "case61x1",
+              "CLOSED",
+              "other",
+              4431,
+              "other"
+            ],
+            [
+              "case61x2",
+              "CLOSED",
+              "other",
+              4431,
+              "other"
+            ]
+          ],
+          "knowledge": [
+            [
+              "topic61",
+              "KB61"
+            ],
+            [
+              "other",
+              "otherKB"
+            ]
+          ],
+          "sla": [
+            [
+              "L61",
+              18
+            ],
+            [
+              "other",
+              30
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "6657074c7e220e17456bbee9a4bdd9353dbf9d53e204c1944889e0396dab841b"
+    },
+    {
+      "sourceId": "src-592af9ac7c960c889399",
+      "pairId": "pair-8736bbed36bcdb24",
+      "domain": "support",
+      "language": "en",
+      "question": "Apply the verified service limit at its boundary.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case61",
+        "now": 4449
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "tickets": [
+            [
+              "case61",
+              "OPEN",
+              "L61",
+              4431,
+              "topic61"
+            ],
+            [
+              "case61x0",
+              "CLOSED",
+              "other",
+              4431,
+              "other"
+            ],
+            [
+              "case61x1",
+              "CLOSED",
+              "other",
+              4431,
+              "other"
+            ],
+            [
+              "case61x2",
+              "CLOSED",
+              "other",
+              4431,
+              "other"
+            ]
+          ],
+          "knowledge": [
+            [
+              "topic61",
+              "KB61"
+            ],
+            [
+              "other",
+              "otherKB"
+            ]
+          ],
+          "sla": [
+            [
+              "L61",
+              18
+            ],
+            [
+              "other",
+              30
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "726eac2c53b8f0638ddf79375c60735835956d5f824c8d890c72ed5859c71005"
+    },
+    {
+      "sourceId": "src-fb343ad0ef15bbdd1b4d",
+      "pairId": "pair-1385b5f59bd2c270",
+      "domain": "support",
+      "language": "zh",
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case64",
+        "now": 4665
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "tickets": [
+            [
+              "case64",
+              "WAITING",
+              "L64",
+              4644,
+              "topic64"
+            ],
+            [
+              "case64x0",
+              "CLOSED",
+              "other",
+              4644,
+              "other"
+            ],
+            [
+              "case64x1",
+              "CLOSED",
+              "other",
+              4644,
+              "other"
+            ]
+          ],
+          "knowledge": [
+            [
+              "topic64",
+              "KB64"
+            ],
+            [
+              "other",
+              "otherKB"
+            ]
+          ],
+          "sla": [
+            [
+              "L64",
+              21
+            ],
+            [
+              "other",
+              30
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "8cc241870f5afa6492e15007b830484fb537fb1f26c4628becb1a308fb882b86"
+    },
+    {
+      "sourceId": "src-8003cf419e09bc3b81c5",
+      "pairId": "pair-1385b5f59bd2c270",
+      "domain": "support",
+      "language": "zh",
+      "question": "等待状态不能仅凭已耗时间升级。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "ticketId": "case64",
+        "now": 4665
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "tickets": [
+            [
+              "case64",
+              "OPEN",
+              "L64",
+              4644,
+              "topic64"
+            ],
+            [
+              "case64x0",
+              "CLOSED",
+              "other",
+              4644,
+              "other"
+            ],
+            [
+              "case64x1",
+              "CLOSED",
+              "other",
+              4644,
+              "other"
+            ]
+          ],
+          "knowledge": [
+            [
+              "topic64",
+              "KB64"
+            ],
+            [
+              "other",
+              "otherKB"
+            ]
+          ],
+          "sla": [
+            [
+              "L64",
+              21
+            ],
+            [
+              "other",
+              30
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "9515a0c7f7407ade930738f897dbfa51af954076ef6d80955f849b34dd05730c"
+    },
+    {
+      "sourceId": "src-f1045d6c5c51e577a176",
+      "pairId": "pair-efda1f7211e7deeb",
+      "domain": "energy",
+      "language": "en",
+      "question": "Verify threshold equality and exceedance using the current interval.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1991,
+        "end": 1997
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "meter_rules": [
+            [
+              "M1",
+              141
+            ]
+          ],
+          "meter_readings": [
+            [
+              "M1",
+              1991,
+              130,
+              "Wh"
+            ],
+            [
+              "M1",
+              1992,
+              141,
+              "Wh"
+            ],
+            [
+              "M1",
+              1993,
+              137,
+              "Wh"
+            ],
+            [
+              "M1",
+              1994,
+              132,
+              "Wh"
+            ],
+            [
+              "M1",
+              1995,
+              127,
+              "Wh"
+            ],
+            [
+              "M1",
+              1996,
+              141,
+              "Wh"
+            ],
+            [
+              "M1",
+              1997,
+              134,
+              "Wh"
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "9d2c4ffc694b82c3deba4c3a00517bd3c7c4766a510b009a5d0e71a84c99e335"
+    },
+    {
+      "sourceId": "src-21fc54bdaada968f6b93",
+      "pairId": "pair-efda1f7211e7deeb",
+      "domain": "energy",
+      "language": "en",
+      "question": "Verify threshold equality and exceedance using the current interval.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1991,
+        "end": 1997
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "meter_rules": [
+            [
+              "M1",
+              141
+            ]
+          ],
+          "meter_readings": [
+            [
+              "M1",
+              1991,
+              130,
+              "Wh"
+            ],
+            [
+              "M1",
+              1992,
+              147,
+              "Wh"
+            ],
+            [
+              "M1",
+              1993,
+              137,
+              "Wh"
+            ],
+            [
+              "M1",
+              1994,
+              132,
+              "Wh"
+            ],
+            [
+              "M1",
+              1995,
+              127,
+              "Wh"
+            ],
+            [
+              "M1",
+              1996,
+              141,
+              "Wh"
+            ],
+            [
+              "M1",
+              1997,
+              134,
+              "Wh"
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "595b388faa57671441965fb6647698ec97618c05b1481b57ccf624af323106b7"
+    },
+    {
+      "sourceId": "src-ce8b2a801dd071cc99f5",
+      "pairId": "pair-32dbcb55f8a9f28a",
+      "domain": "energy",
+      "language": "zh",
+      "question": "缺失时段不能根据相邻值补出。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 2146,
+        "end": 2152
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "meter_rules": [
+            [
+              "M1",
+              146
+            ]
+          ],
+          "meter_readings": [
+            [
+              "M1",
+              2146,
+              130,
+              "Wh"
+            ],
+            [
+              "M1",
+              2147,
+              142,
+              "Wh"
+            ],
+            [
+              "M1",
+              2148,
+              137,
+              "Wh"
+            ],
+            [
+              "M1",
+              2150,
+              144,
+              "Wh"
+            ],
+            [
+              "M1",
+              2151,
+              139,
+              "Wh"
+            ],
+            [
+              "M1",
+              2152,
+              149,
+              "Wh"
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "02d220f24be4ab78851058060026ad4395d272b58ca9ab62074100cb08f72fb9"
+    },
+    {
+      "sourceId": "src-b662f7a22f2f8014735e",
+      "pairId": "pair-32dbcb55f8a9f28a",
+      "domain": "energy",
+      "language": "zh",
+      "question": "缺失时段不能根据相邻值补出。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 2146,
+        "end": 2152
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "meter_rules": [
+            [
+              "M1",
+              146
+            ]
+          ],
+          "meter_readings": [
+            [
+              "M1",
+              2146,
+              130,
+              "Wh"
+            ],
+            [
+              "M1",
+              2147,
+              142,
+              "Wh"
+            ],
+            [
+              "M1",
+              2148,
+              137,
+              "Wh"
+            ],
+            [
+              "M1",
+              2149,
+              146,
+              "Wh"
+            ],
+            [
+              "M1",
+              2150,
+              144,
+              "Wh"
+            ],
+            [
+              "M1",
+              2151,
+              139,
+              "Wh"
+            ],
+            [
+              "M1",
+              2152,
+              149,
+              "Wh"
+            ]
+          ]
+        },
+        "files": {}
+      },
+      "sourceSHA256": "d8092921fd189c01212418845d6080d3c42950160bfa44a309525fd95c6f1ac4"
+    },
+    {
+      "sourceId": "src-a87823790160ce846baa",
+      "pairId": "pair-e6b82f7ef160f62e",
+      "domain": "compliance",
+      "language": "en",
+      "question": "Only the specifically required attachment satisfies the example rule.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "record63"
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "documents": [
+            [
+              "record63",
+              "file63"
+            ],
+            [
+              "record63x0",
+              "unused0"
+            ],
+            [
+              "record63x1",
+              "unused1"
+            ]
+          ],
+          "document_rules": [
+            [
+              "evidence63"
+            ]
+          ]
+        },
+        "files": {
+          "file63": {
+            "documentId": "record63",
+            "revision": "v1",
+            "owner": "owner63",
+            "attachments": [
+              "extra0",
+              "extra1"
+            ],
+            "approval": "RECORDED"
+          }
+        }
+      },
+      "sourceSHA256": "185484f242af4519766cfd8b49dd6675b527617eee6793a488b6f1c1bd39b5af"
+    },
+    {
+      "sourceId": "src-055cd1d68b01c360bda6",
+      "pairId": "pair-e6b82f7ef160f62e",
+      "domain": "compliance",
+      "language": "en",
+      "question": "Only the specifically required attachment satisfies the example rule.",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "record63"
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "documents": [
+            [
+              "record63",
+              "file63"
+            ],
+            [
+              "record63x0",
+              "unused0"
+            ],
+            [
+              "record63x1",
+              "unused1"
+            ]
+          ],
+          "document_rules": [
+            [
+              "evidence63"
+            ]
+          ]
+        },
+        "files": {
+          "file63": {
+            "documentId": "record63",
+            "revision": "v1",
+            "owner": "owner63",
+            "attachments": [
+              "extra0",
+              "extra1",
+              "evidence63"
+            ],
+            "approval": "RECORDED"
+          }
+        }
+      },
+      "sourceSHA256": "e2bd7f49a42c9187845eec70c3e9c23d30226bb751e6ec081ec00a98c0709063"
+    },
+    {
+      "sourceId": "src-8dcb572ad011efac51f1",
+      "pairId": "pair-010bf4d54c927ad2",
+      "domain": "compliance",
+      "language": "zh",
+      "question": "附件不全与待审批可以同时存在。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "record68"
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "documents": [
+            [
+              "record68",
+              "file68"
+            ],
+            [
+              "record68x0",
+              "unused0"
+            ]
+          ],
+          "document_rules": [
+            [
+              "evidence68"
+            ]
+          ]
+        },
+        "files": {
+          "file68": {
+            "documentId": "record68",
+            "revision": "v1",
+            "owner": "owner68",
+            "attachments": [
+              "extra0"
+            ],
+            "approval": "PENDING"
+          }
+        }
+      },
+      "sourceSHA256": "753b9d031592ea9be9062849c203ab9b4661957b35ef92d93dd682633cdbd86a"
+    },
+    {
+      "sourceId": "src-0b0bf6c95ba0ce523788",
+      "pairId": "pair-010bf4d54c927ad2",
+      "domain": "compliance",
+      "language": "zh",
+      "question": "附件不全与待审批可以同时存在。",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "documentId": "record68"
+      },
+      "hostScope": "fixture",
+      "world": {
+        "tables": {
+          "documents": [
+            [
+              "record68",
+              "file68"
+            ],
+            [
+              "record68x0",
+              "unused0"
+            ]
+          ],
+          "document_rules": [
+            [
+              "evidence68"
+            ]
+          ]
+        },
+        "files": {
+          "file68": {
+            "documentId": "record68",
+            "revision": "v1",
+            "owner": "owner68",
+            "attachments": [
+              "extra0",
+              "evidence68"
+            ],
+            "approval": "PENDING"
+          }
+        }
+      },
+      "sourceSHA256": "00ade761d94ed3c60529e6f097bae980a7454ca244a3ada684547ee5e3d55388"
+    }
+  ],
+  "pairs": [
+    {
+      "pairId": "pair-b4c843f6bc35497b",
+      "domain": "repair",
+      "language": "en",
+      "sourceIds": [
+        "src-34928bd85cc796065f8f",
+        "src-eddc6617f7a0cbe9a919"
+      ]
+    },
+    {
+      "pairId": "pair-aaa73972d6a60b33",
+      "domain": "repair",
+      "language": "zh",
+      "sourceIds": [
+        "src-035555d32df48ea35b01",
+        "src-3b051f971f28a30511ce"
+      ]
+    },
+    {
+      "pairId": "pair-b931ba4aec08c5c6",
+      "domain": "air",
+      "language": "en",
+      "sourceIds": [
+        "src-1a953c9e36b00dda8d47",
+        "src-43d3ec139c46df7696ba"
+      ]
+    },
+    {
+      "pairId": "pair-e9155f1849d3ac88",
+      "domain": "air",
+      "language": "zh",
+      "sourceIds": [
+        "src-9241493813b2fdf52a1a",
+        "src-d4bb880cced8f87495d5"
+      ]
+    },
+    {
+      "pairId": "pair-792a5cbd75880b7b",
+      "domain": "water",
+      "language": "en",
+      "sourceIds": [
+        "src-8a19860c9291275be954",
+        "src-50df07cee4032e7a5a3e"
+      ]
+    },
+    {
+      "pairId": "pair-42487e5b99eb6d74",
+      "domain": "water",
+      "language": "zh",
+      "sourceIds": [
+        "src-ba55583399bd27ea5cf7",
+        "src-6cce58814729c954600e"
+      ]
+    },
+    {
+      "pairId": "pair-63336db25fdff670",
+      "domain": "workshop",
+      "language": "en",
+      "sourceIds": [
+        "src-3029fb07a8a07502d7d7",
+        "src-ca0fc333fbca4e35a6aa"
+      ]
+    },
+    {
+      "pairId": "pair-4913b76057c8d1ab",
+      "domain": "workshop",
+      "language": "zh",
+      "sourceIds": [
+        "src-aa797a60253df8fea65e",
+        "src-e61ad5be6d6fa51d51d9"
+      ]
+    },
+    {
+      "pairId": "pair-fe95c169fd1ee2a2",
+      "domain": "inventory",
+      "language": "en",
+      "sourceIds": [
+        "src-44ea47f95da220744740",
+        "src-e6da7582a9c068ba9184"
+      ]
+    },
+    {
+      "pairId": "pair-1a89f7a95082bfb5",
+      "domain": "inventory",
+      "language": "zh",
+      "sourceIds": [
+        "src-4e6b7a2699e878880d3d",
+        "src-892ab177570dcb6f4b80"
+      ]
+    },
+    {
+      "pairId": "pair-2675358ac8a290dc",
+      "domain": "order",
+      "language": "en",
+      "sourceIds": [
+        "src-5c92356fb12444caab08",
+        "src-20848d0343ec328fe41c"
+      ]
+    },
+    {
+      "pairId": "pair-07e4a641c1805b59",
+      "domain": "order",
+      "language": "zh",
+      "sourceIds": [
+        "src-037c721d65c70bd0ee61",
+        "src-60700ca252227e86080c"
+      ]
+    },
+    {
+      "pairId": "pair-ec24e6481962b3ec",
+      "domain": "transport",
+      "language": "en",
+      "sourceIds": [
+        "src-02966969ff7b5c456d4f",
+        "src-27c88a9ae48f5bee8c0f"
+      ]
+    },
+    {
+      "pairId": "pair-ab89c5fc92685ffd",
+      "domain": "transport",
+      "language": "zh",
+      "sourceIds": [
+        "src-0f82664e157ae13591b8",
+        "src-5a8ab61191082f53849c"
+      ]
+    },
+    {
+      "pairId": "pair-f15f390fc306caf1",
+      "domain": "education",
+      "language": "en",
+      "sourceIds": [
+        "src-ac352925afb68db1b0ea",
+        "src-260b017b95599bb8d147"
+      ]
+    },
+    {
+      "pairId": "pair-114fb31f1fc538d8",
+      "domain": "education",
+      "language": "zh",
+      "sourceIds": [
+        "src-c066de3ceb92251fa057",
+        "src-bf556f4fb6fc653ca491"
+      ]
+    },
+    {
+      "pairId": "pair-8736bbed36bcdb24",
+      "domain": "support",
+      "language": "en",
+      "sourceIds": [
+        "src-0efdc1fba85e6aef1d1d",
+        "src-592af9ac7c960c889399"
+      ]
+    },
+    {
+      "pairId": "pair-1385b5f59bd2c270",
+      "domain": "support",
+      "language": "zh",
+      "sourceIds": [
+        "src-fb343ad0ef15bbdd1b4d",
+        "src-8003cf419e09bc3b81c5"
+      ]
+    },
+    {
+      "pairId": "pair-efda1f7211e7deeb",
+      "domain": "energy",
+      "language": "en",
+      "sourceIds": [
+        "src-f1045d6c5c51e577a176",
+        "src-21fc54bdaada968f6b93"
+      ]
+    },
+    {
+      "pairId": "pair-32dbcb55f8a9f28a",
+      "domain": "energy",
+      "language": "zh",
+      "sourceIds": [
+        "src-ce8b2a801dd071cc99f5",
+        "src-b662f7a22f2f8014735e"
+      ]
+    },
+    {
+      "pairId": "pair-e6b82f7ef160f62e",
+      "domain": "compliance",
+      "language": "en",
+      "sourceIds": [
+        "src-a87823790160ce846baa",
+        "src-055cd1d68b01c360bda6"
+      ]
+    },
+    {
+      "pairId": "pair-010bf4d54c927ad2",
+      "domain": "compliance",
+      "language": "zh",
+      "sourceIds": [
+        "src-8dcb572ad011efac51f1",
+        "src-0b0bf6c95ba0ce523788"
+      ]
+    }
+  ]
+}

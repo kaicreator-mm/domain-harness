@@ -1,0 +1,218 @@
+{
+  "status": "CANDIDATE_GENERATOR_TECHNICAL_ONLY",
+  "rows": 1600,
+  "counts": {
+    "tabular-risk/train": 240,
+    "tabular-risk/cal": 80,
+    "tabular-risk/dev": 80,
+    "set-ranking/train": 240,
+    "set-ranking/cal": 80,
+    "set-ranking/dev": 80,
+    "temporal-risk/train": 240,
+    "temporal-risk/cal": 80,
+    "temporal-risk/dev": 80,
+    "topology-dependency/train": 240,
+    "topology-dependency/cal": 80,
+    "topology-dependency/dev": 80
+  },
+  "groupCounts": {
+    "tabular-risk/train": 48,
+    "tabular-risk/cal": 16,
+    "tabular-risk/dev": 16,
+    "set-ranking/train": 48,
+    "set-ranking/cal": 16,
+    "set-ranking/dev": 16,
+    "temporal-risk/train": 48,
+    "temporal-risk/cal": 16,
+    "temporal-risk/dev": 16,
+    "topology-dependency/train": 48,
+    "topology-dependency/cal": 16,
+    "topology-dependency/dev": 16
+  },
+  "bounds": {
+    "tabular-risk/train": {
+      "min": 4,
+      "max": 4
+    },
+    "tabular-risk/cal": {
+      "min": 4,
+      "max": 4
+    },
+    "tabular-risk/dev": {
+      "min": 4,
+      "max": 4
+    },
+    "set-ranking/train": {
+      "min": 3,
+      "max": 6
+    },
+    "set-ranking/cal": {
+      "min": 3,
+      "max": 6
+    },
+    "set-ranking/dev": {
+      "min": 3,
+      "max": 8
+    },
+    "temporal-risk/train": {
+      "min": 6,
+      "max": 10
+    },
+    "temporal-risk/cal": {
+      "min": 6,
+      "max": 9
+    },
+    "temporal-risk/dev": {
+      "min": 6,
+      "max": 12
+    },
+    "topology-dependency/train": {
+      "min": 6,
+      "max": 8
+    },
+    "topology-dependency/cal": {
+      "min": 6,
+      "max": 8
+    },
+    "topology-dependency/dev": {
+      "min": 6,
+      "max": 10
+    }
+  },
+  "outcomes": {
+    "tabular-risk/train": {
+      "INSPECT": 146,
+      "MONITOR": 82,
+      "ASK": 12
+    },
+    "tabular-risk/cal": {
+      "INSPECT": 47,
+      "MONITOR": 29,
+      "ASK": 4
+    },
+    "tabular-risk/dev": {
+      "INSPECT": 55,
+      "ASK": 17,
+      "MONITOR": 8
+    },
+    "set-ranking/train": {
+      "c3": 35,
+      "c2": 44,
+      "c0": 50,
+      "ASK": 20,
+      "c1": 48,
+      "c4": 29,
+      "c5": 14
+    },
+    "set-ranking/cal": {
+      "c3": 12,
+      "c1": 19,
+      "c2": 19,
+      "c0": 17,
+      "ASK": 5,
+      "c5": 2,
+      "c4": 6
+    },
+    "set-ranking/dev": {
+      "c2": 17,
+      "c1": 22,
+      "c0": 10,
+      "c7": 4,
+      "c5": 3,
+      "c3": 9,
+      "ASK": 4,
+      "c6": 3,
+      "c4": 8
+    },
+    "temporal-risk/train": {
+      "INSPECT": 185,
+      "ASK": 20,
+      "MONITOR": 35
+    },
+    "temporal-risk/cal": {
+      "ASK": 8,
+      "INSPECT": 64,
+      "MONITOR": 8
+    },
+    "temporal-risk/dev": {
+      "INSPECT": 68,
+      "ASK": 9,
+      "MONITOR": 3
+    },
+    "topology-dependency/train": {
+      "n1": 80,
+      "n0": 72,
+      "ASK": 88
+    },
+    "topology-dependency/cal": {
+      "ASK": 34,
+      "n0": 23,
+      "n1": 23
+    },
+    "topology-dependency/dev": {
+      "n0": 22,
+      "ASK": 32,
+      "n1": 26
+    }
+  },
+  "pair": {
+    "set": {
+      "actions": [
+        "a",
+        "ASK"
+      ],
+      "candidateCost": [
+        1.4412912515183045,
+        4.60580470392975
+      ]
+    },
+    "history": {
+      "actions": [
+        "MONITOR",
+        "INSPECT"
+      ],
+      "sameLatest": true,
+      "monitorCost": [
+        1.7586271819254602,
+        7.54140659280905
+      ]
+    },
+    "graph": {
+      "actions": [
+        "n0",
+        "n1"
+      ],
+      "sameNodes": true
+    }
+  },
+  "checks": {
+    "deterministic": true,
+    "uniqueRows": true,
+    "alignedReference": true,
+    "visibleReferenceSeparated": true,
+    "legalMask": true,
+    "finiteLoss": true,
+    "counts": true,
+    "familyDisjoint": true,
+    "familySharedMechanism": true,
+    "setContextChangesCost": true,
+    "setContextChangesDecision": true,
+    "historyChangesDecision": true,
+    "topologyChangesDecision": true,
+    "nativeForcedUnsafe": true,
+    "independentTestRejected": true,
+    "variableShapes": true,
+    "actionDiversity": true
+  },
+  "formalTraining": "NOT_RUN",
+  "independentReference": "NOT_SEALED",
+  "independentTest": "NOT_GENERATED_OR_ACCESSED",
+  "limitations": [
+    "Expected losses use authored synthetic mechanism; not independently validated. Observed per-action samples are simulator-only, not jointly observed real feedback.",
+    "Generator source and labels are available to preparer; not an independent evaluation source. Independent author must establish new sealed reference and test separately.",
+    "Candidate family membership and shape changes are not evidence of real-world generalization."
+  ],
+  "sourceCommit": "54c4085a37c2a0ba5ef363d94c6cde2676f34618",
+  "initialFailure": "Initial temporal contrast chose INSPECT in both states; no files committed. Corrected paired latest observation and shared-family parameters; then reran all checks.",
+  "execution": "Actual Code Mode JS function-body execution. Node CLI wrapper not executed in this batch."
+}

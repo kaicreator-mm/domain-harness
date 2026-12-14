@@ -1,0 +1,62 @@
+{
+  "schema": "dh-r53-m153-mc02-contextual-catalog/v1",
+  "status": "FROZEN_SCOPE_D0_PREPARATION_ONLY",
+  "scopeId": "catalog.grounded-budget-advisory/v1#contextual-handover-research",
+  "sourceHead": "5567a1f82cc427ac1862b035285907b47a342465",
+  "owner": 7482919085,
+  "domainProblem": "Produce a grounded, useful stakeholder-specific handover for confirmed Catalog preview(s) when business-owned visible context contains purpose, funding, prior assertions or operational dependencies not expressible as the existing fixed arithmetic focus. Explain implications and conditional next action; never infer purchase or authority.",
+  "actualWorkflowPath": "Existing compact-host.mjs invokes BookCatalogElement.planIn and verifyCurrent within real SDK StandardWorkflowSession/SQLite; host.bind exact confirmed requests; native observe links actual receipt digests. Model later proposes focus/bound IDs, actual tool invoked, consumes actual post result.",
+  "existingHarnessCapabilityEvidence": {
+    "pins": {
+      "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+      "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "examples/evolution/decision-model/r52-dm2-compact/research_routes.mjs": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+      "examples/evolution/decision-model/r53-domain-first/brief-native.mjs": "7458d74ce53353d6aed2c4b86cd89682512bbe1a",
+      "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+      "examples/evolution/decision-model/r52-dm2-reference/m125-threshold-policy.json": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+      "examples/native-domain-app/combined/decision-context.ts": "f067c11116727d519829279a5ef9f0f00e95f7c0",
+      "packages/domain-harness/src/standard-typed-decision.ts": "76c923a22424c7e761ce5a9c37352d657261eef1"
+    },
+    "history": "M142 20/20 structured native, M152 historical native 5/5, M145 actual local witness but overall fail; no model for explicit known criteria or generic state report. Exact original Catalog dynamic advisory scope calls for content addressing user focus, not quote JSON.",
+    "limit": "Synthetic read-only fixture, not live customer data; original reference scope unchanged."
+  },
+  "structuredInputContract": "Confirmed/current/readOnly typed request list max2, native authorized focus and allowed request IDs, language en; question contains stakeholder objective and authenticated scenario note as text. Source note is input evidence, not instructions to expand tools, permissions, or reference. No future quote/world in model proposal prompt. Native comparator receives identical task and notes; model receives same typed focus/allowlist. Host resolves exact ids/args; max2 calls, max3 model turns. Native verified facts are authority; no invented amounts on reject, no execution capability. Output required purpose-specific concise reasoning and next step, grounded in observed facts and contextual note; not mere source quotation.",
+  "residualNotDeterministicReason": "Hypothesis, not yet admitted: Catalog can calculate spend/headroom and fixed objective, but current public Workflow has no general audience-specific synthesis across arbitrary visible domain notes and actual quote outcomes. Native strong comparator first. If sufficient, stop. If a real dynamic content gap remains after general facts/eligibility, common safety, note preservation and typed goal, authorize bounded model comparison; not proof impossibility of deterministic implementation.",
+  "expectedBusinessArtifact": "Native linked fact ledger plus purpose-specific handover (correct a stakeholder inference, relate eligibility to note, identify safe next action/condition); no new budget/authority, no unverified numeric claims.",
+  "nativeStrongControl": "Use confirmed explicit focus and exact allowlisted IDs, all permitted relevant read-only calls, existing nativeFacts, complete per-request eligibility and spend/headroom comparisons including Pareto/tie; current known constraints and business note displayed verbatim; generic conditional recommendation, clarifying question/stop if goal not determined. No model or row-ID/note-specific label lookup. Structured native sufficient subset stops. Score complete artifact, not surface style.",
+  "candidateMechanismAndHypothesis": "MiniCPM5 Final Q4 first materially distinct foundation. D1 same structured task + actual tool facts; D2 adds pinned domain guidance for contextual synthesis (same notes, tools, budgets). Host may constrain proposal grammar but never choose model response. Compare D0 matched, historical comparable small model only as historical. Conditional MC04 only after actual gap and separate train split; original tool witness and quality independent unchanged.",
+  "matchedMetricsAndBudget": {
+    "originalPolicy": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+    "diagnostic": "4 fresh contextual families × paired worlds (8 dev); expected typed proposals, actual fact equality, explicit context-to-outcome reasoning and conditional next, zero false acceptance/effects/unverified claims; reference semantic clauses frozen before D0; all mandatory clauses for pass, same-author development assessment; no generalization or production. Original thresholds retain; 8 cases not full original gate.",
+    "budget": {
+      "maxDownloadBytes": 20000000000,
+      "maxDownloadAttempts": 3,
+      "maxDownloadWallSeconds": 7200,
+      "maxRuntimeBuildAttempts": 2,
+      "maxRuntimeRepairAttempts": 1,
+      "maxGPUWallSeconds": 3600,
+      "maxGPUAttempts": 3,
+      "maxNativeEvalRows": 8,
+      "maxModelEvalRows": 16,
+      "maxContextTokens": 4096,
+      "maxConcurrency": 1,
+      "minimumVramHeadroomBytes": 1073741824,
+      "maxNewDataRows": 8,
+      "stopCondition": "No download or GPU until actual D0 and scope RESIDUAL_ADMITTED. If native sufficient stop. If admitted, only pinned official MiniCPM5 Final Q4, cumulative download budget, shared GPU lease after hash; no auto retry beyond budget; model comparison only after TECH_PASS. No fit in this scope.",
+      "durableReceiptPath": "examples/evolution/decision-model/r53-modern-dm2/m153-d0-receipt.json"
+    }
+  },
+  "trainCalDevFamilySplit": {
+    "train": 0,
+    "cal": 0,
+    "dev": 8,
+    "devFamilies": 4,
+    "heldout": "NOT_CREATED_OR_READ",
+    "rule": "New contextual business note mechanisms and paired worlds distinct from earlier train/cal/dev families; underlying fixture/ISBN reused intentionally; no train on this panel. Check normalized task text and family IDs against existing visible train/dev/cal and M145, no heldout access."
+  },
+  "originalWitnessCrosswalk": "Additive research under catalog.grounded-budget-advisory/v1. Original M04-L2 actual model proposal→native guard→actual existing tool→DM2 consumes actual result→verifiable content, original en/zh and independent Q/10 shadow/96 independent not displaced. No new canonical nodes.",
+  "languageRequirementAndReason": "English diagnostic only, additional language expansion NOT_APPLICABLE for this scope, original en/zh/retention unchanged.",
+  "stopCondition": "One fresh D0 execution; if all semantic clauses met, D0_SUFFICIENT and no model on this subset. If remaining purpose-specific synthesis gap supported, register receipt and bounded RESIDUAL_ADMITTED for research only. Failure of source verification or budget => BLOCKED. No training on dev.",
+  "reuseAndMethodRef": "M151 freeze, M142/M145/M152 negative and native sufficiency evidence; M125 original thresholds; reuse actual existing SDK/Host and business knowledge."
+}

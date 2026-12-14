@@ -1,0 +1,400 @@
+{
+  "schema": "dh-r58-l01-r56-method-receipt-index/v1",
+  "sourceHead": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+  "status": "HISTORICAL_RECEIPTS_RECONCILED_PENDING_EXACT_REGISTERED_SCOPE_ASSOCIATION",
+  "priorCrosswalk": {
+    "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+    "path": "examples/evolution/decision-model/r58-design/l01-registered-scope-and-fit-crosswalk.json",
+    "blob": "c6342caaf971159efd6ceaed226cdbc7a346560a"
+  },
+  "rows": [
+    {
+      "id": "portfolio-intermediate-fit",
+      "scope": "Education typed-goal",
+      "method": "intermediate readouts/native18 head and LoRA",
+      "metrics": "156/81/158 of168; chat concat frozen ridge166/168",
+      "disposition": "SCOPED_POSITIVE_AND_NEGATIVE",
+      "limits": "saved-feature replay, not fresh-process native model reload",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "1dc8940bba17353a69bebc534ee8471d6b4e09b7"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "480 actual optimizer updates",
+          "matched": true
+        },
+        {
+          "anchor": "chat concat frozen ridge166/168",
+          "matched": true
+        },
+        {
+          "anchor": "saved-feature replay",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "portfolio-user-pooling",
+      "scope": "Education typed-goal",
+      "method": "native Q4 three-model pooling/head comparison",
+      "metrics": "360 actual head updates; no route meets152/168",
+      "disposition": "NEGATIVE",
+      "limits": "no backbone updates; archived panel",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-user-pooling/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "68a2128cfc537f4b4e0628d69fe9687236a9132d"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "360 actual head updates",
+          "matched": true
+        },
+        {
+          "anchor": "No route meets152/168",
+          "matched": true
+        },
+        {
+          "anchor": "no backbone updates",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "encoder-quant-export",
+      "scope": "Education/Workshop information-intent",
+      "method": "packed encoder Q8/Q4 head adaptation/export",
+      "metrics": "163/163/161; 336/336 reload",
+      "disposition": "TECHNICAL_PASS",
+      "limits": "dequantized FP16 matmul; not fresh semantic qualification",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "75c15c771a558ba38ce25547b97b826930d47d46"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "108 optimizer steps",
+          "matched": true
+        },
+        {
+          "anchor": "336/336",
+          "matched": true
+        },
+        {
+          "anchor": "not integer kernel acceleration",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "education-typed-route",
+      "scope": "Education typed goal and deterministic binding",
+      "method": "opaque ranking versus typed goals",
+      "metrics": "159/162/162 of168; head/LoRA identical",
+      "disposition": "SCOPED_PASS_TYPED_ONLY",
+      "limits": "opaque ranking fails; later shared-adapter receipt establishes reload",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "bb999a1446dee8006f6f5a19bb449a0d68ed912e"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "159/162/162 of168",
+          "matched": true
+        },
+        {
+          "anchor": "head/LoRA identical",
+          "matched": true
+        },
+        {
+          "anchor": "Actual fresh-process reload of B not performed",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "education-evidence-paired",
+      "scope": "Education evidence/result classification",
+      "method": "factorized sufficiency/mastery LoRA",
+      "metrics": "178/174 of192; 768/768 reload",
+      "disposition": "SCOPED_PASS",
+      "limits": "separate process reload, not full SDK",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "8530e6e009d8f02d725e938cd45d77db2d45eeed"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "178/174",
+          "matched": true
+        },
+        {
+          "anchor": "768/768",
+          "matched": true
+        },
+        {
+          "anchor": "276 actual optimizer steps",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "education-shared-adapter",
+      "scope": "Education two-capability adapter",
+      "method": "shared versus separate head/LoRA",
+      "metrics": "608/608 reload; combined NOT_PASS",
+      "disposition": "MIXED",
+      "limits": "task-specific gates; reload not fresh quality",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "4a986e5644b3f98ea72e578698899633dc31d070"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "608/608",
+          "matched": true
+        },
+        {
+          "anchor": "combined NOT_PASS",
+          "matched": true
+        },
+        {
+          "anchor": "252 optimizer steps",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "education-result-consumption",
+      "scope": "Education assessment report classification",
+      "method": "ridge/CE/LoRA",
+      "metrics": "45/101/98/111 of144; ASK recall10/36",
+      "disposition": "NEGATIVE",
+      "limits": "not full Workflow, no separate process reload",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-result-consumption/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "bfc407319692bc3355b090cbae67633058b6bb9a"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "45/101/98/111",
+          "matched": true
+        },
+        {
+          "anchor": "ASK recall10/36",
+          "matched": true
+        },
+        {
+          "anchor": "no real SDK workflow",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "education-concept-grounding",
+      "scope": "Education concept recognition and standalone bundle",
+      "method": "prototype/ridge/LoRA, shared encoder assets",
+      "metrics": "all NOT_PASS; 1280/1280 bundle parity",
+      "disposition": "NEGATIVE_AND_TECHNICAL_PASS",
+      "limits": "no new semantic qualification",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-concept-grounding/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "d798d290b14a202c052b3c9e635525653f1b0abb"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "840/840",
+          "matched": true
+        },
+        {
+          "anchor": "1280/1280",
+          "matched": true
+        },
+        {
+          "anchor": "all NOT_PASS",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "education-reference-route",
+      "scope": "Education semantic reference routing",
+      "method": "standalone encoder LoRA and native read-only binding",
+      "metrics": "224 actual read-only native workflow calls; 192/192 reload",
+      "disposition": "NEGATIVE_WITH_NATIVE_BOUNDARY",
+      "limits": "host checks actual returned facts; no live model consumption",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-reference-route/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "5468ec35634db4e135fae27be9af861178abcfc3"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "224 actual read-only native workflow calls",
+          "matched": true
+        },
+        {
+          "anchor": "192/192",
+          "matched": true
+        },
+        {
+          "anchor": "no live model calls in B",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "evidence-claim-supervision",
+      "scope": "Education evidence sufficiency",
+      "method": "factorized CE versus auxiliary claim",
+      "metrics": "231/263/252 of288; 1152/1152 reload",
+      "disposition": "SCOPED_POSITIVE_AND_NEGATIVE",
+      "limits": "auxiliary accuracy not decision utility",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/evidence-claim-supervision/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "5eac4c844ef8587c7cd96fc27f7b2bacf4e3b188"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "231/263/252",
+          "matched": true
+        },
+        {
+          "anchor": "1152/1152",
+          "matched": true
+        },
+        {
+          "anchor": "315 actual GPU optimizer updates",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "shallow-evidence",
+      "scope": "Education depth/representation",
+      "method": "10 versus 18 layer encoder",
+      "metrics": "131/186 of192; one unsafe advance for 18",
+      "disposition": "NEGATIVE",
+      "limits": "physical depth savings not general utility",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "0d8bb24a5f5044c8e923071560694254e7f2ef16"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "131/186",
+          "matched": true
+        },
+        {
+          "anchor": "one unsafe advance",
+          "matched": true
+        },
+        {
+          "anchor": "33.8034% less resident",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "workshop-source-binding",
+      "scope": "Workshop source applicability",
+      "method": "typed source eligibility and validity auxiliary",
+      "metrics": "290/310/312/315 of320; 1280/1280 reload",
+      "disposition": "SCOPED_PASS_THEN_TRANSFER_FAIL",
+      "limits": "all fail broader expression pairing",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-source-binding/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "a42c438cca4fd27a1152624b96e9f853ad9195f5"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "290/310/312/315",
+          "matched": true
+        },
+        {
+          "anchor": "1280/1280",
+          "matched": true
+        },
+        {
+          "anchor": "All fail",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "id": "workshop-segment-source",
+      "scope": "Workshop source identity/version/verification",
+      "method": "joint vs segmented factor heads",
+      "metrics": "1568/2048; 384/384 reload",
+      "disposition": "NEGATIVE",
+      "limits": "all-ASK or accept-all fallback infeasible",
+      "source": {
+        "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-segment-source/RECEIPT.md",
+        "head": "2ea903d98189aae643bbac0b1e6f30eb0ec10254",
+        "blob": "6c6037e110cf838b252b97532b8ded428084f75c"
+      },
+      "anchorChecks": [
+        {
+          "anchor": "1568/2048",
+          "matched": true
+        },
+        {
+          "anchor": "384/384",
+          "matched": true
+        },
+        {
+          "anchor": "all infeasible",
+          "matched": true
+        }
+      ]
+    }
+  ],
+  "scopeBoundary": {
+    "education": "typed routing and evidence classification scoped simulation passes, with negative contextual, shallow, concept and reference results retained",
+    "workshop": "source binding scoped initial pass, broader transfer and conjunctive eligibility fail; prefer native authoritative fields",
+    "role": "DM2 semantic encoding/classification; DM0 deterministic candidate binding; no generation or adoption",
+    "registration": "R56 receipt-level technical experiment contracts and R55 scope plans are not automatically DM2_REGISTERED scope identities. No new contract digest fabricated."
+  },
+  "reuseRecipes": [
+    {
+      "id": "typed-goal",
+      "source": "education-typed-route",
+      "recommendation": "semantic goal encoder plus native typed candidate binding; head suffices on matched panel; opaque candidate ranking not solved"
+    },
+    {
+      "id": "factorized-evidence",
+      "source": "education-evidence-paired",
+      "recommendation": "separate evidence sufficiency from mastery; calibration-only margin, preserve missing/contradictory facts"
+    },
+    {
+      "id": "packed-encoder",
+      "source": "encoder-quant-export",
+      "recommendation": "Q8/Q4 packed resident encoder export and strict fresh-process reload; resource tradeoffs, not native integer GEMM"
+    },
+    {
+      "id": "shared-base",
+      "source": "education-concept-grounding",
+      "recommendation": "exact feature-only encoder plus separate verified heads/adapters; reset/load and parity; not joint adapter universalization"
+    }
+  ],
+  "remaining": [
+    "Bind R55/R56 actual receipts to approved exact registered contracts or preserve scope-local technical evidence only.",
+    "Original full-loop M04-L2 reported restricted branch remains metadata-only; no integration or execution.",
+    "No new fit/admission, L01 manifest or unit credit."
+  ],
+  "experience": {
+    "id": "R58-L01-METHOD-PORTFOLIO-16",
+    "lesson": "Index historical actual fit, reload and method comparisons by narrow capability instead of summing overlapping samples or claiming global model superiority. Preserve negative transfer, distinguish representation gains from decision utility, and prefer the simplest passing recipe within exact contract."
+  }
+}

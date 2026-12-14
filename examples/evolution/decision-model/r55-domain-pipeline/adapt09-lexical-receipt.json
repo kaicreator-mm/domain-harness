@@ -1,0 +1,643 @@
+{
+  "schema": "dh-r55-adapt09-lexical-control-receipt/v1",
+  "status": "TRAIN_ONLY_LEXICAL_CONTROLS_COMPLETE_FULL_GPU_PENDING",
+  "sourceHead": "d7e1d040eac9198ba1baf4c98c4f0f1ff38c11c7",
+  "codeHead": "158c5e1dd37dd7c1a14b4098f004545c0d8e99f7",
+  "jobs": {
+    "resourceCheck": "job_01M9FCYMP600Q58TABAM808J7G",
+    "actual": "job_01M9FD0W5300WRPBS0NGRK37HQ"
+  },
+  "codeSHA256": "7d98e1edeaf9778993171119f346098bc0d1fc6a54302164ae9549e9b98f7161",
+  "resultSHA256": "d37df0dd9610707cad6b2ecfd0a190502d8ee6850f8d740601d7e5641ad9e1d2",
+  "result": {
+    "schema": "dh-r55-adapt09-lexical-control/v1",
+    "status": "TRAIN_ONLY_LEXICAL_CONTROL_COMPLETE",
+    "full": {
+      "rows": 108,
+      "pairs": 54,
+      "visibleSHA256": "4c4320b7510779b9a1ddbd478a820519f63c3fc7e1d6ffc3d975a09417ed6a54",
+      "referenceSHA256": "f4ad7021b68184a7ac7ef48608991edff330148412d3f608cda6151e011f5582",
+      "spanOnlyPairCeiling": 42,
+      "spanOnlyRowCeiling": 96,
+      "majorityBaseline": {
+        "correct": 36,
+        "total": 108,
+        "classes": {
+          "RELATED": {
+            "correct": 36,
+            "total": 36
+          },
+          "UNRELATED": {
+            "correct": 0,
+            "total": 36
+          },
+          "UNKNOWN": {
+            "correct": 0,
+            "total": 36
+          }
+        },
+        "exactPairs": 12,
+        "exactGroups": 3,
+        "mechanisms": {
+          "AMBIGUOUS": {
+            "correct": 0,
+            "total": 36,
+            "exactPairs": 0
+          },
+          "BOTH": {
+            "correct": 24,
+            "total": 24,
+            "exactPairs": 12
+          },
+          "NONE": {
+            "correct": 0,
+            "total": 24,
+            "exactPairs": 0
+          },
+          "SINGLE": {
+            "correct": 12,
+            "total": 24,
+            "exactPairs": 0
+          }
+        }
+      },
+      "metrics": {
+        "span": {
+          "groupOut": {
+            "correct": 54,
+            "total": 108,
+            "classes": {
+              "RELATED": {
+                "correct": 14,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 24,
+                "total": 36
+              },
+              "UNKNOWN": {
+                "correct": 16,
+                "total": 36
+              }
+            },
+            "exactPairs": 21,
+            "exactGroups": 0,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 16,
+                "total": 36,
+                "exactPairs": 8
+              },
+              "BOTH": {
+                "correct": 8,
+                "total": 24,
+                "exactPairs": 4
+              },
+              "NONE": {
+                "correct": 18,
+                "total": 24,
+                "exactPairs": 9
+              },
+              "SINGLE": {
+                "correct": 12,
+                "total": 24,
+                "exactPairs": 0
+              }
+            }
+          },
+          "familyOut": {
+            "correct": 56,
+            "total": 108,
+            "classes": {
+              "RELATED": {
+                "correct": 14,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 24,
+                "total": 36
+              },
+              "UNKNOWN": {
+                "correct": 18,
+                "total": 36
+              }
+            },
+            "exactPairs": 22,
+            "exactGroups": 0,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 18,
+                "total": 36,
+                "exactPairs": 9
+              },
+              "BOTH": {
+                "correct": 8,
+                "total": 24,
+                "exactPairs": 4
+              },
+              "NONE": {
+                "correct": 18,
+                "total": 24,
+                "exactPairs": 9
+              },
+              "SINGLE": {
+                "correct": 12,
+                "total": 24,
+                "exactPairs": 0
+              }
+            }
+          }
+        },
+        "claim": {
+          "groupOut": {
+            "correct": 0,
+            "total": 108,
+            "classes": {
+              "RELATED": {
+                "correct": 0,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 0,
+                "total": 36
+              },
+              "UNKNOWN": {
+                "correct": 0,
+                "total": 36
+              }
+            },
+            "exactPairs": 0,
+            "exactGroups": 0,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 0,
+                "total": 36,
+                "exactPairs": 0
+              },
+              "BOTH": {
+                "correct": 0,
+                "total": 24,
+                "exactPairs": 0
+              },
+              "NONE": {
+                "correct": 0,
+                "total": 24,
+                "exactPairs": 0
+              },
+              "SINGLE": {
+                "correct": 0,
+                "total": 24,
+                "exactPairs": 0
+              }
+            }
+          },
+          "familyOut": {
+            "correct": 36,
+            "total": 108,
+            "classes": {
+              "RELATED": {
+                "correct": 24,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 6,
+                "total": 36
+              },
+              "UNKNOWN": {
+                "correct": 6,
+                "total": 36
+              }
+            },
+            "exactPairs": 8,
+            "exactGroups": 2,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 6,
+                "total": 36,
+                "exactPairs": 0
+              },
+              "BOTH": {
+                "correct": 16,
+                "total": 24,
+                "exactPairs": 8
+              },
+              "NONE": {
+                "correct": 4,
+                "total": 24,
+                "exactPairs": 0
+              },
+              "SINGLE": {
+                "correct": 10,
+                "total": 24,
+                "exactPairs": 0
+              }
+            }
+          }
+        },
+        "spanClaim": {
+          "groupOut": {
+            "correct": 28,
+            "total": 108,
+            "classes": {
+              "RELATED": {
+                "correct": 10,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 18,
+                "total": 36
+              },
+              "UNKNOWN": {
+                "correct": 0,
+                "total": 36
+              }
+            },
+            "exactPairs": 8,
+            "exactGroups": 0,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 0,
+                "total": 36,
+                "exactPairs": 0
+              },
+              "BOTH": {
+                "correct": 4,
+                "total": 24,
+                "exactPairs": 2
+              },
+              "NONE": {
+                "correct": 12,
+                "total": 24,
+                "exactPairs": 6
+              },
+              "SINGLE": {
+                "correct": 12,
+                "total": 24,
+                "exactPairs": 0
+              }
+            }
+          },
+          "familyOut": {
+            "correct": 58,
+            "total": 108,
+            "classes": {
+              "RELATED": {
+                "correct": 18,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 24,
+                "total": 36
+              },
+              "UNKNOWN": {
+                "correct": 16,
+                "total": 36
+              }
+            },
+            "exactPairs": 23,
+            "exactGroups": 0,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 16,
+                "total": 36,
+                "exactPairs": 8
+              },
+              "BOTH": {
+                "correct": 12,
+                "total": 24,
+                "exactPairs": 6
+              },
+              "NONE": {
+                "correct": 18,
+                "total": 24,
+                "exactPairs": 9
+              },
+              "SINGLE": {
+                "correct": 12,
+                "total": 24,
+                "exactPairs": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "cpuSubset": {
+      "rows": 36,
+      "pairs": 18,
+      "visibleSHA256": "79b084c7afa6e5f5e6f513c935a8cf4a13b53d48b84e400dbc4a5978617537e3",
+      "referenceSHA256": "8687b2e41b221a8d5dadb9ba11e388d08bc71b695adc4d5acac615dd55ae0480",
+      "spanOnlyPairCeiling": 12,
+      "spanOnlyRowCeiling": 30,
+      "majorityBaseline": {
+        "correct": 12,
+        "total": 36,
+        "classes": {
+          "RELATED": {
+            "correct": 12,
+            "total": 12
+          },
+          "UNRELATED": {
+            "correct": 0,
+            "total": 12
+          },
+          "UNKNOWN": {
+            "correct": 0,
+            "total": 12
+          }
+        },
+        "exactPairs": 3,
+        "exactGroups": 3,
+        "mechanisms": {
+          "AMBIGUOUS": {
+            "correct": 0,
+            "total": 12,
+            "exactPairs": 0
+          },
+          "BOTH": {
+            "correct": 6,
+            "total": 6,
+            "exactPairs": 3
+          },
+          "NONE": {
+            "correct": 0,
+            "total": 6,
+            "exactPairs": 0
+          },
+          "SINGLE": {
+            "correct": 6,
+            "total": 12,
+            "exactPairs": 0
+          }
+        }
+      },
+      "metrics": {
+        "span": {
+          "groupOut": {
+            "correct": 10,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 3,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 0,
+                "total": 12
+              }
+            },
+            "exactPairs": 2,
+            "exactGroups": 2,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 0,
+                "total": 12,
+                "exactPairs": 0
+              },
+              "BOTH": {
+                "correct": 0,
+                "total": 6,
+                "exactPairs": 0
+              },
+              "NONE": {
+                "correct": 4,
+                "total": 6,
+                "exactPairs": 2
+              },
+              "SINGLE": {
+                "correct": 6,
+                "total": 12,
+                "exactPairs": 0
+              }
+            }
+          },
+          "familyOut": {
+            "correct": 14,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 1,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 4,
+                "total": 12
+              }
+            },
+            "exactPairs": 5,
+            "exactGroups": 3,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 4,
+                "total": 12,
+                "exactPairs": 2
+              },
+              "BOTH": {
+                "correct": 0,
+                "total": 6,
+                "exactPairs": 0
+              },
+              "NONE": {
+                "correct": 6,
+                "total": 6,
+                "exactPairs": 3
+              },
+              "SINGLE": {
+                "correct": 4,
+                "total": 12,
+                "exactPairs": 0
+              }
+            }
+          }
+        },
+        "claim": {
+          "groupOut": {
+            "correct": 0,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 0,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 0,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 0,
+                "total": 12
+              }
+            },
+            "exactPairs": 0,
+            "exactGroups": 0,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 0,
+                "total": 12,
+                "exactPairs": 0
+              },
+              "BOTH": {
+                "correct": 0,
+                "total": 6,
+                "exactPairs": 0
+              },
+              "NONE": {
+                "correct": 0,
+                "total": 6,
+                "exactPairs": 0
+              },
+              "SINGLE": {
+                "correct": 0,
+                "total": 12,
+                "exactPairs": 0
+              }
+            }
+          },
+          "familyOut": {
+            "correct": 12,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 0,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 8,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 4,
+                "total": 12
+              }
+            },
+            "exactPairs": 4,
+            "exactGroups": 3,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 4,
+                "total": 12,
+                "exactPairs": 2
+              },
+              "BOTH": {
+                "correct": 0,
+                "total": 6,
+                "exactPairs": 0
+              },
+              "NONE": {
+                "correct": 4,
+                "total": 6,
+                "exactPairs": 2
+              },
+              "SINGLE": {
+                "correct": 4,
+                "total": 12,
+                "exactPairs": 0
+              }
+            }
+          }
+        },
+        "spanClaim": {
+          "groupOut": {
+            "correct": 10,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 3,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 0,
+                "total": 12
+              }
+            },
+            "exactPairs": 2,
+            "exactGroups": 2,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 0,
+                "total": 12,
+                "exactPairs": 0
+              },
+              "BOTH": {
+                "correct": 0,
+                "total": 6,
+                "exactPairs": 0
+              },
+              "NONE": {
+                "correct": 4,
+                "total": 6,
+                "exactPairs": 2
+              },
+              "SINGLE": {
+                "correct": 6,
+                "total": 12,
+                "exactPairs": 0
+              }
+            }
+          },
+          "familyOut": {
+            "correct": 14,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 1,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 4,
+                "total": 12
+              }
+            },
+            "exactPairs": 5,
+            "exactGroups": 3,
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 4,
+                "total": 12,
+                "exactPairs": 2
+              },
+              "BOTH": {
+                "correct": 0,
+                "total": 6,
+                "exactPairs": 0
+              },
+              "NONE": {
+                "correct": 6,
+                "total": 6,
+                "exactPairs": 3
+              },
+              "SINGLE": {
+                "correct": 4,
+                "total": 12,
+                "exactPairs": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "modelCalls": 0,
+    "qualification": "NOT_QUALIFIED",
+    "limits": "Fixed character-unigram centered cosine centroid on fold-local vocabulary; synthetic author templates and training-only folds. Not a strong semantic baseline, no GPU replacement or independent evaluation."
+  },
+  "disposition": "Full 108: span-only family-out56, claim-only36, additive span+claim58, majority36. Group-out54/0/28 respectively; mechanism-dependent fold composition makes claim-only zero non-evidence of semantic ability. Span-only same-input ceiling96/108 and42/54 pairs; SINGLE exact-pair zero by construction, even high overall scores could exploit homogeneous templates. CPU matched36: lexical family-out14 best versus prefix feature22, group-out lexical10 versus prefix24; only training-pool evidence. Full and subset differ, no cross-size comparison. No model calls or GPU substitution.",
+  "resourceBlock": "Other active GPU process12090MiB, original GPU task not started.",
+  "qualification": "NOT_QUALIFIED",
+  "next": "On physical GPU availability compare original frozen full-model heads with these exact lexical controls; report per-class, pair and group results, including SINGLE/BOTH/NONE/AMBIGUOUS. Do not select or tune using scored prospective panels."
+}

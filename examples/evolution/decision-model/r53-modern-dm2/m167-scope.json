@@ -1,0 +1,46 @@
+{
+  "schema": "dh-r53-m167-matched-autoregressive-eval/v1",
+  "status": "FROZEN_ACTUAL_EVAL",
+  "sourceHead": "475a53a88c68d86126fd6e0f30d53a0d35db548f",
+  "pins": {
+    "examples/evolution/decision-model/r53-modern-dm2/m166-terminal.json": "20942e4aa29aced7fc8763069e230852fac200b2",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-compiled-dev.json": "52e2cead53f8f00d3813b69ce879924c2a17d670",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-dev-reference.json": "c48ec5c6d7a427f64172c72546574c69ba914861",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-inputs.json": "68b2435b43fa5f2017834fb3335e70012e916ef0",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-render.json": "b3b3b706ab2f42a7af93210006dac0185dea115c",
+    "examples/evolution/decision-model/r53-modern-dm2/m164_model_run.py": "4ecd48d86894a4912cfe182d15a43030737388b1",
+    "examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+    "examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-host.mjs": "31ac0a432404c41b8e2d10fb5c932c1fd473424f",
+    "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs": "f53b1fd34c8b1466a13ddda07f4f2ba725832e4b"
+  },
+  "model": {
+    "baseSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "adapterSHA256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+    "adapterBlob": "e95cb59f6392d4f67fbef616d00b928c29a6b828",
+    "scale": 1
+  },
+  "panel": "Frozen M166 dev 4 rows, 2 families (English installation safety, Chinese membership entitlement), each paired quote worlds. Reuse compiled dev receipts as actual expected status, not model answer; rerun one actual native tool set per row and share same verified projection among routes. No dev reference in model runner.",
+  "routes": {
+    "D0": "native verified ledger, all source notes and generic safe next action; no case-specific mapping",
+    "D1": "base COMMON",
+    "D2": "base COMMON+GUIDE",
+    "D3": "exact same D2 messages, actual M166 adapter enabled at scale1; same schema seed temperature cap"
+  },
+  "runtime": "Pinned server, two sequential independent processes base and adapted, verify actual GET lora-adapters scale/path and startup load, complete weight and KV residency, clean unload. Exact local GGUF Jinja rendering vs server /apply-template for every D1/D2/D3 request, compare token count to /tokenize and completion usage; preserve mismatch fail closed.",
+  "metrics": "Same-author strict semantic dev: correct observed A/B statuses (may be supplied by host ledger, but model must not contradict), specific downstream claim correction and independent authority, source applicability/B distinct, next responsible role action and high-world first revise A plan then independent verification; no unsupported approval/authority, exact evidence IDs, screen pass. Full pass requires all substantive reference clauses, no contradictory statement. Record partial/critical errors; report paired delta not independent sample count. D0 generic comparator not optimal symbolic bound.",
+  "budget": {
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxServerStarts": 2,
+    "maxModelCalls": 12,
+    "maxNativeCalls": 8,
+    "context": 4096,
+    "maxOutputTokens": 256,
+    "temperature": 0,
+    "seed": 154,
+    "downloadBytes": 0,
+    "trainingUpdates": 0
+  },
+  "stop": "No retry, no train on dev, preserve negative and raw replies. No independent heldout or product qualification, no model proposal credit. Separate M04-L2."
+}

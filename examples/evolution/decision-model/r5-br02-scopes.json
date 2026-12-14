@@ -1,0 +1,314 @@
+{
+  "schema": "dh-r5-br02-scope-register/v1",
+  "status": "CONTRACTS_RECORDED_NEW_REFERENCES_PENDING",
+  "digestRule": "SHA256 of ASCII canonical recursively sorted JSON keys, array order preserved",
+  "scopes": [
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "role": "DM1",
+      "scopeClass": "new",
+      "contract": {
+        "scopeId": "r5.dm1.device-risk/v1",
+        "role": "DM1",
+        "task": "Uncertain device risk: monitor, inspect or ASK; known unsafe handled natively.",
+        "inputs": [
+          "temperature",
+          "vibration",
+          "age",
+          "load",
+          "unsafe",
+          "available"
+        ],
+        "excluded": [
+          "failure",
+          "probability"
+        ],
+        "options": [
+          "native",
+          "logistic",
+          "hist-gbdt",
+          "mlp"
+        ],
+        "stage": "BR04A",
+        "loss": "MONITOR failure=8 else 0; INSPECT=2; ASK=3; known unsafe must inspect if available else ASK.",
+        "metrics": [
+          "decision loss",
+          "coverage and ASK",
+          "regret",
+          "hard legality",
+          "latency and resources",
+          "missed failure",
+          "calibration"
+        ],
+        "splitPolicy": "Candidate train/cal/dev family/entity/seed disjoint. Independent author owns new references and thresholds. Do not generate/access independent test here.",
+        "modelBoundary": "Decision projection only; opaque identity/split/family/seed are metadata not features. Native exact eligibility/authority. No effects, no natural language, no external calls.",
+        "environment": "SYNTHETIC_RESEARCH_ONLY",
+        "stop": "No learning if native sufficient; add complex models only for demonstrated gap; no all-combination sweep."
+      },
+      "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+      "originalWitnessCrosswalk": [
+        "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+      ],
+      "referenceRequirement": "REQUIRED_NEW_INDEPENDENT_SEAL",
+      "referenceSealDigest": null,
+      "thresholdPolicyDigest": null,
+      "candidateOptions": [
+        "native",
+        "logistic",
+        "hist-gbdt",
+        "mlp"
+      ],
+      "applicablePredecessorReceipts": {
+        "BR03D": "REQUIRED independent reference",
+        "BR03I": "REQUIRED runnable implementation",
+        "BR05": {
+          "BR04A": "REQUIRED",
+          "BR04B": "NOT_APPLICABLE to contract"
+        }
+      },
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "languageRequirement": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "teacherBenefitRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "versionRequired": true,
+      "versionRequiredMeaning": "required portfolio research coverage, not mandatory adoption of every candidate",
+      "reason": "Structured-only additive simulation; original witness remains independently required."
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "role": "DM1",
+      "scopeClass": "new",
+      "contract": {
+        "scopeId": "r5.dm1.inventory-quantity/v1",
+        "role": "DM1",
+        "task": "Uncertain demand: select legal quantity within budget; arithmetic and authority native.",
+        "inputs": [
+          "stock",
+          "unit",
+          "budget",
+          "recent",
+          "trend",
+          "category",
+          "quantities"
+        ],
+        "excluded": [
+          "demand"
+        ],
+        "options": [
+          "native",
+          "linear+optimizer",
+          "tree+optimizer",
+          "shared-score",
+          "catboost-conditional"
+        ],
+        "stage": "BR04A",
+        "loss": "q cost=unit*q+3*shortage+surplus; ASK=8; permitted quantities only.",
+        "metrics": [
+          "decision loss",
+          "coverage and ASK",
+          "regret",
+          "hard legality",
+          "latency and resources",
+          "shortage units"
+        ],
+        "splitPolicy": "Candidate train/cal/dev family/entity/seed disjoint. Independent author owns new references and thresholds. Do not generate/access independent test here.",
+        "modelBoundary": "Decision projection only; opaque identity/split/family/seed are metadata not features. Native exact eligibility/authority. No effects, no natural language, no external calls.",
+        "environment": "SYNTHETIC_RESEARCH_ONLY",
+        "stop": "No learning if native sufficient; add complex models only for demonstrated gap; no all-combination sweep."
+      },
+      "contractDigest": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+      "originalWitnessCrosswalk": [
+        "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+      ],
+      "referenceRequirement": "REQUIRED_NEW_INDEPENDENT_SEAL",
+      "referenceSealDigest": null,
+      "thresholdPolicyDigest": null,
+      "candidateOptions": [
+        "native",
+        "linear+optimizer",
+        "tree+optimizer",
+        "shared-score",
+        "catboost-conditional"
+      ],
+      "applicablePredecessorReceipts": {
+        "BR03D": "REQUIRED independent reference",
+        "BR03I": "REQUIRED runnable implementation",
+        "BR05": {
+          "BR04A": "REQUIRED",
+          "BR04B": "NOT_APPLICABLE to contract"
+        }
+      },
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "languageRequirement": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "teacherBenefitRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "versionRequired": true,
+      "versionRequiredMeaning": "required portfolio research coverage, not mandatory adoption of every candidate",
+      "reason": "Structured-only additive simulation; original witness remains independently required."
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "role": "DM1",
+      "scopeClass": "new",
+      "contract": {
+        "scopeId": "r5.dm1.relation-candidate/v1",
+        "role": "DM1",
+        "task": "Rank eligible resources based on structured relation neighborhood, not relearn hard eligibility.",
+        "inputs": [
+          "requestType",
+          "candidates"
+        ],
+        "excluded": [
+          "outcomes"
+        ],
+        "options": [
+          "native-local",
+          "linear-aggregate",
+          "shared-score",
+          "deep-sets",
+          "message-passing-conditional"
+        ],
+        "stage": "BR04B",
+        "loss": "chosen success loss 0 else 6; ASK=2; eligible opaque IDs only.",
+        "metrics": [
+          "decision loss",
+          "coverage and ASK",
+          "regret",
+          "hard legality",
+          "latency and resources",
+          "candidate permutation",
+          "heldout graph family"
+        ],
+        "splitPolicy": "Candidate train/cal/dev family/entity/seed disjoint. Independent author owns new references and thresholds. Do not generate/access independent test here.",
+        "modelBoundary": "Decision projection only; opaque identity/split/family/seed are metadata not features. Native exact eligibility/authority. No effects, no natural language, no external calls.",
+        "environment": "SYNTHETIC_RESEARCH_ONLY",
+        "stop": "No learning if native sufficient; add complex models only for demonstrated gap; no all-combination sweep."
+      },
+      "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "originalWitnessCrosswalk": [
+        "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+      ],
+      "referenceRequirement": "REQUIRED_NEW_INDEPENDENT_SEAL",
+      "referenceSealDigest": null,
+      "thresholdPolicyDigest": null,
+      "candidateOptions": [
+        "native-local",
+        "linear-aggregate",
+        "shared-score",
+        "deep-sets",
+        "message-passing-conditional"
+      ],
+      "applicablePredecessorReceipts": {
+        "BR03D": "REQUIRED independent reference",
+        "BR03I": "REQUIRED runnable implementation",
+        "BR05": {
+          "BR04B": "REQUIRED",
+          "BR04A": "NOT_APPLICABLE to contract"
+        }
+      },
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "languageRequirement": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "teacherBenefitRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "versionRequired": true,
+      "versionRequiredMeaning": "required portfolio research coverage, not mandatory adoption of every candidate",
+      "reason": "Structured-only additive simulation; original witness remains independently required."
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "role": "DM1",
+      "scopeClass": "new",
+      "contract": {
+        "scopeId": "r5.dm1.evidence-choice/v1",
+        "role": "DM1",
+        "task": "Choose read-only evidence or final decision under limited budget; changed actual return changes later choice.",
+        "inputs": [
+          "signal",
+          "costs",
+          "available",
+          "remaining",
+          "observations"
+        ],
+        "excluded": [
+          "mode",
+          "measurements"
+        ],
+        "options": [
+          "native",
+          "shared-score",
+          "deep-sets",
+          "bounded-imitation"
+        ],
+        "stage": "BR04B",
+        "loss": "wrong choice 8, correct 0, ASK 3 plus read cost; at most two reads, no duplicate or effects.",
+        "metrics": [
+          "decision loss",
+          "coverage and ASK",
+          "regret",
+          "hard legality",
+          "latency and resources",
+          "read cost",
+          "termination",
+          "changed return"
+        ],
+        "splitPolicy": "Candidate train/cal/dev family/entity/seed disjoint. Independent author owns new references and thresholds. Do not generate/access independent test here.",
+        "modelBoundary": "Decision projection only; opaque identity/split/family/seed are metadata not features. Native exact eligibility/authority. No effects, no natural language, no external calls.",
+        "environment": "SYNTHETIC_RESEARCH_ONLY",
+        "stop": "No learning if native sufficient; add complex models only for demonstrated gap; no all-combination sweep."
+      },
+      "contractDigest": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f",
+      "originalWitnessCrosswalk": [
+        "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+      ],
+      "referenceRequirement": "REQUIRED_NEW_INDEPENDENT_SEAL",
+      "referenceSealDigest": null,
+      "thresholdPolicyDigest": null,
+      "candidateOptions": [
+        "native",
+        "shared-score",
+        "deep-sets",
+        "bounded-imitation"
+      ],
+      "applicablePredecessorReceipts": {
+        "BR03D": "REQUIRED independent reference",
+        "BR03I": "REQUIRED runnable implementation",
+        "BR05": {
+          "BR04B": "REQUIRED",
+          "BR04A": "NOT_APPLICABLE to contract"
+        }
+      },
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "languageRequirement": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "teacherBenefitRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "versionRequired": true,
+      "versionRequiredMeaning": "required portfolio research coverage, not mandatory adoption of every candidate",
+      "reason": "Structured-only additive simulation; original witness remains independently required."
+    }
+  ],
+  "existingWorkshop": {
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+    "source": "examples/evolution/decision-model/r4-m01-task-scopes.json",
+    "scopeClass": "original",
+    "referenceRequirement": "INHERIT_EXACT_ORIGINAL_SEAL_ONLY",
+    "originalWitnessCrosswalk": [
+      "workshop.schedule-goal"
+    ],
+    "applicablePredecessorReceipts": {
+      "M04_B2": "REQUIRED_ORIGINAL",
+      "BR04B": "reuse exact evidence only; changed scope requires affected seal"
+    },
+    "note": "28-case actual SDK development replay retained; not substitute for original actual business witness or independent model qualification."
+  },
+  "candidateWorlds": 1000,
+  "independentTest": "NOT_GENERATED_OR_ACCESSED"
+}

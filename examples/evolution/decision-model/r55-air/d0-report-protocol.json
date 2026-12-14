@@ -1,0 +1,15 @@
+{
+  "schema": "dh-r55-air-d0-technical/v1",
+  "sourceHead": "0a825746bfcdab2545d88c7ed69c8919ab3f787d",
+  "pins": {
+    "./d0-report.mjs": "6e0935f06e82d5ccbf49562a955b4185c9f74159429612c60732709677c415c0",
+    "./d0-report.test.mjs": "36723db9ad220b9074c0b880579f1859027435898c3e9bf3b9df96da095a1bab",
+    "./pilot-03-inputs.json": "9eecf34c51856bef7344e667d41d40d84bd454f063d46cca2ef0dc043e99fc15",
+    "./pilot-03-native-check.json": "51e9fcfc360c80a4bcf16abbf7f06485bcc277915f6f93b30406ccb050952524",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa"
+  },
+  "scope": "TRAIN_CANDIDATE_RECEIPT_RENDER_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

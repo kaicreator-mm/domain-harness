@@ -1,0 +1,72 @@
+{
+  "schema": "dh-r52-m122-vocab-sidecar-mechanism/v1",
+  "status": "ACTUAL_APPEND_ONLY_INPUT_OUTPUT_UPDATE_RELOAD_PASS_NOT_LANGUAGE_QUALIFIED",
+  "basePins": {
+    "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "runnerSha256": "27031306016c106a2d16d743a01ee4b312c37e6d107d0659201c785dd002a6ce",
+  "tokenizerSha256": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598",
+  "candidatesSha256": "8bbc055f03eb1f15f156dc58a0c9e59ab32ea7449e660a70651ed6c583343b0a",
+  "mappingSha256": "4f0063cd50340982cde0569894f9be81cf46725d7d2d4810a467d2392ed87cae",
+  "sidecarSha256": "f205152e1f15d0599078eea1ed0e0c346b57e902e4cacaa43e402d114741b41a",
+  "baseRows": 100352,
+  "logicalOldTokens": 100278,
+  "paddedRows": 74,
+  "added": 128,
+  "trainableParameters": 393216,
+  "baseParameters": 2688613632,
+  "baseFrozenWeightHashes": {
+    "input": "df4cdb3db73b7860766829b89d0bc5df9e3282086d43d339f465b0060b3f4537",
+    "output": "3a92fd401c6ad196506265cd147d55deeb971af38fbe65b9bc623aa176cddb62"
+  },
+  "allBaseParameterVersionsUnchanged": true,
+  "oldLogitControls": [
+    {
+      "text": "Technical check.",
+      "tokens": 3,
+      "rawOldLogitMaxAbs": 0.0
+    },
+    {
+      "text": "\u539f\u6709\u7f16\u7801\u4fdd\u6301\u3002",
+      "tokens": 7,
+      "rawOldLogitMaxAbs": 0.0
+    },
+    {
+      "text": "Return JSON:",
+      "tokens": 3,
+      "rawOldLogitMaxAbs": 0.0
+    }
+  ],
+  "actualTechnicalUpdates": 1,
+  "inputGradientRows": 3,
+  "outputGradientRows": 128,
+  "gradientNorm": 40.377132415771484,
+  "lossBefore": 10.049259185791016,
+  "lossAfter": 8.240513801574707,
+  "reloadLoss": 8.240513801574707,
+  "reloadMaxAbs": 0.0,
+  "generationReloadParity": true,
+  "generatedLogicalIds": [
+    100278,
+    100279,
+    222,
+    25870,
+    255
+  ],
+  "peakAllocatedBytes": 11171510272,
+  "gpu": "Tesla V100-SXM2-16GB",
+  "torch": "2.5.1+cu121",
+  "seconds": 12.919664921995718,
+  "formalFit": 0,
+  "referenceAccess": "NONE",
+  "limits": [
+    "Logical sidecar, not merged Hugging Face checkpoint or standard generate/export support. Old raw logits exact only on three old-token controls; softmax probability and language retention not established.",
+    "Synthetic token-ID sequence, no domain or Burmese language training. Gradient update is mechanism only; not a candidate for adoption.",
+    "Formal M03-LA remains blocked until M02-LA reference seal. No model quality claim."
+  ]
+}

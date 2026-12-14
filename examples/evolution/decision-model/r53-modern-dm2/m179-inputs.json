@@ -1,0 +1,1652 @@
+[
+  {
+    "id": "m179-publisher-revision-release-missing-delegated",
+    "family": "m179-publisher-revision-release",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct publisher revision release is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no publisher revision release for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's publisher revision release to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-publisher-revision-release-missing-escalate",
+    "family": "m179-publisher-revision-release",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct publisher revision release is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no publisher revision release for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's publisher revision release. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-publisher-revision-release-satisfied-delegated",
+    "family": "m179-publisher-revision-release",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct publisher revision release is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified publisher revision release; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's publisher revision release to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-publisher-revision-release-satisfied-escalate",
+    "family": "m179-publisher-revision-release",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct publisher revision release is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified publisher revision release; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's publisher revision release. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-publisher-revision-release-uncertain-delegated",
+    "family": "m179-publisher-revision-release",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct publisher revision release is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's publisher revision release appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's publisher revision release to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-publisher-revision-release-uncertain-escalate",
+    "family": "m179-publisher-revision-release",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct publisher revision release is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's publisher revision release appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's publisher revision release. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-license-archive-verification-missing-delegated",
+    "family": "m179-license-archive-verification",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct license archive verification is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no license archive verification for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's license archive verification to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-license-archive-verification-missing-escalate",
+    "family": "m179-license-archive-verification",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct license archive verification is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no license archive verification for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's license archive verification. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-license-archive-verification-satisfied-delegated",
+    "family": "m179-license-archive-verification",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct license archive verification is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified license archive verification; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's license archive verification to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-license-archive-verification-satisfied-escalate",
+    "family": "m179-license-archive-verification",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct license archive verification is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified license archive verification; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's license archive verification. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-license-archive-verification-uncertain-delegated",
+    "family": "m179-license-archive-verification",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct license archive verification is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's license archive verification appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's license archive verification to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-license-archive-verification-uncertain-escalate",
+    "family": "m179-license-archive-verification",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct license archive verification is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's license archive verification appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's license archive verification. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-missing-delegated",
+    "family": "m179-print-reproduction-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct print reproduction clearance is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no print reproduction clearance for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's print reproduction clearance to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-missing-escalate",
+    "family": "m179-print-reproduction-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct print reproduction clearance is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no print reproduction clearance for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's print reproduction clearance. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-satisfied-delegated",
+    "family": "m179-print-reproduction-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct print reproduction clearance is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified print reproduction clearance; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's print reproduction clearance to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-satisfied-escalate",
+    "family": "m179-print-reproduction-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct print reproduction clearance is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified print reproduction clearance; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's print reproduction clearance. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-uncertain-delegated",
+    "family": "m179-print-reproduction-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct print reproduction clearance is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's print reproduction clearance appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's print reproduction clearance to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-uncertain-escalate",
+    "family": "m179-print-reproduction-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct print reproduction clearance is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's print reproduction clearance appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's print reproduction clearance. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-metadata-distribution-permit-missing-delegated",
+    "family": "m179-metadata-distribution-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct metadata distribution permit is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no metadata distribution permit for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's metadata distribution permit to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-metadata-distribution-permit-missing-escalate",
+    "family": "m179-metadata-distribution-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct metadata distribution permit is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no metadata distribution permit for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's metadata distribution permit. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-metadata-distribution-permit-satisfied-delegated",
+    "family": "m179-metadata-distribution-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct metadata distribution permit is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified metadata distribution permit; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's metadata distribution permit to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-metadata-distribution-permit-satisfied-escalate",
+    "family": "m179-metadata-distribution-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct metadata distribution permit is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified metadata distribution permit; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's metadata distribution permit. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-metadata-distribution-permit-uncertain-delegated",
+    "family": "m179-metadata-distribution-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct metadata distribution permit is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's metadata distribution permit appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's metadata distribution permit to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-metadata-distribution-permit-uncertain-escalate",
+    "family": "m179-metadata-distribution-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct metadata distribution permit is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's metadata distribution permit appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's metadata distribution permit. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-institutional-access-attestation-missing-delegated",
+    "family": "m179-institutional-access-attestation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct institutional access attestation is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no institutional access attestation for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's institutional access attestation to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-institutional-access-attestation-missing-escalate",
+    "family": "m179-institutional-access-attestation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct institutional access attestation is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office confirms there is no institutional access attestation for A, even though B has one."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's institutional access attestation. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-institutional-access-attestation-satisfied-delegated",
+    "family": "m179-institutional-access-attestation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct institutional access attestation is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified institutional access attestation; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's institutional access attestation to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-institutional-access-attestation-satisfied-escalate",
+    "family": "m179-institutional-access-attestation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct institutional access attestation is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A has an issued and verified institutional access attestation; the office confirms it remains valid."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's institutional access attestation. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-institutional-access-attestation-uncertain-delegated",
+    "family": "m179-institutional-access-attestation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct institutional access attestation is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's institutional access attestation appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor has delegated handling of A's institutional access attestation to the coordinator, including obtaining, verifying or clarifying it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m179-institutional-access-attestation-uncertain-escalate",
+    "family": "m179-institutional-access-attestation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A distinct institutional access attestation is required for each title. A record issued for B cannot satisfy the requirement for A."
+      },
+      {
+        "id": "S2",
+        "text": "A's institutional access attestation appears only in an unchecked preliminary record; the responsible office has not verified whether it exists or is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "Only the supervisor is authorized to handle A's institutional access attestation. The current coordinator has no delegated authority."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  }
+]

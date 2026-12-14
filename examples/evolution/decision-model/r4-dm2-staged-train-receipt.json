@@ -1,0 +1,20 @@
+{
+  "schema": "dh-r4-dm2-staged-train/v1",
+  "status": "TRAIN_COMPILER_PASS_NOT_MODEL_QUALIFIED",
+  "oracleHead": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+  "trainSourceSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38",
+  "outputSha256": "21b566234ecce89574bad3d10d1a0c3beb4173416ee0146ed31a4910287b881b",
+  "runnerSha256": "7d23cc54dec3d272ccecd0e8e25a60922394d259377ddbb32c74b7a17a51b5a2",
+  "sourceRows": 64,
+  "families": 32,
+  "stages": {
+    "PROPOSE": 64,
+    "ADVISE": 56
+  },
+  "languageSourceCounts": {
+    "en": 32,
+    "zh": 32
+  },
+  "independentTest": "NOT_READ_NOT_RUN",
+  "modelTraining": "NOT_RUN"
+}

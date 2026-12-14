@@ -1,0 +1,18 @@
+{
+  "schema": "dh-r55-gemma-pilot64-independent-semantic-review/v1",
+  "status": "ACCEPT_SCOPED_NEGATIVE_EVIDENCE",
+  "commentId": 7538992951,
+  "commentBodySHA256": "e8405bbc981089acb89be027b3bd389b5f93875f7e2fe76bf41f33790f1880ad",
+  "reviewedHead": "0b80b638373a6053f881f62291a7298070b9c750",
+  "reviewedTree": "96198576ed4a40d743326c9217eaaac220a1fdf5",
+  "journalSHA256": "c7b41ee258de95b0085e9996af9b4ae06229272633f80dda94952449788fb65e",
+  "outcomes": 128,
+  "actualGenerationResponses": 210,
+  "D0": 52,
+  "D1": 30,
+  "D2": 32,
+  "structuralSemanticDisagreements": 0,
+  "fitDisposition": "NO_FIT_NOW_CAUSAL_PARAMETER_GAP_NOT_ESTABLISHED",
+  "fitAuthorized": false,
+  "qualification": "NOT_QUALIFIED"
+}

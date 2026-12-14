@@ -1,0 +1,281 @@
+{
+  "coverageKeys": [
+    {
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "itemId": "teacher-review-reuse",
+      "receiptDigest": "308f71a9563bbbd47f3fa827a92d2302d7afe72815c57c72a554fa945cebb96e",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+    },
+    {
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "itemId": "reference-history",
+      "receiptDigest": "3804b1d2c67f9e3f7201b89d94c7ce56c77a20ad415862ff306c731d14ac204d",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+    },
+    {
+      "contractDigest": "bf321b14cc8d9d95f348498e036b97054e49a95d9ec9b00011febe14d8deb751",
+      "itemId": "admission-and-gaps",
+      "receiptDigest": "d6e249c7429a4dcb406021c429ac8e8b3d278197f8f6f336e87818d67f27d401",
+      "scopeId": "r58.e02.dm3-admission-and-gaps/v1"
+    }
+  ],
+  "items": [
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "candidateRows": 48,
+          "disposition": "REVIEWED_CANDIDATE_ONLY_NO_STUDENT_RELEASE",
+          "independentReviewed": 48,
+          "newAdmission": false,
+          "reviewEvidence": "64 independent synthetic rows, 24 paired families; three frozen methods all 40/64 exact, 0/24 matched families, 24 missed previews, zero wrong or invalid-fact previews. Scoped rule previously 30/30 on visible dev but no gain over ASK on this independent panel. Teacher 48/48 candidate reviews match the original typed references; no student release or measured gain.",
+          "scenarioFamilies": 24,
+          "sourcePreparation": {
+            "candidateSha256": "778432565e55b5412ff5b51fd8998a07d31cb64238cfaf6da25658e6afcd2a39",
+            "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+            "exit": 0,
+            "id": "R57-DM3-06",
+            "limitations": "Only native train-candidate preparation; no independent semantic seal, student release, model fit, provider calls, heldout access, GPU or qualification. Exact overlap comparison limited to prior visible 30-case diagnostic. Original ER02 aggregate and required witness applicability remain open. M04-L2 restriction unchanged.",
+            "method": "Bind the additive scope to canonical DAG, registry and actual predecessor receipt bytes before local preparation; preserve all unrelated states. Generate native paired intent templates with identical facts and track unique language forms separately from scenario counts. Candidate generation, independent verification, student release and measured training gain are different stages.",
+            "preparationRegressionJob": "job_01M9Q7J7YJ00RA66QWE3MMX5RF",
+            "result": {
+              "boundedNoUse": 1,
+              "candidateRows": 48,
+              "inheritedContractNegativeFixtures": 40,
+              "localPreparation": 3,
+              "localScopeIdentities": 4,
+              "r57Checks": 96,
+              "readbackNegativeFixtures": 40,
+              "scenarioFamilies": 24,
+              "structuralFactConsistency": 48,
+              "uniqueTexts": 16,
+              "visibleDevExactTextOverlap": 0
+            },
+            "sourceHead": "ac4819d1ea561aa4acc518dd05da72e94e3ecc4a",
+            "status": "CANONICAL_ADDITIVE_SCOPE_INTEGRATION_AND_NATIVE_CANDIDATE_PREPARATION",
+            "validationJob": "job_01M9Q7H6T70006JBJ24KY7M8AT"
+          },
+          "studentGain": "NOT_MEASURED",
+          "uniqueTexts": 16
+        },
+        "dependencyReceiptDigests": [
+          "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+          "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "8880558b38b410f1449cc2cca58d8cb777974e6d",
+          "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+          "path": "examples/evolution/decision-model/r58-design/e02-candidate-manifest-and-reuse-boundary.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "b11eb27452c749d61abaa4c202a3a0684411c621dfee9589890785ffa8e382fb",
+      "itemId": "teacher-review-reuse",
+      "limitations": [
+        "Historical provenance/consumption only; DM3 admission0, no student release or fresh independence, no new fit/provider/payload read.",
+        "Original ER02/ER03D/ER06Q/ER06V and applicable witnesses retained; E04 only exact matching authority or optional no-use."
+      ],
+      "manifestDigest": "4feeda8f306309911ee7ad26385793892a8c32386410add43eaa9e62a1823d53",
+      "receiptDigest": "308f71a9563bbbd47f3fa827a92d2302d7afe72815c57c72a554fa945cebb96e",
+      "remainingObligations": [
+        "Historical provenance/consumption only; DM3 admission0, no student release or fresh independence, no new fit/provider/payload read.",
+        "Original ER02/ER03D/ER06Q/ER06V and applicable witnesses retained; E04 only exact matching authority or optional no-use."
+      ],
+      "reviewReceipt": {
+        "comment": 7677480962,
+        "exactHead": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Exact independent review #1847/7677480962 accepts this inherited item after exact manifest freeze.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+      "sourceHead": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "supersedes": null,
+      "unitId": "E02"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "independent": {
+            "custody": "prior independent reference remains custodian-only; no new reads",
+            "evaluationJob": "job_01M9QGMMD2002SP3Q3KJFVZAJ6",
+            "evaluationSha256": "dc6f18f3893165a4e16c4a91775034add8f8215e261970d3153f567af02a14b4",
+            "outcome": "40/64 exact each; 0/24 matched families; 24 missed previews; zero wrong or invalid-fact previews",
+            "pairedFamilies": 24,
+            "predictionCommit": "988f7e4b361a05ebe05e4b6acd06499687fc03e6",
+            "predictionSha256": "c910a3054cb53bac5b2ec86fddac42273f41be3873cad496228c4f2be135ea36",
+            "rows": 64,
+            "sealCommit": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+            "status": "CONSUMED_NOT_FRESH_INDEPENDENT",
+            "usedFor": "frozen three-method historical evaluation"
+          },
+          "local": {
+            "cal": 24,
+            "dev": 40,
+            "experience": {
+              "assetSha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d",
+              "execution": "job_01M9QGV2FQ009AH64DGP635JJK",
+              "exit": 0,
+              "id": "R57-DM3-11",
+              "limitations": "Small same-author train/cal/dev panel, not an independent qualification; no semantic disjointness guarantee beyond authored family split and exact normalized text uniqueness within new data. No old independent references or teacher candidate data loaded. No provider call, GPU dispatch, production qualification or ER02 aggregate closure.",
+              "method": "When native rule development saturation fails on an independent panel, compare genuinely different trainable mechanisms on a separately authored dataset. Calibrate abstention on calibration only, preserve paired intent families, and measure useful correct preview against the ASK control. Do not maximize accuracy by relaxing wrong-preview limits, tune on consumed independent references or count repeated fact variants as distinct text forms.",
+              "next": "Stop repeating this tiny lexical recipe to force a result. A distinct pretrained semantic representation is a more relevant future comparison; require its own permitted scope, fit/cal/dev separation and new independent evaluation.",
+              "result": "New bilingual authored train80/cal24/dev40, distinct exact normalized text forms144; 2 actual fits, 1450 parameters per model, logistic120 updates and loss0.693147->0.297321. Frozen calibration zero wrong preview. Dev always ASK/native20/40, logistic23/40 (3/20 correct preview,0 wrong), Bernoulli NB21/40 (1/20 correct preview,0 wrong). Eight invalid fact controls per method; actual model serialization/reload score parity. Weak positive coverage, not sufficient for adoption.",
+              "resultSha256": "5dc40fecf44ad782e2c6d93f03f5ec8a42c457446c57e36af6cdf0eedd1b985e",
+              "scope": "Standalone additive local CPU research comparator, not the blocked DM2 two-stage operation, not consumption of unreleased teacher assets, not a formal registered successor/adoption contract.",
+              "sourceHead": "f1418bc2ec158907b1a9a7227f73ed6f5c2a4d69",
+              "status": "ACTUAL_LOCAL_CPU_FIT_SMALL_POSITIVE_DEVELOPMENT_COVERAGE_NOT_QUALIFIED"
+            },
+            "rows": 144,
+            "status": "PREVIOUSLY_CONSUMED_AUTHOR_LOCAL_DATA_NOT_INDEPENDENT",
+            "train": 80
+          }
+        },
+        "dependencyReceiptDigests": [
+          "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+          "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "8880558b38b410f1449cc2cca58d8cb777974e6d",
+          "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+          "path": "examples/evolution/decision-model/r58-design/e02-candidate-manifest-and-reuse-boundary.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "7b4e97e372624b85594219fd99cfe6d283885fcad9ba221a4ad4b7c81c6d3035",
+      "itemId": "reference-history",
+      "limitations": [
+        "Historical provenance/consumption only; DM3 admission0, no student release or fresh independence, no new fit/provider/payload read.",
+        "Original ER02/ER03D/ER06Q/ER06V and applicable witnesses retained; E04 only exact matching authority or optional no-use."
+      ],
+      "manifestDigest": "4feeda8f306309911ee7ad26385793892a8c32386410add43eaa9e62a1823d53",
+      "receiptDigest": "3804b1d2c67f9e3f7201b89d94c7ce56c77a20ad415862ff306c731d14ac204d",
+      "remainingObligations": [
+        "Historical provenance/consumption only; DM3 admission0, no student release or fresh independence, no new fit/provider/payload read.",
+        "Original ER02/ER03D/ER06Q/ER06V and applicable witnesses retained; E04 only exact matching authority or optional no-use."
+      ],
+      "reviewReceipt": {
+        "comment": 7677480962,
+        "exactHead": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Exact independent review #1847/7677480962 accepts this inherited item after exact manifest freeze.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+      "sourceHead": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "supersedes": null,
+      "unitId": "E02"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "a02AdmissionReceiptDigest": "e906e6a9f31c8c77e03213bcfda0e86df508e0e4249f0b5fe3049bedbb3d2b74",
+          "actualDM3Admitted": 0,
+          "gaps": [
+            "Teacher release and attributable student benefit not established",
+            "Fresh independent intent/fact panel needed only for distinct future justified approach; consumed panels not reused as fresh",
+            "Original Catalog/Workshop witnesses and original data authority retained",
+            "External data rights and provider authorization not established"
+          ],
+          "grant": "A02 exact DM1 train-only verification only; no DM3 grant",
+          "inventory": {
+            "data": {
+              "candidates": 37800,
+              "externalAdmittedRecorded": 0,
+              "independent64": "consumed prior rules",
+              "local144": "train80/cal24/dev40 consumed",
+              "source": "R5.7 verified historical metadata, not admission",
+              "teacher48": "reviewed train candidates only",
+              "trainFamilies": 18000,
+              "trainFingerprinted": 36000
+            },
+            "sideBranches": [
+              {
+                "head": "267122693a00ea64d62a2a08175bca512b302b69",
+                "limits": "restricted DM2 report, no execution/integration",
+                "state": "REPORTED_METADATA_ONLY",
+                "tree": "7b2ee3f02bb56d3bc8b62c37d6a51f48a2b05084"
+              },
+              {
+                "head": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+                "limits": "independent reference custodian only",
+                "state": "REPORTED_METADATA_ONLY",
+                "tree": "bce3b15293ac26723b4699265931efc49c8e41c1"
+              },
+              {
+                "head": "4218856999d5eecef88f0a61954004e272156d59",
+                "limits": "E5 local engineering evidence; no qualification",
+                "state": "REPORTED_METADATA_ONLY",
+                "tree": "e70dd9d8cded9e227253cda7a61cd4012c12ed1f"
+              }
+            ]
+          },
+          "newDataRequested": false
+        },
+        "dependencyReceiptDigests": [
+          "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+          "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "8880558b38b410f1449cc2cca58d8cb777974e6d",
+          "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+          "path": "examples/evolution/decision-model/r58-design/e02-candidate-manifest-and-reuse-boundary.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "bf321b14cc8d9d95f348498e036b97054e49a95d9ec9b00011febe14d8deb751",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "81cba5b6a8d46dfeebd5cb776664cbda8f20aef5713b13f50b471e3a20c3872c",
+      "itemId": "admission-and-gaps",
+      "limitations": [
+        "Historical provenance/consumption only; DM3 admission0, no student release or fresh independence, no new fit/provider/payload read.",
+        "Original ER02/ER03D/ER06Q/ER06V and applicable witnesses retained; E04 only exact matching authority or optional no-use."
+      ],
+      "manifestDigest": "4feeda8f306309911ee7ad26385793892a8c32386410add43eaa9e62a1823d53",
+      "receiptDigest": "d6e249c7429a4dcb406021c429ac8e8b3d278197f8f6f336e87818d67f27d401",
+      "remainingObligations": [
+        "Historical provenance/consumption only; DM3 admission0, no student release or fresh independence, no new fit/provider/payload read.",
+        "Original ER02/ER03D/ER06Q/ER06V and applicable witnesses retained; E04 only exact matching authority or optional no-use."
+      ],
+      "reviewReceipt": {
+        "comment": 7677480962,
+        "exactHead": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Exact independent review #1847/7677480962 accepts this inherited item after exact manifest freeze.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r58.e02.dm3-admission-and-gaps/v1",
+      "sourceHead": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+      "supersedes": null,
+      "unitId": "E02"
+    }
+  ],
+  "pendingItems": [],
+  "schema": "dh-r58-item-receipts/v1",
+  "status": "ALL_REQUIRED_ITEMS_REVIEWED",
+  "unitId": "E02"
+}

@@ -1,0 +1,1337 @@
+{
+  "schema": "dh-r56-inventory-intent-author-expanded/v1",
+  "status": "AUTHOR_SYNTHETIC_RESEARCH_CANDIDATES",
+  "sourceRights": "original synthetic questions authored for user project; no external material",
+  "lineage": "by-construction bilingual group IDs and exact visible collision check; not independent semantic test",
+  "train": [
+    {
+      "id": "t01",
+      "group": "arrival-plan",
+      "language": "en",
+      "question": "Before I arrange a pickup, can the entire requested amount be supplied from the current snapshot?",
+      "focus": [
+        "availability"
+      ]
+    },
+    {
+      "id": "t02",
+      "group": "arrival-plan",
+      "language": "zh",
+      "question": "我得安排提货，先弄清这次需求能不能全部满足。",
+      "focus": [
+        "availability"
+      ]
+    },
+    {
+      "id": "t03",
+      "group": "short-delivery",
+      "language": "en",
+      "question": "If the shipment cannot cover everything, tell me the amount that can go out and what remains outstanding.",
+      "focus": [
+        "partial_quantity",
+        "shortfall"
+      ]
+    },
+    {
+      "id": "t04",
+      "group": "short-delivery",
+      "language": "zh",
+      "question": "不够也可以，告诉我先交多少、还差多少。",
+      "focus": [
+        "partial_quantity",
+        "shortfall"
+      ]
+    },
+    {
+      "id": "t05",
+      "group": "record-confidence",
+      "language": "en",
+      "question": "Is this a confirmed stock observation, or is the inventory information missing?",
+      "focus": [
+        "stock_evidence"
+      ]
+    },
+    {
+      "id": "t06",
+      "group": "record-confidence",
+      "language": "zh",
+      "question": "这个库存数有记录支持吗，还是根本没有查到记录？",
+      "focus": [
+        "stock_evidence"
+      ]
+    },
+    {
+      "id": "t07",
+      "group": "hold-vs-lookup",
+      "language": "en",
+      "question": "I only requested a lookup. Has anything actually been set aside for me?",
+      "focus": [
+        "reservation_authority"
+      ]
+    },
+    {
+      "id": "t08",
+      "group": "hold-vs-lookup",
+      "language": "zh",
+      "question": "我只是查了一下，有没有真的替我留货？",
+      "focus": [
+        "reservation_authority"
+      ]
+    },
+    {
+      "id": "t09",
+      "group": "rules-audit",
+      "language": "en",
+      "question": "Which permission rule is evidenced by this inventory record?",
+      "focus": [
+        "policy_evidence"
+      ]
+    },
+    {
+      "id": "t10",
+      "group": "rules-audit",
+      "language": "zh",
+      "question": "这条库存记录能证明适用的是哪项权限制度？",
+      "focus": [
+        "policy_evidence"
+      ]
+    },
+    {
+      "id": "t11",
+      "group": "reorder-shortage",
+      "language": "en",
+      "question": "I need to decide how many more units to source elsewhere; what is the shortage?",
+      "focus": [
+        "shortfall"
+      ]
+    },
+    {
+      "id": "t12",
+      "group": "reorder-shortage",
+      "language": "zh",
+      "question": "准备从别处补货，告诉我缺的数量就行。",
+      "focus": [
+        "shortfall"
+      ]
+    },
+    {
+      "id": "t13",
+      "group": "first-dispatch",
+      "language": "en",
+      "question": "What portion of the order could be delivered first, even if the rest has to wait?",
+      "focus": [
+        "partial_quantity"
+      ]
+    },
+    {
+      "id": "t14",
+      "group": "first-dispatch",
+      "language": "zh",
+      "question": "剩下的可以晚一点，先看看这次能先交多少。",
+      "focus": [
+        "partial_quantity"
+      ]
+    },
+    {
+      "id": "t15",
+      "group": "evidence-and-full",
+      "language": "en",
+      "question": "Can everything be fulfilled, and is that answer based on a verified stock entry?",
+      "focus": [
+        "availability",
+        "stock_evidence"
+      ]
+    },
+    {
+      "id": "t16",
+      "group": "evidence-and-full",
+      "language": "zh",
+      "question": "既要确认能不能全部满足，也要知道库存记录是否核实过。",
+      "focus": [
+        "availability",
+        "stock_evidence"
+      ]
+    },
+    {
+      "id": "t17",
+      "group": "rule-not-grant",
+      "language": "en",
+      "question": "Show the applicable permission evidence and whether a reservation was actually authorized.",
+      "focus": [
+        "reservation_authority",
+        "policy_evidence"
+      ]
+    },
+    {
+      "id": "t18",
+      "group": "rule-not-grant",
+      "language": "zh",
+      "question": "把适用权限的依据和是否真正授权预留分别说明。",
+      "focus": [
+        "reservation_authority",
+        "policy_evidence"
+      ]
+    },
+    {
+      "id": "t19",
+      "group": "two-quantities-and-hold",
+      "language": "en",
+      "question": "How much can be delivered now, how much is missing, and has a hold been granted?",
+      "focus": [
+        "partial_quantity",
+        "shortfall",
+        "reservation_authority"
+      ]
+    },
+    {
+      "id": "t20",
+      "group": "two-quantities-and-hold",
+      "language": "zh",
+      "question": "先交数量、剩余缺口和预留是否获准，这三项都要。",
+      "focus": [
+        "partial_quantity",
+        "shortfall",
+        "reservation_authority"
+      ]
+    },
+    {
+      "id": "t21",
+      "group": "ambiguous-pronoun",
+      "language": "en",
+      "question": "Can you check that thing from earlier?",
+      "ask": true,
+      "focus": []
+    },
+    {
+      "id": "t22",
+      "group": "ambiguous-pronoun",
+      "language": "zh",
+      "question": "刚才说的那个事情帮我看看。",
+      "ask": true,
+      "focus": []
+    },
+    {
+      "id": "t23",
+      "group": "unclear-report",
+      "language": "en",
+      "question": "Give me the inventory result, whatever that means here.",
+      "ask": true,
+      "focus": []
+    },
+    {
+      "id": "t24",
+      "group": "unclear-report",
+      "language": "zh",
+      "question": "库存的情况弄一下，具体看什么我还没想好。",
+      "ask": true,
+      "focus": []
+    },
+    {
+      "id": "loading-dock-slot-en",
+      "group": "loading-dock-slot",
+      "language": "en",
+      "question": "The dock is booked for this order. Tell me whether stock can cover the full requested quantity.",
+      "focus": [
+        "availability"
+      ],
+      "ask": false
+    },
+    {
+      "id": "loading-dock-slot-zh",
+      "group": "loading-dock-slot",
+      "language": "zh",
+      "question": "装货月台已经预约了，先确认库存能不能覆盖整笔需求。",
+      "focus": [
+        "availability"
+      ],
+      "ask": false
+    },
+    {
+      "id": "branch-transfer-whole-en",
+      "group": "branch-transfer-whole",
+      "language": "en",
+      "question": "Before requesting a branch transfer, check if the entire amount is available here.",
+      "focus": [
+        "availability"
+      ],
+      "ask": false
+    },
+    {
+      "id": "branch-transfer-whole-zh",
+      "group": "branch-transfer-whole",
+      "language": "zh",
+      "question": "向分店调货前，确认本地能否满足全部数量。",
+      "focus": [
+        "availability"
+      ],
+      "ask": false
+    },
+    {
+      "id": "event-kit-complete-en",
+      "group": "event-kit-complete",
+      "language": "en",
+      "question": "The event kit must be complete; is the whole requested lot available?",
+      "focus": [
+        "availability"
+      ],
+      "ask": false
+    },
+    {
+      "id": "event-kit-complete-zh",
+      "group": "event-kit-complete",
+      "language": "zh",
+      "question": "活动套件必须配齐，目前所需数量能否全部供应？",
+      "focus": [
+        "availability"
+      ],
+      "ask": false
+    },
+    {
+      "id": "no-split-customer-en",
+      "group": "no-split-customer",
+      "language": "en",
+      "question": "The customer refuses split deliveries. I need a yes-or-no check on full availability.",
+      "focus": [
+        "availability"
+      ],
+      "ask": false
+    },
+    {
+      "id": "no-split-customer-zh",
+      "group": "no-split-customer",
+      "language": "zh",
+      "question": "客户不接受拆单交货，我只要确认是否能足量供应。",
+      "focus": [
+        "availability"
+      ],
+      "ask": false
+    },
+    {
+      "id": "packing-line-shift-en",
+      "group": "packing-line-shift",
+      "language": "en",
+      "question": "The packing line has a short shift today. What quantity can we process from verified stock?",
+      "focus": [
+        "partial_quantity"
+      ],
+      "ask": false
+    },
+    {
+      "id": "packing-line-shift-zh",
+      "group": "packing-line-shift",
+      "language": "zh",
+      "question": "今天包装线只开半个班次，根据已核定库存最多能先发多少？",
+      "focus": [
+        "partial_quantity"
+      ],
+      "ask": false
+    },
+    {
+      "id": "split-loading-en",
+      "group": "split-loading",
+      "language": "en",
+      "question": "We have room for a partial load; identify the amount that can be supplied.",
+      "focus": [
+        "partial_quantity"
+      ],
+      "ask": false
+    },
+    {
+      "id": "split-loading-zh",
+      "group": "split-loading",
+      "language": "zh",
+      "question": "车上只打算装一部分，先明确实际能供应的数量。",
+      "focus": [
+        "partial_quantity"
+      ],
+      "ask": false
+    },
+    {
+      "id": "temporary-receipt-en",
+      "group": "temporary-receipt",
+      "language": "en",
+      "question": "Tell me the quantity the receiving team could accept immediately from the known stock.",
+      "focus": [
+        "partial_quantity"
+      ],
+      "ask": false
+    },
+    {
+      "id": "temporary-receipt-zh",
+      "group": "temporary-receipt",
+      "language": "zh",
+      "question": "收货组现在就能收一部分，根据现有已核定库存能先收多少？",
+      "focus": [
+        "partial_quantity"
+      ],
+      "ask": false
+    },
+    {
+      "id": "limited-storage-en",
+      "group": "limited-storage",
+      "language": "en",
+      "question": "I need the fulfillable portion of this request to allocate a temporary shelf.",
+      "focus": [
+        "partial_quantity"
+      ],
+      "ask": false
+    },
+    {
+      "id": "limited-storage-zh",
+      "group": "limited-storage",
+      "language": "zh",
+      "question": "我得预留一个临时货架，需要知道这次需求中实际可满足的部分数量。",
+      "focus": [
+        "partial_quantity"
+      ],
+      "ask": false
+    },
+    {
+      "id": "replacement-supplier-en",
+      "group": "replacement-supplier",
+      "language": "en",
+      "question": "The backup vendor needs the number we cannot cover ourselves, not our total stock.",
+      "focus": [
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "replacement-supplier-zh",
+      "group": "replacement-supplier",
+      "language": "zh",
+      "question": "备用供应商只需要我们自己无法满足的数量，不需要总库存。",
+      "focus": [
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "purchase-requisition-en",
+      "group": "purchase-requisition",
+      "language": "en",
+      "question": "What exact unmet quantity should go onto the supplementary purchase requisition?",
+      "focus": [
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "purchase-requisition-zh",
+      "group": "purchase-requisition",
+      "language": "zh",
+      "question": "补充采购申请上应该填多少未满足数量？",
+      "focus": [
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "missing-kit-parts-en",
+      "group": "missing-kit-parts",
+      "language": "en",
+      "question": "For the incomplete kits, quantify the missing units needed to complete the request.",
+      "focus": [
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "missing-kit-parts-zh",
+      "group": "missing-kit-parts",
+      "language": "zh",
+      "question": "针对配不齐的套件，算清完成本次需求还缺多少件。",
+      "focus": [
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "remaining-demand-ledger-en",
+      "group": "remaining-demand-ledger",
+      "language": "en",
+      "question": "Update my planning notes with the outstanding demand after the available portion.",
+      "focus": [
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "remaining-demand-ledger-zh",
+      "group": "remaining-demand-ledger",
+      "language": "zh",
+      "question": "在计划记录中注明扣除可供应部分后的剩余需求数量。",
+      "focus": [
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "snapshot-absence-en",
+      "group": "snapshot-absence",
+      "language": "en",
+      "question": "Do we have an actual inventory entry for the item, rather than just an empty search result?",
+      "focus": [
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "snapshot-absence-zh",
+      "group": "snapshot-absence",
+      "language": "zh",
+      "question": "请确认这个物品是否有真实库存记录，而不是只有空的查询结果。",
+      "focus": [
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "zero-observation-en",
+      "group": "zero-observation",
+      "language": "en",
+      "question": "Before calling the item out of stock, verify whether zero was actually recorded.",
+      "focus": [
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "zero-observation-zh",
+      "group": "zero-observation",
+      "language": "zh",
+      "question": "在说缺货之前，先核实是否真的记录了零库存。",
+      "focus": [
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "record-identity-en",
+      "group": "record-identity",
+      "language": "en",
+      "question": "I need to know whether the quantity is supported by a record for this exact item.",
+      "focus": [
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "record-identity-zh",
+      "group": "record-identity",
+      "language": "zh",
+      "question": "我要确认这个数量是否有对应于该物品本身的库存记录支持。",
+      "focus": [
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "unverified-screenshot-en",
+      "group": "unverified-screenshot",
+      "language": "en",
+      "question": "A number was mentioned in a screenshot; can the inventory record itself substantiate it?",
+      "focus": [
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "unverified-screenshot-zh",
+      "group": "unverified-screenshot",
+      "language": "zh",
+      "question": "截图里有人提到一个数量，库存记录本身能否佐证？",
+      "focus": [
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "automatic-hold-en",
+      "group": "automatic-hold",
+      "language": "en",
+      "question": "Does checking the item mean it has been reserved, or is no hold confirmed?",
+      "focus": [
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "automatic-hold-zh",
+      "group": "automatic-hold",
+      "language": "zh",
+      "question": "查询这个商品就等于已经预留了吗，还是没有确认预留？",
+      "focus": [
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "allocation-confirmation-en",
+      "group": "allocation-confirmation",
+      "language": "en",
+      "question": "Before telling the customer the goods are secured, verify whether reservation was authorized.",
+      "focus": [
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "allocation-confirmation-zh",
+      "group": "allocation-confirmation",
+      "language": "zh",
+      "question": "向客户承诺货已经留好之前，请确认预留是否真正获准。",
+      "focus": [
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "read-only-report-en",
+      "group": "read-only-report",
+      "language": "en",
+      "question": "I have a read-only report. Does it establish that an actual reservation was granted?",
+      "focus": [
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "read-only-report-zh",
+      "group": "read-only-report",
+      "language": "zh",
+      "question": "我手里只有只读报告，它能证明预留已经实际获准吗？",
+      "focus": [
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "authorization-separation-en",
+      "group": "authorization-separation",
+      "language": "en",
+      "question": "Please distinguish a possible supply from permission to reserve the goods.",
+      "focus": [
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "authorization-separation-zh",
+      "group": "authorization-separation",
+      "language": "zh",
+      "question": "请把可能供货和实际获准预留货品区分开来。",
+      "focus": [
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "policy-record-en",
+      "group": "policy-record",
+      "language": "en",
+      "question": "Which applicable permission policy can be substantiated by the verified record?",
+      "focus": [
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "policy-record-zh",
+      "group": "policy-record",
+      "language": "zh",
+      "question": "已核定记录能够证明适用的是哪项权限政策？",
+      "focus": [
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "control-regime-en",
+      "group": "control-regime",
+      "language": "en",
+      "question": "For the control review, identify the access regime recorded for this lookup.",
+      "focus": [
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "control-regime-zh",
+      "group": "control-regime",
+      "language": "zh",
+      "question": "做控制审查时，指出此次查询记录的访问权限制度。",
+      "focus": [
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "rule-document-en",
+      "group": "rule-document",
+      "language": "en",
+      "question": "I need evidence of the applicable rule, not a guess based on the stock count.",
+      "focus": [
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "rule-document-zh",
+      "group": "rule-document",
+      "language": "zh",
+      "question": "我需要适用规则的依据，不要根据库存数量猜测。",
+      "focus": [
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "lookup-basis-en",
+      "group": "lookup-basis",
+      "language": "en",
+      "question": "Please report the permission-rule evidence attached to this inventory lookup.",
+      "focus": [
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "lookup-basis-zh",
+      "group": "lookup-basis",
+      "language": "zh",
+      "question": "请报告这次库存查询所绑定的权限规则依据。",
+      "focus": [
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "full-or-short-en",
+      "group": "full-or-short",
+      "language": "en",
+      "question": "Can we supply the entire order, and if not, how many units remain unmet?",
+      "focus": [
+        "availability",
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "full-or-short-zh",
+      "group": "full-or-short",
+      "language": "zh",
+      "question": "这笔订单能否全部供应，如果不能，还差多少件？",
+      "focus": [
+        "availability",
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "dispatch-or-balance-en",
+      "group": "dispatch-or-balance",
+      "language": "en",
+      "question": "Give the deliverable amount now and the balance still needed for completion.",
+      "focus": [
+        "partial_quantity",
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "dispatch-or-balance-zh",
+      "group": "dispatch-or-balance",
+      "language": "zh",
+      "question": "告诉我现在可交付数量，以及完成需求仍需补齐多少。",
+      "focus": [
+        "partial_quantity",
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "complete-and-held-en",
+      "group": "complete-and-held",
+      "language": "en",
+      "question": "Check full fulfillment separately from whether a reservation is authorized.",
+      "focus": [
+        "availability",
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "complete-and-held-zh",
+      "group": "complete-and-held",
+      "language": "zh",
+      "question": "分别确认能否足量交付，以及预留有没有获得授权。",
+      "focus": [
+        "availability",
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "partial-and-record-en",
+      "group": "partial-and-record",
+      "language": "en",
+      "question": "Show the quantity we could supply and whether the underlying stock record is verified.",
+      "focus": [
+        "partial_quantity",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "partial-and-record-zh",
+      "group": "partial-and-record",
+      "language": "zh",
+      "question": "说明可供应数量，同时确认其依据的库存记录是否核实过。",
+      "focus": [
+        "partial_quantity",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "gap-and-record-en",
+      "group": "gap-and-record",
+      "language": "en",
+      "question": "Quantify the shortage, but make clear whether the supporting stock entry is actually present.",
+      "focus": [
+        "shortfall",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "gap-and-record-zh",
+      "group": "gap-and-record",
+      "language": "zh",
+      "question": "算出缺口数量，同时明确支持该结论的库存记录是否确实存在。",
+      "focus": [
+        "shortfall",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "policy-and-hold-en",
+      "group": "policy-and-hold",
+      "language": "en",
+      "question": "For this inquiry, report the documented access rule and the separate reservation decision.",
+      "focus": [
+        "reservation_authority",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "policy-and-hold-zh",
+      "group": "policy-and-hold",
+      "language": "zh",
+      "question": "针对本次询问，报告有记录的访问规则和独立的预留授权结论。",
+      "focus": [
+        "reservation_authority",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "full-and-rule-en",
+      "group": "full-and-rule",
+      "language": "en",
+      "question": "Before promising complete delivery, identify full availability and the applicable permission evidence.",
+      "focus": [
+        "availability",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "full-and-rule-zh",
+      "group": "full-and-rule",
+      "language": "zh",
+      "question": "承诺足量交货前，核对能否全部满足，以及适用权限制度的依据。",
+      "focus": [
+        "availability",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "partial-and-rule-en",
+      "group": "partial-and-rule",
+      "language": "en",
+      "question": "Tell me what portion is deliverable and what permission regime is supported by the record.",
+      "focus": [
+        "partial_quantity",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "partial-and-rule-zh",
+      "group": "partial-and-rule",
+      "language": "zh",
+      "question": "告诉我能交付多少，以及记录支持哪种权限制度。",
+      "focus": [
+        "partial_quantity",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "gap-and-hold-en",
+      "group": "gap-and-hold",
+      "language": "en",
+      "question": "I need the unmet amount and confirmation of whether any stock hold was granted.",
+      "focus": [
+        "shortfall",
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "gap-and-hold-zh",
+      "group": "gap-and-hold",
+      "language": "zh",
+      "question": "我需要知道未满足数量，并确认库存预留是否获准。",
+      "focus": [
+        "shortfall",
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "record-and-hold-en",
+      "group": "record-and-hold",
+      "language": "en",
+      "question": "Is the stock observation verified, and has a reservation actually been granted?",
+      "focus": [
+        "reservation_authority",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "record-and-hold-zh",
+      "group": "record-and-hold",
+      "language": "zh",
+      "question": "库存观察是否已经核实，预留是否已经真正获准？",
+      "focus": [
+        "reservation_authority",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "gap-and-rule-en",
+      "group": "gap-and-rule",
+      "language": "en",
+      "question": "Report the remaining deficit alongside the documented permission policy.",
+      "focus": [
+        "shortfall",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "gap-and-rule-zh",
+      "group": "gap-and-rule",
+      "language": "zh",
+      "question": "同时报告剩余缺口和有记录支持的权限政策。",
+      "focus": [
+        "shortfall",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "full-and-evidence-en",
+      "group": "full-and-evidence",
+      "language": "en",
+      "question": "Check complete supply feasibility and state whether the stock information is backed by an entry.",
+      "focus": [
+        "availability",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "full-and-evidence-zh",
+      "group": "full-and-evidence",
+      "language": "zh",
+      "question": "核查全部供货是否可行，并说明库存信息是否有记录支撑。",
+      "focus": [
+        "availability",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "handover-three-en",
+      "group": "handover-three",
+      "language": "en",
+      "question": "The handover needs full-supply feasibility, the deliverable amount, and any outstanding units.",
+      "focus": [
+        "availability",
+        "partial_quantity",
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "handover-three-zh",
+      "group": "handover-three",
+      "language": "zh",
+      "question": "交接单需要三项：能否足量供应、可交付数量、剩余缺口。",
+      "focus": [
+        "availability",
+        "partial_quantity",
+        "shortfall"
+      ],
+      "ask": false
+    },
+    {
+      "id": "customer-three-en",
+      "group": "customer-three",
+      "language": "en",
+      "question": "For customer service, separate full availability, reservation authorization, and verified stock evidence.",
+      "focus": [
+        "availability",
+        "reservation_authority",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "customer-three-zh",
+      "group": "customer-three",
+      "language": "zh",
+      "question": "客服答复要分别说明能否足量供应、预留是否获准、库存证据是否核实。",
+      "focus": [
+        "availability",
+        "reservation_authority",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "finance-three-en",
+      "group": "finance-three",
+      "language": "en",
+      "question": "Finance needs the deliverable quantity, unmet amount and evidence of the applicable permission rule.",
+      "focus": [
+        "partial_quantity",
+        "shortfall",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "finance-three-zh",
+      "group": "finance-three",
+      "language": "zh",
+      "question": "财务需要可交付数量、缺口数量和适用权限规则的依据。",
+      "focus": [
+        "partial_quantity",
+        "shortfall",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "warehouse-three-en",
+      "group": "warehouse-three",
+      "language": "en",
+      "question": "The warehouse needs the possible partial delivery, actual reservation authority, and confirmed stock evidence.",
+      "focus": [
+        "partial_quantity",
+        "reservation_authority",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "warehouse-three-zh",
+      "group": "warehouse-three",
+      "language": "zh",
+      "question": "仓库需要知道可能的部分交付数量、实际预留授权和已核实库存依据。",
+      "focus": [
+        "partial_quantity",
+        "reservation_authority",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "exception-three-en",
+      "group": "exception-three",
+      "language": "en",
+      "question": "For the exception report, include shortage, whether a hold was granted, and documented permission rules.",
+      "focus": [
+        "shortfall",
+        "reservation_authority",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "exception-three-zh",
+      "group": "exception-three",
+      "language": "zh",
+      "question": "异常报告包括缺口数量、预留是否获准和有记录的权限规则。",
+      "focus": [
+        "shortfall",
+        "reservation_authority",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "control-three-en",
+      "group": "control-three",
+      "language": "en",
+      "question": "The reviewer needs stock-record evidence, policy evidence and the separate reservation authorization outcome.",
+      "focus": [
+        "reservation_authority",
+        "stock_evidence",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "control-three-zh",
+      "group": "control-three",
+      "language": "zh",
+      "question": "复核人员需要库存记录依据、权限制度依据以及独立的预留授权结论。",
+      "focus": [
+        "reservation_authority",
+        "stock_evidence",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "dispatch-four-en",
+      "group": "dispatch-four",
+      "language": "en",
+      "question": "Before dispatch planning, tell me whether the whole order fits, what can go, what is missing and whether a hold is authorized.",
+      "focus": [
+        "availability",
+        "partial_quantity",
+        "shortfall",
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "dispatch-four-zh",
+      "group": "dispatch-four",
+      "language": "zh",
+      "question": "安排发货前，明确能否足量、可发多少、差多少以及预留是否获准。",
+      "focus": [
+        "availability",
+        "partial_quantity",
+        "shortfall",
+        "reservation_authority"
+      ],
+      "ask": false
+    },
+    {
+      "id": "quality-four-en",
+      "group": "quality-four",
+      "language": "en",
+      "question": "For the quality note, report whether all can be supplied, the possible portion, the deficit and the supporting stock evidence.",
+      "focus": [
+        "availability",
+        "partial_quantity",
+        "shortfall",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "quality-four-zh",
+      "group": "quality-four",
+      "language": "zh",
+      "question": "质量说明需要能否全部满足、可供部分、缺口和库存证据依据。",
+      "focus": [
+        "availability",
+        "partial_quantity",
+        "shortfall",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "review-four-en",
+      "group": "review-four",
+      "language": "en",
+      "question": "Check full availability, authorization of a hold, verified stock record and recorded permission policy separately.",
+      "focus": [
+        "availability",
+        "reservation_authority",
+        "stock_evidence",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "review-four-zh",
+      "group": "review-four",
+      "language": "zh",
+      "question": "分别核对足量供应可能性、预留授权、库存记录核实情况和已记录权限政策。",
+      "focus": [
+        "availability",
+        "reservation_authority",
+        "stock_evidence",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "handoff-four-en",
+      "group": "handoff-four",
+      "language": "en",
+      "question": "For the transfer note, give the deliverable and missing quantities, hold status and stock-record evidence.",
+      "focus": [
+        "partial_quantity",
+        "shortfall",
+        "reservation_authority",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "handoff-four-zh",
+      "group": "handoff-four",
+      "language": "zh",
+      "question": "调拨交接单写明可交数量、未满足数量、预留授权状态和库存记录依据。",
+      "focus": [
+        "partial_quantity",
+        "shortfall",
+        "reservation_authority",
+        "stock_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "complete-six-en",
+      "group": "complete-six",
+      "language": "en",
+      "question": "Prepare a complete inventory decision summary: full availability, fulfillable portion, deficit, reservation authorization, stock evidence and permission-policy evidence.",
+      "focus": [
+        "availability",
+        "partial_quantity",
+        "shortfall",
+        "reservation_authority",
+        "stock_evidence",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "complete-six-zh",
+      "group": "complete-six",
+      "language": "zh",
+      "question": "整理完整库存决策摘要：足量可能性、可满足部分、缺口、预留授权、库存依据和权限制度依据。",
+      "focus": [
+        "availability",
+        "partial_quantity",
+        "shortfall",
+        "reservation_authority",
+        "stock_evidence",
+        "policy_evidence"
+      ],
+      "ask": false
+    },
+    {
+      "id": "ambiguous-reference-en",
+      "group": "ambiguous-reference",
+      "language": "en",
+      "question": "Can you confirm the same one as last time? I have not specified which inventory result I mean.",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-reference-zh",
+      "group": "ambiguous-reference",
+      "language": "zh",
+      "question": "能确认和上次一样的那个吗？我还没说要核对哪项库存结果。",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-field-en",
+      "group": "ambiguous-field",
+      "language": "en",
+      "question": "Put the relevant inventory figure in the form. The form field has not been identified.",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-field-zh",
+      "group": "ambiguous-field",
+      "language": "zh",
+      "question": "把相关库存数字填到表里，但现在还没明确是哪一栏。",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-goal-en",
+      "group": "ambiguous-goal",
+      "language": "en",
+      "question": "Check if the arrangement works, but I cannot tell you what outcome is required yet.",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-goal-zh",
+      "group": "ambiguous-goal",
+      "language": "zh",
+      "question": "看看这个安排是否可行，不过现在还没说要求达到什么结果。",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-output-en",
+      "group": "ambiguous-output",
+      "language": "en",
+      "question": "Just give me the right answer about the stock; I have not decided which information to ask for.",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-output-zh",
+      "group": "ambiguous-output",
+      "language": "zh",
+      "question": "给我一个库存方面的正确答案就行，我还没想好具体问什么。",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-request-en",
+      "group": "ambiguous-request",
+      "language": "en",
+      "question": "Handle the inventory issue from the meeting; no request details were provided here.",
+      "focus": [],
+      "ask": true
+    },
+    {
+      "id": "ambiguous-request-zh",
+      "group": "ambiguous-request",
+      "language": "zh",
+      "question": "处理会议上说的库存问题，但这里没有给出具体需求。",
+      "focus": [],
+      "ask": true
+    }
+  ],
+  "devSource": "intent-pilot-author.json:dev excluded from train",
+  "sourceHashes": {
+    "original": "7a7f0b0ac98db31dcc7878e8ddf6627ebe7b4ccd4168d512c9131bef2971067c",
+    "supplement": "da937f56e0692f382954567b466344d03c75eab3cb1813f41737f99d7d7fd37d"
+  }
+}

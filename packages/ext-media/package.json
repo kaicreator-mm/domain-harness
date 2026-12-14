@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/dh-ext-media",
-  "version": "0.11.9",
+  "version": "0.11.10",
   "description": "Optional bounded local FFmpeg media tools",
   "type": "module",
   "engines": {
@@ -22,6 +22,6 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@kaicreator/domain-harness": "0.11.9"
+    "@kaicreator/domain-harness": "0.11.10"
   }
 }

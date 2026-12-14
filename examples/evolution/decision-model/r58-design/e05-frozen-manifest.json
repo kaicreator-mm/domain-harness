@@ -1,0 +1,77 @@
+{
+  "commonContract": {
+    "dependencyReceiptDigest": "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1",
+    "limits": [
+      "No positive capability or service claim from limitation reconciliation.",
+      "No current DM3 data admission, provider dispatch, student release, new model execution or production authority.",
+      "Historical local adapter and fitted lexical mechanisms are research-only; no production route selected."
+    ],
+    "required": "Compose traceable four-purpose portfolio, cost, limitations, substitution and ASK boundaries, teacher consumption status; original independent qualification and actual consumption remain production obligations.",
+    "role": "DM3",
+    "scopeId": "r58.e05.dm3-portfolio-and-consumption/v1",
+    "sourceHead": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+    "sourceScopePairs": [
+      {
+        "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+        "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+      },
+      {
+        "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+        "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+      }
+    ]
+  },
+  "commonContractDigest": "e730ee8d8e2f97efbba3e8a1bb28872bda14bd4d43c9b5a73403a9685654f3ee",
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "e730ee8d8e2f97efbba3e8a1bb28872bda14bd4d43c9b5a73403a9685654f3ee",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "portfolio",
+        "required": true,
+        "scopeId": "r58.e05.dm3-portfolio-and-consumption/v1"
+      },
+      {
+        "contractDigest": "e730ee8d8e2f97efbba3e8a1bb28872bda14bd4d43c9b5a73403a9685654f3ee",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "consumption-and-limits",
+        "required": true,
+        "scopeId": "r58.e05.dm3-portfolio-and-consumption/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "997d13139b1b78fc2ed540ae0295d728f998a1f9c9f46dc5ed8a0b63183053fb",
+    "sourceHead": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+    "unitId": "E05"
+  },
+  "manifestDigest": "d43f87c74278cac9a336a965622ab10e34125775de22ccafdae7d934d251bb1f",
+  "reviewReceipt": {
+    "comment": 7679094815,
+    "exactHead": "bc531496af6cdba9eb3d72efa0609e4d9b6dfec2",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-frozen-manifest/v1",
+  "scopePairs": [
+    {
+      "contractDigest": "e730ee8d8e2f97efbba3e8a1bb28872bda14bd4d43c9b5a73403a9685654f3ee",
+      "scopeId": "r58.e05.dm3-portfolio-and-consumption/v1"
+    }
+  ],
+  "sourcePin": {
+    "blob": "16064a55708dabca4f8bb59c612afa5bd5a2bb4b",
+    "head": "bc531496af6cdba9eb3d72efa0609e4d9b6dfec2",
+    "path": "examples/evolution/decision-model/r58-design/e05-candidate-manifest-and-portfolio.json"
+  },
+  "status": "FROZEN_APPROVED_EXACT"
+}

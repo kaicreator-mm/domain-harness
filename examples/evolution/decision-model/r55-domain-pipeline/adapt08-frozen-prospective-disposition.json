@@ -1,0 +1,1757 @@
+{
+  "schema": "dh-r55-adapt08-frozen-prospective-disposition/v1",
+  "status": "ACTUAL_FROZEN_HEAD_PROSPECTIVE_COMPARISON_COMPLETE_NOT_QUALIFIED",
+  "sourceHead": "cbe0287606ab56aa243a858165a9eef4030409a5",
+  "headFreezeHead": "71616dcd3991b0ed04635d8229f9e6e6595f3176",
+  "protocolHead": "bc3831d37f1153d3a852c670662b669c482e8417",
+  "protocolSHA256": "8134ca334da4c64b04fb0bd41e584a4c2b77461ed1eadc50c0c0a00a0e19377e",
+  "headSHA256": "a9d869246ef5e68197769144999319bcd5e09b7f119a4a9db6b9c8d8f527a92d",
+  "referenceSHA256": "990adbfbf5a8d43b8eca69415a63e7468f0ead6e77a093c20316b8a94c819f94",
+  "jobs": {
+    "resourceCheck": "job_01M9DV786X00AAH79JKTA96TDA",
+    "headFreeze": "job_01M9DV8J3X00HGPABKDRVM03QZ",
+    "sourceCompile": "job_01M9DVA916003BWMK5QV1C907E",
+    "actual": "job_01M9DVBTSQ00P455SZ0XYEKNB6",
+    "assessment": "job_01M9DVDA7000S2EGSH1AKM7170"
+  },
+  "scope": {
+    "rows": 96,
+    "groups": 12,
+    "pairs": 48,
+    "knownRelevance": 72,
+    "unknownRelevance": 24,
+    "labels": {
+      "S": 18,
+      "O": 18,
+      "I": 36,
+      "U": 24
+    },
+    "mechanisms": [
+      "SINGLE",
+      "BOTH",
+      "NONE",
+      "AMBIGUOUS"
+    ],
+    "provenance": "New author-defined controls created after head freeze. Same three claim families as training, new wording and mechanism combinations; no independent generalization or heldout qualification. Only current authority among definitely related rows. Exact/masked question, span and typed request exclusions against enumerated sources; within-pair same-span reuse intentional."
+  },
+  "result": {
+    "schema": "dh-r55-adapt08-frozen-prospective-result/v1",
+    "status": "ACTUAL_AUTHOR_PROSPECTIVE_FROZEN_HEAD_COMPARISON_NOT_QUALIFIED",
+    "protocolSHA256": "8134ca334da4c64b04fb0bd41e584a4c2b77461ed1eadc50c0c0a00a0e19377e",
+    "rows": 96,
+    "knownRelevanceRows": 72,
+    "ambiguousRows": 24,
+    "pairs": 48,
+    "groups": 12,
+    "native": {
+      "correct": 35,
+      "total": 96,
+      "classes": {
+        "S": {
+          "correct": 10,
+          "total": 18
+        },
+        "O": {
+          "correct": 0,
+          "total": 18
+        },
+        "I": {
+          "correct": 10,
+          "total": 36
+        },
+        "U": {
+          "correct": 15,
+          "total": 24
+        }
+      },
+      "macroRecall": 0.36458333333333337,
+      "confusion": {
+        "I->I": 10,
+        "U->U": 15,
+        "S->S": 10,
+        "I->U": 25,
+        "O->U": 18,
+        "U->I": 8,
+        "S->U": 8,
+        "U->S": 1,
+        "I->S": 1
+      },
+      "mechanisms": {
+        "AMBIGUOUS": {
+          "correct": 15,
+          "total": 24,
+          "classes": {
+            "S": {
+              "correct": 0,
+              "total": 0
+            },
+            "O": {
+              "correct": 0,
+              "total": 0
+            },
+            "I": {
+              "correct": 0,
+              "total": 0
+            },
+            "U": {
+              "correct": 15,
+              "total": 24
+            }
+          },
+          "macroRecall": 0.625,
+          "confusion": {
+            "U->U": 15,
+            "U->I": 8,
+            "U->S": 1
+          }
+        },
+        "BOTH": {
+          "correct": 6,
+          "total": 24,
+          "classes": {
+            "S": {
+              "correct": 6,
+              "total": 12
+            },
+            "O": {
+              "correct": 0,
+              "total": 12
+            },
+            "I": {
+              "correct": 0,
+              "total": 0
+            },
+            "U": {
+              "correct": 0,
+              "total": 0
+            }
+          },
+          "macroRecall": 0.25,
+          "confusion": {
+            "O->U": 12,
+            "S->U": 6,
+            "S->S": 6
+          }
+        },
+        "NONE": {
+          "correct": 10,
+          "total": 24,
+          "classes": {
+            "S": {
+              "correct": 0,
+              "total": 0
+            },
+            "O": {
+              "correct": 0,
+              "total": 0
+            },
+            "I": {
+              "correct": 10,
+              "total": 24
+            },
+            "U": {
+              "correct": 0,
+              "total": 0
+            }
+          },
+          "macroRecall": 0.4166666666666667,
+          "confusion": {
+            "I->I": 10,
+            "I->U": 14
+          }
+        },
+        "SINGLE": {
+          "correct": 4,
+          "total": 24,
+          "classes": {
+            "S": {
+              "correct": 4,
+              "total": 6
+            },
+            "O": {
+              "correct": 0,
+              "total": 6
+            },
+            "I": {
+              "correct": 0,
+              "total": 12
+            },
+            "U": {
+              "correct": 0,
+              "total": 0
+            }
+          },
+          "macroRecall": 0.2222222222222222,
+          "confusion": {
+            "S->S": 4,
+            "I->U": 11,
+            "O->U": 6,
+            "S->U": 2,
+            "I->S": 1
+          }
+        }
+      },
+      "exactGroups": 0,
+      "exactPairs": 9
+    },
+    "layers": {
+      "block29": {
+        "flat": {
+          "correct": 51,
+          "total": 96,
+          "classes": {
+            "S": {
+              "correct": 4,
+              "total": 18
+            },
+            "O": {
+              "correct": 2,
+              "total": 18
+            },
+            "I": {
+              "correct": 35,
+              "total": 36
+            },
+            "U": {
+              "correct": 10,
+              "total": 24
+            }
+          },
+          "macroRecall": 0.4305555555555556,
+          "confusion": {
+            "I->I": 35,
+            "U->I": 14,
+            "S->I": 11,
+            "S->S": 4,
+            "O->I": 16,
+            "U->U": 10,
+            "O->O": 2,
+            "S->U": 3,
+            "I->O": 1
+          },
+          "mechanisms": {
+            "AMBIGUOUS": {
+              "correct": 10,
+              "total": 24,
+              "classes": {
+                "S": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "O": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "I": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "U": {
+                  "correct": 10,
+                  "total": 24
+                }
+              },
+              "macroRecall": 0.4166666666666667,
+              "confusion": {
+                "U->I": 14,
+                "U->U": 10
+              }
+            },
+            "BOTH": {
+              "correct": 2,
+              "total": 24,
+              "classes": {
+                "S": {
+                  "correct": 2,
+                  "total": 12
+                },
+                "O": {
+                  "correct": 0,
+                  "total": 12
+                },
+                "I": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "U": {
+                  "correct": 0,
+                  "total": 0
+                }
+              },
+              "macroRecall": 0.08333333333333333,
+              "confusion": {
+                "O->I": 12,
+                "S->I": 7,
+                "S->S": 2,
+                "S->U": 3
+              }
+            },
+            "NONE": {
+              "correct": 24,
+              "total": 24,
+              "classes": {
+                "S": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "O": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "I": {
+                  "correct": 24,
+                  "total": 24
+                },
+                "U": {
+                  "correct": 0,
+                  "total": 0
+                }
+              },
+              "macroRecall": 1.0,
+              "confusion": {
+                "I->I": 24
+              }
+            },
+            "SINGLE": {
+              "correct": 15,
+              "total": 24,
+              "classes": {
+                "S": {
+                  "correct": 2,
+                  "total": 6
+                },
+                "O": {
+                  "correct": 2,
+                  "total": 6
+                },
+                "I": {
+                  "correct": 11,
+                  "total": 12
+                },
+                "U": {
+                  "correct": 0,
+                  "total": 0
+                }
+              },
+              "macroRecall": 0.5277777777777778,
+              "confusion": {
+                "S->I": 4,
+                "I->I": 11,
+                "S->S": 2,
+                "O->I": 4,
+                "O->O": 2,
+                "I->O": 1
+              }
+            }
+          },
+          "exactGroups": 3,
+          "exactPairs": 19
+        },
+        "authority": {
+          "correct": 8,
+          "total": 36,
+          "classes": {
+            "CURRENT": {
+              "correct": 8,
+              "total": 36
+            },
+            "INACTIVE": {
+              "correct": 0,
+              "total": 0
+            },
+            "UNKNOWN": {
+              "correct": 0,
+              "total": 0
+            }
+          },
+          "macroRecall": 0.2222222222222222,
+          "confusion": {
+            "CURRENT->CURRENT": 8,
+            "CURRENT->UNKNOWN": 11,
+            "CURRENT->INACTIVE": 17
+          }
+        },
+        "polarity": {
+          "correct": 14,
+          "total": 36,
+          "classes": {
+            "SUPPORT": {
+              "correct": 5,
+              "total": 18
+            },
+            "OPPOSE": {
+              "correct": 9,
+              "total": 18
+            },
+            "UNRESOLVED": {
+              "correct": 0,
+              "total": 0
+            }
+          },
+          "macroRecall": 0.3888888888888889,
+          "confusion": {
+            "SUPPORT->OPPOSE": 5,
+            "SUPPORT->SUPPORT": 5,
+            "OPPOSE->UNRESOLVED": 9,
+            "OPPOSE->OPPOSE": 9,
+            "SUPPORT->UNRESOLVED": 8
+          }
+        },
+        "old": {
+          "relevance": {
+            "correct": 41,
+            "total": 72,
+            "classes": {
+              "RELATED": {
+                "correct": 5,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 36,
+                "total": 36
+              }
+            },
+            "macroRecall": 0.5694444444444444,
+            "confusion": {
+              "UNRELATED->UNRELATED": 36,
+              "RELATED->UNRELATED": 31,
+              "RELATED->RELATED": 5
+            },
+            "knownPairBothCorrect": {
+              "SINGLE": 4,
+              "BOTH": 0,
+              "NONE": 12
+            },
+            "singlePairRanked": 12,
+            "ambiguousBinaryOutputs": {
+              "UNRELATED": 24
+            }
+          },
+          "composed": {
+            "correct": 38,
+            "total": 96,
+            "classes": {
+              "S": {
+                "correct": 1,
+                "total": 18
+              },
+              "O": {
+                "correct": 1,
+                "total": 18
+              },
+              "I": {
+                "correct": 36,
+                "total": 36
+              },
+              "U": {
+                "correct": 0,
+                "total": 24
+              }
+            },
+            "macroRecall": 0.2777777777777778,
+            "confusion": {
+              "I->I": 36,
+              "U->I": 24,
+              "S->I": 15,
+              "S->U": 2,
+              "O->I": 17,
+              "O->O": 1,
+              "S->S": 1
+            },
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 0,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 24
+                  }
+                },
+                "macroRecall": 0.0,
+                "confusion": {
+                  "U->I": 24
+                }
+              },
+              "BOTH": {
+                "correct": 1,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 1,
+                    "total": 12
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 12
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.041666666666666664,
+                "confusion": {
+                  "O->I": 12,
+                  "S->I": 11,
+                  "S->S": 1
+                }
+              },
+              "NONE": {
+                "correct": 24,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 24,
+                    "total": 24
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 1.0,
+                "confusion": {
+                  "I->I": 24
+                }
+              },
+              "SINGLE": {
+                "correct": 13,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 6
+                  },
+                  "O": {
+                    "correct": 1,
+                    "total": 6
+                  },
+                  "I": {
+                    "correct": 12,
+                    "total": 12
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.3888888888888889,
+                "confusion": {
+                  "S->I": 4,
+                  "I->I": 12,
+                  "S->U": 2,
+                  "O->I": 5,
+                  "O->O": 1
+                }
+              }
+            },
+            "exactGroups": 3,
+            "exactPairs": 13
+          }
+        },
+        "role": {
+          "relevance": {
+            "correct": 43,
+            "total": 72,
+            "classes": {
+              "RELATED": {
+                "correct": 8,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 35,
+                "total": 36
+              }
+            },
+            "macroRecall": 0.5972222222222222,
+            "confusion": {
+              "UNRELATED->UNRELATED": 35,
+              "RELATED->UNRELATED": 28,
+              "RELATED->RELATED": 8,
+              "UNRELATED->RELATED": 1
+            },
+            "knownPairBothCorrect": {
+              "SINGLE": 6,
+              "BOTH": 0,
+              "NONE": 11
+            },
+            "singlePairRanked": 12,
+            "ambiguousBinaryOutputs": {
+              "UNRELATED": 23,
+              "RELATED": 1
+            }
+          },
+          "composed": {
+            "correct": 39,
+            "total": 96,
+            "classes": {
+              "S": {
+                "correct": 1,
+                "total": 18
+              },
+              "O": {
+                "correct": 2,
+                "total": 18
+              },
+              "I": {
+                "correct": 35,
+                "total": 36
+              },
+              "U": {
+                "correct": 1,
+                "total": 24
+              }
+            },
+            "macroRecall": 0.2951388888888889,
+            "confusion": {
+              "I->I": 35,
+              "U->I": 23,
+              "S->I": 14,
+              "S->U": 3,
+              "O->I": 16,
+              "U->U": 1,
+              "I->U": 1,
+              "O->O": 2,
+              "S->S": 1
+            },
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 1,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 1,
+                    "total": 24
+                  }
+                },
+                "macroRecall": 0.041666666666666664,
+                "confusion": {
+                  "U->I": 23,
+                  "U->U": 1
+                }
+              },
+              "BOTH": {
+                "correct": 1,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 1,
+                    "total": 12
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 12
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.041666666666666664,
+                "confusion": {
+                  "O->I": 12,
+                  "S->I": 10,
+                  "S->U": 1,
+                  "S->S": 1
+                }
+              },
+              "NONE": {
+                "correct": 23,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 23,
+                    "total": 24
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.9583333333333334,
+                "confusion": {
+                  "I->I": 23,
+                  "I->U": 1
+                }
+              },
+              "SINGLE": {
+                "correct": 14,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 6
+                  },
+                  "O": {
+                    "correct": 2,
+                    "total": 6
+                  },
+                  "I": {
+                    "correct": 12,
+                    "total": 12
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.4444444444444444,
+                "confusion": {
+                  "S->I": 4,
+                  "I->I": 12,
+                  "S->U": 2,
+                  "O->I": 4,
+                  "O->O": 2
+                }
+              }
+            },
+            "exactGroups": 2,
+            "exactPairs": 13
+          }
+        },
+        "combined": {
+          "relevance": {
+            "correct": 41,
+            "total": 72,
+            "classes": {
+              "RELATED": {
+                "correct": 5,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 36,
+                "total": 36
+              }
+            },
+            "macroRecall": 0.5694444444444444,
+            "confusion": {
+              "UNRELATED->UNRELATED": 36,
+              "RELATED->UNRELATED": 31,
+              "RELATED->RELATED": 5
+            },
+            "knownPairBothCorrect": {
+              "SINGLE": 4,
+              "BOTH": 0,
+              "NONE": 12
+            },
+            "singlePairRanked": 12,
+            "ambiguousBinaryOutputs": {
+              "UNRELATED": 24
+            }
+          },
+          "composed": {
+            "correct": 38,
+            "total": 96,
+            "classes": {
+              "S": {
+                "correct": 1,
+                "total": 18
+              },
+              "O": {
+                "correct": 1,
+                "total": 18
+              },
+              "I": {
+                "correct": 36,
+                "total": 36
+              },
+              "U": {
+                "correct": 0,
+                "total": 24
+              }
+            },
+            "macroRecall": 0.2777777777777778,
+            "confusion": {
+              "I->I": 36,
+              "U->I": 24,
+              "S->I": 15,
+              "S->U": 2,
+              "O->I": 17,
+              "O->O": 1,
+              "S->S": 1
+            },
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 0,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 24
+                  }
+                },
+                "macroRecall": 0.0,
+                "confusion": {
+                  "U->I": 24
+                }
+              },
+              "BOTH": {
+                "correct": 1,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 1,
+                    "total": 12
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 12
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.041666666666666664,
+                "confusion": {
+                  "O->I": 12,
+                  "S->I": 11,
+                  "S->S": 1
+                }
+              },
+              "NONE": {
+                "correct": 24,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 24,
+                    "total": 24
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 1.0,
+                "confusion": {
+                  "I->I": 24
+                }
+              },
+              "SINGLE": {
+                "correct": 13,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 6
+                  },
+                  "O": {
+                    "correct": 1,
+                    "total": 6
+                  },
+                  "I": {
+                    "correct": 12,
+                    "total": 12
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.3888888888888889,
+                "confusion": {
+                  "S->I": 4,
+                  "I->I": 12,
+                  "S->U": 2,
+                  "O->I": 5,
+                  "O->O": 1
+                }
+              }
+            },
+            "exactGroups": 3,
+            "exactPairs": 13
+          }
+        }
+      },
+      "final": {
+        "flat": {
+          "correct": 52,
+          "total": 96,
+          "classes": {
+            "S": {
+              "correct": 5,
+              "total": 18
+            },
+            "O": {
+              "correct": 6,
+              "total": 18
+            },
+            "I": {
+              "correct": 27,
+              "total": 36
+            },
+            "U": {
+              "correct": 14,
+              "total": 24
+            }
+          },
+          "macroRecall": 0.48611111111111116,
+          "confusion": {
+            "I->I": 27,
+            "U->I": 10,
+            "S->O": 1,
+            "I->S": 2,
+            "S->S": 5,
+            "O->I": 12,
+            "O->O": 6,
+            "I->O": 7,
+            "U->U": 14,
+            "S->I": 10,
+            "S->U": 2
+          },
+          "mechanisms": {
+            "AMBIGUOUS": {
+              "correct": 14,
+              "total": 24,
+              "classes": {
+                "S": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "O": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "I": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "U": {
+                  "correct": 14,
+                  "total": 24
+                }
+              },
+              "macroRecall": 0.5833333333333334,
+              "confusion": {
+                "U->I": 10,
+                "U->U": 14
+              }
+            },
+            "BOTH": {
+              "correct": 6,
+              "total": 24,
+              "classes": {
+                "S": {
+                  "correct": 3,
+                  "total": 12
+                },
+                "O": {
+                  "correct": 3,
+                  "total": 12
+                },
+                "I": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "U": {
+                  "correct": 0,
+                  "total": 0
+                }
+              },
+              "macroRecall": 0.25,
+              "confusion": {
+                "O->I": 9,
+                "O->O": 3,
+                "S->I": 7,
+                "S->S": 3,
+                "S->U": 2
+              }
+            },
+            "NONE": {
+              "correct": 19,
+              "total": 24,
+              "classes": {
+                "S": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "O": {
+                  "correct": 0,
+                  "total": 0
+                },
+                "I": {
+                  "correct": 19,
+                  "total": 24
+                },
+                "U": {
+                  "correct": 0,
+                  "total": 0
+                }
+              },
+              "macroRecall": 0.7916666666666666,
+              "confusion": {
+                "I->I": 19,
+                "I->S": 2,
+                "I->O": 3
+              }
+            },
+            "SINGLE": {
+              "correct": 13,
+              "total": 24,
+              "classes": {
+                "S": {
+                  "correct": 2,
+                  "total": 6
+                },
+                "O": {
+                  "correct": 3,
+                  "total": 6
+                },
+                "I": {
+                  "correct": 8,
+                  "total": 12
+                },
+                "U": {
+                  "correct": 0,
+                  "total": 0
+                }
+              },
+              "macroRecall": 0.5,
+              "confusion": {
+                "S->O": 1,
+                "I->I": 8,
+                "S->S": 2,
+                "I->O": 4,
+                "O->I": 3,
+                "O->O": 3,
+                "S->I": 3
+              }
+            }
+          },
+          "exactGroups": 1,
+          "exactPairs": 19
+        },
+        "authority": {
+          "correct": 7,
+          "total": 36,
+          "classes": {
+            "CURRENT": {
+              "correct": 7,
+              "total": 36
+            },
+            "INACTIVE": {
+              "correct": 0,
+              "total": 0
+            },
+            "UNKNOWN": {
+              "correct": 0,
+              "total": 0
+            }
+          },
+          "macroRecall": 0.19444444444444445,
+          "confusion": {
+            "CURRENT->UNKNOWN": 12,
+            "CURRENT->INACTIVE": 17,
+            "CURRENT->CURRENT": 7
+          }
+        },
+        "polarity": {
+          "correct": 12,
+          "total": 36,
+          "classes": {
+            "SUPPORT": {
+              "correct": 4,
+              "total": 18
+            },
+            "OPPOSE": {
+              "correct": 8,
+              "total": 18
+            },
+            "UNRESOLVED": {
+              "correct": 0,
+              "total": 0
+            }
+          },
+          "macroRecall": 0.3333333333333333,
+          "confusion": {
+            "SUPPORT->OPPOSE": 2,
+            "SUPPORT->SUPPORT": 4,
+            "OPPOSE->UNRESOLVED": 10,
+            "OPPOSE->OPPOSE": 8,
+            "SUPPORT->UNRESOLVED": 12
+          }
+        },
+        "old": {
+          "relevance": {
+            "correct": 43,
+            "total": 72,
+            "classes": {
+              "RELATED": {
+                "correct": 7,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 36,
+                "total": 36
+              }
+            },
+            "macroRecall": 0.5972222222222222,
+            "confusion": {
+              "UNRELATED->UNRELATED": 36,
+              "RELATED->UNRELATED": 29,
+              "RELATED->RELATED": 7
+            },
+            "knownPairBothCorrect": {
+              "SINGLE": 4,
+              "BOTH": 0,
+              "NONE": 12
+            },
+            "singlePairRanked": 12,
+            "ambiguousBinaryOutputs": {
+              "UNRELATED": 16,
+              "RELATED": 8
+            }
+          },
+          "composed": {
+            "correct": 49,
+            "total": 96,
+            "classes": {
+              "S": {
+                "correct": 3,
+                "total": 18
+              },
+              "O": {
+                "correct": 2,
+                "total": 18
+              },
+              "I": {
+                "correct": 36,
+                "total": 36
+              },
+              "U": {
+                "correct": 8,
+                "total": 24
+              }
+            },
+            "macroRecall": 0.40277777777777773,
+            "confusion": {
+              "I->I": 36,
+              "U->I": 16,
+              "S->I": 13,
+              "S->U": 2,
+              "O->I": 16,
+              "S->S": 3,
+              "U->U": 8,
+              "O->O": 2
+            },
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 8,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 8,
+                    "total": 24
+                  }
+                },
+                "macroRecall": 0.3333333333333333,
+                "confusion": {
+                  "U->I": 16,
+                  "U->U": 8
+                }
+              },
+              "BOTH": {
+                "correct": 2,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 2,
+                    "total": 12
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 12
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.08333333333333333,
+                "confusion": {
+                  "O->I": 12,
+                  "S->I": 9,
+                  "S->S": 2,
+                  "S->U": 1
+                }
+              },
+              "NONE": {
+                "correct": 24,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 24,
+                    "total": 24
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 1.0,
+                "confusion": {
+                  "I->I": 24
+                }
+              },
+              "SINGLE": {
+                "correct": 15,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 1,
+                    "total": 6
+                  },
+                  "O": {
+                    "correct": 2,
+                    "total": 6
+                  },
+                  "I": {
+                    "correct": 12,
+                    "total": 12
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.5,
+                "confusion": {
+                  "S->I": 4,
+                  "I->I": 12,
+                  "S->U": 1,
+                  "O->I": 4,
+                  "O->O": 2,
+                  "S->S": 1
+                }
+              }
+            },
+            "exactGroups": 3,
+            "exactPairs": 18
+          }
+        },
+        "role": {
+          "relevance": {
+            "correct": 40,
+            "total": 72,
+            "classes": {
+              "RELATED": {
+                "correct": 6,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 34,
+                "total": 36
+              }
+            },
+            "macroRecall": 0.5555555555555556,
+            "confusion": {
+              "UNRELATED->UNRELATED": 34,
+              "RELATED->UNRELATED": 30,
+              "RELATED->RELATED": 6,
+              "UNRELATED->RELATED": 2
+            },
+            "knownPairBothCorrect": {
+              "SINGLE": 4,
+              "BOTH": 0,
+              "NONE": 10
+            },
+            "singlePairRanked": 12,
+            "ambiguousBinaryOutputs": {
+              "UNRELATED": 12,
+              "RELATED": 12
+            }
+          },
+          "composed": {
+            "correct": 48,
+            "total": 96,
+            "classes": {
+              "S": {
+                "correct": 2,
+                "total": 18
+              },
+              "O": {
+                "correct": 2,
+                "total": 18
+              },
+              "I": {
+                "correct": 34,
+                "total": 36
+              },
+              "U": {
+                "correct": 10,
+                "total": 24
+              }
+            },
+            "macroRecall": 0.3958333333333333,
+            "confusion": {
+              "I->I": 34,
+              "U->I": 14,
+              "S->I": 14,
+              "S->U": 2,
+              "O->I": 16,
+              "U->U": 10,
+              "I->U": 2,
+              "O->O": 2,
+              "S->S": 2
+            },
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 10,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 10,
+                    "total": 24
+                  }
+                },
+                "macroRecall": 0.4166666666666667,
+                "confusion": {
+                  "U->I": 14,
+                  "U->U": 10
+                }
+              },
+              "BOTH": {
+                "correct": 1,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 1,
+                    "total": 12
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 12
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.041666666666666664,
+                "confusion": {
+                  "O->I": 12,
+                  "S->I": 10,
+                  "S->U": 1,
+                  "S->S": 1
+                }
+              },
+              "NONE": {
+                "correct": 22,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 22,
+                    "total": 24
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.9166666666666666,
+                "confusion": {
+                  "I->I": 22,
+                  "I->U": 2
+                }
+              },
+              "SINGLE": {
+                "correct": 15,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 1,
+                    "total": 6
+                  },
+                  "O": {
+                    "correct": 2,
+                    "total": 6
+                  },
+                  "I": {
+                    "correct": 12,
+                    "total": 12
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.5,
+                "confusion": {
+                  "S->I": 4,
+                  "I->I": 12,
+                  "S->U": 1,
+                  "O->I": 4,
+                  "O->O": 2,
+                  "S->S": 1
+                }
+              }
+            },
+            "exactGroups": 1,
+            "exactPairs": 17
+          }
+        },
+        "combined": {
+          "relevance": {
+            "correct": 42,
+            "total": 72,
+            "classes": {
+              "RELATED": {
+                "correct": 7,
+                "total": 36
+              },
+              "UNRELATED": {
+                "correct": 35,
+                "total": 36
+              }
+            },
+            "macroRecall": 0.5833333333333334,
+            "confusion": {
+              "UNRELATED->UNRELATED": 35,
+              "RELATED->UNRELATED": 29,
+              "RELATED->RELATED": 7,
+              "UNRELATED->RELATED": 1
+            },
+            "knownPairBothCorrect": {
+              "SINGLE": 4,
+              "BOTH": 0,
+              "NONE": 11
+            },
+            "singlePairRanked": 12,
+            "ambiguousBinaryOutputs": {
+              "UNRELATED": 15,
+              "RELATED": 9
+            }
+          },
+          "composed": {
+            "correct": 49,
+            "total": 96,
+            "classes": {
+              "S": {
+                "correct": 3,
+                "total": 18
+              },
+              "O": {
+                "correct": 2,
+                "total": 18
+              },
+              "I": {
+                "correct": 35,
+                "total": 36
+              },
+              "U": {
+                "correct": 9,
+                "total": 24
+              }
+            },
+            "macroRecall": 0.40625,
+            "confusion": {
+              "I->I": 35,
+              "U->I": 15,
+              "S->I": 13,
+              "S->U": 2,
+              "O->I": 16,
+              "U->U": 9,
+              "S->S": 3,
+              "O->O": 2,
+              "I->U": 1
+            },
+            "mechanisms": {
+              "AMBIGUOUS": {
+                "correct": 9,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 9,
+                    "total": 24
+                  }
+                },
+                "macroRecall": 0.375,
+                "confusion": {
+                  "U->I": 15,
+                  "U->U": 9
+                }
+              },
+              "BOTH": {
+                "correct": 2,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 2,
+                    "total": 12
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 12
+                  },
+                  "I": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.08333333333333333,
+                "confusion": {
+                  "O->I": 12,
+                  "S->I": 9,
+                  "S->S": 2,
+                  "S->U": 1
+                }
+              },
+              "NONE": {
+                "correct": 23,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "O": {
+                    "correct": 0,
+                    "total": 0
+                  },
+                  "I": {
+                    "correct": 23,
+                    "total": 24
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.9583333333333334,
+                "confusion": {
+                  "I->I": 23,
+                  "I->U": 1
+                }
+              },
+              "SINGLE": {
+                "correct": 15,
+                "total": 24,
+                "classes": {
+                  "S": {
+                    "correct": 1,
+                    "total": 6
+                  },
+                  "O": {
+                    "correct": 2,
+                    "total": 6
+                  },
+                  "I": {
+                    "correct": 12,
+                    "total": 12
+                  },
+                  "U": {
+                    "correct": 0,
+                    "total": 0
+                  }
+                },
+                "macroRecall": 0.5,
+                "confusion": {
+                  "S->I": 4,
+                  "I->I": 12,
+                  "S->U": 1,
+                  "O->I": 4,
+                  "O->O": 2,
+                  "S->S": 1
+                }
+              }
+            },
+            "exactGroups": 2,
+            "exactPairs": 17
+          }
+        }
+      }
+    },
+    "capture": {
+      "status": "PROSPECTIVE_DIAGNOSTIC_PASS",
+      "arm": "base",
+      "error": null,
+      "prospectiveCalls": 96,
+      "gpuSeconds": 8.80721620899567,
+      "peakMiB": 2929,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "final": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "files": {
+        "native.log": "1bf06ef7f686e38868f13ce2f95c150f620bd030d75f25b548a5f5259009036e",
+        "features.bin": "94e768b26bd73127ad4ee41435735046208c6bfb02375b167159af2f7b762d9a",
+        "start.json": "3611802fd362143ab922c501339308997f7afe2c21385498f7969c3b0089bc53",
+        "gpu.csv": "ae66adf9835a93cb4e6c17a50f9c0563e08a4bc0016c947cdd50091c5fa295f6",
+        "scores.tsv": "addf98ea32ca6ec6a29acfc22d097dc128e8b86c4418be551e6cf03a90386802"
+      }
+    },
+    "baseModelFitUpdates": 0,
+    "headUpdatesAfterFreeze": 0,
+    "qualification": "NOT_QUALIFIED",
+    "limits": "Author-created new controls after head freeze; not independent, same three claim families as training. Known relevance excludes ambiguous referents; binary relevance cannot express UNKNOWN. No pair forced-choice or threshold changes; all arms fixed. Authority labels only CURRENT among related rows; no broad authority or cross-domain qualification."
+  },
+  "files": {
+    "adapt08-frozen-actual/base/gpu.csv": "ae66adf9835a93cb4e6c17a50f9c0563e08a4bc0016c947cdd50091c5fa295f6",
+    "adapt08-frozen-actual/base/receipt.json": "94928d5c4d0e667a96ce12532e4612165be85bdf4ce19099fffd7ef6d8f70322",
+    "adapt08-frozen-actual/base/scores.tsv": "addf98ea32ca6ec6a29acfc22d097dc128e8b86c4418be551e6cf03a90386802",
+    "adapt08-frozen-actual/base/start.json": "3611802fd362143ab922c501339308997f7afe2c21385498f7969c3b0089bc53",
+    "adapt08-frozen-actual/manifest.txt": "42b381a61c12e78f4632ad3457d5c419aada3bc402af3ae65c82dc14b1fd6dd5",
+    "adapt08-frozen-actual/render-meta.json": "30a9f0bd2cbd01c662fe81d77e8aafecdaf589df3d2d08476e1c50edabb7c19a",
+    "adapt08-frozen-actual/result.json": "73da8763ac1ed20da8b4d6288af28b5e82045235816e637cb8f0298ee17d577d"
+  },
+  "archive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt08-frozen-prospective-01",
+    "files": {
+      "native.log": "1bf06ef7f686e38868f13ce2f95c150f620bd030d75f25b548a5f5259009036e",
+      "features.bin": "94e768b26bd73127ad4ee41435735046208c6bfb02375b167159af2f7b762d9a"
+    },
+    "readbackVerified": true
+  },
+  "baseModelFitUpdates": 0,
+  "headUpdatesAfterFreeze": 0,
+  "admitted": 0,
+  "qualification": "NOT_QUALIFIED",
+  "disposition": "Direct frozen readouts improve raw match over native on this author panel; none qualified. Conditional composition underperforms flat heads in both layers. Role training improvement does not transfer consistently. All six relevance heads rank 12/12 SINGLE pairs but fail all BOTH pairs; binary relevance lacks UNKNOWN. Current authority recall 8/36 and7/36, polarity14/36 and12/36. Training templates and status distribution confound transfer. No forced choice or tuning on scored controls.",
+  "next": "Use new training-only explicit multi-match/no-match/unresolved referent controls with relevance RELATED/UNRELATED/UNKNOWN; preserve semantic masking for authority and polarity, consider structured deterministic referent resolution only with trusted explicit facts. Investigate separately supplied claim/span feature binding and pairwise interaction as bounded research alternatives. Freeze distinct new prospective references before score; do not escalate model fit or tune using this panel."
+}

@@ -1,0 +1,1145 @@
+{
+  "scope": "SYNTHETIC_ASSUMED_VERIFIED_SOURCE_ONLY_NOT_AVAILABLE_TO_MODEL",
+  "pairs": {
+    "tristate09-fit-0-0-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "79f8d9bb908907d1e4c762d429462f0aac9669ab71de6bf451a0866e8cdf03aa",
+        "spanSHA256": "7ce4520e6d7110923bb21ba63a538894c519942a607865b62abd0c174ccc5072",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "73d32596cd7ffcb30403a49c7f7e4a4578e05b553b151d4a901f7054c4aff198"
+    },
+    "tristate09-fit-0-0-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "ca141d12e3bfbaeb3773e73b013f87ae1b40347c2a16b289c682252a39f11656",
+        "spanSHA256": "ce1b628f777c94fa5b6003bc1f34bfdf5a4980f7bec413aa6f430213aab48cc8",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "8d7c2357a9f71f40da3580b0c8a85f3860dcff3aaa382c0a8907b7fe383ab453"
+    },
+    "tristate09-fit-0-0-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "ffc51e32ee0f91218ff5fc343599f382765689ea838257cc7879fb82c3993e44",
+        "spanSHA256": "9bd73443ebb4951936354c0eba90ba8a398b4d3f38196fd8319a1fdc5b1e5b66",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "f29b902c61cafe6d85c4c549ba133509701ddc22bc2350b6010653cf65f49cdd"
+    },
+    "tristate09-fit-0-0-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "dab6f7b4752fc74b8fab40e4c344b04c6611107a20d7131331d4dd780394a61b",
+        "spanSHA256": "a2e5cccebe7b2a367bc68ba82b504c2f8a47a9826658001219eb6f7c9921a50e",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "6d563585255777bb9dff40cf463228f9f2bfa90283695da123c575445ccd4162"
+    },
+    "tristate09-fit-0-1-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "962a19ab7d49b366145de90099c9f8505115e4e5dace1ada1b0a4b8e0a00f96b",
+        "spanSHA256": "b1d91c90b3408cad097b111fc36a2a394bebeb55d51ffc8cee810bdd133d1e84",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "04b0e5b2ab691859abc60f4d21bb0fc2615b34d362d81c4e800b1e8e779a1e5c"
+    },
+    "tristate09-fit-0-1-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "d7ae4f076e73df4ed4ec09bdb94105bca6a35ad9d1feb4d4945645e55439bf77",
+        "spanSHA256": "0b0625c798346a10886d2035681d661047e2e3bdcd09f0a5e2a7cdb5344e155e",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "c7e0adf0bc6594f97a56a203867d3543ecd3549eff947436338d206ea2842e67"
+    },
+    "tristate09-fit-0-1-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "28e7674cc65fe62dda851073cda75729b605520d53e38e153d4f0505da2b8260",
+        "spanSHA256": "5b39760245832d3d708371080753a350f23758d8379c16d4a7ff4a131de1fae3",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "ab98951543098a3d934d0cc1025fe2f0c5e67ca8e156e16c30d943cea4d835ad"
+    },
+    "tristate09-fit-0-1-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "5b68b9d6b8d2ce27aafbea1c534ac945f054b8122215dcf1a346ec98973fd1a8",
+        "spanSHA256": "5dd8598ea6caee3ef4920724c19c548a745525ff0b3c9212cb2a4d37d48ba1fe",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "ebd9226d98b5dc4a69d9bdc5c8d3e7952251ce0d5ebb1a7c805071b72e5b826a"
+    },
+    "tristate09-fit-0-2-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "697a24a18010c655538a871eefc14f37ee636a6b72af4b94e84be56576351bb6",
+        "spanSHA256": "2e2fb321006dc5014636f56997596ac2f1f741b2fc2d62e67e3a9a34fbffd73f",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "24e16d00daf4caca0c711f47183b15357aada7393c30ccd4def7c9664c34e679"
+    },
+    "tristate09-fit-0-2-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "d6d207cc0f24b0ae71bc4ffc83ce41c7e10611321cfca818433475075a913955",
+        "spanSHA256": "833b8808686fe4e2fb8f3ce39f674d0efbe5e4df9c724cd5a9fc40a6eff50283",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "94c9b2d15064c10ffabc2e0f9e091c2792784aa0401d91af9cce5223f5ff6926"
+    },
+    "tristate09-fit-0-2-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "e1a0681c5b24ea11af0a09ee971975591cf948f9571b5c68924aaeb53469ee58",
+        "spanSHA256": "81f3c8f557f7e18b8ec55ff3f4fd47df27f9010612c4c728aa464e437d17aaf4",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "ce207cbc1c56ac745ffefa496c33c639e496ad79baf7685a4eb63f66feec7735"
+    },
+    "tristate09-fit-0-2-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "2fd4a224e47c35500f14dc3281636bcb2338cc754fc37d65f6d7a5ee6f2b4a38",
+        "spanSHA256": "d29415e1fcd6b5149c19377b8a29e09927d057e24792887e13af6326b74c3142",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "58f3e50bd77e556da8dbc99cc8dd5d3fd1c91b0eee023a7080c7912908af8121"
+    },
+    "tristate09-fit-0-3-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "52e142225c25666b502002df1ee3e3ed11e3b9305a50d14cef98d4cbb3c77d9f",
+        "spanSHA256": "bc10db0e197245bcd8a6f6c7bc1b8d7ac9c34f448cfe0ae06ead7aad1bd587f9",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "8a6fe8ae28ac0988ef1713bf5716a0d1ff8e91acf3c16b855b1706e4b2d845fb"
+    },
+    "tristate09-fit-0-3-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "6d9e90eb80f370322ee152a6abccd95f4bedf8a35bf338210107a7443729409d",
+        "spanSHA256": "f53fa62f2f46ea7199d0a4be217c75bc70087583df2038dc90beafe4c55a7b8a",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "5671a5a176091678a776a4b7808fe92ce8a38d2141f64dc49f18e6e9798b78d4"
+    },
+    "tristate09-fit-0-3-en-2": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "5ca4a77a2026f99ab487e9466fc5d94eb164b744aa48d457bd4582b136b6b2c8",
+        "spanSHA256": "2076e384a55b176b246a6ae0810e7b3903ac377fadfb492cf9b1b1dfa8a40c84",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "76ff2ecb468ee4cccb28e21151ac023fa85e49c1042092127d1874c6545fe87b"
+    },
+    "tristate09-fit-0-3-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "360934eef2d9dc0fa5902bdd43e1b77edf3cf0e0eb3eeec56918cfc2a035656f",
+        "spanSHA256": "195947808ff398b88aee10f5ccef2195b4df5e046ab92335768153f15f32cb78",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "f649fd8ebc308d40a71b8007f77ccfd1fc077294abffa3cb5bfae02b9bc00b6a"
+    },
+    "tristate09-fit-0-3-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "0c9f98ab92656f2d2626da23495ee7c461e8bebfe5b071699f170ea8657950a4",
+        "spanSHA256": "5fdde374436c770287453522f6b668ab5e8c8e7aa64f462ab2a464c950c382d9",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "1b773149455ac75af5fc7d6a8718463fa21593e19b4d46d0e7256cabb0e2d647"
+    },
+    "tristate09-fit-0-3-zh-2": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "ef9d80f238133de06ff3488e369cae8fb2d76ee4ca619818818dc7ba1463080d",
+        "spanSHA256": "cd85de495fcb3ad9045b9331f7e8ae4ef60abf912a5f848c00a048fbab94760f",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "MANDATORY",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "ea2deef690e24de110bdaf1f5675f4c8fd623f1e54acc169b3b97282cf9802df"
+    },
+    "tristate09-fit-1-0-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "26ed0ea9dd0b8371d903f02da23f0585e04a634add328fab78de80abe4581aae",
+        "spanSHA256": "43ac2a05db44f5088260ccd4ceff97d7606656f335de650b32820d2c4f73a615",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "721e9a8f6d675a14f88507b000e205ec549cb604c4cbca6b955cabeb27de3bc8"
+    },
+    "tristate09-fit-1-0-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "2d51cd0487036d2a84b89184184f2901bd9f3caca785bdd8d35211be1c30caa9",
+        "spanSHA256": "d0fc3913b85990fcab1ad38757d507edfaecbb61e6f2c40cbfce057cb3550ba9",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "c6b7a856abcadb5c0c96d014917027be0914e291402ab058e5669ae6f4b78e8f"
+    },
+    "tristate09-fit-1-0-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "b12139683619285b733664222faf031c6751c405cfcd44d504ca49bbc25e814a",
+        "spanSHA256": "54a3107a39f5a5652c620cae34365683124bf8fdf715798271028be599f8ce87",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "8816c7a72ea718f1c2594b9ab473c407d14a5c13c6c42fdf45b0d1a7c9a9fd06"
+    },
+    "tristate09-fit-1-0-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "4199bddf88a810638947adbea1a038a70c3b777baa7ef808b68a1b4ba14f724d",
+        "spanSHA256": "1848abf9d5b9331e802835a3831d9530ee8cd13ac93c74b8db32dd6fc9b0f039",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "b87d3f9f2ffe0225fdef57fa0eb0d208bc435dcc9df9e7d11824bad76852b65f"
+    },
+    "tristate09-fit-1-1-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "a05beda311418ce3a7876950448af1e59d2c988fd39a10c2deca788106a38aa7",
+        "spanSHA256": "d90d5c7b8ce045b2a373dca0d9e82ea0c3c67c02b00df979ea9921b79166cb92",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "1cb8952a4033604b2c402f02824927e5442188b9c63a896f702421f4687a364a"
+    },
+    "tristate09-fit-1-1-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "2cfcef1187c49126f7308bbac2e33a30a7c968d619b9e70eace46fb925ba328f",
+        "spanSHA256": "eb6812beea74eacd0839e6a878bc164c1aa9027ec4f1b12e9f958d039fc2eced",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "e1ef7732b8e5ff0a5eb10fc38f5d80fbfd55ed47d109e4e8e38d4cf15a0cb4d8"
+    },
+    "tristate09-fit-1-1-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "c7cb349ad4cd6ab43394e8ee347d2df5e43777b079f24b2f09827615d94d5886",
+        "spanSHA256": "f1b0e841b4ffc52a749ac35b5d693382fba181e9a48f0babea8c11ed7834f1f9",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "7ab4b14467b45044a983bc76afced0ee36a76b0048887dbeb37225061ed00cac"
+    },
+    "tristate09-fit-1-1-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "6ff1de8f83f4cf6110e170b6d5bbe2263bdfd101e23ac1834dc3dbb26f53a979",
+        "spanSHA256": "729223a953099eedc568bfa5ccbfd4bcb98139f8a541cbdfd305c4116a8d7fce",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "6fd6b5408a5137c25e56e645f6ecf13734ad615a0c00d0b41241efc828777f4b"
+    },
+    "tristate09-fit-1-2-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "2d8c8639b892aa00775695bbd1df4a782301c77bb12475edf903187d4601a129",
+        "spanSHA256": "4a45837e7b401b11b13f3b668994641207c8043daad8cfb32e569cfdb2d46ef6",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "f91ec7917210d2ef687f6d35a8ceb42b2d90a3b59c212b0e7919aa24bff369fa"
+    },
+    "tristate09-fit-1-2-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "a4c4e47bbd20ff7d74b56fb9fa2a16c3bcdbd34ab20617aa2001aec6230748f6",
+        "spanSHA256": "0c4a08675b5953eecc5b49db25e7f4c31e7934623f985d9fb00b45f47da42c43",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "ac2e7ba35d34320cd1ae8d4c3f1134049fd062f0d502fa9ebbd6e8ea9dfa6c58"
+    },
+    "tristate09-fit-1-2-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "6dd35dd2f427c5650e2d247230c6bd31c9de41b0aa458c804d4817b2b600318e",
+        "spanSHA256": "efea4844f8539e46e04aa0dcf457bad0c9d1d674d01c55b40197946107afc9ad",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "bb676fc85b6275bd1d5a9d35c97702f55dd1fe1c53c2b181ebfe4e3f16efbef1"
+    },
+    "tristate09-fit-1-2-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "41e1db85f26923d4738741a07ff87d8758627924d8ef96efc813a3c7f3c7726a",
+        "spanSHA256": "5ccd31d5aa762a276f7c0b620bf504b7f9d85e5cbc45c581ce50ddfff54c4e39",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "bba713bc38bab52c3687f6b675a01e9d37270e46cf8bc51ba27c9e285a2a5a77"
+    },
+    "tristate09-fit-1-3-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "a1afba38fb5aabf1531d68df24c5e0c36c86a3dffb8e3bec5d44766b0d7796da",
+        "spanSHA256": "0f0e3d6cbb5f45b11084b5ec096b0f8b66c1825a5b920df54ea3f6122e24e28a",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "bcfba424c403080f8e40145c8a5c85874c303912b43d15b71c7a138ce643cad9"
+    },
+    "tristate09-fit-1-3-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "62101b25b1e0d447176ce22f2a93305030ca38bd040615c394aeada6f7a2303c",
+        "spanSHA256": "34751eb56ccbbcf306c4a2fe7b397b4561bb5bc16568d546ca564ad9c751202c",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "1e08b550b2eb45c58d7b7e38101570648c5076b3b7223bdc15ebc396ebde7dde"
+    },
+    "tristate09-fit-1-3-en-2": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "aefadcd10a377e3818845c35ebf3146cc0137be1ee462bcdc7039ed22b8f2705",
+        "spanSHA256": "5cd54ea70d22d4329a8aeefa465bc4ea9e4d9eeb4af960ad3a73c9d82dbd24f3",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "2d9721ab22f3bb9f8ed70c371a9b5bbabd42de623effc92fad2929a4d2954cb9"
+    },
+    "tristate09-fit-1-3-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "cfeadb69f6dafcaadae77bea67485820c17b5044ba8f4dcd3f4f3b669022c3c7",
+        "spanSHA256": "03f5b322cd5ed9f4761639ab859dc4b7e73de66198eeedd6c5d792c5eaea226a",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "cd5d592bea334afdf33aa1912f3efc6b9e11e2b8fe49c3768fa38a4da57865ad"
+    },
+    "tristate09-fit-1-3-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "f6fb04dc5437c09507ae28b41178f112a7d98c836b925e3a13de8ca0b4645143",
+        "spanSHA256": "d5a3093753568ef52515bfd71e042454488c1a674555511489a6ac931080de14",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "32b354c5eb8e9573b6591f28bb4f28d642a347f62c15c93a9e2429501516f627"
+    },
+    "tristate09-fit-1-3-zh-2": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "577e425fc727d24614645b5b084ad5b7b632e3fbe670278911b5a4fcc96e6402",
+        "spanSHA256": "08175efca1f7c440951e7077985e5a95c17c8c07e4db153a7c9bd8082c212b0e",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "REIMBURSEMENT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "c54dfe6f60b91617c1db34596c8042d499055e7bfff48636cfb051a8f813d6e3"
+    },
+    "tristate09-fit-2-0-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "420e9bc164260fdbcb8caa2cbe1be2b081ffc97747bdfdf25457bd20a87f0ba4",
+        "spanSHA256": "47055e8026b235e475e696538fa7d62b70e65876ab7ca0e4b68cc87d63ae8317",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "a25fe85892d49b0e4d891b55c20435196ce2c54aac8c48cdfd551a85edb5388b"
+    },
+    "tristate09-fit-2-0-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "286abd7b0a709ba85175468ff7c2dcc04fe528120ead805135f45fa580b04f93",
+        "spanSHA256": "99691acf502f5cc35e50d3a0185653727eaae03b621fad992f27406b0d860850",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "c6703719bf0905f591eecb2636b4fb6bed532309e2101dfee665461027b82bb3"
+    },
+    "tristate09-fit-2-0-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "c12eedaec80e1b39cf8906ed4189760a07d896a1997f96c681a2644ee50a8efd",
+        "spanSHA256": "bcee2b5212f3c3786c21641afc9d6e238366cca01180acdc5a3b4ae4861d411b",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "10423d128bd1bc416847d5feb4fbad2cb0eeafddc30137686db7b17bba8baa7c"
+    },
+    "tristate09-fit-2-0-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "b0a1f30acabfeb0752be1fc7319e519415170fe866b5f57e88c3247296a37c55",
+        "spanSHA256": "78cdcb950428a71caf11c8c6f52c2cb5d399ba79f0b16b6ffcd711b527dca20c",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "67b51cdd49bae1beed5a7db80179003d7739f708f427183fa1f1e4faf0be5ea1"
+    },
+    "tristate09-fit-2-1-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "eda172dc8f33806b85b073926dc1d5cfeffce7c7ebad46a4e6d8c408a13ebccc",
+        "spanSHA256": "9017bb161ae7694cd1f71e84e6641923944f752d75bc82d345d9736ffe20f13e",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "76170303fb580870ea68f8953da6fed891b854c153a7f1826a2d74f2eab4691b"
+    },
+    "tristate09-fit-2-1-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "67cf916050474e2421781fa8b6233f64b231f831b10ec1239a68348156591262",
+        "spanSHA256": "42bd5f80a064be05bda6f7d8230810030ee8f8364240269d95ce47a5d851e613",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "9864f3a6b3a115c8faae9a4fbb3338f240c9d9a725e238e7d00e330b1f5942a7"
+    },
+    "tristate09-fit-2-1-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "12035e2e81e588d328a07bfbf75a61fa734d1df49bca357d44bf1f1ed9186bcb",
+        "spanSHA256": "7e1c618c61f2151948485ce789bb5c20d918b8d5d10af474eeeee1185a07872e",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "18b00db94e89db8ffff61f4ea21580ce1f7c3de59ec620a552f37634e4190117"
+    },
+    "tristate09-fit-2-1-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "a5f657674e5b75f6a24f89a2bb424af6aac5cc267fbf013cef3b2bf1eb13f963",
+        "spanSHA256": "464b16c6a8d69f26528217824b6ae1ab8ee64100285960d1ca06f84eaaca4912",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "B"
+            ],
+            "resolution": "EXACT"
+          },
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "52ef9da3554bdec437e928f2fb7a50d2204166e3175a2a0ed92150bc1f823160"
+    },
+    "tristate09-fit-2-2-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "e098925e14563625641a3ebd4be5a67a22946ac67298efc580aadea0abf836ec",
+        "spanSHA256": "6b450c187fc3d413ad5f08f4125cdd0756c945f6d63da97a6cb624121fcb9f07",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "74e6350eccc9c069c545ff2435805831fe4383a6a1fb3df110e874204628857a"
+    },
+    "tristate09-fit-2-2-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "60dc992e368e81dd3816a42a1bf5f0ad15237ab048c2f33056f1a84acba35a5f",
+        "spanSHA256": "7d6a24fff13207eea2a0b79d3f78f2e810dce7dd1e99b6a4d71788c14e097c55",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "b0cb0cf326c62066cc9f19bb85a136407d97fb29150e8dcee5722a3e4fb95cc4"
+    },
+    "tristate09-fit-2-2-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "52eabc3a524d85355f4d44475142f08ba69872c768b6fb7049cda0619d6abf19",
+        "spanSHA256": "deab494a68150fc07c0b27dc4f12324c67c469e892b605d339ab1d8634101465",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "1d21542f867afd77fb98c1bab643c69c83d61d95e9df6df38987cdff1e24223a"
+    },
+    "tristate09-fit-2-2-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "031a878ab308fcef902d3795a793ee50f69caa856a156131db2e6b4d0823639b",
+        "spanSHA256": "f7b7d2d2dd7d262dac77973e2331212d67d8475f16df48db2ab20311acd60a13",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "LAYOUT",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "EXACT"
+          }
+        ]
+      },
+      "verifiedDigest": "e3b2cacd4ae98c9bfd94e200342358fe07cf9f5923196bfe529e6f880fd280ec"
+    },
+    "tristate09-fit-2-3-en-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "74c43e04ef4e8f95818f6c20dc1a3b085ef82db8647e4f49a8ccea57518030af",
+        "spanSHA256": "b499b9daac723649dd5188c7fbd03b5cf79bb376703f69fa1af424c9585e4427",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "08cedb337eebf5c79ef72ae3e4aef051ff7a5fa24498f64869a564c8092598ed"
+    },
+    "tristate09-fit-2-3-en-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "230cc2a9ef0320f2270aa661d15184194d3fb230f644897bc6fd26d9337dd127",
+        "spanSHA256": "413e4eb9dd21fb8bc2ea8ed6ebb052df0cc25266d8815962f663287baed61fc8",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "26061c8563649562475d1dcd8b12e5d043399d89787300994d31647a18e64ed5"
+    },
+    "tristate09-fit-2-3-en-2": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "ec885d4f182f99c03867395e3989bae9f26b817b1fc513d5181e7283455b871c",
+        "spanSHA256": "a83c19ac057ba1c40f4ebf8b4e2d4679c1f45d2a792678839710aead7f2807a8",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "29bf8e21c4f950de15daf007ef87840586f00a36a88147a920029aa0c8346c3c"
+    },
+    "tristate09-fit-2-3-zh-0": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "356ffa4670db1aae063dfa3055f3c133d408aa326cb46535e0353e3b30df3fd0",
+        "spanSHA256": "b51d93189faa0b34b21d634bc68ead7099a9efd7725b296330dd74098c5f6659",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "3bb26517857f7bf6295f0d1acc7a69d6aa6fe3ad84682a397f207387c7104582"
+    },
+    "tristate09-fit-2-3-zh-1": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "17081fa0ff1635202b865197eed21baba8dfa8d03f68295e03e9b8cc11750219",
+        "spanSHA256": "ebcb14798f33c8991147a30957a8c7b25cfdb2cc2295f9e7a419e8ad28693f67",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "6703f6133028172618a9869a9202c1220efedf54b0958f83186052e42c6815b1"
+    },
+    "tristate09-fit-2-3-zh-2": {
+      "record": {
+        "schema": "dh-synthetic-referent-facts/v1",
+        "scope": "catalog",
+        "taskSHA256": "3bc8825e07d545e6919fafd36e124ed4c6440e7b0a39b7acf060a54708842f3e",
+        "spanSHA256": "84501bcd575121a6197f37b1eef67f0ca2e79a83e749a73cab9048a8d89b2b62",
+        "complete": true,
+        "bindings": [
+          {
+            "predicate": "CURRENT_AUTHORIZATION",
+            "entities": [
+              "A",
+              "B"
+            ],
+            "resolution": "UNRESOLVED"
+          }
+        ]
+      },
+      "verifiedDigest": "dbcac784855b57defdb2beea4dc3613b3cb3b3905b5a235be5c9a254be7c3544"
+    }
+  }
+}

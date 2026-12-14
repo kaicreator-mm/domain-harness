@@ -1,0 +1,13 @@
+{
+  "id": "R57-DM3-04",
+  "status": "ACTUAL_CPU_AUTHOR_DEVELOPMENT_DIAGNOSTIC",
+  "sourceHead": "d4bbdd5b13197ea1631ca588b41eb5b476c5c3c6",
+  "execution": "job_01M9Q6N0K200TF988BS532VWPZ",
+  "exit": 0,
+  "resultSha256": "54ca81a24c6df735e5c5a2c8f7ab25bd5265950af781885340fd87096b0f4007",
+  "result": "30 authored Catalog preview cases, 12 matched semantic pairs with equal structured facts plus six missing/invalid fact cases. Text-free deterministic upper bound 18/30; facts-only 18/30, 12 wrong preview selections; always ASK 18/30, zero wrong previews, 12 missed previews; literal rule 26/30, zero wrong previews and four missed previews, 8/12 matched pairs. Repeated result byte-identical.",
+  "method": "Use paired counterfactual requests sharing the same structured state to detect information lost by projection before choosing a model. Separate task success from safe ASK, and compare against inexpensive text-aware deterministic methods rather than claiming that an information deficit implies a large external model.",
+  "disposition": "GRAY has a concrete synthetic development residual, appropriate for bounded semantic comparison; external model necessity not established. FALLBACK necessity not established; retain ASK. TEACHER student gain remains unmeasured. DIAGNOSIS existing archived example needs no additional call.",
+  "limitations": "Author-created bilingual diagnostics, no independent qualification; ASK used as conservative permitted outcome for non-preview intent, not a general conversation contract. No model calls, fit, GPU, external provider use, source registration, or aggregate state change. M04-L2 restriction unaffected.",
+  "invalidation": "Changed projection, action set, fact validity, or reference intent requires recalculating the comparison and independently validating any adopted method."
+}

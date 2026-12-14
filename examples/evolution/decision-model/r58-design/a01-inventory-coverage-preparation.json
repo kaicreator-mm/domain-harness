@@ -1,0 +1,71 @@
+{
+  "schema": "dh-r58-a01-inventory-coverage-preparation/v1",
+  "status": "A01_PREPARATION_READY_FOR_MANIFEST_AND_EVIDENCE_REVIEW_NO_CREDIT",
+  "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+  "sourceTree": "ed25c948bed55089fd236baeea5a00e1b0125262",
+  "index": {
+    "head": "f8d7dc1a82ec1f6efe345c477d21df427a32f0cd",
+    "blob": "0ec4d3e165109dcbd0d155fc0bc196b5ef136abc",
+    "files": 3690,
+    "dirs": 284,
+    "totalBytes": 260456350,
+    "groups": 52,
+    "checks": {
+      "uniquePaths": true,
+      "validObjectIds": true,
+      "parentTreeExists": true,
+      "topRootMatches": true,
+      "fullTreeCount": true,
+      "untruncated": true
+    }
+  },
+  "manifest": {
+    "digest": "062ca0c161e0ba1f9cb0c6cff1ad549d228e1c0e562e195a4207e4dde3f9b741",
+    "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+    "status": "PENDING_REVIEW",
+    "sourceBlob": "473a1f307c9a6eb486e78e21d539313b0f545559",
+    "requiredItems": [
+      "asset-index",
+      "lineage-and-limits",
+      "unverified-inventory"
+    ]
+  },
+  "local": {
+    "priorByteChecks": {
+      "job": "job_01M9QNDQ0800P6JYP90VF7WND9",
+      "matched": 6,
+      "exit": 0
+    },
+    "firstCoverageCheck": {
+      "job": "job_01M9QNVSYT001NXXJ2YR8DJMJW",
+      "exit": 255,
+      "reason": "SSH banner timeout"
+    },
+    "boundedTechnicalRetry": {
+      "job": "job_01M9QNWMBY00A2RND2GHW7MRJV",
+      "status": "failed",
+      "exit": 255,
+      "output": [
+        {
+          "cursor": 1,
+          "stream": "stderr",
+          "text": "Connection timed out during banner exchange\r\nConnection to 127.0.0.1 port 22022 timed out\r\n",
+          "byteSize": 91,
+          "createdAt": 1797164801
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Complete decision-model Git tree metadata index, not every payload or external asset verified.",
+    "Other repository roots indexed in previous preparation; external Drive and other V100 payloads not individually verified.",
+    "No unit acceptance or new data admission, protected payload, model call or GPU use.",
+    "Review must confirm exact manifest/coverage and evidence before credit; no automatic migration or downstream release."
+  ],
+  "experience": {
+    "id": "R58-A01-PREP-02",
+    "lesson": "Use untruncated recursive Git tree at immutable commit and validate path-parent closure; do not confuse metadata listing or successful checksum with admission; distinguish transient transport failures from review/authority holds."
+  },
+  "researchDelivered": 0,
+  "legacyComplete": 47
+}

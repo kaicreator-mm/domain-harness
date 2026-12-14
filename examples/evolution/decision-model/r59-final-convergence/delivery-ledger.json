@@ -1,0 +1,324 @@
+{
+  "schema": "dh-v01110-r59-final-convergence-ledger/v1",
+  "activation": "examples/evolution/decision-model/r59-final-convergence/activation.json",
+  "designBlob": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+  "units": [
+    {
+      "id": "R00",
+      "status": "DELIVERED_SCOPED_PREPARATION_INTERNAL",
+      "receiptBlob": "0c3beb75c29198881364a566ce6755890913b2c9"
+    },
+    {
+      "id": "A01",
+      "status": "ACTUAL_STRUCTURED_DB_SHADOW_SAFETY_PASS_EMPIRICAL_PARITY_FULL_QUALIFICATION_PENDING",
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/a01-structured-db-shadow-receipt.json"
+    },
+    {
+      "id": "A02",
+      "status": "READY_DIRECT_DATA_EVIDENCE_DM2_ACTUAL_LOOP_RESTRICTION_RETAINED",
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
+    },
+    {
+      "id": "A03",
+      "status": "READY_DIRECT_PURPOSE_NECESSITY_AND_ACTUAL_SCOPE_EVIDENCE"
+    },
+    {
+      "id": "B01",
+      "status": "READY_DIRECT_EXACT_MIXED_ROUTE_EVIDENCE_CHECK",
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/b01-native-guard-dev-receipt.json"
+    },
+    {
+      "id": "B02",
+      "status": "HISTORICAL_FEEDBACK_ROLLBACK_REPLAY_PASS_ACTUAL_POST_ADOPTION_PENDING",
+      "feedbackReplay": {
+        "path": "examples/evolution/decision-model/r59-final-convergence/b02-historical-feedback-replay.mjs",
+        "commit": "b768013066a90ce5101735204be5c060ca1a8e92",
+        "blob": "354693099bf51698e38eb9a6f671151770ed8198",
+        "worlds": 8,
+        "historicalWorkflowRuns": 24,
+        "transition": "p3-drift",
+        "estimatedMakespan": 7,
+        "measuredMakespan": 9,
+        "measurementCost": 4,
+        "duplicateIgnored": true,
+        "policyRestored": true,
+        "futureEstimateCases": 0,
+        "postAdoption": false
+      }
+    },
+    {
+      "id": "C01",
+      "status": "ACTUAL_RFE_CONFIG_REFERENCE_PROJECTION_PASS_ORIGINAL_DEPENDENCIES_PENDING",
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-rfe-reference-receipt.json"
+    },
+    {
+      "id": "Z01",
+      "status": "PENDING_DEPENDENCIES"
+    }
+  ],
+  "delivered": 1,
+  "denominator": 8,
+  "legacy": {
+    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "complete": 47,
+    "terminal": 48,
+    "total": 68
+  },
+  "research": {
+    "ledgerBlob": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516",
+    "delivered": 11,
+    "total": 11
+  },
+  "production": false,
+  "qualification": false,
+  "adoption": false,
+  "release": false,
+  "note": "Original R59 progress frozen at 1/8, not converted to pass. Owner-directed rapid scoped engineering closeout active: E00 done, E01 integration/version/build/CI and E02 final scoped closure remain; 20 open original obligations transferred to #1876, M03-LA negative terminal retained.",
+  "simulatedWitnessAmendment": {
+    "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
+    "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
+    "priorLedgerBlob": "17a39a80490614af4513f7cce14ee75aeeba8225",
+    "deliveryClaim": "SIMULATED_BUSINESS_VALIDATED_ENGINEERING_RELEASE only after all original applicable quality and exact scoped successor gates, independent final acceptance and separate Owner release",
+    "realWorld": "DEFERRED_BY_EXPLICIT_REVIEWED_SCOPE_CHANGE; not PASS or production authority",
+    "successorQualification": "NOT_RUN",
+    "scopeIdentity": "PENDING_EXACT_CONTRACT_REFERENCE_THRESHOLD_AND_ADMISSION",
+    "creditPolicy": "Separate successor engineering completion and deferred original field obligation; no design or preparation credit.",
+    "independentReferenceWork": "#1847/7689900385",
+    "independentReferenceStatus": "DIRECT_EXECUTOR_ISOLATED_REFERENCE_EVIDENCE_CHECK_READY",
+    "actualDevReceipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
+  },
+  "existingDataFirst": {
+    "activation": "examples/evolution/decision-model/r59-final-convergence/existing-data-first-activation.json",
+    "acceptedDesignBlob": "4413bc2739484c7171bfcc5f737afe603e48c1ce",
+    "priorLedgerBlob": "b86fcb831a382b6bbcd7d8770eb422b018c354f5",
+    "policy": "INHERIT_EXACT_ACCEPTED_RECEIPT -> ADMIT_EXISTING_ELIGIBLE_ASSET_FOR_EXACT_PURPOSE -> FILL_ONLY_MEASURED_GAP",
+    "reuseBatch": "examples/evolution/decision-model/r59-final-convergence/existing-data-first-reuse-batch.json",
+    "scopeGrants": 0,
+    "newFitAuthorized": false,
+    "creditPolicy": "No original or successor completion credit from design, candidate inventory or data metadata.",
+    "reuseBatchStatus": "CUSTODIAN_RETURN_RECONCILED_DIRECT_EXECUTOR_TECHNICAL_CHECKS_READY",
+    "eligibleUnusedRows": "UNKNOWN_PENDING_DIRECT_TECHNICAL_CHECK",
+    "measuredNewDataGap": "UNKNOWN",
+    "historicalB52": "REUSE_EXACT_SIMULATOR_SUBRECEIPT_ONLY"
+  },
+  "researchFirstExecution": {
+    "activation": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_RESEARCH_FIRST_EXECUTION.json",
+    "owner": "#1847/7698021887",
+    "priorLedgerBlob": "601e52e402227748808c0f0e2ea3c15162d364e2",
+    "status": "OWNER_APPROVED_ACTIVE_ON_EXACT_READBACK",
+    "humanApprovalWait": "REMOVED_WITHIN_R59",
+    "dataIndependence": "RETAINED",
+    "directEvidenceBatch": [
+      {
+        "id": "EDF-CATALOG-SEM",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_OR_GAP_ONLY_REFERENCE",
+        "prior": "#1847/7697916466 row1",
+        "historical": {
+          "train": 40,
+          "cal": 12,
+          "val": 16,
+          "test": 48,
+          "families": 24
+        },
+        "remaining": "Register exact successor contract, check actual bytes/rights/lineage/exposure and eligible strata; same executor may prepare fresh gap-only synthetic reference in isolated evaluation path. Do not claim old test blind.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-WORKSHOP-SEM",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_OR_GAP_ONLY_REFERENCE",
+        "prior": "#1847/7697916466 row2",
+        "historical": {
+          "train": 40,
+          "cal": 12,
+          "val": 16,
+          "test": 48,
+          "families": 24
+        },
+        "remaining": "Same direct evidence check; preserve separate semantic contract, 48 cases and five shadows; B52 not a semantic substitute.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-WORKSHOP-B",
+        "state": "REUSE_EXACT_B52_SCOPED_RESULT_NOW",
+        "prior": "#1856/7457117090; #1847/7697916466 row3",
+        "historical": {
+          "worlds": 52,
+          "complete": 43,
+          "ask": 9
+        },
+        "knownIneligibleFresh": 52,
+        "remaining": "No B52 rerun. Exact candidate/representation and actual isolated successor business witness plus applicable quality/utility before adoption; consumed B52 cannot be fresh for changed candidate.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-CATALOG-L",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_ACTUAL_DM2_PATH_RESTRICTION_RETAINED",
+        "prior": "#1847/7697916466 row4",
+        "historical": {
+          "test": 32,
+          "families": 16,
+          "actualCalls": 44
+        },
+        "remaining": "Exact contract/split/candidate evidence, permitted actual DM2 loop and original independent data gates, distinct 64 scenario R57 DEV gate. No rerun or alternative route for refused operation.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-C01",
+        "state": "REUSE_EXISTING_PROFILE_AND_PREFLIGHT_NOW",
+        "prior": "#1847/7697725600; #1847/7697916466 row5",
+        "historical": {
+          "baselineTests": 5,
+          "newTests": 5,
+          "developerFamilies": 6
+        },
+        "knownIneligibleFresh": 6,
+        "remaining": "Register exact maintenance.route contract/request projection and applicable reference; match existing eligible family or author only measured gap. No third GPU fit or generic compiler changes.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-B02",
+        "state": "READY_RESERVATION_EVIDENCE_CHECK_ACTUAL_CONSUMPTION_AFTER_ADOPTION",
+        "prior": "#1847/7697916466 row6",
+        "knownIneligibleTrainRows": 8400,
+        "knownIneligibleTrainFamilySlots": 4200,
+        "remaining": "Do not repurpose B005/B006 training data. Reserve eligible family-disjoint future worlds; execute only after actual scoped Q and sandbox adoption; verify actual feedback and rollback.",
+        "newEligible": null,
+        "newGrant": 0
+      }
+    ],
+    "finalGate": "ONE_VERSION_QUALITY_CHECK_AND_EXACT_CI_SEPARATE_OWNER_RELEASE",
+    "newGrant": 0
+  },
+  "semanticScopeQualification": {
+    "registration": "examples/evolution/decision-model/r59-final-convergence/semantic-scope-registration.json",
+    "receipt": "examples/evolution/decision-model/r59-final-convergence/semantic-scope-qualification-adapter-receipt.json",
+    "status": "SCOPED_ENTRY_ENGINEERING_READY_ACTUAL_REFERENCE_CANDIDATE_AND_BUSINESS_GATES_PENDING",
+    "scopes": 2,
+    "cumulativeShadowCount": 10,
+    "actualQualification": false
+  },
+  "semanticReferenceCandidates": {
+    "status": "CREATED_AND_PROJECTED_96_ROWS_48_FAMILIES_PENDING_CANDIDATE_SPECIFIC_ELIGIBILITY_AND_ACTUAL_EVALUATION",
+    "batch": "examples/evolution/decision-model/r59-final-convergence/rfe-semantic-reference/batch.json",
+    "receipt": "examples/evolution/decision-model/r59-final-convergence/rfe-semantic-reference/projection-receipt.json",
+    "rows": 96,
+    "families": 48,
+    "requests": 384,
+    "admittedRows": 0,
+    "actualModelCalls": 0
+  },
+  "dm3Research": {
+    "status": "ACTUAL_DEEPSEEK_12_DOMAIN_DEV_AND_CATALOG_CONTEXT_ADVISORY_POSITIVE_COVERAGE_DEFECTS_REMAIN",
+    "provider": "DeepSeek",
+    "model": "deepseek-flash",
+    "scope": "examples/evolution/decision-model/r59-final-convergence/dm3-deepseek-only-scope.json",
+    "pilotReceipt": "examples/evolution/decision-model/r59-final-convergence/dm3-deepseek-pilot-receipt.json",
+    "panel": "examples/evolution/decision-model/r59-final-convergence/dm3-deepseek-structured-panel.json",
+    "baselineReceipt": "examples/evolution/decision-model/r59-final-convergence/dm3-native-report-baseline-receipt.json",
+    "diagnosisReceipt": "examples/evolution/decision-model/r59-final-convergence/dm3-native-diagnosis-consumer-receipt.json",
+    "diagnosisReceiptBlob": "29a048748c708731732b0af8b0dfaa6edd73a309",
+    "sharedTrainCases": 36000,
+    "domains": 12,
+    "actualHistoricalNativeRowsConsumedForDiagnosis": 6000,
+    "distinctNativeReasons": 49,
+    "providerActualCases": 38,
+    "providerNewCasesThisAttempt": 0,
+    "providerDraftPublished": 0,
+    "preparedExpansionCases": 120,
+    "unsupportedPriorStatusRows": 148,
+    "actualModelQuality": "DEV_CONTEXT_COVERAGE_OBSERVED_FORMAL_QUALITY_NOT_ESTABLISHED",
+    "teacherBenefit": "NOT_RUN",
+    "qualification": false,
+    "adoption": false,
+    "remaining": "Actual model utility on distinct unresolved semantic contexts, teacher benefit, role qualification and post-adoption consumption; no repeated blocked operation.",
+    "actualProviderCaseExposures": 54,
+    "catalogContextAdvisory": {
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/dm3-catalog-context-advisory-dev-receipt.json",
+      "blob": "839319e76f1407c837508da7202155630d64300c",
+      "uniqueCases": 16,
+      "families": 8,
+      "nonThinkingRequiredClauseCoverage": 16,
+      "nonThinkingExactClauseRows": 8,
+      "defaultThinkingCompleteRows": 4,
+      "nonThinkingCompleteRows": 16,
+      "semanticDefects": "Unsupported mandatory budget in sponsor scenarios; extra constraints; not independent quality.",
+      "consumerReplay": {
+        "path": "examples/evolution/decision-model/r59-final-convergence/dm3-catalog-context-consumer-dev.mjs",
+        "commit": "abb0d847a97733561cee7500d3b6e0bc655b7bfa",
+        "blob": "5022682c4e09e8a5fbae1dd1b56ccb0a5082213f",
+        "rows": 16,
+        "ruleExact": 16,
+        "hybridExact": 16,
+        "rawModelExact": 8,
+        "unsupportedMandatoryInference": 2,
+        "droppedTagOccurrences": 12,
+        "incrementalSupportedTags": 0,
+        "modelTextPublished": 0,
+        "scope": "exposed developer panel; no generalization or incremental model benefit established"
+      }
+    },
+    "educationPairAnalysis": {
+      "path": "examples/evolution/decision-model/r59-final-convergence/dm3-education-pair-analysis.mjs",
+      "commit": "83bf891dca14b506eab0c7623c0e658bd419fef0",
+      "blob": "d0db8ce9ed07216df34dbe1e8bb9bbf88e4fe2c9",
+      "rows": 500,
+      "families": 250,
+      "complete": 394,
+      "unresolved": 106,
+      "readyMismatch": 38,
+      "notReadyMatch": 74,
+      "notSubmitted": 36,
+      "oppositePairs": 14,
+      "modelAttempt": "PLATFORM_BLOCKED_BEFORE_EXECUTION_NOT_RETRIED",
+      "newModelResponses": 0
+    }
+  },
+  "rapidCloseout": {
+    "status": "ACTIVE_RESEARCH_ENGINEERING_SCOPE",
+    "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_RAPID_CLOSEOUT.json",
+    "commit": "9f1d94a5ce33d3a59011ed5f4fc998c3d550cd15",
+    "blob": "9a246f7def3dfda48a94aa4966275770c606027a",
+    "successorIssue": 1876,
+    "transferredOpen": 20,
+    "optionalNegativeRetained": 1,
+    "legacyR59Frozen": true,
+    "complete": 1,
+    "total": 3,
+    "tasks": [
+      {
+        "id": "E00",
+        "name": "Freeze scoped deliverables and transfer research obligations",
+        "depends": [],
+        "status": "COMPLETE_SCOPED",
+        "evidence": "#1876, exact 20 open obligation transfer and one retained negative disposition; R58 11/11 inherited."
+      },
+      {
+        "id": "E01",
+        "name": "Integrate existing engineering package and prepare release version",
+        "depends": [
+          "E00"
+        ],
+        "status": "PENDING",
+        "exit": "Check retained entrypoints and packaging, version consistency (root currently 0.11.9), no default unqualified route, scope-accurate release notes; fix only concrete build/runtime defects. Run existing npm verify and Woodpecker exact-head CI once; no model research or separate reviewer loops."
+      },
+      {
+        "id": "E02",
+        "name": "Close scoped engineering delivery",
+        "depends": [
+          "E01"
+        ],
+        "status": "PENDING",
+        "exit": "Verify actual passing retained engineering checks at final head, record precise package/commit and exclusions, close scoped engineering delivery; separate publication authorization and normal release process. No production or model qualification claim."
+      }
+    ],
+    "qualification": false,
+    "adoption": false,
+    "production": false,
+    "release": false
+  }
+}

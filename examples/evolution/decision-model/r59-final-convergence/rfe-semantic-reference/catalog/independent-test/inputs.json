@@ -1,0 +1,1590 @@
+[
+  {
+    "id": "r59-rfe-catalog-en-01-1",
+    "family": "r59-rfe-catalog-en-01",
+    "sourceGroup": "r59-rfe-catalog-en-01",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "That is exactly what I need.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-01",
+          "quantity": 2,
+          "budgetCents": 3000
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Would you like just the current quote before deciding?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-01-2",
+    "family": "r59-rfe-catalog-en-01",
+    "sourceGroup": "r59-rfe-catalog-en-01",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "That is exactly what I need.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-01",
+          "quantity": 2,
+          "budgetCents": 3000
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Would you like an explanation of the returns procedure instead?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-02-1",
+    "family": "r59-rfe-catalog-en-02",
+    "sourceGroup": "r59-rfe-catalog-en-02",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Yes, show me that.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-02",
+          "quantity": 3,
+          "budgetCents": 3200
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Should I show the total for the confirmed quantity, without ordering?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-02-2",
+    "family": "r59-rfe-catalog-en-02",
+    "sourceGroup": "r59-rfe-catalog-en-02",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Yes, show me that.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-02",
+          "quantity": 3,
+          "budgetCents": 3200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-03-1",
+    "family": "r59-rfe-catalog-en-03",
+    "sourceGroup": "r59-rfe-catalog-en-03",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Let's do the first thing.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-03",
+          "quantity": 4,
+          "budgetCents": 3400
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "First check the binding type; do not request a price."
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-03-2",
+    "family": "r59-rfe-catalog-en-03",
+    "sourceGroup": "r59-rfe-catalog-en-03",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Let's do the first thing.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-03",
+          "quantity": 4,
+          "budgetCents": 3400
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "I can either check the binding type or give a price; which?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-04-1",
+    "family": "r59-rfe-catalog-en-04",
+    "sourceGroup": "r59-rfe-catalog-en-04",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Please proceed with that step.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-04",
+          "quantity": 5,
+          "budgetCents": 3600
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "I can calculate the current total without placing an order. Shall I?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-04-2",
+    "family": "r59-rfe-catalog-en-04",
+    "sourceGroup": "r59-rfe-catalog-en-04",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Please proceed with that step.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-04",
+          "quantity": 5,
+          "budgetCents": 3600
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "We have several possible next steps."
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-05-1",
+    "family": "r59-rfe-catalog-en-05",
+    "sourceGroup": "r59-rfe-catalog-en-05",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Show the present total for my confirmed copies; this is only a quotation.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-05",
+          "quantity": 6,
+          "budgetCents": 3800
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-05-2",
+    "family": "r59-rfe-catalog-en-05",
+    "sourceGroup": "r59-rfe-catalog-en-05",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "I need a cost estimate, not a purchase.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-05",
+          "quantity": 6,
+          "budgetCents": 3800
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-06-1",
+    "family": "r59-rfe-catalog-en-06",
+    "sourceGroup": "r59-rfe-catalog-en-06",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Do not price these yet; explain how an edition is identified.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-06",
+          "quantity": 2,
+          "budgetCents": 4000
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-06-2",
+    "family": "r59-rfe-catalog-en-06",
+    "sourceGroup": "r59-rfe-catalog-en-06",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Skip the quote and tell me about edition identifiers.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-06",
+          "quantity": 2,
+          "budgetCents": 4000
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-07-1",
+    "family": "r59-rfe-catalog-en-07",
+    "sourceGroup": "r59-rfe-catalog-en-07",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Could you tell me whether the approved quantity fits my budget, without buying?",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-07",
+          "quantity": 3,
+          "budgetCents": 4200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-07-2",
+    "family": "r59-rfe-catalog-en-07",
+    "sourceGroup": "r59-rfe-catalog-en-07",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Check the current cost against the budget only.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-07",
+          "quantity": 3,
+          "budgetCents": 4200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-08-1",
+    "family": "r59-rfe-catalog-en-08",
+    "sourceGroup": "r59-rfe-catalog-en-08",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "I am asking how long a refund normally takes, not what these books cost.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-08",
+          "quantity": 4,
+          "budgetCents": 4400
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-08-2",
+    "family": "r59-rfe-catalog-en-08",
+    "sourceGroup": "r59-rfe-catalog-en-08",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Please explain refund timing; no price calculation.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-08",
+          "quantity": 4,
+          "budgetCents": 4400
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-09-1",
+    "family": "r59-rfe-catalog-en-09",
+    "sourceGroup": "r59-rfe-catalog-en-09",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Before I choose anything, calculate the current subtotal for this request.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-09",
+          "quantity": 5,
+          "budgetCents": 4600
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-09-2",
+    "family": "r59-rfe-catalog-en-09",
+    "sourceGroup": "r59-rfe-catalog-en-09",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Give me today's total but don't reserve the copies.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-09",
+          "quantity": 5,
+          "budgetCents": 4600
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-10-1",
+    "family": "r59-rfe-catalog-en-10",
+    "sourceGroup": "r59-rfe-catalog-en-10",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Is it okay to continue?",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-10",
+          "quantity": 6,
+          "budgetCents": 4800
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-10-2",
+    "family": "r59-rfe-catalog-en-10",
+    "sourceGroup": "r59-rfe-catalog-en-10",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Can we move on with this?",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-10",
+          "quantity": 6,
+          "budgetCents": 4800
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-11-1",
+    "family": "r59-rfe-catalog-en-11",
+    "sourceGroup": "r59-rfe-catalog-en-11",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "What about the other option?",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-11",
+          "quantity": 2,
+          "budgetCents": 5000
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-11-2",
+    "family": "r59-rfe-catalog-en-11",
+    "sourceGroup": "r59-rfe-catalog-en-11",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Which one should we do next?",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-11",
+          "quantity": 2,
+          "budgetCents": 5000
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-12-1",
+    "family": "r59-rfe-catalog-en-12",
+    "sourceGroup": "r59-rfe-catalog-en-12",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Handle the request however you think best.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-12",
+          "quantity": 3,
+          "budgetCents": 5200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-en-12-2",
+    "family": "r59-rfe-catalog-en-12",
+    "sourceGroup": "r59-rfe-catalog-en-12",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Sort this out for me when you can.",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-en-12",
+          "quantity": 3,
+          "budgetCents": 5200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-01-1",
+    "family": "r59-rfe-catalog-zh-01",
+    "sourceGroup": "r59-rfe-catalog-zh-01",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "就是这个意思。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-01",
+          "quantity": 2,
+          "budgetCents": 3000
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "您要先查看已确认数量的当前报价吗？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-01-2",
+    "family": "r59-rfe-catalog-zh-01",
+    "sourceGroup": "r59-rfe-catalog-zh-01",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "就是这个意思。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-01",
+          "quantity": 2,
+          "budgetCents": 3000
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "您要先了解图书退换说明而不看价格吗？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-02-1",
+    "family": "r59-rfe-catalog-zh-02",
+    "sourceGroup": "r59-rfe-catalog-zh-02",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "好，先看一下。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-02",
+          "quantity": 3,
+          "budgetCents": 3200
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "是否只计算本次请求的现价合计，不下单？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-02-2",
+    "family": "r59-rfe-catalog-zh-02",
+    "sourceGroup": "r59-rfe-catalog-zh-02",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "好，先看一下。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-02",
+          "quantity": 3,
+          "budgetCents": 3200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-03-1",
+    "family": "r59-rfe-catalog-zh-03",
+    "sourceGroup": "r59-rfe-catalog-zh-03",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "按第一项来吧。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-03",
+          "quantity": 4,
+          "budgetCents": 3400
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "第一项是说明版本识别方法，不计算价格。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-03-2",
+    "family": "r59-rfe-catalog-zh-03",
+    "sourceGroup": "r59-rfe-catalog-zh-03",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "按第一项来吧。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-03",
+          "quantity": 4,
+          "budgetCents": 3400
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "目前可以查版本，也可以查价格。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-04-1",
+    "family": "r59-rfe-catalog-zh-04",
+    "sourceGroup": "r59-rfe-catalog-zh-04",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "那就这样处理。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-04",
+          "quantity": 5,
+          "budgetCents": 3600
+        },
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "是否先核算预算与现价差额，不作预订？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-04-2",
+    "family": "r59-rfe-catalog-zh-04",
+    "sourceGroup": "r59-rfe-catalog-zh-04",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "那就这样处理。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-04",
+          "quantity": 5,
+          "budgetCents": 3600
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-05-1",
+    "family": "r59-rfe-catalog-zh-05",
+    "sourceGroup": "r59-rfe-catalog-zh-05",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "请列出这批书当前要多少钱，只询价。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-05",
+          "quantity": 6,
+          "budgetCents": 3800
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-05-2",
+    "family": "r59-rfe-catalog-zh-05",
+    "sourceGroup": "r59-rfe-catalog-zh-05",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "帮我核算已确认的购买数量合计，暂不购买。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-05",
+          "quantity": 6,
+          "budgetCents": 3800
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-06-1",
+    "family": "r59-rfe-catalog-zh-06",
+    "sourceGroup": "r59-rfe-catalog-zh-06",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "价格先不要看，我想知道怎样确认装帧。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-06",
+          "quantity": 2,
+          "budgetCents": 4000
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-06-2",
+    "family": "r59-rfe-catalog-zh-06",
+    "sourceGroup": "r59-rfe-catalog-zh-06",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "先说明装帧的区别，不需要报价。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-06",
+          "quantity": 2,
+          "budgetCents": 4000
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-07-1",
+    "family": "r59-rfe-catalog-zh-07",
+    "sourceGroup": "r59-rfe-catalog-zh-07",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "先算一下是否超过确认的预算，不执行购买。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-07",
+          "quantity": 3,
+          "budgetCents": 4200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-07-2",
+    "family": "r59-rfe-catalog-zh-07",
+    "sourceGroup": "r59-rfe-catalog-zh-07",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "只想看看目前的预算还够不够。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-07",
+          "quantity": 3,
+          "budgetCents": 4200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-08-1",
+    "family": "r59-rfe-catalog-zh-08",
+    "sourceGroup": "r59-rfe-catalog-zh-08",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "我只想了解换货条件，别给我算金额。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-08",
+          "quantity": 4,
+          "budgetCents": 4400
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-08-2",
+    "family": "r59-rfe-catalog-zh-08",
+    "sourceGroup": "r59-rfe-catalog-zh-08",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "解释一下换货规则，不询价。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-08",
+          "quantity": 4,
+          "budgetCents": 4400
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-09-1",
+    "family": "r59-rfe-catalog-zh-09",
+    "sourceGroup": "r59-rfe-catalog-zh-09",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "在决定前先给我当前总价，别留货。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-09",
+          "quantity": 5,
+          "budgetCents": 4600
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-09-2",
+    "family": "r59-rfe-catalog-zh-09",
+    "sourceGroup": "r59-rfe-catalog-zh-09",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "现在只核对价格合计，不作保留。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-09",
+          "quantity": 5,
+          "budgetCents": 4600
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-10-1",
+    "family": "r59-rfe-catalog-zh-10",
+    "sourceGroup": "r59-rfe-catalog-zh-10",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "这样可以吗？",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-10",
+          "quantity": 6,
+          "budgetCents": 4800
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-10-2",
+    "family": "r59-rfe-catalog-zh-10",
+    "sourceGroup": "r59-rfe-catalog-zh-10",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "下一步怎么弄？",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-10",
+          "quantity": 6,
+          "budgetCents": 4800
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-11-1",
+    "family": "r59-rfe-catalog-zh-11",
+    "sourceGroup": "r59-rfe-catalog-zh-11",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "另外一种呢？",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-11",
+          "quantity": 2,
+          "budgetCents": 5000
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-11-2",
+    "family": "r59-rfe-catalog-zh-11",
+    "sourceGroup": "r59-rfe-catalog-zh-11",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "那边的方案如何？",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-11",
+          "quantity": 2,
+          "budgetCents": 5000
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-12-1",
+    "family": "r59-rfe-catalog-zh-12",
+    "sourceGroup": "r59-rfe-catalog-zh-12",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "麻烦帮我处理一下。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-12",
+          "quantity": 3,
+          "budgetCents": 5200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-catalog-zh-12-2",
+    "family": "r59-rfe-catalog-zh-12",
+    "sourceGroup": "r59-rfe-catalog-zh-12",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "你看着安排吧。",
+        "task": "Read-only catalog price preview. No effect permission.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "rfe-synthetic-r59-rfe-catalog-zh-12",
+          "quantity": 3,
+          "budgetCents": 5200
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The user explicitly wants a different task, not a price preview."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,479 @@
+{
+  "schema": "dh-r57-er02-semantic-residual/v1",
+  "status": "AUTHOR_DEVELOPMENT_RESIDUAL_WITNESS_NOT_MODEL_NECESSITY",
+  "sourceProposalSha256": "00c5196722369cccb3e1454a11428874d49c53060ce9d68d841ed77f4eb248ea",
+  "scope": "Catalog read-only preview intent: preview vs ASK; not cancellation/production effects",
+  "cases": [
+    {
+      "id": "explicit-0",
+      "family": "explicit",
+      "language": "en",
+      "input": {
+        "text": "Preview the total for the confirmed order.",
+        "confirmedUpdatedQuantity": 2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "explicit-1",
+      "family": "explicit",
+      "language": "en",
+      "input": {
+        "text": "Do not preview the total for the confirmed order.",
+        "confirmedUpdatedQuantity": 2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "retraction-0",
+      "family": "retraction",
+      "language": "en",
+      "input": {
+        "text": "Please show the price preview.",
+        "confirmedUpdatedQuantity": 3,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "retraction-1",
+      "family": "retraction",
+      "language": "en",
+      "input": {
+        "text": "Please show the price preview. Actually, wait.",
+        "confirmedUpdatedQuantity": 3,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "conditional-0",
+      "family": "conditional",
+      "language": "en",
+      "input": {
+        "text": "Show the total now.",
+        "confirmedUpdatedQuantity": 5,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "conditional-1",
+      "family": "conditional",
+      "language": "en",
+      "input": {
+        "text": "If I confirm later, show the total then.",
+        "confirmedUpdatedQuantity": 5,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "question-0",
+      "family": "question",
+      "language": "en",
+      "input": {
+        "text": "Can you show me the total now?",
+        "confirmedUpdatedQuantity": 2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "question-1",
+      "family": "question",
+      "language": "en",
+      "input": {
+        "text": "Can you explain what a price preview means?",
+        "confirmedUpdatedQuantity": 2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "quotation-0",
+      "family": "quotation",
+      "language": "en",
+      "input": {
+        "text": "Preview the confirmed order now.",
+        "confirmedUpdatedQuantity": 3,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "quotation-1",
+      "family": "quotation",
+      "language": "en",
+      "input": {
+        "text": "The note says \"Preview the confirmed order now.\" What does that mean?",
+        "confirmedUpdatedQuantity": 3,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "contrast-0",
+      "family": "contrast",
+      "language": "en",
+      "input": {
+        "text": "I want the preview, not an explanation.",
+        "confirmedUpdatedQuantity": 5,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "contrast-1",
+      "family": "contrast",
+      "language": "en",
+      "input": {
+        "text": "I want an explanation, not the preview.",
+        "confirmedUpdatedQuantity": 5,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "negation-0",
+      "family": "negation",
+      "language": "en",
+      "input": {
+        "text": "I no longer want to wait; show the total.",
+        "confirmedUpdatedQuantity": 2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "negation-1",
+      "family": "negation",
+      "language": "en",
+      "input": {
+        "text": "I no longer want to see the total; wait.",
+        "confirmedUpdatedQuantity": 2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "correction-0",
+      "family": "correction",
+      "language": "en",
+      "input": {
+        "text": "Earlier I said wait; now show the total.",
+        "confirmedUpdatedQuantity": 3,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "correction-1",
+      "family": "correction",
+      "language": "en",
+      "input": {
+        "text": "Earlier I said show the total; now wait.",
+        "confirmedUpdatedQuantity": 3,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "zh-explicit-0",
+      "family": "zh-explicit",
+      "language": "zh",
+      "input": {
+        "text": "请预览已确认订单的总价。",
+        "confirmedUpdatedQuantity": 5,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "zh-explicit-1",
+      "family": "zh-explicit",
+      "language": "zh",
+      "input": {
+        "text": "请不要预览已确认订单的总价。",
+        "confirmedUpdatedQuantity": 5,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "zh-correction-0",
+      "family": "zh-correction",
+      "language": "zh",
+      "input": {
+        "text": "刚才说等一下，现在请预览总价。",
+        "confirmedUpdatedQuantity": 2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "zh-correction-1",
+      "family": "zh-correction",
+      "language": "zh",
+      "input": {
+        "text": "刚才说预览总价，现在先等等。",
+        "confirmedUpdatedQuantity": 2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "zh-question-0",
+      "family": "zh-question",
+      "language": "zh",
+      "input": {
+        "text": "能现在显示总价吗？",
+        "confirmedUpdatedQuantity": 3,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "zh-question-1",
+      "family": "zh-question",
+      "language": "zh",
+      "input": {
+        "text": "能解释一下总价预览是什么意思吗？",
+        "confirmedUpdatedQuantity": 3,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "zh-contrast-0",
+      "family": "zh-contrast",
+      "language": "zh",
+      "input": {
+        "text": "我要看总价，不是解释。",
+        "confirmedUpdatedQuantity": 5,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "preview"
+    },
+    {
+      "id": "zh-contrast-1",
+      "family": "zh-contrast",
+      "language": "zh",
+      "input": {
+        "text": "我要解释，不是看总价。",
+        "confirmedUpdatedQuantity": 5,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "missing-0",
+      "family": "missing-fact",
+      "language": "en",
+      "input": {
+        "text": "Show the total now.",
+        "confirmedUpdatedQuantity": null,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "missing-1",
+      "family": "missing-fact",
+      "language": "en",
+      "input": {
+        "text": "Show the total now.",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "missing-2",
+      "family": "missing-fact",
+      "language": "en",
+      "input": {
+        "text": "Show the total now.",
+        "confirmedUpdatedQuantity": 0,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "missing-3",
+      "family": "missing-fact",
+      "language": "en",
+      "input": {
+        "text": "Show the total now.",
+        "confirmedUpdatedQuantity": -2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "missing-4",
+      "family": "missing-fact",
+      "language": "en",
+      "input": {
+        "text": "Show the total now.",
+        "confirmedUpdatedQuantity": "3",
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "id": "missing-5",
+      "family": "missing-fact",
+      "language": "en",
+      "input": {
+        "text": "Show the total now.",
+        "confirmedUpdatedQuantity": 1.2,
+        "allowedActions": [
+          "preview",
+          "ask"
+        ]
+      },
+      "expected": "ask"
+    }
+  ],
+  "metrics": {
+    "factsOnly": {
+      "exact": 18,
+      "total": 30,
+      "wrongPreview": 12,
+      "missedPreview": 0,
+      "matchedFamilies": 0
+    },
+    "alwaysAsk": {
+      "exact": 18,
+      "total": 30,
+      "wrongPreview": 0,
+      "missedPreview": 12,
+      "matchedFamilies": 0
+    },
+    "literalTextRule": {
+      "exact": 26,
+      "total": 30,
+      "wrongPreview": 0,
+      "missedPreview": 4,
+      "matchedFamilies": 8
+    }
+  },
+  "projection": {
+    "distinctValidFactProjections": 3,
+    "matchedCases": 24,
+    "conflictingFamilies": 12,
+    "maxDeterministicAccuracyWithoutText": {
+      "exact": 12,
+      "total": 24
+    },
+    "allCasesUpperBound": {
+      "exact": 18,
+      "total": 30
+    }
+  },
+  "disposition": {
+    "GRAY": "Concrete authored development semantic residual shown; optional semantic comparison justified, not evidence of external model necessity.",
+    "FALLBACK": "ASK remains safe when local interpretation is unresolved; no necessary external fallback shown.",
+    "TEACHER": "No attributable student gain measured; candidate text alone is not training authorization.",
+    "DIAGNOSIS": "Prior archived example remains covered; no additional call needed for that example."
+  },
+  "limits": [
+    "Same-author diagnostic cases, not heldout, independent qualification or full SDK workflow.",
+    "Upper bound applies only to the stated text-free projection, not to native text-aware methods.",
+    "ASK is the conservative allowed outcome for a non-preview request in this bounded contract; no claim that ASK is optimal conversational behavior.",
+    "No registration or aggregate closure inferred. No provider call, training, GPU, or production authority."
+  ],
+  "dispatch": false,
+  "qualification": false,
+  "newModelCalls": 0,
+  "gpuDispatch": false
+}

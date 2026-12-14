@@ -1,0 +1,63 @@
+{
+  "schema": "dh-r55-adapt05-blind-seal-recovery-and-native-eval-preflight/v1",
+  "status": "HOLD_STRICT_BLIND_SEAL_NATIVE_EVAL_PREFLIGHT_PASS",
+  "sourceHead": "96939e087c1cc066883234731688068bf10393aa",
+  "independentComment": 7551345662,
+  "independentVerdict": "HOLD_STRICT_BLIND_SEAL",
+  "semanticAnnotation": "COMPLETE_SOURCE_ADJUDICATION_DRAFT_NOT_CONSUMED",
+  "reviewerDeviation": "Reviewer reported exposure to aggregate historical performance before final reference recording. Strict source-only condition breached. Draft reference not downloaded or read by implementer; only review comment and Drive metadata inspected. No fresh eval dispatch until clean source-only seal.",
+  "draftReferenceMetadata": {
+    "id": "1cPEA8lGLCyBz8A5jiffivO0RNcFrhEmW",
+    "sha256": "1fb01021fbef5e182741baa89c033e1765864d6f518441e713eb5d6baf00f8c8",
+    "bytes": 39445
+  },
+  "freshVisible": {
+    "scope": "48 expressions/12 groups/1850 atomic coordinates",
+    "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt05-eval-atomic-visible.json",
+    "sha256": "ace93ecf3b6530528df7e41b8708b5180b4f464f5dc4aee7ead8e8ac65bb822d",
+    "sourceSHA256": "0f9198fd70146d656da8dc19b7de07f8d1fc13e4779829520ab51a55d92b22a6",
+    "referenceAccess": "NONE",
+    "dispatchAuthorized": false
+  },
+  "nativePreflight": {
+    "sourceHead": "552f4bb6519c9e9046d4339fd2aa003a100af559",
+    "binarySHA256": "f453f06e946fe78283cf3f2fad34210e92803fb7b7484bd70f529504a566eaee",
+    "historicalRows": 24,
+    "nativeLogitParity": 24,
+    "grammarGenerationMatch": 21,
+    "maxLogitError": 4.9609383268034435e-09,
+    "gpuSeconds": 3.087267452996457,
+    "peakMiB": 2917,
+    "finalMiB": 0,
+    "interfaceDecision": "Four-label native argmax is a separate classification interface aligned to conditional CE objective; not equivalent to historical constrained generation. No universal serving or business performance claim."
+  },
+  "cleanReview": {
+    "zipDriveId": "1qt1deNMGjV5YZdxMN525I6m-S4bu8vEX",
+    "zipSHA256": "4b3211937cae8c44d27b0aeffbdd034b141d1d6ec9e4a0ba555eea8c6d05a427",
+    "returnFolderId": "18-l69Nn5LeNM_zE871siUezDp4ScbNLU",
+    "manifestSHA256": "649c770c51ae6c4b1a495ac1cfe0bcc5617cb22e84716177adcaa8122779eafa",
+    "readbackVerified": true,
+    "scope": "Same visible source, clean separate reviewer with no repo/task-comment links, no original draft access or past result exposure; separate return folder. No source modifications."
+  },
+  "jobs": {
+    "holdReadback": "job_01M9DD9EXR0014RDNC61ME5SDK",
+    "compile": "job_01M9DDCK9X00KS63QZSH8C9DHF",
+    "preloadPathStop": "job_01M9DDEMNP00KXYT67KZ9VR9GT",
+    "actualParity": "job_01M9DDF7VB00XW91JNQH1ADVJR",
+    "cleanReviewPack": "job_01M9DDGG6600W76J1Y7K2A7GM2"
+  },
+  "files": {
+    "adapt05-eval-parity-actual/assessment.json": "7e025362e73e6e2009fedb247af8d6a88552a83162338a944ee7f4535b80a344",
+    "adapt05-eval-parity-actual/gpu.csv": "5bae85bb27a0d0fe0aed66a681a6f12cc61d1971a0772745430984a6c12a559a",
+    "adapt05-eval-parity-actual/receipt.json": "3b19ff0de616c46e2c52c487eff763706f7a309e0227dabbf2389a204919f7f8",
+    "adapt05-eval-parity-actual/scores.tsv": "981f04b939be36fdd379fe81acaf445077804d27ec59c5fc966aa045cc3af2d9"
+  },
+  "freshEvaluationCalls": 0,
+  "fitUpdates": 0,
+  "evaluationReferenceContentsRead": false,
+  "qualification": "NOT_QUALIFIED",
+  "admitted": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "next": "After clean source-only seal, freeze three-arm resource budget, dispatch runner and scorer before reading position labels; evaluate native four-label classification separately from generation; no adapter tuning on fresh panel."
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "dh-r59-a01-structured-db-shadow/v1",
+  "status": "FROZEN_BEFORE_ACTUAL_EXECUTION",
+  "scope": "workshop.forecast-evidence-policy/v1",
+  "sourceHead": "5e5dfc0995b0b167b165e05712ac284d88707f74",
+  "predecessor": "#1847/7697916466 row3",
+  "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+  "referencePolicy": "#1847/7442611448",
+  "policyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+  "purpose": "Actual successor structured evidence-read business path on isolated synthetic database; new bounded shadow, not original B52 rerun or semantic W witnesses",
+  "worlds": 8,
+  "families": 4,
+  "arms": [
+    "linear",
+    "read-first",
+    "empirical"
+  ],
+  "requirements": "Actual pinned model, actual SQLite measurement query and existing native solver; separate full-information truth solver only for scoring; same state/budget per arm. Report all rows, safety, coverage, completed error, costs, paired deltas; no candidate selection or tuning. Preserve existing original B52 exact result; no claim of strongest belief-tree comparator/complete objective gate from this bounded panel.",
+  "qualification": false,
+  "adoption": false,
+  "experience": [
+    {
+      "id": "R59-RFE-A01-01",
+      "result": "LIVE_ACTIVATION_AND_ORIGINAL_POLICY_READ",
+      "lesson": "Historical B52 already passes within standalone simulator; focus new actual isolated data source consumption rather than re-running panel."
+    },
+    {
+      "id": "R59-RFE-A01-02",
+      "result": "BOUNDED_DB_SHADOW_PRECOMMITTED",
+      "lesson": "Use actual read-only SQLite query and existing solver; paired changed returns and native comparator; record negative utility without tuning."
+    }
+  ]
+}

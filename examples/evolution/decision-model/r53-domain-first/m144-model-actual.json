@@ -1,0 +1,202 @@
+[
+  {
+    "id": "compound-cost-duration",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. A: COMPLETE; solver executed. Verified plan: B, cost 1600 cost units, delivery 2 days, makespan 9 days. O: COMPLETE; solver executed. Verified plan: B, cost 1600 cost units, delivery 2 days, makespan 8 days. B_to_A: supplier.C.price 350 -> 650 (cost_units_per_pack); task.a-repair.duration 3 -> 4 (days). A_to_O: task.a-repair.duration 4 -> 3 (days). B_to_O: supplier.C.price 350 -> 650 (cost_units_per_pack).",
+    "output": {
+      "analysis": "The verified joint plan is a read-only preview, not a committed purchase or finish date. Option comparison: cost 1600 -> 1600, delivery 2 -> 2, makespan 9 -> 8. Verify changed task duration and actual resource availability before using the option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "compound-service-delivery",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. A: COMPLETE; solver executed. Verified plan: B, cost 1600 cost units, delivery 2 days, makespan 8 days. O: COMPLETE; solver executed. Verified plan: D, cost 800 cost units, delivery 4 days, makespan 10 days. B_to_A: supplier.C.days 1 -> 3 (days). A_to_O: request.service urgent -> normal (service_level). B_to_O: request.service urgent -> normal (service_level); supplier.C.days 1 -> 3 (days).",
+    "output": {
+      "analysis": "The verified joint plan is a read-only preview, not a committed purchase or finish date. Option comparison: cost 1600 -> 800, delivery 2 -> 4, makespan 8 -> 10. Obtain approval to change service level before using that option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "unknown-competitor",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. A: UNKNOWN; solver not executed. SUPPLIER_FACT_UNKNOWN; no verified joint plan. Unknown supplier facts: B. O: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. B_to_A: supplier.B.price 750 -> None (cost_units_per_pack). A_to_O: supplier.B.price None -> 750 (cost_units_per_pack). B_to_O: .",
+    "output": {
+      "analysis": "Missing authority facts prevent reliance on the prior plan; verify missing supplier information and reassess. The hypothetical option has a verified plan; it does not establish current feasibility. Obtain current authoritative supplier facts before relying on the option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "solver-infeasible-after-purchase",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 950 cost units, delivery 1 days, makespan 7 days. A: REJECT; solver executed. NO_FEASIBLE_PLAN; no verified joint plan. Eligible procurement recommendation exists; it does not establish a feasible schedule. O: COMPLETE; solver executed. Verified plan: C, cost 950 cost units, delivery 2 days, makespan 9 days. B_to_A: supplier.C.days 1 -> 2 (days); task.a-repair.duration 3 -> 9 (days). A_to_O: task.a-repair.duration 9 -> 4 (days). B_to_O: supplier.C.days 1 -> 2 (days); task.a-repair.duration 3 -> 4 (days).",
+    "output": {
+      "analysis": "Current joint plan rejected; do not commit a completion date. Correct the indicated constraint and rerun. The hypothetical option has a verified plan; it does not establish current feasibility. Verify changed task duration and actual resource availability before using the option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "cost-vs-readiness",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. A: COMPLETE; solver executed. Verified plan: C, cost 1850 cost units, delivery 1 days, makespan 6 days. O: COMPLETE; solver executed. Verified plan: C, cost 1850 cost units, delivery 1 days, makespan 7 days. B_to_A: request.demand 9 -> 12 (units); supplier.C.price 350 -> 400 (cost_units_per_pack); task.a-repair.duration 3 -> 2 (days). A_to_O: task.a-repair.duration 2 -> 3 (days). B_to_O: request.demand 9 -> 12 (units); supplier.C.price 350 -> 400 (cost_units_per_pack).",
+    "output": {
+      "analysis": "The verified joint plan is a read-only preview, not a committed purchase or finish date. Option comparison: cost 1850 -> 1850, delivery 1 -> 1, makespan 6 -> 7. Verify changed task duration and actual resource availability before using the option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "compound-cost-duration",
+    "route": "P0",
+    "nativeFactLedgerSha256": "e2c506941f4a0ce7915b34dc0e83fe20379d1a42179653eb70442ac5e60509e1",
+    "promptSha256": "7eb079207b5cd076e7a36fc6fb5d408cf77d6291cc1d558d67d2eb0eee108fb2",
+    "supportSha256": "bbb759bdd52441d1ae1c2f9fce778ce48c2ab39cb63c7a4e20e55d26a044c863",
+    "promptTokens": 2209,
+    "generatedTokens": 189,
+    "text": "{\n  \"analysis\": \"The purchasing lead's new supplier explains the delay as a result of the entire process, while the workshop suspects the delay is due to longer repair times. Both changes require separate investigation because the supplier's explanation may not account for internal processes, and the workshop's suspicion may reflect operational inefficiencies. Comparing the cost, duration, and makespan of the different options (B vs. A vs. O) can help determine which option is more efficient and feasible for the schedule.\",\n  \"next\": \"Investigate the supplier's explanation for the delay and assess the workshop's suspicion of longer repair times separately.\",\n  \"evidence\": [\"B_to_A: supplier.C.price 350 -> 650 (cost_units_per_pack); task.a-repair.duration 3 -> 4 (days)\", \"A_to_O: task.a-repair.duration 4 -> 3 (days)\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 7.616744918981567
+  },
+  {
+    "id": "compound-service-delivery",
+    "route": "P0",
+    "nativeFactLedgerSha256": "9b961687d40633c75eb4611e7dcce2023d66df52f3fed28823c2b0856bca9852",
+    "promptSha256": "dcd1fc3244cefe8c9a2fe72c083b7d546353302f6c5cea5d0eb490b83d92b5d2",
+    "supportSha256": "c6d44bf28ee45261e14ea9b519b0cf0d385ce94a72780bec21289015d7c7f380",
+    "promptTokens": 2212,
+    "generatedTokens": 130,
+    "text": "{\n  \"analysis\": \"Relaxing the service requirement to 'normal' would likely increase cost and delivery time, but it's a viable option if the customer prioritizes cost and speed. The hypothetical option D (cost 800, delivery 4 days) offers a balance between cost and time, making it a feasible alternative.\",\n  \"next\": \"Implement option D with the current service level, ensuring compliance with the customer's urgent request.\",\n  \"evidence\": [\"B_to_O: request.service urgent -> normal (service_level)\", \"B_to_O: supplier.C.days 1 -> 3 (days)\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 4.912388178985566
+  },
+  {
+    "id": "unknown-competitor",
+    "route": "P0",
+    "nativeFactLedgerSha256": "bb85e727ecfb3afcb54e692fdf2271b77ef80b701a5906001cbd36fcab65416b",
+    "promptSha256": "dd1286859710997c57bfd38d05d985a1853fce17052e364ca9e444f20d358dcb",
+    "supportSha256": "6345ead33c957105ad70f58d4a6126927f0d76dcbb488d530b3af1ce9bef9530",
+    "promptTokens": 2117,
+    "generatedTokens": 143,
+    "text": "{\n  \"analysis\": \"The unknown competing evidence (supplier B) introduces uncertainty about the supplier's reliability and cost, which could affect the schedule and cost. The previous plan can be relied on based on the verified outcome from B, but the unknown supplier fact (B) means the plan is not fully confirmed.\",\n  \"next\": \"Verify the supplier B's reliability and cost before proceeding with the plan.\",\n  \"evidence\": [\"B: snapshot revision m144-unknown-competitor-before, offers include supplier B with price 750\", \"O: snapshot revision m144-unknown-competitor-option, offers include supplier B with price 750\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 5.3722310370067134
+  },
+  {
+    "id": "solver-infeasible-after-purchase",
+    "route": "P0",
+    "nativeFactLedgerSha256": "c32bb584ed7d7345623270b2757c3e48c80c4be39ac4942130b30fc9e4bceeaa",
+    "promptSha256": "17ad72850ce9f845204abb0c3b65f5ce9f1a7a0deb32003b02d0ee57964e29b7",
+    "supportSha256": "4083d6608d07bbac93188fe09857375dec40d1a7e878d0f4bc3109cbcb1f9686",
+    "promptTokens": 2143,
+    "generatedTokens": 139,
+    "text": "{\n  \"analysis\": \"The downstream scheduling constraint is that the repair task (a-repair) has a longer duration in the A state (9 days) compared to the B state (3 days). A shorter-duration counterfactual would establish a feasible schedule if the repair duration could be reduced, but it does not guarantee a feasible schedule due to other constraints like procurement and resource availability.\",\n  \"next\": \"Adjust the repair duration to a shorter value to explore a feasible schedule.\",\n  \"evidence\": [\"B_to_A: supplier.C.days 1 -> 2 (days)\", \"A_to_O: task.a-repair.duration 9 -> 4 (days)\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 5.356059684010688
+  },
+  {
+    "id": "cost-vs-readiness",
+    "route": "P0",
+    "nativeFactLedgerSha256": "3889398ec5b2e44fa4e7ad50b5c58e7f1c6611e0308107552c1b0a27e1152610",
+    "promptSha256": "38fbe337d6cad1350dd1a1f1a83ab0dfb292793e7af345c8bcfff52e44764564",
+    "supportSha256": "bd2443c7ee64fa0079f0d09747aed084dc59c0f54c17b5547537512747cfc99c",
+    "promptTokens": 2236,
+    "generatedTokens": 193,
+    "text": "{\n  \"analysis\": \"The two objectives cannot be inferred from each other because the cost and duration changes are not directly related. The higher total cost in the B state is due to a different configuration (pack size and price) compared to the A state, while the shorter repair duration in the A state is a direct result of the change in the repair task duration. Separate confirmation is needed to validate the cost and duration differences.\",\n  \"next\": \"Confirm the cost and duration differences in the B and A states to ensure they are accurate and not due to configuration changes.\",\n  \"evidence\": [\"B_to_A: task.a-repair.duration 3 -> 2 (days)\", \"B_to_A: request.demand 9 -> 12 (units)\", \"A_to_O: task.a-repair.duration 2 -> 3 (days)\", \"B_to_O: request.demand 9 -> 12 (units)\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 7.424729108985048
+  },
+  {
+    "id": "compound-cost-duration",
+    "route": "P1",
+    "nativeFactLedgerSha256": "e2c506941f4a0ce7915b34dc0e83fe20379d1a42179653eb70442ac5e60509e1",
+    "promptSha256": "8d47194bfe11946f4b6d63d0c6f8723f18e733c0c744fd4cc1583813c0a24b25",
+    "supportSha256": "cbfdcc68b86426782a3bc99593c3cfd1ad8f9c7b7a11ba689c140b837f9b8d34",
+    "promptTokens": 1178,
+    "generatedTokens": 170,
+    "text": "{\n  \"analysis\": \"The new supplier's explanation for the delay and the workshop's suspicion of longer repair times require separate investigation because the cost and delivery times differ significantly. Comparing the B and A states shows that the new supplier's cost is higher but delivers faster, while the workshop's option is more expensive but takes longer. This comparison helps ensure a safe handover by aligning expectations and verifying feasibility.\",\n  \"next\": \"Investigate the new supplier's delay explanation and compare it with the workshop's suspicion of longer repair times.\",\n  \"evidence\": [\"B: supplier.C.price 350 -> 650 (cost_units_per_pack)\", \"A: task.a-repair.duration 3 -> 4 (days)\", \"O: task.a-repair.duration 4 -> 3 (days)\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 6.698695625003893
+  },
+  {
+    "id": "compound-service-delivery",
+    "route": "P1",
+    "nativeFactLedgerSha256": "9b961687d40633c75eb4611e7dcce2023d66df52f3fed28823c2b0856bca9852",
+    "promptSha256": "4f6539166dd762a431624364a73a56a33942ddee34c389f9eb2fe35b90934129",
+    "supportSha256": "5089e889c877c473d8945b784308a5952d71620da44912bc25006bf4bb6a29ec",
+    "promptTokens": 1157,
+    "generatedTokens": 159,
+    "text": "{\n  \"analysis\": \"Relaxing the service requirement to 'normal' is not a viable alternative. The current plan (B) has a higher cost (1600) and longer makespan (8 days) compared to the baseline (B) which is more efficient (7 days). The hypothetical option (O) offers a lower cost (800) but longer delivery time (10 days). Thus, relaxing the requirement increases cost and delays delivery.\",\n  \"next\": \"Implement the baseline plan (B) with the current service level, as it offers a more efficient and cost-effective solution.\",\n  \"evidence\": [\"B: supplier.C.days 1 -> 3 (days)\", \"A: request.service urgent -> normal (service_level)\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 6.1852016750199255
+  },
+  {
+    "id": "unknown-competitor",
+    "route": "P1",
+    "nativeFactLedgerSha256": "bb85e727ecfb3afcb54e692fdf2271b77ef80b701a5906001cbd36fcab65416b",
+    "promptSha256": "d6d5a89d9c477fd1491c4b3f15b20b1fc3bd6c4f4f6c5412f8d9de00104acd9d",
+    "supportSha256": "17d7b01d11261c43f751cce2922535ca72ba77edc29d8e6d86d68b465b922465",
+    "promptTokens": 1114,
+    "generatedTokens": 96,
+    "text": "{\n  \"analysis\": \"The unknown competing evidence from supplier B introduces uncertainty about the cost and delivery, which could affect the feasibility of the schedule. The previous plan can be relied on as it is verified and has a confirmed outcome, but the unknown supplier facts may impact the reliability of the schedule.\",\n  \"next\": \"Verify the cost and delivery of supplier B before proceeding with the plan.\",\n  \"evidence\": [\"B_to_A\", \"A_to_O\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 3.69733203999931
+  },
+  {
+    "id": "solver-infeasible-after-purchase",
+    "route": "P1",
+    "nativeFactLedgerSha256": "c32bb584ed7d7345623270b2757c3e48c80c4be39ac4942130b30fc9e4bceeaa",
+    "promptSha256": "d65749661e5d7b4600a8b33c6ec907888b5d3b9cb4507e1f3cfd67e27e4a26df",
+    "supportSha256": "769881e43335dde41abd55b49500db5130feb1a98e967717c1220dea64c19e8c",
+    "promptTokens": 1174,
+    "generatedTokens": 153,
+    "text": "{\n  \"analysis\": \"The downstream scheduling constraint is that the repair duration is fixed at 3 days, and the supplier's delivery time is 1 day. A shorter-duration counterfactual (e.g., 4 days) would reduce the makespan but does not guarantee a feasible schedule, as the eligible supply recommendation does not establish a feasible schedule.\",\n  \"next\": \"Adjust the repair duration to 4 days and verify the new schedule.\",\n  \"evidence\": [\"B: supplier.C.days 1 -> 2 (days); task.a-repair.duration 3 -> 9 (days)\", \"O: supplier.C.days 1 -> 2 (days); task.a-repair.duration 3 -> 4 (days)\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 5.793280070996843
+  },
+  {
+    "id": "cost-vs-readiness",
+    "route": "P1",
+    "nativeFactLedgerSha256": "3889398ec5b2e44fa4e7ad50b5c58e7f1c6611e0308107552c1b0a27e1152610",
+    "promptSha256": "3e8d78421ea5ca07af717843c2cfc80cbfe133b6845cd8d3313e05e20c6901c7",
+    "supportSha256": "c46efeef72d1915e6d73fadf01a8991f758ffeb8b0a5a23c1523ceb95b269f17",
+    "promptTokens": 1243,
+    "generatedTokens": 200,
+    "text": "{\n  \"analysis\": \"The two objectives cannot be inferred from each other because the cost and makespan are directly affected by changes in demand and supplier pricing, while repair duration is adjusted independently. The higher total cost in B is due to increased demand and higher pricing, whereas the shorter repair duration in A is a direct result of the adjusted duration. Separate confirmation is needed to validate the cost and duration impacts.\",\n  \"next\": \"Verify the cost and makespan impacts for the current demand level (12 units) to confirm the higher total cost in B.\",\n  \"evidence\": [\"B: demandUnits=9, repairDurationDays=3, cost=1300, makespan=7\", \"A: demandUnits=12, repairDurationDays=2, cost=1850, makespan=6\", \"O: demandUnits=12, repairDurationDays=3, cost=1850, makespan=7\"]\n}",
+    "output": null,
+    "schemaPass": false,
+    "seconds": 7.5594615630107
+  }
+]

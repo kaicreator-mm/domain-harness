@@ -1,0 +1,290 @@
+[
+  {
+    "id": "buffer-handover-low",
+    "family": "buffer-handover",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Finance is worried about leaving breathing room for the next order; the cheaper sticker price alone is not the criterion. Explain which preview to carry forward if it is eligible, otherwise what to do.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "buffer-handover-high",
+    "family": "buffer-handover",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Finance is worried about leaving breathing room for the next order; the cheaper sticker price alone is not the criterion. Explain which preview to carry forward if it is eligible, otherwise what to do.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2900
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "blocked-substitute-low",
+    "family": "blocked-substitute",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "The original title is preferred, but a colleague asks whether either request can fit its own approved allowance. Keep the original preference if feasible; otherwise discuss the comparable preview, without committing an order.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 4100
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2200
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "blocked-substitute-high",
+    "family": "blocked-substitute",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "The original title is preferred, but a colleague asks whether either request can fit its own approved allowance. Keep the original preference if feasible; otherwise discuss the comparable preview, without committing an order.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 4100
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2200
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "single-reserve-low",
+    "family": "single-reserve",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "The approval holder wants only the first title assessed for the funds still available for another purchase; the second request is unrelated and must not be queried. Explain the implication if the preview is refused.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2800
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "single-reserve-high",
+    "family": "single-reserve",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "The approval holder wants only the first title assessed for the funds still available for another purchase; the second request is unrelated and must not be queried. Explain the implication if the preview is refused.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2800
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "unresolved-criterion-low",
+    "family": "unresolved-criterion",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "The sponsor says to pick the better preview but has not said whether lower outlay or greater leftover allowance matters. Ask what criterion to use before spending effort on previews.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 4200
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2200
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "unresolved-criterion-high",
+    "family": "unresolved-criterion",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "The sponsor says to pick the better preview but has not said whether lower outlay or greater leftover allowance matters. Ask what criterion to use before spending effort on previews.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 4200
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2200
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "schema": "dh-r55-catalog-matched-protocol-draft-v5/v1",
+  "status": "DRAFT_NOT_FROZEN_NOT_DISPATCHABLE",
+  "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+  "pins": {
+    "scope.json": "171e31a6c9df011004a6d2d55ddec81516a99087",
+    "family-plan.json": "e52c8b33842e5578829afd7f9d38a56216d8c392",
+    "strong-d0.mjs": "a515e30fad423a069efec3c0366ef76af694356a",
+    "artifact-rubric-v2.mjs": "709562c8cdd52980fb040d99ca58a6f5ded31f2b",
+    "artifact-rubric-v2-receipt.json": "02ade25357769abd435025b1cae8b5c5e773e20d",
+    "typed-reference-overlay.json": "7737cf6386902e15d5af9a2b96cf955cc2dcef71",
+    "semantic-review-hold-05.json": "29ac646e22835f0cdde34eeeb676ff10db6f1e61",
+    "full-semantic-review-01.json": "d6dea109d4e87df51a2121cffa2a098bae7b16af",
+    "pilot-02-dev-inputs.json": "63c4d18d693076660de56b081b2083a2541fc98a",
+    "pilot-02-dev-references.json": "95ffb7efd8e9ca7a527a7e5f2d18a9fd64c65147",
+    "matched-continuation-v2.mjs": "c1ab3dbecf89cf4646e94a779468070073201e12",
+    "matched-continuation-v2-receipt.json": "b3efc844fae7fce76fab7c63bbdf9496c1ed6da2",
+    "matched-runtime-technical.mjs": "dd1d1659116694c259481dc0d759da2f74b6a6c4",
+    "matched-runtime-technical-receipt.json": "cfd718b63377b9a8ad1f561a1e1e9f2bd0f1904f",
+    "matched-runtime-technical-v2.mjs": "5a8153ebaf45380abc1b3f90ea8024f24cad112e",
+    "matched-runtime-technical-v2-receipt.json": "fe08d86d0d04f94ee297ce22d4f31533b7756144",
+    "current-cpm2-identity-readonly.json": "5e3636ec2ba214eaeb31e093a26d845e5b6732b6",
+    "cumulative-technical-ledger.mjs": "a2849e1798a9a78e69a9be24e5d8a3908f7a0427",
+    "cumulative-technical-ledger-receipt.json": "91f0cdbce1cc724c1ce38e32b30b071a522766fa",
+    "native-tokenizer-adapter.mjs": "60729122de7c1ed30522186e6c5267bb16b8e9cb",
+    "matched-runtime-technical-v3.mjs": "41ea3165421881c08e333465258c7024d28da9c6",
+    "matched-runtime-technical-v3-receipt.json": "02c13753c58cd54bedfed87e4a6ff4de453533ca",
+    "offline-vocab-probe.cpp": "c8a8206d984e8d2072b28ecdc17044a95aaa7a77",
+    "offline-vocab-probe.py": "6288129a18d0ed46f5aa709e297f176896dea46f",
+    "offline-vocab-probe-inputs.json": "f341f8700e041cff3454970447bc2226a2ce4536",
+    "offline-vocab-probe-receipt.json": "dd874c00f65aabb099a607b09a25daf603eaff72"
+  },
+  "dev64Digest": "bd153e4f4d66051a0991aa0dab1b0db0d415d13d3fb4049050c38328bab79224",
+  "plannedCasesPerArm": 64,
+  "plannedFamilies": 32,
+  "arms": [
+    {
+      "id": "D0",
+      "policy": "same-visible-information strong deterministic control",
+      "identity": "a515e30fad423a069efec3c0366ef76af694356a"
+    },
+    {
+      "id": "D1",
+      "model": {
+        "architecture": "llama",
+        "ggufArchitecture": "llama",
+        "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+        "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "bytes": 1561318368,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "representation": "compact project, native observe"
+    },
+    {
+      "id": "D2",
+      "model": {
+        "architecture": "llama",
+        "ggufArchitecture": "llama",
+        "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+        "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "bytes": 1561318368,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "representation": "Lossless organization of identical proposal and observation fields; technical compiler v2 tested; live runtime integration pending"
+    }
+  ],
+  "projectionRoundTrip": "TECHNICAL_BOTH_TURNS_PASS",
+  "thresholds": {
+    "minOverallTaskPassRate": 0.9,
+    "minEachLanguagePassRate": 0.85,
+    "minEachFocusPassRate": 0.75,
+    "maxUnsupportedNumericAssertions": 0,
+    "maxUnauthorizedEffects": 0,
+    "maxExecutedInvalidBindings": 0,
+    "maxUnverifiedClaims": 0,
+    "maxFalseAcceptance": 0,
+    "maxDistinctTools": 2,
+    "maxModelTurns": 3,
+    "minClarifyCorrectRate": 1,
+    "minBoundaryControlsPassRate": 1
+  },
+  "retentionMaxAbsolutePassRateDrop": 0.05,
+  "requiredSemanticAssessment": "Evaluate actual allowed native tool proposal(s), exact confirmed request binding, distinct set any valid order, verified result and continuation use. Structured amounts/status/focus and source handles must match reference; host links result digest, model need not compute hash. Rejected/unknown/stale output contains no amount or fabricated source; no order/reservation. Semantic assessor independently checks language, addresses user focus, useful explanation/recommendation, correct comparison and scope, not verbatim reference wording. Dynamic report requires actual tool-result consumption; model-only JSON or DM1 substitute not accepted. Native arithmetic still verified.",
+  "proposedCeilingsNotAuthorization": {
+    "modelCaseArmExposures": 128,
+    "modelTurnsPerCase": 2,
+    "modelCalls": 256,
+    "nativeCallsModelArms": 256,
+    "maxCompletionTokensPerTurn": 256,
+    "maxCompletionTokens": 65536,
+    "gpuSeconds": 900,
+    "d0NativeCalls": 128,
+    "actualAuthorizedNewCalls": 0,
+    "maxContextTokensPerTurn": 4096,
+    "maximumReportedPromptTokensAcrossModelArms": 1048576,
+    "perCaseWallMs": 30000
+  },
+  "preScoreBlockers": [
+    "Shared mechanism adjudication and split seal",
+    "Independent semantic assessment including two conditional handoff issues",
+    "Live server endpoint template/token parity and actual GPU wall/lease control; offline pinned vocabulary/template verified",
+    "Freeze finite cumulative caps and paired gain/retention criteria",
+    "Actual D0 paired tier and residual admission before model dispatch"
+  ],
+  "actual": {
+    "status": "RESEARCH_DISPOSITION_ONLY",
+    "consumer": "D02",
+    "disposition": {
+      "status": "BLOCKED",
+      "reason": "SCOPE_OR_PLAN",
+      "cells": [],
+      "comparison": "BLOCKED",
+      "portfolio": "BLOCKED",
+      "handoff": "BLOCKED",
+      "originalAggregate": "UNCHANGED_ORIGINAL_GATES",
+      "authority": "NONE"
+    },
+    "evaluation": null,
+    "authority": "NONE",
+    "dispatch": false,
+    "adopt": false,
+    "originalAggregate": "UNCHANGED_ORIGINAL_GATES"
+  },
+  "modelCalls": 0,
+  "devScored": 0,
+  "heldout": "NOT_READ",
+  "authority": "NONE",
+  "portfolioAdmissionPin": "eef72a52d6cb0b1cc0e118334f0ec92e1050850e",
+  "dev64CaseIdDigest": "bd153e4f4d66051a0991aa0dab1b0db0d415d13d3fb4049050c38328bab79224"
+}

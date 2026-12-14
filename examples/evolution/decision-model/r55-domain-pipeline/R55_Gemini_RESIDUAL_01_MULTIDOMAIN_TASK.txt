@@ -1,0 +1,12 @@
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_RESIDUAL_01_MULTIDOMAIN
+ROLE=EXTERNAL_SYNTHETIC_DATA_AUTHOR
+SOURCE_HEAD=d0689ef43908db7d58f5dbfc242933d85ebe0073
+TASK_ISSUE=#1857
+与 Catalog 任务并行，限定 repair-quote、air-quality、education-learning 三个已有优先领域。使用 Drive 上已经实际交付的 train-only inputs 和公开冻结接口，严格验证来源 manifest SHA256 与字段；可使用 INPUT/TRAIN-QA-01 下原任务/assignment 的 train 源引用。不读取 Cal/Dev/Independent Test、后验 native 结果、旧 reference 答案、模型输出或真实客户信息。禁止新工具、新业务权限、未知字段和虚构 native 状态。已填满正式训练槽位，本任务仅独立 auxiliary research pool；不修改任何原始文件或标签，不新增正式 Train slots、不训练或授权。
+每领域24个反事实组，72组总计。每组两条最小语义变化的 causal arms，中英两种表达，目标96个 visible expressions/领域、288个总计；不生成虚构 host worlds 或 native results。每领域至少4种真正可区分的机制，每种6组，优先：
+- 真正 pre-call 缺失/矛盾意图 vs 可提交 native read-only 请求；
+- 语言中的对象/范围/时间或目标歧义 vs 结构化字段已足以解决；
+- 通用谨慎语 vs 明确需要澄清的业务条件；
+- 明确意图与结构化参数冲突 vs 一致（如果领域接口不支持该机制，记录 NOT_APPLICABLE，改用已有可支持的真实机制或减少数量）。
+关键：区分真正 pre-call ASK 和 native 调用后可能返回的 ASK/UNKNOWN/WAIT/REJECT/COMPLETE；不根据历史 outcome 或模板标签推断 pre-call 语义。如果某领域没有可证明的语义 residual，输出 NO_RESIDUAL 证据和少量反例，不制造模型需求。仅使用实际 typed contract，无法绑定则 HOLD。提供可见输入、原子声明与完整证据、独立 author annotation、目标对象/上下文对象/拟调用集合（如果原接口支持）、保留/改变字段、组谱系、确定性基线建议。不得把计算、硬规则、状态机、校验函数当作 DM2 的价值。所有 ID 用 r55-residual01-<domain>- 前缀，formalSlot=null，causalGroupId 绑定双语和所有变体。跨域规则不可假称可用。
+每领域先交6组（24 visible expressions），通过自身实际结构与来源检查后再交18组。文件分离 visible-inputs.json、author-annotations.json、contrast-ledger.json、manifest.json、summary.json；各清单绑定实际 SHA256/bytes；标 CANDIDATE_NOT_SEALED。逐域上传 DomainHarness/0.11.10/R5.5/Gemini/RESIDUAL-RESEARCH-01/<domain>/wave-01、wave-02，不覆盖原有文件。任何源访问失败明确 BLOCKED，不能凭记忆构造接口。最终回执 OUTPUT_LABEL、STATUS、DOMAIN_COVERAGE、GROUPS_ACTUAL/72、VISIBLE_EXPRESSIONS_ACTUAL/288、NO_RESIDUAL_DOMAINS、HOLD_COUNTS、ACTUAL_CHECKS、BLOCKERS、DRIVE_FOLDER_URL、ROOT_MANIFEST_SHA256。直接生成并上传，不只返回计划。

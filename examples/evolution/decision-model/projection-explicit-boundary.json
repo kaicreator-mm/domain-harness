@@ -1,0 +1,10 @@
+{
+  "schema": "dh-domain-projection-experiment/v1",
+  "id": "explicit-boundary-v1",
+  "kind": "instruction-suffix",
+  "hypothesis": "Distinguish a clearly determined different intent from insufficient or unresolved intent; clarify that facts/candidate availability do not determine intent. Test one fixed contract-wide instruction change without training or row-specific hints.",
+  "suffixes": {
+    "catalog.preview-intent": "Choose not-preview only when the request or its visible preceding turn clearly establishes a different action or explicitly excludes a price preview. If the intent cannot be uniquely established, including an unresolved choice or missing antecedent, choose abstain instead. Book identity, quantity and budget alone do not establish intent.",
+    "workshop.schedule-goal": "Use the request and visible preceding turn to distinguish a clearly chosen actual calendar from a clearly chosen hypothetical calculation. Merely listing an available scenario does not establish the user's choice. If the goal is unresolved, unsupported, or the request asks for a different operation, choose abstain. This choice is not permission to change a calendar."
+  }
+}

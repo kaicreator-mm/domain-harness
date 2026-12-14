@@ -1,0 +1,98 @@
+[
+  {
+    "id": "m177-serial-indexing-verification-missing-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m177-serial-indexing-verification-missing-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m177-serial-indexing-verification-satisfied-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m177-serial-indexing-verification-satisfied-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m177-serial-indexing-verification-uncertain-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m177-serial-indexing-verification-uncertain-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m177-deposit-register-confirmation-missing-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m177-deposit-register-confirmation-missing-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m177-deposit-register-confirmation-satisfied-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m177-deposit-register-confirmation-satisfied-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m177-deposit-register-confirmation-uncertain-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m177-deposit-register-confirmation-uncertain-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  }
+]

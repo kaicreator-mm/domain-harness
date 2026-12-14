@@ -1,0 +1,16 @@
+{
+  "schema": "dh-r55-water-d0-technical/v1",
+  "sourceHead": "44ad4faa498f6b8e998d77223f9394045e80a3e5",
+  "pins": {
+    "./d0-report.mjs": "0a4e28bdab4979403f491e771eda0e59db3a77f99547d9fc91fd796395da56d3",
+    "./d0-report.test.mjs": "4a34f9165d6c84cdbc00a5656b10fe6d2ff06b2f486c3e94c5e141e3e22af47b",
+    "./pilot-03-inputs.json": "d14332eadd33610b348fec1d0da4b6e213119726ebcda7cd29b21cbb4feddc5a",
+    "./pilot-03-native-check.json": "a8763fc4597250e9420d1dc5027c3e27458975fbb98565f85ff44ff4b32c07dd",
+    "./pilot-03-host-worlds.json": "987c6a80e7666ee46d28223cdb840542ad4e4271e3b62a7af57492b0ea47d0ff",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa"
+  },
+  "scope": "TRAIN_CANDIDATE_RECEIPT_RENDER_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

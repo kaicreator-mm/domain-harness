@@ -1,0 +1,18 @@
+{
+  "job": "job_01M98JBZXQ00MWZJCBCJSRAJBB",
+  "exitCode": 0,
+  "schema": "dh-m166-compiler/v1",
+  "rows": 20,
+  "train": 12,
+  "cal": 4,
+  "dev": 4,
+  "actualNativeCalls": 40,
+  "uniqueRunIds": 40,
+  "effects": 0,
+  "devTargets": 0,
+  "splitHashes": {
+    "train": "ec2a49542c27e66cc773fa4863956df1dd6c0fc71263b012028bfa23dbf39f77",
+    "cal": "bdf8e895bbbccb92d86c5b094af6da5f77b04c7470e309f67fc32bab75466db0",
+    "dev": "2eac09065b40e92473c3b4887c2d258d5890a9d14ad89b93c9bed20ac040e84b"
+  }
+}

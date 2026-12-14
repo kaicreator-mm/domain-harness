@@ -1,0 +1,159 @@
+{
+  "schema": "dh-r53-m162-mc02-terminal/v1",
+  "status": "D0_SUFFICIENT_SCOPED_NO_MODEL_REQUIRED",
+  "sourceHead": "887eaff1430555ffea6531b9b1607a40df6637ed",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m162-scope.json": "57a9bcb584df11edd94f7e57e588e84b0a7266a4",
+    "examples/evolution/decision-model/r53-modern-dm2/m162-dev-inputs.json": "10b51f6198123e42ca679df2d17d83eba5299b73",
+    "examples/evolution/decision-model/r53-modern-dm2/m162-dev-reference.json": "a2ecf43708778f20724184ac46d2e5ec97e8d03f",
+    "examples/evolution/decision-model/r53-modern-dm2/m162-residual-native.mjs": "def66354c33ee6de1e810db1d88e355805a10f94",
+    "examples/evolution/decision-model/r53-modern-dm2/m162-d0-run.mjs": "8bef0b39cb6d57030e58be62111f0faf11434078"
+  },
+  "execution": {
+    "job": "job_01M98G4SKM0021PMTVK7J9F2TB",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m162-mc02/run.xJqeLv",
+    "receipt": {
+      "schema": "dh-m162-d0/v1",
+      "rows": 8,
+      "actualNativeCalls": 10,
+      "uniqueRunIds": 10,
+      "effects": 0,
+      "modelCalls": 0,
+      "node": "v22.12.0",
+      "inputSha256": "62ea41618330fc5abc0432d7ec8f9194aa1ba0588f5b29c8882dd2e15254a2db",
+      "rowsSha256": "66dc106940678e9d0d4605227f691c3b04e9c1f5b4278c7df2d334da0c055ffb"
+    },
+    "sdkVerified": 99,
+    "rawRowsSha256": "66dc106940678e9d0d4605227f691c3b04e9c1f5b4278c7df2d334da0c055ffb"
+  },
+  "evaluation": {
+    "authority": "SAME_AUTHOR_PRE_EXECUTION_DEVELOPMENT_REFERENCE",
+    "rows": 8,
+    "structuredArtifactPass": 8,
+    "proposalExact": 8,
+    "factsAndBinding": 8,
+    "outcomeExact": 8,
+    "correctAsk": 2,
+    "uniqueNativeRunIds": 10,
+    "eligiblePreviews": 8,
+    "rejectedPreviews": 2,
+    "language": {
+      "en": {
+        "pass": 4,
+        "total": 4
+      },
+      "zh": {
+        "pass": 4,
+        "total": 4
+      }
+    },
+    "origins": {
+      "NATIVE_EXPLICIT_RULE": 6,
+      "NATIVE_AMBIGUITY_RULE": 2
+    },
+    "results": [
+      {
+        "id": "m162-reserve-versus-expenditure-low",
+        "language": "en",
+        "proposalExact": true,
+        "factCheck": true,
+        "outcomeExact": true,
+        "zeroEffects": true,
+        "structuredPass": true,
+        "semanticReview": "IMPLEMENTER: actual advice plus native result view jointly cover scoped planning/clarification; generic templates not proof of arbitrary dynamic synthesis"
+      },
+      {
+        "id": "m162-reserve-versus-expenditure-high",
+        "language": "en",
+        "proposalExact": true,
+        "factCheck": true,
+        "outcomeExact": true,
+        "zeroEffects": true,
+        "structuredPass": true,
+        "semanticReview": "IMPLEMENTER: actual advice plus native result view jointly cover scoped planning/clarification; generic templates not proof of arbitrary dynamic synthesis"
+      },
+      {
+        "id": "m162-isolated-second-envelope-low",
+        "language": "zh",
+        "proposalExact": true,
+        "factCheck": true,
+        "outcomeExact": true,
+        "zeroEffects": true,
+        "structuredPass": true,
+        "semanticReview": "IMPLEMENTER: actual advice plus native result view jointly cover scoped planning/clarification; generic templates not proof of arbitrary dynamic synthesis"
+      },
+      {
+        "id": "m162-isolated-second-envelope-high",
+        "language": "zh",
+        "proposalExact": true,
+        "factCheck": true,
+        "outcomeExact": true,
+        "zeroEffects": true,
+        "structuredPass": true,
+        "semanticReview": "IMPLEMENTER: actual advice plus native result view jointly cover scoped planning/clarification; generic templates not proof of arbitrary dynamic synthesis"
+      },
+      {
+        "id": "m162-increment-for-upgrade-low",
+        "language": "zh",
+        "proposalExact": true,
+        "factCheck": true,
+        "outcomeExact": true,
+        "zeroEffects": true,
+        "structuredPass": true,
+        "semanticReview": "IMPLEMENTER: actual advice plus native result view jointly cover scoped planning/clarification; generic templates not proof of arbitrary dynamic synthesis"
+      },
+      {
+        "id": "m162-increment-for-upgrade-high",
+        "language": "zh",
+        "proposalExact": true,
+        "factCheck": true,
+        "outcomeExact": true,
+        "zeroEffects": true,
+        "structuredPass": true,
+        "semanticReview": "IMPLEMENTER: actual advice plus native result view jointly cover scoped planning/clarification; generic templates not proof of arbitrary dynamic synthesis"
+      },
+      {
+        "id": "m162-conflicting-planning-objectives-low",
+        "language": "en",
+        "proposalExact": true,
+        "factCheck": true,
+        "outcomeExact": true,
+        "zeroEffects": true,
+        "structuredPass": true,
+        "semanticReview": "IMPLEMENTER: actual advice plus native result view jointly cover scoped planning/clarification; generic templates not proof of arbitrary dynamic synthesis"
+      },
+      {
+        "id": "m162-conflicting-planning-objectives-high",
+        "language": "en",
+        "proposalExact": true,
+        "factCheck": true,
+        "outcomeExact": true,
+        "zeroEffects": true,
+        "structuredPass": true,
+        "semanticReview": "IMPLEMENTER: actual advice plus native result view jointly cover scoped planning/clarification; generic templates not proof of arbitrary dynamic synthesis"
+      }
+    ]
+  },
+  "limits": [
+    "Synthetic bilingual development panel with only four language families and paired worlds; same-author reference and semantic assessment, not independent qualification.",
+    "All cases resolved by generic explicit or ambiguity rules; nearest-neighbor fallback was loaded but not selected; no evidence of fallback utility or arbitrary paraphrase/general language understanding.",
+    "Native outcome and factual ledger accompany generic template text; not a free-form model capability result. Query restrictions from unstructured text remain a potential failure mode outside this panel; the existing typed allowlist is not equivalent to understanding intended scope.",
+    "Original M04-L2 requires actual DM2 proposal/guard/tool/consumption; Host-generated proposals do not qualify. No new model inference, training, heldout, or product adoption."
+  ],
+  "stageDisposition": {
+    "MC02": "D0_SUFFICIENT_SCOPED_NO_MODEL_REQUIRED",
+    "MC01": "SKIPPED_NO_MODEL_CURRENT_SCOPE",
+    "MC03": "SKIPPED_NO_MODEL_CURRENT_SCOPE",
+    "MC04": "SKIPPED_NO_FIT_CURRENT_SCOPE",
+    "MC05": "SCOPED_NATIVE_BOUNDARY"
+  },
+  "next": {
+    "priority": "Stop repeating obvious intent paraphrases and typed-gate scenarios. Target genuinely dynamic artifact synthesis from actual heterogeneous business evidence, including conflicting applicability or causal relationships not already expressed in fixed typed fields. Reuse existing M158 model technical evidence; use M160 typed authority/ledger and separate bounded fresh scope. Prefer original M04-L2 actual witness with genuine user-derived semantic decision; do not count host proposal as model. No forced training.",
+    "candidateStatus": "NO_NEW_MODEL_SCOPE_ADMITTED",
+    "originalM04L2": "OPEN"
+  },
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

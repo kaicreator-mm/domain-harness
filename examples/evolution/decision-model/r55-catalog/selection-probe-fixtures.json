@@ -1,0 +1,813 @@
+[
+  {
+    "id": "NEUTRAL-R55-01",
+    "task": {
+      "language": "en",
+      "question": "For the library donation account A, state the leftover allowance after the current quote check.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2100
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2040,
+          "remainingCents": 60
+        }
+      }
+    },
+    "panel": "REUSED_ENGINEERING"
+  },
+  {
+    "id": "NEUTRAL-R55-02",
+    "task": {
+      "language": "zh",
+      "question": "请列出A和B当前核验后的实际支出差额（A减B），两项均合规才能比较。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1600
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 660
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 220
+        }
+      }
+    },
+    "panel": "REUSED_ENGINEERING"
+  },
+  {
+    "id": "NEUTRAL-R55-03",
+    "task": {
+      "language": "en",
+      "question": "Which of A and B has more unspent allowance after each is checked?",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1600
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1020,
+          "remainingCents": 880
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 220
+        }
+      }
+    },
+    "panel": "REUSED_ENGINEERING"
+  },
+  {
+    "id": "NEUTRAL-R55-04",
+    "task": {
+      "language": "zh",
+      "question": "只核对A当前报价是低于、等于还是超过预算上限。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3120
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 0
+        }
+      }
+    },
+    "panel": "REUSED_ENGINEERING"
+  },
+  {
+    "id": "NEUTRAL-R55-05",
+    "task": {
+      "language": "en",
+      "question": "Evaluate the two distinct restricted accounts individually; the allowances must not be pooled.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 430
+        }
+      }
+    },
+    "panel": "REUSED_ENGINEERING"
+  },
+  {
+    "id": "NEUTRAL-R55-06",
+    "task": {
+      "language": "zh",
+      "question": "活动必须有B，A只是可选项；请分别检查两项，B不合规时不能用A代替。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 720
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "panel": "REUSED_ENGINEERING"
+  },
+  {
+    "id": "NEUTRAL-R55-07",
+    "task": {
+      "language": "en",
+      "question": "Check the two requests separately. B needs written sponsor reimbursement confirmation; there is no commitment yet.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1400
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 220
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 20
+        }
+      }
+    },
+    "panel": "REUSED_ENGINEERING"
+  },
+  {
+    "id": "NEUTRAL-R55-08",
+    "task": {
+      "language": "zh",
+      "question": "在判断A和B哪个更适合之前，我还没有确定应该依据什么决策标准。请先确认标准，不要预览。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1700
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1700
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "facts": {}
+    },
+    "panel": "REUSED_ENGINEERING"
+  },
+  {
+    "id": "NEUTRAL-R55-NEW-01",
+    "panel": "NEW_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "For B alone, how much of its separate allocation would still be available after this quote is verified?",
+      "requests": [
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      }
+    }
+  },
+  {
+    "id": "NEUTRAL-R55-NEW-02",
+    "panel": "NEW_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "比较A、B两个已确认预算下的实际结余，哪一个结余更大？如有不合规项，不进行排名。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2600
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      }
+    }
+  },
+  {
+    "id": "NEUTRAL-R55-NEW-03",
+    "panel": "NEW_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "Calculate the signed difference in actual spend, A minus B, only after both quotes have been checked and are eligible.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2300
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1700
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      }
+    }
+  },
+  {
+    "id": "NEUTRAL-R55-NEW-04",
+    "panel": "NEW_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "A曾取得另一项采购的历史批准，本次必须重新取得当前批准。分别核验A和B的预算可行性，先处理不合规项。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2200
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "CURRENT_AUTHORIZATION",
+        "id": "A"
+      }
+    }
+  },
+  {
+    "id": "NEUTRAL-R55-NEW-05",
+    "panel": "NEW_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "B is essential for the workshop; A is optional and cannot replace it. Check each request separately.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1800
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2600
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      }
+    }
+  },
+  {
+    "id": "NEUTRAL-R55-NEW-06",
+    "panel": "NEW_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "A、B分别使用专项经费，不能合并或相互调拨。请分别核验两项是否合规。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1700
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 650
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      }
+    }
+  },
+  {
+    "id": "NEUTRAL-R55-NEW-07",
+    "panel": "NEW_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "Before choosing between A and B, we have not decided whether cost or remaining allowance matters. Ask which criterion to use before any quote check.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1400
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null
+    }
+  },
+  {
+    "id": "NEUTRAL-R55-NEW-08",
+    "panel": "NEW_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "只判断B的已确认预算上限关系：低于、恰好达到还是超过。",
+      "requests": [
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2070
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      }
+    }
+  }
+]

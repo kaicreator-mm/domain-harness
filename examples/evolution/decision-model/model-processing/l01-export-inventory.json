@@ -1,0 +1,373 @@
+{
+  "schema": "dh-r54-l01-technical-export-inventory/v1",
+  "status": "PREPARED_NOT_DISPATCHABLE",
+  "rows": [
+    {
+      "modelId": "minicpm5-2b",
+      "identity": {
+        "architecture": "llama",
+        "ggufArchitecture": "llama",
+        "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+        "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "bytes": 1561318368,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "adapterSHA256": "116443f075b28e8a2d20ac2d0dda4622f9f2c56278931281bf9638e3ef54a9cb",
+      "variant": "head",
+      "nativeProfileDigest": "12e282309f162e85d6607ed0f1b6808a9ee0904853a419bdb2614993efe03279",
+      "bundleIdentityDigest": "7740aa04c2cfdbfc105b5d6bdfe39acea04d29f8a69f60d4cc9a7558301f42d8",
+      "scope": "NEUTRAL_TECHNICAL_ONLY",
+      "receipts": [
+        {
+          "commit": "806ea507ee27cf0b79f7427da3c22e08e1c86a8d",
+          "path": "examples/evolution/decision-model/model-processing/r54-head-fit-terminal.json",
+          "blob": "d6612a4e038cd381ec685e5615c7dbbf636086ab"
+        }
+      ],
+      "status": "HISTORICAL_TECHNICAL_RELOAD_ONLY",
+      "qualification": "NOT_QUALIFIED",
+      "binaryCurrentness": "REHASH_AND_AFFECTED_SCOPE_REVALIDATION_REQUIRED_BEFORE_USE",
+      "rollback": {
+        "target": "EXACT_BASE_NO_ADAPTER",
+        "identity": {
+          "architecture": "llama",
+          "ggufArchitecture": "llama",
+          "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+          "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+          "bytes": 1561318368,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "requiresCurrentQualifiedSelection": true
+      },
+      "dispatch": false,
+      "adoption": false
+    },
+    {
+      "modelId": "minicpm5-2b",
+      "identity": {
+        "architecture": "llama",
+        "ggufArchitecture": "llama",
+        "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+        "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "bytes": 1561318368,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "adapterSHA256": "8ec4b6dac55d63f71caf1d36db4ead5d3bbd01b2a297ae7b2163db958ec9165d",
+      "variant": "last-dense-ffn-down",
+      "nativeProfileDigest": "12e282309f162e85d6607ed0f1b6808a9ee0904853a419bdb2614993efe03279",
+      "bundleIdentityDigest": "c71c46bc5068dfa469629ed913c76c2ff4b9eac8c3fd40e1f9da4b7693f30fc8",
+      "scope": "NEUTRAL_TECHNICAL_ONLY",
+      "receipts": [
+        {
+          "commit": "3701c2699f4c07db831f2f40f40617609d71228b",
+          "path": "examples/evolution/decision-model/model-processing/r54-internal-down-d4-terminal.json",
+          "blob": "059742eb20324dbe9a9a5cae27dd02d5dd1e7bdb"
+        }
+      ],
+      "status": "HISTORICAL_TECHNICAL_RELOAD_ONLY",
+      "qualification": "NOT_QUALIFIED",
+      "binaryCurrentness": "REHASH_AND_AFFECTED_SCOPE_REVALIDATION_REQUIRED_BEFORE_USE",
+      "rollback": {
+        "target": "EXACT_BASE_NO_ADAPTER",
+        "identity": {
+          "architecture": "llama",
+          "ggufArchitecture": "llama",
+          "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+          "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+          "bytes": 1561318368,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "requiresCurrentQualifiedSelection": true
+      },
+      "dispatch": false,
+      "adoption": false
+    },
+    {
+      "modelId": "gemma-4-12b",
+      "identity": {
+        "architecture": "gemma4_unified",
+        "ggufArchitecture": "gemma4",
+        "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+        "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+        "bytes": 6975879296,
+        "quantization": "QAT_Q4_0",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "adapterSHA256": "a1d3103698b208df7a0ad37a5fc67ba11545629b3e6f1f08d79ab331e7f30073",
+      "variant": "last-dense-ffn-down",
+      "nativeProfileDigest": "de67872fb9414567c57582e74ecd6fdacb15a05db14cba334649620e6c1d63ee",
+      "bundleIdentityDigest": "81f64a2e61d95b907854d79a9dc662e35457d7ab3ab1dc7c56880c25a421dd48",
+      "scope": "NEUTRAL_TECHNICAL_ONLY",
+      "receipts": [
+        {
+          "commit": "76c561624d4909b7bdf8c4c4e8626875a14b0743",
+          "path": "examples/evolution/decision-model/model-processing/r54-g12-a06-reload/attempt-01/receipt.json",
+          "blob": "af215a40df94015cf1df83b05ce7bbe47e498954"
+        }
+      ],
+      "status": "HISTORICAL_TECHNICAL_RELOAD_ONLY",
+      "qualification": "NOT_QUALIFIED",
+      "binaryCurrentness": "REHASH_AND_AFFECTED_SCOPE_REVALIDATION_REQUIRED_BEFORE_USE",
+      "rollback": {
+        "target": "EXACT_BASE_NO_ADAPTER",
+        "identity": {
+          "architecture": "gemma4_unified",
+          "ggufArchitecture": "gemma4",
+          "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+          "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+          "bytes": 6975879296,
+          "quantization": "QAT_Q4_0",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "requiresCurrentQualifiedSelection": true
+      },
+      "dispatch": false,
+      "adoption": false
+    },
+    {
+      "modelId": "minicpm5-15b-a2.5b",
+      "identity": {
+        "architecture": "minicpm5_moe",
+        "ggufArchitecture": "minicpm5_moe",
+        "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "bytes": 9115883936,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "adapterSHA256": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+      "variant": "m165-head",
+      "nativeProfileDigest": "d953ef667deb9d30eec583f023b446a94af6712f08f99b4f6ee48a39fd0884df",
+      "bundleIdentityDigest": "a0a9bcd7f9bf24c9deb837fe963bb5d932f70841ace186013b0a3818bb316421",
+      "scope": "NEUTRAL_TECHNICAL_ONLY",
+      "receipts": [
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-receipt.json",
+          "blob": "7c6c1dc5e6242e636ac45d4af48049614aef4818"
+        }
+      ],
+      "status": "HISTORICAL_TECHNICAL_RELOAD_ONLY",
+      "qualification": "NOT_QUALIFIED",
+      "binaryCurrentness": "REHASH_AND_AFFECTED_SCOPE_REVALIDATION_REQUIRED_BEFORE_USE",
+      "rollback": {
+        "target": "EXACT_BASE_NO_ADAPTER",
+        "identity": {
+          "architecture": "minicpm5_moe",
+          "ggufArchitecture": "minicpm5_moe",
+          "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+          "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+          "bytes": 9115883936,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "requiresCurrentQualifiedSelection": true
+      },
+      "dispatch": false,
+      "adoption": false
+    },
+    {
+      "modelId": "minicpm5-15b-a2.5b",
+      "identity": {
+        "architecture": "minicpm5_moe",
+        "ggufArchitecture": "minicpm5_moe",
+        "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "bytes": 9115883936,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "adapterSHA256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+      "variant": "m179-head-ce",
+      "nativeProfileDigest": "d953ef667deb9d30eec583f023b446a94af6712f08f99b4f6ee48a39fd0884df",
+      "bundleIdentityDigest": "f9fc0b86a2651583394c7bc8e739a58b87382bb23221741723830e175da9b6a5",
+      "scope": "HISTORICAL_STRUCTURED_RESEARCH_ONLY",
+      "receipts": [
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json",
+          "blob": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json",
+          "blob": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e"
+        }
+      ],
+      "status": "HISTORICAL_TECHNICAL_RELOAD_ONLY",
+      "qualification": "NOT_QUALIFIED",
+      "binaryCurrentness": "REHASH_AND_AFFECTED_SCOPE_REVALIDATION_REQUIRED_BEFORE_USE",
+      "rollback": {
+        "target": "EXACT_BASE_NO_ADAPTER",
+        "identity": {
+          "architecture": "minicpm5_moe",
+          "ggufArchitecture": "minicpm5_moe",
+          "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+          "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+          "bytes": 9115883936,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "requiresCurrentQualifiedSelection": true
+      },
+      "dispatch": false,
+      "adoption": false
+    },
+    {
+      "modelId": "minicpm5-15b-a2.5b",
+      "identity": {
+        "architecture": "minicpm5_moe",
+        "ggufArchitecture": "minicpm5_moe",
+        "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "bytes": 9115883936,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "adapterSHA256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+      "variant": "m179-head",
+      "nativeProfileDigest": "d953ef667deb9d30eec583f023b446a94af6712f08f99b4f6ee48a39fd0884df",
+      "bundleIdentityDigest": "70a8de070a788cec80171caa5219b8d7151508daca68e0f5df1db26b07d62aa7",
+      "scope": "HISTORICAL_STRUCTURED_RESEARCH_ONLY",
+      "receipts": [
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json",
+          "blob": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json",
+          "blob": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e"
+        }
+      ],
+      "status": "HISTORICAL_TECHNICAL_RELOAD_ONLY",
+      "qualification": "NOT_QUALIFIED",
+      "binaryCurrentness": "REHASH_AND_AFFECTED_SCOPE_REVALIDATION_REQUIRED_BEFORE_USE",
+      "rollback": {
+        "target": "EXACT_BASE_NO_ADAPTER",
+        "identity": {
+          "architecture": "minicpm5_moe",
+          "ggufArchitecture": "minicpm5_moe",
+          "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+          "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+          "bytes": 9115883936,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "requiresCurrentQualifiedSelection": true
+      },
+      "dispatch": false,
+      "adoption": false
+    },
+    {
+      "modelId": "minicpm5-15b-a2.5b",
+      "identity": {
+        "architecture": "minicpm5_moe",
+        "ggufArchitecture": "minicpm5_moe",
+        "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "bytes": 9115883936,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "adapterSHA256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+      "variant": "m179-internal",
+      "nativeProfileDigest": "d953ef667deb9d30eec583f023b446a94af6712f08f99b4f6ee48a39fd0884df",
+      "bundleIdentityDigest": "3087ebdc61f50002fb0aaa0eeedc0a8c118d4c8b92db894b9e073e51b9663313",
+      "scope": "HISTORICAL_STRUCTURED_RESEARCH_ONLY",
+      "receipts": [
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json",
+          "blob": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json",
+          "blob": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e"
+        }
+      ],
+      "status": "HISTORICAL_TECHNICAL_RELOAD_ONLY",
+      "qualification": "NOT_QUALIFIED",
+      "binaryCurrentness": "REHASH_AND_AFFECTED_SCOPE_REVALIDATION_REQUIRED_BEFORE_USE",
+      "rollback": {
+        "target": "EXACT_BASE_NO_ADAPTER",
+        "identity": {
+          "architecture": "minicpm5_moe",
+          "ggufArchitecture": "minicpm5_moe",
+          "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+          "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+          "bytes": 9115883936,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "requiresCurrentQualifiedSelection": true
+      },
+      "dispatch": false,
+      "adoption": false
+    }
+  ],
+  "excluded": [
+    {
+      "modelId": "minicpm5-2b",
+      "adapterSHA256": "ac028bbcb795948dd7e33448188bf30436f37edbd35220a9f61080848f75f212",
+      "reason": "FAILED_NATIVE_PARITY_OR_GAIN",
+      "receipt": {
+        "commit": "83168a3e1b4677d419eeffb9d65758f6f7f28df4",
+        "path": "examples/evolution/decision-model/model-processing/r54-internal-down-attempt01.json",
+        "blob": "9fd11815c080b17e704ba9f253b0ec189843a7db"
+      }
+    }
+  ],
+  "unknownPolicy": "BLOCK_UNREGISTERED_OR_UNSUPPORTED_VARIANT",
+  "selection": "NO_PRODUCT_SELECTION_WITHOUT_EXACT_ORIGINAL_GATES",
+  "qualification": "NOT_QUALIFIED",
+  "dispatch": false
+}

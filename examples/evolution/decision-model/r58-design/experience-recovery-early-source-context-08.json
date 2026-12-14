@@ -1,0 +1,656 @@
+{
+  "schema": "dh-r58-historical-source-context-experience/v1",
+  "sourceHead": "84a215b1e8f49beff2e0ef6225a12f540f3602fb",
+  "batch": "R58-POST-CLOSE-RECOVERY-39A",
+  "priorCoverage": {
+    "directStatusContext": 57,
+    "sourceReported": 1016,
+    "referenceOnly": 129
+  },
+  "evidenceTier": "SOURCE_REPORTED_CONTEXT_AND_INDIVIDUAL_LESSON_RAW_GATEWAY_STATUS_UNVERIFIED",
+  "records": [
+    {
+      "jobId": "job_01M9DBFRNX00G0B854GK7J8ZY8",
+      "source": [
+        1857,
+        7550727332
+      ],
+      "outcome": "ASSESSMENT_PASS_REPORTED",
+      "observation": "Paired native reload score, base46/240, ordinary216, weighted94; ordinary S2/O0, weighted S6/O8.",
+      "lesson": "Report per-class tradeoffs and train-only scope, not accuracy alone."
+    },
+    {
+      "jobId": "job_01M9DBH4Q800J95MS2VXE2AACE",
+      "source": [
+        1857,
+        7550727332
+      ],
+      "outcome": "ARCHIVE_PASS_REPORTED",
+      "observation": "34 files and manifest read back; raw capture binaries remain V100.",
+      "lesson": "Separate off-host archive inventory from local-only tensors."
+    },
+    {
+      "jobId": "job_01M9DBPPR30021035NWZ4RR41X",
+      "source": [
+        1857,
+        7550727332
+      ],
+      "outcome": "HANDOFF_READBACK_REPORTED",
+      "observation": "Fresh source-only eval ZIP 48 expressions/1850 positions read back.",
+      "lesson": "Seal reference independently before evaluation; handoff not admission."
+    },
+    {
+      "jobId": "job_01M9DBSCDG00SQ8QDAPM1BT88P",
+      "source": [
+        1857,
+        7550727332
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "ADAPT05 matched train-only fit/reload commit verified.",
+      "lesson": "Do not promote technical pass into independent quality."
+    },
+    {
+      "jobId": "job_01M9DDEMNP00KXYT67KZ9VR9GT",
+      "source": [
+        1857,
+        7551532245
+      ],
+      "outcome": "PRELOAD_PATH_FAILURE_REPORTED",
+      "observation": "Relative path stop before GPU load.",
+      "lesson": "Validate cwd and paths before leasing GPU; no load credit."
+    },
+    {
+      "jobId": "job_01M9DDF7VB00XW91JNQH1ADVJR",
+      "source": [
+        1857,
+        7551532245
+      ],
+      "outcome": "PARITY_PASS_REPORTED",
+      "observation": "Corrected cwd,24 native label-logit parities, max4.961e-9; generation agreement21/24.",
+      "lesson": "Direct four-label argmax and constrained generation are distinct interfaces."
+    },
+    {
+      "jobId": "job_01M9DDGG6600W76J1Y7K2A7GM2",
+      "source": [
+        1857,
+        7551532245
+      ],
+      "outcome": "READBACK_PASS_REPORTED",
+      "observation": "Clean source-only review ZIP readback; strict blind HOLD remains.",
+      "lesson": "Keep reference custody and reviewer exposure limits explicit."
+    },
+    {
+      "jobId": "job_01M9DDK8FA00YEF4GJWMZ8K22W",
+      "source": [
+        1857,
+        7551532245
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Label-free preflight and HOLD persisted.",
+      "lesson": "Preserve rejected strict-blind seal; no evaluation from draft."
+    },
+    {
+      "jobId": "job_01M9DEAYRH00AWG73WS8SJJP02",
+      "source": [
+        1857,
+        7551961775
+      ],
+      "outcome": "TRAIN_DIAGNOSTIC_REPORTED",
+      "observation": "720 native classifications on unfitted groups from known train pool.",
+      "lesson": "Exclude fitted groups; train-pool diagnostic not independent test."
+    },
+    {
+      "jobId": "job_01M9DEEBA100J7JFGEDZK33HAS",
+      "source": [
+        1857,
+        7551961775
+      ],
+      "outcome": "ASSESSMENT_REPORTED_REPORTED",
+      "observation": "Base68/240, ordinary207, weighted116; substantive10→1 or22/34.",
+      "lesson": "Compare substantive recalls and introduced errors, not majority accuracy."
+    },
+    {
+      "jobId": "job_01M9DEGXHA00EDHM7KTY9NF78F",
+      "source": [
+        1857,
+        7551961775
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Nonfit diagnostic and two strict HOLD receipts retained.",
+      "lesson": "Preserve separate nonstrict research authorization requirement."
+    },
+    {
+      "jobId": "job_01M9DF8W3Y00EA3TQK7KPZQC0K",
+      "source": [
+        1857,
+        7552436885
+      ],
+      "outcome": "PREFLIGHT_PASS_REPORTED",
+      "observation": "GPU idle,302GiB disk free, binary/adapter hashes exact.",
+      "lesson": "Resource snapshot and actual model load are separate."
+    },
+    {
+      "jobId": "job_01M9DFBYCZ00SRWFDT9Q4TTQXH",
+      "source": [
+        1857,
+        7552436885
+      ],
+      "outcome": "SSH_FAILURE_REPORTED",
+      "observation": "Dispatch and bounded checks failed banner exchange, zero calls.",
+      "lesson": "Keep original protocol and unspent execution budget after transport failure."
+    },
+    {
+      "jobId": "job_01M9DFGNAD004TQKH3WQCJV6HQ",
+      "source": [
+        1857,
+        7552436885
+      ],
+      "outcome": "STATIC_PASS_REPORTED",
+      "observation": "Static protocol/hash checks passed after connection failures.",
+      "lesson": "Static validation not actual three-arm evaluation."
+    },
+    {
+      "jobId": "job_01M9DFJ1WH00YXF4BQ0E0RH7NW",
+      "source": [
+        1857,
+        7552436885
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Nonstrict authorized scope frozen; original strict HOLD retained.",
+      "lesson": "Do not silently transform nonblind research into strict-blind qualification."
+    },
+    {
+      "jobId": "job_01M9DG4V5X00VYPK7DQ77HSA7W",
+      "source": [
+        1857,
+        7553020593
+      ],
+      "outcome": "ACTUAL_COMPLETE_REPORTED",
+      "observation": "5550/5550 native classifications,1850 per arm, exact unchanged base/adapters.",
+      "lesson": "Seal all arms before reference read; preserve pre-load stops separately."
+    },
+    {
+      "jobId": "job_01M9DGMKF8003TJB2V82PCHKA8",
+      "source": [
+        1857,
+        7553020593
+      ],
+      "outcome": "NEGATIVE_EVAL_REPORTED",
+      "observation": "Ordinary1718/1850 vs always-I1712; weighted1309, substantive40/138 unchanged; U recall lost.",
+      "lesson": "Reject majority-collapse adapter; no substantive net gain despite overall repairs."
+    },
+    {
+      "jobId": "job_01M9DGPR5Z00BN8ZZAXYS9HKV2",
+      "source": [
+        1857,
+        7553020593
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Authorized nonstrict negative evaluation committed.",
+      "lesson": "Keep scored panel diagnostic and require new prospective evidence for promotion."
+    },
+    {
+      "jobId": "job_01M9DJNFNT00BNK94230QJC15V",
+      "source": [
+        1857,
+        7554064115
+      ],
+      "outcome": "ACTUAL_DIAGNOSTIC_REPORTED",
+      "observation": "512 paired raw/described classifications on128 controls.",
+      "lesson": "Match claim schema across fit/eval; format change is confound."
+    },
+    {
+      "jobId": "job_01M9DJR2J70055BJVHFNY9XFS7",
+      "source": [
+        1857,
+        7554064115
+      ],
+      "outcome": "SCORE_REPORTED_REPORTED",
+      "observation": "Base raw56→65, weighted55→70/128 with described claims; U weighted0.",
+      "lesson": "Track format repairs and introduced errors; no generalization from author controls."
+    },
+    {
+      "jobId": "job_01M9DJSZKV000W32TBZNN4875D",
+      "source": [
+        1857,
+        7554064115
+      ],
+      "outcome": "COMPILER_PASS_REPORTED",
+      "observation": "Canonical claim compiler6/6; mapped240 fit/1850 prior fresh/128 new pairs.",
+      "lesson": "Reject meaning/identity mismatch; never rewrite historical results."
+    },
+    {
+      "jobId": "job_01M9DJVEZY00F2SNZ8CBA8CANH",
+      "source": [
+        1857,
+        7554064115
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Balanced contrast and claim-contract evidence published.",
+      "lesson": "Keep new compiler prospective and source controls nonqualified."
+    },
+    {
+      "jobId": "job_01M9DK9YRF00FGNBBFD42QPAM0",
+      "source": [
+        1857,
+        7554460568
+      ],
+      "outcome": "CAPTURE_PASS_REPORTED",
+      "observation": "96 exact label/prefix/EOG targets,24 each S/O/I/U.",
+      "lesson": "Balance all four labels with new group-separated source; verify token contract."
+    },
+    {
+      "jobId": "job_01M9DKC05H006C0ZAS3HKBRG51",
+      "source": [
+        1857,
+        7554460568
+      ],
+      "outcome": "PAIRED_FIT_PASS_REPORTED",
+      "observation": "Two rank4/12-step heads, conditional CE vs CE+.5 illustrative cost, matched seed/LR.",
+      "lesson": "Use matched fit controls and finite-difference objective checks; synthetic cost not business cost."
+    },
+    {
+      "jobId": "job_01M9DKDGC600Q6W1CC8B043R5N",
+      "source": [
+        1857,
+        7554460568
+      ],
+      "outcome": "RELOAD_PASS_REPORTED",
+      "observation": "Zero-scale and nonlabel logits exact; max errors1.55e-6/1.49e-6.",
+      "lesson": "Native delta parity is technical, not independent quality."
+    },
+    {
+      "jobId": "job_01M9DKFST300DMKFT3Q2AD8PT7",
+      "source": [
+        1857,
+        7554460568
+      ],
+      "outcome": "ARCHIVE_PASS_REPORTED",
+      "observation": "34 files+manifest byte readback; raw captures retained V100.",
+      "lesson": "Track local-only artifacts and archive separately."
+    },
+    {
+      "jobId": "job_01M9DKMB8X00T93SPAF281X0JS",
+      "source": [
+        1857,
+        7554460568
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "ADAPT06 train-only matched objective fit/reload persisted.",
+      "lesson": "No automatic adoption of illustrative cost objective."
+    },
+    {
+      "jobId": "job_01M9DKW1CT00C2ZB05EGJQG6EB",
+      "source": [
+        1857,
+        7554702357
+      ],
+      "outcome": "ACTUAL_DIAGNOSTIC_REPORTED",
+      "observation": "384 classifications on128 new author controls,half unseen claim identities.",
+      "lesson": "Separate same-claim and cross-claim transfer; no label staging on GPU."
+    },
+    {
+      "jobId": "job_01M9DKYBFP006TXGMSNYBW30QJ",
+      "source": [
+        1857,
+        7554702357
+      ],
+      "outcome": "NEGATIVE_TRANSFER_REPORTED",
+      "observation": "Base66, ordinary66, cost70/128; hard cost worsened .6875→.8125/.7578; cross-claim declines.",
+      "lesson": "Accuracy gains can hide costly errors; retain scoped negatives and avoid post-score tuning."
+    },
+    {
+      "jobId": "job_01M9DM1XTG00TR93B02XF5YF0V",
+      "source": [
+        1857,
+        7554702357
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Prospective synthetic transfer evidence committed.",
+      "lesson": "Both adapters research-only; no independent or business qualification."
+    },
+    {
+      "jobId": "job_01M9DMB0QA0062M05SMWD7AYEQ",
+      "source": [
+        1857,
+        7554966499
+      ],
+      "outcome": "CAPTURE_FAILURE_REPORTED",
+      "observation": "First layer capture stopped OBS_TOKEN_AXIS before valid rows.",
+      "lesson": "Check tensor axes and positions; preserve failed attempt separately."
+    },
+    {
+      "jobId": "job_01M9DMEAGY00JCSP0QN23GAEVQ",
+      "source": [
+        1857,
+        7554966499
+      ],
+      "outcome": "PROBE_REPORTED_REPORTED",
+      "observation": "Block29 group-out80/96,claim-out76 vs final72/64; author train pool only.",
+      "lesson": "Intermediate separability motivates probes, not causal semantics or internal fit qualification."
+    },
+    {
+      "jobId": "job_01M9DMFQ6W0032GVDQEAQ6PKCF",
+      "source": [
+        1857,
+        7554966499
+      ],
+      "outcome": "ARCHIVE_PASS_REPORTED",
+      "observation": "11 files+manifest read back; final evidence commit blocked at cut.",
+      "lesson": "Archive success does not prove Git commit; retain publication gap."
+    },
+    {
+      "jobId": "job_01M9DN1DMD006JREWFNJ24STB0",
+      "source": [
+        1857,
+        7555357431
+      ],
+      "outcome": "PRELOAD_BLOCK_REPORTED",
+      "observation": "Compiled scorer/64 prompts but lock stopped before load; other workload11896MiB.",
+      "lesson": "No fresh context score or early-exit timing from blocked dispatch."
+    },
+    {
+      "jobId": "job_01M9DN5YMH00BQV39VWMKC9E7V",
+      "source": [
+        1857,
+        7555357431
+      ],
+      "outcome": "CPU_HEAD_PASS_REPORTED",
+      "observation": "96/96 head rows each; batch/single parity,cosine error2.22e-16.",
+      "lesson": "Head-only latency excludes model extraction; no early-exit graph claim."
+    },
+    {
+      "jobId": "job_01M9DN888400NFQZJNCRDE6QNV",
+      "source": [
+        1857,
+        7555357431
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Frozen readout and context controls persisted.",
+      "lesson": "Freeze readouts before new context panel; don't tune on scored pairs."
+    },
+    {
+      "jobId": "job_01M9DNT74P00MANPAA2GQH53VX",
+      "source": [
+        1857,
+        7555754820
+      ],
+      "outcome": "CPU_PARITY_NEGATIVE_REPORTED",
+      "observation": "Block29 predictions8/8,final6/8,native5/8; predeclared >=7/8 all failed.",
+      "lesson": "CPU backend repack/precision causes unproven; no CPU substitute for GPU evaluation."
+    },
+    {
+      "jobId": "job_01M9DNWK2B00RHME09587FGZD1",
+      "source": [
+        1857,
+        7555754820
+      ],
+      "outcome": "STATUS_BUSY_REPORTED",
+      "observation": "Other GPU process11896MiB observed.",
+      "lesson": "Do not preempt or count fresh GPU calls from status."
+    },
+    {
+      "jobId": "job_01M9DNY7QC00VAEZG3TYGSENP7",
+      "source": [
+        1857,
+        7555754820
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "CPU pilot difference persisted.",
+      "lesson": "Preserve backend mismatch and frozen GPU experiment."
+    },
+    {
+      "jobId": "job_01M9DPG14S00ZY2X00413AXYH3",
+      "source": [
+        1857,
+        7556138430
+      ],
+      "outcome": "STATIC_PREFIX_PASS_REPORTED",
+      "observation": "Prefix30 GGUF retained273/381 tensors exact; historical8 rows Block29 exact; 24.39s vs31.82 prior.",
+      "lesson": "Static prefix is not adaptive exit; noncontemporaneous shared-host timing not benchmark."
+    },
+    {
+      "jobId": "job_01M9DPKX0J00FG3WRFDJ7T9GHB",
+      "source": [
+        1857,
+        7556138430
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Prefix30 code/hashes and CPU evidence persisted; derived binary local.",
+      "lesson": "Reproducible derivative identity not a new GPU performance result."
+    },
+    {
+      "jobId": "job_01M9DPVKMR00210TMYPCDRQR5J",
+      "source": [
+        1857,
+        7556353365
+      ],
+      "outcome": "POOLED_RUN_PASS_SUMMARY_ERROR_REPORTED",
+      "observation": "8 rows no output projection/logits; initial regex timing error masked by tee.",
+      "lesson": "Check pipeline exit status with pipefail; projection omission not removal of stored matrix."
+    },
+    {
+      "jobId": "job_01M9DPX6E30073VVZP3ZR84AKS",
+      "source": [
+        1857,
+        7556353365
+      ],
+      "outcome": "REASSESS_PASS_REPORTED",
+      "observation": "Corrected parser and reused outputs; features exact, pooled19.89s.",
+      "lesson": "Reassess valid captures rather than rerun inference; timing remains single observation."
+    },
+    {
+      "jobId": "job_01M9DPZPGS0066WS48SHA0Q9EJ",
+      "source": [
+        1857,
+        7556353365
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Pooled prefix evidence published.",
+      "lesson": "Separate graph optimization from semantic qualification."
+    },
+    {
+      "jobId": "job_01M9DQ4Y7800S7W4BW7KPD5FE3",
+      "source": [
+        1857,
+        7556505475
+      ],
+      "outcome": "STATUS_IDLE_REPORTED",
+      "observation": "GPU physical idle check before frozen experiment.",
+      "lesson": "Use availability check without changing frozen protocol."
+    },
+    {
+      "jobId": "job_01M9DQ5DF6004M9NJF9FEFZKD4",
+      "source": [
+        1857,
+        7556505475
+      ],
+      "outcome": "ACTUAL_COMPLETE_REPORTED",
+      "observation": "64/64 full-graph native classifications,6.196s,clean release.",
+      "lesson": "Measure frozen context panel without readout or model updates."
+    },
+    {
+      "jobId": "job_01M9DQ6BZ9007RDGMV961HHRD7",
+      "source": [
+        1857,
+        7556505475
+      ],
+      "outcome": "CONTEXT_SCORE_REPORTED",
+      "observation": "Block29 31/64 vs native26,9/16 polarity pairs both correct, I→O13/16.",
+      "lesson": "Context signal not broad quality; retain absolute decision and relevance errors."
+    },
+    {
+      "jobId": "job_01M9DQ85J300ET2BT4KESTRFMR",
+      "source": [
+        1857,
+        7556505475
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Frozen GPU context comparison persisted.",
+      "lesson": "No tuning on scored panel; separate future factorized controls."
+    },
+    {
+      "jobId": "job_01M9DRXBH800EKY56Y91C7ZZVG",
+      "source": [
+        1847,
+        7557473320
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Cross-version synthesis73 documents/713 sections/659 DAG fields/30 cards/57 refs.",
+      "lesson": "Index coverage differs from semantic review and individual experience coverage."
+    },
+    {
+      "jobId": "job_01M9DSAX1700GV4W7SKSBK3AQP",
+      "source": [
+        1857,
+        7557817205
+      ],
+      "outcome": "FACTOR_DIAGNOSTIC_NEGATIVE_REPORTED",
+      "observation": "384 native calls, direct43 vs factored42/96; factored O/I0, unequal compute.",
+      "lesson": "Prompt-only factorization failure not trained factorization proof; compare actual call costs."
+    },
+    {
+      "jobId": "job_01M9DSEXC200MKVSK1FAKJTJT8",
+      "source": [
+        1857,
+        7557817205
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "ADAPT08 no-fit diagnostic committed.",
+      "lesson": "Gold-factor substitution is diagnostic only; no qualification."
+    },
+    {
+      "jobId": "job_01M9DT61WC00PCYV0NXCEYK0Q9",
+      "source": [
+        1857,
+        7558343950
+      ],
+      "outcome": "CAPTURE_COMPLETE_REPORTED",
+      "observation": "192 new train controls captured; conditional masks,16.226s.",
+      "lesson": "Define applicability masks before training; retain label imbalance."
+    },
+    {
+      "jobId": "job_01M9DT7VGF00WZQGSB4ZHP5V15",
+      "source": [
+        1857,
+        7558343950
+      ],
+      "outcome": "PROBE_MIXED_REPORTED",
+      "observation": "Block29 flat124 vs composed139/192,macro.764→.633; all groups0.",
+      "lesson": "Raw accuracy can hide reduced macro recall and template confounds."
+    },
+    {
+      "jobId": "job_01M9DTA58G0000D4374EZ1ANR5",
+      "source": [
+        1857,
+        7558343950
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "ADAPT08 evidence head verified.",
+      "lesson": "Pin source and evidence prior to synthesis."
+    },
+    {
+      "jobId": "job_01M9DTCZPQ003NKVZWWW4CRBTW",
+      "source": [
+        1857,
+        7558343950
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Final experience delta32 cards/61 refs,query8/8 and hashes passed.",
+      "lesson": "Preserve historical snapshot and extend evidence-linked methods."
+    },
+    {
+      "jobId": "job_01M9DTXFFH0017WHNB70QXE44D",
+      "source": [
+        1857,
+        7558700997
+      ],
+      "outcome": "CAPTURE_COMPLETE_REPORTED",
+      "observation": "96 role-swap controls,48 opposite-claim pairs;8.506s GPU.",
+      "lesson": "Same span/opposite claim pairs isolate relevance better than independent text."
+    },
+    {
+      "jobId": "job_01M9DTYXVP003B5CAZ0C5VN9KQ",
+      "source": [
+        1857,
+        7558700997
+      ],
+      "outcome": "PROBE_MIXED_REPORTED",
+      "observation": "Final family-out71/96,23 both-correct,1/12 groups; old/combined same-family exposure.",
+      "lesson": "Separate group-out from whole-family-out; relative signal not stable decisions."
+    },
+    {
+      "jobId": "job_01M9DV0SF900TZHJ5BJ82JWMWF",
+      "source": [
+        1857,
+        7558700997
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Role-swap evidence head verified.",
+      "lesson": "Keep train-only representation diagnostics scoped."
+    },
+    {
+      "jobId": "job_01M9DV2HXQ00EPN6XR32JE42QM",
+      "source": [
+        1857,
+        7558700997
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Experience R55-19,33 cards/63 refs verified.",
+      "lesson": "Extend existing synthesis rather than create competing active registry."
+    },
+    {
+      "jobId": "job_01M9DVBTSQ00P455SZ0XYEKNB6",
+      "source": [
+        1857,
+        7558946309
+      ],
+      "outcome": "PROSPECTIVE_NEGATIVE_REPORTED",
+      "observation": "96 captures, frozen12 heads; all rank single pairs12/12 but both-match0/12.",
+      "lesson": "Ranking is not absolute relevance; tri-state and multi-entity binding require new controls."
+    },
+    {
+      "jobId": "job_01M9DVFHQT0087R722RXBAZSK0",
+      "source": [
+        1857,
+        7558946309
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "Frozen-head evidence head verified.",
+      "lesson": "Preserve unqualified heads and no post-freeze updates."
+    },
+    {
+      "jobId": "job_01M9DVHE3Q00CTD6RS6409WTPZ",
+      "source": [
+        1857,
+        7558946309
+      ],
+      "outcome": "REMOTE_REF_VERIFIED_REPORTED",
+      "observation": "R55-20,34 cards/66 refs,query8/8 exact evidence checks.",
+      "lesson": "Record prospective failure with method, not select head from partial metric."
+    }
+  ],
+  "reconciliation": {
+    "newlyRecovered": 62,
+    "directStatusContext": 57,
+    "sourceReported": 1078,
+    "referenceOnly": 67
+  },
+  "currentAttempts": [
+    {
+      "attemptId": "R58-39-A1",
+      "status": "SUCCEEDED",
+      "observation": "Live prior audit and immutable prior partition confirmed; remaining129 reference IDs selected after exact previous100.",
+      "lesson": "Use verified immutable partition and ordered delta rather than exceed tool-call cap."
+    },
+    {
+      "attemptId": "R58-39-A2",
+      "status": "SUCCEEDED",
+      "observation": "First62 individually sourced observations and lessons from historical comments; exact comment ID/attempt match checked.",
+      "lesson": "Preserve resource, custody, publication and technical vs semantic outcomes separately."
+    }
+  ],
+  "limits": [
+    "No raw Gateway status recheck, new experiments, new data access, production qualification or release. Unknown unreferenced/expired logs remain."
+  ]
+}

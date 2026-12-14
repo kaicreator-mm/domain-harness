@@ -1,0 +1,91 @@
+{
+  "schema": "dh-r55-batch-root-manifest/v2",
+  "outputLabel": "DH_V01110_R5_5_GEMINI_MULTIDOMAIN_SYNTHETIC_CANDIDATE_BATCH_02",
+  "batch": "BATCH-002",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSha256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "assignmentPackageSha256": "248c68eae071c8f9e7cc617abc344546544f80c0cbc492c7c65da0af5a47bfee",
+  "domainsCompleted": 12,
+  "totalNewCases": 6000,
+  "totalPairedFamilies": 3000,
+  "declaredMechanismClusters": 120,
+  "newCausalSubmechanismsWithEvidence": 240,
+  "status": "CANDIDATE_NOT_SEALED",
+  "qualification": "NOT_QUALIFIED",
+  "summarySha256": "079990aa31a2f56f89d48a56f9d9f40c729541ecdf15fc12b7114af94f52e627",
+  "fixRootManifestSha256": "e0384e8b316dc77ea354b8cc7099ef30e943b405296547f57d1cfa19c2ea503e",
+  "domains": {
+    "catalog": {
+      "manifestSha256": "e5f8b9b26a56b2756528ca71033a9660a54d680d75840d0b51089ef640261d51",
+      "zipFile": "catalog.zip",
+      "zipSha256": "ef59929012d5f97d34e4109d598e6936a8e4d189de6c7c40baedb724d14f8ac2",
+      "zipBytes": 126993
+    },
+    "repair-quote": {
+      "manifestSha256": "c08a35026591f06bc238f41410576a02758539b95c4a0431763337f41ece22d7",
+      "zipFile": "repair-quote.zip",
+      "zipSha256": "cc2d9a284638ebda2cb9a604a95b13778b9c44c530be94b01e5ea507a17ce8a7",
+      "zipBytes": 111556
+    },
+    "air-quality": {
+      "manifestSha256": "5e5ed99babcba845e66241a963b4994210e8879e823e82bd8a43553d4805d0de",
+      "zipFile": "air-quality.zip",
+      "zipSha256": "813b1a9e966107d7529c6db8112691c36bf13a75ec79c74e3543b53898e7496a",
+      "zipBytes": 113335
+    },
+    "water-hardness": {
+      "manifestSha256": "2857f7dce26a35810150d74464499d6065037b67d977cec3f06a86cdb1dd177a",
+      "zipFile": "water-hardness.zip",
+      "zipSha256": "f28506f8a956b2edf94ce873a6b104d08eb0dae14594a800d56908918c444330",
+      "zipBytes": 123698
+    },
+    "workshop-planning": {
+      "manifestSha256": "beb683873efbbc81a13db9ef24f0f85a035b531e7353d845e5f663a353e6e35f",
+      "zipFile": "workshop-planning.zip",
+      "zipSha256": "93dd9e1a9b7e636e0078a1cd32d0bdd3817ed587d4f5b28e121511fcf1547175",
+      "zipBytes": 130074
+    },
+    "inventory-fulfillment": {
+      "manifestSha256": "a6321c0be7ec29359039537f19f95ccabe8107461a65f734bf1c6d631f45050a",
+      "zipFile": "inventory-fulfillment.zip",
+      "zipSha256": "3a82550b031250d229a9f4b45bacfcffb2606203bc4b25554057cb7983a86a8b",
+      "zipBytes": 96245
+    },
+    "commercial-order": {
+      "manifestSha256": "243da5ae0ace8441d9e71fbe189809e9ce3b2eefe10081349beff33d0b9fef56",
+      "zipFile": "commercial-order.zip",
+      "zipSha256": "e76db628e32d28a382ffc4a5eb9ea4c3d4044ebbdb0e990b50885ea1acc3b1b3",
+      "zipBytes": 89782
+    },
+    "transport-logistics": {
+      "manifestSha256": "fe3bc5f2c451498699ba586e83582a425eed9d88b272f85887bab6ec5d132d02",
+      "zipFile": "transport-logistics.zip",
+      "zipSha256": "8cede595f662cbfd3720551c93ebe0a33c5b137de93a9a4b79ba1d06f996b869",
+      "zipBytes": 106372
+    },
+    "education-learning": {
+      "manifestSha256": "6f04cb4cf5e733cbef444c4dc89b5c011ff0157c58b51ec92c4d05d8e02459c1",
+      "zipFile": "education-learning.zip",
+      "zipSha256": "f052aea3ff349eb6c506e27e5d1ae80c560693a3183b7edd091c505e9c710e33",
+      "zipBytes": 105833
+    },
+    "customer-support": {
+      "manifestSha256": "967ac455a19cfef3611f7b0d10697f35b491a6c4f0969f65e051e018c767de12",
+      "zipFile": "customer-support.zip",
+      "zipSha256": "09bb07c51a2fecb94d475e01256d49a051e56382b09c39d3705ca9315364b9fc",
+      "zipBytes": 97357
+    },
+    "energy-monitoring": {
+      "manifestSha256": "68ce818b4b1dad116e9bc9cc97414a4151d058ed29e95e20a1acceff13a7e5fd",
+      "zipFile": "energy-monitoring.zip",
+      "zipSha256": "edf51714f41208f98aca95948f75992ca3a56752a26f736b45b8d48cbd837f5f",
+      "zipBytes": 96062
+    },
+    "document-compliance": {
+      "manifestSha256": "204606c2874c81913ea30db784a0635a63e351b892ca3bb6bb3237496060ac3d",
+      "zipFile": "document-compliance.zip",
+      "zipSha256": "2fcc47e40eb23a60f972e152e6ff75ddb41145ec1cd947f1580cfcb77337a7e9",
+      "zipBytes": 94990
+    }
+  }
+}

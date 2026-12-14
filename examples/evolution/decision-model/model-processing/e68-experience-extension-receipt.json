@@ -1,0 +1,92 @@
+{
+  "schema": "dh-r54-e68-experience-extension-receipt/v1",
+  "status": "PASS_SCOPED_C03_EXPERIENCE_EXTENSION",
+  "claim": {
+    "issue": 1857,
+    "comment": 7519823160
+  },
+  "parentHead": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+  "parentTree": "1a43822d5253b21cddf02711d63e5e0d95e62105",
+  "sourcePins": {
+    "examples/evolution/decision-model/model-processing/experience-registry.json": "67582ed195291bdbbb5a376156027ab90d61248e",
+    "examples/evolution/decision-model/model-processing/experience-registry.mjs": "0eab7cab52938bd3ba22d4a231cb868c90b2221e",
+    "examples/evolution/decision-model/model-processing/experience-registry.test.mjs": "3f0a6c5eb2a9d627832918143a55c1a4912d66fa",
+    "examples/evolution/decision-model/model-processing/experience-contract.mjs": "f30705e347f530f9a1dd3ec7500bd53d6e11e5ef",
+    "examples/evolution/decision-model/model-processing/native_execution.py": "252fe820c941459d6ac4d2dd1a1de49fedf78a88",
+    "examples/evolution/decision-model/model-processing/native-execution-profiles.json": "096d03abcb6cda72cc33188bf0c2dcc76197eea2",
+    "examples/evolution/decision-model/model-processing/e61-negative-receipt.json": "6f2c6345df9cdd2e17143a7ee62c580aeda6869b",
+    "examples/evolution/decision-model/model-processing/e62-native-execution-receipt.json": "679e2a863823bf50ff8f8e54c0a614fbafebb73d",
+    "examples/evolution/decision-model/r54-matched-eval/raw-model-boundary.mjs": "68494b597346f081bb8d184a17542b13fc648301",
+    "examples/evolution/decision-model/r54-matched-eval/e63-raw-boundary-receipt.json": "9f6ac264b129b4be90f72bf5c010d9290d73165d",
+    "examples/evolution/decision-model/r54-matched-eval/boundary-composition.mjs": "9a4c02a6d946ae5654c98087e795adc2e4e5f58d",
+    "examples/evolution/decision-model/r54-matched-eval/e64-boundary-composition-receipt.json": "0b6b0f8eedc7bb544714577a159c01785040f506",
+    "examples/evolution/decision-model/model-processing/staged_transport.py": "fc9f0a397359e546f6871d98fd1b3ebc486c40da",
+    "examples/evolution/decision-model/model-processing/e65-staged-transport-receipt.json": "11f2ae2015246d917878b447ae946ae45cd8673d",
+    "examples/evolution/decision-model/model-processing/owned_stages.py": "7fea5ebf620cea4c39b26a6528059042b1b94e7e",
+    "examples/evolution/decision-model/model-processing/e66-owned-stages-receipt.json": "d7dbbcb3d2064873932c15e99952f83c02eab23b",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2a926f25f2064c4c8bf52573758dfbcd0ddebe77"
+  },
+  "historicalPins": [
+    {
+      "commit": "21d7b200502fef2604b40fb33c217b93a661f766",
+      "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+      "ref": "21d7b200502fef2604b40fb33c217b93a661f766:examples/evolution/decision-model/model-processing/native_execution.py",
+      "digest": "07ae3d199c49dae5904ce1188d9e9747e6912f67"
+    },
+    {
+      "commit": "21d7b200502fef2604b40fb33c217b93a661f766",
+      "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+      "ref": "21d7b200502fef2604b40fb33c217b93a661f766:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+      "digest": "f00476ce6749455d72fe6e6db44cb9ad866a9268"
+    }
+  ],
+  "testedBlobs": {
+    "examples/evolution/decision-model/model-processing/experience-registry-e68.json": "5d875d4a30dd4e83d5ed19caa847313eb56749cb",
+    "examples/evolution/decision-model/model-processing/experience-registry-e68.test.mjs": "3517b406e2f551b37d1692cb5174e0e9043e02f0",
+    "examples/evolution/decision-model/model-processing/experience-registry-loader.mjs": "e398bef16dfe9377ebc61bad16e8950f8e1f425c"
+  },
+  "execution": {
+    "initialJob": "job_01M9B0CN8S008Y2FGKDFV45RHS",
+    "initialTests": 20,
+    "job": "job_01M9B0EF1Q002X3337EKXA7221",
+    "exit": 0,
+    "node": "24.21.0",
+    "host": "aliyun-sg temporary CPU staging",
+    "tests": 23,
+    "pass": 23,
+    "newTests": 9,
+    "inheritedTests": 14,
+    "inheritedContractChecks": 70,
+    "sourcePins": 19,
+    "stdout": "HISTORICAL_PINS=2\nCODE examples/evolution/decision-model/model-processing/experience-registry-e68.json 5d875d4a30dd4e83d5ed19caa847313eb56749cb\nCODE examples/evolution/decision-model/model-processing/experience-registry-e68.test.mjs 3517b406e2f551b37d1692cb5174e0e9043e02f0\nCODE examples/evolution/decision-model/model-processing/experience-registry-loader.mjs e398bef16dfe9377ebc61bad16e8950f8e1f425c\nSOURCE_PINS=17\nv24.21.0\n✔ 19 records, exact inherited prefix and distinct IDs (20.216422ms)\n✔ E61 negative and E62 positive both searchable (1.885777ms)\n✔ native transport acceptance retains Gemma fenced output limitation (0.492582ms)\n✔ fixture CPU results never native tech or SDK (2.726785ms)\n✔ changed implementation invalidates only affected entry (4.458633ms)\n✔ no record authorizes business (1.21792ms)\n✔ base byte drift fails even with equivalent JSON (5.557653ms)\n✔ duplicate across extension and base rejects (3.854903ms)\n✔ E61 failure and recovery have separate source pins (1.201289ms)\n✔ accepted base contract regression (7.084731ms)\n✔ actual source registry structure (1.96404ms)\n✔ positive and negative coexist under same query (2.266302ms)\n✔ different architectures remain isolated (1.430309ms)\n✔ missing query dimension fails closed (1.532806ms)\n✔ foreign model query cannot match (1.304083ms)\n✔ unknown query key rejected (1.284644ms)\n✔ duplicate ID rejected (2.642995ms)\n✔ malformed source ref rejected (1.626275ms)\n✔ lookup dependency mismatch rejected (5.255363ms)\n✔ migration isolates changed runtime (1.721639ms)\n✔ missing migration target blocks only affected (2.202879ms)\n✔ unknown migration ID rejected (1.148804ms)\n✔ malformed implementation ref rejected (2.298288ms)\nℹ tests 23\nℹ suites 0\nℹ pass 23\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 509.62845\n"
+  },
+  "records": {
+    "base": 11,
+    "added": 8,
+    "combined": 19,
+    "newNativeTechActual": 4,
+    "newFixtureTest": 4,
+    "newNegative": 1,
+    "newPositive": 7
+  },
+  "actualModelCalls": 0,
+  "actualSDKCalls": 0,
+  "gpuAttempts": 0,
+  "fitUpdates": 0,
+  "reference": "NOT_ADMITTED",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO",
+  "canonicalProgress": "44/68 unchanged",
+  "blocked": {
+    "E67": "BLOCKED_NOT_RUN",
+    "issue": 1857,
+    "comment": 7519752220
+  },
+  "limitations": [
+    "Combined loader is explicit opt-in, not yet the default registry consumer.",
+    "The 19 current/historical source pins cover E68 inputs and additions, not a new audit of all inherited original references.",
+    "No new physical model or SDK execution; C03 coverage and actual integration remain partial."
+  ],
+  "next": "Continue eligible original DAG work; E67 requires permitted execution, genuine residual/reference and real model integration remain."
+}

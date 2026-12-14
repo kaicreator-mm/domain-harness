@@ -1,0 +1,1365 @@
+{
+  "schema": "dh-r52-research-input/v1",
+  "cases": [
+    {
+      "id": "m125-compact-dev-en-remaining-low",
+      "family": "m125-compact-dev-en-remaining",
+      "pair": "m125-compact-dev-en-remaining",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-remaining-high",
+      "family": "m125-compact-dev-en-remaining",
+      "pair": "m125-compact-dev-en-remaining",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-increment-low",
+      "family": "m125-compact-dev-en-increment",
+      "pair": "m125-compact-dev-en-increment",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-increment-high",
+      "family": "m125-compact-dev-en-increment",
+      "pair": "m125-compact-dev-en-increment",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-largerRemaining-low",
+      "family": "m125-compact-dev-en-largerRemaining",
+      "pair": "m125-compact-dev-en-largerRemaining",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-largerRemaining-high",
+      "family": "m125-compact-dev-en-largerRemaining",
+      "pair": "m125-compact-dev-en-largerRemaining",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "If we keep the option with more unused budget, which is it and by how much?",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-feasibility-low",
+      "family": "m125-compact-dev-en-feasibility",
+      "pair": "m125-compact-dev-en-feasibility",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2700
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 2759
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-feasibility-high",
+      "family": "m125-compact-dev-en-feasibility",
+      "pair": "m125-compact-dev-en-feasibility",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2700
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 2759
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-budgetBoundary-low",
+      "family": "m125-compact-dev-en-budgetBoundary",
+      "pair": "m125-compact-dev-en-budgetBoundary",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3060
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-budgetBoundary-high",
+      "family": "m125-compact-dev-en-budgetBoundary",
+      "pair": "m125-compact-dev-en-budgetBoundary",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3060
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-clarifyCriterion-low",
+      "family": "m125-compact-dev-en-clarifyCriterion",
+      "pair": "m125-compact-dev-en-clarifyCriterion",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-clarifyCriterion-high",
+      "family": "m125-compact-dev-en-clarifyCriterion",
+      "pair": "m125-compact-dev-en-clarifyCriterion",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "en",
+        "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-remaining-low",
+      "family": "m125-compact-dev-zh-remaining",
+      "pair": "m125-compact-dev-zh-remaining",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-remaining-high",
+      "family": "m125-compact-dev-zh-remaining",
+      "pair": "m125-compact-dev-zh-remaining",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-increment-low",
+      "family": "m125-compact-dev-zh-increment",
+      "pair": "m125-compact-dev-zh-increment",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "请给出B相对A的已核验支出差，保留正负方向。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请给出B相对A的已核验支出差，保留正负方向。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-increment-high",
+      "family": "m125-compact-dev-zh-increment",
+      "pair": "m125-compact-dev-zh-increment",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "请给出B相对A的已核验支出差，保留正负方向。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "请给出B相对A的已核验支出差，保留正负方向。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-largerRemaining-low",
+      "family": "m125-compact-dev-zh-largerRemaining",
+      "pair": "m125-compact-dev-zh-largerRemaining",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-largerRemaining-high",
+      "family": "m125-compact-dev-zh-largerRemaining",
+      "pair": "m125-compact-dev-zh-largerRemaining",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-feasibility-low",
+      "family": "m125-compact-dev-zh-feasibility",
+      "pair": "m125-compact-dev-zh-feasibility",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2700
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 2759
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-feasibility-high",
+      "family": "m125-compact-dev-zh-feasibility",
+      "pair": "m125-compact-dev-zh-feasibility",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 2700
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 2759
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-budgetBoundary-low",
+      "family": "m125-compact-dev-zh-budgetBoundary",
+      "pair": "m125-compact-dev-zh-budgetBoundary",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3060
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-budgetBoundary-high",
+      "family": "m125-compact-dev-zh-budgetBoundary",
+      "pair": "m125-compact-dev-zh-budgetBoundary",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3060
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-clarifyCriterion-low",
+      "family": "m125-compact-dev-zh-clarifyCriterion",
+      "pair": "m125-compact-dev-zh-clarifyCriterion",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "low",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-clarifyCriterion-high",
+      "family": "m125-compact-dev-zh-clarifyCriterion",
+      "pair": "m125-compact-dev-zh-clarifyCriterion",
+      "split": "dev",
+      "scope": "compact",
+      "task": {
+        "language": "zh",
+        "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 3,
+              "budgetCents": 3460
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 4,
+              "budgetCents": 3360
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "world": "high",
+      "modelInput": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      }
+    }
+  ]
+}

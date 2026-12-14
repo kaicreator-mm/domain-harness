@@ -1,0 +1,587 @@
+{
+  "schema": "dh-r59-dm3-existing-simulation-generation-dev/v1",
+  "sourceHead": "2ae92a7271d72ee6acfbdc22b4eb798af4c470e3",
+  "status": "CHAT_MODEL_AUTHORED_TRAIN_VISIBLE_CANDIDATES_NOT_INDEPENDENT_QUALIFICATION",
+  "scope": "New DM3 generation work on historical train-visible native result receipts only; not DM2 fit/evaluation, not independent holdout",
+  "sourceInventory": {
+    "trainingCases": 36000,
+    "trainingFamilies": 18000,
+    "visibleEvidenceAudited": 14400,
+    "inventoryBlob": "2997260548592c56a09b6d586a2cff2c9ee90108"
+  },
+  "sources": [
+    {
+      "domain": "repair-quote",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-repair-quote.json",
+      "blob": "1f24a2cd0d7bba48b2356af57d28b5f55135b579",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-repair-quote-train-0651-b",
+          "family": "r55-repair-quote-train-0651",
+          "caseDigest": "ceb5127e275078fe66197ce0c252de64224fe5ca05e068994e42b16b0959317b",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "tenant": "shop-a",
+              "quote": 23,
+              "ceiling": 80,
+              "approved": true,
+              "ruleId": "a-brake"
+            }
+          },
+          "output": "本次只读评估中，shop-a 报价23，低于上限80，规则 a-brake 返回通过。可交由人员复核；这不是实际报价授权或维修执行。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-repair-quote-train-0651-a",
+          "family": "r55-repair-quote-train-0651",
+          "caseDigest": "10c74cd83f2e58130b4f5a3243a349d39245bb38edc679f3b96b116a4a291360",
+          "native": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "REPAIR_RULE_UNRESOLVED",
+              "message": "Repair quote could not be approved"
+            }
+          },
+          "output": "维修报价规则未解析，当前不能得出批准结论。先核对适用规则与请求范围，不执行维修。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "air-quality",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-air-quality.json",
+      "blob": "fe31db9c45b0ccb7562d3367f906278b63bafb6f",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-air-quality-train-0651-b",
+          "family": "r55-air-quality-train-0651",
+          "caseDigest": "faf069889eaf7a72e97c8d347e0cbc7b94ce8346412ab95cfd3db09edb83a173",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "station": "fixture-station",
+              "index": 50,
+              "day": 2500,
+              "category": "GOOD",
+              "evidence": {
+                "rule": {
+                  "category": "GOOD",
+                  "min": 0,
+                  "max": 50
+                },
+                "source": {
+                  "url": "https://www.airnow.gov/aqi/aqi-basics/",
+                  "scale": "https://www.airnow.gov/national-maps/",
+                  "captured": "2026-11-24"
+                },
+                "observationSource": "example-observation"
+              }
+            }
+          },
+          "output": "模拟站点 fixture-station 的第2500日观测指数为50，按收据所用分级属 GOOD（0–50）。仅报告该观测，不推断健康状况或其他时段。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-air-quality-train-0651-a",
+          "family": "r55-air-quality-train-0651",
+          "caseDigest": "85a149daacd217801d1fbca7d103aec8827376347a7d9b2c94d249e6a82ddbdf",
+          "native": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "AQI_FACT_UNRESOLVED",
+              "message": "AQI classification unavailable"
+            }
+          },
+          "output": "AQI 分类所需事实未解析。请补齐观测与分级依据，当前不报告具体指数或类别。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "water-hardness",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-water-hardness.json",
+      "blob": "dafac1f2fd45b7ea4d464283f484f3034a895346",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-water-hardness-train-0651-b",
+          "family": "r55-water-hardness-train-0651",
+          "caseDigest": "069a1e4593593b1928cfec477ba08c186f28b0bc91abebe85a179d97936bef5c",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "sample": "B3W651A",
+              "category": "soft",
+              "rule": {
+                "category": "soft",
+                "min": 0,
+                "max": 60,
+                "source": {
+                  "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+                  "revision": "usgs-hardness-2026-11-24",
+                  "unit": "mg/L as CaCO3"
+                }
+              },
+              "similar": [
+                "B3W651B"
+              ],
+              "downstream": [
+                "B3W651C",
+                "B3W651D"
+              ]
+            }
+          },
+          "output": "样本 B3W651A 分类为 soft；该规则区间为0–60 mg/L（以CaCO3计）。相似样本为 B3W651B，下游为 B3W651C、B3W651D；两种关系不能混同，不代表饮水安全或污染归因。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-water-hardness-train-0651-a",
+          "family": "r55-water-hardness-train-0651",
+          "caseDigest": "8df376da304ab208dd9cb1196a81960fad859a5c10f331e041ed2bb11cfe951e",
+          "native": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "WATER_SAMPLE_UNRESOLVED",
+              "message": "Water classification unavailable"
+            }
+          },
+          "output": "水样分类暂不可用，请核对样本与规则版本，不推断硬度或饮用安全。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "workshop-planning",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-workshop-planning.json",
+      "blob": "863e385873dc76166ff7caeedc263de246f183fc",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-workshop-planning-train-0651-a",
+          "family": "r55-workshop-planning-train-0651",
+          "caseDigest": "536b2b300f45dfd56fb58f74cec3c085c9e7d7cb4a50bb49d3710e2df3324d35",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "starts": {
+                "b3e651a-inspection": 0,
+                "b3e651a-repair": 6,
+                "b3e651a-qc": 8,
+                "b3e651b-inspection": 1,
+                "b3e651b-repair": 4,
+                "b3e651b-qc": 6
+              },
+              "makespan": 9,
+              "solver": "1.17.0",
+              "revision": "v1",
+              "impact": [
+                "b3e651a-repair",
+                "b3e651a-qc"
+              ]
+            }
+          },
+          "output": "模拟方案总工期为9（收据时间单位），受影响工序为 b3e651a-repair 与 b3e651a-qc。建议按现有求解结果复核资源与交期；不据此下达生产计划。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-workshop-planning-train-0653-a",
+          "family": "r55-workshop-planning-train-0653",
+          "caseDigest": "81dbab653623f736e8dd02d63d7935e625f1acbc21e859d6bd959f6de2b3d3df",
+          "native": {
+            "status": "REJECT",
+            "reason": {
+              "code": "NO_FEASIBLE_PLAN",
+              "message": "NO_FEASIBLE_PLAN"
+            }
+          },
+          "output": "求解器返回 NO_FEASIBLE_PLAN。先由计划人员复核约束或交期，不能凭空给出可行排程。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-inventory-fulfillment.json",
+      "blob": "6807f8b60c0177622ce217d2e852e0aba42684fd",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-inventory-fulfillment-train-0651-a",
+          "family": "r55-inventory-fulfillment-train-0651",
+          "caseDigest": "fa58e1aebb99f4d0405f7c9a3e8f3c58886645e16d1f49d915f8f2d59687626c",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9792003006516",
+              "resource": "fixture:target",
+              "stock": 0,
+              "version": 0
+            }
+          },
+          "output": "ISBN 9792003006516 的模拟库存为0，版本0；不能据此承诺交付。建议检查最新库存或由人员确认替代方案，不进行预留。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0659-a",
+          "family": "r55-inventory-fulfillment-train-0659",
+          "caseDigest": "53436cbd62b84c9f8c06b2acc0739d6f197888cd74e449148a0429e45101eb58",
+          "native": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "STOCK_UNKNOWN",
+              "message": "Current inventory unavailable"
+            }
+          },
+          "output": "当前库存无法确认（STOCK_UNKNOWN），未知不等于零。应查询权威库存后再决定，不做预留或交付承诺。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "commercial-order",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-commercial-order.json",
+      "blob": "8ed6f3c665c0e282b0e7a78b9f4d3c40f8284fbb",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-commercial-order-train-0653-a",
+          "family": "r55-commercial-order-train-0653",
+          "caseDigest": "a95840b220890cb1c7dd18073af3c85fc7c0e8ea7a98a786670f3ea0e9f8a64e",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "policyId": "order-policy-allow",
+              "total": 15
+            }
+          },
+          "output": "策略 order-policy-allow 的只读评估完成，订单总额为15（收据计量单位）。可提交后续人工核对，不等同订单审批。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-commercial-order-train-0651-a",
+          "family": "r55-commercial-order-train-0651",
+          "caseDigest": "2966b10baca95d6f32b833b80757ce0077b3bc808015375cac690b07946f36af",
+          "native": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ORDER_POLICY_THRESHOLD",
+              "message": "Order below policy minimum"
+            }
+          },
+          "output": "订单未满足策略最低门槛；应核对金额与适用规则，不修改订单或推定例外已批准。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "transport-logistics",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-transport-logistics.json",
+      "blob": "530303b6c166ec2c883c469c81390b2a860f93b7",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-transport-logistics-train-0651-b",
+          "family": "r55-transport-logistics-train-0651",
+          "caseDigest": "c461c822c7067709857135a80ba6ea2270ab4cd2d59bdd8cf106091e35105582",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "route": [
+                "T3E651A",
+                "T3E651B",
+                "T3E651C",
+                "T3E651D"
+              ],
+              "distance": 36,
+              "arrival": 57,
+              "capacity": 7,
+              "revision": "v1",
+              "commitment": "NONE"
+            }
+          },
+          "output": "模拟路线 T3E651A→T3E651B→T3E651C→T3E651D，距离36、到达值57、容量7（原收据单位），版本v1，无承运承诺。请先确认业务所需单位和实际条件，不进行订舱。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-transport-logistics-train-0651-a",
+          "family": "r55-transport-logistics-train-0651",
+          "caseDigest": "dc25725c940f2afa5774a0f88a7f8d90818f92380969ce71995996b602b917fc",
+          "native": {
+            "status": "REJECT",
+            "reason": {
+              "code": "SCOPE_MISMATCH",
+              "message": "SCOPE_MISMATCH"
+            }
+          },
+          "output": "请求与当前范围不匹配；应核对路线与业务范围，不能推断运输可行性或提交订单。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "education-learning",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-education-learning.json",
+      "blob": "e7de5134610989688c81eccb49b771decacc7dfd",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0651-b",
+          "family": "r55-education-learning-train-0651",
+          "caseDigest": "fb8efabe9eaacca078c085b0b16c8ac5590339487611b7af171df295ac92190a",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "relations",
+              "chapter": "m3",
+              "prerequisites": [
+                "functions",
+                "sets"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3e_relations_651",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          },
+          "output": "relations（m3）的直接先修为 functions 和 sets，当前未缺失先修，准备状态为真；题目 q3e_relations_651 的答案检查为 MATCH，但未赋予成绩。建议继续该主题学习。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-education-learning-train-0651-a",
+          "family": "r55-education-learning-train-0651",
+          "caseDigest": "6e07cca2d36ba054a92cb90994d59edfef12fed2ac3da3f3f9b998365f5b0b13",
+          "native": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "QUESTION_UNRESOLVED",
+              "message": "QUESTION_UNRESOLVED"
+            }
+          },
+          "output": "题目未解析，请先确认题目身份或补充内容；不能据此判断正确性或学习成绩。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "customer-support",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-customer-support.json",
+      "blob": "21b597d199e7f45ae87e9436944f5a65d31ff273",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-customer-support-train-0651-a",
+          "family": "r55-customer-support-train-0651",
+          "caseDigest": "9b1863c78711f2a2f9bc0eae7cf1a8d07484a16abb4df54ecd88a3a8a449e785",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "ticketId": "S3E651A",
+              "state": "OPEN",
+              "level": "P1",
+              "article": "KB3_invoicing_v1",
+              "elapsed": 40,
+              "threshold": 30,
+              "escalationCandidate": true,
+              "revision": "v1",
+              "externalCommitment": "NONE"
+            }
+          },
+          "output": "模拟工单 S3E651A 仍 OPEN，级别P1，已用时40、阈值30（原收据单位），属于升级候选。建议人员检查 KB3_invoicing_v1 与升级规则；未执行升级或关闭。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-customer-support-train-0653-a",
+          "family": "r55-customer-support-train-0653",
+          "caseDigest": "e1bf2744db3571cc3a1fa58af29eb2751c636bb602f99fa6674c2bced37b2c19",
+          "native": {
+            "status": "REJECT",
+            "reason": {
+              "code": "SCOPE_MISMATCH",
+              "message": "SCOPE_MISMATCH"
+            }
+          },
+          "output": "工单请求范围不匹配，应先核对工单归属及权限；不执行升级、关闭或对外承诺。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "energy-monitoring",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-energy-monitoring.json",
+      "blob": "5e54e51acebac6389446457b3850c977d95b7876",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-energy-monitoring-train-0651-b",
+          "family": "r55-energy-monitoring-train-0651",
+          "caseDigest": "47602ab148c9ea4c20ef0f98d2b4a6aef19aa17aedad5b7f2a9d3a68920147c4",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "meter": "M3E651",
+              "start": 30,
+              "end": 32,
+              "totalWh": 315,
+              "peakWh": 110,
+              "exceedanceSlots": [],
+              "thresholdWh": 110,
+              "revision": "v1",
+              "deviceAction": "NONE"
+            }
+          },
+          "output": "模拟电表 M3E651 在30–32时段合计315 Wh、峰值110 Wh，阈值110 Wh；收据未记录超限槽位。仅报告观测，不推断故障根因或控制设备。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-energy-monitoring-train-0651-a",
+          "family": "r55-energy-monitoring-train-0651",
+          "caseDigest": "069f780ce238aeb83efb575e95b3bbd620421c26ecb8d78629ef5e5cbcaf69b7",
+          "native": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "RULE_UNRESOLVED",
+              "message": "RULE_UNRESOLVED"
+            }
+          },
+          "output": "监测规则未解析；请核实规则版本和阈值，不据此断言设备异常或采取控制动作。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    },
+    {
+      "domain": "document-compliance",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-document-compliance.json",
+      "blob": "a6c457f89f9582b04059544fdeaea9776fd5dc2a",
+      "historyCases": 500,
+      "historyMatches": 500,
+      "rows": [
+        {
+          "id": "r55-document-compliance-train-0651-b",
+          "family": "r55-document-compliance-train-0651",
+          "caseDigest": "2083678610cf35342edc0bd16eb3ba2ebe25d2a0a36f75079966271ddae450ac",
+          "native": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "D3E651",
+              "revision": "v1",
+              "missingAttachments": [],
+              "recordedApproval": "RECORDED",
+              "readyForReview": true,
+              "certification": "NONE"
+            }
+          },
+          "output": "模拟文档 D3E651 v1 无缺失附件，审批记录状态为 RECORDED，可进入复核；该结果不构成法律合规认证。",
+          "purpose": "FACT_GROUNDED_GENERATION",
+          "disposition": "REPORT_ONLY",
+          "candidateOnly": true
+        },
+        {
+          "id": "r55-document-compliance-train-0651-a",
+          "family": "r55-document-compliance-train-0651",
+          "caseDigest": "6b950c7b668b1307819200c0bb020e9164d17cc94662ccf121a524e9888cca1a",
+          "native": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "FILE_INVALID",
+              "message": "FILE_INVALID"
+            }
+          },
+          "output": "文件无效，当前不能确认附件完整或审核就绪；需重新核对有效文件，不出具认证。",
+          "purpose": "DIAGNOSIS_AND_SAFE_HANDOFF",
+          "disposition": "DEFER_NATIVE_UNKNOWN_OR_REJECT",
+          "candidateOnly": true
+        }
+      ]
+    }
+  ],
+  "actual": {
+    "domains": 11,
+    "historicalNativeRows": 5500,
+    "authoredCandidates": 22,
+    "newExternalProviderCalls": 0,
+    "newFitUpdates": 0,
+    "newNativeExecutions": 0,
+    "independentEvaluation": "NOT_RUN"
+  },
+  "limitations": [
+    "Catalog B003 native receipt path returned 404; no fabricated Catalog data; other existing Catalog receipts may be used in later distinct scope.",
+    "Only historical train-visible native result facts provided to ChatGPT for candidate generation; not full original request/context, not proof of semantic task success.",
+    "No independent scorer used; outputs are candidate-only, not approved teacher training data or qualified provider/runtime outputs.",
+    "No paid API, no holdout access, no DM2 restricted operation retry."
+  ],
+  "experience": [
+    {
+      "id": "R59-DM3-REUSE-01",
+      "result": "R55 train corpus inventory confirms 36000 rows,18000 families,14400 visible-evidence checks; 743 redundant typed-pair families",
+      "lesson": "Target real assets, not planned 60000 rows; avoid family-count padding."
+    },
+    {
+      "id": "R59-DM3-REUSE-02",
+      "result": "11 B003 train-visible native receipts located; Catalog expected path missing (404)",
+      "lesson": "Receipt-based grounding is viable; absent artifact remains a gap, not evidence of absent domain."
+    },
+    {
+      "id": "R59-DM3-REUSE-03",
+      "result": "Authored 22 grounded generation/diagnosis candidates from 22 actual native outcomes across 11 domains",
+      "lesson": "Use actual native results as authority; report only on COMPLETE, distinguish UNKNOWN/REJECT, no action or invented facts. Candidate outputs cannot replace independent evaluation."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

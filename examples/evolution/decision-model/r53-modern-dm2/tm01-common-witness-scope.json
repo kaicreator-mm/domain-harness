@@ -1,0 +1,34 @@
+{
+  "schema": "dh-tm01-common-witness-scope/v1",
+  "status": "FROZEN_TECHNICAL_BRIDGE_ONLY_NEW_RESIDUAL_ADMISSION_PENDING",
+  "prior": "e2b2db2772f333f11ea67c3701616d6095eee5f7",
+  "scopeId": "catalog.grounded-budget-advisory/v1",
+  "scopeClass": "ORIGINAL_WITNESS_TECHNICAL_REUSE_NO_SCOPE_REPLACEMENT",
+  "domainProblem": "Current catalog budget previews must be selected from authorized typed requests and consumed in a source-bound decision brief; unresolved criterion requires explicit ASK. Historical M145/M158 real chains exhibit correct calls/facts but inadequate complete artifacts.",
+  "actualWorkflowPath": "examples/native-domain-app/combined/book-catalog.ts; r52-dm2-compact/compact-host.mjs",
+  "existingHarnessCapabilityEvidence": "M145 actual 20 calls; M158 actual 24 calls; M180 native audit; M181 strong renderer. Reuse original validated bind/observe. No new authority.",
+  "structuredInputContract": "Existing compact validateTask, original typed request IDs; trusted host supplies eligible IDs and confirmed scope, not model-generated arguments. Proposal ASK or PROPOSE, unmodified. Evidence from actual host receipts only.",
+  "residualNotDeterministicReason": "Historical model failure alone does not prove residual need. Structured criterion and numeric/factual rendering are deterministic. Genuine contextual interpretation beyond structured intent remains unproven; no MC02 admission on historical failures alone.",
+  "expectedBusinessArtifact": "Source-bound typed claim and conditional recommendation draft, or explicit clarification. No purchase/transfer/commitment authority.",
+  "nativeStrongControl": "Existing native D0 structured-criterion route, deterministic bound factual rendering; no weak nearest-neighbor-only baseline. Native control receives same verified structured input and source evidence.",
+  "candidateMechanismAndHypothesis": "Three model backends share proposal and consumption interfaces; test without training on archived dev. Fresh actual candidate comparison only after scope admission. Model cannot infer authority or invent receipts.",
+  "matchedMetricsAndBudget": {
+    "technicalRegression": {
+      "historicalRows": 24,
+      "maxFreshNativeCalls": 0,
+      "maxModelCalls": 0,
+      "maxNewDataRows": 0
+    },
+    "futureCandidate": "Separate finite per-model MC02 dispatch caps required before cost. No acquisition, GPU execution, new eval or fit under this contract."
+  },
+  "trainCalDevFamilySplit": "Historical M145 archived dev only for deterministic protocol replay; not train/cal, no new label or quality regrading. Fresh families and appropriate independent evidence must be frozen separately; heldout NOT_READ.",
+  "originalWitnessCrosswalk": "M04-L2/LR04B/LR05; actual model proposal→guard→actual tool→model consumption still required, technical protocol replay is not witness satisfaction.",
+  "languageRequirementAndReason": "EN historical protocol; no new language claim, original required en/zh retained. Extra language not applicable to technical regression only.",
+  "stopCondition": "Fail closed on binding/receipt drift, unexpected execution or unsupported claims. Do not dispatch new weights/fit until genuine residual, exact reference and finite budget verified. No repeated old dev tuning.",
+  "reuseAndMethodRef": "M180 recipe contract, M181 E13 and three-model portfolio/E14. New common bridge separates semantic protocol from tokenizer/operator backend.",
+  "heldout": "NOT_READ",
+  "productionAdoption": false,
+  "residualStatus": "UNPROVEN",
+  "referenceStatus": "NOT_SEALED",
+  "costDispatch": false
+}

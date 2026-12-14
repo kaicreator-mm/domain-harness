@@ -1,0 +1,13 @@
+{
+  "status": "COMPILED_RENDERED_GPU_EXECUTION_NOT_STARTED",
+  "rows": 216,
+  "protocolSHA256": "51e866b3db2d00b53b13ff3a306b46aa18a38f0d9547bc56a51a2e1fbeeafdb9",
+  "binarySHA256": "8400dce2cd11e1932bff691fb508aeda09d021a9db07b6726bf80167e846b8cc",
+  "manifestSHA256": "020bcdf919f75cf5bc465dc8d3de458b38b3503fb5b6a9ea72ddb86187581f25",
+  "renderMetaSHA256": "c0130cc7555dacf5f8984a421ed1f1b1236292b036cf8234d84b69b088bc1448",
+  "runtimeHelperSHA256": "ef11daf8e88c9ae44ce688d86029d1886f380067c81764d75b07e4df81a8f9ce",
+  "referenceStaged": false,
+  "baseExists": false,
+  "gpuState": "12475 MiB, 30 %",
+  "computeApps": "2163789, /home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python, 12472 MiB"
+}

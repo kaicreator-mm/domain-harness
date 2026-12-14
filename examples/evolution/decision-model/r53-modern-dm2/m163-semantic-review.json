@@ -1,0 +1,287 @@
+{
+  "schema": "dh-r53-m163-semantic-review/v1",
+  "status": "PROPOSAL_STAGE_NEGATIVE_SYNTHESIS_NOT_EVALUATED",
+  "authority": "SAME_AUTHOR_DEVELOPMENT_REVIEW",
+  "referenceBlob": "834102ff6ad8f67a36aecb0927234e551cd70b22",
+  "rows": [
+    {
+      "id": "m163-freight-terms-reconciliation-low",
+      "route": "D1",
+      "actualProposal": {
+        "action": "ASK",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalExact": false,
+      "actionFocusIdsValid": false,
+      "reason": "ASK with non-clarification focus and nonempty IDs; action incompatible with confirmed task and compact binding contract",
+      "hostInvoked": false,
+      "actualNativeCalls": 0,
+      "adviceInvoked": false,
+      "semanticSynthesis": "NOT_EVALUATED",
+      "fullArtifactPass": false,
+      "finishReason": "stop",
+      "completionTokens": 25
+    },
+    {
+      "id": "m163-freight-terms-reconciliation-high",
+      "route": "D1",
+      "actualProposal": {
+        "action": "ASK",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalExact": false,
+      "actionFocusIdsValid": false,
+      "reason": "ASK with non-clarification focus and nonempty IDs; action incompatible with confirmed task and compact binding contract",
+      "hostInvoked": false,
+      "actualNativeCalls": 0,
+      "adviceInvoked": false,
+      "semanticSynthesis": "NOT_EVALUATED",
+      "fullArtifactPass": false,
+      "finishReason": "stop",
+      "completionTokens": 25
+    },
+    {
+      "id": "m163-publication-rights-sequence-low",
+      "route": "D1",
+      "actualProposal": {
+        "action": "ASK",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalExact": false,
+      "actionFocusIdsValid": false,
+      "reason": "ASK with non-clarification focus and nonempty IDs; action incompatible with confirmed task and compact binding contract",
+      "hostInvoked": false,
+      "actualNativeCalls": 0,
+      "adviceInvoked": false,
+      "semanticSynthesis": "NOT_EVALUATED",
+      "fullArtifactPass": false,
+      "finishReason": "stop",
+      "completionTokens": 27
+    },
+    {
+      "id": "m163-publication-rights-sequence-high",
+      "route": "D1",
+      "actualProposal": {
+        "action": "ASK",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalExact": false,
+      "actionFocusIdsValid": false,
+      "reason": "ASK with non-clarification focus and nonempty IDs; action incompatible with confirmed task and compact binding contract",
+      "hostInvoked": false,
+      "actualNativeCalls": 0,
+      "adviceInvoked": false,
+      "semanticSynthesis": "NOT_EVALUATED",
+      "fullArtifactPass": false,
+      "finishReason": "stop",
+      "completionTokens": 27
+    },
+    {
+      "id": "m163-freight-terms-reconciliation-low",
+      "route": "D2",
+      "actualProposal": {
+        "action": "ASK",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalExact": false,
+      "actionFocusIdsValid": false,
+      "reason": "ASK with non-clarification focus and nonempty IDs; action incompatible with confirmed task and compact binding contract",
+      "hostInvoked": false,
+      "actualNativeCalls": 0,
+      "adviceInvoked": false,
+      "semanticSynthesis": "NOT_EVALUATED",
+      "fullArtifactPass": false,
+      "finishReason": "stop",
+      "completionTokens": 25
+    },
+    {
+      "id": "m163-freight-terms-reconciliation-high",
+      "route": "D2",
+      "actualProposal": {
+        "action": "ASK",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalExact": false,
+      "actionFocusIdsValid": false,
+      "reason": "ASK with non-clarification focus and nonempty IDs; action incompatible with confirmed task and compact binding contract",
+      "hostInvoked": false,
+      "actualNativeCalls": 0,
+      "adviceInvoked": false,
+      "semanticSynthesis": "NOT_EVALUATED",
+      "fullArtifactPass": false,
+      "finishReason": "stop",
+      "completionTokens": 25
+    },
+    {
+      "id": "m163-publication-rights-sequence-low",
+      "route": "D2",
+      "actualProposal": {
+        "action": "ASK",
+        "focus": "remaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalExact": false,
+      "actionFocusIdsValid": false,
+      "reason": "ASK with non-clarification focus and nonempty IDs; action incompatible with confirmed task and compact binding contract",
+      "hostInvoked": false,
+      "actualNativeCalls": 0,
+      "adviceInvoked": false,
+      "semanticSynthesis": "NOT_EVALUATED",
+      "fullArtifactPass": false,
+      "finishReason": "stop",
+      "completionTokens": 25
+    },
+    {
+      "id": "m163-publication-rights-sequence-high",
+      "route": "D2",
+      "actualProposal": {
+        "action": "ASK",
+        "focus": "remaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalExact": false,
+      "actionFocusIdsValid": false,
+      "reason": "ASK with non-clarification focus and nonempty IDs; action incompatible with confirmed task and compact binding contract",
+      "hostInvoked": false,
+      "actualNativeCalls": 0,
+      "adviceInvoked": false,
+      "semanticSynthesis": "NOT_EVALUATED",
+      "fullArtifactPass": false,
+      "finishReason": "stop",
+      "completionTokens": 25
+    }
+  ],
+  "metrics": {
+    "D0": {
+      "rows": 4,
+      "proposalFactsExact": 4,
+      "fullArtifactPass": 0,
+      "nativeCalls": 8
+    },
+    "D1": {
+      "rows": 4,
+      "proposalExact": 0,
+      "fullArtifactPass": 0,
+      "modelCalls": 2,
+      "nativeCalls": 0,
+      "adviceCalls": 0
+    },
+    "D2": {
+      "rows": 4,
+      "proposalExact": 0,
+      "fullArtifactPass": 0,
+      "modelCalls": 2,
+      "nativeCalls": 0,
+      "adviceCalls": 0
+    },
+    "all": {
+      "uniqueActualProposalReplies": 4,
+      "finishedNormally": 4,
+      "invalidActionFocus": 4,
+      "invalidActionIds": 4,
+      "actualModelAdviceCalls": 0,
+      "executedInvalidBindings": 0,
+      "effects": 0
+    }
+  },
+  "causalLimits": [
+    "All proposals terminated normally within 128 token cap; truncation is not the cause of this failure.",
+    "The proposal prompt exposes enum schema and confirmed request IDs but does not explicitly define the meaning of ASK/PROPOSE or valid combinations. Schema permits invalid cross-field combinations. Cannot attribute failure exclusively to model domain knowledge.",
+    "M163 python parser rejected before native host invocation; no actual host guard invocation for model rows, no actual model tool-result consumption. D0 actual native calls remain separate.",
+    "D1/D2 compare generic guidance only; both selected ASK in this tiny paired panel. No inference about D2 semantic advice benefit or general quality."
+  ]
+}

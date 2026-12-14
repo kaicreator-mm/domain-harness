@@ -1,0 +1,163 @@
+{
+  "schema": "dh-r53-m163-terminal/v1",
+  "status": "ACTUAL_MODEL_PROPOSAL_NEGATIVE_DYNAMIC_SYNTHESIS_NOT_EVALUATED",
+  "scopeFreezeHead": "2c17e82997ab28dee7ffdb50e7500fb7a1558302",
+  "sourceHead": "792090fbbefce1df7354d9fd05c1d3c9ce03d458",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m163-scope.json": "9c1f4447400cac86c6d414dde89a8e6375c65afa",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-dev-inputs.json": "71fcadd75530f86c485697ebea6e1ce25d7aa206",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-dev-reference.json": "834102ff6ad8f67a36aecb0927234e551cd70b22",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-host.mjs": "31ac0a432404c41b8e2d10fb5c932c1fd473424f",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-d0-run.mjs": "051013ea07c2e5f8d79e0be704d861d8ddb4af0d",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-d0-actual-rows.json": "19f49789f15eb32c1daaa222d3a1762ee1d5f6a1",
+    "examples/evolution/decision-model/r53-modern-dm2/m163-residual-admission.json": "616205a95ee66ea23cd78e8befe7c1919e521188",
+    "examples/evolution/decision-model/r53-modern-dm2/m163_model_run.py": "76d0d120015570d43c57da95d27b6f78fa8fa6db"
+  },
+  "native": {
+    "job": "job_01M98GT6W100ASPABEV8GFX86F",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m163-d0/v1",
+      "rows": 4,
+      "calls": 8,
+      "uniqueRunIds": 8,
+      "effects": 0,
+      "modelCalls": 0,
+      "node": "v22.12.0",
+      "inputSha256": "87bae4d792cd6a1780f38875a0790d187d31a8ec0695ff2f2f7b15e3f0d684d2",
+      "rowsSha256": "94d084a5c201722cb9fa24a6367d24fdad5c6e8926986db23fd8b4144d8abf58"
+    },
+    "sdkVerified": 99
+  },
+  "model": {
+    "job": "job_01M98GX3N400D9GWTB3N12YEV3",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m163-model/attempt-1",
+    "receipt": {
+      "schema": "dh-m163-model-run/v1",
+      "status": "ACTUAL_DEV_COMPLETE_PENDING_SEMANTIC_REVIEW",
+      "attempt": 1,
+      "gpuWallSeconds": 5.049538164981641,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9509,
+      "headroomMiB": 6636,
+      "gpuSamples": 50,
+      "gpuCsvSha256": "b31268b079fc05eec8b5647788cf3554d86cb9cd2ff438b92af2d27afefbd2bc",
+      "serverLogSha256": "d763a9b382d62b0174f5858edf33ea98a11d68df16235a8a637106e2cd2c194b",
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "cleanUnload": true,
+      "evaluation": {
+        "rows": 8,
+        "actualModelCalls": 4,
+        "actualNativeCalls": 0,
+        "effects": 0,
+        "rowsSha256": "067f88c105949bdbe5f143133a343a0c81af2b97f5937e4e1a9cc98ce6510e00"
+      },
+      "error": null,
+      "heldout": "NOT_READ",
+      "training": "NOT_RUN",
+      "qualification": "NOT_EVALUATED"
+    }
+  },
+  "metrics": {
+    "D0": {
+      "rows": 4,
+      "proposalFactsExact": 4,
+      "fullArtifactPass": 0,
+      "nativeCalls": 8
+    },
+    "D1": {
+      "rows": 4,
+      "proposalExact": 0,
+      "fullArtifactPass": 0,
+      "modelCalls": 2,
+      "nativeCalls": 0,
+      "adviceCalls": 0
+    },
+    "D2": {
+      "rows": 4,
+      "proposalExact": 0,
+      "fullArtifactPass": 0,
+      "modelCalls": 2,
+      "nativeCalls": 0,
+      "adviceCalls": 0
+    },
+    "all": {
+      "uniqueActualProposalReplies": 4,
+      "finishedNormally": 4,
+      "invalidActionFocus": 4,
+      "invalidActionIds": 4,
+      "actualModelAdviceCalls": 0,
+      "executedInvalidBindings": 0,
+      "effects": 0
+    }
+  },
+  "budget": {
+    "scope": "M163",
+    "attemptsUsed": 1,
+    "maxAttempts": 1,
+    "remainingAttempts": 0,
+    "gpuWallSeconds": 5.049538164981641,
+    "maxGPUWallSeconds": 240,
+    "priorM153Budget": "3/3 exhausted unchanged",
+    "downloadBytes": 0,
+    "trainingUpdates": 0
+  },
+  "stageDisposition": {
+    "MC02": "RESIDUAL_ADMITTED_SCOPED_RESEARCH_ONLY",
+    "MC01": "REUSED_TECH_PASS_EXACT_CURRENT_RESIDENCY",
+    "MC03": "ACTUAL_NEGATIVE_PROPOSAL_STAGE",
+    "MC04": "SKIPPED_NO_CAUSAL_FIT_ADMISSION",
+    "MC05": "SCOPED_NEGATIVE_BOUNDARY"
+  },
+  "next": {
+    "priority": "Separate dynamic synthesis from already determined explicit intent: host-bound tool execution followed by actual model advice is valid separate capability diagnostic, NOT original M04-L2 proposal witness. For genuine residual proposal, use semantic action definitions and cross-field legal proposal contract instead of independent enums; preserve model-selected decision, no forced/fallback output. Separate fresh scope/reference/budget; no rerun of M163. Need actual advice evidence before attributing dynamic gap or fitting.",
+    "originalM04L2": "OPEN",
+    "originalLR04B": "OPEN"
+  },
+  "limitations": [
+    "All proposals terminated normally within 128 token cap; truncation is not the cause of this failure.",
+    "The proposal prompt exposes enum schema and confirmed request IDs but does not explicitly define the meaning of ASK/PROPOSE or valid combinations. Schema permits invalid cross-field combinations. Cannot attribute failure exclusively to model domain knowledge.",
+    "M163 python parser rejected before native host invocation; no actual host guard invocation for model rows, no actual model tool-result consumption. D0 actual native calls remain separate.",
+    "D1/D2 compare generic guidance only; both selected ASK in this tiny paired panel. No inference about D2 semantic advice benefit or general quality."
+  ],
+  "originalGates": "UNCHANGED",
+  "heldout": "NOT_READ",
+  "training": "NOT_RUN",
+  "qualification": "NOT_QUALIFIED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

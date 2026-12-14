@@ -1,0 +1,16 @@
+{
+  "schema": "dh-r55-d0-semantic-pilot-source/v1",
+  "sourceSHA256": "7ed136b9d4ff3eee057f0736d16cc5185e367128ac86c4a18898a218c9d4dc59",
+  "rulesSHA256": "1754d11ba9a143fdffbb617dd146796f1df330f0aec6d54a3f35ad513c13880a",
+  "taskSHA256": "db2bc4ca72a249cd28a40813960a3f2a2d3fbc590efdfff07fc9f9bdca12fb4c",
+  "rows": 44,
+  "pairs": 22,
+  "domains": 11,
+  "languages": {
+    "en": 22,
+    "zh": 22
+  },
+  "qualification": "NOT_QUALIFIED",
+  "sourceSplit": "train-candidate",
+  "dispatch": false
+}

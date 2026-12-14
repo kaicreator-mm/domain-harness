@@ -1,0 +1,310 @@
+{
+  "schema": "dh-r54-g12-a03-terminal/v1",
+  "status": "TECH_PASS",
+  "scope": "G12-A03 text-only native technical",
+  "activeHead": "719aa83bded647b4f5a188dc604f387216762f29",
+  "owner": 7509810406,
+  "dispatch": {
+    "head": "505c816286275d4ebfeca6d2967f8609d7b23088",
+    "blob": "3d5192b28712ce7a6fd0eebbb33d0f2388ffedb6",
+    "comment": 7511255865,
+    "sourceBlob": "e1ae54a7356efe974f6d54da8ea5f5bf95723b2c"
+  },
+  "prior": {
+    "head": "45e8f97383484f7c807ab5253c70f9ccfb127d00",
+    "blob": "93fd9166a89a82ab3637f4dcfbeeb50a40f2e386",
+    "actualGPUAttempts": 1,
+    "gpuWallSeconds": 3.1472855520005396,
+    "nativeRequests": 1,
+    "negative": "native 28 tokens vs 27 bare tokens; metadata auto BOS"
+  },
+  "leaseReadmission": {
+    "head": "c233c7537cebfa278e4409288d522deff405dbb3",
+    "comment": 7511217816,
+    "preLeaseDeniedAttempts": 1,
+    "gpuAttemptsConsumedByDenial": 0
+  },
+  "executionJob": "job_01M9AD30DW000BQBMEZFH97MKJ",
+  "exitCode": 0,
+  "readbackJob": "job_01M9AD43X100M1PWDHTBHMQHMR",
+  "readbackExit": 0,
+  "rawPath": "/home/cc/.cache/domain-harness/v01110/r54-g12-a03/attempt-02",
+  "actual": {
+    "schema": "dh-r54-g12-a03/v1",
+    "status": "TECH_PASS",
+    "attempt": 2,
+    "gpuWallSeconds": 9.15689780699904,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 8003,
+    "headroomMiB": 8142,
+    "gpuSamples": 91,
+    "gpuCsvSha256": "f2a5e2127edf93c841b57b10b9546cd57577086a8db4b762c4b252b176a5ca84",
+    "probes": [
+      {
+        "index": 1,
+        "loadSeconds": 2.5114616119990387,
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 28,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "generationSeconds": 0.8252994190006575,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 28,
+          "prompt_ms": 131.857,
+          "prompt_per_token_ms": 4.709178571428572,
+          "prompt_per_second": 212.35125931880748,
+          "predicted_n": 51,
+          "predicted_ms": 689.102,
+          "predicted_per_token_ms": 13.78204,
+          "predicted_per_second": 72.55819893136285
+        },
+        "residency": {
+          "hybridCacheCells": [
+            [
+              "non-SWA",
+              "4096"
+            ],
+            [
+              "SWA",
+              "1536"
+            ]
+          ],
+          "offloadedLayers": [
+            [
+              "49",
+              "49"
+            ]
+          ],
+          "modelBuffersMiB": [
+            [
+              "CUDA0",
+              6637.69
+            ]
+          ],
+          "kvBuffersMiB": [
+            [
+              "CUDA0",
+              160
+            ],
+            [
+              "CUDA0",
+              480
+            ]
+          ],
+          "computeBuffersMiB": [
+            [
+              "CUDA0",
+              217.02
+            ],
+            [
+              "CUDA_Host",
+              42.02
+            ]
+          ],
+          "gpuModelMiB": 6637.69,
+          "context": 4096,
+          "parallel": 1
+        },
+        "logSha256": "e69a60886070b9e99cd5bfcd5342e5c3de4002be796902bb73bd0192057214af",
+        "probeSha256": "12af370b5a03e0b05433641edb3c24acf3ffb7db0375f1b663f89c0ab25b0706",
+        "postUnload": {
+          "name": "Tesla V100-SXM2-16GB",
+          "totalMiB": 16384,
+          "usedMiB": 0,
+          "freeMiB": 16145
+        }
+      },
+      {
+        "index": 2,
+        "loadSeconds": 2.0062830290007696,
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 3150,
+          "total_tokens": 3201,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "generationSeconds": 2.9989698480003426,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 3150,
+          "prompt_ms": 2187.914,
+          "prompt_per_token_ms": 0.6945758730158731,
+          "prompt_per_second": 1439.727521282829,
+          "predicted_n": 51,
+          "predicted_ms": 799.261,
+          "predicted_per_token_ms": 15.98522,
+          "predicted_per_second": 62.55778775644001
+        },
+        "residency": {
+          "hybridCacheCells": [
+            [
+              "non-SWA",
+              "4096"
+            ],
+            [
+              "SWA",
+              "1536"
+            ]
+          ],
+          "offloadedLayers": [
+            [
+              "49",
+              "49"
+            ]
+          ],
+          "modelBuffersMiB": [
+            [
+              "CUDA0",
+              6637.69
+            ]
+          ],
+          "kvBuffersMiB": [
+            [
+              "CUDA0",
+              160
+            ],
+            [
+              "CUDA0",
+              480
+            ]
+          ],
+          "computeBuffersMiB": [
+            [
+              "CUDA0",
+              217.02
+            ],
+            [
+              "CUDA_Host",
+              42.02
+            ]
+          ],
+          "gpuModelMiB": 6637.69,
+          "context": 4096,
+          "parallel": 1
+        },
+        "logSha256": "c57fdfb976706d5d06117b3a3b2f1d5254b61fb44dd708c86f2097d9011f244d",
+        "probeSha256": "1715c8431c59563050abec475f069b53b9fe8061677c985fb0d71840d19795b6",
+        "postUnload": {
+          "name": "Tesla V100-SXM2-16GB",
+          "totalMiB": 16384,
+          "usedMiB": 0,
+          "freeMiB": 16145
+        }
+      }
+    ],
+    "error": null,
+    "modelSha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "modelBytes": 6975879296,
+    "directorySha256": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+    "directorySource": "E26 actual inventory; whole file rehash matches",
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "libraries": 22,
+    "business": "NOT_RUN",
+    "fit": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "readback": {
+    "status": "PASS",
+    "receiptSHA256": "0a5f2dad6a22bcf4feb0c4e647e271e5455f8deea2f46cea41344aef7142131e",
+    "files": {
+      "args-1.json": {
+        "sha256": "a39963a9e84d9af323ffc6c3be81775901df5c41e678c165b9564d5d0691ad04",
+        "bytes": 758
+      },
+      "args-2.json": {
+        "sha256": "6378ba51d9c242b7cae92d6eede4ab3f9bec89b12fb6b863a1a617e73f54c6df",
+        "bytes": 758
+      },
+      "gpu.csv": {
+        "sha256": "f2a5e2127edf93c841b57b10b9546cd57577086a8db4b762c4b252b176a5ca84",
+        "bytes": 431
+      },
+      "probe-1.json": {
+        "sha256": "12af370b5a03e0b05433641edb3c24acf3ffb7db0375f1b663f89c0ab25b0706",
+        "bytes": 1216
+      },
+      "probe-2.json": {
+        "sha256": "1715c8431c59563050abec475f069b53b9fe8061677c985fb0d71840d19795b6",
+        "bytes": 1223
+      },
+      "server-1.log": {
+        "sha256": "e69a60886070b9e99cd5bfcd5342e5c3de4002be796902bb73bd0192057214af",
+        "bytes": 21765
+      },
+      "server-2.log": {
+        "sha256": "c57fdfb976706d5d06117b3a3b2f1d5254b61fb44dd708c86f2097d9011f244d",
+        "bytes": 22144
+      },
+      "start.json": {
+        "sha256": "f8e550fb272e74cd8531c9e938c5901dd05931cb2cb11e7118fdf7de0ae38b8c",
+        "bytes": 730
+      },
+      "technical-receipt.json": {
+        "sha256": "0a5f2dad6a22bcf4feb0c4e647e271e5455f8deea2f46cea41344aef7142131e",
+        "bytes": 4825
+      },
+      "template-1.json": {
+        "sha256": "137fed2e5d955a6633579273590ef21fff71a8402d05d11d70b321ad8589190e",
+        "bytes": 798
+      },
+      "template-2.json": {
+        "sha256": "f5ea221a5ec325c70a84098dfa22595608df923985a455d0113eb1bab6bddf71",
+        "bytes": 84608
+      }
+    },
+    "probes": [
+      {
+        "index": 1,
+        "bareTokens": 27,
+        "nativeTokens": 28,
+        "bos": 2,
+        "output": "1. Red\n2. Blue\n3. Yellow\n4. Green\n5. Orange\n6. Purple\n7. Pink\n8. Brown\n9. Black\n10. White\n11. Gray\n12. Teal"
+      },
+      {
+        "index": 2,
+        "bareTokens": 3149,
+        "nativeTokens": 3150,
+        "bos": 2,
+        "output": "1. Red\n2. Blue\n3. Yellow\n4. Green\n5. Orange\n6. Purple\n7. Pink\n8. Brown\n9. Black\n10. White\n11. Gray\n12. Teal"
+      }
+    ]
+  },
+  "budget": {
+    "actualGPUAttempts": 2,
+    "gpuWallSeconds": 12.30418335899958,
+    "nativeRequests": 3,
+    "builds": 0,
+    "newDownloadBytes": 0,
+    "closed": "ON_PASS_NO_REDISPATCH"
+  },
+  "experience": {
+    "id": "E42",
+    "evidenceLevel": "NATIVE_TECH_ACTUAL",
+    "method": "Reuse exact SM70 runtime and 2B residency runner; model-specific Gemma native tokenizer special token profile requires actual add_special=true IDs equal [BOS2]+bare IDs, actual usage equality, not arithmetic offset. First negative preserved. Hybrid KV actual 4096 non-SWA/1536 SWA cells, 160+480MiB (padding/allocator behavior; not theoretical cache estimate). Both independent loads full 49/49 GPU, no model/KV host fallback; 42.02MiB host compute staging distinguished from weight/KV. No new build. Device idle snapshot not lease; one pre-lease contention no GPU attempt, explicit readmission after fresh lock readback.",
+    "limits": "Text-only QAT GGUF, no multimodal projector, two neutral single requests 51 output tokens each, no representative sustained load or quality. Actual template/BOS preflight measured, A04 full assistant EOG/template/benchmark and A05 capture not yet complete. No head or internal fit; tied embedding output-only isolation and coupled K/V distinct."
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": false
+}

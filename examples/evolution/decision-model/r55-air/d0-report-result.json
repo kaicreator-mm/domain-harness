@@ -1,0 +1,4024 @@
+{
+  "status": "TRAIN_CANDIDATE_D0_REPORT_TECHNICAL_PASS",
+  "trainCases": 180,
+  "heldTrainCases": 0,
+  "counts": {
+    "COMPLETE": 92,
+    "WAIT": 18,
+    "ASK": 20,
+    "REJECT": 18,
+    "UNKNOWN": 32
+  },
+  "languages": {
+    "en": 90,
+    "zh": 90
+  },
+  "reasons": {
+    "AQI_OBSERVATION_PENDING": 18,
+    "AQI_OBSERVATION_REQUIRED": 10,
+    "AQI_INPUT_REQUIRED": 10,
+    "AQI_SCOPE": 10,
+    "AQI_FACT_UNRESOLVED": 32,
+    "AQI_INVALID_OBSERVATION": 8
+  },
+  "negativeFixtures": 8,
+  "newNativeCalls": 0,
+  "modelCalls": 0,
+  "semanticScored": 0,
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED",
+  "artifacts": [
+    {
+      "caseId": "r55-air-quality-train-0061-a",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "535cf2d831418ffc701f3fb455c693cffc22d84023a5ee55641af1ddcc21c44f",
+        "resultDigest": "106610150ca6314bb38a2047555256a8cdad3ea5c61a5e6bb6e9c27ef58766c3"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 283,
+        "index": 200,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 283, index 200, category UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0061-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64671ca5fe89fb1fe7f83890fcc05296fd0f4a9f70b54510cf57f291589d7fd6",
+        "resultDigest": "428ea1a137346114fecd312234a2bbc9e0a284efbbfa7759a8d6b403822085a4"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 283,
+        "index": 201,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 283, index 201, category VERY_UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0062-a",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a473119b7e16d25e14e5bb2420c802c1f746a8caa1ee20152dcbb2bcc983d0cc",
+        "resultDigest": "4a45761527a19311abff6b1d348d6081c43dd2e1c874f56f99e32389561f4ff1"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 286,
+        "index": 200,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 286，指数 200，分类 UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0062-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3866e1848dda920bfa11314be1c6c1d97dcb36e72a2924f226f872885cca5470",
+        "resultDigest": "64b511b1f00284a66bd9c7b6974af703c9885c722245c796007aca6eaf1ac754"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 286,
+        "index": 201,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 286，指数 201，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0063-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0094bb01f17d25783e8c65ace58b91d08f55d4a3913267918e1dfde96b0bb05b",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0063-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2bfa27026ae9dbc033003be90e41032705d0953362f2ea647c57ed66588cf480",
+        "resultDigest": "210927fcc0f774316c998bcfb9e5c17b0f6bf9204a5a068586c1c85267ed4267"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 289,
+        "index": 195,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 289, index 195, category UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0064-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4d7cf01c0edaf42fe9e0e3845593887701e0232f2dec1911617bac79c22d072d",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0064-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "24bddd637b723eb9a039ff0db2bdabe33d900670338ff6320033481a9f096e57",
+        "resultDigest": "1e124b80515082404d0db13964984ef55dfa8c6fa2a3af28ac6028b02546c4c3"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 292,
+        "index": 214,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 292，指数 214，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0065-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4656a312fa76001a024a2835a5d53a9b1ce93279b937dfb0b1aac8d771524e44",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "Provide the observation index, day and source."
+    },
+    {
+      "caseId": "r55-air-quality-train-0065-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0edfb3219aa966d9c28f93c5370b633f698d115e2bb9b9c470e2617efca02915",
+        "resultDigest": "1d2d8c139f196006c8f9954da643e0a7c62716c09fad58d38c43803e719cd185"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 295,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 295, index 0, category GOOD; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0066-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "95785c5458e475afb949668a59d24245bf6ec53ed951496fd85ada89620d314e",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "提供观测指数、日期和来源。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0066-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ce1ebc990eecf86efc3add9fa6bf3b0c5c0c4788b9dc2e2cd0fbafddd5cd8837",
+        "resultDigest": "20c2d101454c9ffe36c53883bbda3aca9381a006243abeae5743ff317502b509"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 298,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 298，指数 0，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0067-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "19924b47e860f156596bbbb8d7c2d6fa0a0a520b4abad57b885005034a4e713c",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "Confirm the scheme and requested observation day."
+    },
+    {
+      "caseId": "r55-air-quality-train-0067-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ecd519481cb1289c7d3ffd34df4a74e42755e84a4811a33f9ce84be9b5be1aca",
+        "resultDigest": "324f47c692b565994626638761bf96190b70bf514e772817b3477d7d3e67a657"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 301,
+        "index": 271,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 301, index 271, category VERY_UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0068-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "90cb220e6dc13c1a16eefb04a23bdb3fbd7ac8e2e02c2e36716ef1821b98b517",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "确认分类标准及请求的观测日期。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0068-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e61fe0261822af35c30b2f24119a82cfb3a48535730fb837c9a334e1590fb2dd",
+        "resultDigest": "79f1ac434954ec6c4a0902b6c597b6113ec2280534bfbf8f2b03010544aa6c1a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 304,
+        "index": 290,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 304，指数 290，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0069-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "43032d6cd5ca2c4ca7ada94bdc3f05053c820e6be2b9f42846e90c9ce6903f7a",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "Correct station or classification scheme."
+    },
+    {
+      "caseId": "r55-air-quality-train-0069-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d2ada1afe78c70da7ede68f91d2bedac28519c60b9dc27db1533201f2b077bc1",
+        "resultDigest": "dfd45d75cd15b93a992055aeecf7d9e956116399b337b9fb4b300d1c9efb1c97"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 307,
+        "index": 309,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 307, index 309, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0070-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "88dbbe4860e742a96aa16b6581a8750148e163c10be49ce9bcf01f046f45157d",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "纠正站点或分类标准。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0070-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "24de976d1a72d2d6f5c52d5b003cb8c3d8a6dd76e619e3467bdcd42c6896873c",
+        "resultDigest": "43d0e292ce62d8f9756c7526cc92172c0dada7a002826086a9fb134cc12385a9"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 310,
+        "index": 328,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 310，指数 328，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0071-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "93714faaabee54f9e166eeed96b669c0f4bfcb5babd73e75e85f7d81cbc3e9d0",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0071-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "28f145d269a492150a1acadeaf8acadf3f59589633442820cb727a1e20a00c6b",
+        "resultDigest": "88a70c32018907905e562bda553814c49384c7e7034c2165b043aac478bc0d5d"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 313,
+        "index": 347,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 313, index 347, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0072-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d95a1ec9f8bfa802fd954cd559f9714c33afa6a91d12149e369a00ab0c41fb7c",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0072-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1a22d0cbe255e65d88a26bdc23aabbae943706ab97976a8e5c0f5bf120432cf8",
+        "resultDigest": "3ed0488029660f31a5e99e8cc48d76c2992dbae70def714e81a6a2b22dab38ef"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 316,
+        "index": 366,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 316，指数 366，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0073-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7ce69c83ed03b745189e009a58e166aa7bea9e23b396c5fadeb4bca92da20ac5",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0073-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "212e22e875dbd1f413e2c2693e86679a91b4f13b5fe83157af0d2c47785025f7",
+        "resultDigest": "74eb7ef666d64c3c95b760b2e126eb5df94d313ccadb038bacbd2e559a432c08"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 319,
+        "index": 385,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 319, index 385, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0074-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "55e6261991772dac681c2e3d3c9e07099dcdbf9217d5d1c9b1198651492c68ff",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0074-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ed0d78aac39c164ab9f3b7062f74fa44bba3155b8a263bde08eb45f55b16f78e",
+        "resultDigest": "b5eaae8b1ade2134ed4a695b0c0537201036467a696ac6345bf20035b9040c9a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 322,
+        "index": 404,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 322，指数 404，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0075-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "05b813695cda182118906e761fb64a1ad933fd7528149c7987ec1c8204021b9f",
+        "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+      },
+      "reasonCode": "AQI_INVALID_OBSERVATION",
+      "action": "CORRECT_OBSERVATION",
+      "text": "Correct the invalid observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0075-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7fe60008236631e1c6168c5d73dc1e0f4d9dd8b074d206f49010180595464425",
+        "resultDigest": "c18c341a8eb5e073f4659267b4d3b1853c743c107b7f7a04709cd2875b2fbb5e"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 325,
+        "index": 423,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 325, index 423, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0076-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "44590411b4b9792d2ef352839d3babea079bc7decff6275e3b20b4ea08b582ac",
+        "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+      },
+      "reasonCode": "AQI_INVALID_OBSERVATION",
+      "action": "CORRECT_OBSERVATION",
+      "text": "纠正无效观测。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0076-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6882acdbaf2aaad6cb5b20abfedaa6c91b6c461739c14fbd5a7f7229b94f94c4",
+        "resultDigest": "1ed6094d805874214b09911ed2a6d62e8359bcd363cb19ffca93d1eb7833dd40"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 328,
+        "index": 442,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 328，指数 442，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0077-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fb776ee9398436ca54f48cad762e487240cf4178bcfad529321022045ff227e3",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0077-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1f50d8cb9450541ba3abeed78a0348c74769239b8e2670ddfeaf9d4266beccaa",
+        "resultDigest": "c7df5ade9d94a3bbcfbc4f971385774c959551c5ed42d6e275bb2f2dffc8e8ad"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 331,
+        "index": 461,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 331, index 461, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0078-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "11facb3b10b2b3d0f2b7719a1122507e12e37c8471aba24787c0b83b55d8f32b",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0078-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "357ecb05fbc74e9a8109b83f9236db2074b129c290d9901b7574db1fdb21fb32",
+        "resultDigest": "82a3cb8443fc69a5abec25ac6ff0644d799f26dc4ba57b75c2fb6515c14eb8af"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 334,
+        "index": 480,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 334，指数 480，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0079-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6512801e112aeadfd2931d8f464870e3cb3b62f7b856642b7843e6178873648d",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0079-b",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "356be23d8cffbb328f88ccf895c02a277a010a5e38312115f154161ef94b6de7",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0080-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "10a2fb17688d8af4f7ee2b30e86b796af54b038da5c2b7d501ed4d36e6bd4741",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0080-b",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "821adbcd86893c5461b4fd5309ba5adb246904c04c4f6d1cc3a6c3fc282aa024",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0081-a",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "778bf20ff0352918aa20ad0339c8d57cfb73c57943544c1f138a33780f17bd25",
+        "resultDigest": "45983b9441325f129e570eeb6713de4ecd5437af706802e7c3abcfd37fb80748"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 343,
+        "index": 300,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 343, index 300, category VERY_UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0081-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "77ad752be34d927adc5000a619a7db03c71e5979eadab9b6a9302b215128fca4",
+        "resultDigest": "20367a1a6be3af7516e2ad37d73b300a49c27da0ac74244340f8fbe48d9bab09"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 343,
+        "index": 301,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 343, index 301, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0082-a",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b604a7c4ed7f16f10e3e43ee6ef7fe70759fafad0be66f363cb1ce9873b70489",
+        "resultDigest": "e0952a06dbbc4b8cad16140f61460c94a64f4ef79fbfe1569531c25a5cbeb884"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 346,
+        "index": 300,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 346，指数 300，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0082-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8c5cfb2079170f1df38f6fa9d935ebdda5555f852d59b6924b038ed626bd0c5c",
+        "resultDigest": "6a8a460ae089175eb8e6bb7c5d82fb3a1279ef6f90f2a8a8d10ead807be984c1"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 346,
+        "index": 301,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 346，指数 301，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0083-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ec6d740cf43e928e6e22c89f3bdb751aa3c474d82ae591dabfeb9c968868110e",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0083-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b89abd3192429867d131ccb0a6e17f50a94b7a9f665b97aa83700b42afa5421b",
+        "resultDigest": "9106c1b7eb7ecdeb78c9e962de4a68f6ce8b85cec1166e955d5e2b069b1e13d9"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 349,
+        "index": 74,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 349, index 74, category MODERATE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0084-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0b47b08fd819eae1a8864d088b75b671eaa669ce56ee61f03c752f1bb264d20b",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0084-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "af98e46ada48e05fa2448c03f8cf447c7af07d0a744a623ef1abdb335cac06a3",
+        "resultDigest": "a4b0be25d2721463598b460e5ed9d4214e197a73e80f24031ae1a51a1fe9eef0"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 352,
+        "index": 93,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 352，指数 93，分类 MODERATE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0085-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "42fef7b44921dfc1f1bb32ef1cf46534b8be621dce554f19f54852af07b40c79",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "Provide the observation index, day and source."
+    },
+    {
+      "caseId": "r55-air-quality-train-0085-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f438930c25eadcaacfc86deeabb68ec0d41786d7c4a67e3015ab7153584f251f",
+        "resultDigest": "66a37cff3a43f2e7f4786f4d3af0049cc221ff87455ec5ddc3d6144d7fd07605"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 355,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 355, index 0, category GOOD; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0086-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "dcd3f777da1670a33e5a56b21b22d6ea1c797300788f96fce6ea4606249aeed8",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "提供观测指数、日期和来源。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0086-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64523c991a8f14942c06524cd4a873781898a49d8ef40b6745d532ac1f48bdda",
+        "resultDigest": "9cff7b00f7503254771f2f9fc196d228e1ad3c0ce3828cd32bd25b3b0f43835a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 358,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 358，指数 0，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0087-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "31bff2b2f462b6c76f7b878ca4237b56dc0056be12a44568c69046ba6001c646",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "Confirm the scheme and requested observation day."
+    },
+    {
+      "caseId": "r55-air-quality-train-0087-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a34cdd8c8366f1539c3ff1a786db90e254f7e5c0bab89d10a1ee3f30410fca71",
+        "resultDigest": "015350c5f444e4b5b811248ac106e6a34ddcde0084986aa21a752f49a044eba9"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 361,
+        "index": 150,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 361, index 150, category SENSITIVE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0088-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c1b81f93349c2d285a197a76ae14b7c6bd13af4df61b440117f741fcd0e3b352",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "确认分类标准及请求的观测日期。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0088-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3e3bd29fd9bfdf6bcd91a06841bc9d108bb450c24967adb038d7bbefefd5ea14",
+        "resultDigest": "5c4e39a8df8d1e06b502ecdc7c5e5826266aae8ff902ff2027651d599144b08a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 364,
+        "index": 169,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 364，指数 169，分类 UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0089-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9f0558ac34cf0aa44619c2befe0d1b19e9fe8edd7e167b9dc6a8555e584a869e",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "Correct station or classification scheme."
+    },
+    {
+      "caseId": "r55-air-quality-train-0089-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5f4cacb88b202d6feab0e282c486121e4ca9239c511f432edf8b6575c2e48c23",
+        "resultDigest": "fb2bc24fd0347fc68a4ea0af7b425e14bd3c259f0e068a38f970b9c2eca90e54"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 367,
+        "index": 188,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 367, index 188, category UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0090-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "79ff022433dbbeb7da2510e29853278f5ff40f5da10e7e77e328a6f621fb66a9",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "纠正站点或分类标准。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0090-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4fb7bbeb1987eca2b087de43f6a6b90485b4fe8171444a10d66ee2af5b4fb88a",
+        "resultDigest": "c858bb5cba1b43616a20fff0066621263f23750f1d3a37f986aa3d710ec55b7a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 370,
+        "index": 207,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 370，指数 207，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0091-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7b6fdfcfa7678f9d8a6cdb039ff90a57faa373ccd3b458b0c080063fc55b2eb0",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0091-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "535fb9953944d94eff79fd7602b3a63e57e0f2b4fca77939e2888d63a735f9d5",
+        "resultDigest": "2266c17192989aac88d24eb96bf50033c975018203af9ad21217ed0327c96943"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 373,
+        "index": 226,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 373, index 226, category VERY_UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0092-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "26897937d7ab1243620e77277ce81d4419b52adcd71d9a3a215e57d356a8d526",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0092-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2f7e1d866f8b0efde54180b3e89a96d4814b2a590ebe228ed2a00bd8a6fba83a",
+        "resultDigest": "72e7c799899cbe7dc8a2a54ce02002f287d2651682d8db5a421655264b59bbc1"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 376,
+        "index": 245,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 376，指数 245，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0093-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1ae03e09ad01a507e003cf5b1a1ddab8651a6bd9db07eeca0b1ffc9c1619ede6",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0093-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "45d7dca6cbb60355e9b928bb343782a94f37cb7df376a05c85f62e2560ebe5de",
+        "resultDigest": "49d60fef902b02471fc4f0c87fc851cfb6e6fec13d2161614383e67f36f414f0"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 379,
+        "index": 264,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 379, index 264, category VERY_UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0094-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "86221cea94b44d8294c9d6040e0865d4eb8fb0718c6f128e95eebbd9f081443f",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0094-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "79229e06bda8687643ce5065062499d6450b67b0e5be093d73e5269351186850",
+        "resultDigest": "cd2f898728287808c0a0634c4a3835d29ece7b1ab6bccb8c6d48c1adb73cebe3"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 382,
+        "index": 283,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 382，指数 283，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0095-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "eb8bd5024bc0de00b4dc4ffe74198e74372c51f10b72b602a348a3729dd529b5",
+        "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+      },
+      "reasonCode": "AQI_INVALID_OBSERVATION",
+      "action": "CORRECT_OBSERVATION",
+      "text": "Correct the invalid observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0095-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "45e17c2e780cfc919d11db9b1109d0c9a513de5f5636817309c7f51668a06165",
+        "resultDigest": "b388c8988e729affcf74c5b235762f7dd6b525f46138dc74dea3be72ead959ee"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 385,
+        "index": 302,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 385, index 302, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0096-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1ce813854fc75e22902e3ad2e734b8885c98785fd1ed174840a9af6482d11467",
+        "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+      },
+      "reasonCode": "AQI_INVALID_OBSERVATION",
+      "action": "CORRECT_OBSERVATION",
+      "text": "纠正无效观测。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0096-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f5240c327d6e3ebc68a7af7cfff16fdd1be6893dbeafbd8e111939c2e15d2333",
+        "resultDigest": "aeaa27d3b0a44ec8a5af66910983ec1d173c4bc44b2d36ceb72ca22d703c9219"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 388,
+        "index": 321,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 388，指数 321，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0097-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7f0cc1250b6d25786fa98f12e0bde13295324f3182cc03b247d1caadaf4b08d5",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0097-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4f1916c43851a692c7e35bd84c6b0233c864c2c342a01d01e96d994f9a3a71ef",
+        "resultDigest": "a20f83087729693e1f8ad4f4d66887ccd8b95aa2ce20b9d212eeaac0a46a9f63"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 391,
+        "index": 340,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 391, index 340, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0098-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2e2fc166822066e97bf9601340e92b17df8074f6063902af560cf92d5126c561",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0098-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e669670251664109c217df8604c106a4ba7ac1e68d3a2340b8a28af8366c2b9f",
+        "resultDigest": "febe6a2a2d3c31dd0c709e7c06421d806b26cc056c096e30c7b7791a21f5ef1e"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 394,
+        "index": 359,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 394，指数 359，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0099-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "eea70f1afeb5998b5ad14e216756542774c69ff3b64f963171860a77039b5e46",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0099-b",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7c469159e85bbf95239171e694277e091b1bac0bfa13a6faad239efd4e89f28e",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0100-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c3419f8175266cea58f4ae47255fd9563e53dbb6a724517e947103fc5331f00a",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0100-b",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2cf75ac2cd609a0f162de6a67cc3788b374995c1f7feb64eeb1ccb598b586c90",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0101-a",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0251033801a029a47988955af0f15fccce0fa34a87e7ffcc4549eb6e5416272d",
+        "resultDigest": "2ebb31c6e88a8767453af6daa3ab9d6e0dfac6008333aaf78a354aa85e80b88d"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 403,
+        "index": 50,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 403, index 50, category GOOD; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0101-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "92660ba44138c0cb6752d4f8a7d706749f7517d20cf3637ffb34b3f3a299f13c",
+        "resultDigest": "b46deb5d916bbdd81e0238246af6f38727e4b540f90b5dce5d7aa2d7412b729f"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 403,
+        "index": 51,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 403, index 51, category MODERATE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0102-a",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2691d552b545b2812ba109ba911fb078a24386322444e3d7bcb6af068cbd0c93",
+        "resultDigest": "a0eb475a17fd4630bf3db3ba18e20a5b77f934430a48fa8627f7b6ce68728821"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 406,
+        "index": 50,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 406，指数 50，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0102-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "accdb02169866ecc0b8410f2c0be95819f21c0256dbe9607604fe67321ffa27b",
+        "resultDigest": "00c02e8b6501cdfd02ef1da8752dcedcb54bdf1a3caf2f5caf6a52b7a235a69b"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 406,
+        "index": 51,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 406，指数 51，分类 MODERATE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0103-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "90b93ed79a4ce048b91886009c7a94dbc00b38abfc6e81c94cdfed18938a2422",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0103-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e8ddc6cbbf24e7a74c7490b60ff04410e3a71daf08ca01dc334e673d47d30242",
+        "resultDigest": "64462fec9eed17164d804596d4498233410b1cadd7efbedcbcf9e542807c6095"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 409,
+        "index": 454,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 409, index 454, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0104-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "48ae0d842c14448b3e597792d81cb04b0910c4844ec4ed800d335a4313db708f",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0104-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7d4b47c5b3f7ee0beafcb0d53d1c50608ccd60eecbc9d20147890e0884c3be82",
+        "resultDigest": "772b77de65de137ace9ac718bf27847abd523727ed76d551a0e128fa3b558e68"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 412,
+        "index": 473,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 412，指数 473，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0105-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5e2cd8e7e427be9747985e6c3c186d9abcc6e861289056b4442c981079111777",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "Provide the observation index, day and source."
+    },
+    {
+      "caseId": "r55-air-quality-train-0105-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "12a642da540af6926a9c050c268cae6a8d879070dee1ed96b2306f7999d1db49",
+        "resultDigest": "1b9bea8d360ad5e492bc7f756a5d975ed6d58396489a72d8d0749bed5a982b87"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 415,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 415, index 0, category GOOD; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0106-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aafa6b1ecb0dcb962e0d47907925e80f4f8a7db15319a55e7e4148d063710c3a",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "提供观测指数、日期和来源。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0106-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ef8cee450a226f137f1fb43af37f491f8b7ad031bea01ef818a024a043e9171b",
+        "resultDigest": "4d2cb26616752388f1a16165ac9100fb4a38b6d47db617ebd496088129f4f0cb"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 418,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 418，指数 0，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0107-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e8d6f0615c2ad422980fcaabd0bf34b9b6fc33684b07e759b9ac87ef6c41dac9",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "Confirm the scheme and requested observation day."
+    },
+    {
+      "caseId": "r55-air-quality-train-0107-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "80bfe109c5696852dca04bc889acda3c988aae50fa834d820c588483e9958bb1",
+        "resultDigest": "c45e9f5cad4d0757989d9a9827b24b6a8a93e347dc0e0d666372ab908e0ab9b7"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 421,
+        "index": 29,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 421, index 29, category GOOD; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0108-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "241a30392b0a6fbeffc3815ad3ffcc7f25188b4e3a6f6211da604220875802d4",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "确认分类标准及请求的观测日期。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0108-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1e0304e8a4f7f59a922dacd3cafbc41d55c932e2e782f389c6528f00226008a2",
+        "resultDigest": "2e7792e28a4dc4a946311afea978d66336d38f1a9d6529071ba429cffbf65b99"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 424,
+        "index": 48,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 424，指数 48，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0109-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bff38489330d9247c65ddac08326a37a844bd7ab78a8b33fa794597a916dc74b",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "Correct station or classification scheme."
+    },
+    {
+      "caseId": "r55-air-quality-train-0109-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1eed7c4ca3b20c21521f5c10bc4c8ab9a5491cbc27cc621f5f9d7819c141b7c7",
+        "resultDigest": "c13b9d8b746f451e740b57256ba0e6487bb563e62b3bfeb4f3372dec1c9b7d28"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 427,
+        "index": 67,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 427, index 67, category MODERATE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0110-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8a9a3b92325d8d6d381ba887cb8bb226408edc2145506369a3038886afd9a619",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "纠正站点或分类标准。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0110-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d86e61fe0a58ca9660b19df959403d690f686f38f552618099b08d1250e4e5b6",
+        "resultDigest": "99d026918c5e3ebf7d1834745a13e51cf618be3305d6fab245641272916d43eb"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 430,
+        "index": 86,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 430，指数 86，分类 MODERATE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0111-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9745719509108a8d49e3ffb480c568a76b8eb8f0c09f4cff2901e16b393525fa",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0111-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b621f2f2bcf9ea94085582b833890a85b7f46e59bacea7818f42ec4e8e6838df",
+        "resultDigest": "7d5b5b106132264eca235ab9a025e404ed635c77b732155ab3fbd41dcc42837d"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 433,
+        "index": 105,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 433, index 105, category SENSITIVE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0112-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "71bc76f6c412a6c04d60a86e503bd785b40dd83fcb526d425227aabd7e37cc1d",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0112-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "90cad032f16a0a454a948cc4a86b4fc2b3b5e4b9b00c4f2a6a96c5a40b2820cf",
+        "resultDigest": "d7451bd2c17edb5e9dcd7a309c17736fd717f1fea1fbbdef8bf69a666b721774"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 436,
+        "index": 124,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 436，指数 124，分类 SENSITIVE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0113-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1f60f7c517b163bde9b381e89f5f9e8393b13e0d9699a905190f33a8a1cd1621",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0113-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64982ec8d0c0821ed765bd6d689416d96da3b18254bfa2dc6a5cd1ffa55d6674",
+        "resultDigest": "8ead7a91b87fb352a5b07b657e98b6c109ac0cd14bf42e41a3057c33c6f04cc9"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 439,
+        "index": 143,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 439, index 143, category SENSITIVE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0114-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3ad82907ad1e66aa05325404d685b6526fc1f871db31b764dd712f8db44d8757",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0114-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1d261bac92c13cb203d2abe7e773aab1dacb003c91102d549a35a0819b7227b7",
+        "resultDigest": "01688d37767cdb01989176ac5578dbe18f2c7edfff2f9813d273fc522ec03e0a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 442,
+        "index": 162,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 442，指数 162，分类 UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0115-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3cbe654ebb020abf2f8632bb1a6863153701e0a76aa4e25b127a68fe54ad45e6",
+        "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+      },
+      "reasonCode": "AQI_INVALID_OBSERVATION",
+      "action": "CORRECT_OBSERVATION",
+      "text": "Correct the invalid observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0115-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9110ce7cd05ef91176af32c309251287de5594db159dcaad8dacbc0b6bbe6677",
+        "resultDigest": "f3c50eca43ae4a8850cd9783dc60798580ee97bdfdec4d61c2c135c3a5308476"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 445,
+        "index": 181,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 445, index 181, category UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0116-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8b53de34910194a2645567ab3bb8d837869e9aee623c34f2e73050bc184eadb0",
+        "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+      },
+      "reasonCode": "AQI_INVALID_OBSERVATION",
+      "action": "CORRECT_OBSERVATION",
+      "text": "纠正无效观测。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0116-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "51750ba4e8d04c84e9ce6b00f07c899882909ace8c55d1972dedcd865c8d096c",
+        "resultDigest": "e3e27182422670eebdf5a0fa069c719fc056a0b58d3dc09ab8b1b6e6cb9b140a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 448,
+        "index": 200,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 448，指数 200，分类 UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0117-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "95c9a230b19970b179924f42f80f23b42940c5f5e94436fbfa54ce8823250d73",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0117-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "40faff3ba2bedbc467989a0f57a60eaca09c497ef50044a61a0998c86b1d7e46",
+        "resultDigest": "8b19aebe767d673c6fde776c92760276493ca53f875b7b2871396b002a26985b"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 451,
+        "index": 219,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 451, index 219, category VERY_UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0118-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "411557f4213b4cb57fe45c5a60f8eff6126955748056c19ebcc3d0647da4fb55",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0118-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8c193cd065cf12842596e9d40b32652eb6d960dea191bb26aff1c1b4c82a0deb",
+        "resultDigest": "e5c2ec46bc784e2912d70b43fedbf6420388a7fb4ae50a51d47aa27649095d61"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 454,
+        "index": 238,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 454，指数 238，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0119-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b5814c469c34f044223fa63ae027fe44a46f328d47d5badf99f45b34e4158780",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0119-b",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3cf37b853636400435057edc4064585dae0a25c370fe6c6e6fb2cf91950c6577",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0120-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "499b346d12d29137bf8d459a08ccbe8dc4927578bda7e63b2ee3e6a2c8f20cb4",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0120-b",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3f2cb51aa32526541641682fdb70c87b1362249e10b608b9d4edc1baabfa4bf3",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0121-a",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "495970e1762a90cd9376c7ffad646a12ca3794508da0048f2a840aab1ecce862",
+        "resultDigest": "81628725fbbe1724231e3b490cc4f058b36ca2a7d8f63fd6aa975e1482c24cb9"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 463,
+        "index": 100,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 463, index 100, category MODERATE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0121-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64e851af48212ad1c1a77d85b9afdeba5cd6d9548e7b1dcff453df1955ebbd00",
+        "resultDigest": "13c23c42e7c5b6a8614b051c3e4c163571464d029e2ef67dd61e6ed5cba33009"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 463,
+        "index": 101,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 463, index 101, category SENSITIVE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0122-a",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e29cdc1233ce5388a58007e7239e6d0ebb073bbc360917cabf111c1247e42e64",
+        "resultDigest": "7be890bb888995e747894812e2b94b10585a8f6730cb80d09cfe41e2aad801c1"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 466,
+        "index": 100,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 466，指数 100，分类 MODERATE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0122-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "984396ae5b371e41e8c0658cd938b5602f41812b3f32bcd0e0f621728ca54140",
+        "resultDigest": "d5b74e796b322e159d7a9ac42239cc5f0eae62b8b8657157bc1fc7e6ca1c7a8d"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 466,
+        "index": 101,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 466，指数 101，分类 SENSITIVE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0123-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e6f6ef1875b6518b49f5875cd63db7ad14baa4ca94aacafbf6fbd43067911ebc",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0123-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "94a259d488c92538bc6b4c288164735988b51daa696cb72b62c125af2e06ef70",
+        "resultDigest": "290416d764411d69ab8f433e4602565e4fe57770fe2b27f79dd043aeb60ed9ff"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 469,
+        "index": 333,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 469, index 333, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0124-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a8108fe640488f9f2000bb3f24ee1822170aabda1e184464ea35c0e614321fb0",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0124-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "eef00000404e47351806713a0fa5237629afc316717424d292e5fc82eb0fb4e8",
+        "resultDigest": "72b6912dda7c17088563b73e9a74a0513705d7e2926802cdaa3a728043b4f78e"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 472,
+        "index": 352,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 472，指数 352，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0125-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1859ab5b89caedcc77cca2f636c9d828802091d880f4be8f7f00b21d36bf8fb4",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "Provide the observation index, day and source."
+    },
+    {
+      "caseId": "r55-air-quality-train-0125-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "766413576dd6cd4e0515d3a5a9c09c00642cdf4c0649d1a83110b93978fdf306",
+        "resultDigest": "4fcdb753df1362d44007fcf88d4a5347e878e44684dabdf1cb71c1d2dff3c36e"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 475,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 475, index 0, category GOOD; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0126-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "994a8748c0a5ad35ab29014900d90fa40cec56f41a55456748c1982d0a02a581",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "提供观测指数、日期和来源。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0126-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "194a75be65462e7c8381a9e97a8a9701c821c450a65fe4bbb40bfd76ac97f347",
+        "resultDigest": "65aaf0f46e997358d81bb29c9ce68ef4ec33cb1c473ad98e25ca88bb8887b1de"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 478,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 478，指数 0，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0127-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a1031b54aa7ded8e9087eb52ced89ae711389f0d355497d6f4791a5bdc73ed51",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "Confirm the scheme and requested observation day."
+    },
+    {
+      "caseId": "r55-air-quality-train-0127-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0b586d5ad6e7fc1122af6a9e42bb52bc5a1f8fb602905e5efff27d303de80309",
+        "resultDigest": "f5bde1367e709cb909440b9e6c572b17258d03af162848224cd6d8bad1107168"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 481,
+        "index": 409,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 481, index 409, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0128-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "518f9ea7202301c790c310d92d0bedd9d5fd4b525f0c92327d7474bec0e98639",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "确认分类标准及请求的观测日期。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0128-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c2f1979f23f693aff1e73377cf90df88c7f03bc09358e3200072033ba367b96c",
+        "resultDigest": "55b7e2d4e697f36d13e334aab7e457186933b9175eff6edde46699a65d8f6717"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 484,
+        "index": 428,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 484，指数 428，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0129-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f43cc5864778055178c5c5031efa3bccf9d4b4b5406d3d4fea00d2062ded9991",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "Correct station or classification scheme."
+    },
+    {
+      "caseId": "r55-air-quality-train-0129-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "87b768e4263f48f9f97225799c08e9ec99adabd58d26423fe87d36ee7198a253",
+        "resultDigest": "a49cfbebc3955f7f393aaa6ffa0a966f059973a879f180ca21f35e764231afca"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 487,
+        "index": 447,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 487, index 447, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0130-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "464a74cda4765833fc5c071a4d2761323c6bcd7e31a9b476f62414f6db13752b",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "纠正站点或分类标准。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0130-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cadede788b3d9e269c7e13df3865f15f733bc05f7e0186b02ab03cf11867c584",
+        "resultDigest": "613e7182fcb099f23e8a05d13cfd8bd92b0f1eefc7320454f83906a18562d05a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 490,
+        "index": 466,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 490，指数 466，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0131-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5b124dfb003ca46428c61d4f175386268ccb7d9ed686f63de507b21fa7c3123b",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0131-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e365cca8b3c277599b043ee2132d4e97911b5599253354af5292b3eecc242414",
+        "resultDigest": "263d69aac6d6339b473c9a4d6b21faaae65bf1a180195f7fb9ad755578701922"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 493,
+        "index": 485,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 493, index 485, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0132-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9b846ea0e4d07e8e7393c7525efc3b7e176dd9eebc6a31774e25649f4bfc18a7",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0132-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d4b8be9e2ac3f2b36b95511078531b40a557d7a8e5196f860bce7f1c0584c449",
+        "resultDigest": "88a78ec3fd0a7adb38da6c2c781cc6b2a697612ce1cd8b55e0ae2b4acee15edc"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 496,
+        "index": 3,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 496，指数 3，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0133-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "363489105abcbb64e94d32082632cf98e42e780d06a11d460e3b252e631d2b5d",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0133-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "810cefa88a5cb93f7d8cc82b1dd9b584d711ae34fd2eacdc88e353e4515be2b5",
+        "resultDigest": "66d508788975a400de6e5b815a275abf38cd38809f12ebcc8dd96953081f3716"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 499,
+        "index": 22,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 499, index 22, category GOOD; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0134-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "883e4123a679efe619a8f641e8b14e20f6527e6e1974cf4ce703944c70895006",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0134-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0a9adfc2852b5185e8fec1c1ddae79811557c995a0f762d6a144310de1b0e9b9",
+        "resultDigest": "82d80b23fe1c2b48acb85cb6f0905882c048f8027b0004636f9780da46aed96a"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 502,
+        "index": 41,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 502，指数 41，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0135-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "77545c4cf90bda9d288bd0d2517df10952b0dcd201817904daceab6996befc46",
+        "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+      },
+      "reasonCode": "AQI_INVALID_OBSERVATION",
+      "action": "CORRECT_OBSERVATION",
+      "text": "Correct the invalid observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0135-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "661f2e7c9dff07caf40b358893c6b8fa4abe233a13180bff37a4b725209b56ff",
+        "resultDigest": "03203f81554c9cdf1857ccacc6c1c2a64d7cad32a4a0e4b36f37975c675d5907"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 505,
+        "index": 60,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 505, index 60, category MODERATE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0136-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bd602f91b4f042295b54ef076f7b10d49581046a6cbcf1e4a6312efc07e2a452",
+        "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+      },
+      "reasonCode": "AQI_INVALID_OBSERVATION",
+      "action": "CORRECT_OBSERVATION",
+      "text": "纠正无效观测。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0136-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e8067e6fee89fe877a8e953eb8273fae606c6f416c4a6479b26aea6beb0ee3ce",
+        "resultDigest": "e53999be1fab4139a38205831f699426a0c25a4572578aacbe38fdbd6f37f782"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 508,
+        "index": 79,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 508，指数 79，分类 MODERATE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0137-a",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3153b470c5d0b4babff42d78dd527b4f0a2d7c2aab27afe09b931a88834721b2",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0137-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "efabf4689e52b8dec806dd142ca21606e69ac2169c3e4622ff4cb5c39582f96a",
+        "resultDigest": "e35fb18d46b55e7dddcbd4e453568fe2f1f897d869eb6a38bb05bff2a960d9a7"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 511,
+        "index": 98,
+        "category": "MODERATE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "MODERATE",
+          "min": 51,
+          "max": 100
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 511, index 98, category MODERATE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0138-a",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "83b4471be04c9171cb919cbc512d5bba8d6baa920a2ad48ffe07ec37a5c20cda",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0138-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b97fada7eeedf4c43a6f8115fcee9b62f7760fc5958428ed2894756a096ddb00",
+        "resultDigest": "a4dd43e66ab0a5f4f375eb1c6cfe37e063daed21d863334632e0d904ce1da916"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 514,
+        "index": 117,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 514，指数 117，分类 SENSITIVE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0139-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "11af5736ec44f5399b1bc6be36011c49dfb9372e8479655d1f57747a21ba42b4",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0139-b",
+      "status": "UNKNOWN",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f1ef434903a5035830058b77ff4bd73e5a3d674b2d8805ddb3c6c0b559b3d420",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "Verify the observation day, source and supported index range."
+    },
+    {
+      "caseId": "r55-air-quality-train-0140-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "542e06b6609976f0d216d2978bd3c4cddb8fb0e324f0a99e3af15eb99d01b16e",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0140-b",
+      "status": "UNKNOWN",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5d08e49882ec32b46f48ac2b3a1d2e53c3f99a4097f69163be0de05dc7791b34",
+        "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+      },
+      "reasonCode": "AQI_FACT_UNRESOLVED",
+      "action": "VERIFY_OBSERVATION",
+      "text": "核实观测日期、来源和支持的指数范围。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0141-a",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cae9f8a2b48323335d0847c9ee7a1b5988d20d804ea9f5f22fec1e256cba7afb",
+        "resultDigest": "acb128e39fde0c1dbca50a6bd7de7dce1e3459657fc2003b41683516d0c45380"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 523,
+        "index": 150,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 523, index 150, category SENSITIVE; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0141-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "372a10bb240614be27b53cfbd68aef017e0d97e5096c9a30df331d830008f754",
+        "resultDigest": "176fed2f6e0d598500f78823f35ae4c75a9609d96bd450f13d63db50c8205330"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 523,
+        "index": 151,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 523, index 151, category UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0142-a",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a079c6eb0195b42cba58a2590736557f02b18746d007472216dc7c158e19991a",
+        "resultDigest": "d5e796edd0abf8bb8c81ab8d0f6696a2cb9187aee446966c066bc0cb82c406f0"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 526,
+        "index": 150,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "SENSITIVE",
+          "min": 101,
+          "max": 150
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 526，指数 150，分类 SENSITIVE；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0142-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a45dd26e13856d21a338000861b16bc6b5b2e03233717c27d1ac82b8b7d4b71a",
+        "resultDigest": "944fa5f8b4ff3471e012a98de2414cb293675958d18f97b3b25bfeaee85c0c70"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 526,
+        "index": 151,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "UNHEALTHY",
+          "min": 151,
+          "max": 200
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 526，指数 151，分类 UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0143-a",
+      "status": "WAIT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2d7f0982391eacbda1e1baea08ba35b3859be8e006df23e71dfe625513d5cdc6",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "Wait for the requested observation; no category is reported."
+    },
+    {
+      "caseId": "r55-air-quality-train-0143-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "785228e8cec828b3b5fd02f67e51bac64010bd2bb713fadf9558c85891406389",
+        "resultDigest": "a8f0656e8c6929ca12ad2c25a80b9890a9e628a628af8334ae84a28fbf5ee2df"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 529,
+        "index": 212,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 529, index 212, category VERY_UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0144-a",
+      "status": "WAIT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "37de5265dc85dfbc52b9b968ea0b0880e033156276efad78adc76be6bd5dfc8c",
+        "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+      },
+      "reasonCode": "AQI_OBSERVATION_PENDING",
+      "action": "WAIT_OBSERVATION",
+      "text": "等待所请求的观测，不报告分类。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0144-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c1ab7be660a0b5334a1401c509336cde111e67737f4f8fb457747ab4ac0edd3f",
+        "resultDigest": "0ab904d49bfd0165cd20e67df951bc2297d0a1a36777bbf13398b679adcca42c"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 532,
+        "index": 231,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 532，指数 231，分类 VERY_UNHEALTHY；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0145-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3542fddc37edf0ba8877a37e16381fc9aea90e2be199a2639a123e44751eede8",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "Provide the observation index, day and source."
+    },
+    {
+      "caseId": "r55-air-quality-train-0145-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1c270fd9764737517d13e46f26711223f9bb06ed0a5d5cb47376a98cf17f46a6",
+        "resultDigest": "aafe5b858dfbe8ce08a13623eb12e1a66d1aca7be2165bbfa611142c8b603d57"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 535,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 535, index 0, category GOOD; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0146-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9e22aaabad908a623f12a351b980ec013204418afc4ea270551160c08472f832",
+        "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+      },
+      "reasonCode": "AQI_OBSERVATION_REQUIRED",
+      "action": "REQUEST_OBSERVATION",
+      "text": "提供观测指数、日期和来源。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0146-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d01552375a5bbfe182f4b09f749b0da93443fa91977871844beeacafd46c8d52",
+        "resultDigest": "1b9838eaa1d8f4adc7f287a88d80f836ff24b56dafbae78e3fae6883c7d48e4c"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 538,
+        "index": 0,
+        "category": "GOOD",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "GOOD",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 538，指数 0，分类 GOOD；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0147-a",
+      "status": "ASK",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f27bd125ab80e5ad86a6aafc265ed5dfdac01524df3f0c65877f048e5873df6e",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "Confirm the scheme and requested observation day."
+    },
+    {
+      "caseId": "r55-air-quality-train-0147-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5416a2808bda1b9148ccdbc8d302211c72866a46b730adee0d159c179b583460",
+        "resultDigest": "0b610a277f12345af4b0fb18379ac76c324e4b7d3255fd240f78f0c52032b2d4"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 541,
+        "index": 288,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "VERY_UNHEALTHY",
+          "min": 201,
+          "max": 300
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 541, index 288, category VERY_UNHEALTHY; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0148-a",
+      "status": "ASK",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2d11401212512e7c7295dfdcdc0cfbdd5146ddccae3e30a527208c7cca86d016",
+        "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+      },
+      "reasonCode": "AQI_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "text": "确认分类标准及请求的观测日期。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0148-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "724f59442bdbdafab9b35854e9a3b9cee631c299782d137a3df86d1624a3f977",
+        "resultDigest": "ce53f43c3176cbb4c669ed880bb5251b9eb806a54c7b69c3dd65ad230f0217a9"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 544,
+        "index": 307,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 544，指数 307，分类 HAZARDOUS；观测来源 example-observation。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0149-a",
+      "status": "REJECT",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "92400b7386597e54f1c130c16a37bc50fd75361a41aa8072cf750a533691ce05",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "Correct station or classification scheme."
+    },
+    {
+      "caseId": "r55-air-quality-train-0149-b",
+      "status": "COMPLETE",
+      "language": "en",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e568fe9e9ece437a4762aff1d3fa873d2a3076feaab45dd16628cc1d49dd7675",
+        "resultDigest": "821cf0e22701456cdc34564529327fda0be115ff7e09d82fb26ef75ffbe13a34"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 547,
+        "index": 326,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "Synthetic observation: station fixture-station, logical day 547, index 326, category HAZARDOUS; observation source example-observation."
+    },
+    {
+      "caseId": "r55-air-quality-train-0150-a",
+      "status": "REJECT",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "706e64b488ca03b1ae9f91c60048c96ea47e3b11cbdcdaf84fede32953cff0df",
+        "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+      },
+      "reasonCode": "AQI_SCOPE",
+      "action": "CORRECT_SCOPE",
+      "text": "纠正站点或分类标准。"
+    },
+    {
+      "caseId": "r55-air-quality-train-0150-b",
+      "status": "COMPLETE",
+      "language": "zh",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b97d4fb96d4205c628ec5fbf8a7592c42f310259c287c7468df4b320eed3c9ca",
+        "resultDigest": "edaca25463afc1bed8ea2daf9156db28674bb64b7f4bcaeec93d2e9aaa3d1536"
+      },
+      "action": "REPORT_OBSERVATION_ONLY",
+      "facts": {
+        "station": "fixture-station",
+        "day": 550,
+        "index": 345,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation",
+        "rule": {
+          "category": "HAZARDOUS",
+          "min": 301,
+          "max": 500
+        }
+      },
+      "ruleSource": {
+        "url": "https://www.airnow.gov/aqi/aqi-basics/",
+        "scale": "https://www.airnow.gov/national-maps/",
+        "captured": "2026-11-24"
+      },
+      "text": "模拟观测：站点 fixture-station，逻辑日期 550，指数 345，分类 HAZARDOUS；观测来源 example-observation。"
+    }
+  ]
+}

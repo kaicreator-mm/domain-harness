@@ -1,0 +1,86 @@
+{
+  "status": "REVIEW_REQUIRED_NO_SEAL_NO_SCORE",
+  "rawCases": 450,
+  "excludedCases": 338,
+  "confirmedQuarantine": 2,
+  "temporaryHold": 336,
+  "dev64Unchanged": true,
+  "exactTaskPairGroups": [
+    [
+      {
+        "family": "r55-cat-train-0041",
+        "split": "train"
+      },
+      {
+        "family": "r55-cat-train-0121",
+        "split": "train"
+      }
+    ],
+    [
+      {
+        "family": "r55-cat-train-0042",
+        "split": "train"
+      },
+      {
+        "family": "r55-cat-train-0122",
+        "split": "train"
+      }
+    ],
+    [
+      {
+        "family": "r55-cat-train-0049",
+        "split": "train"
+      },
+      {
+        "family": "r55-cat-train-0129",
+        "split": "train"
+      }
+    ],
+    [
+      {
+        "family": "r55-cat-train-0050",
+        "split": "train"
+      },
+      {
+        "family": "r55-cat-train-0130",
+        "split": "train"
+      }
+    ]
+  ],
+  "crossSplitRequestGroups": [
+    [
+      {
+        "family": "r55-cat-train-0008",
+        "split": "train"
+      },
+      {
+        "family": "r55-cat-dev-0016",
+        "split": "dev"
+      }
+    ],
+    [
+      {
+        "family": "r55-cat-cal-0009",
+        "split": "cal"
+      },
+      {
+        "family": "r55-cat-dev-0030",
+        "split": "dev"
+      }
+    ],
+    [
+      {
+        "family": "r55-cat-dev-0010",
+        "split": "dev"
+      },
+      {
+        "family": "r55-cat-train-0021",
+        "split": "train"
+      }
+    ]
+  ],
+  "crossSplitQuestionGroups": [],
+  "policy": "Full candidate slot realization does not establish semantic independence; all new cases held, no model or D0 scoring.",
+  "dispatch": false,
+  "fit": false
+}

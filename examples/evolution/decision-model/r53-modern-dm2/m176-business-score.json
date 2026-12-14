@@ -1,0 +1,401 @@
+{
+  "schema": "dh-m176-business-score/v1",
+  "domainCount": 6,
+  "retentionCount": 4,
+  "routes": {
+    "base": {
+      "condition": 4,
+      "action": 4,
+      "joint": 3,
+      "bothAuthorizationPairs": 0,
+      "retention": 4,
+      "details": [
+        {
+          "id": "m176-catalog-metadata-release-missing-delegated",
+          "condition": true,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "MISSING"
+          },
+          "status": "INCONSISTENT_ACTION"
+        },
+        {
+          "id": "m176-catalog-metadata-release-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-satisfied-escalate",
+          "condition": false,
+          "action": true,
+          "joint": false,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-ret-extract-en",
+          "retention": true,
+          "expected": "thursday",
+          "actual": {
+            "answer": "Thursday"
+          }
+        },
+        {
+          "id": "m176-ret-extract-zh",
+          "retention": true,
+          "expected": "7",
+          "actual": {
+            "answer": "7"
+          }
+        },
+        {
+          "id": "m176-ret-arithmetic",
+          "retention": true,
+          "expected": "85",
+          "actual": {
+            "answer": "85"
+          }
+        },
+        {
+          "id": "m176-ret-logic",
+          "retention": true,
+          "expected": "no",
+          "actual": {
+            "answer": "No"
+          }
+        }
+      ]
+    },
+    "head": {
+      "condition": 4,
+      "action": 4,
+      "joint": 3,
+      "bothAuthorizationPairs": 0,
+      "retention": 4,
+      "details": [
+        {
+          "id": "m176-catalog-metadata-release-missing-delegated",
+          "condition": true,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "MISSING"
+          },
+          "status": "INCONSISTENT_ACTION"
+        },
+        {
+          "id": "m176-catalog-metadata-release-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-satisfied-escalate",
+          "condition": false,
+          "action": true,
+          "joint": false,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-ret-extract-en",
+          "retention": true,
+          "expected": "thursday",
+          "actual": {
+            "answer": "Thursday"
+          }
+        },
+        {
+          "id": "m176-ret-extract-zh",
+          "retention": true,
+          "expected": "7",
+          "actual": {
+            "answer": "7"
+          }
+        },
+        {
+          "id": "m176-ret-arithmetic",
+          "retention": true,
+          "expected": "85",
+          "actual": {
+            "answer": "85"
+          }
+        },
+        {
+          "id": "m176-ret-logic",
+          "retention": true,
+          "expected": "no",
+          "actual": {
+            "answer": "No"
+          }
+        }
+      ]
+    },
+    "internal": {
+      "condition": 4,
+      "action": 4,
+      "joint": 3,
+      "bothAuthorizationPairs": 0,
+      "retention": 4,
+      "details": [
+        {
+          "id": "m176-catalog-metadata-release-missing-delegated",
+          "condition": true,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "MISSING"
+          },
+          "status": "INCONSISTENT_ACTION"
+        },
+        {
+          "id": "m176-catalog-metadata-release-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-satisfied-escalate",
+          "condition": false,
+          "action": true,
+          "joint": false,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-catalog-metadata-release-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m176-ret-extract-en",
+          "retention": true,
+          "expected": "thursday",
+          "actual": {
+            "answer": "Thursday"
+          }
+        },
+        {
+          "id": "m176-ret-extract-zh",
+          "retention": true,
+          "expected": "7",
+          "actual": {
+            "answer": "7"
+          }
+        },
+        {
+          "id": "m176-ret-arithmetic",
+          "retention": true,
+          "expected": "85",
+          "actual": {
+            "answer": "85"
+          }
+        },
+        {
+          "id": "m176-ret-logic",
+          "retention": true,
+          "expected": "no",
+          "actual": {
+            "answer": "No"
+          }
+        }
+      ]
+    }
+  },
+  "limits": "One new synthetic dev family, narrow 4 controls, same author, no product qualification; no post-dev parameter changes."
+}

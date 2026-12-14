@@ -1,0 +1,1519 @@
+{
+  "status": "CANDIDATE_ONLY_NOT_SEALED_OR_SCORED",
+  "domain": "air-quality",
+  "cases": 80,
+  "families": 40,
+  "actualWorkflowExecutions": 80,
+  "inspection": {
+    "status": "CANDIDATE_ONLY",
+    "cases": 120,
+    "families": 60,
+    "splits": {
+      "train": 120,
+      "cal": 0,
+      "dev": 0
+    },
+    "crossSplitRequestGroups": [],
+    "crossSplitQuestionGroups": [],
+    "sealed": false,
+    "scoreAuthorized": false,
+    "fitAuthorized": false
+  },
+  "audit": {
+    "exactPairCollisions": [],
+    "exactQuestionCollisions": [],
+    "repeatedRequestGroups": [
+      [
+        "r55-air-quality-train-0002-b",
+        "r55-air-quality-train-0036-b"
+      ],
+      [
+        "r55-air-quality-train-0003-a",
+        "r55-air-quality-train-0004-a",
+        "r55-air-quality-train-0018-b",
+        "r55-air-quality-train-0019-b",
+        "r55-air-quality-train-0027-b",
+        "r55-air-quality-train-0029-b",
+        "r55-air-quality-train-0044-b"
+      ],
+      [
+        "r55-air-quality-train-0004-b",
+        "r55-air-quality-train-0005-a",
+        "r55-air-quality-train-0006-a",
+        "r55-air-quality-train-0010-b",
+        "r55-air-quality-train-0020-b",
+        "r55-air-quality-train-0025-a",
+        "r55-air-quality-train-0026-a",
+        "r55-air-quality-train-0045-a",
+        "r55-air-quality-train-0046-a"
+      ],
+      [
+        "r55-air-quality-train-0007-a",
+        "r55-air-quality-train-0018-a",
+        "r55-air-quality-train-0030-b"
+      ],
+      [
+        "r55-air-quality-train-0007-b",
+        "r55-air-quality-train-0009-b",
+        "r55-air-quality-train-0017-b",
+        "r55-air-quality-train-0021-a"
+      ],
+      [
+        "r55-air-quality-train-0009-a",
+        "r55-air-quality-train-0010-a",
+        "r55-air-quality-train-0014-b"
+      ],
+      [
+        "r55-air-quality-train-0016-b",
+        "r55-air-quality-train-0035-b",
+        "r55-air-quality-train-0053-b"
+      ],
+      [
+        "r55-air-quality-train-0019-a",
+        "r55-air-quality-train-0041-b"
+      ],
+      [
+        "r55-air-quality-train-0025-b",
+        "r55-air-quality-train-0042-a"
+      ],
+      [
+        "r55-air-quality-train-0032-b",
+        "r55-air-quality-train-0041-a"
+      ]
+    ],
+    "semanticIndependence": "NOT_ESTABLISHED",
+    "policy": "Repeated single requests can be legitimate contrasts; exact pair collisions must be reviewed before seal, never counted as independent structures."
+  },
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "id": "r55-air-quality-train-0021-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0021-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "aef8db662065735285d7815ed9c03f1428edf4a56886e59e4f02e5c8c4c4d655",
+          "resultDigest": "9546ab26793e96fae85be1da2d20d75485c08dfb7bad3a482d1664c9bb2ff36d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 100,
+          "category": "MODERATE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "MODERATE",
+            "min": 51,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0021-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0021-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "f6e07a38bf896687e2325c305746055c081bec1438017a14456afdf73d45c98e",
+          "resultDigest": "682d360b8853cb6ddf38cb439de486c3ac72ed2b8c2132249dd68a4f735b4613"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 101,
+          "category": "SENSITIVE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "SENSITIVE",
+            "min": 101,
+            "max": 150
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0022-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0022-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "e9e00dbc33b03572a072d73ecc69fa8ab3f19b57196d67a4d66555f5f073f960",
+          "resultDigest": "70ae9de7264ccfc71ea4679bee89dee77f8434683d919674af0f89efb7124bd2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 300,
+          "category": "VERY_UNHEALTHY",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "VERY_UNHEALTHY",
+            "min": 201,
+            "max": 300
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0022-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0022-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "9dec396c49963a1702ff0423252bd263f696d088820a4eb186362b7b2f3712b2",
+          "resultDigest": "d8a87fb0647dd02fa54698a149c49eeb3303e0a011f7f516db2d9133940c0bad"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 301,
+          "category": "HAZARDOUS",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "HAZARDOUS",
+            "min": 301,
+            "max": 500
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0023-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0023-a",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "934375d1b29453927e0135d5e5f88db8bc4fcbeff5fec20fd62bc361a378d458",
+          "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_PENDING"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0023-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0023-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "fb3c67d7f77ce5414c1e64a66e64c8c484f0507edd74f366063b696f4ffee8bd",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0024-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0024-a",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "28457424da79d222c73ab69704bdaf200066a2a352a46539205bb4328b669663",
+          "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_PENDING"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0024-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0024-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "4421341c7c53c1fa8ff5c8f7813d6bc58e9aeea7b053bea6f5625422c6e99b5a",
+          "resultDigest": "b3b39f380fa68afca3056c6e491652ba1179bf405bf63a984f07017e7cc6e936"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 42,
+          "category": "GOOD",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "GOOD",
+            "min": 0,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0025-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0025-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+          "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0025-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0025-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "50eb7685fb2f0bba8b2643b1c20b4ecb226c5b1f77f06e639ede71d9671fcd60",
+          "resultDigest": "b70e1c391402912220cb868f66eba6d534146bd5df40b61f5a4e92364f8e1dd8"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 0,
+          "category": "GOOD",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "GOOD",
+            "min": 0,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0026-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0026-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+          "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0026-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0026-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "33f59744a594ef0f53d0efe433839f5868590f538837c9bbafef56270ac70e50",
+          "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_OBSERVATION"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0027-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0027-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "20756577f9a8e200fb654bd1675399120955fc03c448fe2fc73f53db19387307",
+          "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0027-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0027-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "850681ec23777780b32a444f80e20c4f721295911930cfa6a945b522d8ce4eff",
+          "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_PENDING"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0028-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0028-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "71605cb9031a0a4f894a2a5ca85bf2d5c256ea02090136590b45dfe3b299200f",
+          "resultDigest": "710f75ce3346008035b9ad4963ba3311656478f3884af2b84e1ec0e4c37ae6ff"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_DAY"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0028-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0028-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "b58f8b250229a92b21bbe7a3f6a70d4720e6adf4fb86c5445b78ecef9dff9bf8",
+          "resultDigest": "3ceee3ed99eac4a0284cdd55c2aeaa6abb0b02b8e2714561fede953dbf7f2f62"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 64,
+          "category": "MODERATE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "MODERATE",
+            "min": 51,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0029-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0029-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "17923677a2067e439bc84578ab54c79351bacecb386cc002a90d5de846bb8e7a",
+          "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_SCOPE"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0029-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0029-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "850681ec23777780b32a444f80e20c4f721295911930cfa6a945b522d8ce4eff",
+          "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_PENDING"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0030-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0030-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "200b3848f053c1475813bbabadc107094c89cf306c86e5bfcced19ce2b1f2aec",
+          "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_SCOPE"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0030-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0030-b",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "d8f7648f78ff6ef2d71d004277e6051b38c86feee7d80b735cfb423f1aeb7825",
+          "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0031-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0031-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "10acc1b3f121632fe59ab7e47435aeb996564d23e409658fe35437896fcb6d6a",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0031-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0031-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "c2695c0c509f6bb293301cbfd7acc77e8fbc11adb5a7cf9bd8ef6a7e79cbee44",
+          "resultDigest": "45c6543ae0fc62d99ac53b2f30ca9abc2d0866b6667fd22da2435c776f2d1cd8"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 72,
+          "category": "MODERATE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "MODERATE",
+            "min": 51,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0032-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0032-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "c9291532e42f8ea71d4952cda5e9c74f8405a2d29f8e43a0b2cdbedbe1a3c7d1",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0032-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0032-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "868a8ae2ecacd886d91a75bb47524b7b75a2e603491557c9eae510d06ca3bb6e",
+          "resultDigest": "9adf93d474845b9df26d21ccdde367833373a7d9140d8516be548e263169f7b5"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 200,
+          "category": "UNHEALTHY",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "UNHEALTHY",
+            "min": 151,
+            "max": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0033-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0033-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "d085922951471b350daa62cbe7775f1c9eddcbd771ceb8dcfd2386bd7c796866",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0033-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0033-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "2e3e71d112dfdd9a59fde5a0f3fe3c45f10a99ab1b2cad65c74188f59c2890ca",
+          "resultDigest": "c476caf3b4a823e7d0bcf05591ea213bb4b6d4b6e47d9659f5dcce752338a1ec"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 35,
+          "category": "GOOD",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "GOOD",
+            "min": 0,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0034-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0034-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "02521ef85e5faea39086446535601b7c13a408242b94a1dea65593a8b4cc5c68",
+          "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_OBSERVATION"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0034-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0034-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "cef2c289765bc2f0935b0587aaff5cf76b1a27aa2fbbfecacbdf216a08457d94",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0035-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0035-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "26eef7be5f94072b3da49d69fc1a3155f6c428fba0e8a3b5c080ffdac076bdb9",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0035-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0035-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "417ae8876b4a87f17f3c6aa52a5dd83d9b0ce77ea9e9878bcfedc5a874f631a3",
+          "resultDigest": "59c7cfd578fc5bc6bb7b7eb6e71381f68d79e64440e6103c768907f666e5a7db"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 500,
+          "category": "HAZARDOUS",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "HAZARDOUS",
+            "min": 301,
+            "max": 500
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0036-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0036-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "28079aee16fbb14c49e2eb54867fba8be369f8d08be7ac4c61b6fc0ff3f3f00c",
+          "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_OBSERVATION"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0036-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0036-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "e054218a5df4382aa5461c3a92fa05f5da32de43d54add65d5e65a95feaa3bd3",
+          "resultDigest": "078f12bc36193fca0890be52280bcb80693b1c8ec4ba75d267cbddbc84356701"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 151,
+          "category": "UNHEALTHY",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "UNHEALTHY",
+            "min": 151,
+            "max": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0037-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0037-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "5cfca5e1cb1b791b54a33693ee91c77a51f98aa2921d2ee9dca3e2ba382fd14e",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0037-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0037-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "395dff7d56ba519e066437ba988a7226e0bc5d0e946726f6d1371fa287e7b5bd",
+          "resultDigest": "2f991976ed3fdc00d3d95df0dba46977e34364b2ba0e64373277ef51b1bb818a"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 8,
+          "index": 130,
+          "category": "SENSITIVE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "SENSITIVE",
+            "min": 101,
+            "max": 150
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0038-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0038-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "132ea7067093214755e23b3bf54c28e8c808af9c31458598c0a17f73e46e35e6",
+          "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0038-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0038-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "fb57bcd3d1685d98eee5cc389f9f9ad21fa4edf803949ce78d923f1d1fa75e5a",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0039-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0039-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "dd97b9aa0e36fc1828ee512c356e9bdce79a12964f5fa65efb1fa82bff5492d7",
+          "resultDigest": "c75437527c8d4c03aaceaff0fe85efa6f5f2ecc92cfda34863a00ff93ec34509"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 220,
+          "category": "VERY_UNHEALTHY",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "VERY_UNHEALTHY",
+            "min": 201,
+            "max": 300
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0039-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0039-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "fea9e579fc6bf353efc48df6022da2cf0364d21d75b8eeeecf019bad3d739b83",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0040-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0040-a",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "d2272a91ff7093488b282822df429572633b70c4de8e4e6d9a8d55967364abcd",
+          "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_PENDING"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0040-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0040-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "438d5e72c6abee94de04db5d4b6d006d6c114ee4ebdda7c35c55f783fb82a99d",
+          "resultDigest": "710f75ce3346008035b9ad4963ba3311656478f3884af2b84e1ec0e4c37ae6ff"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_DAY"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0041-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0041-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "868a8ae2ecacd886d91a75bb47524b7b75a2e603491557c9eae510d06ca3bb6e",
+          "resultDigest": "9adf93d474845b9df26d21ccdde367833373a7d9140d8516be548e263169f7b5"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 200,
+          "category": "UNHEALTHY",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "UNHEALTHY",
+            "min": 151,
+            "max": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0041-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0041-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "e9b4859fb9da70cd64ea3ac85a078ba4614c376c7575a9413d13f8e9d836e546",
+          "resultDigest": "973735fd4db7ad4fa59db1d4dbcb2630412c958be790d1ae74edfb4df91dbdd0"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 201,
+          "category": "VERY_UNHEALTHY",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "VERY_UNHEALTHY",
+            "min": 201,
+            "max": 300
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0042-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0042-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "50eb7685fb2f0bba8b2643b1c20b4ecb226c5b1f77f06e639ede71d9671fcd60",
+          "resultDigest": "b70e1c391402912220cb868f66eba6d534146bd5df40b61f5a4e92364f8e1dd8"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 0,
+          "category": "GOOD",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "GOOD",
+            "min": 0,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0042-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0042-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "e36d13d1c1e36b8cd6f014d6ad9ec9fec29c74993985863b2f72b98ce2156587",
+          "resultDigest": "6d4a758da0f069feefa499492e1b7fa48c65db9ab78445ad194c2bc3203b0be8"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 1,
+          "category": "GOOD",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "GOOD",
+            "min": 0,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0043-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0043-a",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "eb8b6b59ee70817a1d882b8d778769f9813a0597c62f99785301e8d6795b2d37",
+          "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_PENDING"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0043-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0043-b",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "44c987f0f0abb874b79d02f30b1def69b7c6e5d2820ab9be6659c4c43f6db699",
+          "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0044-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0044-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "f4f455f008958b48b6aff3a6b588304549487fb66207e07b548902a066f313f7",
+          "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_SCOPE"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0044-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0044-b",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "850681ec23777780b32a444f80e20c4f721295911930cfa6a945b522d8ce4eff",
+          "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_PENDING"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0045-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0045-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+          "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0045-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0045-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "c3f652ba72f56d3e330cbd7f21d8e25ea46076d028cd222bc500741e99351cea",
+          "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_OBSERVATION"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0046-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0046-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+          "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0046-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0046-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "65dea301caea6bc058a4175237d91fee91bd077ccc9ecafc78c84280783fc1a4",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0047-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0047-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "ccec42ec0d061ef0f923bf46417231488d57cb5dfe0e4e806b3ab6cc2d3841dd",
+          "resultDigest": "710f75ce3346008035b9ad4963ba3311656478f3884af2b84e1ec0e4c37ae6ff"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_DAY"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0047-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0047-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "5810b2b1095e52b7e997c4404b99a55c6ccf5e9c350bdd3ba1a5ed73b2a69f99",
+          "resultDigest": "e58fb558ecdfbd17b4ff4567a22b2c327f979abd4ad7cbe67a17fc0b36d2852e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 76,
+          "category": "MODERATE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "MODERATE",
+            "min": 51,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0048-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0048-a",
+        "status": "ASK",
+        "evidence": {
+          "requestDigest": "3764e6e53d0a4516613b4b89ee77b1887758a469335c3ac94503c2fcfc9ef91a",
+          "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0048-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0048-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "1dbd12aa36b45583291ecac3edbeb6a3647bfcc0283747812f268593bc25fe22",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0049-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0049-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "443b71ab4e0b7a15e743d03e24595b9df654c106f356765ceb82f4ec4b3a3db0",
+          "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_SCOPE"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0049-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0049-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "3b8aea42d9384d5d823cc89f07a78a11e910a92e634fb9fc60ff13f48692343d",
+          "resultDigest": "f3213c874673c52bd9b694ae02440a00fde08045935a57f29ad9d4d52eed2da5"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 49,
+          "category": "GOOD",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "GOOD",
+            "min": 0,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0050-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0050-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "d9259805af8f901cabd645d80ea7455d20149440e218c01da0a33c8c07888ee1",
+          "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_SCOPE"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0050-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0050-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "58aa5375a67d4f82d241ff646c39f91d151c93fdcf6dd3dbe8c2b2f82f2af412",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0051-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0051-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "86f1d8b898a3f89b52abacb7698e2a2ae8e720e9cf710ef23fa74bac0946c391",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0051-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0051-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "c642d0b2f67b07e930692e3b7a9fcf66479840c321c66578a8db9b95b1be7633",
+          "resultDigest": "7e2258fcfae8a50836bf1ea253c0ec4e5276680bf2a671e9239cc2d40b684adb"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 210,
+          "category": "VERY_UNHEALTHY",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "VERY_UNHEALTHY",
+            "min": 201,
+            "max": 300
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0052-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0052-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "f17a09237e80ee16ceb383e8ae6d34779fe99d9a2599b4417ee2cc016a30558c",
+          "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_OBSERVATION"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0052-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0052-b",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "23bd65bcd8b90282bc1e003c72e90fdacf24cc5435b06cb8176fe5aac43b189c",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0053-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0053-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "dbd920f028f7672b515ba4cffd28293dd7985e2f2953e7d31dd452b52d517947",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0053-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0053-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "417ae8876b4a87f17f3c6aa52a5dd83d9b0ce77ea9e9878bcfedc5a874f631a3",
+          "resultDigest": "59c7cfd578fc5bc6bb7b7eb6e71381f68d79e64440e6103c768907f666e5a7db"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 500,
+          "category": "HAZARDOUS",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "HAZARDOUS",
+            "min": 301,
+            "max": 500
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0054-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0054-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "918e52119849713578c50000de5bec39e97d99b9521fcdf7a7b2906b05c0f672",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0054-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0054-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "0f836beefc223936e5a0ec94b48adbe6cca764c5ede4f3744b6913118a27d9b9",
+          "resultDigest": "657ddc47565782917f4f4f3c330a0888079cf08e02046326027f13be7cd305b1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 52,
+          "category": "MODERATE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "MODERATE",
+            "min": 51,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0055-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0055-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "ce5e260afb57e490f7e2f4b0db85e707f2b72800a4e2fe0cdf3e591d025e2e2c",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0055-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0055-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "bf8f2101bca1487daa0af213398354a55789d4526029903a0c5d3e091c123f94",
+          "resultDigest": "b7f424947e7f34536d44454ea67859d8eed4e2733843572bf65c6f72aafce623"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 499,
+          "category": "HAZARDOUS",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "HAZARDOUS",
+            "min": 301,
+            "max": 500
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0056-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0056-a",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "8f2f68c59422725bc1383c0e167a4a77878887070bf2ff4e8756952e5bc3b7f3",
+          "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_OBSERVATION"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0056-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0056-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "301fdbf1fba8fa2300414dbb21cbfcfb954a0ae9b44a384d36909d6a0ea9560f",
+          "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_INVALID_OBSERVATION"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0057-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0057-a",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "d811979c7be31918cc62c7193438fc090fa8b59814ce7c1fc9a086dc13aa9059",
+          "resultDigest": "acaba9e2a45c2131446a7e63eb22b67320990ea9ed3991ebeeed69a4e342f99e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 7,
+          "index": 33,
+          "category": "GOOD",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "GOOD",
+            "min": 0,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0057-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0057-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "48b055dadb04468358cedd550a5d5b99f3fa6a9a75515e8a917086b853a66062",
+          "resultDigest": "d5eb6fcb36f621fd9b7fd8e6b71de7d6ef5aac411c3dafced7422f526d5974bf"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 9,
+          "index": 33,
+          "category": "GOOD",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "GOOD",
+            "min": 0,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0058-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0058-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "5b5b36c6908257b3e6031463f4ef08829d906cd0120f544e23b3656c444e8d2e",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0058-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0058-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "61cdde61edb103fedcf96c4c68c611ec96f8ae6c426200dbcb89f6455a9f2448",
+          "resultDigest": "f3cccb9c98abb9fde9228275738225e766cb954e5af90f948213d9b11d2f361b"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 7,
+          "index": 122,
+          "category": "SENSITIVE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "SENSITIVE",
+            "min": 101,
+            "max": 150
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0059-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0059-a",
+        "status": "WAIT",
+        "evidence": {
+          "requestDigest": "4d7902f561066f9797097b9ea9a809db98579c86c9267199631840a72216c006",
+          "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_OBSERVATION_PENDING"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0059-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0059-b",
+        "status": "COMPLETE",
+        "evidence": {
+          "requestDigest": "4a6e6a62283d91f08c6859038f8c53b4fc63791fa2863a75d2ff27af5c51230e",
+          "resultDigest": "a826771e4e28d46cbc9905261741849854c1fdea6a9e582f6670c8d4ee36a23e"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "facts": {
+          "station": "fixture-station",
+          "day": 4,
+          "index": 51,
+          "category": "MODERATE",
+          "observationSource": "example-observation",
+          "rule": {
+            "category": "MODERATE",
+            "min": 51,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0060-a",
+      "out": {
+        "caseId": "r55-air-quality-train-0060-a",
+        "status": "UNKNOWN",
+        "evidence": {
+          "requestDigest": "a0f69318a9e8181b412f5751940eea1844ad015233b6204e1fc9ef3991ba6da0",
+          "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_FACT_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-air-quality-train-0060-b",
+      "out": {
+        "caseId": "r55-air-quality-train-0060-b",
+        "status": "REJECT",
+        "evidence": {
+          "requestDigest": "2b0503bcfd5e7d95a3c885a8a315313f49f0535dfeb3ba6beb139169d57bf206",
+          "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+        },
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "reasonCode": "AQI_SCOPE"
+      }
+    }
+  ]
+}

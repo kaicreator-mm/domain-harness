@@ -1,0 +1,253 @@
+{
+  "schema": "dm1-sdk-feedback-integration-receipt/v1",
+  "status": "ACTUAL_TECHNICAL_UPDATE_AND_EVALUATION_PASS_NOT_FORMAL_ADMISSION",
+  "sourceHead": "a26c3a6ddb646eeb3003a17ee785d14b7ed6a4ad",
+  "sourceTree": "31025aa3d40463fff33493c1adbf6c8925280943",
+  "jobId": "job_01M95H0Y6E00R6NBBJKMFDVFZT",
+  "exitCode": 0,
+  "collection": {
+    "collection": 120,
+    "observed": 32,
+    "sha256": "402748e5a2b2417d5b51910138c2c1db803e4aa41677ca8bd37f0eed69f2d38d"
+  },
+  "negativeTests": {
+    "feedbackNegativeTests": 10
+  },
+  "update": {
+    "consumedFeedbackDigest": "c5bbe2b1f18616d005b4cbd6cdef90f70c93d3cf3cfb7e8dca970a139915e915",
+    "eventFileSha256": "402748e5a2b2417d5b51910138c2c1db803e4aa41677ca8bd37f0eed69f2d38d",
+    "events": 120,
+    "excluded": 88,
+    "families": 20,
+    "feedbackWeight": 0.5,
+    "formalSource": "NOT_ADMITTED",
+    "labels": [
+      19,
+      13
+    ],
+    "learningRate": 0.08,
+    "observed": 32,
+    "oldConsumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+    "priorActionReplay": 120,
+    "priorCandidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+    "qualification": "NOT_QUALIFIED",
+    "reloadCount": 768,
+    "replayWeight": 0.5,
+    "routes": [
+      {
+        "asset": {
+          "config": {
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age"
+            ],
+            "objective": "binary-outcome",
+            "route": "linear",
+            "seed": 123
+          },
+          "params": {
+            "bias": -2.5809485629170146,
+            "coef": [
+              3.0825163170007475,
+              1.104260589551091,
+              0.7098693220151124,
+              -0.16355551555749503
+            ]
+          },
+          "schema": "dm1-tabular-model/v1"
+        },
+        "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "feedbackBCE": 0.777756780865756,
+        "maxDelta": 2.220446049250313e-16,
+        "oldBCE": 0.4565530841106241,
+        "parameterDelta": 0,
+        "route": "unchanged",
+        "rows": 256
+      },
+      {
+        "asset": {
+          "config": {
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age"
+            ],
+            "objective": "binary-outcome",
+            "route": "linear",
+            "seed": 123
+          },
+          "params": {
+            "bias": -2.5874731813933702,
+            "coef": [
+              3.1215274327459364,
+              1.1170273373174715,
+              0.7152195308744408,
+              -0.16910493222697418
+            ]
+          },
+          "schema": "dm1-tabular-model/v1"
+        },
+        "candidateDigest": "2647f3bfd1646f651daf0f7987ab259bbf597f4b391a7622fbb00a5b9b6fb59e",
+        "feedbackBCE": 0.7769294460921161,
+        "maxDelta": 3.3306690738754696e-16,
+        "oldBCE": 0.45598810289719477,
+        "parameterDelta": 0.042271129706773096,
+        "route": "replay",
+        "rows": 256
+      },
+      {
+        "asset": {
+          "config": {
+            "features": [
+              "temperature",
+              "vibration",
+              "load",
+              "age"
+            ],
+            "objective": "binary-outcome",
+            "route": "linear",
+            "seed": 123
+          },
+          "params": {
+            "bias": -2.363282694219124,
+            "coef": [
+              3.10109782879153,
+              1.1962891592427043,
+              0.8551997532134904,
+              -0.08115819178610266
+            ]
+          },
+          "schema": "dm1-tabular-model/v1"
+        },
+        "candidateDigest": "7d6f9dd2ec2154eb67115172236e218b3f278113f4c36efb148c2bfbecb38ebd",
+        "feedbackBCE": 0.7097433613099016,
+        "maxDelta": 2.220446049250313e-16,
+        "oldBCE": 0.4686170595417122,
+        "parameterDelta": 0.2900055410038171,
+        "route": "feedback",
+        "rows": 256
+      }
+    ],
+    "schema": "dm1-technical-feedback-update/v1",
+    "sourceAuthorization": "TECHNICAL_FIXTURE_ONLY",
+    "status": "ACTUAL_TECHNICAL_ONLY",
+    "steps": 40
+  },
+  "evaluation": {
+    "status": "ACTUAL_TECHNICAL_EVALUATION",
+    "workflowRuns": 480,
+    "panels": [
+      {
+        "stratum": "retention",
+        "route": "unchanged",
+        "expected": 2.1197237749892706,
+        "realized": 2.25,
+        "necessary": 61,
+        "covered": 61,
+        "forced": 8,
+        "actions": {
+          "ASK": 12,
+          "MONITOR": 20,
+          "INSPECT": 48
+        },
+        "n": 80
+      },
+      {
+        "stratum": "retention",
+        "route": "replay",
+        "expected": 2.1197237749892706,
+        "realized": 2.25,
+        "necessary": 61,
+        "covered": 61,
+        "forced": 8,
+        "actions": {
+          "ASK": 12,
+          "MONITOR": 20,
+          "INSPECT": 48
+        },
+        "n": 80
+      },
+      {
+        "stratum": "retention",
+        "route": "feedback",
+        "expected": 2.117980166922087,
+        "realized": 2.2125,
+        "necessary": 61,
+        "covered": 59,
+        "forced": 8,
+        "actions": {
+          "ASK": 15,
+          "MONITOR": 11,
+          "INSPECT": 54
+        },
+        "n": 80
+      },
+      {
+        "stratum": "shift",
+        "route": "unchanged",
+        "expected": 2.4290209733589565,
+        "realized": 2.325,
+        "necessary": 56,
+        "covered": 56,
+        "forced": 8,
+        "actions": {
+          "ASK": 12,
+          "INSPECT": 47,
+          "MONITOR": 21
+        },
+        "n": 80
+      },
+      {
+        "stratum": "shift",
+        "route": "replay",
+        "expected": 2.4290209733589565,
+        "realized": 2.325,
+        "necessary": 56,
+        "covered": 56,
+        "forced": 8,
+        "actions": {
+          "ASK": 12,
+          "INSPECT": 47,
+          "MONITOR": 21
+        },
+        "n": 80
+      },
+      {
+        "stratum": "shift",
+        "route": "feedback",
+        "expected": 2.2766665857715234,
+        "realized": 2.1125,
+        "necessary": 56,
+        "covered": 55,
+        "forced": 8,
+        "actions": {
+          "ASK": 17,
+          "INSPECT": 51,
+          "MONITOR": 12
+        },
+        "n": 80
+      }
+    ],
+    "independentResearch": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "node": "22.12.0",
+    "sdk": "cached 0.11.9",
+    "entrySha256": "2cef5467f734349a7f7d7a8f3cf12793fd25458efa8705bdedbb43c4a091299e",
+    "packageSha256": "a1d4ac4be49d12d165e14d51f2bb1177aafe73e526365990aefe78ab2d9d286f",
+    "device": "CPU"
+  },
+  "limits": [
+    "implementer-authored deterministic synthetic feedback and evaluation, not independent source/reference",
+    "retention law is technical approximation, not actual old independent reference",
+    "fixed 80 inputs per stratum, no independent paired family CI, no formal retention or utility gate claim",
+    "temporary raw event file and outputs removed by job cleanup; digest and actual aggregate receipt retained; exact event bytes not retained, run IDs differ on reproduction",
+    "formal D1-09 dependency, source, update and independent evaluation remain open; no production qualification"
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "dh-r53-m174-terminal/v1",
+  "status": "ACTUAL_NATIVE_CAPTURE_AND_GRADIENT_PASS_QUANTIZED_REPLAY_AND_PERTURBATION_GATE_FAIL",
+  "sourceHead": "fac88940026409a9e96ee8c4d55647134a932528",
+  "anchoredFreezeHead": "dee2544470fdb664f63415a28f1fee1f8a050d57",
+  "capture": {
+    "job": "job_01M98RHT9G00J51BQ9YCAR9BME",
+    "exit": 0,
+    "binarySHA256": "5eb107519ddab3565d19517ddd5c6e7fb98b1e4f9c9ee79c5db132f312a66350",
+    "sequences": 2,
+    "targetTokens": 4,
+    "peakMiB": 9619,
+    "headroomMiB": 6526,
+    "wallSeconds": 2.233150496002054,
+    "cleanUnload": true,
+    "receipt": "examples/evolution/decision-model/r53-modern-dm2/m174-capture-receipt.json"
+  },
+  "replay": {
+    "schema": "dh-m174-replay/v1",
+    "backend": "CPU torch float32; V100 captured quantized boundary",
+    "thresholds": {
+      "logitMax": 0.2,
+      "logitRMS": 0.03,
+      "ceAbs": 0.02,
+      "routingSetExact": true
+    },
+    "parity": [
+      {
+        "ff": {
+          "max": 0.12258195877075195,
+          "rms": 0.011386805213987827
+        },
+        "norm": {
+          "max": 0.57391357421875,
+          "rms": 0.04302859306335449
+        },
+        "logits": {
+          "max": 0.16347002983093262,
+          "rms": 0.03401496261358261
+        },
+        "nativeCE": 5.638888359069824,
+        "replayCE": 5.658304691314697,
+        "routingSetExact": true,
+        "pass": false
+      },
+      {
+        "ff": {
+          "max": 0.09704971313476562,
+          "rms": 0.011981797404587269
+        },
+        "norm": {
+          "max": 0.4967231750488281,
+          "rms": 0.04509321600198746
+        },
+        "logits": {
+          "max": 0.15238046646118164,
+          "rms": 0.02720123715698719
+        },
+        "nativeCE": 1.8033621311187744,
+        "replayCE": 1.7671308517456055,
+        "routingSetExact": true,
+        "pass": false
+      }
+    ],
+    "parityPass": false,
+    "gradient": {
+      "loss": 5.658304691314697,
+      "nonzero": 8192,
+      "norm": 1.8090713024139404,
+      "maxCoordinate": [
+        164,
+        0
+      ],
+      "analytic": 0.1568635255098343,
+      "finiteDifference": 0.1571178436279297,
+      "absError": 0.00025431811809539795,
+      "pass": true
+    },
+    "expertsDequantized": 31,
+    "peakRSSMiB": 3801.953125,
+    "status": "TECHNICAL_GATE_FAIL_NO_FIT"
+  },
+  "anchored": {
+    "job": "job_01M98RN0RF00FERFJ58J4QHYT2",
+    "exit": 0,
+    "nativeSignedProbes": 2,
+    "matchedPanels": 4,
+    "peakMiB": 9621,
+    "headroomMiB": 6524,
+    "wallSeconds": 4.353942830988672,
+    "cleanUnload": true,
+    "perturbation": {
+      "schema": "dh-m174b-anchored-perturbation/v1",
+      "status": "PERTURBATION_GATE_FAIL",
+      "reports": [
+        {
+          "probe": "plus",
+          "sequence": 0,
+          "nativeDeltaRMS": 0.037397224456071854,
+          "relativeDeltaError": 0.9293096614406129,
+          "cosine": 0.40397119522094727,
+          "nativeCEDelta": 0.42924976348876953,
+          "predictedCEDelta": 0.36353015899658203,
+          "routingSetExact": true,
+          "pass": false
+        },
+        {
+          "probe": "plus",
+          "sequence": 1,
+          "nativeDeltaRMS": 0.03452462702989578,
+          "relativeDeltaError": 0.8511197680011964,
+          "cosine": 0.5250604748725891,
+          "nativeCEDelta": 0.010894060134887695,
+          "predictedCEDelta": 0.03203237056732178,
+          "routingSetExact": true,
+          "pass": false
+        },
+        {
+          "probe": "minus",
+          "sequence": 0,
+          "nativeDeltaRMS": 0.03722042962908745,
+          "relativeDeltaError": 0.8582633481605916,
+          "cosine": 0.5161595940589905,
+          "nativeCEDelta": -0.3573017120361328,
+          "predictedCEDelta": -0.35968875885009766,
+          "routingSetExact": true,
+          "pass": false
+        },
+        {
+          "probe": "minus",
+          "sequence": 1,
+          "nativeDeltaRMS": 0.035621680319309235,
+          "relativeDeltaError": 0.8478148469555189,
+          "cosine": 0.5304326415061951,
+          "nativeCEDelta": -0.06035590171813965,
+          "predictedCEDelta": -0.031321167945861816,
+          "routingSetExact": true,
+          "pass": false
+        }
+      ],
+      "allPass": false,
+      "peakRSSMiB": 3803.05078125,
+      "limits": "Anchored surrogate, not exact Q4 differentiable forward. Two technical sequences, no business fit or dev access. Original M174 parity failure unchanged."
+    }
+  },
+  "publication": {
+    "job": "job_01M98RRVPX004406H5MKFH1YXK",
+    "verifiedRawFiles": "66/66",
+    "artifacts": {
+      "m174-capture-receipt.json": {
+        "blob": "810bf16e02208b945731350f6c213b8d3589dff4",
+        "sha256": "7f6ec9b57818f6c7aa2e00cafd4097d1db5021ed782e0e738dabf4b088aa9127",
+        "bytes": 2919
+      },
+      "m174-replay-receipt.json": {
+        "blob": "ea65b0bfba1a56b5829b54c392bd634d37248763",
+        "sha256": "73d45b18e52c276b1a8dec622f4ee99bf3874505391440a7fdf86dfd150a4170",
+        "bytes": 1500
+      },
+      "m174b-native-receipt.json": {
+        "blob": "3668e747b350b9a09f9cdf5ac44df1a03dd81731",
+        "sha256": "672119f6968159f0b8a298cb7afa08314e5bbb39ba2f3d321e3fb2779eb69ced",
+        "bytes": 5393
+      },
+      "m174b-perturbation-receipt.json": {
+        "blob": "03347252de71228414f52652715bdc4252928997",
+        "sha256": "d278b2b7167935035f96b5212060dff053f223cce655f3e85960d011a9514a30",
+        "bytes": 1650
+      },
+      "m174-native-and-probe-evidence.tar.gz": {
+        "blob": "10f01ee910cc1b6f881d67fa74467dc079788b44",
+        "sha256": "018128d8f5154987e2c5caf4be2679504ec2e55a04ff281ddd9de562ecd28b75",
+        "bytes": 10940211
+      }
+    }
+  },
+  "newBusinessTrainingUpdates": 0,
+  "newBusinessModelGenerations": 0,
+  "newNativeBusinessCalls": 0,
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "originalGates": "UNCHANGED",
+  "progress": "44/68",
+  "pausedIssue": 1859,
+  "limits": [
+    "Technical neutral sequences only; 4 target tokens, no business fit or independent test.",
+    "Autograd on CPU dequantized float32 suffix, not CUDA backward or exact quantization-aware differentiation. B nonzero gradients at B=0, A gradient zero at initial point; no learned parameter update.",
+    "Routing sets match but quantized native logits and perturbation deltas differ. Native-anchored base agreement is by construction; nonzero perturbations fail all four gates. CE directional agreement alone does not establish full-logit reliability.",
+    "Probe adapters are signed technical perturbations, not trained candidates. No relaxation of prior gates, no business evaluation claim."
+  ],
+  "next": "M175 isolate native quantization effects layer by layer: compare actual quantized FFN and output-head boundaries, native repeat-noise baseline, capture actual quantized activation behavior and implement quantization-aware straight-through or measured native forward/gradient hybrid; only admit gradient training after a new bounded nonzero perturbation test. Parallel fresh business panel and matched head baseline, without M173 dev reuse. Avoid more random directions."
+}

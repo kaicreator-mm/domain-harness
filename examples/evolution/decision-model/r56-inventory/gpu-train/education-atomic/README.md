@@ -1,0 +1,1 @@
+Bounded Education author-synthetic continuation: fit-only single/ask bilingual atoms; fresh authored paraphrases diagnostic only. Frozen34 centroid vs two matched 48-update CE heads, with/without pair consistency. Composition uses oracle-positive spans, not parser qualification. No dev/locked references, backbone updates or promotion. 300s runtime, 14GiB VRAM, 8GiB RSS, no retry.

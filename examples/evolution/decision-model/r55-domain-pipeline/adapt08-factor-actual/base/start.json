@@ -1,0 +1,19 @@
+{
+  "arm": "base",
+  "protocolSHA256": "90362b2ed22734cc8597b7794ba2fd42f2e4af179610044d8ab674420f527826",
+  "binarySHA256": "b33fabf178f34c3469a53b1af3a291eb9dc72f66627af9599ef632e4712f7001",
+  "manifestSHA256": "22c5e9af06e9a54a78bfeb4a0a011ff0b93e8382816fc107228abd116404ea63",
+  "renderMetaSHA256": "33c9718291ba62cc39c758695ec8185e89fa9a85714fefed26889f9e0810ece1",
+  "adapterSHA256": null,
+  "scale": "0",
+  "assets": {
+    "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "modelBytes": 1561318368,
+    "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+    "directorySource": "E24 actual inventory; whole file rehash matches",
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "libraries": 22
+  }
+}

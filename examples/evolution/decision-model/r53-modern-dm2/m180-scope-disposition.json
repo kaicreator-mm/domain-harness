@@ -1,0 +1,211 @@
+{
+  "schema": "dh-m180-native-first-scoped-disposition/v1",
+  "priorPreparation": "m180-reference-preparation.json",
+  "auditBlob": "59751c5f863bf4e1bb14d4d766a8100ef871d691",
+  "auditSHA256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+  "sourceHead": "e321a82582772dd23d962a8fe487eca40810d352",
+  "scopeStatus": "NATIVE_CONTROL_VERIFIED_RESIDUAL_HYPOTHESES_NOT_ADMITTED",
+  "scopes": [
+    {
+      "id": "repair-quote",
+      "source": "examples/native-domain-app/intent/repair-quote.ts",
+      "cases": 11,
+      "status": "NO_MODEL_REQUIRED_FOR_TESTED_STRUCTURED_TASK",
+      "actualStatusCounts": {
+        "COMPLETE": 2,
+        "REJECT": 2,
+        "WAIT": 1,
+        "UNKNOWN": 4,
+        "ASK": 1,
+        "FAILED": 1
+      },
+      "receipts": [
+        {
+          "id": "repair-approved",
+          "receiptSHA256": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c"
+        },
+        {
+          "id": "repair-exact-ceiling",
+          "receiptSHA256": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e"
+        },
+        {
+          "id": "repair-over-ceiling",
+          "receiptSHA256": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8"
+        },
+        {
+          "id": "repair-pending",
+          "receiptSHA256": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175"
+        },
+        {
+          "id": "repair-foreign",
+          "receiptSHA256": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2"
+        },
+        {
+          "id": "repair-ambiguous",
+          "receiptSHA256": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433"
+        },
+        {
+          "id": "repair-stale",
+          "receiptSHA256": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1"
+        },
+        {
+          "id": "repair-expired",
+          "receiptSHA256": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5"
+        },
+        {
+          "id": "repair-missing",
+          "receiptSHA256": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7"
+        },
+        {
+          "id": "repair-budget",
+          "receiptSHA256": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2"
+        },
+        {
+          "id": "repair-partial",
+          "receiptSHA256": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c"
+        }
+      ],
+      "residual": {
+        "id": "repair-handoff-evidence-synthesis",
+        "status": "HYPOTHESIS_NOT_ADMITTED",
+        "problem": "Evidence-grounded handoff from genuine non-structured technician notes and existing quote outcome; never equate quote approval with permission to perform a repair.",
+        "strongNative": "Render current outcome, reason, exact matched rule and missing fields from verified receipt. Model must add measurable supported synthesis beyond this.",
+        "referenceRequirements": "Independent author to supply genuine distinct note relationships and permissible handoff artifacts, contradictions and ASK cases, family isolation, prohibited claims; no model output/old dev supplied. Do not manufacture need from artificial labels."
+      }
+    },
+    {
+      "id": "air-quality",
+      "source": "examples/native-domain-app/intent/air-quality.ts",
+      "cases": 14,
+      "status": "NO_MODEL_REQUIRED_FOR_TESTED_STRUCTURED_TASK",
+      "actualStatusCounts": {
+        "COMPLETE": 8,
+        "UNKNOWN": 3,
+        "WAIT": 1,
+        "ASK": 1,
+        "REJECT": 1
+      },
+      "receipts": [
+        {
+          "id": "air-boundary-50",
+          "receiptSHA256": "ed83ca757c5d6eef5386bcc032a809b98a915409a183f15d0dcb8d17e03d899b"
+        },
+        {
+          "id": "air-boundary-51",
+          "receiptSHA256": "f103ef5855c888f5204b2991a2c8075f3f69b683615d8f4db668ed024ae3f037"
+        },
+        {
+          "id": "air-boundary-100",
+          "receiptSHA256": "b0655e223a6e45898b1c84c6c06f1e2d01c8dc6b186d4e53ac231e24134c372b"
+        },
+        {
+          "id": "air-boundary-101",
+          "receiptSHA256": "e923036438adf6a7df86424582bea2296b297b428c1e57592f077bfeeae8fcf3"
+        },
+        {
+          "id": "air-boundary-151",
+          "receiptSHA256": "0a1cd8fe1fccbe6ea1d2657d032a4a0e25af4721bdcb02b160deff5d2323fc89"
+        },
+        {
+          "id": "air-boundary-201",
+          "receiptSHA256": "033574dd214f0aac3d9342bb3f023d67f20f0734aa8742d51dc66602919142a8"
+        },
+        {
+          "id": "air-boundary-301",
+          "receiptSHA256": "7b87fca4e10c4ad6695b6412585468a68e255407d9462284343a7fa139c634e0"
+        },
+        {
+          "id": "air-boundary-500",
+          "receiptSHA256": "72561eed16b8b4c4703693e92da27032a7d034bcb007f14e898917206f41bbc6"
+        },
+        {
+          "id": "air-unknown",
+          "receiptSHA256": "cac034e230c3966583e634146dea4c59265932b59eb99f130cce9b85a5e80932"
+        },
+        {
+          "id": "air-stale",
+          "receiptSHA256": "7951d8bbf03093e59d7e622ca3dc66cf038ed453c0fd1d52b85530cec7dd1c8d"
+        },
+        {
+          "id": "air-pending",
+          "receiptSHA256": "4db41d83efcd57e2f7cf66a0daaac40a31ad8dce359299579de9abbc64f4db21"
+        },
+        {
+          "id": "air-missing",
+          "receiptSHA256": "e79325ce490e8f8521adebdee9e915e88bf339ab996f574b33f50658903e1720"
+        },
+        {
+          "id": "air-foreign",
+          "receiptSHA256": "e5253abaa9612dbcf0b13c144e2e35ed69eca88e3c1459e90a9fbcda421bcb37"
+        },
+        {
+          "id": "air-partial",
+          "receiptSHA256": "929e6f4874446ba163098393d08103cafacd6a51d477b1a6f757f8e6a4857831"
+        }
+      ],
+      "residual": {
+        "status": "NONE_IDENTIFIED",
+        "reason": "Integer category, input validity, source freshness, scope and missing/pending facts already covered; no health recommendations or language expansion."
+      }
+    },
+    {
+      "id": "water-hardness",
+      "source": "examples/native-domain-app/combined/water-hardness.ts",
+      "cases": 8,
+      "status": "NO_MODEL_REQUIRED_FOR_TESTED_STRUCTURED_TASK",
+      "actualStatusCounts": {
+        "COMPLETE": 3,
+        "UNKNOWN": 3,
+        "ASK": 1,
+        "FAILED": 1
+      },
+      "receipts": [
+        {
+          "id": "water-a",
+          "receiptSHA256": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6"
+        },
+        {
+          "id": "water-b",
+          "receiptSHA256": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2"
+        },
+        {
+          "id": "water-foreign",
+          "receiptSHA256": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65"
+        },
+        {
+          "id": "water-fractional",
+          "receiptSHA256": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34"
+        },
+        {
+          "id": "water-stale",
+          "receiptSHA256": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719"
+        },
+        {
+          "id": "water-missing",
+          "receiptSHA256": "02aa251f94fde2baf985b8405e285722f1bea5edead8eda13e3689c871fffda1"
+        },
+        {
+          "id": "water-budget",
+          "receiptSHA256": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553"
+        },
+        {
+          "id": "water-partial",
+          "receiptSHA256": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f"
+        }
+      ],
+      "residual": {
+        "id": "water-network-evidence-report",
+        "status": "HYPOTHESIS_NOT_ADMITTED",
+        "problem": "Evidence-grounded reconciliation of genuine analyst notes with existing class, similarity and directed graph results; no causal or drinking-safety inference from reachability/class alone.",
+        "strongNative": "Render exact class, rule, selected similarity and directed links, source/revision, unresolved observations.",
+        "referenceRequirements": "Independent source-linked reference and distinct note/world families, including missing/conflicting observations and unsupported inferences; prove incremental synthesis utility over native rendering."
+      }
+    }
+  ],
+  "actualNativeWorkflowCases": 33,
+  "modelCalls": 0,
+  "effects": 0,
+  "referenceStatus": "NOT_SEALED",
+  "newModelScopeAdmission": "NONE",
+  "limits": "Actual SDK executions used synthetic local fixtures, not production records, not independent labels, and not cross-workflow model transfer evidence. No model training on deterministic tasks. Independent reference preparation only for genuine residual, not new gate or fabricated model use."
+}

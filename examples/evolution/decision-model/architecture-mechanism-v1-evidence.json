@@ -1,0 +1,163 @@
+{
+  "schema": "dh-architecture-mechanism-evidence/v1",
+  "scope": "actual six sealed train rows, no update to base, no dev/heldout qualification",
+  "baseWeightsSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "trainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+  "adapterSha256": "91df2e9fcb688247ed840033141269f46aea71b3c568b8b9d5f23a77f1103ac6",
+  "baseline": {
+    "parameters": 321908995,
+    "benchmark": {
+      "batchRows": 6,
+      "milliseconds": [
+        2854.6969269991678,
+        2845.8843500011426,
+        2850.7784610010276
+      ],
+      "medianMs": 2850.7784610010276
+    }
+  },
+  "experiments": {
+    "ngram-depth1": {
+      "parameters": 322531588,
+      "addedParameters": 622593,
+      "initialMaxAbsDifference": [
+        4.76837158203125e-07,
+        0.0001220703125
+      ],
+      "benchmark": {
+        "batchRows": 6,
+        "milliseconds": [
+          3764.2364490020555,
+          2795.306377000088,
+          2897.8781000005256
+        ],
+        "medianMs": 2897.8781000005256
+      },
+      "loopDepth": 1,
+      "hashCoverage": [
+        {
+          "n": 2,
+          "unique": 1354,
+          "usedBuckets": 1154,
+          "occurrences": 21406,
+          "collisions": 200
+        },
+        {
+          "n": 3,
+          "unique": 1624,
+          "usedBuckets": 1351,
+          "occurrences": 20836,
+          "collisions": 273
+        }
+      ],
+      "gateGradient": 0.00733167864382267,
+      "openedGateGradientNorms": {
+        "gate": 0.004659764468669891,
+        "tables.0.weight": 0.10330086946487427,
+        "tables.1.weight": 0.09970182180404663,
+        "projection.weight": 0.14632780849933624
+      },
+      "reload": "BIT_EXACT",
+      "deltaBytes": 2490724,
+      "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+      "changedKeys": 4
+    },
+    "unigram-control-depth1": {
+      "parameters": 322531588,
+      "addedParameters": 622593,
+      "initialMaxAbsDifference": [
+        4.76837158203125e-07,
+        0.0001220703125
+      ],
+      "benchmark": {
+        "batchRows": 6,
+        "milliseconds": [
+          4819.5820419969095,
+          5221.199163002893,
+          4783.612704999541
+        ],
+        "medianMs": 4819.5820419969095
+      },
+      "loopDepth": 1,
+      "hashCoverage": [
+        {
+          "n": 2,
+          "unique": 641,
+          "usedBuckets": 375,
+          "occurrences": 21406,
+          "collisions": 266
+        },
+        {
+          "n": 3,
+          "unique": 639,
+          "usedBuckets": 593,
+          "occurrences": 20836,
+          "collisions": 46
+        }
+      ],
+      "gateGradient": -0.04368888586759567,
+      "openedGateGradientNorms": {
+        "gate": 0.019008096307516098,
+        "tables.0.weight": 0.15405453741550446,
+        "tables.1.weight": 0.1507374346256256,
+        "projection.weight": 0.22484511137008667
+      },
+      "reload": "BIT_EXACT",
+      "deltaBytes": 2490724,
+      "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+      "changedKeys": 4
+    },
+    "native-depth1": {
+      "parameters": 321908995,
+      "addedParameters": 0,
+      "initialMaxAbsDifference": [
+        0.0,
+        0.0
+      ],
+      "benchmark": {
+        "batchRows": 6,
+        "milliseconds": [
+          2500.8765140009928,
+          2835.257396000088,
+          2612.281179001002
+        ],
+        "medianMs": 2612.281179001002
+      },
+      "loopDepth": 1,
+      "sharedModuleCalls": 1,
+      "sameParameterStorage": true,
+      "loopGradientNorm": 0.06994712595081255,
+      "reload": "BIT_EXACT",
+      "deltaBytes": 16,
+      "deltaSha256": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+      "changedKeys": 0
+    },
+    "native-depth2": {
+      "parameters": 321908995,
+      "addedParameters": 0,
+      "initialMaxAbsDifference": [
+        1.2312941551208496,
+        1223.82958984375
+      ],
+      "benchmark": {
+        "batchRows": 6,
+        "milliseconds": [
+          5290.647624002304,
+          3333.407497997541,
+          3737.023122001119
+        ],
+        "medianMs": 3737.023122001119
+      },
+      "loopDepth": 2,
+      "sharedModuleCalls": 2,
+      "sameParameterStorage": true,
+      "loopGradientNorm": 0.07443598925827621,
+      "reload": "BIT_EXACT",
+      "deltaBytes": 16,
+      "deltaSha256": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+      "changedKeys": 0
+    }
+  },
+  "status": "ACTUAL_MECHANISM_PASS_NOT_QUALIFIED",
+  "quality": "NOT_QUALIFIED"
+}

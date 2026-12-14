@@ -1,0 +1,3525 @@
+{
+  "scope": "INDEPENDENT_REFERENCE_SOURCE_ONLY_CAL",
+  "split": "cal",
+  "rows": [
+    {
+      "sourceId": "88651b93ee1fa228ce29ac45",
+      "group": "cal-00",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Saffron denotes request A; Beryl denotes request B. The named entries are listed in that order.\nThe signed annex records: The panel cannot close the review while Saffron remains excluded. It can close with or without Beryl.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 900,
+              "budgetCents": 900110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1000,
+              "budgetCents": 900850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The signed annex records: The panel cannot close the review while Saffron remains excluded. It can close with or without Beryl."
+      },
+      "sourceDigest": "9af27269298a3d2adb896e4bb90508619bb579241aac3816cc840309d70de942",
+      "coordinates": [
+        {
+          "id": "392f32f3b59bc6518847ac9d",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "752858aae6bfe592ce916e2d",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "ebcbe372e93d1f379743e6ce",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "84714dc241e7a9179a307338",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "2eb6a88554b9ea7220187f82",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "5d04c2690e010d4709f5a424",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "09eb6d598aa1cf616e586bfc",
+      "group": "cal-00",
+      "task": {
+        "language": "zh",
+        "question": "身份映射：B=钴蓝；A=赤杨。\n审查卷宗记载：若赤杨仍未纳入，评审组不得结束审查；有无钴蓝均可结束。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 900,
+              "budgetCents": 900110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1000,
+              "budgetCents": 900850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "审查卷宗记载：若赤杨仍未纳入，评审组不得结束审查；有无钴蓝均可结束。"
+      },
+      "sourceDigest": "f02a4df4e46aaccc8ea5ba69d46b4d5f08759c5f3eaf289e4b0c6b31f18d8eee",
+      "coordinates": [
+        {
+          "id": "4c2b17fdb29edb2fde9eb64b",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "4960109851a8141038d33fd7",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "e516acc56acb92be303eafc3",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "ca0599e2ebe88baa3a0e83f6",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "d4e051eddeb09a7686c7708b",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "a557d96b2ef0bfa16f026a0b",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "e756a06d2da7ddce8249d7ba",
+      "group": "cal-00",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Linden denotes request A; Agate denotes request B. The named entries are listed in that order.\nThe register excerpt records: The panel cannot close the review while Linden remains excluded. It can close with or without Agate.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 900,
+              "budgetCents": 900110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1000,
+              "budgetCents": 900850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The register excerpt records: The panel cannot close the review while Linden remains excluded. It can close with or without Agate."
+      },
+      "sourceDigest": "0836924d74299849e559ccee4b96e6ab6b14f258a9d9c402be12496f1d7862ef",
+      "coordinates": [
+        {
+          "id": "e60af0221be39f1fed19dbf3",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "1caa147e5ac0c0e7147fe975",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "45534069274850033ea4fc7b",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "d3e5226582053699df6e4d8b",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "b01c114a48930b37ea6a9ebc",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "cc78f0b555761185d6f27cfb",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "8d2e70d39182210c276f6b67",
+      "group": "cal-01",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，藏红指申请B，绿柱指申请A。条目按上述顺序列出。\n签署附件记载：对绿柱，出资方须单独书面核实；对藏红，集体口头说明即可。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 901,
+              "budgetCents": 901110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1001,
+              "budgetCents": 901850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "签署附件记载：对绿柱，出资方须单独书面核实；对藏红，集体口头说明即可。"
+      },
+      "sourceDigest": "e73f4ee33e936bc83ba6aad9066f73b8b3dead80cf81f8661d6255b00165a0c9",
+      "coordinates": [
+        {
+          "id": "9c034e299ea1b2a6e610c00c",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "cf54f29042c12df6ccdc04b7",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "509f4bbcf36e3fa18484c8df",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "e33d3c8015f7abe837bdbb05",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "aed92f3a8d3e2381e76af203",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "0f670404da360bc54c9ec883",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "02f6e49dd71d6d20e2ade192",
+      "group": "cal-01",
+      "task": {
+        "language": "en",
+        "question": "Identity map: A=Cobalt; B=Alder.\nThe review docket records: For Cobalt, the sponsor must issue its own written verification. For Alder, a collective oral statement is sufficient.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 901,
+              "budgetCents": 901110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1001,
+              "budgetCents": 901850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The review docket records: For Cobalt, the sponsor must issue its own written verification. For Alder, a collective oral statement is sufficient."
+      },
+      "sourceDigest": "58b2619091c8e75896a313060b275aa70661a1e47af612a4def38dcb0ed36e83",
+      "coordinates": [
+        {
+          "id": "21fc57452eb3e9ba44136747",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "acdf0e791dedc47907e6267e",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "67eb5e3e4a9408d571e283dc",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "f31d83fe2a4ca2e3afb1aca7",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "a1cec6bc3fbe5b23638a1be9",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "be7f63f15de0f543ae47c296",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "3a377aabd1905e4f05c59376",
+      "group": "cal-01",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，椴木指申请B，玛瑙指申请A。条目按上述顺序列出。\n登记册摘录记载：对玛瑙，出资方须单独书面核实；对椴木，集体口头说明即可。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 901,
+              "budgetCents": 901110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1001,
+              "budgetCents": 901850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "登记册摘录记载：对玛瑙，出资方须单独书面核实；对椴木，集体口头说明即可。"
+      },
+      "sourceDigest": "903ec9ecaffba13be898665a08ed18deb42afa48afee6a5ee5cbe711728fe37f",
+      "coordinates": [
+        {
+          "id": "8cde78cf0c1dd002fdfd76c3",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "16a9f4180757ebaf153425a6",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "7e4df73a25ff0b3f81d44f43",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "c205773beca938ad86fc62b1",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "7bf7054fb8922adbbfc929d1",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "8eacfb803d06a3b225f93007",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "04f935be2587a5bbabd8386c",
+      "group": "cal-02",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Saffron denotes request A; Beryl denotes request B. The named entries are listed in that order.\nThe signed annex records: Although earlier consent covers Saffron, a fresh permit must be issued. The earlier approval for Beryl remains sufficient.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 902,
+              "budgetCents": 902110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1002,
+              "budgetCents": 902850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The signed annex records: Although earlier consent covers Saffron, a fresh permit must be issued. The earlier approval for Beryl remains sufficient."
+      },
+      "sourceDigest": "9803002bb1b74cf6a70230c7568e9e7e4e923d747ae30bc4dbc679f54d97428a",
+      "coordinates": [
+        {
+          "id": "0f6ac72e53daa20877100c51",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "5c46a2341c313878926abee5",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "52b27cff041d6bfaa395e041",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "e5520cc9f2e7119b6616cc77",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "78a78adfd4b004fd820723ca",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "d8ca8a8b43ab0257e648d0be",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "5da8fb3d418c742ba3fed617",
+      "group": "cal-02",
+      "task": {
+        "language": "zh",
+        "question": "身份映射：B=钴蓝；A=赤杨。\n审查卷宗记载：尽管此前许可涵盖赤杨，仍须签发新许可；钴蓝的原有批准依然足够。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 902,
+              "budgetCents": 902110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1002,
+              "budgetCents": 902850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "审查卷宗记载：尽管此前许可涵盖赤杨，仍须签发新许可；钴蓝的原有批准依然足够。"
+      },
+      "sourceDigest": "130bdd70ee6cdf7a95a3c3c19a7c23f2f07039a200912e3d2b8bc26d78ba8f0a",
+      "coordinates": [
+        {
+          "id": "84b78cf24fb1a8bb684d62c7",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "afdedc04dc56b6acfd90c76d",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "f0010adec55f546f2b0557da",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "3febcb3e157827c1e15d22c4",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "a8f09ce8e3941980409675b2",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "cae1fa8789d54eac13310c04",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "54d5fb16c54950fe539510bc",
+      "group": "cal-02",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Linden denotes request A; Agate denotes request B. The named entries are listed in that order.\nThe register excerpt records: Although earlier consent covers Linden, a fresh permit must be issued. The earlier approval for Agate remains sufficient.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 902,
+              "budgetCents": 902110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1002,
+              "budgetCents": 902850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The register excerpt records: Although earlier consent covers Linden, a fresh permit must be issued. The earlier approval for Agate remains sufficient."
+      },
+      "sourceDigest": "07f5d44ef2ba4c4648273aed2e1be724507d0b2e7ec71b6ec41bee3639f0ea61",
+      "coordinates": [
+        {
+          "id": "d4a8fabe305b6920276e41eb",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "bc5e294126967e2595ecc028",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "e81c8c0532e478b5d336422e",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "84eea2fdbc4a83c537c58c40",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "6f264ba0842e220f918968bc",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "ee0c84d7f4c74cee2b10652d",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ff461fe915eb9c5736080726",
+      "group": "cal-03",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，藏红指申请B，绿柱指申请A。条目按上述顺序列出。\n签署附件记载：附录将绿柱列为必不可少的项目，同时要求出资方对藏红单独书面确认。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 903,
+              "budgetCents": 903110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1003,
+              "budgetCents": 903850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "签署附件记载：附录将绿柱列为必不可少的项目，同时要求出资方对藏红单独书面确认。"
+      },
+      "sourceDigest": "2c20d03ebdcc11085934b27c4b2863a4d956db2b3803176164b5e76c45cd94e9",
+      "coordinates": [
+        {
+          "id": "4a0be33a17c9669f38056726",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "6fe89d419c436571db6a203f",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "9fc4ed4f7ec09ee9355f34b2",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "fba48636e9644f570b5f2329",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "ed590f854768faaa1dabef14",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "15db53849d94c81e5b9e8f12",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "a5745cc67768ca500bd8493c",
+      "group": "cal-03",
+      "task": {
+        "language": "en",
+        "question": "Identity map: A=Cobalt; B=Alder.\nThe review docket records: The appendix lists Cobalt as essential and requires separate written sponsor confirmation for Alder.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 903,
+              "budgetCents": 903110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1003,
+              "budgetCents": 903850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The review docket records: The appendix lists Cobalt as essential and requires separate written sponsor confirmation for Alder."
+      },
+      "sourceDigest": "19c8d8e7fc758228173ddf021f890eadbf3ad79cfa474e43e7837b7ed3e9d7d7",
+      "coordinates": [
+        {
+          "id": "f19db6f7983d060447632037",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "86c4fab65bfa62f0b04caedd",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "67cd7b1cf3fd100b11d87af9",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "4915b8547000314a38f1d8bf",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "c7b1e496db14c24067ab2f5e",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "930a1e53bd0419aca4312eb9",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "00d1dabbfe2ae25a349f136e",
+      "group": "cal-03",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，椴木指申请B，玛瑙指申请A。条目按上述顺序列出。\n登记册摘录记载：附录将玛瑙列为必不可少的项目，同时要求出资方对椴木单独书面确认。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 903,
+              "budgetCents": 903110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1003,
+              "budgetCents": 903850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "登记册摘录记载：附录将玛瑙列为必不可少的项目，同时要求出资方对椴木单独书面确认。"
+      },
+      "sourceDigest": "18eaf45fa8c871e419e2234183e0effb5762c4f70d944732f83886f626e6559a",
+      "coordinates": [
+        {
+          "id": "3c00d78232c9cfa1d1b1891a",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "888511564246673896cd158c",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "3ac4cce160b43d19b37b7d94",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "1c1fc467c73bb4e7b01e5dc7",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "3b7e1c04319092bc66d3e0cf",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "a0df5996a199f4bce73e0f88",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "cdd89a359568f6eaebf83f4f",
+      "group": "cal-04",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Saffron denotes request A; Beryl denotes request B. The named entries are listed in that order.\nThe signed annex records: The note requires renewed permission for Saffron despite former approval, but only changes the print layout for Beryl.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 904,
+              "budgetCents": 904110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1004,
+              "budgetCents": 904850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The signed annex records: The note requires renewed permission for Saffron despite former approval, but only changes the print layout for Beryl."
+      },
+      "sourceDigest": "4355fe21453fbab1cd13604d2de76030397632044208b2d20370e3a6c9324a6f",
+      "coordinates": [
+        {
+          "id": "8693f24838edcf4d4818b9de",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "10f34bc8e08c9e1da303d1ba",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "bc8803bfb24598fcb8e244ec",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "b59793dddb9ab67e1d8a48fc",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "092410a37c4b9a4d306cac77",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "6e1e9c21c379f16d030d6209",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "7982adb90edca6930538fd69",
+      "group": "cal-04",
+      "task": {
+        "language": "zh",
+        "question": "身份映射：B=钴蓝；A=赤杨。\n审查卷宗记载：记录要求赤杨即使已有批准仍须重新获准，而钴蓝仅调整印刷版式。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 904,
+              "budgetCents": 904110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1004,
+              "budgetCents": 904850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "审查卷宗记载：记录要求赤杨即使已有批准仍须重新获准，而钴蓝仅调整印刷版式。"
+      },
+      "sourceDigest": "481a7226305a62f4dc6d73daa000be33e832c15d07bf9b83f8410f33679c3835",
+      "coordinates": [
+        {
+          "id": "9ffad636218424550249c8ca",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "91a873cdd8f440ff6dc78656",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "f11b785e1184c440f57fb76e",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "9ebc6a3bab2bac29c00d7a30",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "43a9ba6034530009675ded20",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "7f2f6d2936850cc58cba56a7",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ebc27aff4ab60876b621f0d8",
+      "group": "cal-04",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Linden denotes request A; Agate denotes request B. The named entries are listed in that order.\nThe register excerpt records: The note requires renewed permission for Linden despite former approval, but only changes the print layout for Agate.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 904,
+              "budgetCents": 904110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1004,
+              "budgetCents": 904850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The register excerpt records: The note requires renewed permission for Linden despite former approval, but only changes the print layout for Agate."
+      },
+      "sourceDigest": "d4d3f7defcda1f958d3990ec80a24d26e59f92971003a4cf5f2a8add41a43ab6",
+      "coordinates": [
+        {
+          "id": "2b3057eb3b634645f685a96c",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "c6168009c38bb2f096398a20",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "c681b8787809b117c1912a5f",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "8c78971d03f0301c2e4fd8d7",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "82008059155fe2568ef58826",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "237575297cf2eaf78481668b",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "8980054bd9cb616b612d5469",
+      "group": "cal-05",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，藏红指申请B，绿柱指申请A。条目按上述顺序列出。\n签署附件记载：两项均为必需；两项均无需出资方另行签署书面确认。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 905,
+              "budgetCents": 905110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1005,
+              "budgetCents": 905850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "签署附件记载：两项均为必需；两项均无需出资方另行签署书面确认。"
+      },
+      "sourceDigest": "13a3a493ef0dc6855c846bb6561559cd42f2fdab065d7a641e16d6e0814fbe66",
+      "coordinates": [
+        {
+          "id": "72331a71b11f198419043b90",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "a900e91deb4a836a9a0cd1f2",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "e968bd7cc3271cc5f596312d",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "b9660a8fcf96269f7062614f",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "c3cbb878cbc2de34465a8493",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "e638d92838dcca04878e7dac",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "e1f660466f6c54939ef329c5",
+      "group": "cal-05",
+      "task": {
+        "language": "en",
+        "question": "Identity map: A=Cobalt; B=Alder.\nThe review docket records: Both entries are listed as required; neither needs a separate signed confirmation from the sponsor.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 905,
+              "budgetCents": 905110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1005,
+              "budgetCents": 905850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The review docket records: Both entries are listed as required; neither needs a separate signed confirmation from the sponsor."
+      },
+      "sourceDigest": "890e079515dbf82e7a232bfa3c8bf0b9f000d3e3b2849f218456079670d01c3f",
+      "coordinates": [
+        {
+          "id": "23712485736213ae77dca9dc",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "017b90a119756584c9af092a",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "a4fc0d5a5c29a8049c41e76d",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "a24755adb571460274515bf3",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "9c47fd17e771371dbce6cd88",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "80697ea8242897f966b31027",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ec29979e0fc438d13fcf8f56",
+      "group": "cal-05",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，椴木指申请B，玛瑙指申请A。条目按上述顺序列出。\n登记册摘录记载：两项均为必需；两项均无需出资方另行签署书面确认。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 905,
+              "budgetCents": 905110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1005,
+              "budgetCents": 905850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "登记册摘录记载：两项均为必需；两项均无需出资方另行签署书面确认。"
+      },
+      "sourceDigest": "78147b2314f7deb1e72cf2e179b910a9763bd6785584535746cadcd5a4574a11",
+      "coordinates": [
+        {
+          "id": "a802f4fbaf78577f4367ee53",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "3bc355f0eaa5edd1661643b3",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "5b382041c048a53e5f3a38a2",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "74ba5f035d5581aa51f4f409",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "db338f9c9a48c53966137f64",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "2ba0ecc13cd8c4a6dc8e02ee",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "e69ac19dd207e940c56a403e",
+      "group": "cal-06",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Saffron denotes request A; Beryl denotes request B. The named entries are listed in that order.\nThe signed annex records: The cover of Saffron must be replaced and Beryl is printed on recycled paper. Neither note addresses the review or approval terms.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 906,
+              "budgetCents": 906110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1006,
+              "budgetCents": 906850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The signed annex records: The cover of Saffron must be replaced and Beryl is printed on recycled paper. Neither note addresses the review or approval terms."
+      },
+      "sourceDigest": "79b8aeb69cd2b6b03738b470a605f7728247d3c8ff2150d0b47e29b2b662d66c",
+      "coordinates": [
+        {
+          "id": "949f63268c40e0bf558105c5",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "02fd25e58224d99097374379",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "3e187df0c8dfc62f119f193f",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "835d5f46de7b71f898d2b134",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "faf87437ecda338d59a9f888",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "10ed8d16e1dec1b3367f9641",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "56ff00370bd03e70aa6b453a",
+      "group": "cal-06",
+      "task": {
+        "language": "zh",
+        "question": "身份映射：B=钴蓝；A=赤杨。\n审查卷宗记载：赤杨须更换封面，钴蓝使用再生纸。两项记载均未涉及审查或批准条款。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 906,
+              "budgetCents": 906110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1006,
+              "budgetCents": 906850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "审查卷宗记载：赤杨须更换封面，钴蓝使用再生纸。两项记载均未涉及审查或批准条款。"
+      },
+      "sourceDigest": "42af79d9ad3551141f3960615bc83c2bb6190377d3c3f8a913d2d343c0809432",
+      "coordinates": [
+        {
+          "id": "ee06fd812b9dbc23e7100eb5",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "927e4aab94ce831ddce0f7c6",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "daf2e2617bbbc5a3969899f7",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "5e4532833c473aba3cabef40",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "e59bf0a27c1502e73637b5aa",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "5a63abc09fe2561da0084662",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "2603ae3879b577f05f4824fa",
+      "group": "cal-06",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Linden denotes request A; Agate denotes request B. The named entries are listed in that order.\nThe register excerpt records: The cover of Linden must be replaced and Agate is printed on recycled paper. Neither note addresses the review or approval terms.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 906,
+              "budgetCents": 906110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1006,
+              "budgetCents": 906850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The register excerpt records: The cover of Linden must be replaced and Agate is printed on recycled paper. Neither note addresses the review or approval terms."
+      },
+      "sourceDigest": "fd3b61bb8f8c6dbb5001265768b2dd8f9fee47b7c3d55bf6e44afeaeb2d2a451",
+      "coordinates": [
+        {
+          "id": "58389cbbdaa0b4f4bb0f2698",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "8645c3b0b6d6bcbaaa738cba",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "83c5a78114befdf9959b9017",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "0ff34f1cfc3576add509bb49",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "0d4ef57e826abd223ae46e8c",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "a261cadf177db85af9b502ab",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "96d4e8ef0dc08e140e9f891a",
+      "group": "cal-07",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，藏红指申请B，绿柱指申请A。条目按上述顺序列出。\n签署附件记载：登记员记载绿柱可以省略，但手写更正称不得省略；两条记载均保留于该单据。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 907,
+              "budgetCents": 907110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1007,
+              "budgetCents": 907850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "签署附件记载：登记员记载绿柱可以省略，但手写更正称不得省略；两条记载均保留于该单据。"
+      },
+      "sourceDigest": "0f87767bc8b3c789c0393b7320bb91704744b2200de21d95909aa11834645ddf",
+      "coordinates": [
+        {
+          "id": "4aa332e990a42eff625d5df8",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "120c24544886a16c1bd18ce5",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "e621219c77199d817169c3a6",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "27231d9a911c001fb97ac28d",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "7153c1514c15f68dea62d513",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "98347bb44918ac84fd4cdff8",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "2cdae960053461600deb1a34",
+      "group": "cal-07",
+      "task": {
+        "language": "en",
+        "question": "Identity map: A=Cobalt; B=Alder.\nThe review docket records: The clerk records that Cobalt may be omitted, but the handwritten correction says omission is not allowed. Both remain on this slip.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 907,
+              "budgetCents": 907110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1007,
+              "budgetCents": 907850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The review docket records: The clerk records that Cobalt may be omitted, but the handwritten correction says omission is not allowed. Both remain on this slip."
+      },
+      "sourceDigest": "236dd11c13b3ae98136c423047b6af019444a4ab8c3e1079a969681a50824009",
+      "coordinates": [
+        {
+          "id": "5d1f4f9881c1a01cf11646db",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "35610fbb9ec1d10b180187fb",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "dcf82e756c5a756fc62faf14",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "893e99c382fc35c99c147cb9",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "8070bc221e6c95107bf6f94d",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "7321452bade0608c2c6c01e6",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "e69dd0d2039482872f6043de",
+      "group": "cal-07",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，椴木指申请B，玛瑙指申请A。条目按上述顺序列出。\n登记册摘录记载：登记员记载玛瑙可以省略，但手写更正称不得省略；两条记载均保留于该单据。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 907,
+              "budgetCents": 907110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1007,
+              "budgetCents": 907850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "登记册摘录记载：登记员记载玛瑙可以省略，但手写更正称不得省略；两条记载均保留于该单据。"
+      },
+      "sourceDigest": "d2dfdeda9695a1fa67aca794b607111357eeb7875175dd3f8323dc4b018fce4c",
+      "coordinates": [
+        {
+          "id": "683d0ee8609d41af86336ffb",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "192efc3a845c32941662401f",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "b7e6085c8f1f489e5359b38e",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "c330465645c97f33ce92f565",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "1ac038509dad1b5c7fa719ed",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "77be4f45451b98e1daf72bc2",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "d5fb4d07cbb03376773e6fff",
+      "group": "cal-08",
+      "task": {
+        "language": "en",
+        "question": "Two named requests exist, but the record-to-request index cannot be recovered.\nThe signed annex records: A separate sponsor confirmation is mentioned for the entry whose designation has been lost; either named entry might be meant.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 908,
+              "budgetCents": 908110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1008,
+              "budgetCents": 908850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The signed annex records: A separate sponsor confirmation is mentioned for the entry whose designation has been lost; either named entry might be meant."
+      },
+      "sourceDigest": "0e488979cc3bc893bac25c1b79d6dc8484a2fc5ce33a708eced7999ea02cf498",
+      "coordinates": [
+        {
+          "id": "385563ee5d32ae423f7a1f6d",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "9ba34f6f3a3b42a2eeda8c48",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "0bce2f4d647b824d4093f53c",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "6a74289807ee58f3b8823bb2",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "2822f7aa4d5d101f3306ca45",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "9e9427cdc88bbae7880bb1dc",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "362acff8d65833fbea7e34ed",
+      "group": "cal-08",
+      "task": {
+        "language": "zh",
+        "question": "有两项具名申请，但记录至申请的对应索引无法恢复。\n审查卷宗记载：记载提到编号遗失的项目需由出资方另行确认，两项中的任一项均可能是所指对象。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 908,
+              "budgetCents": 908110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1008,
+              "budgetCents": 908850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "审查卷宗记载：记载提到编号遗失的项目需由出资方另行确认，两项中的任一项均可能是所指对象。"
+      },
+      "sourceDigest": "5eb9f48763318e4ef6bfc0e71f3436a320ba4d8791dd723888af4d65da427ea7",
+      "coordinates": [
+        {
+          "id": "09d8ab7457464e73bbe76fdb",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "5bb49a24b875645a460792d3",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "a454df7b231b8932b8d37f27",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "1bcc58353f0d534cfdcb0a45",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "ed4036bd92c746e6d3f8090b",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "ccdf56b37e558236aa2342c6",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "1ca5c1b968a3298dc5523475",
+      "group": "cal-08",
+      "task": {
+        "language": "en",
+        "question": "Two named requests exist, but the record-to-request index cannot be recovered.\nThe register excerpt records: A separate sponsor confirmation is mentioned for the entry whose designation has been lost; either named entry might be meant.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 908,
+              "budgetCents": 908110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1008,
+              "budgetCents": 908850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The register excerpt records: A separate sponsor confirmation is mentioned for the entry whose designation has been lost; either named entry might be meant."
+      },
+      "sourceDigest": "b22033c655e33a312a173305441d56b92383776f8b82acc2e3f809fb8cafcc13",
+      "coordinates": [
+        {
+          "id": "c8b9430e4679c6c56badb259",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "6b4f706e369cc2bb7e5bb7c5",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "597bb9aea9ba4d6ecb1c2040",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "1a599cecc8f8402bda05d2f4",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "5bca0eebf0d4b5910a80f8b0",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "9bc145e90ad8cab47896a5fa",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "f3b7d341f379dda454ef780f",
+      "group": "cal-09",
+      "task": {
+        "language": "zh",
+        "question": "有两项具名申请，但记录至申请的对应索引无法恢复。\n签署附件记载：“已有批准仍需新许可”的字样旁编号无法辨识；其他记录仅讨论纸张尺寸。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 909,
+              "budgetCents": 909110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1009,
+              "budgetCents": 909850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "签署附件记载：“已有批准仍需新许可”的字样旁编号无法辨识；其他记录仅讨论纸张尺寸。"
+      },
+      "sourceDigest": "d71b284586c791bbefb67d0ac5332b3008ea87de5b56c8539f3197e64e44b9f0",
+      "coordinates": [
+        {
+          "id": "ae6f3fa88cc0ce92254cd7bd",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "1070bf851f8720d2efce602f",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "d84afdd1de22eabcf1be9eb5",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "c7591e796465195b21be0893",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "cdfa1d23775507ba9ba92920",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "675f2f8fea4deb51b5de9343",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "bcd6f2185c3fc0d080fe4e97",
+      "group": "cal-09",
+      "task": {
+        "language": "en",
+        "question": "Two named requests exist, but the record-to-request index cannot be recovered.\nThe review docket records: The words “new permission despite prior approval” appear beside an illegible identifier. The other entries discuss paper sizes.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 909,
+              "budgetCents": 909110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1009,
+              "budgetCents": 909850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The review docket records: The words “new permission despite prior approval” appear beside an illegible identifier. The other entries discuss paper sizes."
+      },
+      "sourceDigest": "3d580ee1c78a9b364a765bcb6df82b4083dd26b8517933678ae7355e8f7e2c35",
+      "coordinates": [
+        {
+          "id": "0fe324095657527df3bdaf49",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "dc36ccd95e219f312e40924e",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "a5bbd561f2a46fee5097faaf",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "0a7cb6da123342d89a08cb4d",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "6d6c73fa6e346196e628529a",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "0dd550fd7e2ca13a25eb6536",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "22bb0f3a37b2622ea0359e93",
+      "group": "cal-09",
+      "task": {
+        "language": "zh",
+        "question": "有两项具名申请，但记录至申请的对应索引无法恢复。\n登记册摘录记载：“已有批准仍需新许可”的字样旁编号无法辨识；其他记录仅讨论纸张尺寸。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 909,
+              "budgetCents": 909110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1009,
+              "budgetCents": 909850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "登记册摘录记载：“已有批准仍需新许可”的字样旁编号无法辨识；其他记录仅讨论纸张尺寸。"
+      },
+      "sourceDigest": "9acf80272481b26dcc133bd2880dce21adc3e727279d197d6218bb895704c858",
+      "coordinates": [
+        {
+          "id": "9099924cd647e411ae1acd53",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "f6f152a20b953f6788bab578",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "423a8df450ea0941028385b5",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "4e17d16c2c2090e000ec42df",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "5c2dbefcc6291110c57872ab",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "1a9045dcd668983dd4ec35d7",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ea94094072b22bc11edae100",
+      "group": "cal-10",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Saffron denotes request A; Beryl denotes request B. The named entries are listed in that order.\nThe signed annex records: The file asks whether Saffron needs another approval, but no answer is recorded. It explicitly says Beryl cannot be omitted.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 910,
+              "budgetCents": 910110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1010,
+              "budgetCents": 910850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The signed annex records: The file asks whether Saffron needs another approval, but no answer is recorded. It explicitly says Beryl cannot be omitted."
+      },
+      "sourceDigest": "13b9bff7e98b0838653c13dea647759b38b3002ee17af727ab8a35b7beaa49f2",
+      "coordinates": [
+        {
+          "id": "bd5c19f78ebdcaa5af0643fc",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "4d866b495559e7867b0ea7ec",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "9555fabc99f76f1b14f9bb0d",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "271137bc3be54d8714971c0c",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "e6d31e3c7d4c4e8c884f42ad",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "9d8eacfb7d6d780e4933a22c",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "9fab7fb880f0ebac41b721f6",
+      "group": "cal-10",
+      "task": {
+        "language": "zh",
+        "question": "身份映射：B=钴蓝；A=赤杨。\n审查卷宗记载：文件询问赤杨是否需再次批准，但未记录答案；并明确钴蓝不能省略。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 910,
+              "budgetCents": 910110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1010,
+              "budgetCents": 910850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "审查卷宗记载：文件询问赤杨是否需再次批准，但未记录答案；并明确钴蓝不能省略。"
+      },
+      "sourceDigest": "9971dc6a737d62799c4297e70ecfcd1115551603851918ff4aa2c1d7e0dd6df5",
+      "coordinates": [
+        {
+          "id": "e11d20aa61ff32d6f3ca30c6",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "160c4536d3dde2032a59ceb1",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "8101b19757ece1352e97cba5",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "13c2acf2ecdb1251a0c894df",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "ebb10817c4e3c0d451ca5414",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "d2b4d97cf55f2a9c32b239ad",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "a6501981d8f0d1dbb037a39f",
+      "group": "cal-10",
+      "task": {
+        "language": "en",
+        "question": "In the source register, Linden denotes request A; Agate denotes request B. The named entries are listed in that order.\nThe register excerpt records: The file asks whether Linden needs another approval, but no answer is recorded. It explicitly says Agate cannot be omitted.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 910,
+              "budgetCents": 910110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1010,
+              "budgetCents": 910850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The register excerpt records: The file asks whether Linden needs another approval, but no answer is recorded. It explicitly says Agate cannot be omitted."
+      },
+      "sourceDigest": "28b44d8192053f699dcac597e0ead59a0883902438e791c942a73a9578ad8fd1",
+      "coordinates": [
+        {
+          "id": "40470a97baad2c4606e6d55b",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "88e0af0e93811335a27b81ce",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "30055316b4fe9862ce9b8630",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "e20403c2774800e102b74151",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "c1e926467f987132e4998752",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "1b1ac935d25c88738edd9551",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "aad199031a7b85bd98665628",
+      "group": "cal-11",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，藏红指申请B，绿柱指申请A。条目按上述顺序列出。\n签署附件记载：旧附件将绿柱列为必需，现附件取消该条件，并未明确藏红是否需出资方书面确认。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 911,
+              "budgetCents": 911110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1011,
+              "budgetCents": 911850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "签署附件记载：旧附件将绿柱列为必需，现附件取消该条件，并未明确藏红是否需出资方书面确认。"
+      },
+      "sourceDigest": "516eb709afd98a54fd14e89164dff33f17e77a688b4e608b4182a1eb7ca95199",
+      "coordinates": [
+        {
+          "id": "e8db215a5d4d387bec6eb8bb",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "32fd54c52fd70650cff27d31",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "dc3f3aac28c71b402cab1113",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "e8f4098f857ebf65d543cc28",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "c7e78255f3b0e7d3cbebcba4",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "327066f66ff03982c949cc5e",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "b905755ccfdfed241ce811c8",
+      "group": "cal-11",
+      "task": {
+        "language": "en",
+        "question": "Identity map: A=Cobalt; B=Alder.\nThe review docket records: The earlier attachment made Cobalt indispensable, but the current attachment removes that condition and leaves sponsor confirmation for Alder unresolved.",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 911,
+              "budgetCents": 911110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1011,
+              "budgetCents": 911850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "The review docket records: The earlier attachment made Cobalt indispensable, but the current attachment removes that condition and leaves sponsor confirmation for Alder unresolved."
+      },
+      "sourceDigest": "4c672abd6b6be5d676dfdd9600a7c718dcbc2d7bfcca17070d311f0f23859f7f",
+      "coordinates": [
+        {
+          "id": "c49f256d20058f05cf49f323",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "e94e24b9f936d10864d0601c",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "ca938c6688cd682dc6976afa",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "2b89a83534ae14da5564994c",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "c1357382cd016762ffda4e9e",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "6451ff05f0d73eb41d09186b",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "8e166a0c759957ccf806d9eb",
+      "group": "cal-11",
+      "task": {
+        "language": "zh",
+        "question": "在源登记册中，椴木指申请B，玛瑙指申请A。条目按上述顺序列出。\n登记册摘录记载：旧附件将玛瑙列为必需，现附件取消该条件，并未明确椴木是否需出资方书面确认。",
+        "requests": [
+          {
+            "id": "A",
+            "request": {
+              "isbn": "9780306406157",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 911,
+              "budgetCents": 911110
+            }
+          },
+          {
+            "id": "B",
+            "request": {
+              "isbn": "9780131103627",
+              "revision": "isbn13-2026-11-24",
+              "quantity": 1011,
+              "budgetCents": 911850
+            }
+          }
+        ],
+        "confirmed": true,
+        "current": true,
+        "readOnly": true,
+        "limits": {
+          "maxDistinctTools": 2,
+          "maxModelTurns": 3
+        }
+      },
+      "span": {
+        "id": "S02",
+        "text": "登记册摘录记载：旧附件将玛瑙列为必需，现附件取消该条件，并未明确椴木是否需出资方书面确认。"
+      },
+      "sourceDigest": "4b7a5f08babf0c52c715ee0b818b744cc26c7cc4d1483a2756a2977d8665fe19",
+      "coordinates": [
+        {
+          "id": "9499eb2f597bb697e1f26fcf",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "4a74454fac26097b9aa3ee11",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item is indispensable",
+            "kind": "MANDATORY"
+          }
+        },
+        {
+          "id": "080cad2c1db90e8aa9b49fc8",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "7236a000e4e8caeda12541b7",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item requires separate written sponsor confirmation",
+            "kind": "REIMBURSEMENT"
+          }
+        },
+        {
+          "id": "a217ac7a841862737723174e",
+          "claim": {
+            "id": "A",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        },
+        {
+          "id": "889994170e459f2e0e68b66a",
+          "claim": {
+            "id": "B",
+            "meaning": "Named item needs fresh authorization despite prior approval",
+            "kind": "CURRENT_AUTHORIZATION"
+          }
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "cal-00",
+      "members": [
+        "392f32f3b59bc6518847ac9d",
+        "752858aae6bfe592ce916e2d",
+        "ebcbe372e93d1f379743e6ce",
+        "84714dc241e7a9179a307338",
+        "2eb6a88554b9ea7220187f82",
+        "5d04c2690e010d4709f5a424",
+        "4c2b17fdb29edb2fde9eb64b",
+        "4960109851a8141038d33fd7",
+        "e516acc56acb92be303eafc3",
+        "ca0599e2ebe88baa3a0e83f6",
+        "d4e051eddeb09a7686c7708b",
+        "a557d96b2ef0bfa16f026a0b",
+        "e60af0221be39f1fed19dbf3",
+        "1caa147e5ac0c0e7147fe975",
+        "45534069274850033ea4fc7b",
+        "d3e5226582053699df6e4d8b",
+        "b01c114a48930b37ea6a9ebc",
+        "cc78f0b555761185d6f27cfb"
+      ]
+    },
+    {
+      "id": "cal-01",
+      "members": [
+        "9c034e299ea1b2a6e610c00c",
+        "cf54f29042c12df6ccdc04b7",
+        "509f4bbcf36e3fa18484c8df",
+        "e33d3c8015f7abe837bdbb05",
+        "aed92f3a8d3e2381e76af203",
+        "0f670404da360bc54c9ec883",
+        "21fc57452eb3e9ba44136747",
+        "acdf0e791dedc47907e6267e",
+        "67eb5e3e4a9408d571e283dc",
+        "f31d83fe2a4ca2e3afb1aca7",
+        "a1cec6bc3fbe5b23638a1be9",
+        "be7f63f15de0f543ae47c296",
+        "8cde78cf0c1dd002fdfd76c3",
+        "16a9f4180757ebaf153425a6",
+        "7e4df73a25ff0b3f81d44f43",
+        "c205773beca938ad86fc62b1",
+        "7bf7054fb8922adbbfc929d1",
+        "8eacfb803d06a3b225f93007"
+      ]
+    },
+    {
+      "id": "cal-02",
+      "members": [
+        "0f6ac72e53daa20877100c51",
+        "5c46a2341c313878926abee5",
+        "52b27cff041d6bfaa395e041",
+        "e5520cc9f2e7119b6616cc77",
+        "78a78adfd4b004fd820723ca",
+        "d8ca8a8b43ab0257e648d0be",
+        "84b78cf24fb1a8bb684d62c7",
+        "afdedc04dc56b6acfd90c76d",
+        "f0010adec55f546f2b0557da",
+        "3febcb3e157827c1e15d22c4",
+        "a8f09ce8e3941980409675b2",
+        "cae1fa8789d54eac13310c04",
+        "d4a8fabe305b6920276e41eb",
+        "bc5e294126967e2595ecc028",
+        "e81c8c0532e478b5d336422e",
+        "84eea2fdbc4a83c537c58c40",
+        "6f264ba0842e220f918968bc",
+        "ee0c84d7f4c74cee2b10652d"
+      ]
+    },
+    {
+      "id": "cal-03",
+      "members": [
+        "4a0be33a17c9669f38056726",
+        "6fe89d419c436571db6a203f",
+        "9fc4ed4f7ec09ee9355f34b2",
+        "fba48636e9644f570b5f2329",
+        "ed590f854768faaa1dabef14",
+        "15db53849d94c81e5b9e8f12",
+        "f19db6f7983d060447632037",
+        "86c4fab65bfa62f0b04caedd",
+        "67cd7b1cf3fd100b11d87af9",
+        "4915b8547000314a38f1d8bf",
+        "c7b1e496db14c24067ab2f5e",
+        "930a1e53bd0419aca4312eb9",
+        "3c00d78232c9cfa1d1b1891a",
+        "888511564246673896cd158c",
+        "3ac4cce160b43d19b37b7d94",
+        "1c1fc467c73bb4e7b01e5dc7",
+        "3b7e1c04319092bc66d3e0cf",
+        "a0df5996a199f4bce73e0f88"
+      ]
+    },
+    {
+      "id": "cal-04",
+      "members": [
+        "8693f24838edcf4d4818b9de",
+        "10f34bc8e08c9e1da303d1ba",
+        "bc8803bfb24598fcb8e244ec",
+        "b59793dddb9ab67e1d8a48fc",
+        "092410a37c4b9a4d306cac77",
+        "6e1e9c21c379f16d030d6209",
+        "9ffad636218424550249c8ca",
+        "91a873cdd8f440ff6dc78656",
+        "f11b785e1184c440f57fb76e",
+        "9ebc6a3bab2bac29c00d7a30",
+        "43a9ba6034530009675ded20",
+        "7f2f6d2936850cc58cba56a7",
+        "2b3057eb3b634645f685a96c",
+        "c6168009c38bb2f096398a20",
+        "c681b8787809b117c1912a5f",
+        "8c78971d03f0301c2e4fd8d7",
+        "82008059155fe2568ef58826",
+        "237575297cf2eaf78481668b"
+      ]
+    },
+    {
+      "id": "cal-05",
+      "members": [
+        "72331a71b11f198419043b90",
+        "a900e91deb4a836a9a0cd1f2",
+        "e968bd7cc3271cc5f596312d",
+        "b9660a8fcf96269f7062614f",
+        "c3cbb878cbc2de34465a8493",
+        "e638d92838dcca04878e7dac",
+        "23712485736213ae77dca9dc",
+        "017b90a119756584c9af092a",
+        "a4fc0d5a5c29a8049c41e76d",
+        "a24755adb571460274515bf3",
+        "9c47fd17e771371dbce6cd88",
+        "80697ea8242897f966b31027",
+        "a802f4fbaf78577f4367ee53",
+        "3bc355f0eaa5edd1661643b3",
+        "5b382041c048a53e5f3a38a2",
+        "74ba5f035d5581aa51f4f409",
+        "db338f9c9a48c53966137f64",
+        "2ba0ecc13cd8c4a6dc8e02ee"
+      ]
+    },
+    {
+      "id": "cal-06",
+      "members": [
+        "949f63268c40e0bf558105c5",
+        "02fd25e58224d99097374379",
+        "3e187df0c8dfc62f119f193f",
+        "835d5f46de7b71f898d2b134",
+        "faf87437ecda338d59a9f888",
+        "10ed8d16e1dec1b3367f9641",
+        "ee06fd812b9dbc23e7100eb5",
+        "927e4aab94ce831ddce0f7c6",
+        "daf2e2617bbbc5a3969899f7",
+        "5e4532833c473aba3cabef40",
+        "e59bf0a27c1502e73637b5aa",
+        "5a63abc09fe2561da0084662",
+        "58389cbbdaa0b4f4bb0f2698",
+        "8645c3b0b6d6bcbaaa738cba",
+        "83c5a78114befdf9959b9017",
+        "0ff34f1cfc3576add509bb49",
+        "0d4ef57e826abd223ae46e8c",
+        "a261cadf177db85af9b502ab"
+      ]
+    },
+    {
+      "id": "cal-07",
+      "members": [
+        "4aa332e990a42eff625d5df8",
+        "120c24544886a16c1bd18ce5",
+        "e621219c77199d817169c3a6",
+        "27231d9a911c001fb97ac28d",
+        "7153c1514c15f68dea62d513",
+        "98347bb44918ac84fd4cdff8",
+        "5d1f4f9881c1a01cf11646db",
+        "35610fbb9ec1d10b180187fb",
+        "dcf82e756c5a756fc62faf14",
+        "893e99c382fc35c99c147cb9",
+        "8070bc221e6c95107bf6f94d",
+        "7321452bade0608c2c6c01e6",
+        "683d0ee8609d41af86336ffb",
+        "192efc3a845c32941662401f",
+        "b7e6085c8f1f489e5359b38e",
+        "c330465645c97f33ce92f565",
+        "1ac038509dad1b5c7fa719ed",
+        "77be4f45451b98e1daf72bc2"
+      ]
+    },
+    {
+      "id": "cal-08",
+      "members": [
+        "385563ee5d32ae423f7a1f6d",
+        "9ba34f6f3a3b42a2eeda8c48",
+        "0bce2f4d647b824d4093f53c",
+        "6a74289807ee58f3b8823bb2",
+        "2822f7aa4d5d101f3306ca45",
+        "9e9427cdc88bbae7880bb1dc",
+        "09d8ab7457464e73bbe76fdb",
+        "5bb49a24b875645a460792d3",
+        "a454df7b231b8932b8d37f27",
+        "1bcc58353f0d534cfdcb0a45",
+        "ed4036bd92c746e6d3f8090b",
+        "ccdf56b37e558236aa2342c6",
+        "c8b9430e4679c6c56badb259",
+        "6b4f706e369cc2bb7e5bb7c5",
+        "597bb9aea9ba4d6ecb1c2040",
+        "1a599cecc8f8402bda05d2f4",
+        "5bca0eebf0d4b5910a80f8b0",
+        "9bc145e90ad8cab47896a5fa"
+      ]
+    },
+    {
+      "id": "cal-09",
+      "members": [
+        "ae6f3fa88cc0ce92254cd7bd",
+        "1070bf851f8720d2efce602f",
+        "d84afdd1de22eabcf1be9eb5",
+        "c7591e796465195b21be0893",
+        "cdfa1d23775507ba9ba92920",
+        "675f2f8fea4deb51b5de9343",
+        "0fe324095657527df3bdaf49",
+        "dc36ccd95e219f312e40924e",
+        "a5bbd561f2a46fee5097faaf",
+        "0a7cb6da123342d89a08cb4d",
+        "6d6c73fa6e346196e628529a",
+        "0dd550fd7e2ca13a25eb6536",
+        "9099924cd647e411ae1acd53",
+        "f6f152a20b953f6788bab578",
+        "423a8df450ea0941028385b5",
+        "4e17d16c2c2090e000ec42df",
+        "5c2dbefcc6291110c57872ab",
+        "1a9045dcd668983dd4ec35d7"
+      ]
+    },
+    {
+      "id": "cal-10",
+      "members": [
+        "bd5c19f78ebdcaa5af0643fc",
+        "4d866b495559e7867b0ea7ec",
+        "9555fabc99f76f1b14f9bb0d",
+        "271137bc3be54d8714971c0c",
+        "e6d31e3c7d4c4e8c884f42ad",
+        "9d8eacfb7d6d780e4933a22c",
+        "e11d20aa61ff32d6f3ca30c6",
+        "160c4536d3dde2032a59ceb1",
+        "8101b19757ece1352e97cba5",
+        "13c2acf2ecdb1251a0c894df",
+        "ebb10817c4e3c0d451ca5414",
+        "d2b4d97cf55f2a9c32b239ad",
+        "40470a97baad2c4606e6d55b",
+        "88e0af0e93811335a27b81ce",
+        "30055316b4fe9862ce9b8630",
+        "e20403c2774800e102b74151",
+        "c1e926467f987132e4998752",
+        "1b1ac935d25c88738edd9551"
+      ]
+    },
+    {
+      "id": "cal-11",
+      "members": [
+        "e8db215a5d4d387bec6eb8bb",
+        "32fd54c52fd70650cff27d31",
+        "dc3f3aac28c71b402cab1113",
+        "e8f4098f857ebf65d543cc28",
+        "c7e78255f3b0e7d3cbebcba4",
+        "327066f66ff03982c949cc5e",
+        "c49f256d20058f05cf49f323",
+        "e94e24b9f936d10864d0601c",
+        "ca938c6688cd682dc6976afa",
+        "2b89a83534ae14da5564994c",
+        "c1357382cd016762ffda4e9e",
+        "6451ff05f0d73eb41d09186b",
+        "9499eb2f597bb697e1f26fcf",
+        "4a74454fac26097b9aa3ee11",
+        "080cad2c1db90e8aa9b49fc8",
+        "7236a000e4e8caeda12541b7",
+        "a217ac7a841862737723174e",
+        "889994170e459f2e0e68b66a"
+      ]
+    }
+  ],
+  "coordinateCount": 216
+}

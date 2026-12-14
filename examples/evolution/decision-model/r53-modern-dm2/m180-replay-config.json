@@ -1,0 +1,48 @@
+{
+  "mode": "REPLAY_ONLY",
+  "historicalReplay": true,
+  "historicalReceiptSHA256": "daf54ecf73348b4d7a7d5431e575d8a4e5364b7bbf88731a502414480b381ad9",
+  "captureSHA256": "3c2d73c5b372199a0b80ae018d84e1b4f852305195e87074ff543f8099beba05",
+  "fields": {
+    "actionIntent": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "conditionState": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ]
+  },
+  "counts": {
+    "train": 12,
+    "cal": 6
+  },
+  "seed": 179,
+  "steps": 2,
+  "aStep": 0.025,
+  "bStep": 0.15,
+  "backtracking": [
+    1,
+    0.5,
+    0.25
+  ],
+  "pairSize": 2,
+  "splitPins": {
+    "train": {
+      "inputSHA256": "e21cb2af34860e783134936e71b4204da55549969b87a5250d6b31230cd61cd1",
+      "families": [
+        "m179-license-archive-verification",
+        "m179-publisher-revision-release"
+      ]
+    },
+    "cal": {
+      "inputSHA256": "cd471ea8b8bbff9188db17c7cafc162bb767564328508146baa21a08bb5969cb",
+      "families": [
+        "m179-print-reproduction-clearance"
+      ]
+    }
+  }
+}

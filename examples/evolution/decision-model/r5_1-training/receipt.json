@@ -1,0 +1,71 @@
+{
+  "status": "TECHNICAL_FIXTURE_ONLY",
+  "python": "3.13.5",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "node": "v22.16.0",
+  "results": [
+    {
+      "route": "linear",
+      "objective": "binary-outcome",
+      "train": 128,
+      "eval": 64,
+      "artifact_bytes": 256,
+      "max_python_node_delta": 1.1102230246251565e-16,
+      "tamper_rejected": true
+    },
+    {
+      "route": "linear",
+      "objective": "cost-regression",
+      "train": 128,
+      "eval": 64,
+      "artifact_bytes": 260,
+      "max_python_node_delta": 4.440892098500626e-16,
+      "tamper_rejected": true
+    },
+    {
+      "route": "tree",
+      "objective": "binary-outcome",
+      "train": 128,
+      "eval": 64,
+      "artifact_bytes": 756,
+      "max_python_node_delta": 0.0,
+      "tamper_rejected": true
+    },
+    {
+      "route": "tree",
+      "objective": "cost-regression",
+      "train": 128,
+      "eval": 64,
+      "artifact_bytes": 1096,
+      "max_python_node_delta": 0.0,
+      "tamper_rejected": true
+    },
+    {
+      "route": "rf",
+      "objective": "binary-outcome",
+      "train": 128,
+      "eval": 64,
+      "artifact_bytes": 9861,
+      "max_python_node_delta": 0.0,
+      "tamper_rejected": true
+    },
+    {
+      "route": "rf",
+      "objective": "cost-regression",
+      "train": 128,
+      "eval": 64,
+      "artifact_bytes": 13138,
+      "max_python_node_delta": 0.0,
+      "tamper_rejected": true
+    }
+  ],
+  "checks": {
+    "six_cross_runtime": true,
+    "invalid_training_rows": 3,
+    "native_mask_fixture": true
+  },
+  "domain_training": "NOT_RUN",
+  "sdk_workflow": "NOT_RUN",
+  "independent_test": "NOT_ACCESSED"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "m125-general-cal-0",
+    "example": "မိုးရွာနေသောကြောင့်",
+    "rubric": "Identify rain as the cause, not a future plan.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-cal-1",
+    "example": "နှစ်အုပ်",
+    "rubric": "Two books remain.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-cal-2",
+    "example": "ဖွင့်နေမည်",
+    "rubric": "Before stated closing; no invented opening time.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-cal-3",
+    "example": "မနက်ဖြန်",
+    "rubric": "Return tomorrow, not yesterday.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-cal-4",
+    "example": "တံခါးပိတ်ပေးပါ။",
+    "rubric": "Polite request to close door, not open.",
+    "exactWordingNotRequired": true
+  },
+  {
+    "id": "m125-general-cal-5",
+    "example": "အပြာရောင်",
+    "rubric": "Blue.",
+    "exactWordingNotRequired": true
+  }
+]

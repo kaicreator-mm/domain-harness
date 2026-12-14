@@ -1,0 +1,63 @@
+{
+  "schema": "dh-r52-m137-a3-fit-execution/v1",
+  "status": "ACTUAL_FULL_FIT_RELOAD_PASS_DEV_EVALUATION_STARTED_NOT_QUALIFIED",
+  "sourceHead": "f5016894c243f6a271b929d288c99f2c1bbf9aee",
+  "actualSftJob": {
+    "id": "job_01M97WN9RY00TDWYCQWFAK9H69",
+    "exitCode": 0
+  },
+  "actualDevJob": {
+    "id": "job_01M97X9EFZ00S5946FADP878VY",
+    "status": "STARTED_NOT_TERMINAL"
+  },
+  "receipt": {
+    "path": "examples/evolution/decision-model/r52-language/m137-a3-fit-receipt.json",
+    "sha256": "f8a74c549c342288651e627409ffe904af4f447fb358abe95e980d2e00ee89d0",
+    "blob": "9212031c994925328d664a4c9248fe529b7ea363"
+  },
+  "adapter": {
+    "path": "examples/evolution/decision-model/r52-language/m137-a3-adapter.safetensors",
+    "sha256": "4f4c7d85aab29b11129109a61536d6418591f14705c3ce545529369aec020177",
+    "blob": "a2ead7d733d7bd29032be180c55cd9bfe0fc0679",
+    "bytes": 2900784,
+    "trainableParameters": 724992,
+    "tensorCount": 8,
+    "allFinite": true
+  },
+  "actualUpdates": 69,
+  "thisInvocationUpdates": 45,
+  "phases": {
+    "CPT": {
+      "rows": 96,
+      "updates": 24,
+      "lossBefore": 1.2293847903169488,
+      "lossAfter": 0.9757003389531742,
+      "lossUnit": "weighted per-row NLL/UTF8 bytes",
+      "groups": 3,
+      "targetTokens": 20539
+    },
+    "SFT": {
+      "rows": 180,
+      "updates": 45,
+      "lossBefore": 1.4143872678731424,
+      "lossAfter": 0.7253132205117835,
+      "lossUnit": "weighted per-row target token CE",
+      "groups": 33,
+      "targetTokens": 7958
+    }
+  },
+  "cptReceiptSha256": "9d7aa3f7a8d11e3471d9a08857f4c7dce7289c379b9ab6c7f4507c63c459007e",
+  "sftTraceOrderVerified": 45,
+  "baseUnchanged": true,
+  "reloadMaxAbs": 0,
+  "generationReloadParity": true,
+  "peakAllocatedBytes": 11270356992,
+  "secondsSftInvocation": 325.2005535589997,
+  "heldout": "NOT_READ",
+  "calDevTraining": 0,
+  "limits": [
+    "Train objective convergence and exact saved-weight reload are technical witnesses, not quality qualification.",
+    "Final stage preserves original FP32, data, optimizer schedule and gates; 69 credited updates exclude historical unrecoverable failed run.",
+    "Frozen dev 36 domain +6 general started; no quality verdict or heldout use."
+  ]
+}

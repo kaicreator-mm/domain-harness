@@ -1,0 +1,246 @@
+{
+  "schema": "dh-r57-inherited-method-inventory/v1",
+  "sourceHead": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+  "total": 80,
+  "versions": {
+    "R4": 1,
+    "R5": 2,
+    "R5.1": 3,
+    "R5.2": 4,
+    "R5.3": 2,
+    "R5.4": 2,
+    "R5.5": 36,
+    "R5.6": 30
+  },
+  "files": [
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/methodology-catalog.json",
+      "sha256": "9b11326c43b66675cb1446988f4efdc7b7f7295a589f9859380bf6578fb7b776",
+      "count": 30,
+      "ids": [
+        "R4-01",
+        "R5-01",
+        "R5-02",
+        "R51-01",
+        "R51-02",
+        "R51-03",
+        "R52-01",
+        "R52-02",
+        "R52-03",
+        "R52-04",
+        "R53-01",
+        "R53-02",
+        "R54-01",
+        "R54-02",
+        "R55-01",
+        "R55-02",
+        "R55-03",
+        "R55-04",
+        "R55-05",
+        "R55-06",
+        "R55-07",
+        "R55-08",
+        "R55-09",
+        "R55-10",
+        "R55-11",
+        "R55-12",
+        "R55-13",
+        "R55-14",
+        "R55-15",
+        "R55-16"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt08-frozen.json",
+      "sha256": "3601e254ab82489dfbd5bf918638acd3edf54c260ba76ffa419197052cfcb916",
+      "count": 1,
+      "ids": [
+        "R55-20"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt08-role.json",
+      "sha256": "c123b81dc86f86046126941cf2e8201b9fff715c96044db8f533382dc0616629",
+      "count": 1,
+      "ids": [
+        "R55-19"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt08.json",
+      "sha256": "949a876bc46ae29d1d4c0c404afcb493fb7c3e92791e4035ea471bef2a5dc940",
+      "count": 2,
+      "ids": [
+        "R55-17",
+        "R55-18"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-context-transfer.json",
+      "sha256": "4d88932377f874e52cc36688713e19fd23fdd0f84926b81ff199590ed15aea78",
+      "count": 1,
+      "ids": [
+        "R55-32"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-context.json",
+      "sha256": "6620c501b7f3d73b7f4f5d3b053cecb717d3371e7b18bf18585c48035ad2e0e9",
+      "count": 1,
+      "ids": [
+        "R55-26"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-cpu.json",
+      "sha256": "098fce4f29431f9af8bbb5c3511a5123c9005c20780ca5ce9e4cfa9541690e5b",
+      "count": 1,
+      "ids": [
+        "R55-22"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-handoff.json",
+      "sha256": "d2b0d49a00c053e44d88d0b2e302306bd736892b612c918e8e61a363b164efec",
+      "count": 1,
+      "ids": [
+        "R55-21"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-interaction-prospective.json",
+      "sha256": "53090d900c2f910cc1b4c1031d4bf6b7601f19e90d41d81e6bd06ca7d0a3122d",
+      "count": 1,
+      "ids": [
+        "R55-25"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-interaction.json",
+      "sha256": "ab17292c712ad39ccaabfd82df32a862bfb6337415cacd2e988c1b07b81db059",
+      "count": 1,
+      "ids": [
+        "R55-24"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-lexical.json",
+      "sha256": "705db0fe1dfb958468610372c0239d93dbbef05f138befa2d1094588b35369e4",
+      "count": 1,
+      "ids": [
+        "R55-23"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-linkage-witness.json",
+      "sha256": "8fa2d390e8d20f12595634b9263d4a3f227c63a25f6e7dab6b978ca06627e63e",
+      "count": 1,
+      "ids": [
+        "R55-30"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-linkage.json",
+      "sha256": "5e7acc85f3e1b8504b618983cdc8c8cc96ff4bd8c059970be83ec6e21473483c",
+      "count": 1,
+      "ids": [
+        "R55-29"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-selective-transfer.json",
+      "sha256": "ffd92606429e2c75dc7bc6647a70e21f769f42a2c1e47c4901709df52e722533",
+      "count": 1,
+      "ids": [
+        "R55-28"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-selective.json",
+      "sha256": "b19107a755f7443317a811a15531b841b94fc99a242ba1a2320c67c42d3e1f17",
+      "count": 1,
+      "ids": [
+        "R55-27"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-transfer-full.json",
+      "sha256": "0bd6576765affd2b508b741520aebc866036213a335f3ac15169d5ef58a80eaf",
+      "count": 1,
+      "ids": [
+        "R55-33"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt09-tristate-full.json",
+      "sha256": "ae8ae85039f90bd63ba820a4695d7d2be416df77e2e5c35482979c460d1a1069",
+      "count": 1,
+      "ids": [
+        "R55-31"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt10-balanced.json",
+      "sha256": "72a986edc1dacacb275487ff89e80cf953a5dc8e23751c183ced5b582a922149",
+      "count": 1,
+      "ids": [
+        "R55-35"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt10-factor.json",
+      "sha256": "052fea5e3757c05e5f10f0cbae3a0b77f2d64050efc333c85473447147098796",
+      "count": 1,
+      "ids": [
+        "R55-34"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/adapt10-independent-cal.json",
+      "sha256": "964b1c622e315ba78f05a04318e1a7d0c12a430e250b569e3139f143e8343984",
+      "count": 1,
+      "ids": [
+        "R55-36"
+      ]
+    },
+    {
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/r56-model-engineering.json",
+      "sha256": "bd0f07d187414a5d807d9865a910834c6f124a0be04acb3b6873478d2ae48626",
+      "count": 30,
+      "ids": [
+        "R56-01",
+        "R56-02",
+        "R56-03",
+        "R56-04",
+        "R56-05",
+        "R56-06",
+        "R56-07",
+        "R56-08",
+        "R56-09",
+        "R56-10",
+        "R56-11",
+        "R56-12",
+        "R56-13",
+        "R56-14",
+        "R56-15",
+        "R56-16",
+        "R56-17",
+        "R56-18",
+        "R56-19",
+        "R56-20",
+        "R56-21",
+        "R56-22",
+        "R56-23",
+        "R56-24",
+        "R56-25",
+        "R56-26",
+        "R56-27",
+        "R56-28",
+        "R56-29",
+        "R56-30"
+      ]
+    }
+  ],
+  "qualification": false,
+  "dispatch": false
+}

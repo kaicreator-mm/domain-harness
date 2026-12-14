@@ -1,0 +1,19 @@
+{
+  "schema": "dh-r55-gemma-pilot64-readmission-disposition/v1",
+  "status": "SECOND_PRELEASE_DENIAL_ZERO_ATTEMPTS",
+  "executionHead": "d158894b154277953555c4ea02189e91ddecae6f",
+  "protocolSHA256": "bf8909a23b4521ba9eaf9edfbdd4b538febfbd60b68cd6d6309c663d70d48873",
+  "dispatchComment": 7538133460,
+  "executionJob": "job_01M9C9WZJ300Q2D9MH5FGBJZDH",
+  "gpuAttempts": 0,
+  "modelCalls": 0,
+  "devCasesExecuted": 0,
+  "fitUpdates": 0,
+  "baseUnchanged": true,
+  "denialReceiptPath": "examples/evolution/decision-model/r55-catalog/gemma-pilot64-denial-02/gpu-receipt.json",
+  "technicalAccountingTests": 10,
+  "assessorSyntaxChecked": true,
+  "assessorActualRun": false,
+  "qualification": "NOT_QUALIFIED",
+  "next": "No further automatic admission. Resolve shared scheduling through normal owner coordination. Existing exact case/arm/cap remains. Gemini data QA not prerequisite."
+}

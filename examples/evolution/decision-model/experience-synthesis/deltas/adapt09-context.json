@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-26",
+      "version": "R5.5",
+      "topic": "ADAPT09 显式上下文绑定技术边界",
+      "trigger": "冻结轻量模型未消费任务上下文中的别名与顺序映射",
+      "observedEvidenceSummary": "显式映射适配器冻结，13项合成技术测试通过，包括反向映射、编号冲突、别名冲突、文本边界与不支持格式。新前瞻生成在谱系重复断言处停止，未完成模型评价；后续执行未获准。GPU仍有其他实际任务。",
+      "method": "限定语法解析显式别名与顺序映射，保持原请求身份及证据不变，规范化视图仅供候选模型消费；冲突或不支持的输入转交处理，不伪造可信事实。先冻结处理器再生成新评价；重复检查失败立即停止。",
+      "applicability": "当前Catalog两实体、明确限定文本映射语法、合成技术控制",
+      "contraindications": "13项fixture不是模型质量或通用指代验证；文本映射未经认证，不可冒充可信DM0事实；前瞻未运行，不能宣称收益。",
+      "action": "保留未完成前瞻状态与原GPU协议；后续在允许执行时验证独立新控制及同信息对照。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "30f52c3710de3ec68294ae2ac4bc6d91b54eab35",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-context-binding.py",
+          "sha256": "02986a59ef5d04968d93249c837b62232981c1448d2f6c0b516c4fc92dbd0c08"
+        },
+        {
+          "sourceHead": "30f52c3710de3ec68294ae2ac4bc6d91b54eab35",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-context-test.py",
+          "sha256": "2018a758c4c163fcc60345bf93709a9d4721bfd3e4bcf37cc4deb12c91288ad8"
+        },
+        {
+          "sourceHead": "30f52c3710de3ec68294ae2ac4bc6d91b54eab35",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-context-test-result.json",
+          "sha256": "ff60a32af53e2461ae3c2fb107232b4afc162adfa4f7bd9705c8bf20dea6fafe"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "mapping grammar, trust boundary, entity scope or feature contract changed"
+      ]
+    }
+  ]
+}

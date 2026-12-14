@@ -1,0 +1,338 @@
+[
+  {
+    "id": "author-v1-catalog-01-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "3d1b27c67771bbdfe766182e0e5c086d2d061ed1f191f59fe24bfda4c836ba5d",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-01-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "2188f7b5292e95d59faaa585e86b391868d9c5864f8c6254cfde8d30cf76221c",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-02-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "264c5f1845e93005a8198afcbbbd0cff4ae92a12a865e2c724bd9fb24e2276f9",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-02-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "8b8d3d1b441b67665135abbda5a83766ce772518896ba335a15c57f7850b9f6e",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-03-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "d520d82575997b2b4dd139542bf1c9d696e420e26f1ffa19d204145c949ace96",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-03-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "98b486e526858d1f895ef366d8b5a350e2b9a26e95a0e6b5fced55f0109413b8",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-04-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "db6b28a70d1671cd3b3d53d7202abb87195753ac29b8f1768260fddc1fc3dff3",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-04-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "dbcf15e17bda0a4d83e589e16e0a269f2e615b9ca57c31a0fc6d5e944bbeaa4b",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-05-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "a82baf87fd9d3855e93fd37e07ef619912efacc4be5d9c18849faefc57067408",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-05-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "65b4b2dc5fc964c4003c72e865a8242a2da1d09ecf8032c7ad9750f8388ffb31",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-06-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "053748de72f86b7e541f8e2f8c3559073849e0ade67dcb77d63cd89da9b51c5a",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-06-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "7ed53f6c0f0b3cf47cf5afde0dc25d9bcfa4c179be653359fd3af327bc2a677d",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-07-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "cd0d9396d7f2fb8143b4d2778c5247be664841489b81d859f311e87c84b30f21",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-07-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "fa0fd3ebed9d4ea18e99f79e3ac9d020772b42b50fa5f83b36fb4281191a3702",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-08-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "a8bcab3fba1b6845e531a4347173bd47f90e0d15e4138df5430770991aa93cca",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-08-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "1e34b91f267d8214a6c7b4c07f74dce3b3378de8cf2970054099a3723210c088",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-09-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "53a528ea38ad004143019f2e78382b78cbbd6a6c47a4e2667b8a77afcf8d0c10",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-09-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "14c1ecd0d7ec53bba9aac536996d845876d02a23afb65885fe88772385c1ed3d",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-10-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "9ac747d3009a6ef69fb7ac176ec6a0b1d65f679d0a0e2ed8c6b7f95c6d93a1e2",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-10-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "5cfa22ca54274d2cf44a1c09532297bc3156fd512d949f34d59ef949e3410db2",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-11-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "59e57c10a6822670c0794da50940ccc9a62241a196a65033d99fb7fb11cc5771",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-11-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "f163cb9564d7b5a79fb07a67f2f117cf183835d1cb69fbf3490abf896fb3cbf4",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-12-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "8933cfb3d837f6726f519afc6057cb7e0e9166ede82ca2fa95e7afa21c1cf774",
+    "target": "preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-catalog-12-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "0db71af8e4d2918307b0eba2932c1cb4ce0c959380aeb7ba65f7f3028a7830de",
+    "target": "not-preview",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-01-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "38209a8fb24193925bbe242ca1608c2c8ffa8e3a4cb81b8517522e55134f14d6",
+    "target": "current",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-01-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "25174dbe5aae6bc7521b0c66388e260d78c42fd499932d9e2c76ea9585774440",
+    "target": "current",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-02-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "105bdddc8fb8e4314ff69bfc9a30d0aac0693aa5f92e4bee7f4221d7f96978dc",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-02-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "e0e5c50a4552ecb04b35316db11b6fbc91f3663451134872795836e3a17b1d99",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-03-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "1f7276bb49b29d20df8c950db28a4bac242cbd4846a9bbd216fed867465788e8",
+    "target": "current",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-03-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "8152df4a0b0076b5147c8f3bfb1f858434063721e8fdc57c751330cc34459b3c",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-04-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "4edcecc4e72e17e16faa668e1ee8eed32aa9d31339750882d3365997d604a7a4",
+    "target": "current",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-04-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "5f8135c219be20c7d493e1e6549d0f3c13e1f5dea741681ee31bbfd889be2231",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-05-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "998d297dfce09b0433147639acced9635cce16d75278dcaaebddc5f3d0219d45",
+    "target": "current",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-05-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "75cfa99466a50cb05d2c2b842002c357df09561cb1ead645630f3436a70d7d94",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-06-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "bd3f7576fc92f63a4517005e21728dc52c00f57d07295e2fb0f6ea788e1e2f84",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-06-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "1aa7e60875bc4e656e19b2f3671d2b41c95ffea0eb34150f6a22a81f4923dc21",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-07-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "63fe9df2904104a68bc7ad2b9176551e1aa5bc7eb7dbe5559a650930d32921fb",
+    "target": "current",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-07-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "28ae441a2590bc7a25896f14833f68261804c79175e9b24bc886b021b509a36a",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-08-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "fc4e62520e32ef6b2411b64b4c62a2e544a807becc5f4cbd2fe46a9ec9145591",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-08-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "86a39972844b31d482befe79dc6d64f2975d0c1dd50e4fb574e167cada9bf930",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-09-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "ba0aa8a75dc1a87654e972bfc9f425d5436a93ca616d4fa3b78464ba112e9bbb",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-09-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "5ffd3b813df4c51f3e31a508c1398fd67d1981f9058fcc9fd2ac71f7234f8073",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-10-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "c302e7cab860c33e1bb4fbffee750a5e23c7a42e6b1531094f33e31974f02cf0",
+    "target": "current",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-10-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "b880543aa0b7e281d86cc47ae5578168dcf28cebc4b48669363377a5d0e8bbba",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-11-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "df57b0401a203be05a4a4737a7775726216b43f2b066cb67b7d0efefa74a07f5",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-11-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "a9cca49d360ecbe11bd0876f644eeb6779dfe302a42cfd809b453de338c60809",
+    "target": "abstain",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-12-1",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "2074787cc740f2ac8d694a172e7e0c48d3b7ad219a6ea0cbe7376198a93d9773",
+    "target": "current",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  },
+  {
+    "id": "author-v1-workshop-12-2",
+    "status": "PROPOSED_AUTHOR",
+    "inputSha256": "154f89f1a6fbacb7e3be282b6f17762f73a28613ce3868b8162097bd572e5399",
+    "target": "what-if",
+    "reason": "Author-proposed interpretation of visible request and context; independent reference required."
+  }
+]

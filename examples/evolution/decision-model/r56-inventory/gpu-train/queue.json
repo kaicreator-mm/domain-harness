@@ -1,0 +1,17 @@
+{
+  "schema": "dh-r56-gpu-training-queue/v1",
+  "status": "STAGED_NOT_DISPATCHED",
+  "model": {"repo":"openbmb/MiniCPM5-2B","revision":"42433e90dad95123ab87729fd7011e7110629556","dtype":"fp16","architecture":"llama"},
+  "gpu_training_budget_seconds": 28800,
+  "timing": "Synchronized forward/backward/optimizer step intervals only; exclude data loading, tokenization, model load, evaluation and checkpoints; not hardware kernel active-time.",
+  "stages": [
+    {"id":"attention","seconds":3600,"modules":["q_proj","v_proj"],"rank":8,"initial":"base","pack":"inventory-intent-train","max_epochs":2},
+    {"id":"mlp","seconds":3600,"modules":["gate_proj","up_proj","down_proj"],"rank":8,"initial":"base","pack":"inventory-intent-train","max_epochs":2},
+    {"id":"joint","seconds":7200,"modules":["q_proj","v_proj","gate_proj","up_proj","down_proj"],"rank":8,"initial":"base","pack":"inventory-intent-train","max_epochs":2},
+    {"id":"multitask","seconds":7200,"modules":["q_proj","v_proj","gate_proj","up_proj","down_proj"],"rank":8,"initial":"joint_if_positive","pack":"qualified-multitask-train","max_epochs":2},
+    {"id":"hard-and-retention","seconds":3600,"modules":["q_proj","v_proj","gate_proj","up_proj","down_proj"],"rank":8,"initial":"multitask_if_positive","pack":"qualified-hard-retention-train","max_epochs":2},
+    {"id":"successor","seconds":3600,"modules":["q_proj","v_proj","gate_proj","up_proj","down_proj"],"rank":8,"initial":"best_positive_compatible","pack":"qualified-successor-train","max_epochs":2}
+  ],
+  "admission": "Each stage requires exact eligible pack and measured need; later stages require actual matched dev results. No automatic promotion, no evaluation or independent test inputs in fit. No retry or budget reset. Do not use Catalog ADAPT10 or E67.",
+  "small_pilot": "The existing 24-row author pilot is not adequate to consume the queue; do not repeat it to fill the time budget."
+}

@@ -1,0 +1,30 @@
+{
+  "activeItemReceiptDigests": [
+    "1abe290b436233fdc32345fb5d47d82d3f141ded83a0cfa9ad6367e219ac652b",
+    "053fc138164637a40c1957db9a15ccce8a86f06da317f43da73c6bd5aea80539"
+  ],
+  "coverageDigest": "35db80325a97a97109525fa16208b95f9c45c016788cd64c14d33d8fd2b6caab",
+  "dependencyReceiptDigests": [
+    "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1"
+  ],
+  "disposition": "DELIVERED_ARTIFACT",
+  "manifestDigest": "d43f87c74278cac9a336a965622ab10e34125775de22ccafdae7d934d251bb1f",
+  "receiptDigest": "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c",
+  "reviewReceipt": {
+    "comment": 7679094815,
+    "exactHead": "bc531496af6cdba9eb3d72efa0609e4d9b6dfec2",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-unit-acceptance/v1",
+  "unitExitChecklist": {
+    "activeLeavesComplete": true,
+    "allRequiredItemsReviewed": true,
+    "authorityAndOriginalObligationsRetained": true,
+    "exactSourceAndContentIdentity": true,
+    "typedDependencyVerified": true
+  },
+  "unitId": "E05"
+}

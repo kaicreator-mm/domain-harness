@@ -1,0 +1,86 @@
+{
+  "schema": "dh-m173-unmerged-stack/v1",
+  "sourceFitAdapterSHA256": "715164e15a646cec1bee47c0e834d94e496413fc4e5fe788393e532cfdf4decd",
+  "basis": [
+    {
+      "name": "basis0.gguf",
+      "scale": 1,
+      "sha256": "2c775d765bfd4cafb58014194650539882aed69a612561691b4e2d30c9888c1a"
+    },
+    {
+      "name": "basis1.gguf",
+      "scale": -1,
+      "sha256": "1d2f3b7966ccc2c11a4ee6bb5a2fdae51eefd0dd0b090538e01cbcc2f24d2111"
+    },
+    {
+      "name": "basis2.gguf",
+      "scale": -1,
+      "sha256": "0dab5bbbbec585879ddb4539c2cb7f1d576e697bf0ba258357fc30f2de058e6c"
+    },
+    {
+      "name": "basis3.gguf",
+      "scale": 3,
+      "sha256": "210f12cded715d712312f4bfe07ebdc3b8d41a1e1d7adb46208adcccba77276f"
+    },
+    {
+      "name": "basis4.gguf",
+      "scale": -1,
+      "sha256": "4152e34fc12bc5e4706343685b4c757eda9871252c3589b4791c45165789dd53"
+    },
+    {
+      "name": "basis5.gguf",
+      "scale": 2,
+      "sha256": "8459f175cf40d29a545925fe2fdfa12a598db78840aa8e5479e126b2d8467300"
+    },
+    {
+      "name": "basis6.gguf",
+      "scale": 0,
+      "sha256": "ba5c65206aa105cea393ff7d011c57490a69082ee46c4c91b6c85d75f953182b"
+    },
+    {
+      "name": "basis7.gguf",
+      "scale": 0,
+      "sha256": "239b063b358d537033d1189ccbbf8cce30aa0853e97c3624ebe514567081a7e1"
+    },
+    {
+      "name": "basis8.gguf",
+      "scale": -1,
+      "sha256": "9aba401335bac12fe89128117c52e73dbc92e3c3d9ead79fa62d6bb1e49fb5b0"
+    },
+    {
+      "name": "basis9.gguf",
+      "scale": 0,
+      "sha256": "4d717134cdd8662e5f0bd77a4b34efe73a1b73371b9363985cde043b709e3d35"
+    },
+    {
+      "name": "basis10.gguf",
+      "scale": 1,
+      "sha256": "94e9aaf9481156ab9b94051ca29fdd80069b2de1040d200c82d2edfd5753a611"
+    },
+    {
+      "name": "basis11.gguf",
+      "scale": 0,
+      "sha256": "d81b5532b66680a35ab6ae568a06d0308e76e5301cfd6581e4498b479b35994f"
+    },
+    {
+      "name": "basis12.gguf",
+      "scale": 0,
+      "sha256": "73ba35935b86156f0de99a6d89f6413a8a5867e38c37304809bc42d1c9f54b19"
+    },
+    {
+      "name": "basis13.gguf",
+      "scale": 1,
+      "sha256": "599136d9fa0839c6552fabe7aab795e59cf29c6b82ddf6e87e79e4ed4978235f"
+    },
+    {
+      "name": "basis14.gguf",
+      "scale": -2,
+      "sha256": "d3b225335c1c1ee2d695c6741ce0e5cd24c6547a47f60e031e721938e2d080e7"
+    },
+    {
+      "name": "basis15.gguf",
+      "scale": -1,
+      "sha256": "9e5c09e95ea02579ca420d94dbe28180c38fc0f935ca9403be8171207eab5938"
+    }
+  ]
+}

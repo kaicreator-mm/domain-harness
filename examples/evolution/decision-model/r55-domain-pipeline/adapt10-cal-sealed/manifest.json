@@ -1,0 +1,77 @@
+{
+  "outputLabel": "DH_V01110_R5_5_ADAPT10_INDEPENDENT_SOURCE_REFERENCE_SEAL",
+  "split": "cal",
+  "sourceSHA256": "09c0eae504ab16725ff9047e900da3dc7b75caf03df21ec2b3f8bdb790ae883c",
+  "sourceZipSHA256": "cfdd9ad5025717c56aaf17cb07f76689c02d5345ffa9c006a9239c4af4590cae",
+  "files": {
+    "reference.json": {
+      "bytes": 89542,
+      "sha256": "b858003cc797e0dd3c958eb5fd1298aa12524675f6cdef755c71e92adf561d6d"
+    }
+  },
+  "counts": {
+    "sourceRows": 36,
+    "coordinateCount": 216,
+    "groups": 12,
+    "relevance": {
+      "RELATED": 54,
+      "UNRELATED": 150,
+      "UNKNOWN": 12
+    },
+    "proposition": {
+      "MATCH": 90,
+      "OTHER": 126
+    },
+    "binding": {
+      "RELATED": 54,
+      "null": 126,
+      "UNRELATED": 24,
+      "UNKNOWN": 12
+    },
+    "byClaimKind": {
+      "MANDATORY": {
+        "RELATED": 24,
+        "UNRELATED": 48
+      },
+      "REIMBURSEMENT": {
+        "UNRELATED": 48,
+        "RELATED": 18,
+        "UNKNOWN": 6
+      },
+      "CURRENT_AUTHORIZATION": {
+        "UNRELATED": 54,
+        "RELATED": 12,
+        "UNKNOWN": 6
+      }
+    },
+    "dispositions": {
+      "ACCEPT_SOURCE": 36,
+      "HOLD": 0
+    }
+  },
+  "groupCoverage": {
+    "cal-00": 18,
+    "cal-01": 18,
+    "cal-02": 18,
+    "cal-03": 18,
+    "cal-04": 18,
+    "cal-05": 18,
+    "cal-06": 18,
+    "cal-07": 18,
+    "cal-08": 18,
+    "cal-09": 18,
+    "cal-10": 18,
+    "cal-11": 18
+  },
+  "sourceCoverage": {
+    "expected": 36,
+    "annotated": 36,
+    "uniqueCoordinates": 216,
+    "sourceIdsPreserved": true,
+    "sourceDigestsPreserved": true,
+    "coordinateOrderPreserved": true
+  },
+  "holdList": [],
+  "verdict": "ACCEPT_SCOPED_SOURCE_ONLY",
+  "scopeNote": "Only the supplied ADAPT10 ZIP was accessed for source annotation. No GitHub, training reference, weights, predictions or external model calls were accessed. Existing chat context is present but no prior ADAPT10 reference or prediction was consulted or used. This is a relevance reference, not truth, authorization, training or product qualification. Separate sponsor confirmation in cal-08 is a matching topic even when written form is not settled; missing index is ordinary binding uncertainty."
+}

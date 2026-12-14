@@ -1,0 +1,59 @@
+{
+  "schema": "dh-r58-unit-acceptance/v1",
+  "unitId": "Z01",
+  "disposition": "DELIVERED_ARTIFACT",
+  "manifestDigest": "0a3b790bda0da7c1eb31fbfd2068ea30bc0bd29d7e176fd991c07b1b3db8b551",
+  "activeItemReceiptDigests": [
+    "d8ad0a6392441167c70e86640ed62df3f348aabe03ac53bc51b3d66ce3d37940",
+    "70e716816e4fd03b182d339c0f24c5f2d273d5026b9bd7c3c806fb4d2df7fe38"
+  ],
+  "coverageDigest": "107bd444a03375047e5bd5c6b672e8b44b8cbd56e7a3c71483a707df95229da6",
+  "dependencyReceiptDigests": [
+    "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+    "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0"
+  ],
+  "allTenUnitReceiptDigests": [
+    "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+    "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+    "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+    "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+    "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+    "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+    "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd",
+    "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1",
+    "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c",
+    "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0"
+  ],
+  "reviewReceipt": {
+    "comment": 7680258421,
+    "exactHead": "fb83a87da899f415f429f3f707dd50e42536859e",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "ownerDisposition": {
+    "disposition": "ACCEPT_SCOPED_RESEARCH_CLOSEOUT",
+    "issue": 1847,
+    "comment": 7680521570,
+    "role": "OWNER_DISPOSITION_RELAY",
+    "exactReviewHead": "fb83a87da899f415f429f3f707dd50e42536859e",
+    "manifestDigest": "0a3b790bda0da7c1eb31fbfd2068ea30bc0bd29d7e176fd991c07b1b3db8b551",
+    "bodySHA256": "5a41231437a15c2d4a971d7626c37d50901c33d158a41e07600d40b737e30e33",
+    "production": false,
+    "adoption": false,
+    "release": false
+  },
+  "unitExitChecklist": {
+    "activeLeavesComplete": true,
+    "allRequiredItemsReviewed": true,
+    "authorityAndOriginalObligationsRetained": true,
+    "exactSourceAndContentIdentity": true,
+    "typedDependencyVerified": true,
+    "allTenPriorUnitsDelivered": true,
+    "allOriginal68NodesMapped": true,
+    "cumulativeIndependentReview": true,
+    "ownerDisposition": true
+  },
+  "receiptDigest": "1f4fd29ce63c2f0a50805988262150ee8477bd923db8c4c18b32c360b9b804e5"
+}

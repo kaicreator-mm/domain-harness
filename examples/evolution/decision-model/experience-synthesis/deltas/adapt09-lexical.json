@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-23",
+      "version": "R5.5",
+      "topic": "ADAPT09 三态关系的词汇捷径与配对上限",
+      "trigger": "三态模型训练池需要同规模同分组非模型对照，防止模板记忆冒充语义理解",
+      "observedEvidenceSummary": "完整108条，span/claim/additive家族留一56/36/58，组留一54/0/28；多数基线36。相同证据不看声明理论上限96/108、42/54对，单匹配配对同时正确必为0。CPU匹配36条词汇家族留一最高14，前缀模型22；组留一10对24。",
+      "method": "固定训练折和训练折词表，分别对照仅证据、仅声明、两者词汇拼接；统计类别、机制、同证据配对及完整组，计算忽略声明的理论上限。",
+      "applicability": "相同冻结三态训练池、组及家族隔离、合成文本控制",
+      "contraindications": "简单字符基线不是最强语义基线；claim-only组留一0可能受分组类别构成影响；高总体分数未必反映实体绑定。不同样本规模不能直接比较；训练池不是独立泛化。",
+      "action": "完整GPU捕获后与同108条基线配对比较，补充分机制与配对指标，禁止将已评分面板回流训练。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "2429bbb0551b3adadcfa81e8fb4a2220524933c2",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-lexical-receipt.json",
+          "sha256": "fa5042bb0fd70ced370a076652c5e19ac9bd7b7e3ef8c9531342a3d7caed93a1"
+        },
+        {
+          "sourceHead": "2429bbb0551b3adadcfa81e8fb4a2220524933c2",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-lexical-result.json",
+          "sha256": "d37df0dd9610707cad6b2ecfd0a190502d8ee6850f8d740601d7e5641ad9e1d2"
+        },
+        {
+          "sourceHead": "2429bbb0551b3adadcfa81e8fb4a2220524933c2",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-lexical-control.py",
+          "sha256": "7d98e1edeaf9778993171119f346098bc0d1fc6a54302164ae9549e9b98f7161"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "fold grouping, label distribution, binding cardinality, vocabulary or model backend changed"
+      ]
+    }
+  ]
+}

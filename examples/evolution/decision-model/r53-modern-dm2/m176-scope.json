@@ -1,0 +1,23 @@
+{
+  "schema": "dh-m176-business-supervision/v1",
+  "prior": "1db9521b84561ba962c2b1ce45464a006fca3281",
+  "rows": {
+    "train": 12,
+    "cal": 6,
+    "dev": 6,
+    "families": 4,
+    "uniqueNativeCalls": 8
+  },
+  "data": "Fresh synthetic evidence scenarios with actual read-only SDK quote receipts; no old dev reused; family-disjoint. Train/cal references distinct from dev. No test qualification.",
+  "geometry": "First prompt decode 1 selected output; continue teacher-forced chunks of at most 2 selected output tokens, preserve KV. Assistant JSON and EOG only. Actual per-row parity gate before internal fit.",
+  "thresholds": {
+    "maxLogit": 0.2,
+    "rms": 0.03,
+    "ceAbs": 0.02,
+    "routeExact": true,
+    "trainNativeDecrease": true,
+    "calNativeMaxIncrease": 0.02
+  },
+  "fit": "Matched rank4 A fixed random seed176, zero B, one full train-gradient normalized B update norm .2 each, head vs internal STE, no dev/cal gradient. Independent native reload and same geometry CE/parity; reject routes on fail. This is one-step scoped training, not tuned winner. Native base and adapters full Q4 on V100; CPU gradient. No full business qualification.",
+  "budget": "Native captures each <=180s, CPU fit <=600s, no new model downloads."
+}

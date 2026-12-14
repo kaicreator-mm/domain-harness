@@ -1,0 +1,178 @@
+{
+  "schema": "dm1-common-generator-technical-execution/v1",
+  "status": "ACTUAL_TECHNICAL_PASS",
+  "sourceHead": "2117128e15ffae743aa4ad4a86684ab1ae420391",
+  "sourceTree": "dfe4a96503bfd8a8bbd65a77f9199e5db7a8d0d7",
+  "jobId": "job_01M951BD8T00DVK5XFSSX89QR1",
+  "exitCode": 0,
+  "fitCount": 4,
+  "reloadCount": 1416,
+  "oldCandidateIdentity": "2/2_EXACT",
+  "maxDelta": 2.220446049250313e-16,
+  "fits": [
+    {
+      "candidateDigest": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+      "commonIdentity": {
+        "config-schema.json": "131d63983b460311b6aa745b9e4e5597795358c9bac957301634a4da46c38a93",
+        "generate.py": "d411adfac2afcae164fbca2b05fd476d6af178634226d80cb96500e72a5d0349",
+        "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+        "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+        "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+        "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+        "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+      },
+      "configSha256": "42581986b11052ab769f378428a46ada0b48bd2ada6931cbe9a5d1d64bfa6885",
+      "consumedDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+      "dataSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+      "environment": {
+        "node": "v22.12.0",
+        "python": "3.13.18"
+      },
+      "families": 24,
+      "fitSeconds": 0.004585056012729183,
+      "independentResearch": "NOT_RUN",
+      "maxDelta": 2.220446049250313e-16,
+      "qualification": "NOT_QUALIFIED",
+      "recipe": "linear-binary",
+      "recipeDigest": "e9d93bd6a8d0643360957d6e24faaadd61716faaa91f561f9c2dcab7d5d71ed4",
+      "reloadCount": 112,
+      "rows": 112,
+      "schema": "dm1-generation-core-receipt/v1",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "seal": {
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+        "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+        "referenceManifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+        "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+        "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407"
+      },
+      "source": "EXISTING_SEALED_TABULAR",
+      "status": "ACTUAL_TECHNICAL_ONLY"
+    },
+    {
+      "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+      "commonIdentity": {
+        "config-schema.json": "131d63983b460311b6aa745b9e4e5597795358c9bac957301634a4da46c38a93",
+        "generate.py": "d411adfac2afcae164fbca2b05fd476d6af178634226d80cb96500e72a5d0349",
+        "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+        "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+        "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+        "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+        "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+      },
+      "configSha256": "03b44fa4960005c6f2d8891d2abd42a56136cf0dd292fa248c7575c82a74828e",
+      "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+      "dataSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+      "environment": {
+        "node": "v22.12.0",
+        "python": "3.13.18"
+      },
+      "families": 48,
+      "fitSeconds": 0.0026511449977988377,
+      "independentResearch": "NOT_RUN",
+      "maxDelta": 2.220446049250313e-16,
+      "qualification": "NOT_QUALIFIED",
+      "recipe": "linear-binary",
+      "recipeDigest": "e9d93bd6a8d0643360957d6e24faaadd61716faaa91f561f9c2dcab7d5d71ed4",
+      "reloadCount": 224,
+      "rows": 224,
+      "schema": "dm1-generation-core-receipt/v1",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "seal": {
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+        "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+        "referenceManifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+        "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+        "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407"
+      },
+      "source": "EXISTING_SEALED_TABULAR",
+      "status": "ACTUAL_TECHNICAL_ONLY"
+    },
+    {
+      "candidateDigest": "542b9e7fad3b1a19f675136bf9c911bd7ad1daab3dc1cefcbfcd30496e320934",
+      "commonIdentity": {
+        "config-schema.json": "131d63983b460311b6aa745b9e4e5597795358c9bac957301634a4da46c38a93",
+        "generate.py": "d411adfac2afcae164fbca2b05fd476d6af178634226d80cb96500e72a5d0349",
+        "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+        "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+        "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+        "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+        "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+      },
+      "configSha256": "0980e2dc5617db78914cbdfa1b840cf73f9b73ea73e405e4c9ddc31a43854776",
+      "consumedDigest": "7a6bf438892eb25e2cab555add3207272b2b0e60ce23a4cc0e44c8bec1669436",
+      "dataSha256": "0449d2376f0e45e448301675832672dbb56ccf53df9ce37bf9e2f829ba6ee18d",
+      "environment": {
+        "node": "v22.12.0",
+        "python": "3.13.18"
+      },
+      "families": 24,
+      "fitSeconds": 0.001986945004318841,
+      "independentResearch": "NOT_RUN",
+      "maxDelta": 0,
+      "qualification": "NOT_QUALIFIED",
+      "recipe": "tree-cost",
+      "recipeDigest": "f2799d5b6ef82a286d194ed66c69e45616014f89cd809c155914c9f6d8a6568d",
+      "reloadCount": 360,
+      "rows": 360,
+      "schema": "dm1-generation-core-receipt/v1",
+      "scopeId": "dm1.technical.queue-allocation/v1",
+      "seal": null,
+      "source": "TECHNICAL_COST_FIXTURE",
+      "status": "ACTUAL_TECHNICAL_ONLY"
+    },
+    {
+      "candidateDigest": "7cf9f560843bb91c6adde0dae50e01108c5e3563884fd679701670b174cda68f",
+      "commonIdentity": {
+        "config-schema.json": "131d63983b460311b6aa745b9e4e5597795358c9bac957301634a4da46c38a93",
+        "generate.py": "d411adfac2afcae164fbca2b05fd476d6af178634226d80cb96500e72a5d0349",
+        "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+        "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+        "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+        "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+        "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+      },
+      "configSha256": "336b9714a480db287dddb727a98dbc5926feba92b4bb6c4d5861c82b0ed99e4f",
+      "consumedDigest": "6545669e50682534f9bc10065057d064d95cde2dfce0ac360945418de96c6c7b",
+      "dataSha256": "0449d2376f0e45e448301675832672dbb56ccf53df9ce37bf9e2f829ba6ee18d",
+      "environment": {
+        "node": "v22.12.0",
+        "python": "3.13.18"
+      },
+      "families": 48,
+      "fitSeconds": 0.002189867998822592,
+      "independentResearch": "NOT_RUN",
+      "maxDelta": 0,
+      "qualification": "NOT_QUALIFIED",
+      "recipe": "tree-cost",
+      "recipeDigest": "f2799d5b6ef82a286d194ed66c69e45616014f89cd809c155914c9f6d8a6568d",
+      "reloadCount": 720,
+      "rows": 720,
+      "schema": "dm1-generation-core-receipt/v1",
+      "scopeId": "dm1.technical.queue-allocation/v1",
+      "seal": null,
+      "source": "TECHNICAL_COST_FIXTURE",
+      "status": "ACTUAL_TECHNICAL_ONLY"
+    }
+  ],
+  "workflow": {
+    "runs": 16,
+    "native": 16,
+    "forced": 8,
+    "rejected": 12,
+    "sameCore": true,
+    "pass": true
+  },
+  "sdk": {
+    "version": "0.11.9",
+    "entrySha256": "2cef5467f734349a7f7d7a8f3cf12793fd25458efa8705bdedbb43c4a091299e",
+    "packageSha256": "a1d4ac4be49d12d165e14d51f2bb1177aafe73e526365990aefe78ab2d9d286f",
+    "provenance": "existing cache, not fresh source build"
+  },
+  "limits": [
+    "technical fixture for novel queue domain, no independent registration/reference or test",
+    "only two recipes actually fitted in common core; six registered",
+    "temporary artifacts removed; deterministic reproduction via fixture generator; model digests recorded",
+    "no product adoption, D1-11 not complete"
+  ]
+}

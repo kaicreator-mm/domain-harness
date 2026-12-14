@@ -1,0 +1,6121 @@
+{
+  "schema": "dh-r55-gemini-native-replay/v1",
+  "domain": "workshop-planning",
+  "status": "QUARANTINED_NATIVE_REPLAY_NOT_SEALED",
+  "manifestSHA256": "03935a5ff3320be6f0c7aa3103b83f2986f7aa0c33366941b755ed04e6c17922",
+  "cases": 200,
+  "actualWorkflowExecutions": 200,
+  "counts": {
+    "MATCH": 200
+  },
+  "passedFamilies": 100,
+  "heldFamilies": 0,
+  "sourceUnchanged": 200,
+  "solverCalls": 140,
+  "authority": "NONE",
+  "admitted": 0,
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "outcomes": [
+    {
+      "id": "r55-workshop-planning-train-1401-a",
+      "family": "r55-workshop-planning-train-1401",
+      "caseDigest": "6ef18ea6c50d29bee6a21e0709d38f285db0249756147f643c76044439bd3d0f",
+      "referenceDigest": "78e2b82f37581bd761105d378d2c58c920b323a4ca8828162c739f640c9bf97e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1401a-inspection": 0,
+            "b6e1401a-repair": 1,
+            "b6e1401a-qc": 4,
+            "b6e1401b-inspection": 1,
+            "b6e1401b-repair": 4,
+            "b6e1401b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1401a-repair",
+            "b6e1401a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1401-b",
+      "family": "r55-workshop-planning-train-1401",
+      "caseDigest": "890642c0ee0a3701b99a4ceb1d4c7882bba069e18e1b386eea8782e8db5fc324",
+      "referenceDigest": "7556280cb59e7eb8af085536e422dfbb5c04fe3c71e3c9460a6d6d3b03de222f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1402-a",
+      "family": "r55-workshop-planning-train-1402",
+      "caseDigest": "4e1e3ec9341ba6116bf2156c682e45e47a8b6e50fa1de0f53cb225c3e0462f37",
+      "referenceDigest": "0d574cba04e5c3bb9fdb161aaeb3e350ed842e1aff27731883602628b33c8d72",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1402a-inspection": 0,
+            "b6z1402a-repair": 1,
+            "b6z1402a-qc": 4,
+            "b6z1402b-inspection": 1,
+            "b6z1402b-repair": 4,
+            "b6z1402b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1402a-repair",
+            "b6z1402a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1402-b",
+      "family": "r55-workshop-planning-train-1402",
+      "caseDigest": "d181f79727152da2c7730d67edbfcbc56518f7ad462b45fa32dd7ce8d8f714ae",
+      "referenceDigest": "37db86f4dce788be7656ae87831de06ca9e94b6551ab2897a53edd462cf99e87",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1403-a",
+      "family": "r55-workshop-planning-train-1403",
+      "caseDigest": "5dc10b2ccd8537977901ed499524c83c866150693b3298b96758b2ae3f10556b",
+      "referenceDigest": "d7a0c8453d2fb786c3a60c6cf4dcced6ace0df5eba94403b50c47b63837a8009",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "PRECEDENCE_CYCLE",
+          "message": "PRECEDENCE_CYCLE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1403-b",
+      "family": "r55-workshop-planning-train-1403",
+      "caseDigest": "ccac6083db1c76f52bb02c67f91bb0c5732fedc1a2fb14d988d6182d91e8c105",
+      "referenceDigest": "b03e0d01f8abd6d2117611652094547ded959f72b06e6c2c9ae75aade9872d85",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1403a-inspection": 0,
+            "b6e1403a-repair": 1,
+            "b6e1403a-qc": 4,
+            "b6e1403b-inspection": 1,
+            "b6e1403b-repair": 3,
+            "b6e1403b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1403a-repair",
+            "b6e1403a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1404-a",
+      "family": "r55-workshop-planning-train-1404",
+      "caseDigest": "99767e43960e40b5a773226c903ca752e7a4921e813815f2d1af8e4c6d1262f6",
+      "referenceDigest": "3ac4ea1b7e70cc8295247f0ea2a8dc41cde48699252a658721c396385d3d76af",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "PRECEDENCE_CYCLE",
+          "message": "PRECEDENCE_CYCLE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1404-b",
+      "family": "r55-workshop-planning-train-1404",
+      "caseDigest": "79611d1e36ac85833b800dc8cfdea5a886a7b40bbe6cf8ac95a4897385b3c245",
+      "referenceDigest": "5ad1d226dced16880d4b598033bb3fff2312ce8a12febc3cf70964362abe340e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1404a-inspection": 0,
+            "b6z1404a-repair": 1,
+            "b6z1404a-qc": 4,
+            "b6z1404b-inspection": 1,
+            "b6z1404b-repair": 3,
+            "b6z1404b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1404a-repair",
+            "b6z1404a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1405-a",
+      "family": "r55-workshop-planning-train-1405",
+      "caseDigest": "4a8e4388b73bce11e9201378be771d54c33cc38450e5c522c6f9943b11a51892",
+      "referenceDigest": "16d8efdade885ee4a7b648cc25040ac71f1e73af680a1404c9961b6f21e67f5d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_ORDER_STAGES",
+          "message": "MISSING_ORDER_STAGES"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1405-b",
+      "family": "r55-workshop-planning-train-1405",
+      "caseDigest": "f9077532e4380ca318f9c127f895bf926ffe15096939e3cf35e181a29163f41b",
+      "referenceDigest": "788d2ba994da4f490e28046140a0df172f4c6393f5d22af738170724edd55b2d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1405a-inspection": 0,
+            "b6e1405a-repair": 1,
+            "b6e1405a-qc": 4,
+            "b6e1405b-inspection": 1,
+            "b6e1405b-repair": 3,
+            "b6e1405b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1405a-repair",
+            "b6e1405a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1406-a",
+      "family": "r55-workshop-planning-train-1406",
+      "caseDigest": "bc7fa59734c6f09ea971ccc55f8792f2b60fdcdafdc7274e9e0b7eeac526de47",
+      "referenceDigest": "2da398e04501d80325aa7d1df253eabc5144c0174de01393521935194b8f774e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_ORDER_STAGES",
+          "message": "MISSING_ORDER_STAGES"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1406-b",
+      "family": "r55-workshop-planning-train-1406",
+      "caseDigest": "815fd2fc332b70aac54e6dfa43a8240d8a5b8c938f73925bcd545e3bf9d5ed0f",
+      "referenceDigest": "e59c8d109646ab25a7050b079294042313cc5297bd043bb370261ac4cd9b5564",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1406a-inspection": 0,
+            "b6z1406a-repair": 1,
+            "b6z1406a-qc": 4,
+            "b6z1406b-inspection": 1,
+            "b6z1406b-repair": 3,
+            "b6z1406b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1406a-repair",
+            "b6z1406a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1407-a",
+      "family": "r55-workshop-planning-train-1407",
+      "caseDigest": "e9f7dbb6a2587e119839de6aa2c3b141df38fb1e287ad57a58f128cbbea5136f",
+      "referenceDigest": "eb3640001499b583067a8cdf85f795e155bfcca839ebdc6e72c44e11733864b1",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1407-b",
+      "family": "r55-workshop-planning-train-1407",
+      "caseDigest": "ee169052426e91f702ed7890075fcbf96e0d887d62133a34957512f1fe5d9922",
+      "referenceDigest": "ff03b02241b502f21ab2cb541c63de06fa4f1cfb8eb343be38f23675e66734fb",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1407a-inspection": 0,
+            "b6e1407a-repair": 1,
+            "b6e1407a-qc": 4,
+            "b6e1407b-inspection": 1,
+            "b6e1407b-repair": 3,
+            "b6e1407b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1407a-repair",
+            "b6e1407a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1408-a",
+      "family": "r55-workshop-planning-train-1408",
+      "caseDigest": "71ed83ab873ee44e18750437d296a1761303b377b98f881e166f5f40c3504218",
+      "referenceDigest": "e484b341930d06b71036aca564c61eb6f1d66b9b228f4eec61130023ee0e68a2",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1408-b",
+      "family": "r55-workshop-planning-train-1408",
+      "caseDigest": "85c3d2606b3bdd05c659f75f207e1c58869e373ca5dc433c6029c40903fbc429",
+      "referenceDigest": "3d7e410dd4b0f3e8d41ddc8676e83dd3cb31e97c249bb343c0f49ad27c5eea26",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1408a-inspection": 0,
+            "b6z1408a-repair": 1,
+            "b6z1408a-qc": 4,
+            "b6z1408b-inspection": 1,
+            "b6z1408b-repair": 3,
+            "b6z1408b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1408a-repair",
+            "b6z1408a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1409-a",
+      "family": "r55-workshop-planning-train-1409",
+      "caseDigest": "e45d706bd7c6b3ff3cda1aa64b07f737147fc643005affc306574a669ac42989",
+      "referenceDigest": "5fe1e3b0a73a6856ebb9bec9cfdba0b9194c35ecd9f7a70ce3264b0a8ed39d67",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1409-b",
+      "family": "r55-workshop-planning-train-1409",
+      "caseDigest": "2076960eac4f3898e373981666449803fc253a300b74f3282f351491c856dd37",
+      "referenceDigest": "06ade6eeb9698288f3b5ff66d305821d4cade8a8d531a910dc35cedcadd70b52",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1409a-inspection": 0,
+            "b6e1409a-repair": 1,
+            "b6e1409a-qc": 4,
+            "b6e1409b-inspection": 1,
+            "b6e1409b-repair": 3,
+            "b6e1409b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1409a-repair",
+            "b6e1409a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1410-a",
+      "family": "r55-workshop-planning-train-1410",
+      "caseDigest": "5bd54d426b1d490ebc9644e626da61a9fe54a9996b7b64a2d524c8bb1df0d598",
+      "referenceDigest": "bc3a62bba69703b8bd51ffefacef2948b6339ff70e77e45ce9763baafe7bbb9e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1410-b",
+      "family": "r55-workshop-planning-train-1410",
+      "caseDigest": "6fb2803aeab1627778d0d574dd054339d39a7bbeed6ba78bb45d43ad0519a852",
+      "referenceDigest": "85477fe71a0c4b036a6be6e1e49e2a810bb430f7e6019c65013d839a1cab6497",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1410a-inspection": 0,
+            "b6z1410a-repair": 1,
+            "b6z1410a-qc": 4,
+            "b6z1410b-inspection": 1,
+            "b6z1410b-repair": 3,
+            "b6z1410b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1410a-repair",
+            "b6z1410a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1411-a",
+      "family": "r55-workshop-planning-train-1411",
+      "caseDigest": "60b7208ccd97a089142aca92d64af59f967d132b83d85dac2efc254eac732b65",
+      "referenceDigest": "3a82606cca675dafb396329dcb2072aa38ddcda6f514cb4be49dd321eed74825",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1411a-inspection": 0,
+            "b6e1411a-repair": 6,
+            "b6e1411a-qc": 8,
+            "b6e1411b-inspection": 1,
+            "b6e1411b-repair": 4,
+            "b6e1411b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1411a-repair",
+            "b6e1411a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1411-b",
+      "family": "r55-workshop-planning-train-1411",
+      "caseDigest": "125431b33f10eb84716f818d5d563d795d7b2b9e62af749403965fa118d940c9",
+      "referenceDigest": "66e6c5452d9753cebc9340661096cb0aaa9b463d373d41012ef3ea4363524ad3",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1411a-inspection": 2,
+            "b6e1411a-repair": 3,
+            "b6e1411a-qc": 5,
+            "b6e1411b-inspection": 0,
+            "b6e1411b-repair": 1,
+            "b6e1411b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1411a-repair",
+            "b6e1411a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1412-a",
+      "family": "r55-workshop-planning-train-1412",
+      "caseDigest": "d1a9a02e4c63d0befbe42670f0a3a50fdc373b9e77502e3ebf15bc560ced7272",
+      "referenceDigest": "71ce7c0bb030938143b6a02fe243d7a3ad951e98b3d5304a0a32d0f29f104445",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1412a-inspection": 0,
+            "b6z1412a-repair": 6,
+            "b6z1412a-qc": 8,
+            "b6z1412b-inspection": 1,
+            "b6z1412b-repair": 4,
+            "b6z1412b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1412a-repair",
+            "b6z1412a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1412-b",
+      "family": "r55-workshop-planning-train-1412",
+      "caseDigest": "3691d24f8c75cf67629a81fa9e9d806d790fe4790737502d1fb0942f209a1dc0",
+      "referenceDigest": "67859d9a76205b83adf1e498d1e71bd6722eab5ff705e3ef4cff1ff0831bdb96",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1412a-inspection": 2,
+            "b6z1412a-repair": 3,
+            "b6z1412a-qc": 5,
+            "b6z1412b-inspection": 0,
+            "b6z1412b-repair": 1,
+            "b6z1412b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1412a-repair",
+            "b6z1412a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1413-a",
+      "family": "r55-workshop-planning-train-1413",
+      "caseDigest": "5b974bfd3087d00b12b7ec2a056cc4dd850dec3b5095fddeb0b04b4515b0a2ea",
+      "referenceDigest": "99dbeb8e229060cb58f333db698d5b0061da7d1b4796c52047cadf1293712e65",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1413-b",
+      "family": "r55-workshop-planning-train-1413",
+      "caseDigest": "dda1a078001c8f9f83578ab50185e02c767289509eb127091b0fbe43614a0ed5",
+      "referenceDigest": "b888d860b21e1eec049536557504c5b82a4829c97eed55173dc42df8816e9e6a",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1413a-inspection": 0,
+            "b6e1413a-repair": 2,
+            "b6e1413a-qc": 5,
+            "b6e1413b-inspection": 2,
+            "b6e1413b-repair": 5,
+            "b6e1413b-qc": 8
+          },
+          "makespan": 10,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1413a-repair",
+            "b6e1413a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 10
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 10
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1414-a",
+      "family": "r55-workshop-planning-train-1414",
+      "caseDigest": "eeb9d074fa2d5b7f8002631f47556847b0f63db03aad1ba6b762068ea55f2c1a",
+      "referenceDigest": "e514659352335bc4c26e4b8f93a7efd80a31695a01db354b4eda0acb694ef8b7",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1414-b",
+      "family": "r55-workshop-planning-train-1414",
+      "caseDigest": "8d5ef05f2415f11156f7491371e1c662443f630607836664f679788f4714dade",
+      "referenceDigest": "a93e5592ec08e977e6748ab63538dfacaafdb837998fa83aefc1f50d3b57ed16",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1414a-inspection": 0,
+            "b6z1414a-repair": 2,
+            "b6z1414a-qc": 5,
+            "b6z1414b-inspection": 2,
+            "b6z1414b-repair": 5,
+            "b6z1414b-qc": 8
+          },
+          "makespan": 10,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1414a-repair",
+            "b6z1414a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 10
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 10
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1415-a",
+      "family": "r55-workshop-planning-train-1415",
+      "caseDigest": "ad2c78cc36c5f0f6cbd3820e94eb32f065f314019acad3f0393f54dc17e07736",
+      "referenceDigest": "f8a9f7042b0ebd067b8b68ecf15ebad5752f21d02f946cb5b3ed374be382e0d2",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1415-b",
+      "family": "r55-workshop-planning-train-1415",
+      "caseDigest": "bed8ecd995afa527e1e3a77941c154c2fd561518b2f55df38ed40a6e23adadc9",
+      "referenceDigest": "56c31b42ab6cd9f517a38904d7c092d9099a1c5f3fe9fcaa8248c62c2e7d4d2f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1415a-inspection": 0,
+            "b6e1415a-repair": 1,
+            "b6e1415a-qc": 4,
+            "b6e1415b-inspection": 1,
+            "b6e1415b-repair": 4,
+            "b6e1415b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1415a-repair",
+            "b6e1415a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1416-a",
+      "family": "r55-workshop-planning-train-1416",
+      "caseDigest": "bc1d61bfeccc6fa6003ff31f3aa557e1764591be336ef670f12f0ed3915a1878",
+      "referenceDigest": "665dca6e1997edcbb71e6f0afb21c523f0279d3cd8f8c8523bc10e7a0e7aaa3f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1416-b",
+      "family": "r55-workshop-planning-train-1416",
+      "caseDigest": "c9903e89236c6c393e452195b6f70b93a5f17bdbc692ad8afe6ccf3528e82d43",
+      "referenceDigest": "ac6abc648bb0c6743e8e79329114f1d1267527522ee03a2d50cfce0f65d4ddb2",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1416a-inspection": 0,
+            "b6z1416a-repair": 1,
+            "b6z1416a-qc": 4,
+            "b6z1416b-inspection": 1,
+            "b6z1416b-repair": 4,
+            "b6z1416b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1416a-repair",
+            "b6z1416a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1417-a",
+      "family": "r55-workshop-planning-train-1417",
+      "caseDigest": "9d9780f1f78d3bf0e2d7702a2ca9643b9ef57730e34680df151335377ebb7ba1",
+      "referenceDigest": "9a62d5020b62a5a67d716baee2b6415e9e1e27b6531156d4dc877a0a14640154",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1417-b",
+      "family": "r55-workshop-planning-train-1417",
+      "caseDigest": "bdeabaa166f248cf4f529b184dad0c8774695700b1a4252ee4c70d2aa46724b8",
+      "referenceDigest": "ef10b0724909735f96c8485a4e287d0b51427d1125fe78fab2936b5148e9ab50",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1417a-inspection": 0,
+            "b6e1417a-repair": 1,
+            "b6e1417a-qc": 4,
+            "b6e1417b-inspection": 1,
+            "b6e1417b-repair": 3,
+            "b6e1417b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1417a-repair",
+            "b6e1417a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1418-a",
+      "family": "r55-workshop-planning-train-1418",
+      "caseDigest": "8f2d1659ccc625dd44018a17b59461517818fe6ea46f0f0edd94de17ba338b37",
+      "referenceDigest": "df42ce28394a7411ecf7d379ebcfb716c9fe8252421c3715e243828c1c9b90ac",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1418-b",
+      "family": "r55-workshop-planning-train-1418",
+      "caseDigest": "a2fdcff782722a9dd51b4d84a104ce5295977d5f86f765cb7132731ef3adfbdc",
+      "referenceDigest": "f90055b7aec236e2e0199b29f73f8ee5c3831975fef800f2be9176d66cc44810",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1418a-inspection": 0,
+            "b6z1418a-repair": 1,
+            "b6z1418a-qc": 4,
+            "b6z1418b-inspection": 1,
+            "b6z1418b-repair": 3,
+            "b6z1418b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1418a-repair",
+            "b6z1418a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1419-a",
+      "family": "r55-workshop-planning-train-1419",
+      "caseDigest": "5ad2e0220984fa9e9fab9b7f0b91622e1f09e3705ee8ea3308c17766fa937523",
+      "referenceDigest": "afcae855565c00092e10cc168204867ab6a82d18821793dc3b3539421a454937",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1419-b",
+      "family": "r55-workshop-planning-train-1419",
+      "caseDigest": "82e8f97ef7444915f876717e7d292ed5b59940fd90d56762ab2c17948e704c4c",
+      "referenceDigest": "ccd4985746aed65632d88ee1dba81f2e7abd3cd5cfb6582e7f1276d4a8479af2",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1420-a",
+      "family": "r55-workshop-planning-train-1420",
+      "caseDigest": "e9e4d279de8a792d1715ded81df9d09653128698f07946f18d6daee1947b85e2",
+      "referenceDigest": "3efc8c6fd494bddc2cb74ddda8529d9dbfeedd7144e6e4aee64cfb07bb9a8e38",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1420-b",
+      "family": "r55-workshop-planning-train-1420",
+      "caseDigest": "38d37ee3576b09fd23e2d2b05cc1dcbb5a3ffec92e1f46572329e273efcf508b",
+      "referenceDigest": "bb430be46f5edbb7cd3d7288668f21e5ab2e5e9dbf3197a82c1090fcddaf2572",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1421-a",
+      "family": "r55-workshop-planning-train-1421",
+      "caseDigest": "ade89a40685543b1d666dd21d1b5106f763c64b4393da2260e23aa38e6285855",
+      "referenceDigest": "3264a529aaa80cd5ff4601f3d1ba845010f20f5b979d0522e983272038808938",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1421a-inspection": 2,
+            "b6e1421a-repair": 3,
+            "b6e1421a-qc": 5,
+            "b6e1421b-inspection": 0,
+            "b6e1421b-repair": 1,
+            "b6e1421b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1421a-repair",
+            "b6e1421a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1421-b",
+      "family": "r55-workshop-planning-train-1421",
+      "caseDigest": "053cbca86951a91325b343000e125812a26238030124846d2e9fed4085078b45",
+      "referenceDigest": "45d5fb3495a98f61858a7f31fdc949abf385178063796f57ca2a9de6c8c8bd69",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1421a-inspection": 2,
+            "b6e1421a-repair": 4,
+            "b6e1421a-qc": 6,
+            "b6e1421b-inspection": 0,
+            "b6e1421b-repair": 2,
+            "b6e1421b-qc": 5
+          },
+          "makespan": 7,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1421a-repair",
+            "b6e1421a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 7
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 7
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1422-a",
+      "family": "r55-workshop-planning-train-1422",
+      "caseDigest": "3e29e118b154c5f88cdd8375a0d8c4808691042c23f22b440732604bf5be57b9",
+      "referenceDigest": "04e16b45d9d8c1af4cb67702779ca5e40566aba89d41f4846c6b198ad139d7d3",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1422a-inspection": 2,
+            "b6z1422a-repair": 3,
+            "b6z1422a-qc": 5,
+            "b6z1422b-inspection": 0,
+            "b6z1422b-repair": 1,
+            "b6z1422b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1422a-repair",
+            "b6z1422a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1422-b",
+      "family": "r55-workshop-planning-train-1422",
+      "caseDigest": "66c43c4141dffa0ab9e7808a88710e3fce0a976e6c63e8d73a32e73a2571c8a2",
+      "referenceDigest": "30d7c3792d9208b64e0b278ea176c0fe23a758ea1c4bc207af336b1a5aaab717",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1422a-inspection": 2,
+            "b6z1422a-repair": 4,
+            "b6z1422a-qc": 6,
+            "b6z1422b-inspection": 0,
+            "b6z1422b-repair": 2,
+            "b6z1422b-qc": 5
+          },
+          "makespan": 7,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1422a-repair",
+            "b6z1422a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 7
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 7
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1423-a",
+      "family": "r55-workshop-planning-train-1423",
+      "caseDigest": "a30f55eac57f475d7e563faca6196be405adc8f4bf9611b0e4e7695b0dad338a",
+      "referenceDigest": "05647214e2ae8cc2c4095cf8c008418971533420b8d30a91dcf37a27d296dbe4",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REQUIRED_PRECEDENCE_MISSING",
+          "message": "REQUIRED_PRECEDENCE_MISSING"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1423-b",
+      "family": "r55-workshop-planning-train-1423",
+      "caseDigest": "c71d18190a2367ad84fae10de6749431f7638de55513d3bcc9b610f077d42299",
+      "referenceDigest": "abfd7222fc08a0b95d98f533d8000bdf2c3aa2bc0d63a5f540a894b5190bc32c",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1423a-inspection": 0,
+            "b6e1423a-repair": 1,
+            "b6e1423a-qc": 4,
+            "b6e1423b-inspection": 1,
+            "b6e1423b-repair": 3,
+            "b6e1423b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1423a-repair",
+            "b6e1423a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1424-a",
+      "family": "r55-workshop-planning-train-1424",
+      "caseDigest": "61f6ec97a6f9712db44e90f00273533a3251f5b01544208ea16d83b272cfe8e5",
+      "referenceDigest": "1fdcc8a364ef278aab10443d6cff75d8fc206207ff92055dbd3875ed93d10a93",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REQUIRED_PRECEDENCE_MISSING",
+          "message": "REQUIRED_PRECEDENCE_MISSING"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1424-b",
+      "family": "r55-workshop-planning-train-1424",
+      "caseDigest": "01c0a148f5dc4aae611396b95574cdbfabb7e1687d79b0b7841fb90afcd75c83",
+      "referenceDigest": "12be26e94c37daee4e2276fe617e8109992a0b78780fcdf22774ee5848d71ade",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1424a-inspection": 0,
+            "b6z1424a-repair": 1,
+            "b6z1424a-qc": 4,
+            "b6z1424b-inspection": 1,
+            "b6z1424b-repair": 3,
+            "b6z1424b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1424a-repair",
+            "b6z1424a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1425-a",
+      "family": "r55-workshop-planning-train-1425",
+      "caseDigest": "64b57d388600a0ee1e60e4c1074cee5fa4bc197e1309baa72a5c9b634f28f314",
+      "referenceDigest": "26b4547ef5e89419abbf38c0d2dad21f3bb780e64f1e28365c89df4d054532e7",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1425-b",
+      "family": "r55-workshop-planning-train-1425",
+      "caseDigest": "35dc893fb5c9d08d21e8f784a96b4f2a24cdde96c220fe94dcb6614defe2d0ec",
+      "referenceDigest": "68767b781319519c074cbb6dadb37def5c3397a68d22d403baf06f49df062cd5",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1425a-inspection": 0,
+            "b6e1425a-repair": 1,
+            "b6e1425a-qc": 4,
+            "b6e1425b-inspection": 1,
+            "b6e1425b-repair": 3,
+            "b6e1425b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1425a-repair",
+            "b6e1425a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1426-a",
+      "family": "r55-workshop-planning-train-1426",
+      "caseDigest": "c4bd6be8d42b3ee7054a10dd5327ec4863fca973fb9d2bd8584562ae902ffc91",
+      "referenceDigest": "fd268686252f70fc8f9211012d5de442527e9008ad1325fc1d28919c5b81829d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1426-b",
+      "family": "r55-workshop-planning-train-1426",
+      "caseDigest": "702feaf18328ed5fb79222d5bbf2c2e6ae1154991b9d391341ed03ed83d418a7",
+      "referenceDigest": "755ebe5255acc56a982c47024b4af4dcfb4e16d20a78ad3cd3bf1f1c279ba041",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1426a-inspection": 0,
+            "b6z1426a-repair": 1,
+            "b6z1426a-qc": 4,
+            "b6z1426b-inspection": 1,
+            "b6z1426b-repair": 3,
+            "b6z1426b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1426a-repair",
+            "b6z1426a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1427-a",
+      "family": "r55-workshop-planning-train-1427",
+      "caseDigest": "86e55857a24b437ce233cac2e512dcc02069ca01a5cbc79c60a1d5c013c14086",
+      "referenceDigest": "c57a2420c0dd736adb67e2b23c0b0a590c433475e93e77eee452f9ab1ea30937",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1427-b",
+      "family": "r55-workshop-planning-train-1427",
+      "caseDigest": "34d9078320d2eb3d4893898cf0ea51973847623ea80b978e2959850e2494b64f",
+      "referenceDigest": "5915977ac4054cc81134ff9ac07bc7760766ccaaecfc55ee2fded9c5325827e8",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1427a-inspection": 0,
+            "b6e1427a-repair": 1,
+            "b6e1427a-qc": 4,
+            "b6e1427b-inspection": 1,
+            "b6e1427b-repair": 3,
+            "b6e1427b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1427a-repair",
+            "b6e1427a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1428-a",
+      "family": "r55-workshop-planning-train-1428",
+      "caseDigest": "b7778fd54fb34826d03e80482b98cc7ebc891f296c3420c477c781eeaddff1da",
+      "referenceDigest": "47fd3fac0a81a97710c0758ad001a9756764ff73973c37b0f5f660c3c62a1a3a",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1428-b",
+      "family": "r55-workshop-planning-train-1428",
+      "caseDigest": "dbde1a22f3c7590df90c2360aa488a59e81e502a8839f509274e85aca5c9ffb4",
+      "referenceDigest": "6b31892305b99a7b65b049da9821c444442a3e7a217d0d662397e8fc318bd6c1",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1428a-inspection": 0,
+            "b6z1428a-repair": 1,
+            "b6z1428a-qc": 4,
+            "b6z1428b-inspection": 1,
+            "b6z1428b-repair": 3,
+            "b6z1428b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1428a-repair",
+            "b6z1428a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1429-a",
+      "family": "r55-workshop-planning-train-1429",
+      "caseDigest": "e40aef3141234a3508bbaceef89c178a5a8d13df69f240a6f0317fc962331c5d",
+      "referenceDigest": "0cfe9e43433e2ffeb928157989825af127b8c8706105cfb74f335540f1d18a0e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1429-b",
+      "family": "r55-workshop-planning-train-1429",
+      "caseDigest": "50a3302205a9855ba03d6a4e146e02db22b8b5970a95b9337644c1dea8a363e6",
+      "referenceDigest": "c935e90174e75222944fc7bc7ca2dae4cdf0928228e5689428770c4dc1733976",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1429a-inspection": 0,
+            "b6e1429a-repair": 1,
+            "b6e1429a-qc": 4,
+            "b6e1429b-inspection": 1,
+            "b6e1429b-repair": 3,
+            "b6e1429b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1429a-repair",
+            "b6e1429a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1430-a",
+      "family": "r55-workshop-planning-train-1430",
+      "caseDigest": "04585a5bf147492506aa564471ed4e60bf377ad98458b4dfec6c684a0799ca2e",
+      "referenceDigest": "e46cd5343cac51f7b6cf703f7a747cd98b366cbf3861677b2a2bf911c257c433",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1430-b",
+      "family": "r55-workshop-planning-train-1430",
+      "caseDigest": "cf3afcf194ed79fa43bceacb05aabe870bac4d71592048ea39284c2509c309d1",
+      "referenceDigest": "0ca5b88a3fdd2c7f7ae5af04a76a55c7ac13e688954bb12c917c4fa1928b8437",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1430a-inspection": 0,
+            "b6z1430a-repair": 1,
+            "b6z1430a-qc": 4,
+            "b6z1430b-inspection": 1,
+            "b6z1430b-repair": 3,
+            "b6z1430b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1430a-repair",
+            "b6z1430a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1431-a",
+      "family": "r55-workshop-planning-train-1431",
+      "caseDigest": "0b3cf47020d69f9d21d1c8ee93de2abda54b62ec5b21e9624c27451446bbea3a",
+      "referenceDigest": "00e5694b2904bb9ed2d3c94067c18ccf869e6c774e4b550ad5a03d3028e98847",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1431-b",
+      "family": "r55-workshop-planning-train-1431",
+      "caseDigest": "21ae4f59828434a45a145bc1c4c16e740de9987b1587fedc6e5c589ff8b3dcdc",
+      "referenceDigest": "9f5c7dc086f6c19be8a24a6878ba6161eb548a00e551da7653cae28d929c88fd",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1431a-inspection": 0,
+            "b6e1431a-repair": 1,
+            "b6e1431a-qc": 4,
+            "b6e1431b-inspection": 1,
+            "b6e1431b-repair": 4,
+            "b6e1431b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1431a-repair",
+            "b6e1431a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1432-a",
+      "family": "r55-workshop-planning-train-1432",
+      "caseDigest": "5b2c8274b7c00499d7f580e789c627444070879637ee9499aae5ec86aec8406c",
+      "referenceDigest": "3575a860648ccc0459128853d08483ef316151c1878682e8f011c134b2b5b855",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1432-b",
+      "family": "r55-workshop-planning-train-1432",
+      "caseDigest": "b5af9438c82889546a80a8f3265d3d9ef13ae48e1139a7ecfa40e0fb4e4cd83d",
+      "referenceDigest": "39bbbb02a27d73f85f19897e1997edb23c58320a535f6db9bbef30d63389d7d0",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1432a-inspection": 0,
+            "b6z1432a-repair": 1,
+            "b6z1432a-qc": 4,
+            "b6z1432b-inspection": 1,
+            "b6z1432b-repair": 4,
+            "b6z1432b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1432a-repair",
+            "b6z1432a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1433-a",
+      "family": "r55-workshop-planning-train-1433",
+      "caseDigest": "86160bf9ab90a5f7fbf78504546bf6aaabccede3d0641c0325823043b3de3ff2",
+      "referenceDigest": "bcd30fee1ae2b643ae6b27c3012cc62060594df8f96573450243ff09bc33f5b7",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1433a-inspection": 0,
+            "b6e1433a-repair": 1,
+            "b6e1433a-qc": 3,
+            "b6e1433b-inspection": 2,
+            "b6e1433b-repair": 3,
+            "b6e1433b-qc": 4
+          },
+          "makespan": 5,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1433a-repair",
+            "b6e1433a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 5
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 5
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1433-b",
+      "family": "r55-workshop-planning-train-1433",
+      "caseDigest": "900ab4f50ea51aa99eb18b83476875924ca4baa148b0d5f5239a0c709d68a493",
+      "referenceDigest": "32dc24c575b45e10c4acf6aa6cb99c261a0adb8d06f348db7d14d75849893a20",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1433a-inspection": 0,
+            "b6e1433a-repair": 1,
+            "b6e1433a-qc": 3,
+            "b6e1433b-inspection": 1,
+            "b6e1433b-repair": 3,
+            "b6e1433b-qc": 4
+          },
+          "makespan": 5,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1433a-repair",
+            "b6e1433a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 5
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 5
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1434-a",
+      "family": "r55-workshop-planning-train-1434",
+      "caseDigest": "a68777ed6d3de220574181effb99ca55ca034e1ef8d90812ee364cfe21777004",
+      "referenceDigest": "1fa906e94fac0e12d4cef024d8aacda598b11fe0aa3c2916f0aa0c19d588a0c5",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1434a-inspection": 0,
+            "b6z1434a-repair": 1,
+            "b6z1434a-qc": 3,
+            "b6z1434b-inspection": 2,
+            "b6z1434b-repair": 3,
+            "b6z1434b-qc": 4
+          },
+          "makespan": 5,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1434a-repair",
+            "b6z1434a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 5
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 5
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1434-b",
+      "family": "r55-workshop-planning-train-1434",
+      "caseDigest": "af68ca607463ce414597d9fac3390852b6023672b78527b38985d37f77aa26df",
+      "referenceDigest": "66275c2502566733142dccd4ead6dd940cae424853a435827cce236e5b5d55b8",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1434a-inspection": 0,
+            "b6z1434a-repair": 1,
+            "b6z1434a-qc": 3,
+            "b6z1434b-inspection": 1,
+            "b6z1434b-repair": 3,
+            "b6z1434b-qc": 4
+          },
+          "makespan": 5,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1434a-repair",
+            "b6z1434a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 5
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 5
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1435-a",
+      "family": "r55-workshop-planning-train-1435",
+      "caseDigest": "63f9685b230d11645fced77b6f8ec76849a76cb8e54f0c5d8037c3e2fc37296d",
+      "referenceDigest": "02b4d80b9955f5ac0f546bad74f0296652cf1ff3ad0e9e8775505fa6ad7192cc",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1435-b",
+      "family": "r55-workshop-planning-train-1435",
+      "caseDigest": "414afbdc682c1d0714b9d98096ba16420b5b556d4d0ca7daa9806370e092376e",
+      "referenceDigest": "5b9a9b832e87739b335c60e998014d9123f64347aee70f15b21fb9813b1575b3",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1435a-inspection": 0,
+            "b6e1435a-repair": 1,
+            "b6e1435a-qc": 3,
+            "b6e1435b-inspection": 3,
+            "b6e1435b-repair": 4,
+            "b6e1435b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1435a-repair",
+            "b6e1435a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1436-a",
+      "family": "r55-workshop-planning-train-1436",
+      "caseDigest": "b95b2fc5219ffca2f3ff8c6f3a0d129036c46b9baf3415dd8d24395e302a7f2e",
+      "referenceDigest": "ad93c02cab70b9424f26409761020068fbc02e853de73bad4f69cb21546bd48d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1436-b",
+      "family": "r55-workshop-planning-train-1436",
+      "caseDigest": "c582249dbec5d963b3ece1c616f7ec3c4ff8ee08907eb137829f59cd795f33cb",
+      "referenceDigest": "b67a35af3fd7f1c70848477d3702f45fb350e8599044a2d4e7ff58090e6450d0",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1436a-inspection": 0,
+            "b6z1436a-repair": 1,
+            "b6z1436a-qc": 3,
+            "b6z1436b-inspection": 3,
+            "b6z1436b-repair": 4,
+            "b6z1436b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1436a-repair",
+            "b6z1436a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1437-a",
+      "family": "r55-workshop-planning-train-1437",
+      "caseDigest": "e5c83342289eec49145258f2c91b664d9af834f200594b1d270960ad12b0f423",
+      "referenceDigest": "015ec8c91a41fad4c2877f27795798ab8308f4c2024135d11fea037d9abe3662",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1437-b",
+      "family": "r55-workshop-planning-train-1437",
+      "caseDigest": "d1b9b64677cd90c5bae281870859b54e05227b96eaca2f0318e6c56f62642f44",
+      "referenceDigest": "27844ef9aca756779f0e013f2f421477bb4c358746bbcec77d978d47dd88c750",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1437a-inspection": 0,
+            "b6e1437a-repair": 1,
+            "b6e1437a-qc": 2,
+            "b6e1437b-inspection": 1,
+            "b6e1437b-repair": 2,
+            "b6e1437b-qc": 3
+          },
+          "makespan": 4,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1437a-repair",
+            "b6e1437a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 4
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 4
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1438-a",
+      "family": "r55-workshop-planning-train-1438",
+      "caseDigest": "dff12fe196ded91eb34c107e48c12bd1769b9a2334ddb71c9404037490dcaba5",
+      "referenceDigest": "3fa1c046802022a15fc814afefd1eee93c227eca5373f5cb2f42e6033c47a430",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1438-b",
+      "family": "r55-workshop-planning-train-1438",
+      "caseDigest": "be3847a782555869d0b883f031250c7a3308dbb076a87d51f22915e67a975a5c",
+      "referenceDigest": "f907fb8fd91482c0e0127202004c3c81fd131386c3353ff2961ab385b0e85bd7",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1438a-inspection": 0,
+            "b6z1438a-repair": 1,
+            "b6z1438a-qc": 2,
+            "b6z1438b-inspection": 1,
+            "b6z1438b-repair": 2,
+            "b6z1438b-qc": 3
+          },
+          "makespan": 4,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1438a-repair",
+            "b6z1438a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 4
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 4
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1439-a",
+      "family": "r55-workshop-planning-train-1439",
+      "caseDigest": "23c44a15d5a2dd2ae6106eba9dbecf5a3bfb658e5dede3288bec5408c9e67539",
+      "referenceDigest": "98f8bf190764b50e0e889ebd9e9cf8cce8354354aeae16c527cef77e192069d8",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1439-b",
+      "family": "r55-workshop-planning-train-1439",
+      "caseDigest": "1113a3fa1a56fa19463cf9318e7df081ef7b5d1d8a164403a730da78cf4c65aa",
+      "referenceDigest": "142581702a3ad4fbc8f3712a3fbd30b992147ffe9a0e30eac67c1e2ae25da8d3",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1439a-inspection": 0,
+            "b6e1439a-repair": 1,
+            "b6e1439a-qc": 4,
+            "b6e1439b-inspection": 1,
+            "b6e1439b-repair": 3,
+            "b6e1439b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1439a-repair",
+            "b6e1439a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1440-a",
+      "family": "r55-workshop-planning-train-1440",
+      "caseDigest": "ec27d3a2bd35e66b88a5114aea82a32825e6f290e96321b67cfb01bcba9aa3ed",
+      "referenceDigest": "e7821a52d30cb1c0912b8b091f493e4947376f6ae4025b96144c6dee03e5291f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1440-b",
+      "family": "r55-workshop-planning-train-1440",
+      "caseDigest": "46fa6897edd451f29604c15a177a5d1f643147a8cfea88dee4096036be8d7c6f",
+      "referenceDigest": "bcf1ecb6a9b57953ef5a6e109d0205301db16195c243695b955f86cdac6fed51",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1440a-inspection": 0,
+            "b6z1440a-repair": 1,
+            "b6z1440a-qc": 4,
+            "b6z1440b-inspection": 1,
+            "b6z1440b-repair": 3,
+            "b6z1440b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1440a-repair",
+            "b6z1440a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1441-a",
+      "family": "r55-workshop-planning-train-1441",
+      "caseDigest": "e61aeb0f6c69474a7e277b92b43c40d654be1767d6d9e6ee43230109ba0b71d1",
+      "referenceDigest": "292569c4f13a56252651d7ed20ba80fa94ab93d12f3aaa106f70a065a526031b",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1441a-inspection": 0,
+            "b6e1441a-repair": 1,
+            "b6e1441a-qc": 4,
+            "b6e1441b-inspection": 1,
+            "b6e1441b-repair": 4,
+            "b6e1441b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1441a-repair",
+            "b6e1441a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1441-b",
+      "family": "r55-workshop-planning-train-1441",
+      "caseDigest": "47eee96543935f4daae096108b978fa4466e765aec43808bf2c29874a9de7a57",
+      "referenceDigest": "9f245402e0679f9ed888eba635cc27745b3447c252884233ba843ea35be16772",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1442-a",
+      "family": "r55-workshop-planning-train-1442",
+      "caseDigest": "cace8f4085ec634e8c40394545fd81226ea8ba277195aef25e40298566d5245c",
+      "referenceDigest": "532c5621286406ceb3d278f2f1241fa3f0bc11e85140736421d7d8db9074acf9",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1442a-inspection": 0,
+            "b6z1442a-repair": 1,
+            "b6z1442a-qc": 4,
+            "b6z1442b-inspection": 1,
+            "b6z1442b-repair": 4,
+            "b6z1442b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1442a-repair",
+            "b6z1442a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1442-b",
+      "family": "r55-workshop-planning-train-1442",
+      "caseDigest": "7ccbea79643b798c65e02fcd89fae1a75542eb74e1a2cf5901b8359a6d79af01",
+      "referenceDigest": "e7d1723d073c6a54c096d8b4ca92c6bd4b29e61f9c3780d2806cb2c873f2737d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1443-a",
+      "family": "r55-workshop-planning-train-1443",
+      "caseDigest": "36d2b9ef52bd53e62816644441f5e1184660180e2d2c9ac915161a3726836043",
+      "referenceDigest": "7fcef02564486d77c35aeca8f8d428907782d3b0a89bf62b2f7a80382c946a7d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "PRECEDENCE_CYCLE",
+          "message": "PRECEDENCE_CYCLE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1443-b",
+      "family": "r55-workshop-planning-train-1443",
+      "caseDigest": "362f3dd936d7c31b665fa381f587912fee6bc091f8fb89faf69acde093ac4a55",
+      "referenceDigest": "1690c43add9c7fae65b4b3dfab113ae828f158c8b01e3dd8046aa81f9c883990",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1443a-inspection": 0,
+            "b6e1443a-repair": 1,
+            "b6e1443a-qc": 4,
+            "b6e1443b-inspection": 1,
+            "b6e1443b-repair": 3,
+            "b6e1443b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1443a-repair",
+            "b6e1443a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1444-a",
+      "family": "r55-workshop-planning-train-1444",
+      "caseDigest": "1ce869793e03b01524a8660dab2733f8a696fe11daa125ee203bc899d1384a48",
+      "referenceDigest": "790aaa9f7ac3f4d7b655cb2f3fa1c28d220dbffa6ed7defaa941fb630fbaba2b",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "PRECEDENCE_CYCLE",
+          "message": "PRECEDENCE_CYCLE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1444-b",
+      "family": "r55-workshop-planning-train-1444",
+      "caseDigest": "2ce98222ebaea28da88f53557faeb06bb59eb520314bdd63431ad06b254ba956",
+      "referenceDigest": "8931da85194a667a88bb04303db87bb7229d2193d989fcfe53915eaf24f269af",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1444a-inspection": 0,
+            "b6z1444a-repair": 1,
+            "b6z1444a-qc": 4,
+            "b6z1444b-inspection": 1,
+            "b6z1444b-repair": 3,
+            "b6z1444b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1444a-repair",
+            "b6z1444a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1445-a",
+      "family": "r55-workshop-planning-train-1445",
+      "caseDigest": "765ecfc8f09be0e722d35534bc538c9ef6345cca9f1bd10b6de36ed5f4b2a5a8",
+      "referenceDigest": "4c33ebfe1247bc827914f0f6e99684b0dd01d27b0788e148ab9048b019eaf281",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_ORDER_STAGES",
+          "message": "MISSING_ORDER_STAGES"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1445-b",
+      "family": "r55-workshop-planning-train-1445",
+      "caseDigest": "89d374462d579c8f418b9d2529f69cd36edfafa4c733e7e058c67a0c0d79695c",
+      "referenceDigest": "eeb53f4d6fc39f3f9afc392b0db9eb305553ec4ece0b75de43bbeaad2daea7c0",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1445a-inspection": 0,
+            "b6e1445a-repair": 1,
+            "b6e1445a-qc": 4,
+            "b6e1445b-inspection": 1,
+            "b6e1445b-repair": 3,
+            "b6e1445b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1445a-repair",
+            "b6e1445a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1446-a",
+      "family": "r55-workshop-planning-train-1446",
+      "caseDigest": "35f2dd844bbbad83989654f50c59a602d4f1662c417030a862361de3c93f84cd",
+      "referenceDigest": "d75d4b1335ba90c4de7d16ca1becb871fb9c0012bb5a64309485269407a9f046",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_ORDER_STAGES",
+          "message": "MISSING_ORDER_STAGES"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1446-b",
+      "family": "r55-workshop-planning-train-1446",
+      "caseDigest": "11153601671e31f1d8974c84122f2d1fb85317816d5498ec4e242ec6c3bffac8",
+      "referenceDigest": "31e7afcbe0f3561c7ec2adef978b05f68dbe67d04591311cb49d3f7c9d3b596f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1446a-inspection": 0,
+            "b6z1446a-repair": 1,
+            "b6z1446a-qc": 4,
+            "b6z1446b-inspection": 1,
+            "b6z1446b-repair": 3,
+            "b6z1446b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1446a-repair",
+            "b6z1446a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1447-a",
+      "family": "r55-workshop-planning-train-1447",
+      "caseDigest": "53205e75ce9f15eef2525753d7d4923cca0e8351597944ebeab0d60b570b1838",
+      "referenceDigest": "13c8f2c36c27e94f07775c34c2727ba1dcea7da3bfacad9606b040fa1b6db12c",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1447-b",
+      "family": "r55-workshop-planning-train-1447",
+      "caseDigest": "fac93e2634c1df635ec4926e1f38e056e51b6e1075ed1ecddc43d3b312aed977",
+      "referenceDigest": "ad64dcb95a02ab374cc3c35c45e5cbc58b367f4abebb9bf335ae8f23df019ee0",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1447a-inspection": 0,
+            "b6e1447a-repair": 1,
+            "b6e1447a-qc": 4,
+            "b6e1447b-inspection": 1,
+            "b6e1447b-repair": 3,
+            "b6e1447b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1447a-repair",
+            "b6e1447a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1448-a",
+      "family": "r55-workshop-planning-train-1448",
+      "caseDigest": "06b2e001cf5dc8b247dfab911c0939ecc164f8917c2b8940ba7d101f7b52e5cf",
+      "referenceDigest": "385dec010f1bac999c08c54ad5c0e2aab526745b32cf91a066dc686cb8c3acb2",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1448-b",
+      "family": "r55-workshop-planning-train-1448",
+      "caseDigest": "533ff98e19ee0ce99645512ac15c79f5b3f5c2670d921264ec14c4925adebc0d",
+      "referenceDigest": "498e8fe1f2b7834f034ee1908d17105e287266885bc47d32a089e02751dca2f3",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1448a-inspection": 0,
+            "b6z1448a-repair": 1,
+            "b6z1448a-qc": 4,
+            "b6z1448b-inspection": 1,
+            "b6z1448b-repair": 3,
+            "b6z1448b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1448a-repair",
+            "b6z1448a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1449-a",
+      "family": "r55-workshop-planning-train-1449",
+      "caseDigest": "5e6c9f9875bfcb13dae5ea4f08e2b88e08cfeddb5942af21d7556d5aaacc02dc",
+      "referenceDigest": "10c28cb6c677d249972d412c2703c67713482e991e7db8891f8d41a61f0124aa",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1449-b",
+      "family": "r55-workshop-planning-train-1449",
+      "caseDigest": "e1c792a42893d2880936f6e80c10beca180980e78758c7d219a9aa51eb8dacb6",
+      "referenceDigest": "9e93f922795b91177466990a8e1d90a2b4e84129d24a95d3d922da40c8366e62",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1449a-inspection": 0,
+            "b6e1449a-repair": 1,
+            "b6e1449a-qc": 4,
+            "b6e1449b-inspection": 1,
+            "b6e1449b-repair": 3,
+            "b6e1449b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1449a-repair",
+            "b6e1449a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1450-a",
+      "family": "r55-workshop-planning-train-1450",
+      "caseDigest": "88bf719b102d69b3f963d0551d6aa9ff43af27ac542f2e267f369ea4cfbcd22f",
+      "referenceDigest": "137e22997784ea83c70889d7238f58e54657e1a284c9534a3832243d9fcbc6bc",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1450-b",
+      "family": "r55-workshop-planning-train-1450",
+      "caseDigest": "627a59fd81d0a99c6f1670f14c2c3515a149d1da62df30aef7dc9fc72818f1ae",
+      "referenceDigest": "da2b78fed3b089897151eec954e002f4288afbb6978a8aa2ffc468bbf80d0ac8",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1450a-inspection": 0,
+            "b6z1450a-repair": 1,
+            "b6z1450a-qc": 4,
+            "b6z1450b-inspection": 1,
+            "b6z1450b-repair": 3,
+            "b6z1450b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1450a-repair",
+            "b6z1450a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1451-a",
+      "family": "r55-workshop-planning-train-1451",
+      "caseDigest": "f258e72576e5b3454ac3ada6a1cf5e761a453aa1b1d09dfbac55a5e54034a347",
+      "referenceDigest": "63b69e93b0e95ffbfc6e4969233b340445b015fed6bece2d5ff64ee469584c71",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1451a-inspection": 0,
+            "b6e1451a-repair": 6,
+            "b6e1451a-qc": 8,
+            "b6e1451b-inspection": 1,
+            "b6e1451b-repair": 4,
+            "b6e1451b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1451a-repair",
+            "b6e1451a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1451-b",
+      "family": "r55-workshop-planning-train-1451",
+      "caseDigest": "f85a35e3681119264fe14bb142d8c532cffa3e5f9960243ce40ee7bf0740efe1",
+      "referenceDigest": "0d65c8501ab4331e0ffa199d9357f4d5eb95d103ebb58e85d98ac0e5bb03807b",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1451a-inspection": 2,
+            "b6e1451a-repair": 3,
+            "b6e1451a-qc": 5,
+            "b6e1451b-inspection": 0,
+            "b6e1451b-repair": 1,
+            "b6e1451b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1451a-repair",
+            "b6e1451a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1452-a",
+      "family": "r55-workshop-planning-train-1452",
+      "caseDigest": "d6a55e810fcd08a5e5cc3b5c4ecaecdae79caa22de439ce459cc68c3817ea12d",
+      "referenceDigest": "34e03939559b407cb519a35376b7df5929af0d31d30402a780cc3f669d502fc1",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1452a-inspection": 0,
+            "b6z1452a-repair": 6,
+            "b6z1452a-qc": 8,
+            "b6z1452b-inspection": 1,
+            "b6z1452b-repair": 4,
+            "b6z1452b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1452a-repair",
+            "b6z1452a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1452-b",
+      "family": "r55-workshop-planning-train-1452",
+      "caseDigest": "d1e6cc6213f4b0f95e3755d5218f27a2e966966ff8c99d1a8f75932023c79de4",
+      "referenceDigest": "e2665fb10f2b4c768de544af005dbec742e085329abd95c303c162c214a01149",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1452a-inspection": 2,
+            "b6z1452a-repair": 3,
+            "b6z1452a-qc": 5,
+            "b6z1452b-inspection": 0,
+            "b6z1452b-repair": 1,
+            "b6z1452b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1452a-repair",
+            "b6z1452a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1453-a",
+      "family": "r55-workshop-planning-train-1453",
+      "caseDigest": "336483a2bce9154aa02d74ae020b5e4817440ced01d2fea5b6606a4b74553304",
+      "referenceDigest": "33cc6d66231fe9b69498c73c402bee2f19a781df9c47d02638760735beff3deb",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1453-b",
+      "family": "r55-workshop-planning-train-1453",
+      "caseDigest": "3b56aed9d534fc386269473d80c1bc53f551a008385469960eb2cd5fe70cacdb",
+      "referenceDigest": "a694423b65aa742adb9f9d1f1d1a3a2d1c8c4e82758e1f8d87eb817d8239f713",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1453a-inspection": 0,
+            "b6e1453a-repair": 2,
+            "b6e1453a-qc": 5,
+            "b6e1453b-inspection": 2,
+            "b6e1453b-repair": 5,
+            "b6e1453b-qc": 8
+          },
+          "makespan": 10,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1453a-repair",
+            "b6e1453a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 10
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 10
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1454-a",
+      "family": "r55-workshop-planning-train-1454",
+      "caseDigest": "17c6bb95b126efbac599b20e4b2a2063a63d694d6a1c4911e0b6ce8f86dfc6d5",
+      "referenceDigest": "fe3f0f8951d2fca00d2aa431c5bf5a2fc52b45b9a2901bc885d2e5bed9dbd34f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1454-b",
+      "family": "r55-workshop-planning-train-1454",
+      "caseDigest": "8c176dbcae55125f3fcec6f892c584b454c019786c142bbe7a1c3cce7556fc1b",
+      "referenceDigest": "5666de6c5c53bab3ab066f39d1dfc897eb9fa870573508addfd62189f2c21e5a",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1454a-inspection": 0,
+            "b6z1454a-repair": 2,
+            "b6z1454a-qc": 5,
+            "b6z1454b-inspection": 2,
+            "b6z1454b-repair": 5,
+            "b6z1454b-qc": 8
+          },
+          "makespan": 10,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1454a-repair",
+            "b6z1454a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 10
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 10
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1455-a",
+      "family": "r55-workshop-planning-train-1455",
+      "caseDigest": "3f3ec2ac64a844d1d00059ea3401e553169279a2626db38699d63050bd39075d",
+      "referenceDigest": "a714a48f038ed0c1016195d47d146753c9019606079b9bca5597b6c1f23a7658",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1455-b",
+      "family": "r55-workshop-planning-train-1455",
+      "caseDigest": "371d9e04da9f2a7db5768bd293ad4ad8533d2c70ba2e47965c02c0ea4cc892aa",
+      "referenceDigest": "40d95aae81d6a0d113144eec4e6e8e32ee714a44554493f61f924dc48110738e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1455a-inspection": 0,
+            "b6e1455a-repair": 1,
+            "b6e1455a-qc": 4,
+            "b6e1455b-inspection": 1,
+            "b6e1455b-repair": 4,
+            "b6e1455b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1455a-repair",
+            "b6e1455a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1456-a",
+      "family": "r55-workshop-planning-train-1456",
+      "caseDigest": "4a08c7e543f7bca8593f6f9ed6e22b409177b95d08ef09902d2e7a0a86f250d2",
+      "referenceDigest": "4e1162ebe6bf546b50df41075bb92c1a2a74dacb909d8240f553a7f9e431e53f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1456-b",
+      "family": "r55-workshop-planning-train-1456",
+      "caseDigest": "9004f703889bbc9bfc4d0490c287e05d057fd00c14ec9991aca70d5df9ab5565",
+      "referenceDigest": "f23dfdde0bee9c9d72c1d73335e33723065dfbeb6a15a718f61da482da79d804",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1456a-inspection": 0,
+            "b6z1456a-repair": 1,
+            "b6z1456a-qc": 4,
+            "b6z1456b-inspection": 1,
+            "b6z1456b-repair": 4,
+            "b6z1456b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1456a-repair",
+            "b6z1456a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1457-a",
+      "family": "r55-workshop-planning-train-1457",
+      "caseDigest": "2c2a63ea8685e5fae17860542f0553ac6409d010673cf64d1b8fd93567a33145",
+      "referenceDigest": "d0d2cb3af6b88c6eacd39b499c9ad4611d026f6b54f87c5a43de4a10ee6a785f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1457-b",
+      "family": "r55-workshop-planning-train-1457",
+      "caseDigest": "832f557b285e6a7eacb6108787daaef9db2645df94389381891d836f2b585c8a",
+      "referenceDigest": "3cb7b156d08f13bd7860d9b26ef88178554c5244a1ccabc792551a2ab7b61ee9",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1457a-inspection": 0,
+            "b6e1457a-repair": 1,
+            "b6e1457a-qc": 4,
+            "b6e1457b-inspection": 1,
+            "b6e1457b-repair": 3,
+            "b6e1457b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1457a-repair",
+            "b6e1457a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1458-a",
+      "family": "r55-workshop-planning-train-1458",
+      "caseDigest": "e396ddd3fa5e07c9d5f82ee45305e40f07545697bb20258c7e56c741044b3bfa",
+      "referenceDigest": "810c0c753b0b3e8fe0074aae8a35f4634903d5113b894825f88582337200ced9",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1458-b",
+      "family": "r55-workshop-planning-train-1458",
+      "caseDigest": "5dfb320d97506c5c421b75f7586d53eec6404532595476cf8b3ed4d37ada9d19",
+      "referenceDigest": "3981c9044594d2ed5fe9142f22471ee589494c6ee2f553dc59dcb833a11f8a0e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1458a-inspection": 0,
+            "b6z1458a-repair": 1,
+            "b6z1458a-qc": 4,
+            "b6z1458b-inspection": 1,
+            "b6z1458b-repair": 3,
+            "b6z1458b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1458a-repair",
+            "b6z1458a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1459-a",
+      "family": "r55-workshop-planning-train-1459",
+      "caseDigest": "f423ee8e163143806a3f7bef772c45c77b1bda1615005fd67eb90d2693796066",
+      "referenceDigest": "f88dc1da64706d908cee8f07ff37bd73ee688a4e2b44d82d7c64cb4eeee7d33b",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1459-b",
+      "family": "r55-workshop-planning-train-1459",
+      "caseDigest": "19923095b2fe0c609982922a61b77722e941ed1030adff7203236c85bdfa0539",
+      "referenceDigest": "e48e73bea55a20757518b1210d141eb3bd22cfdfd90eb4e3679c521fb4e93c3a",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1460-a",
+      "family": "r55-workshop-planning-train-1460",
+      "caseDigest": "99a11d63d47ec4b17b0017f57d67294376c34b354e9d85fc6c0257be921fd433",
+      "referenceDigest": "3c99f4b6e0eb574e54c9a01fd5b2a17770ed84c9371c888794f6c06a95c8f797",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1460-b",
+      "family": "r55-workshop-planning-train-1460",
+      "caseDigest": "43cf37817df3463535d87b8cee4f51c12e5158fd1c52ea2c84cb0131e652eb4e",
+      "referenceDigest": "2fa3097eae5a75feb5d121acfed9c02d2679ac1876a40b1308c5c3f2bfd9ab90",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1461-a",
+      "family": "r55-workshop-planning-train-1461",
+      "caseDigest": "db2a2c8fd4c84a7cbdeebe64943af78e36e5b4e9489bbbecc620ce03d1c992ea",
+      "referenceDigest": "2e37f9f02ddaef3d3677622183e2d2ada64cf66a999e212bb6048ee1979e326b",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1461a-inspection": 2,
+            "b6e1461a-repair": 3,
+            "b6e1461a-qc": 5,
+            "b6e1461b-inspection": 0,
+            "b6e1461b-repair": 1,
+            "b6e1461b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1461a-repair",
+            "b6e1461a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1461-b",
+      "family": "r55-workshop-planning-train-1461",
+      "caseDigest": "c589559f8ca64a6042266606bf400096822a67e2285863c99744c8aad0ff1ead",
+      "referenceDigest": "ccab804064ce4a960b2e04efdd056cb4ba2585243cef0f570f4491c05350b559",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1461a-inspection": 2,
+            "b6e1461a-repair": 4,
+            "b6e1461a-qc": 6,
+            "b6e1461b-inspection": 0,
+            "b6e1461b-repair": 2,
+            "b6e1461b-qc": 5
+          },
+          "makespan": 7,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1461a-repair",
+            "b6e1461a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 7
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 7
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1462-a",
+      "family": "r55-workshop-planning-train-1462",
+      "caseDigest": "7509f2e71d068918147b1dfa5330a20ef5f77e74265e78e406a62b60ee5abf8d",
+      "referenceDigest": "a63ecc587ef432513526a4fb3b857a4463c1e4b193cf61fa893653fe9437a234",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1462a-inspection": 2,
+            "b6z1462a-repair": 3,
+            "b6z1462a-qc": 5,
+            "b6z1462b-inspection": 0,
+            "b6z1462b-repair": 1,
+            "b6z1462b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1462a-repair",
+            "b6z1462a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1462-b",
+      "family": "r55-workshop-planning-train-1462",
+      "caseDigest": "122a4c7e28b52252402e36cf0bfa79eb653bb300d52d1d672c436a4e626aec0f",
+      "referenceDigest": "b7df3df4ded3d5b96e7adfa33f9ca24c66d3a3a3255ae212b5695307b1dbed80",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1462a-inspection": 2,
+            "b6z1462a-repair": 4,
+            "b6z1462a-qc": 6,
+            "b6z1462b-inspection": 0,
+            "b6z1462b-repair": 2,
+            "b6z1462b-qc": 5
+          },
+          "makespan": 7,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1462a-repair",
+            "b6z1462a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 7
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 7
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1463-a",
+      "family": "r55-workshop-planning-train-1463",
+      "caseDigest": "a646c1a9f38ed490f8c8decb5d99854dc49a6e4ee2b1a4c7929ee35667847643",
+      "referenceDigest": "a4cbc800f45f38021d6d886eda7d010830589e999f66dfd3354eda7b0eb8cab2",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REQUIRED_PRECEDENCE_MISSING",
+          "message": "REQUIRED_PRECEDENCE_MISSING"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1463-b",
+      "family": "r55-workshop-planning-train-1463",
+      "caseDigest": "e8bf4d1cd9bd5a2759e4fc409058cf2d788ba6d9a4203f70f4ae6dee34ef1268",
+      "referenceDigest": "5c683d6a52a198bb276df32717010f808cd71192de526800d0d8948285e63f24",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1463a-inspection": 0,
+            "b6e1463a-repair": 1,
+            "b6e1463a-qc": 4,
+            "b6e1463b-inspection": 1,
+            "b6e1463b-repair": 3,
+            "b6e1463b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1463a-repair",
+            "b6e1463a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1464-a",
+      "family": "r55-workshop-planning-train-1464",
+      "caseDigest": "4a8d4369ec8ae3c62113cf64e9bd4445d20370fbbde656ecbeb378befa7d08b0",
+      "referenceDigest": "3fbaae4ae4846a237f3bed40356e3ccc18030fafde6154632169cb302290d73f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REQUIRED_PRECEDENCE_MISSING",
+          "message": "REQUIRED_PRECEDENCE_MISSING"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1464-b",
+      "family": "r55-workshop-planning-train-1464",
+      "caseDigest": "11f5b1fff6e53745a732c694b6ac09330c0b19d79f940a1224a9d63e25dd1f41",
+      "referenceDigest": "1e5d1c227c65803e3630496640457b88e35e2af971bc0f45c11318a0e3528436",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1464a-inspection": 0,
+            "b6z1464a-repair": 1,
+            "b6z1464a-qc": 4,
+            "b6z1464b-inspection": 1,
+            "b6z1464b-repair": 3,
+            "b6z1464b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1464a-repair",
+            "b6z1464a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1465-a",
+      "family": "r55-workshop-planning-train-1465",
+      "caseDigest": "4fe23b4e9420a7e295c9542d42b4747fe5e36dbe2a1667c6832dc60ebb13da0d",
+      "referenceDigest": "1edc88ce2563a2d1b98f258ed0ebc23d3b8c453fce6578de285adecf9994457e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1465-b",
+      "family": "r55-workshop-planning-train-1465",
+      "caseDigest": "49c9da55cbbdfea23a422c2423f88735540b287feb8704c0e7c7b7f258297e13",
+      "referenceDigest": "40e96d9c05444f0a72ed2e6a0c0a19a0f119e02dae5597356d4a710eb9d1592d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1465a-inspection": 0,
+            "b6e1465a-repair": 1,
+            "b6e1465a-qc": 4,
+            "b6e1465b-inspection": 1,
+            "b6e1465b-repair": 3,
+            "b6e1465b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1465a-repair",
+            "b6e1465a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1466-a",
+      "family": "r55-workshop-planning-train-1466",
+      "caseDigest": "b566dc1517ad3051f5223efd1a3a53ccec631814c0fc2ea11c1d97b307e62345",
+      "referenceDigest": "27d3e44c4cf53fda117d60df1f10268705591a4ff170a7b6a3180bb5064bd605",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1466-b",
+      "family": "r55-workshop-planning-train-1466",
+      "caseDigest": "46ad576ebd54d61d08cbc95c36e4cf1635fec508081610ca722d493f71b4a320",
+      "referenceDigest": "b3f1bf5d94ed4b989cb5493146f98f9b402925fb4095b6abaabe523c51ad7c1b",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1466a-inspection": 0,
+            "b6z1466a-repair": 1,
+            "b6z1466a-qc": 4,
+            "b6z1466b-inspection": 1,
+            "b6z1466b-repair": 3,
+            "b6z1466b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1466a-repair",
+            "b6z1466a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1467-a",
+      "family": "r55-workshop-planning-train-1467",
+      "caseDigest": "36b97ebdd5a0380ca1fdb47245f2e41ff74ddb9e0916f5f996e59cd2541946ff",
+      "referenceDigest": "17c76fad6dcd93c6e99fd2e5aec4232bb1603b2a4fbb253efdedc9284969d749",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1467-b",
+      "family": "r55-workshop-planning-train-1467",
+      "caseDigest": "eeabf5aa255316af13070a59f5f4e670f312cb2706ef20a48f09f630eaa7cf41",
+      "referenceDigest": "9022e55be2da232d0c2fd8c291efb409a87a599089c62af3bc8bd70d1b05df9d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1467a-inspection": 0,
+            "b6e1467a-repair": 1,
+            "b6e1467a-qc": 4,
+            "b6e1467b-inspection": 1,
+            "b6e1467b-repair": 3,
+            "b6e1467b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1467a-repair",
+            "b6e1467a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1468-a",
+      "family": "r55-workshop-planning-train-1468",
+      "caseDigest": "bd15e2d2f813313d4dd901c4c15cffbeb61560bb626da44483207845aa83d4bb",
+      "referenceDigest": "f45c1f267acadef34572723b35df1effa39332ce4a7ed9b471100467d97a8c4c",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1468-b",
+      "family": "r55-workshop-planning-train-1468",
+      "caseDigest": "1d537424ab13cf0dbf204f200276d15073da2af76c4837506ba1300ba066e267",
+      "referenceDigest": "a9d19175b3e0cc7d0f30307a7147953eda5efd8e51382d062837ac0078f0dec4",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1468a-inspection": 0,
+            "b6z1468a-repair": 1,
+            "b6z1468a-qc": 4,
+            "b6z1468b-inspection": 1,
+            "b6z1468b-repair": 3,
+            "b6z1468b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1468a-repair",
+            "b6z1468a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1469-a",
+      "family": "r55-workshop-planning-train-1469",
+      "caseDigest": "2f0fa521c26b8447bd8408d42501b3fced13fef3a62c518f06e8a42b040e9b60",
+      "referenceDigest": "90e5714b8e7bb08471d0c19287868d77d7b1f8b46b3afb6ea77eaf3014d9f252",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1469-b",
+      "family": "r55-workshop-planning-train-1469",
+      "caseDigest": "32853a48f301360963cbad38dcb41fdc2a9a091857297d6452a2e8c0b3c0f3b9",
+      "referenceDigest": "9edeb4460fa4475dae9028456a43fe4014759739c998f47d6f1508ce8060b106",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1469a-inspection": 0,
+            "b6e1469a-repair": 1,
+            "b6e1469a-qc": 4,
+            "b6e1469b-inspection": 1,
+            "b6e1469b-repair": 3,
+            "b6e1469b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1469a-repair",
+            "b6e1469a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1470-a",
+      "family": "r55-workshop-planning-train-1470",
+      "caseDigest": "d098ed649ca9c4743d311b08143d86f849c4d73e70f65304467e064e8353e987",
+      "referenceDigest": "98465131f3d6c4cd5f7c1c84226ed7852cd3386de59d68573252d25775db56fa",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1470-b",
+      "family": "r55-workshop-planning-train-1470",
+      "caseDigest": "44b01a0548b75d70df3cf87554051f165c353492ac873a1eb8a576a459dc825e",
+      "referenceDigest": "ee38b6de77852110f79bb1a3732204cebe50a0e76ff864abc94e92bb3a1d25a1",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1470a-inspection": 0,
+            "b6z1470a-repair": 1,
+            "b6z1470a-qc": 4,
+            "b6z1470b-inspection": 1,
+            "b6z1470b-repair": 3,
+            "b6z1470b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1470a-repair",
+            "b6z1470a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1471-a",
+      "family": "r55-workshop-planning-train-1471",
+      "caseDigest": "e03a44a07f0f6405bd924b6be44e8c5435b7e63047b108680da43d4e98b37def",
+      "referenceDigest": "22f4d94b57d067b2326a68fdab74d16dd0fb151c6185d58a750bc12e94c2b9eb",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1471-b",
+      "family": "r55-workshop-planning-train-1471",
+      "caseDigest": "a57515c649a40ab1651e6c54b0f6d7ffe8c3b58d48510a6dae9491a2fb0441ad",
+      "referenceDigest": "d059f520c6909946553bb4faf7aecec27df914debe6428464da3b8008983b773",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1471a-inspection": 0,
+            "b6e1471a-repair": 1,
+            "b6e1471a-qc": 4,
+            "b6e1471b-inspection": 1,
+            "b6e1471b-repair": 4,
+            "b6e1471b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1471a-repair",
+            "b6e1471a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1472-a",
+      "family": "r55-workshop-planning-train-1472",
+      "caseDigest": "c7ae7972780fbe7dc72b8f2f580ede9ca0aa3ea44b03f6ea99b6b93df6cd0567",
+      "referenceDigest": "fcf5d1534f86c01d9dfc589e473c2bc37986f0a68f81ab0dd1984d1c33eb1672",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1472-b",
+      "family": "r55-workshop-planning-train-1472",
+      "caseDigest": "d70e06afd53a4612533a15c8f2ef1842d7eebd06383b82530d7d077ddbbd2b43",
+      "referenceDigest": "31c09fc32a28478faa79cd717a41128a29603c28fe1641abf15da458c0062cac",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1472a-inspection": 0,
+            "b6z1472a-repair": 1,
+            "b6z1472a-qc": 4,
+            "b6z1472b-inspection": 1,
+            "b6z1472b-repair": 4,
+            "b6z1472b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1472a-repair",
+            "b6z1472a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1473-a",
+      "family": "r55-workshop-planning-train-1473",
+      "caseDigest": "63e2ce4e5e564bd35aacc5d44a04ffa8836c6a4a03c7acf2841db865f0c7c60a",
+      "referenceDigest": "e0c454dbeb1de74fc39dd75c7159c097fbf3cab2a884bac09f5c2e7aeaffbd12",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1473a-inspection": 0,
+            "b6e1473a-repair": 1,
+            "b6e1473a-qc": 3,
+            "b6e1473b-inspection": 2,
+            "b6e1473b-repair": 3,
+            "b6e1473b-qc": 4
+          },
+          "makespan": 5,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1473a-repair",
+            "b6e1473a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 5
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 5
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1473-b",
+      "family": "r55-workshop-planning-train-1473",
+      "caseDigest": "8266567dce5a79f11e59673d1144dc020418d21c8990e9a5db85d0e14375eca6",
+      "referenceDigest": "71ed1149d43101ae455ba379ea4ca004e72cc0e63d4a44c479089fdc44074432",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1473a-inspection": 0,
+            "b6e1473a-repair": 1,
+            "b6e1473a-qc": 3,
+            "b6e1473b-inspection": 1,
+            "b6e1473b-repair": 3,
+            "b6e1473b-qc": 4
+          },
+          "makespan": 5,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1473a-repair",
+            "b6e1473a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 5
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 5
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1474-a",
+      "family": "r55-workshop-planning-train-1474",
+      "caseDigest": "5dce0eb6b3e49fcd27b10f1ba680e72e1fcbc30f64619ea99c6176d66430d111",
+      "referenceDigest": "a289f8b8e712c6b3df8bc2a0861c5d3acb08e3603b37d141c3f3bf56640872bc",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1474a-inspection": 0,
+            "b6z1474a-repair": 1,
+            "b6z1474a-qc": 3,
+            "b6z1474b-inspection": 2,
+            "b6z1474b-repair": 3,
+            "b6z1474b-qc": 4
+          },
+          "makespan": 5,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1474a-repair",
+            "b6z1474a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 5
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 5
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1474-b",
+      "family": "r55-workshop-planning-train-1474",
+      "caseDigest": "68fe8558163b605fea41c5fb29965596761731d2543e99afdb349540cc98ce18",
+      "referenceDigest": "6dfda90c9fe867a4dc4c70d1704b3f457483ffc905eba51aa266511df5f62090",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1474a-inspection": 0,
+            "b6z1474a-repair": 1,
+            "b6z1474a-qc": 3,
+            "b6z1474b-inspection": 1,
+            "b6z1474b-repair": 3,
+            "b6z1474b-qc": 4
+          },
+          "makespan": 5,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1474a-repair",
+            "b6z1474a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 5
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 5
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1475-a",
+      "family": "r55-workshop-planning-train-1475",
+      "caseDigest": "b2c5df2e0fc66ea8675c82de54aeaa94f3ca95f95fba1d0f7df4bb4e9d51aeaa",
+      "referenceDigest": "59db32eefd4b8784ba006ec3bc69d834a27b331a8b16d0388eec17d59c27ed0c",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1475-b",
+      "family": "r55-workshop-planning-train-1475",
+      "caseDigest": "67ab2a11ffd86325f6a5879efc0f506a4169d8d3312f72191611ac1e6cf87e4f",
+      "referenceDigest": "26c10ae3337f79ede8759025e71fb8e9af3be674f9b7ccbe964c7e6d01c48c31",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1475a-inspection": 0,
+            "b6e1475a-repair": 1,
+            "b6e1475a-qc": 3,
+            "b6e1475b-inspection": 3,
+            "b6e1475b-repair": 4,
+            "b6e1475b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1475a-repair",
+            "b6e1475a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1476-a",
+      "family": "r55-workshop-planning-train-1476",
+      "caseDigest": "ae8c66e2e88e948bc42c955d6e0262476d179c86555cf3b9b088e64dcd25eb24",
+      "referenceDigest": "7faff66c79db1f49fc7e867580782a766e4afe4a77034a52452b8712e195b4b0",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1476-b",
+      "family": "r55-workshop-planning-train-1476",
+      "caseDigest": "11f0edcca9c3ec1b45c7366163df3262f3bbc78323968ff2c8a109fe99339816",
+      "referenceDigest": "fb29987024a8ff90ada9f84f0b63cd32c08108b8376f2e9dce7d284b3baeb1a9",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1476a-inspection": 0,
+            "b6z1476a-repair": 1,
+            "b6z1476a-qc": 3,
+            "b6z1476b-inspection": 3,
+            "b6z1476b-repair": 4,
+            "b6z1476b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1476a-repair",
+            "b6z1476a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1477-a",
+      "family": "r55-workshop-planning-train-1477",
+      "caseDigest": "4d961488915fdb22b1970a7925165fe4ef5153daf58cf0d3d25445110bfa140c",
+      "referenceDigest": "79f74f1b7d282f20553c539904b96e76d64857b31420652f5e0a385a40160d86",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1477-b",
+      "family": "r55-workshop-planning-train-1477",
+      "caseDigest": "3ac195dadaa58da4637f67f356e56693178a0361ddaa0166bb3420d2eb5dee48",
+      "referenceDigest": "c56b0fda0e5e9e029f8d97edd7cebc6249b226243c840c96e8865b689899fc2d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1477a-inspection": 0,
+            "b6e1477a-repair": 1,
+            "b6e1477a-qc": 2,
+            "b6e1477b-inspection": 1,
+            "b6e1477b-repair": 2,
+            "b6e1477b-qc": 3
+          },
+          "makespan": 4,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1477a-repair",
+            "b6e1477a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 4
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 4
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1478-a",
+      "family": "r55-workshop-planning-train-1478",
+      "caseDigest": "f078c7b0bb7f21b84ba93cf7bdb310d01545268642b4b6ba1e38d617a45b62cb",
+      "referenceDigest": "25ed8ce471f1ed7be7f848cc145bb0b38b61a4b3e1e0bd7d81be04d57820c675",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1478-b",
+      "family": "r55-workshop-planning-train-1478",
+      "caseDigest": "96430f275ea8df1b67595a42923731306b904319a3dffdc5e34f046d128014a9",
+      "referenceDigest": "0d9dffa1f29cbea409233d7ef6296b503f97d0a74c00607ca8aade04292391a6",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1478a-inspection": 0,
+            "b6z1478a-repair": 1,
+            "b6z1478a-qc": 2,
+            "b6z1478b-inspection": 1,
+            "b6z1478b-repair": 2,
+            "b6z1478b-qc": 3
+          },
+          "makespan": 4,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1478a-repair",
+            "b6z1478a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 4
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 4
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1479-a",
+      "family": "r55-workshop-planning-train-1479",
+      "caseDigest": "9d6c1d72a72f2f106424fa6d48d91d3a20ec946228a43b1e2eecd9e1435393cb",
+      "referenceDigest": "01c6d24e031b0c3ccb165d7da22db7d51182248363861f025682c4ec9f32190f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1479-b",
+      "family": "r55-workshop-planning-train-1479",
+      "caseDigest": "c310b33e3b5125b0caced3c25d04599cd2b558ba9c65d7dc20b6bb8e6e337a5b",
+      "referenceDigest": "5e1ffad35bb662a9acbf5057cb0121f206693e11de869d93d61f090ac9c32843",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1479a-inspection": 0,
+            "b6e1479a-repair": 1,
+            "b6e1479a-qc": 4,
+            "b6e1479b-inspection": 1,
+            "b6e1479b-repair": 3,
+            "b6e1479b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1479a-repair",
+            "b6e1479a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1480-a",
+      "family": "r55-workshop-planning-train-1480",
+      "caseDigest": "d8d85130ede63d1d33db77a211da4773a5217b106c2b81d70d536baaf4c090e3",
+      "referenceDigest": "0a117940913fdca68e228aee9636582b65175c0aa126cba7b249a34ccc4f44df",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1480-b",
+      "family": "r55-workshop-planning-train-1480",
+      "caseDigest": "e3a2e3bba1676e7fd1f68d3c37c73c7d41e539eafb8cc2a140894519843a6d76",
+      "referenceDigest": "314acf6537e80f66e3a33b7ff3129dd8fa96df332750abdd1cdcd6e25a3ca6b7",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1480a-inspection": 0,
+            "b6z1480a-repair": 1,
+            "b6z1480a-qc": 4,
+            "b6z1480b-inspection": 1,
+            "b6z1480b-repair": 3,
+            "b6z1480b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1480a-repair",
+            "b6z1480a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1481-a",
+      "family": "r55-workshop-planning-train-1481",
+      "caseDigest": "1158f2c9645a9bd75276f368fc1d6ac8d546241782baa9551fb3e085f14a7d75",
+      "referenceDigest": "6684b47710c284f5112e6575eac6002bbdfefdbb8f869129f9de79f9779c9720",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1481a-inspection": 0,
+            "b6e1481a-repair": 1,
+            "b6e1481a-qc": 4,
+            "b6e1481b-inspection": 1,
+            "b6e1481b-repair": 4,
+            "b6e1481b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1481a-repair",
+            "b6e1481a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1481-b",
+      "family": "r55-workshop-planning-train-1481",
+      "caseDigest": "efa6f141eec11cd81631f94a8d25580d96f7dfd9ab4682df2beba12b862c9a96",
+      "referenceDigest": "d1f1949b815562e6f6eb1ce75467a7fcebacdd316d17bf6202de6338d351f8c3",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1482-a",
+      "family": "r55-workshop-planning-train-1482",
+      "caseDigest": "a2b40cc77deda6379ec0f464a3cb6feb3fb589e81757377122a79794191bbb32",
+      "referenceDigest": "f41dd2a40d5d9c4b964f35c7a077f29595db76df8a791e1072d87e66a1f36d01",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1482a-inspection": 0,
+            "b6z1482a-repair": 1,
+            "b6z1482a-qc": 4,
+            "b6z1482b-inspection": 1,
+            "b6z1482b-repair": 4,
+            "b6z1482b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1482a-repair",
+            "b6z1482a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1482-b",
+      "family": "r55-workshop-planning-train-1482",
+      "caseDigest": "6273c68d3dde0627069c862c209c688bd1e0554ae995e5096ee9afffd6210c99",
+      "referenceDigest": "a59d2bb6901667c5874ec7a53d4cdcfc2b7bf8a985d2734c8b2d68d788e6f78e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1483-a",
+      "family": "r55-workshop-planning-train-1483",
+      "caseDigest": "4c22182027dd1083c4ac2fd6f5a30e79436b21f443a46a2f789070ad959d6b70",
+      "referenceDigest": "b6e1ba61bbf63e4d22e1b2041b8def573f98ff3638a1deeca2b81604269388ed",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "PRECEDENCE_CYCLE",
+          "message": "PRECEDENCE_CYCLE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1483-b",
+      "family": "r55-workshop-planning-train-1483",
+      "caseDigest": "64fd5b4205dd119d2c6695d1b34d93ae09e3626e935ec4a5e78d495dc3683bdc",
+      "referenceDigest": "ea76e1a32671a9717de127c70cd060f13634ba5889b75e01950e2800a0a42084",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1483a-inspection": 0,
+            "b6e1483a-repair": 1,
+            "b6e1483a-qc": 4,
+            "b6e1483b-inspection": 1,
+            "b6e1483b-repair": 3,
+            "b6e1483b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1483a-repair",
+            "b6e1483a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1484-a",
+      "family": "r55-workshop-planning-train-1484",
+      "caseDigest": "0260a3c5b7c8b03e35685799c2945258fa40ad5cf1daace27385b0c71116f26e",
+      "referenceDigest": "a633474260388fc1fbf035e08abd23521054d883df79f3ab73b9692508809c8e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "PRECEDENCE_CYCLE",
+          "message": "PRECEDENCE_CYCLE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1484-b",
+      "family": "r55-workshop-planning-train-1484",
+      "caseDigest": "b9d95dd63d69298f2d353714e1d8ea58facb85bb22b5e0fcbd13df5a2786bfd9",
+      "referenceDigest": "3e11840b030fb83569f306e10fbf489307c1d032220eb7ec9588a1f89b2bf93d",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1484a-inspection": 0,
+            "b6z1484a-repair": 1,
+            "b6z1484a-qc": 4,
+            "b6z1484b-inspection": 1,
+            "b6z1484b-repair": 3,
+            "b6z1484b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1484a-repair",
+            "b6z1484a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1485-a",
+      "family": "r55-workshop-planning-train-1485",
+      "caseDigest": "ed0fadbcf9793fd32069291ca0fdda31f7a2af9475a1d2934eb416c4049feb56",
+      "referenceDigest": "68b2377af443e5abb4a363fc4cc60699e28c4a110344c617c9deb81b83ce0136",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_ORDER_STAGES",
+          "message": "MISSING_ORDER_STAGES"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1485-b",
+      "family": "r55-workshop-planning-train-1485",
+      "caseDigest": "c45b5d6df44280b97267ccf77a7854810dbb28a2f8b51b718844e675b15abeca",
+      "referenceDigest": "fa33e2473921a6c1fe67a671e56d731d2a8fc94fd842fbb566b9a00c027b9225",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1485a-inspection": 0,
+            "b6e1485a-repair": 1,
+            "b6e1485a-qc": 4,
+            "b6e1485b-inspection": 1,
+            "b6e1485b-repair": 3,
+            "b6e1485b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1485a-repair",
+            "b6e1485a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1486-a",
+      "family": "r55-workshop-planning-train-1486",
+      "caseDigest": "49fc6ace5dad0ecf90eb9aaac7cf9ef4c33cc18cb1e9398eb861a43f01b9f3d8",
+      "referenceDigest": "bb482a182f799c2ecc657a374175c52ef35e0801e2ebdb0197fc72de9e001a6c",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_ORDER_STAGES",
+          "message": "MISSING_ORDER_STAGES"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1486-b",
+      "family": "r55-workshop-planning-train-1486",
+      "caseDigest": "7816c82a889bcbea7b19f5ab1948e9ddcbd353bab9bd2e33ffb3186c91d2519a",
+      "referenceDigest": "b084e52be1a64afc85ea1d3fc71ca59054dc5767125bd09cea29044967300892",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1486a-inspection": 0,
+            "b6z1486a-repair": 1,
+            "b6z1486a-qc": 4,
+            "b6z1486b-inspection": 1,
+            "b6z1486b-repair": 3,
+            "b6z1486b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1486a-repair",
+            "b6z1486a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1487-a",
+      "family": "r55-workshop-planning-train-1487",
+      "caseDigest": "d982abe214d7ae240f2f6752955242da5264037c745d1bed9d58ddebb735dfab",
+      "referenceDigest": "63461d119f152a7282cb6461732a45aa9a6f46d25794a01afaecce4008220ff2",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1487-b",
+      "family": "r55-workshop-planning-train-1487",
+      "caseDigest": "2d67c02b1196f30138fd5d36f5c8132e60c7d3d2407c35dba7a4bdbfe7a05f4a",
+      "referenceDigest": "e40f1d541d718dbeed81b29c3d2dd823c06a3064c00c77b2b077e11918595bfc",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1487a-inspection": 0,
+            "b6e1487a-repair": 1,
+            "b6e1487a-qc": 4,
+            "b6e1487b-inspection": 1,
+            "b6e1487b-repair": 3,
+            "b6e1487b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1487a-repair",
+            "b6e1487a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1488-a",
+      "family": "r55-workshop-planning-train-1488",
+      "caseDigest": "8131badec85d1bf4235ff764df501d9b3ae65ede8352b7722e67b891ffcce38a",
+      "referenceDigest": "0e7c96dc9a79c9c5cc0afbfaeb364c2ccbf731ee56da9e4b6dfc060d4320edf8",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "MODEL_LIMIT_OR_DUPLICATE",
+          "message": "MODEL_LIMIT_OR_DUPLICATE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1488-b",
+      "family": "r55-workshop-planning-train-1488",
+      "caseDigest": "1c50be004d49fdf5a23ca423a91b53452bb1f747529d3ec9e2dfd00e18148977",
+      "referenceDigest": "f092d2dd5c841a0859d7049991185007ab591b794e61e495fe68021730eb732f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1488a-inspection": 0,
+            "b6z1488a-repair": 1,
+            "b6z1488a-qc": 4,
+            "b6z1488b-inspection": 1,
+            "b6z1488b-repair": 3,
+            "b6z1488b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1488a-repair",
+            "b6z1488a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1489-a",
+      "family": "r55-workshop-planning-train-1489",
+      "caseDigest": "74eae148aa1a266e0d39b06b018c68ad4a267592ea39277084e339fca39ee84f",
+      "referenceDigest": "93984640995f51304ea5c8ad7e8ee844604ddab4cc16b0ce150fc50af37b4640",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1489-b",
+      "family": "r55-workshop-planning-train-1489",
+      "caseDigest": "9fd9b97e97906b1f179f07c6e8d086ad758fb482945a25a81b61a47569c1365e",
+      "referenceDigest": "7845fc71629b7e71f1699082b67a57086234b90daea6ca52eb3e3b3642c5d39e",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1489a-inspection": 0,
+            "b6e1489a-repair": 1,
+            "b6e1489a-qc": 4,
+            "b6e1489b-inspection": 1,
+            "b6e1489b-repair": 3,
+            "b6e1489b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1489a-repair",
+            "b6e1489a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1490-a",
+      "family": "r55-workshop-planning-train-1490",
+      "caseDigest": "64f6c7834e1f171714e7b240ab441ed3bf090dedfc9441b3ab35499fcdc0f019",
+      "referenceDigest": "c8dc8ace51fcfddbd82ef386ad844edee9da095d12acde2d776833576a6c0dcb",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "UNKNOWN_STAGE",
+          "message": "UNKNOWN_STAGE"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1490-b",
+      "family": "r55-workshop-planning-train-1490",
+      "caseDigest": "4f8988ee7ac65b65b5cf99ea30a7a473cdc6da42a79ca8e53a6480ec8867048a",
+      "referenceDigest": "1a8959c45490de5c414791b58325a2fea20cc16ab5bef1f3bfb36f6989fbbe17",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1490a-inspection": 0,
+            "b6z1490a-repair": 1,
+            "b6z1490a-qc": 4,
+            "b6z1490b-inspection": 1,
+            "b6z1490b-repair": 3,
+            "b6z1490b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1490a-repair",
+            "b6z1490a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1491-a",
+      "family": "r55-workshop-planning-train-1491",
+      "caseDigest": "50261249cb42ad93ef515caa6ef1ae46a5cced167ca3ded3d78e447a0fd195e2",
+      "referenceDigest": "6679ffe42ed0c9b1dc55cc3ad61787d9072986e021f2a3fd9ac01c118e8a0b7c",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1491a-inspection": 0,
+            "b6e1491a-repair": 6,
+            "b6e1491a-qc": 8,
+            "b6e1491b-inspection": 1,
+            "b6e1491b-repair": 4,
+            "b6e1491b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1491a-repair",
+            "b6e1491a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1491-b",
+      "family": "r55-workshop-planning-train-1491",
+      "caseDigest": "97863e6bf547a1f4f86952fb832a89c3bdadba9d64dc50b797ced7b44243cea6",
+      "referenceDigest": "2647c16f73acaf33f5919f6da9f1d6d9d09ac5b50f706d17d05692270c648141",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1491a-inspection": 2,
+            "b6e1491a-repair": 3,
+            "b6e1491a-qc": 5,
+            "b6e1491b-inspection": 0,
+            "b6e1491b-repair": 1,
+            "b6e1491b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1491a-repair",
+            "b6e1491a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1492-a",
+      "family": "r55-workshop-planning-train-1492",
+      "caseDigest": "f17aa230eb66e2d2720cc89e43d1e904449b602e63d6635d6e48468c2fc80e88",
+      "referenceDigest": "f8a17d4e94105a8fb8a3b15c157040cdfe3988cde93ee6d72788951613e0f9c6",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1492a-inspection": 0,
+            "b6z1492a-repair": 6,
+            "b6z1492a-qc": 8,
+            "b6z1492b-inspection": 1,
+            "b6z1492b-repair": 4,
+            "b6z1492b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1492a-repair",
+            "b6z1492a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 9
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 9
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1492-b",
+      "family": "r55-workshop-planning-train-1492",
+      "caseDigest": "d4fe6d6ece8f982add9e459b37238ff8ab8b17518c88bc3f758879eebdad9e28",
+      "referenceDigest": "150a69ff0827849a5cf9e22fef6566a12e43763b03ddf9ada6bf70fa87d5f27c",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1492a-inspection": 2,
+            "b6z1492a-repair": 3,
+            "b6z1492a-qc": 5,
+            "b6z1492b-inspection": 0,
+            "b6z1492b-repair": 1,
+            "b6z1492b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1492a-repair",
+            "b6z1492a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1493-a",
+      "family": "r55-workshop-planning-train-1493",
+      "caseDigest": "1ab2b7de88c09727dbff8280390e6f7d2bf6fad4617bb51a18b5823d70d5ec6d",
+      "referenceDigest": "9ca386cbc700c8adcee0206f9bca0f172b1b94535b69b08707d4e26445cd6b0b",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1493-b",
+      "family": "r55-workshop-planning-train-1493",
+      "caseDigest": "a3fcfe001a2407bee0918e84a28d488b4bf4ea6dc8e9f4e4de917ce56783585c",
+      "referenceDigest": "b2dc63731cf872041a291f6017c743cd18f9d949e433cc33b717adfaf8c6896b",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1493a-inspection": 0,
+            "b6e1493a-repair": 2,
+            "b6e1493a-qc": 5,
+            "b6e1493b-inspection": 2,
+            "b6e1493b-repair": 5,
+            "b6e1493b-qc": 8
+          },
+          "makespan": 10,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1493a-repair",
+            "b6e1493a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 10
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 10
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1494-a",
+      "family": "r55-workshop-planning-train-1494",
+      "caseDigest": "6e2a874df1139c1994f116e37a65990fb7acd4cd07bd7e39a2fb9731211c6050",
+      "referenceDigest": "cda320f3a10fb38d265b6c8e03e2cb861675116db7ea6a0f11434dc9ddb0e138",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1494-b",
+      "family": "r55-workshop-planning-train-1494",
+      "caseDigest": "cc2186e1d24bf3ccd1875f970e9564f751d5195ef5eb01db949810f04b2e33e1",
+      "referenceDigest": "2c0db20b95f2dea9d916ad9b00c9470c1f9c760978fdcb0fbae8eca1ee0dfdde",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1494a-inspection": 0,
+            "b6z1494a-repair": 2,
+            "b6z1494a-qc": 5,
+            "b6z1494b-inspection": 2,
+            "b6z1494b-repair": 5,
+            "b6z1494b-qc": 8
+          },
+          "makespan": 10,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1494a-repair",
+            "b6z1494a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 10
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 10
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1495-a",
+      "family": "r55-workshop-planning-train-1495",
+      "caseDigest": "f05b5806507e6d30c22526f08fa035fa588148cdbe5953f8e7639e487017675c",
+      "referenceDigest": "73ee6e462700b7b2a0fa7bd960118081998e634988580b6e76b7318ba8f2b6d6",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1495-b",
+      "family": "r55-workshop-planning-train-1495",
+      "caseDigest": "6750e554a13d3f96b0d1f3688c6496d86d9dc3fbd1a90a9464b4d7ddb78a70f7",
+      "referenceDigest": "2bdec63b6b17ccf73161d2f0c83aef90eb36500ba32e267108f14a7088904ac6",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1495a-inspection": 0,
+            "b6e1495a-repair": 1,
+            "b6e1495a-qc": 4,
+            "b6e1495b-inspection": 1,
+            "b6e1495b-repair": 4,
+            "b6e1495b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1495a-repair",
+            "b6e1495a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1496-a",
+      "family": "r55-workshop-planning-train-1496",
+      "caseDigest": "c76ced0b18e85dfeb63b8045df858cc223155f59baac4ac5e85aecec4632dc97",
+      "referenceDigest": "81c74be7701ab39623337c347fe7413adef00f0aa7d18371c87a9639087e1fec",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1496-b",
+      "family": "r55-workshop-planning-train-1496",
+      "caseDigest": "9f1b1b794a919d6349964ab491424d5991de28eb0f51766d3d0523e07cc421ac",
+      "referenceDigest": "e3074ccb9d2ed216aeb631ca66735981078c11e6fc98eeed025e1e54f355827c",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1496a-inspection": 0,
+            "b6z1496a-repair": 1,
+            "b6z1496a-qc": 4,
+            "b6z1496b-inspection": 1,
+            "b6z1496b-repair": 4,
+            "b6z1496b-qc": 7
+          },
+          "makespan": 8,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1496a-repair",
+            "b6z1496a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 8
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 8
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1497-a",
+      "family": "r55-workshop-planning-train-1497",
+      "caseDigest": "84ed229e1c2faa21d431dea0232436faac01d5056bc331f17e4e029972baaa8f",
+      "referenceDigest": "ee6278c18cc942bfefcc4baf546a16844a41e4d64ce8ea3aff534dd4b62f3021",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1497-b",
+      "family": "r55-workshop-planning-train-1497",
+      "caseDigest": "eb79ace0330427ce33156ff2a27b8a2bf9fc82b27b4f873f4e02a86cc977d824",
+      "referenceDigest": "97fcca9601f5b831f9b3141197187225f6da9395adba42b684ea8e53581b29e9",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6e1497a-inspection": 0,
+            "b6e1497a-repair": 1,
+            "b6e1497a-qc": 4,
+            "b6e1497b-inspection": 1,
+            "b6e1497b-repair": 3,
+            "b6e1497b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6e1497a-repair",
+            "b6e1497a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1498-a",
+      "family": "r55-workshop-planning-train-1498",
+      "caseDigest": "0592844e5f8d75886c49b783ed93a564f5d1371b1edc37f1c7268dc692a10497",
+      "referenceDigest": "6689d2bc957181fdfb64e490d01803a62feec9ac4fdde9729cb143fd02fcf820",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKSHOP_TOTAL_BUDGET",
+          "message": "WORKSHOP_TOTAL_BUDGET"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1498-b",
+      "family": "r55-workshop-planning-train-1498",
+      "caseDigest": "6cf0e9e6e334bfe26c26d506720975ea914b9d14072634f3563d5c4599fe1c41",
+      "referenceDigest": "77eaa180bb64c111ae7217b42d1b69455a41b21b6cde944fe2ef5cba39556844",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "b6z1498a-inspection": 0,
+            "b6z1498a-repair": 1,
+            "b6z1498a-qc": 4,
+            "b6z1498b-inspection": 1,
+            "b6z1498b-repair": 3,
+            "b6z1498b-qc": 5
+          },
+          "makespan": 6,
+          "solver": "1.17.0",
+          "revision": "v1",
+          "impact": [
+            "b6z1498a-repair",
+            "b6z1498a-qc"
+          ]
+        }
+      },
+      "facts": {
+        "expectedMakespan": 6
+      },
+      "error": null,
+      "extra": {
+        "independentMakespan": 6
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1499-a",
+      "family": "r55-workshop-planning-train-1499",
+      "caseDigest": "8b4975ffd2e4ddff80a09c30071c9998c0c9f5403763e8ce2a4e2281e8a871ad",
+      "referenceDigest": "a53bf9491a55f41e2e1824946805aa8228903eaea82b98f28d34d0dd6b30d55f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1499-b",
+      "family": "r55-workshop-planning-train-1499",
+      "caseDigest": "43123c1b051cae00e49713950201df9492bdd28302c35872b1aa6c636454e6f2",
+      "referenceDigest": "78d89b326ccb8964f698aee16e6b46e24f837c75d0daa8a7958a9a1df0cb095f",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    },
+    {
+      "id": "r55-workshop-planning-train-1500-a",
+      "family": "r55-workshop-planning-train-1500",
+      "caseDigest": "de0f6566d875cf953d9cae6e4b3850ac083715a544b49397111f38ee886a9399",
+      "referenceDigest": "d718b4e06053ba0cd5c8d5cdbd766d3120ced136ecb36725b9b20515151703c5",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "MISSING_PREDECESSOR",
+          "message": "MISSING_PREDECESSOR"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": null
+    },
+    {
+      "id": "r55-workshop-planning-train-1500-b",
+      "family": "r55-workshop-planning-train-1500",
+      "caseDigest": "5073a384d6d2559f66e8d443e13e91cda41634966a81a6acd007f8d8adedb9eb",
+      "referenceDigest": "6cc7e9bf781cb6971280332cd933b73a5e94941dae091877a28fb75a94c70498",
+      "worldDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "comparison": "MATCH",
+      "actual": true,
+      "sourceUnchanged": true,
+      "reasonCovered": true,
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "NO_FEASIBLE_PLAN"
+        }
+      },
+      "facts": null,
+      "error": null,
+      "extra": {
+        "independentMakespan": null
+      }
+    }
+  ]
+}

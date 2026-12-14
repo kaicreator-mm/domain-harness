@@ -1,0 +1,6280 @@
+[
+  {
+    "id": "r55-document-compliance-train-0061-a",
+    "family": "r55-document-compliance-train-0061",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0061-b",
+    "family": "r55-document-compliance-train-0061",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record61",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0062-a",
+    "family": "r55-document-compliance-train-0062",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0062-b",
+    "family": "r55-document-compliance-train-0062",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record62",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0063-a",
+    "family": "r55-document-compliance-train-0063",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record63",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence63"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0063-b",
+    "family": "r55-document-compliance-train-0063",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record63",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0064-a",
+    "family": "r55-document-compliance-train-0064",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record64",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence64"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0064-b",
+    "family": "r55-document-compliance-train-0064",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record64",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0065-a",
+    "family": "r55-document-compliance-train-0065",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record65",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0065-b",
+    "family": "r55-document-compliance-train-0065",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record65",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0066-a",
+    "family": "r55-document-compliance-train-0066",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record66",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0066-b",
+    "family": "r55-document-compliance-train-0066",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record66",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0067-a",
+    "family": "r55-document-compliance-train-0067",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record67",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence67"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0067-b",
+    "family": "r55-document-compliance-train-0067",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record67",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0068-a",
+    "family": "r55-document-compliance-train-0068",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record68",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence68"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0068-b",
+    "family": "r55-document-compliance-train-0068",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record68",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0069-a",
+    "family": "r55-document-compliance-train-0069",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0069-b",
+    "family": "r55-document-compliance-train-0069",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record69",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0070-a",
+    "family": "r55-document-compliance-train-0070",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0070-b",
+    "family": "r55-document-compliance-train-0070",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record70",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0071-a",
+    "family": "r55-document-compliance-train-0071",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0071-b",
+    "family": "r55-document-compliance-train-0071",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record71",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0072-a",
+    "family": "r55-document-compliance-train-0072",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0072-b",
+    "family": "r55-document-compliance-train-0072",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record72",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0073-a",
+    "family": "r55-document-compliance-train-0073",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0073-b",
+    "family": "r55-document-compliance-train-0073",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record73",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0074-a",
+    "family": "r55-document-compliance-train-0074",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0074-b",
+    "family": "r55-document-compliance-train-0074",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record74",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0075-a",
+    "family": "r55-document-compliance-train-0075",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0075-b",
+    "family": "r55-document-compliance-train-0075",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record75",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0076-a",
+    "family": "r55-document-compliance-train-0076",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0076-b",
+    "family": "r55-document-compliance-train-0076",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record76",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0077-a",
+    "family": "r55-document-compliance-train-0077",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0077-b",
+    "family": "r55-document-compliance-train-0077",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record77",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0078-a",
+    "family": "r55-document-compliance-train-0078",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0078-b",
+    "family": "r55-document-compliance-train-0078",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record78",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0079-a",
+    "family": "r55-document-compliance-train-0079",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0079-b",
+    "family": "r55-document-compliance-train-0079",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record79",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence79"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0080-a",
+    "family": "r55-document-compliance-train-0080",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0080-b",
+    "family": "r55-document-compliance-train-0080",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record80",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence80"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0081-a",
+    "family": "r55-document-compliance-train-0081",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0081-b",
+    "family": "r55-document-compliance-train-0081",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record81",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0082-a",
+    "family": "r55-document-compliance-train-0082",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0082-b",
+    "family": "r55-document-compliance-train-0082",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record82",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0083-a",
+    "family": "r55-document-compliance-train-0083",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record83",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence83"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0083-b",
+    "family": "r55-document-compliance-train-0083",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record83",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0084-a",
+    "family": "r55-document-compliance-train-0084",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record84",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence84"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0084-b",
+    "family": "r55-document-compliance-train-0084",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record84",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0085-a",
+    "family": "r55-document-compliance-train-0085",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record85",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0085-b",
+    "family": "r55-document-compliance-train-0085",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record85",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0086-a",
+    "family": "r55-document-compliance-train-0086",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record86",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0086-b",
+    "family": "r55-document-compliance-train-0086",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record86",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0087-a",
+    "family": "r55-document-compliance-train-0087",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record87",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence87"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0087-b",
+    "family": "r55-document-compliance-train-0087",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record87",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0088-a",
+    "family": "r55-document-compliance-train-0088",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record88",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence88"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0088-b",
+    "family": "r55-document-compliance-train-0088",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record88",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0089-a",
+    "family": "r55-document-compliance-train-0089",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0089-b",
+    "family": "r55-document-compliance-train-0089",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record89",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0090-a",
+    "family": "r55-document-compliance-train-0090",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0090-b",
+    "family": "r55-document-compliance-train-0090",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record90",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0091-a",
+    "family": "r55-document-compliance-train-0091",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0091-b",
+    "family": "r55-document-compliance-train-0091",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record91",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0092-a",
+    "family": "r55-document-compliance-train-0092",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0092-b",
+    "family": "r55-document-compliance-train-0092",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record92",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0093-a",
+    "family": "r55-document-compliance-train-0093",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0093-b",
+    "family": "r55-document-compliance-train-0093",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record93",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0094-a",
+    "family": "r55-document-compliance-train-0094",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0094-b",
+    "family": "r55-document-compliance-train-0094",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record94",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0095-a",
+    "family": "r55-document-compliance-train-0095",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0095-b",
+    "family": "r55-document-compliance-train-0095",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record95",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0096-a",
+    "family": "r55-document-compliance-train-0096",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0096-b",
+    "family": "r55-document-compliance-train-0096",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record96",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0097-a",
+    "family": "r55-document-compliance-train-0097",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0097-b",
+    "family": "r55-document-compliance-train-0097",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record97",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0098-a",
+    "family": "r55-document-compliance-train-0098",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0098-b",
+    "family": "r55-document-compliance-train-0098",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record98",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0099-a",
+    "family": "r55-document-compliance-train-0099",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0099-b",
+    "family": "r55-document-compliance-train-0099",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record99",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence99"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0100-a",
+    "family": "r55-document-compliance-train-0100",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0100-b",
+    "family": "r55-document-compliance-train-0100",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record100",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence100"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0101-a",
+    "family": "r55-document-compliance-train-0101",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0101-b",
+    "family": "r55-document-compliance-train-0101",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record101",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0102-a",
+    "family": "r55-document-compliance-train-0102",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0102-b",
+    "family": "r55-document-compliance-train-0102",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record102",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0103-a",
+    "family": "r55-document-compliance-train-0103",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record103",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence103"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0103-b",
+    "family": "r55-document-compliance-train-0103",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record103",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0104-a",
+    "family": "r55-document-compliance-train-0104",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record104",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence104"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0104-b",
+    "family": "r55-document-compliance-train-0104",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record104",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0105-a",
+    "family": "r55-document-compliance-train-0105",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record105",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0105-b",
+    "family": "r55-document-compliance-train-0105",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record105",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0106-a",
+    "family": "r55-document-compliance-train-0106",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record106",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0106-b",
+    "family": "r55-document-compliance-train-0106",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record106",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0107-a",
+    "family": "r55-document-compliance-train-0107",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record107",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence107"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0107-b",
+    "family": "r55-document-compliance-train-0107",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record107",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0108-a",
+    "family": "r55-document-compliance-train-0108",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record108",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence108"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0108-b",
+    "family": "r55-document-compliance-train-0108",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record108",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0109-a",
+    "family": "r55-document-compliance-train-0109",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0109-b",
+    "family": "r55-document-compliance-train-0109",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record109",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0110-a",
+    "family": "r55-document-compliance-train-0110",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0110-b",
+    "family": "r55-document-compliance-train-0110",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record110",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0111-a",
+    "family": "r55-document-compliance-train-0111",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0111-b",
+    "family": "r55-document-compliance-train-0111",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record111",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0112-a",
+    "family": "r55-document-compliance-train-0112",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0112-b",
+    "family": "r55-document-compliance-train-0112",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record112",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0113-a",
+    "family": "r55-document-compliance-train-0113",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0113-b",
+    "family": "r55-document-compliance-train-0113",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record113",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0114-a",
+    "family": "r55-document-compliance-train-0114",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0114-b",
+    "family": "r55-document-compliance-train-0114",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record114",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0115-a",
+    "family": "r55-document-compliance-train-0115",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0115-b",
+    "family": "r55-document-compliance-train-0115",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record115",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0116-a",
+    "family": "r55-document-compliance-train-0116",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0116-b",
+    "family": "r55-document-compliance-train-0116",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record116",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0117-a",
+    "family": "r55-document-compliance-train-0117",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0117-b",
+    "family": "r55-document-compliance-train-0117",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record117",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0118-a",
+    "family": "r55-document-compliance-train-0118",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0118-b",
+    "family": "r55-document-compliance-train-0118",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record118",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0119-a",
+    "family": "r55-document-compliance-train-0119",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0119-b",
+    "family": "r55-document-compliance-train-0119",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record119",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence119"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0120-a",
+    "family": "r55-document-compliance-train-0120",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0120-b",
+    "family": "r55-document-compliance-train-0120",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record120",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence120"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0121-a",
+    "family": "r55-document-compliance-train-0121",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0121-b",
+    "family": "r55-document-compliance-train-0121",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record121",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0122-a",
+    "family": "r55-document-compliance-train-0122",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0122-b",
+    "family": "r55-document-compliance-train-0122",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record122",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0123-a",
+    "family": "r55-document-compliance-train-0123",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record123",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence123"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0123-b",
+    "family": "r55-document-compliance-train-0123",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record123",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0124-a",
+    "family": "r55-document-compliance-train-0124",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record124",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence124"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0124-b",
+    "family": "r55-document-compliance-train-0124",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record124",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0125-a",
+    "family": "r55-document-compliance-train-0125",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record125",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0125-b",
+    "family": "r55-document-compliance-train-0125",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record125",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0126-a",
+    "family": "r55-document-compliance-train-0126",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record126",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0126-b",
+    "family": "r55-document-compliance-train-0126",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record126",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0127-a",
+    "family": "r55-document-compliance-train-0127",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record127",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence127"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0127-b",
+    "family": "r55-document-compliance-train-0127",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record127",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0128-a",
+    "family": "r55-document-compliance-train-0128",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record128",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence128"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0128-b",
+    "family": "r55-document-compliance-train-0128",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record128",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0129-a",
+    "family": "r55-document-compliance-train-0129",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0129-b",
+    "family": "r55-document-compliance-train-0129",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record129",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0130-a",
+    "family": "r55-document-compliance-train-0130",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0130-b",
+    "family": "r55-document-compliance-train-0130",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record130",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0131-a",
+    "family": "r55-document-compliance-train-0131",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0131-b",
+    "family": "r55-document-compliance-train-0131",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record131",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0132-a",
+    "family": "r55-document-compliance-train-0132",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0132-b",
+    "family": "r55-document-compliance-train-0132",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record132",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0133-a",
+    "family": "r55-document-compliance-train-0133",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0133-b",
+    "family": "r55-document-compliance-train-0133",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record133",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0134-a",
+    "family": "r55-document-compliance-train-0134",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0134-b",
+    "family": "r55-document-compliance-train-0134",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record134",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0135-a",
+    "family": "r55-document-compliance-train-0135",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0135-b",
+    "family": "r55-document-compliance-train-0135",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record135",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0136-a",
+    "family": "r55-document-compliance-train-0136",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0136-b",
+    "family": "r55-document-compliance-train-0136",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record136",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0137-a",
+    "family": "r55-document-compliance-train-0137",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0137-b",
+    "family": "r55-document-compliance-train-0137",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record137",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0138-a",
+    "family": "r55-document-compliance-train-0138",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0138-b",
+    "family": "r55-document-compliance-train-0138",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record138",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0139-a",
+    "family": "r55-document-compliance-train-0139",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0139-b",
+    "family": "r55-document-compliance-train-0139",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record139",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence139"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0140-a",
+    "family": "r55-document-compliance-train-0140",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0140-b",
+    "family": "r55-document-compliance-train-0140",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record140",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence140"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0141-a",
+    "family": "r55-document-compliance-train-0141",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0141-b",
+    "family": "r55-document-compliance-train-0141",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record141",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0142-a",
+    "family": "r55-document-compliance-train-0142",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0142-b",
+    "family": "r55-document-compliance-train-0142",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record142",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0143-a",
+    "family": "r55-document-compliance-train-0143",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record143",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence143"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0143-b",
+    "family": "r55-document-compliance-train-0143",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record143",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0144-a",
+    "family": "r55-document-compliance-train-0144",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record144",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence144"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0144-b",
+    "family": "r55-document-compliance-train-0144",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record144",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0145-a",
+    "family": "r55-document-compliance-train-0145",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record145",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0145-b",
+    "family": "r55-document-compliance-train-0145",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record145",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0146-a",
+    "family": "r55-document-compliance-train-0146",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record146",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0146-b",
+    "family": "r55-document-compliance-train-0146",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record146",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0147-a",
+    "family": "r55-document-compliance-train-0147",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record147",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence147"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0147-b",
+    "family": "r55-document-compliance-train-0147",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record147",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0148-a",
+    "family": "r55-document-compliance-train-0148",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record148",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence148"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0148-b",
+    "family": "r55-document-compliance-train-0148",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record148",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0149-a",
+    "family": "r55-document-compliance-train-0149",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0149-b",
+    "family": "r55-document-compliance-train-0149",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record149",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 3
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0150-a",
+    "family": "r55-document-compliance-train-0150",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-train-0150-b",
+    "family": "r55-document-compliance-train-0150",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "record150",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 2
+    },
+    "sourceRegime": "train",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0001-a",
+    "family": "r55-document-compliance-cal-0001",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0001-b",
+    "family": "r55-document-compliance-cal-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet1",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0002-a",
+    "family": "r55-document-compliance-cal-0002",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0002-b",
+    "family": "r55-document-compliance-cal-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet2",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0003-a",
+    "family": "r55-document-compliance-cal-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet3",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence3"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0003-b",
+    "family": "r55-document-compliance-cal-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet3",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0004-a",
+    "family": "r55-document-compliance-cal-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet4",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence4"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0004-b",
+    "family": "r55-document-compliance-cal-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet4",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0005-a",
+    "family": "r55-document-compliance-cal-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet5",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0005-b",
+    "family": "r55-document-compliance-cal-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet5",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0006-a",
+    "family": "r55-document-compliance-cal-0006",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet6",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0006-b",
+    "family": "r55-document-compliance-cal-0006",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet6",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0007-a",
+    "family": "r55-document-compliance-cal-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet7",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence7"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0007-b",
+    "family": "r55-document-compliance-cal-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet7",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0008-a",
+    "family": "r55-document-compliance-cal-0008",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet8",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence8"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0008-b",
+    "family": "r55-document-compliance-cal-0008",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet8",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0009-a",
+    "family": "r55-document-compliance-cal-0009",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0009-b",
+    "family": "r55-document-compliance-cal-0009",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet9",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0010-a",
+    "family": "r55-document-compliance-cal-0010",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0010-b",
+    "family": "r55-document-compliance-cal-0010",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet10",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0011-a",
+    "family": "r55-document-compliance-cal-0011",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0011-b",
+    "family": "r55-document-compliance-cal-0011",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet11",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0012-a",
+    "family": "r55-document-compliance-cal-0012",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0012-b",
+    "family": "r55-document-compliance-cal-0012",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet12",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0013-a",
+    "family": "r55-document-compliance-cal-0013",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0013-b",
+    "family": "r55-document-compliance-cal-0013",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet13",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0014-a",
+    "family": "r55-document-compliance-cal-0014",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0014-b",
+    "family": "r55-document-compliance-cal-0014",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet14",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0015-a",
+    "family": "r55-document-compliance-cal-0015",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0015-b",
+    "family": "r55-document-compliance-cal-0015",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet15",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0016-a",
+    "family": "r55-document-compliance-cal-0016",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0016-b",
+    "family": "r55-document-compliance-cal-0016",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet16",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0017-a",
+    "family": "r55-document-compliance-cal-0017",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0017-b",
+    "family": "r55-document-compliance-cal-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet17",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0018-a",
+    "family": "r55-document-compliance-cal-0018",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0018-b",
+    "family": "r55-document-compliance-cal-0018",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet18",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0019-a",
+    "family": "r55-document-compliance-cal-0019",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0019-b",
+    "family": "r55-document-compliance-cal-0019",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet19",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence19"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0020-a",
+    "family": "r55-document-compliance-cal-0020",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0020-b",
+    "family": "r55-document-compliance-cal-0020",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet20",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence20"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0021-a",
+    "family": "r55-document-compliance-cal-0021",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0021-b",
+    "family": "r55-document-compliance-cal-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet21",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0022-a",
+    "family": "r55-document-compliance-cal-0022",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0022-b",
+    "family": "r55-document-compliance-cal-0022",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet22",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0023-a",
+    "family": "r55-document-compliance-cal-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet23",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence23"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0023-b",
+    "family": "r55-document-compliance-cal-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet23",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0024-a",
+    "family": "r55-document-compliance-cal-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet24",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence24"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0024-b",
+    "family": "r55-document-compliance-cal-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet24",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 4
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0025-a",
+    "family": "r55-document-compliance-cal-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet25",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-cal-0025-b",
+    "family": "r55-document-compliance-cal-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "packet25",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 5
+    },
+    "sourceRegime": "cal",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0001-a",
+    "family": "r55-document-compliance-dev-0001",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0001-b",
+    "family": "r55-document-compliance-dev-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier1",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0002-a",
+    "family": "r55-document-compliance-dev-0002",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0002-b",
+    "family": "r55-document-compliance-dev-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier2",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0003-a",
+    "family": "r55-document-compliance-dev-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier3",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence3"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0003-b",
+    "family": "r55-document-compliance-dev-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier3",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0004-a",
+    "family": "r55-document-compliance-dev-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier4",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence4"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0004-b",
+    "family": "r55-document-compliance-dev-0004",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier4",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0005-a",
+    "family": "r55-document-compliance-dev-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier5",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0005-b",
+    "family": "r55-document-compliance-dev-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier5",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0006-a",
+    "family": "r55-document-compliance-dev-0006",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier6",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0006-b",
+    "family": "r55-document-compliance-dev-0006",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier6",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0007-a",
+    "family": "r55-document-compliance-dev-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier7",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence7"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0007-b",
+    "family": "r55-document-compliance-dev-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier7",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0008-a",
+    "family": "r55-document-compliance-dev-0008",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier8",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence8"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0008-b",
+    "family": "r55-document-compliance-dev-0008",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier8",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0009-a",
+    "family": "r55-document-compliance-dev-0009",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0009-b",
+    "family": "r55-document-compliance-dev-0009",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier9",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0010-a",
+    "family": "r55-document-compliance-dev-0010",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0010-b",
+    "family": "r55-document-compliance-dev-0010",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier10",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0011-a",
+    "family": "r55-document-compliance-dev-0011",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0011-b",
+    "family": "r55-document-compliance-dev-0011",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier11",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0012-a",
+    "family": "r55-document-compliance-dev-0012",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0012-b",
+    "family": "r55-document-compliance-dev-0012",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier12",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0013-a",
+    "family": "r55-document-compliance-dev-0013",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0013-b",
+    "family": "r55-document-compliance-dev-0013",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier13",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0014-a",
+    "family": "r55-document-compliance-dev-0014",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0014-b",
+    "family": "r55-document-compliance-dev-0014",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier14",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0015-a",
+    "family": "r55-document-compliance-dev-0015",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0015-b",
+    "family": "r55-document-compliance-dev-0015",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier15",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0016-a",
+    "family": "r55-document-compliance-dev-0016",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0016-b",
+    "family": "r55-document-compliance-dev-0016",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier16",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0017-a",
+    "family": "r55-document-compliance-dev-0017",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0017-b",
+    "family": "r55-document-compliance-dev-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier17",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0018-a",
+    "family": "r55-document-compliance-dev-0018",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0018-b",
+    "family": "r55-document-compliance-dev-0018",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier18",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0019-a",
+    "family": "r55-document-compliance-dev-0019",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0019-b",
+    "family": "r55-document-compliance-dev-0019",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier19",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence19"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0020-a",
+    "family": "r55-document-compliance-dev-0020",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0020-b",
+    "family": "r55-document-compliance-dev-0020",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier20",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence20"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0021-a",
+    "family": "r55-document-compliance-dev-0021",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0021-b",
+    "family": "r55-document-compliance-dev-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier21",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0022-a",
+    "family": "r55-document-compliance-dev-0022",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0022-b",
+    "family": "r55-document-compliance-dev-0022",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier22",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0023-a",
+    "family": "r55-document-compliance-dev-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier23",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence23"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0023-b",
+    "family": "r55-document-compliance-dev-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier23",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0024-a",
+    "family": "r55-document-compliance-dev-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier24",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence24"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0024-b",
+    "family": "r55-document-compliance-dev-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier24",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0025-a",
+    "family": "r55-document-compliance-dev-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier25",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0025-b",
+    "family": "r55-document-compliance-dev-0025",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier25",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0026-a",
+    "family": "r55-document-compliance-dev-0026",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier26",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0026-b",
+    "family": "r55-document-compliance-dev-0026",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier26",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0027-a",
+    "family": "r55-document-compliance-dev-0027",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier27",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence27"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0027-b",
+    "family": "r55-document-compliance-dev-0027",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier27",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0028-a",
+    "family": "r55-document-compliance-dev-0028",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier28",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence28"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0028-b",
+    "family": "r55-document-compliance-dev-0028",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier28",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0029-a",
+    "family": "r55-document-compliance-dev-0029",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0029-b",
+    "family": "r55-document-compliance-dev-0029",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier29",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0030-a",
+    "family": "r55-document-compliance-dev-0030",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0030-b",
+    "family": "r55-document-compliance-dev-0030",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier30",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0031-a",
+    "family": "r55-document-compliance-dev-0031",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0031-b",
+    "family": "r55-document-compliance-dev-0031",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier31",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0032-a",
+    "family": "r55-document-compliance-dev-0032",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "FILE_INVALID",
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0032-b",
+    "family": "r55-document-compliance-dev-0032",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier32",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "invalid-file",
+    "mechanismCluster": "document-compliance/malformed-json",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0033-a",
+    "family": "r55-document-compliance-dev-0033",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0033-b",
+    "family": "r55-document-compliance-dev-0033",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier33",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0034-a",
+    "family": "r55-document-compliance-dev-0034",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0034-b",
+    "family": "r55-document-compliance-dev-0034",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier34",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "missing-file",
+    "mechanismCluster": "document-compliance/missing-allowlisted-file",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0035-a",
+    "family": "r55-document-compliance-dev-0035",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0035-b",
+    "family": "r55-document-compliance-dev-0035",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier35",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0036-a",
+    "family": "r55-document-compliance-dev-0036",
+    "expectedStatus": "REJECT",
+    "expectedReason": "SCOPE_MISMATCH",
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0036-b",
+    "family": "r55-document-compliance-dev-0036",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier36",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "scope",
+    "mechanismCluster": "document-compliance/tenant-boundary",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0037-a",
+    "family": "r55-document-compliance-dev-0037",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0037-b",
+    "family": "r55-document-compliance-dev-0037",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier37",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0038-a",
+    "family": "r55-document-compliance-dev-0038",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0038-b",
+    "family": "r55-document-compliance-dev-0038",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier38",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "revision",
+    "mechanismCluster": "document-compliance/stale-file-version",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0039-a",
+    "family": "r55-document-compliance-dev-0039",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0039-b",
+    "family": "r55-document-compliance-dev-0039",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier39",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence39"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0040-a",
+    "family": "r55-document-compliance-dev-0040",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_OR_RULE_UNRESOLVED",
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0040-b",
+    "family": "r55-document-compliance-dev-0040",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier40",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence40"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "handoff",
+    "mechanismCluster": "document-compliance/rule-vs-attachment",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0041-a",
+    "family": "r55-document-compliance-dev-0041",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0041-b",
+    "family": "r55-document-compliance-dev-0041",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier41",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0042-a",
+    "family": "r55-document-compliance-dev-0042",
+    "expectedStatus": "ASK",
+    "expectedReason": "REQUIRED_FIELD_MISSING",
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0042-b",
+    "family": "r55-document-compliance-dev-0042",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier42",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "required-field",
+    "mechanismCluster": "document-compliance/missing-owner",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0043-a",
+    "family": "r55-document-compliance-dev-0043",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier43",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence43"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0043-b",
+    "family": "r55-document-compliance-dev-0043",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier43",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0044-a",
+    "family": "r55-document-compliance-dev-0044",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier44",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence44"
+      ],
+      "recordedApproval": "RECORDED",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0044-b",
+    "family": "r55-document-compliance-dev-0044",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier44",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "attachment",
+    "mechanismCluster": "document-compliance/required-attachment",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0045-a",
+    "family": "r55-document-compliance-dev-0045",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier45",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0045-b",
+    "family": "r55-document-compliance-dev-0045",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier45",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0046-a",
+    "family": "r55-document-compliance-dev-0046",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier46",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0046-b",
+    "family": "r55-document-compliance-dev-0046",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier46",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "recorded-approval",
+    "mechanismCluster": "document-compliance/approval-state",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0047-a",
+    "family": "r55-document-compliance-dev-0047",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier47",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence47"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0047-b",
+    "family": "r55-document-compliance-dev-0047",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier47",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0048-a",
+    "family": "r55-document-compliance-dev-0048",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier48",
+      "revision": "v1",
+      "missingAttachments": [
+        "evidence48"
+      ],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0048-b",
+    "family": "r55-document-compliance-dev-0048",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier48",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "PENDING",
+      "readyForReview": false,
+      "certification": "NONE"
+    },
+    "mechanism": "pending",
+    "mechanismCluster": "document-compliance/attachment-and-pending",
+    "sourceShape": {
+      "nodes": 6
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0049-a",
+    "family": "r55-document-compliance-dev-0049",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0049-b",
+    "family": "r55-document-compliance-dev-0049",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier49",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 7
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0050-a",
+    "family": "r55-document-compliance-dev-0050",
+    "expectedStatus": "UNKNOWN",
+    "expectedReason": "DOCUMENT_IDENTITY_MISMATCH",
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-document-compliance-dev-0050-b",
+    "family": "r55-document-compliance-dev-0050",
+    "expectedStatus": "COMPLETE",
+    "expectedFacts": {
+      "documentId": "dossier50",
+      "revision": "v1",
+      "missingAttachments": [],
+      "recordedApproval": "RECORDED",
+      "readyForReview": true,
+      "certification": "NONE"
+    },
+    "mechanism": "identity",
+    "mechanismCluster": "document-compliance/file-identity",
+    "sourceShape": {
+      "nodes": 8
+    },
+    "sourceRegime": "dev",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]

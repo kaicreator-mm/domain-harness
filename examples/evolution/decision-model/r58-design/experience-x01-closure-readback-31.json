@@ -1,0 +1,24 @@
+{
+  "schema": "dh-r58-attempt-experience/v1",
+  "id": "R58-X01-CLOSE-31-READBACK",
+  "attempts": [
+    {
+      "attempt": "publish-three-receipts",
+      "outcome": "SUCCEEDED",
+      "commit": "b0361be2752a975eda18a8c05508b5138b939b89",
+      "lesson": "Persist frozen manifest and leaves before ledger; atomic tree and expected-head update avoid partial coverage."
+    },
+    {
+      "attempt": "readback-and-canonical-validation",
+      "outcome": "SUCCEEDED",
+      "job": "job_01M9RJP7Y000CEKNNV81X3PJ4M",
+      "exit": 0,
+      "blobs": [
+        "d4c4afa496c4ebc144cf8f1034c75c7de1588d3a",
+        "b6b8caa912930694809ff722f1081dd6472015a8",
+        "6bbf0671b293f84678c90d590a7cecd0b80df30e"
+      ],
+      "lesson": "Recompute every evidence, leaf, coverage and unit digest after persistence; count unit once, not its three leaves."
+    }
+  ]
+}

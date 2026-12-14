@@ -1,0 +1,72 @@
+{
+  "commonContract": {
+    "admissionReceiptDigest": "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+    "dependencyReceiptDigests": [
+      "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+      "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+      "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c"
+    ],
+    "limits": [
+      "No automatic dispatch or data access from B01/L01/E05 artifact credit.",
+      "A02 only admits exact DM1 train-only reuse verification, not fit or DM2/DM3 use.",
+      "A second contract must be distinct and applicable to the actual engineering check; no invented config execution credit, no fit requirement, no restricted data or weights.",
+      "A missing actual configuration result leaves X01 incomplete."
+    ],
+    "required": "Unified preparation, admission, train/calibrate/evaluate/export/receipt interfaces; exact existing implementation index; actual permitted different-contract configuration verification; original C/X/T obligations preserved.",
+    "role": "INTEGRATION",
+    "scopeId": "r58.x01.cross-role-construction-toolchain/v1",
+    "sourceHead": "49cfb761366b0bfaa6cb16def2dd68246f7097e0"
+  },
+  "commonContractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "toolchain",
+        "required": true,
+        "scopeId": "r58.x01.cross-role-construction-toolchain/v1"
+      },
+      {
+        "contractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+        "evidenceClass": "ACTUAL",
+        "itemId": "distinct-contract-config",
+        "required": true,
+        "scopeId": "r58.x01.cross-role-construction-toolchain/v1"
+      },
+      {
+        "contractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "legacy-handoff",
+        "required": true,
+        "scopeId": "r58.x01.cross-role-construction-toolchain/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "7b5897f2d36ad717ed0290c9dd99615e361d9d8981721f4bf7c9b92dfa2e7049",
+    "sourceHead": "49cfb761366b0bfaa6cb16def2dd68246f7097e0",
+    "unitId": "X01"
+  },
+  "manifestDigest": "1a176d30541983202093719271a21c6fb458f6568bbaa51a73a2627be1b5577e",
+  "scopePairs": [
+    {
+      "contractDigest": "3a448d9bd8fa16326ff9fb2329d07b042b60cf209958651985426d4aace16dfb",
+      "scopeId": "r58.x01.cross-role-construction-toolchain/v1"
+    }
+  ],
+  "schema": "dh-r58-frozen-manifest/v1",
+  "status": "FROZEN_APPROVED_EXACT",
+  "reviewReceipt": {
+    "comment": 7680056205,
+    "exactHead": "87fd97cb11eaafe38c0c2bc830d19433eeb1450a",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "sourcePin": {
+    "path": "examples/evolution/decision-model/r58-design/x01-candidate-manifest-and-preparation.json",
+    "head": "87fd97cb11eaafe38c0c2bc830d19433eeb1450a",
+    "blob": "680c0e51a98761a3b19ec21737aa2dde4f6d86bc"
+  }
+}

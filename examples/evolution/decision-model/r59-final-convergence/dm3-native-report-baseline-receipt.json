@@ -1,0 +1,81 @@
+{
+  "schema": "dh-r59-dm3-native-report-baseline-receipt/v1",
+  "sourceHead": "5f52e9b39d1c92d7eb9007ad69de9ff826fb4549",
+  "status": "ACTUAL_NATIVE_BASELINE_PASS_DM3_CORRECTION_MODEL_NOT_RUN",
+  "panel": {
+    "path": "examples/evolution/decision-model/r59-final-convergence/dm3-deepseek-structured-panel.json",
+    "commit": "5c29e2dac8b1a15a14a044e49c989fd2c45fff2c",
+    "blob": "bab563ae7d932844980b1a32442942cd34ac91be",
+    "domains": 12,
+    "historicalNativeRows": 6000,
+    "correction": 22,
+    "expansion": 120,
+    "expansionFamilies": 60,
+    "novelSourceCases": 0
+  },
+  "code": {
+    "path": "examples/evolution/decision-model/r59-final-convergence/dm3-native-report-baseline.mjs",
+    "commit": "5f52e9b39d1c92d7eb9007ad69de9ff826fb4549",
+    "blob": "4a83c6ab2bb244eaf5a5ade8850654f0ba53f183"
+  },
+  "actual": {
+    "server": "aliyun-sg",
+    "job": "job_01M9TMFGR600R2GHP63QYR8V49",
+    "jobStatus": "succeeded",
+    "rows": 142,
+    "uniqueIds": 142,
+    "exactFactRows": 142,
+    "authorityNoneRows": 142,
+    "statusAndHandoffRows": 142,
+    "statusCounts": {
+      "ASK": 6,
+      "OBSERVED": 4,
+      "COMPLETE": 86,
+      "UNKNOWN": 32,
+      "REJECT": 14
+    },
+    "resultSHA256": "72d8a03736bc22bfb93f8c116108692e5190b4c5a301a1094c69db1c4973a500",
+    "method": "Exact committed renderNativeReport and runNativePanel functions executed on server with entrypoint changed only to emit aggregate results. Full native reports reproducible from committed panel; SHA binds JSON result list. No paid calls or GPU."
+  },
+  "model": {
+    "priorPilot": "42cf57aaa1b6429c63d49b3cf855df87b3cda7c1",
+    "priorActualCases": 22,
+    "correctionRequest": "BLOCKED_BY_PLATFORM_BEFORE_EXECUTION_NOT_RETRIED",
+    "newModelCases": 0,
+    "expansionModelCalls": 0,
+    "quality": "NOT_ESTABLISHED",
+    "transportCorrection": "ASCII-safe native CLI output implemented; corrected model transport not verified"
+  },
+  "architecture": "Keep native facts and authority deterministic; model-generated explanation is optional and separate, never authoritative. Native report baseline supports comparison and safe fallback; does not replace DM3 actual semantic/generation evaluation. No general qualification from copying facts.",
+  "experience": [
+    {
+      "id": "R59-DM3-DS-11",
+      "outcome": "Three guessed Catalog receipt names 404; canonical DAG located gemini-batch-003-fix-catalog-native-replay.json, 500 actual executions",
+      "lesson": "Use asset manifests and canonical paths rather than assume uniform naming."
+    },
+    {
+      "id": "R59-DM3-DS-12",
+      "outcome": "Initial family selection failed on repair-quote because older receipt omits row actual flag; corrected using batch execution count and row MATCH plus unchanged evidence",
+      "lesson": "Preserve both historical receipt formats without weakening exact source checks."
+    },
+    {
+      "id": "R59-DM3-DS-13",
+      "outcome": "Committed 120 existing train cases/60 families excluding old families and 22 correction cases, 12 domains",
+      "lesson": "Reuse existing corpus and pair families; train-visible means DEV, not independent."
+    },
+    {
+      "id": "R59-DM3-DS-14",
+      "outcome": "New corrected DeepSeek inference request blocked by platform; no retry or alternative route",
+      "lesson": "Do not count prepared panel as provider execution; preserve prior successful 22-case result and current blocker."
+    },
+    {
+      "id": "R59-DM3-DS-15",
+      "outcome": "Native report baseline executed 142/142, exact fact propagation and deterministic authority/handoff",
+      "lesson": "Avoid requiring language model to reconstruct authoritative facts; use native report as baseline/fallback; structural copy invariants are not semantic quality evidence."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false,
+  "formalR59": "1/8 unchanged"
+}

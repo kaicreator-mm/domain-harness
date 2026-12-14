@@ -1,0 +1,80 @@
+{
+  "schema": "dh-r53-m180-partial/v1",
+  "status": "PARTIAL_REUSABLE_RECIPE_CORE_PASS_NATIVE_WORKFLOW_AND_RAW_LOGIT_REPLAY_PENDING",
+  "scopeHead": "7ed525161c0ae3b8ccb8af605cc09c84a5897139",
+  "previous": "037784775ee6792c86af5acf9cb5a96a7ba5fd45",
+  "local": {
+    "schema": "dh-m180-local-core-validation/v1",
+    "status": "PASS_CORE_AND_ARCHIVED_TOKEN_LAYOUT_ONLY",
+    "sourceHead": "7ed525161c0ae3b8ccb8af605cc09c84a5897139",
+    "environment": {
+      "python": "3.13.5",
+      "torch": "2.10.0+cpu",
+      "numpy": "2.3.5"
+    },
+    "exactBlobs": {
+      "semantic_recipe.py": "76c8ef79f5e5263115d9c4b7cefb3e2cf106f2ab",
+      "recipe_admission.py": "a0e23d4b8c73577d3566f35602f14737c0b7ee1f",
+      "test_semantic_recipe.py": "2e411de3bf0f140109cfcb91e24338cc08425056"
+    },
+    "tests": {
+      "passed": 8,
+      "total": 8,
+      "names": [
+        "test_admission",
+        "test_alternatives",
+        "test_centered",
+        "test_gate",
+        "test_generic_layout",
+        "test_gradient",
+        "test_no_shared_boundary",
+        "test_spans_prefix"
+      ],
+      "logSHA256": "84edd827a4d6b7e5ba58ce83e8f210a0006bed057a3470bbd174864e4f91a75b"
+    },
+    "archivedTokenReplay": {
+      "sourceBlob": "e889cec6e342a2c426009a3009a95b821316f7f1",
+      "distinctLayouts": 6,
+      "localPythonUniqueBranches": 36,
+      "localPythonUniquePositions": 216,
+      "archiveBranchesChecked": 108,
+      "archivePositions": 648,
+      "method": "Local exact semantic_recipe.py on six deduplicated layouts reconstructed from archived native target tokens; additionally independent JS check of all original archive rows, selected lengths and remapped spans. No full-vocabulary logits or new model forward/backward."
+    },
+    "fullRunner": "IMPLEMENTED_NOT_END_TO_END_TESTED",
+    "newTrainingUpdates": 0,
+    "heldout": "NOT_READ"
+  },
+  "remote": {
+    "v100First": {
+      "job": "job_01M98XF0AJ00ATHEG1BAYCNVY9",
+      "exit": 255,
+      "reason": "SSH banner exchange timeout before V100 execution"
+    },
+    "v100Retry": {
+      "job": "job_01M98XFZGA00931MCP2G1GP7H1",
+      "reason": "SSH banner exchange timeout"
+    },
+    "aliyunFallback": {
+      "job": "job_01M98XKFGH00Z5KQ4BF1XSEXYP",
+      "exit": 1,
+      "productSource": "05d86775e92156a6c60bb7d79796691a141c07fe",
+      "sdkHashes": "99/99",
+      "node": "v24.21.0",
+      "reason": "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX (parameter property strip-only); audit did not execute",
+      "retry": "Platform security check blocked retry request before submission; no bypass."
+    }
+  },
+  "newNativeWorkflowCases": 0,
+  "newModelCalls": 0,
+  "newTrainingUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "rawLogitReplay": "NOT_RUN_V100_UNREACHABLE",
+  "workflowReference": "m180-reference-preparation.json",
+  "scopeStatus": "No new scope admitted; candidate no-model decisions not yet verified by new native audit.",
+  "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+  "next": "Resume on authorized available runtime: actual audit via existing compatible TypeScript launcher (tsx or established Node22 --experimental-transform-types) and replay raw native M179 train/cal captures. No bypass of blocked security check. Then confirm residual scope and independent reference needs, run full generic recipe only after admission. No old dev fit."
+}

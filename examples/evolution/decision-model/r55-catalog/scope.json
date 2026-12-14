@@ -1,0 +1,134 @@
+{
+  "schema": "dh-r55-catalog-d01-scope/v1",
+  "status": "SCOPE_AND_FAMILY_PLAN_FROZEN_NATIVE_PROOF_HISTORICAL_REALIZATION_PENDING",
+  "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+  "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+  "parentHead": "213c34cf8008c46e3a7e43bd2a661a5563189946",
+  "claim": {
+    "issue": 1857,
+    "comment": 7523706524
+  },
+  "sourcePins": {
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "6b924aca03fe8ff7528ea26ca0af18248e04e86f",
+    "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+    "examples/evolution/decision-model/r53-modern-dm2/tm01_bridge.mjs": "7cd189828026f30e74e209b894372661e538cf7b",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-d0-receipt.json": "9dbe5c74923c9ffa0615abc021abf02af0c0fc82",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-d0-review.json": "75462d4252d4f9e7121d69baea0be9674fa48018",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-mc03-run-receipt.json": "b0449e0f760241ff9a5e7d5428cd2d03f2912f12",
+    "examples/evolution/decision-model/r52-dm2-reference/m125-threshold-policy.json": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+    "examples/evolution/decision-model/model-processing/native-execution-profiles.json": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+  },
+  "domainProblem": "Produce grounded budget preview decision brief or explicit clarification using simulated institution notes, confirmed requests and current isolated quote outcomes. Test conditional interpretation, not actual purchase.",
+  "actualWorkflowPath": {
+    "source": "examples/native-domain-app/combined/book-catalog.ts",
+    "blob": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "host": "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs",
+    "hostBlob": "c75bc9bd604241512130af62213a993261f11fc1",
+    "binding": "examples/evolution/decision-model/r52-dm2-compact/compact.mjs",
+    "protocol": "examples/evolution/decision-model/r53-modern-dm2/tm01_bridge.mjs",
+    "scopeLimit": "two known synthetic ISBNs, low/high worlds, COMPLETE or BOOK_OVER_BUDGET; explicit ASK before tool. Do not extend to missing/stale/other native statuses until actual protocol support."
+  },
+  "existingHarnessCapabilityEvidence": {
+    "historicalD0": "examples/evolution/decision-model/r53-modern-dm2/m153-d0-receipt.json",
+    "historicalD0Blob": "9dbe5c74923c9ffa0615abc021abf02af0c0fc82",
+    "actualNativeCalls": 16,
+    "factsExact": "8/8",
+    "historicalModel": "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-mc03-run-receipt.json",
+    "actualHistoricalNativeCalls": 24,
+    "notes": "Historical actual SDK proof of bounded quote behavior, not fresh model comparison, new corpus, residual or actual new scope outcome."
+  },
+  "structuredInputContract": "Existing compact validateTask: language, question, 1–2 confirmed current read-only request IDs, host-bound ISBN/revision/quantity 1..100/budgetCents, 2 distinct tools/3 original turns. Visible question/context may state simulated constraints; no future tool facts or reference answer. Low/high world accessible only to host; oracle separated from input.",
+  "residualNotDeterministicReason": "Hypothesis only: language may require resolving intent/conditional stakeholder handoff beyond exact facts. Deterministic arithmetic, rules, typed conditions remain DM0. Strong native same-visible-information control tested before D02; no residual presumed.",
+  "expectedBusinessArtifact": "Actual typed evidence links/verified facts and conditional next step with no unauthorized purchase/transfer/approval, or explicit question about unresolved criterion. Do not expose fabricated rejection totals.",
+  "nativeStrongControl": "Same visible bilingual question, rule notes, eligible IDs, native preview receipts as model, deterministic explicit rule/context interpretation and source-bound rendering; typed known criterion upper bound labeled separately, lexical E73 comparator optional. Freeze actual D0 implementation and rubric before scoring.",
+  "candidateMechanismAndHypothesis": {
+    "models": [
+      {
+        "id": "minicpm5-2b",
+        "identity": {
+          "architecture": "llama",
+          "ggufArchitecture": "llama",
+          "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+          "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+          "bytes": 1561318368,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "selection": "FIRST_PILOT_IF_D02_ADMITTED_AND_LAWFUL_DISPATCH"
+      },
+      {
+        "id": "gemma-4-12b",
+        "identity": {
+          "architecture": "gemma4_unified",
+          "ggufArchitecture": "gemma4",
+          "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+          "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+          "bytes": 6975879296,
+          "quantization": "QAT_Q4_0",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "selection": "REGISTERED_NOT_SELECTED_INITIAL; Catalog representative comparison planned after CPM2 protocol evidence, separate exact dispatch and preregistered choice."
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "identity": {
+          "architecture": "minicpm5_moe",
+          "ggufArchitecture": "minicpm5_moe",
+          "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+          "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+          "bytes": 9115883936,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "selection": "REGISTERED_NOT_SELECTED_INITIAL; Catalog representative comparison planned after CPM2 protocol evidence, separate exact dispatch and preregistered choice."
+      }
+    ],
+    "arms": [
+      "D0 same information strong native",
+      "D1 base",
+      "D2 same-info domain-context representation"
+    ],
+    "fit": "Only actual causal trainable gap after simpler context, separate bounded fit and exact D3 comparison."
+  },
+  "matchedMetricsAndBudget": {
+    "thresholdPin": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+    "pilot": "64 dev cases/arm, nested 256 and1000 only preregistered expansion; 2 model turns only if feasible, maximum 2 preview calls; complete pair tier required, original metrics retained.",
+    "initialCaps": "Data planning CPU only, no dispatch. Before evaluation freeze exact per-arm case/turn/tool/cumulative CPU/GPU/token limits, meaningful gain, retention, stop and candidate/recipe/representation identity. R5.5 ceilings are not granted spend; no budget reset.",
+    "noNewCalls": 0
+  },
+  "trainCalDevFamilySplit": {
+    "plan": "family-plan.json",
+    "train": 3000,
+    "cal": 500,
+    "dev": 1000,
+    "pilot": {
+      "train": 300,
+      "cal": 50,
+      "dev": 100
+    },
+    "status": "FAMILY_ID_AND_STRATA_PREREGISTERED_NOT_REALIZED",
+    "quality": "Generate split-specific template lineage and actual latent signatures before seal, validate exact/near duplicate and label logic, >=50-family stratified audit incl hard boundary. Stop if unattainable; not claim 2250 truly distinct families until realization."
+  },
+  "originalWitnessCrosswalk": "R5.5 new synthetic research scope only; original M04-L2/LR04B/LR05 actual witness/independent original qualification separate. No original test substitution or adoption.",
+  "languageRequirementAndReason": "EN/ZH balanced by full split and strata; per-family one language, both variants grouped; old required language/retention unaffected. Pilot cal 25 families near-balanced by one.",
+  "stopCondition": "No model if D0 sufficient; block source/protocol mismatch, duplicated lineage or thin semantic coverage, invalid reference, unverified claims or effects, incomplete paired tier and exhausted caps. E67 blocked, no retry. No real customer data search.",
+  "reuseAndMethodRef": {
+    "scope": "reuse exact compact host/read-only guards, M153/M158 historical actual evidence, E73/E74 lessons; independent author after frozen candidate; generalize generator contract after pilot",
+    "manifest": "family-plan.json"
+  },
+  "dataGenerated": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "dispatch": false
+}

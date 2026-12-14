@@ -1,0 +1,317 @@
+{
+  "schema": "dh-r54-e75-joint-evolution-disposition/v1",
+  "status": "PASS_SCOPED_RESEARCH_DISPOSITION",
+  "claim": {
+    "issue": 1847,
+    "comment": 7521493102
+  },
+  "parentHead": "a3578daf5a410fcc7a47e7ce616c1b983787a802",
+  "parentTree": "c8bb21130bcc11d5b013aded4dc742dd26d79fd0",
+  "sourcePins": {
+    "docs/architecture/DomainHarness_EVOLUTION_ARCHITECTURE.md": "c05ba9920bf4cd1dd4e238e9f39bdabaccedd925",
+    "examples/evolution/decision-model/R54_DM2_FIRST_JOINT_EVOLUTION_PRIORITY.md": "827b4b1f3fc8e1fb860cccf7e4fff3a52edcb9bf",
+    "examples/qualification/evolution/evidence/defective-isolation.json": "62436157c81c891220cc05f0659d3402c077f86e",
+    "examples/evolution/decision-model/r5_2-p07-feedback/summary.json": "27babab2e50fa62384ed558465ba6bf72a81ecf3",
+    "examples/evolution/decision-model/r54-e74-matched-cost/receipt.json": "2056bf621a711ea7afaf9f68e6c47bea8998b1fe"
+  },
+  "testedBlobs": {
+    "examples/evolution/decision-model/r54-e75-evolution/select-change.mjs": "b6ee0b4b15c236dc93d79291bd768811cd4d4c22",
+    "examples/evolution/decision-model/r54-e75-evolution/test.mjs": "796fb82c9e0689117100c90c9962eb4c3b8b18c4"
+  },
+  "execution": {
+    "job": "job_01M9B3R18V00DVW2F9H36QV4JJ",
+    "exit": 0,
+    "node": "24.21.0",
+    "host": "aliyun-sg temporary CPU staging",
+    "sourcePins": 5
+  },
+  "actual": {
+    "status": "PASS_SCOPED_RESEARCH_DISPOSITION",
+    "sourceDerived": 3,
+    "policyCases": 9,
+    "invalidSchema": 1,
+    "results": [
+      {
+        "id": "PRICE",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": true,
+          "structuredResidual": false,
+          "semanticResidual": false,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "DM0",
+          "next": "VERIFY_LOCAL_KNOWLEDGE_OR_RULE_REPAIR",
+          "reason": "KNOWN_FACT_DEFECT",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "DM1_NEGATIVE",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": false,
+          "structuredResidual": true,
+          "semanticResidual": false,
+          "controlledGain": false,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "DM1",
+          "next": "KEEP_BASELINE",
+          "reason": "FAILED_GAIN_OR_RETENTION",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "DM2_HISTORICAL",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": null,
+          "guardCorrect": true,
+          "factDefect": false,
+          "structuredResidual": false,
+          "semanticResidual": true,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "NONE",
+          "next": "NEEDS_EVIDENCE",
+          "reason": "UNVERIFIED_SOURCE_OR_REFERENCE",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "DM2_RESEARCH_HYPOTHESIS",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": false,
+          "structuredResidual": false,
+          "semanticResidual": true,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "DM2",
+          "next": "DESIGN_CONTROLLED_INTERVENTION",
+          "reason": "CAUSAL_GAP_OPEN",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "UNKNOWN_SOURCE",
+        "findings": {
+          "sourceVerified": null,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": true,
+          "structuredResidual": false,
+          "semanticResidual": false,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "NONE",
+          "next": "NEEDS_EVIDENCE",
+          "reason": "UNVERIFIED_SOURCE_OR_REFERENCE",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "ROOT_CHANGE",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": true,
+          "structuredResidual": false,
+          "semanticResidual": false,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": false
+        },
+        "result": {
+          "target": "NONE",
+          "next": "REVIEW_ROOT_COMPATIBILITY",
+          "reason": "ROOT_UNKNOWN_OR_CHANGED",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "GUARD_FAILURE",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": false,
+          "factDefect": false,
+          "structuredResidual": false,
+          "semanticResidual": true,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "DM0",
+          "next": "DIAGNOSE_GUARD",
+          "reason": "GUARD_NOT_ESTABLISHED",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "MULTIPLE",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": false,
+          "structuredResidual": true,
+          "semanticResidual": true,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "NONE",
+          "next": "ISOLATE_CAUSES",
+          "reason": "MULTIPLE_RESIDUALS",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "RETENTION_FAIL",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": false,
+          "structuredResidual": true,
+          "semanticResidual": false,
+          "controlledGain": true,
+          "retentionPass": false,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "DM1",
+          "next": "KEEP_BASELINE",
+          "reason": "FAILED_GAIN_OR_RETENTION",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "GAIN_NOT_AUTHORITY",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": false,
+          "structuredResidual": false,
+          "semanticResidual": true,
+          "controlledGain": true,
+          "retentionPass": true,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "DM2",
+          "next": "SUBMIT_EXISTING_QUALIFICATION",
+          "reason": "SCOPED_GAIN_ONLY",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "NO_DEFECT",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": false,
+          "structuredResidual": false,
+          "semanticResidual": false,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "NONE",
+          "next": "NO_CHANGE_OR_NEEDS_EVIDENCE",
+          "reason": "NO_ESTABLISHED_RESIDUAL",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      },
+      {
+        "id": "UNKNOWN_FACT",
+        "findings": {
+          "sourceVerified": true,
+          "referenceVerified": true,
+          "guardCorrect": true,
+          "factDefect": null,
+          "structuredResidual": false,
+          "semanticResidual": true,
+          "controlledGain": null,
+          "retentionPass": null,
+          "rootCompatible": true
+        },
+        "result": {
+          "target": "NONE",
+          "next": "NEEDS_EVIDENCE",
+          "reason": "FACT_CAUSE_UNKNOWN",
+          "authority": "NONE",
+          "adopt": false,
+          "train": false
+        }
+      }
+    ],
+    "newSDKCalls": 0,
+    "newModelCalls": 0,
+    "gpuAttempts": 0,
+    "heldout": "NOT_READ",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "limitations": [
+    "Three source-informed manually curated findings plus nine hypothetical policy cases and one invalid-schema test, not automatic evidence extraction, attribution accuracy, or joint runtime execution.",
+    "Source verification is upstream responsibility; selector accepts tri-state findings only, cannot authenticate claims, resolve competing causal hypotheses, or qualify any asset. Unknown residual axis may still require separate isolation before any intervention; all outputs are advisory and no training or adoption authority.",
+    "Historical price repair is an isolated fixture, feedback negative does not establish general DM1 efficacy, E74 lacks independent real reference. No actual cross-role model invocation, new business evidence or resource gain.",
+    "No SDK/LLM/GPU/fit/heldout; no E67 retry; no canonical DAG change, no new gate."
+  ],
+  "next": "Stop prototype expansion until DM2 business scope and lawful execution are available. Reuse existing Evolution Workflow evidence and qualification lifecycle for a later genuine joint task; do not invent one.",
+  "canonicalProgress": "44/68 unchanged",
+  "dm2": "10/17 unchanged",
+  "E67": "BLOCKED_NOT_RUN",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO"
+}

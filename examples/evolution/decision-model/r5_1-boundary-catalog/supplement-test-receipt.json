@@ -1,0 +1,35 @@
+{
+  "schema": "dm1-boundary-supplement-receipt/v1",
+  "status": "ACTUAL_QUERY_PASS_PARTIAL_EVIDENCE",
+  "sourceHead": "84bdd7a275c554f8804ffde7fab182f6f9da5905",
+  "sourceTree": "425737e555d86c1bb43022442efafe66a37355d0",
+  "jobId": "job_01M95HY27900MH2GK9TCYBCGAM",
+  "exitCode": 0,
+  "node": "v24.21.0",
+  "original": {
+    "status": "PASS",
+    "exactResearchQueries": 96,
+    "historicalQueries": 12,
+    "invalidQueriesRejected": 7,
+    "modeRows": 20,
+    "controlPanels": 144
+  },
+  "supplement": {
+    "status": "PASS",
+    "resourcePairs": 44,
+    "historical": 12,
+    "technicalQueries": 2,
+    "invalidRejected": 5,
+    "modeRows": 20
+  },
+  "sourceChecks": {
+    "sourceBlobsVerified": 7,
+    "supplementSHA256": "24b3941078f6f3f42f13af2fa6cf138cf08c9e6293316a97c0379e1e39cd600c"
+  },
+  "limits": [
+    "no new model fit or independent research",
+    "historical raw receipt authority remains unresolved",
+    "technical source not formal",
+    "DAG unchanged"
+  ]
+}

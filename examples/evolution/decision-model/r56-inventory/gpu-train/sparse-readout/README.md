@@ -1,0 +1,2 @@
+# Sparse feature readouts
+Use exact existing frozen34 feature tensors and historical grouped repair and inventory splits. Select 128/256 raw coordinates by fit-only summed squared Pearson correlation with seven signed targets; no PCA projection storage, fixed 4096 control, same ridge solve. Six fits/1914 predictions, all heads frozen before held scoring, no dev reads. Compare accuracy, prediction parity and cache/head size, not end-to-end inference speed. Correlated synthetic source, not independent qualification.

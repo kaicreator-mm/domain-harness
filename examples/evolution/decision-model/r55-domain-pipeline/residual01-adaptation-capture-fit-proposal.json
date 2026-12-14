@@ -1,0 +1,89 @@
+{
+  "schema": "dh-r55-adapt04-bounded-capture-fit-proposal/v1",
+  "status": "CAPTURE_BINARY_COMPILED_FIT_GATE_PENDING",
+  "sourceReviewComment": 7546179628,
+  "model": {
+    "id": "gemma-4-12b",
+    "identity": {
+      "architecture": "gemma4_unified",
+      "ggufArchitecture": "gemma4",
+      "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+      "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "bytes": 6975879296,
+      "quantization": "QAT_Q4_0",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "device": "SM70"
+    },
+    "bos": 2,
+    "autoBos": true,
+    "layers": 49
+  },
+  "scope": "Two complete accepted train-only groups; eight bilingual expressions, role and NONE/no-transfer; fresh within-family evaluation 48 expressions; no evaluation answer access until frozen base/adapted scoring. No formal Dev/heldout. No product qualification.",
+  "pins": {
+    "adapt04-sealed/evaluation-visible-requests.json": "8ac4be200143193a86152edb525334f700325b38366cca1f800a458697e2b860",
+    "adapt04-sealed/pilot-capture-bindings.json": "4e2d201cf594e1919bcb62bd2597db11b1505189a9362677871a5cdb653dea7d",
+    "adapt04-sealed/pilot-train-supervision.json": "4a00c98be50848380a11ec7ced80f01052db07ea6325909aca196dd4e9cfe47a",
+    "adapt04-sealed/token-preflight.json": "ad83c5733077584016d49f23858503a445ccee4eddb95df3146dc18ed15361f2",
+    "adapt04-sealed/train-reference.json": "38bdccef75246d50d7c79d425bb4bb6777020b8cd54a9b0bedb454d5db31a05a",
+    "adapt04-sealed/train-supervision.json": "1457ef39ec990b6fcdf10bd5d26743eb8f5a626e6daf90039d366f4b111b70f4",
+    "residual01-adaptation-capture.cpp": "59db98ad7908f22a607358a4c9cbefbd17a81853f577b83e3387d5252811a30e",
+    "residual01-adaptation-native-render.py": "38e316d1e4dd2d84a38be4faf5e3131354ba421467e774b0d8a0383d3c2cf84b",
+    "residual01-adaptation-seal-consume.mjs": "086c6de9cf84f8ec7e5dad21c710cf1e0cf8521d9da714d8f26cfdc99d9433c9",
+    "residual01-adaptation-token-assess.py": "e1f4aa52218bf84802b6c5b60e002acf22a38f2ce6c5b3e42a938bd9ba5a5af7",
+    "residual01-adaptation-tokenizer.cpp": "521e6bc925cb578bb31f955ae4bdc88b9c5f85b4bf90339d8ce94248445ea2b8"
+  },
+  "nativeBuild": {
+    "hostDirectory": "~/.cache/domain-harness/v01110/r55-adapt04-vocab-only-01",
+    "captureBinarySHA256": "1a67c5f96d034fe424feb896ec43f0969be4b61b798bef17c4f88afb98ed3d53",
+    "tokenizerBinarySHA256": "a27cf834f312fd0b873a8886c3fc90cd465301c14a8d2d7cf0c15ce1007a288e",
+    "captureManifestSHA256": "ad20390b1ed8b46b4a264f7fe876216e51707c8b103d5e6b6718e068e152536c",
+    "priorCaptureSourceSHA256": "138103156b5dca390099bcd98205265062674a968cc65f233029070387794250",
+    "buildJob": "job_01M9D1SQK2001DMHHYCD8BQEX4",
+    "initialLinkFailureJob": "job_01M9D1R35P00GMKNT04QTZ1MWS"
+  },
+  "capturePlan": {
+    "rows": 8,
+    "targetTokens": 158,
+    "maxTargetTokens": 192,
+    "context": 1024,
+    "batch": 1024,
+    "ubatch": 1024,
+    "gpuSecondsCap": 180,
+    "loads": 1,
+    "retry": 0,
+    "requiredChecks": [
+      "actual native token sequence parity against vocabulary-only trace; EOG token 106 verified in capture trace",
+      "all 49 layers and model tensors GPU resident, >=1024MiB headroom, clean release",
+      "capture dimensions exact, finite full-vocabulary logits and final FFN tensors, train-only positive non-saturated signal",
+      "base identity unchanged"
+    ]
+  },
+  "fitProposal": {
+    "rank": 4,
+    "layer": "blk.47.ffn_down.weight",
+    "parameters": 76800,
+    "updatesCap": 8,
+    "seed": 391,
+    "learningRates": {
+      "A": 0.002,
+      "B": 0.02
+    },
+    "basis": "Reuse E46 quant-aware full-vocabulary rank4 fit; no evaluation labels or evaluation logits used for selection. Actual signal and fit-specific gate still pending.",
+    "requiredChecks": [
+      "full-vocab base logit RMS <0.001",
+      "train CE decreases, both factors change, predicted delta RMS >=0.001",
+      "native adapter scale 0/1 parity, unchanged base and actual reload",
+      "matched fixed fresh evaluation and retention, no post-score tuning"
+    ]
+  },
+  "evaluationPlan": {
+    "visibleRequests": 48,
+    "referenceSHA256": "14f7751dd12976d30df9a10169c01e92f116ecd4bc210337130ead656ebba5f4",
+    "referenceMetadataOnly": true,
+    "baseAndAdapted": "Identical fixed request JSON, score complete groups and fixed denominators, substantive and false-support/opposition metrics, retain negative outcomes. Fresh within-family only. Separate actual dispatch budget and gate still required."
+  },
+  "fitAuthorized": false,
+  "admitted": 0
+}

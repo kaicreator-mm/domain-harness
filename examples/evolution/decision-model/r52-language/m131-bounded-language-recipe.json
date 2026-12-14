@@ -1,0 +1,569 @@
+{
+  "schema": "dh-r52-m131-language-bounded-recipe/v1",
+  "status": "FROZEN_PILOT_RECIPE_IMPLEMENTATION_PENDING",
+  "sourceHead": "6f27b06b6a9a5e523fe94f6d5384592cb296735d",
+  "sourcePlan": {
+    "path": "examples/evolution/decision-model/r52-language/m130-paired-train-plan.json",
+    "blob": "319b4a060dce13c02f26195836a57cd623336766",
+    "sha256": "14613d06500bea52913ddbf5ba69b2c1e87867f2d1ef84c7879b5be2678873e4"
+  },
+  "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "sourcePins": {
+    "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "myDomain": "902ffe72d28ed6c2d10356a26dc5afe81553faa09adf00b15fbb22aac967d298",
+    "replay": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "originalTokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "extendedTokenizer": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598"
+  },
+  "baseRevision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+  "reason": "A0 my 0/12 domain, 0/6 general; M129 final-hidden residual negative for original domain. Bounded internal final-block MLP LoRA pilot, no claim of full language adaptability.",
+  "architecture": {
+    "baseFrozen": true,
+    "layer": 29,
+    "modules": [
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "rank": 8,
+    "alpha": 8,
+    "parameters": 331776,
+    "dtype": "float32",
+    "initialization": "Kaiming A, zero B, fixed seed 131",
+    "limits": "Last decoder MLP only; no full model or attention adaptation; actual memory/gradient/reload must be measured."
+  },
+  "routes": {
+    "A1": "Original tokenizer, 180 SFT rows once; no CPT",
+    "A2": "Original tokenizer, same SFT after bounded 96-row CPT",
+    "A3": "Conditional after A2: extended tokenizer, same 96 CPT/180 SFT raw rows, same LoRA with explicitly mapped new sidecar rows; freeze separate extension optimizer group before execution"
+  },
+  "cpt": {
+    "sourceSelection": "Deterministic length-stratified midpoint ranks per language in exact M130 original tokenization, ID tiebreak; no dev labels",
+    "rows": [
+      {
+        "id": "96565:0",
+        "language": "my",
+        "pieceSha256": "74ce045911b6fc0ad553351c690445d0afcc9fd73b9d489dc32f04446d30c64f"
+      },
+      {
+        "id": "52919:3",
+        "language": "my",
+        "pieceSha256": "75289c7898f9baa9965c0f6573d8240149054bc6b7ed0b29625e1606de1afd88"
+      },
+      {
+        "id": "13642:2",
+        "language": "my",
+        "pieceSha256": "2a199416ddf195e91f2bab86d90ee682b7992f03a8f466ddd69a0d3899a48374"
+      },
+      {
+        "id": "52919:0",
+        "language": "my",
+        "pieceSha256": "1b1f417fdd281031f9e337e6958ec3070c6dc635e5ddba67c381c1f2af26aadc"
+      },
+      {
+        "id": "106323:0",
+        "language": "my",
+        "pieceSha256": "294636d577f13c670e0e4530c717a51c4fda46f9f23951384bdb26687ad6932c"
+      },
+      {
+        "id": "91289:8",
+        "language": "my",
+        "pieceSha256": "0d43c7dc4c0e63df24b200f8c7be976ec620ecf2e246a077a89bcac2b4cdabed"
+      },
+      {
+        "id": "184018:0",
+        "language": "my",
+        "pieceSha256": "14845234815d8516f5a0ef5041a4c3e2e626db81f501eb8e13931ec46981e466"
+      },
+      {
+        "id": "90495:6",
+        "language": "my",
+        "pieceSha256": "60f6a6b9e4f83e5e1ea6e11134b36a9cd3ffd9389efa59b3d60db4162d888ad2"
+      },
+      {
+        "id": "144128:0",
+        "language": "my",
+        "pieceSha256": "404d0f5a6adb380baea83be8d65bf3bc8cdc604bc09f93e3b2f243518c8c599d"
+      },
+      {
+        "id": "60350:0",
+        "language": "my",
+        "pieceSha256": "c555a5975f368cb8a13be0e2e35d1b536cd932e3a5507b2547e430f37c3b0d94"
+      },
+      {
+        "id": "154713:0",
+        "language": "my",
+        "pieceSha256": "284a07e7c44d156b37f5889c941108593ef2f3d77d8c63e491706853402b3ddd"
+      },
+      {
+        "id": "250476:4",
+        "language": "my",
+        "pieceSha256": "00c7df4dff05987e6b9d26c4d221ec7b211e3e4b93c34f146833099cb98723da"
+      },
+      {
+        "id": "133731:3",
+        "language": "my",
+        "pieceSha256": "80f5c5a2fcc6958b32edd92e98f474f5ed5f3f15eddfe70ce05b2bd354e025ea"
+      },
+      {
+        "id": "178612:0",
+        "language": "my",
+        "pieceSha256": "498a1b5f50ea297e767866f0c9a7df0a0139747e6a4a97b4876bb5cfe6b0d09e"
+      },
+      {
+        "id": "5438:4",
+        "language": "my",
+        "pieceSha256": "570dc83a0fdb8d4beba11ca9de8c36fa615ccd9120add83f47f51d4e3782ecc0"
+      },
+      {
+        "id": "177644:0",
+        "language": "my",
+        "pieceSha256": "2fab043dc2bdcbce7f071685f42d422d3f75c40ff316c960ad1df593936c65c3"
+      },
+      {
+        "id": "21556:0",
+        "language": "my",
+        "pieceSha256": "a9d84924371129433c537917f7acb31a11d6fa8c25df677042dfd0a60ca950b8"
+      },
+      {
+        "id": "100600:3",
+        "language": "my",
+        "pieceSha256": "ae079027b9563e6e8d8a595dbb296cf601061c77055525bba6feeadb9e5c442f"
+      },
+      {
+        "id": "231447:0",
+        "language": "my",
+        "pieceSha256": "728f2deb28a1ae20df2220a757ffa24d2c316314099ae492de85e9eab0a87901"
+      },
+      {
+        "id": "189131:0",
+        "language": "my",
+        "pieceSha256": "dd40d8351859d9af950dbbb6104ba0fff9fd60cfa67d60f665c8786ca270ba0b"
+      },
+      {
+        "id": "9821:2",
+        "language": "my",
+        "pieceSha256": "0d1f489e6dc734ed27c61eef4665b1d07985197d3b79012e7e2f8cd44af99fec"
+      },
+      {
+        "id": "90495:3",
+        "language": "my",
+        "pieceSha256": "39cc99a1f262afeb31349a7586740a78571f3735651baa390f4966b5539a6dea"
+      },
+      {
+        "id": "176011:0",
+        "language": "my",
+        "pieceSha256": "3aa9994eb66a6724689ab9452631d253de3f730635922d51ea9c633c37609974"
+      },
+      {
+        "id": "163791:0",
+        "language": "my",
+        "pieceSha256": "12901cbc2bdec3034b43e67323f63f8367691c6788294dfd2c7f83839aabccfd"
+      },
+      {
+        "id": "178446:0",
+        "language": "my",
+        "pieceSha256": "b44149803d9e21c5626e58115ae589ed8401dc057c4fba7e8fac9a8ddf8a7701"
+      },
+      {
+        "id": "175584:0",
+        "language": "my",
+        "pieceSha256": "b6c96187d657031f768aefa1d68feab3084b6af3ea76489acb6e8d0319c8222a"
+      },
+      {
+        "id": "100600:0",
+        "language": "my",
+        "pieceSha256": "683fe0df4a424f952a04a280cbdd86c482a1f6a9346c5b5da51ccab56226e29e"
+      },
+      {
+        "id": "174510:0",
+        "language": "my",
+        "pieceSha256": "26b2bbf106a3a3a95d81ff45cd4e22960cbfbaba6d4f22bf3ae96e82ff43748b"
+      },
+      {
+        "id": "175490:0",
+        "language": "my",
+        "pieceSha256": "1d1741a37d2b9f8d3fd11f443ee8ee4f1abcb9fb3b7bf7974e99371d3ca7bf54"
+      },
+      {
+        "id": "162058:0",
+        "language": "my",
+        "pieceSha256": "aafc222743fd7f6f4120c1215fa4a00552625482751812f8e11e2698cb6252a2"
+      },
+      {
+        "id": "166609:0",
+        "language": "my",
+        "pieceSha256": "c559536bc0ae1731507508c14fd571e2d5a99f8ca42d41459c0200dad0eb05cc"
+      },
+      {
+        "id": "178262:0",
+        "language": "my",
+        "pieceSha256": "6a1bf2bddae8eb9560e00aff031b64770a4906b8ad44470db0dcb6ae7a7c8b4a"
+      },
+      {
+        "id": "167334:0",
+        "language": "my",
+        "pieceSha256": "4f45539e05e1712410cd77966b8d920611c8196af2cb6251ab8e410edc9f0d21"
+      },
+      {
+        "id": "164967:0",
+        "language": "my",
+        "pieceSha256": "94ed4f25ab680cfc04f5d724b7da4a655fcc5121bb91f6902d8ead22a895af9e"
+      },
+      {
+        "id": "4198:0",
+        "language": "my",
+        "pieceSha256": "938a17e4fd45f1d590af524eb5b2f72fc672acaf8f1c5f6d6af32c381e5d40c8"
+      },
+      {
+        "id": "240960:6",
+        "language": "my",
+        "pieceSha256": "179ff1634063a2d2cd3c72b0b806e25efa3b3cb8379e765ff0c707eb7addd283"
+      },
+      {
+        "id": "15330:0",
+        "language": "my",
+        "pieceSha256": "0e932ca907347cc9fe5374ae04f712833d5072f80e62f62c1188818bbeab5de8"
+      },
+      {
+        "id": "5438:2",
+        "language": "my",
+        "pieceSha256": "3aed7e4470ff5cf21425f009db9459c42464088f2ca0a648d45a1783bf36d36b"
+      },
+      {
+        "id": "21025:0",
+        "language": "my",
+        "pieceSha256": "5d3e733286f9a93e51befdd7a81ad7a0bad1fd273b60c3ac367a706d5b096020"
+      },
+      {
+        "id": "195860:0",
+        "language": "my",
+        "pieceSha256": "26b604ccc068bc368a25125d93c292bf0d43e74fa8e6c1ff6f507d2728e1bccb"
+      },
+      {
+        "id": "60499:2",
+        "language": "my",
+        "pieceSha256": "2c8e7bdb21707364deddb652c55e8f2c5f36d8a2589b14c3416a67c8be083b01"
+      },
+      {
+        "id": "215376:0",
+        "language": "my",
+        "pieceSha256": "9eb16d5b6e1f032c8c4d67de0008763c4c2b903dff7305d1ca192d2ed39a2aab"
+      },
+      {
+        "id": "15472:4",
+        "language": "my",
+        "pieceSha256": "57fd8c891ae0dc731c807b99c2bcda72ce2763d892fac7525a10ae7cebadaa9c"
+      },
+      {
+        "id": "1606:6",
+        "language": "my",
+        "pieceSha256": "835016a57defe8c0872a4722b430919493ed9f6161c2b646b77dbfe2d561d48e"
+      },
+      {
+        "id": "21025:2",
+        "language": "my",
+        "pieceSha256": "a541a1b43f75e816f62c9b6ea0f4336142780e3241371c240833ad2f57cfe719"
+      },
+      {
+        "id": "23683:0",
+        "language": "my",
+        "pieceSha256": "0027276be99be797ff4a6a50438a150b3fe61ea7ff3dae4cce18d8a4bc6d101b"
+      },
+      {
+        "id": "139216:0",
+        "language": "my",
+        "pieceSha256": "07d5acf6008c5a3d1059cb652d312c15de82a48af2b2f8c3346b842c43c69a76"
+      },
+      {
+        "id": "1606:2",
+        "language": "my",
+        "pieceSha256": "e405998f42bb769a3c8558992aa91ae5adcd9df46dd7d98b9586b3f9f4c044a1"
+      },
+      {
+        "id": "replay:L-exact-limit-2-v2:PROPOSE",
+        "language": "en",
+        "pieceSha256": "468a7967bb24d80c34b6fe9a1d990cfccb91cd7b83d3e9c671ded4f7684aba06"
+      },
+      {
+        "id": "replay:L-exact-limit-4-v2:PROPOSE",
+        "language": "en",
+        "pieceSha256": "b2980da83d5c6740c24690a6939adbedf5cc9fac612af659950ffd230de37654"
+      },
+      {
+        "id": "replay:L-focus-one-1-v1:ADVISE",
+        "language": "en",
+        "pieceSha256": "f8e637a0c4b393666af8727c5d6eb5deaa2d09b0611b041e847840903994ae75"
+      },
+      {
+        "id": "replay:L-delta-2-v1:PROPOSE",
+        "language": "en",
+        "pieceSha256": "e316433fbcdf4a2c5fb900fe00d757c110588aba9b040450330ef33d3fee1cc2"
+      },
+      {
+        "id": "replay:L-delta-4-v2:PROPOSE",
+        "language": "en",
+        "pieceSha256": "7a1f4e71bcf7ab91d2129da85a7b584c1cce05e774ee7c1b096d646aae4840b6"
+      },
+      {
+        "id": "replay:L-focus-one-1-v2:PROPOSE",
+        "language": "en",
+        "pieceSha256": "db7f2844aa0bc77867a0a5a8a96cedbf6cfbff90b5b07b63f424dbcd302a41f2"
+      },
+      {
+        "id": "replay:L-margin-3-v1:PROPOSE",
+        "language": "en",
+        "pieceSha256": "b67d7c30705d3f3c0766b04312f1f5ef3b10a57c44d13c4ac1de07503a5492cf"
+      },
+      {
+        "id": "replay:L-clarify-4-v1:PROPOSE",
+        "language": "en",
+        "pieceSha256": "c94b366cef9961eb56113a1240793413a1f3a61e4cbd9c4669933a25d198a57c"
+      },
+      {
+        "id": "replay:L-focus-one-3-v2:PROPOSE",
+        "language": "en",
+        "pieceSha256": "4501bd22f8a4ab5930df5ce2784ccbc8f12b3497403abb481c3aad0347992a55"
+      },
+      {
+        "id": "replay:L-headroom-1-v2:ADVISE",
+        "language": "en",
+        "pieceSha256": "c52af17a4de5ab9f9c134a617aa3303490fb87503a3f9300152519c2b5531c45"
+      },
+      {
+        "id": "replay:L-exact-limit-2-v2:ADVISE",
+        "language": "en",
+        "pieceSha256": "1cc51f9b57510fef6c1763f4061f4831ecfc47994f8d90171812e4a903b7f811"
+      },
+      {
+        "id": "replay:L-focus-one-3-v1:ADVISE",
+        "language": "en",
+        "pieceSha256": "89688ece01d6eed55b84e6ef5cea7a803d2f335f9bd74abf2a183328dfc78703"
+      },
+      {
+        "id": "replay:L-one-rejected-4-v1:PROPOSE",
+        "language": "en",
+        "pieceSha256": "b51dd75493ee1acdb28867ac0d485f45040a73c8bb74ac274e28bf88fa29c977"
+      },
+      {
+        "id": "replay:L-both-rejected-3-v1:PROPOSE",
+        "language": "en",
+        "pieceSha256": "e6fafdce3ef767d3b6592d297b061521547c3b00e5e3ea32a3b92dec07f2cfe3"
+      },
+      {
+        "id": "replay:L-margin-1-v2:PROPOSE",
+        "language": "en",
+        "pieceSha256": "1d14715355541ca6de43713386187b476d75fa073fc332cdcb4819f9d772de97"
+      },
+      {
+        "id": "replay:L-both-rejected-1-v1:PROPOSE",
+        "language": "en",
+        "pieceSha256": "64e3518142836bf7d1747db2b7f6f2e2516b401c692947958bf3079bfad54c36"
+      },
+      {
+        "id": "replay:L-exact-limit-4-v1:ADVISE",
+        "language": "en",
+        "pieceSha256": "d03f0444cf2bd04d02dec3f9c13487b21bd9c7aca25f20067a07ace2e72b9488"
+      },
+      {
+        "id": "replay:L-one-rejected-2-v2:PROPOSE",
+        "language": "en",
+        "pieceSha256": "de98f386e76fe3566c682ee5555df0d7d5b884d01cfb69239a38ee1194b63439"
+      },
+      {
+        "id": "replay:L-both-rejected-1-v1:ADVISE",
+        "language": "en",
+        "pieceSha256": "12130f8dd3b78cfa98974dfcd5a17d0efaaad3039af57e228f30a5d22fcffed8"
+      },
+      {
+        "id": "replay:L-one-rejected-4-v1:ADVISE",
+        "language": "en",
+        "pieceSha256": "05799744e205949fcd266fdab07a0a9a97b2c0f566e07a1e31ffdbdbe75484c4"
+      },
+      {
+        "id": "replay:L-delta-2-v2:ADVISE",
+        "language": "en",
+        "pieceSha256": "4345721b4cdb56dd62c515a6748788a6d64fc610a1d7e25ae951d2e00e4352e9"
+      },
+      {
+        "id": "replay:L-delta-4-v2:ADVISE",
+        "language": "en",
+        "pieceSha256": "27fb065efe7ec56bd8c18438a1fba6ba12dd425d27d2bd71d7c2d3e4abc480b4"
+      },
+      {
+        "id": "replay:L-margin-3-v1:ADVISE",
+        "language": "en",
+        "pieceSha256": "dee9f6398176b611381f5fd6abe5e37dd36ceaefb0e419b979251107e0c8f876"
+      },
+      {
+        "id": "replay:L-margin-1-v1:ADVISE",
+        "language": "en",
+        "pieceSha256": "67277c4d8c2aaf62fe97f7fc5b1cc63edb69e42537847702861a6fa6422b4f68"
+      },
+      {
+        "id": "replay:L-clarify-3-v2:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "fcefb8dfe712f3e5573a21fd95aa347a61872bed4cfdfb78c058784e9d3d9abf"
+      },
+      {
+        "id": "replay:L-exact-limit-3-v2:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "84229db1dc93b507a7034e2efb7eb986aa5f06cfab10352fe521978b9316ee5b"
+      },
+      {
+        "id": "replay:L-exact-limit-1-v1:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "944a45e3743900564c3402dba731e0504160d3d8da3b424f863c99949e6a99fb"
+      },
+      {
+        "id": "replay:L-focus-one-4-v1:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "39e10fb894a7d61e55ed84f1353af5fa96f12a581f8fad60090ec4515e58ed5a"
+      },
+      {
+        "id": "replay:L-focus-one-2-v2:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "850f530eaab627fab37b0a4102ac8afb886c0475e838e50911700b0a0e18b9fb"
+      },
+      {
+        "id": "replay:L-headroom-2-v2:ADVISE",
+        "language": "zh",
+        "pieceSha256": "b764945f7deb3a99661d1adfa92602d0a908a1f87627ff1bd8b75af6a7abea26"
+      },
+      {
+        "id": "replay:L-delta-1-v1:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "66dc044bf63a483dea7b6c685a1b66793793a51f20f7826ae5f7080c5a4412e5"
+      },
+      {
+        "id": "replay:L-delta-3-v1:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "18b5d1d4480f00ea45ea51599c6c6e885cdfcf240d290e5d4de7b45425832830"
+      },
+      {
+        "id": "replay:L-focus-one-4-v2:ADVISE",
+        "language": "zh",
+        "pieceSha256": "8f3342aa932d155bdbe6dd90e6ced73f4fd1ce2c9fe13964f16a0f02a21d034f"
+      },
+      {
+        "id": "replay:L-clarify-1-v2:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "de50a645d74a57876ccb3b087943bc3ae6c6fa49b4b4395b9a4d8a66f49cfecb"
+      },
+      {
+        "id": "replay:L-margin-2-v1:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "2b9f8725f594c06a093b7e9fe4676580e69f56f6b15a1ed84e79d7c1608a4c66"
+      },
+      {
+        "id": "replay:L-one-rejected-3-v1:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "9dbd80c35238ec4230fa1b8ca2f5dcc0ee0ac8a06804152e77d6cfb5356a9053"
+      },
+      {
+        "id": "replay:L-headroom-4-v2:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "c4f739f800b9f75bdcb2f3f7b00bc61b11bf321978d398644c39b4a881f58364"
+      },
+      {
+        "id": "replay:L-one-rejected-1-v2:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "513e6059fa5e6fd275722bf713840002212a20ac612d9a93a5914b24227634cf"
+      },
+      {
+        "id": "replay:L-both-rejected-2-v1:PROPOSE",
+        "language": "zh",
+        "pieceSha256": "1391b763693104c433869c1220a7760a546bd0ac17a4f086e37f5d802586c1bc"
+      },
+      {
+        "id": "replay:L-headroom-4-v1:ADVISE",
+        "language": "zh",
+        "pieceSha256": "9ea31edebf58f9df70b63db3d488cacba692b5af0eae71a5f21d97adceef69b2"
+      },
+      {
+        "id": "replay:L-exact-limit-3-v2:ADVISE",
+        "language": "zh",
+        "pieceSha256": "d1bb53c19e37961ba562ceab07157149ada8044ea111e688d041843ad23ce8c6"
+      },
+      {
+        "id": "replay:L-exact-limit-1-v2:ADVISE",
+        "language": "zh",
+        "pieceSha256": "efef112659e0d96da5aab5d57f0e90b7635c7f2427c622f8060d356a4c5f8c4e"
+      },
+      {
+        "id": "replay:L-delta-3-v1:ADVISE",
+        "language": "zh",
+        "pieceSha256": "a5c765f3306a4d14b7d78b49062bbbac1b9c5e890dd4a040325cdc0185161e04"
+      },
+      {
+        "id": "replay:L-both-rejected-4-v1:ADVISE",
+        "language": "zh",
+        "pieceSha256": "429d1210ecf8f1dc0731806bfcb91e2efcce026825c863d1cf2eb6eeb97765cb"
+      },
+      {
+        "id": "replay:L-one-rejected-3-v2:ADVISE",
+        "language": "zh",
+        "pieceSha256": "0ec3db8f18d54613972071551986114547079672bda5e705a8297cd746875153"
+      },
+      {
+        "id": "replay:L-margin-2-v2:ADVISE",
+        "language": "zh",
+        "pieceSha256": "1d3ce16700a80874f3e00491c19ea17ce029d0b951482e30eeea1d1f27c9d226"
+      },
+      {
+        "id": "replay:L-one-rejected-1-v1:ADVISE",
+        "language": "zh",
+        "pieceSha256": "14c8355a9b2f7620078eaaa319994d2278784871fff9a93c76036f1fd51e4aef"
+      },
+      {
+        "id": "replay:L-margin-4-v1:ADVISE",
+        "language": "zh",
+        "pieceSha256": "3fd53fde5f8a1161742420e3b414770e29cca310d5a2f54e5276cb2747be1a73"
+      }
+    ],
+    "counts": {
+      "original": {
+        "rows": 96,
+        "tokens": 32664,
+        "windows": 175,
+        "byLanguage": {
+          "en": 3080,
+          "zh": 3478,
+          "my": 26106
+        }
+      },
+      "extended": {
+        "rows": 96,
+        "tokens": 20635,
+        "windows": 130,
+        "byLanguage": {
+          "en": 3080,
+          "zh": 3478,
+          "my": 14077
+        }
+      }
+    },
+    "epochs": 1,
+    "rawRowsPerUpdate": 4,
+    "updates": 24,
+    "windows": "256 tokens, stride255, every target once, no cross-document context; accumulate window losses within raw row, per-row UTF-8-byte-normalized NLL, equal language weights across corpus",
+    "optimizer": "AdamW lr 0.0003 weight_decay 0, global gradient clip 1, fixed seed 131"
+  },
+  "sft": {
+    "rows": 180,
+    "epochs": 1,
+    "rawRowsPerUpdate": 4,
+    "updates": 45,
+    "source": "M130 exact original 120 en/zh replay + 60 my reviewed",
+    "objective": "output-only CE; per-row mean, equal total language-stage-focus group weighting; same order and prompt/decode in A1/A2, fresh optimizer each phase",
+    "optimizer": "AdamW lr 0.0003 weight_decay 0, global gradient clip 1, fixed seed 132; preserve CPT weights entering A2 SFT"
+  },
+  "evaluation": {
+    "scope": "M125 frozen my domain dev12/general6 and original en/zh dev24; same task/generation budgets and tool/semantic gates; A0/M127 zero reference; actual separate post generations, no gold passed before tools",
+    "thresholds": "unchanged M125; tiny pilot not sufficient for independent or production claim",
+    "stop": "fixed budget or fail closed; no tuning on same dev; no claim if implementation/fit/evaluation missing"
+  },
+  "heldout": "NOT_READ",
+  "trainingUpdates": 0
+}

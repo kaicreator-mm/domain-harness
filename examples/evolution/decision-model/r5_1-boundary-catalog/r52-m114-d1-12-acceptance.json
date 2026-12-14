@@ -1,0 +1,46 @@
+{
+  "schema": "dh-r52-m114-d1-12-formal-closure/v1",
+  "status": "COMPLETE_SCOPED_INDEPENDENT_RESEARCH_ACCEPTANCE",
+  "sourceHead": "4b14cf3740de52a70008850dce731544ee203054",
+  "independentAcceptance": {
+    "issue": 1856,
+    "comment": 7464705180,
+    "outputLabel": "DH_V01110_R5_2_DM1_CURRENT_CONSUMER_P1_INDEPENDENT_DELTA_ACCEPTANCE",
+    "reviewHead": "ea0b18d7f16251feb7a93d210750bb44a5497015",
+    "reviewTree": "a03137be9d57a8248b312b740e6c16f6fa84df43",
+    "executionBlob": "b2d34d96bc572eea04a5e805af56fc5eb094c8fd",
+    "verdict": "ACCEPT_SCOPED",
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "previousP1": "CLOSED",
+    "authorization": "ACCEPTED_AUTHORIZED_TO_CLOSE_SCOPED_RESEARCH",
+    "reviewJobs": [
+      "job_01M96HVY4V00Q45KB7WPCBF8BS",
+      "job_01M96HXBQM00NAJA1H80XGR4X9"
+    ]
+  },
+  "ownerApprovalComment": 7463935550,
+  "closureBlob": "1acf56a67b5408530ef7b416f40d1d8b0c38deb9",
+  "completion": {
+    "previous": 22,
+    "new": 17,
+    "overall": 39,
+    "dm1": 33,
+    "total": 68,
+    "dm1Total": 36,
+    "staticEdges": 116,
+    "next": "DM2_LR02"
+  },
+  "boundaries": {
+    "qualification": "NOT_QUALIFIED",
+    "adoption": "NOT_AUTHORIZED",
+    "release": "NO",
+    "originalBusinessWitness": "BLOCKED_UNCHANGED",
+    "relationProductQ": "PENDING"
+  },
+  "limits": [
+    "Only formal independent research closure. Prior M110 and M112 immutable; no new model fitting, Workflow experiment, heldout, product Q or adoption.",
+    "Original business witness and M05-B/M04-QB/M06-B/M07 remain required. DM2 M113 unchanged."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema":"dh-r55-er01-public-runtime-options/v1",
+  "date":"2026-12-11",
+  "status":"PUBLIC_RUNTIME_CONTRACT_RESEARCH_ONLY",
+  "previousPolicy":"r54-e70-er01-provider-policy.json",
+  "providers":[
+    {"id":"DeepSeek","modelOptions":["deepseek-flash","deepseek-v4-pro"],"identity":"MUTABLE_ALIAS_PUBLIC_MAPPING","publicMapping":["DeepSeek-V4.1-Flash-1017","DeepSeek-V4-Pro-0813"],"format":"JSON_OBJECT_OR_RESPONSES_SCHEMA","failure":"JSON mode may return whitespace despite stop; fail closed on empty or incomplete content.","sources":["https://api-docs.deepseek.com/quick_start/pricing/","https://api-docs.deepseek.com/guides/json_mode/","https://api-docs.deepseek.com/api/create-response/"]},
+    {"id":"OpenAI","modelOptions":["gpt-6.2-sol","gpt-6.2-astra"],"identity":"PUBLIC_ID_SNAPSHOT_BINDING_REQUIRED","format":"STRUCTURED_OUTPUTS_SUPPORTED_SUBSET","failure":"Explicit refusal or incomplete response is not a successful schema result; validate separately.","sources":["https://developers.openai.com/api/docs/models","https://developers.openai.com/api/docs/guides/structured-outputs","https://developers.openai.com/api/docs/guides/your-data"]},
+    {"id":"Anthropic","modelOptions":["claude-sonnet-5-5","claude-opus-5-5"],"identity":"DOCUMENTED_PINNED_DATELESS_ID_SERVING_CAN_CHANGE","format":"STRUCTURED_OUTPUTS","failure":"Pinned model identity does not freeze serving infrastructure; qualified structured-output retention conditions are account/feature-specific.","sources":["https://platform.claude.com/docs/en/models/overview","https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions","https://platform.claude.com/docs/en/build-with-claude/structured-outputs","https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"]},
+    {"id":"Google Gemini Developer API","modelOptions":["gemini-4-carbon"],"identity":"PUBLIC_ID_SNAPSHOT_BINDING_REQUIRED","format":"JSON_SCHEMA_SUBSET","failure":"Some schema constraints are not enforced by constrained decoding; locally verify all schema and business conditions.","sources":["https://ai.google.dev/gemini-api/docs/models","https://ai.google.dev/gemini-api/docs/structured-output"]}
+  ],
+  "purposeContract":"r5-er02-prep-draft.json",
+  "accountAuthority":"UNKNOWN",
+  "budgetAuthorization":"NONE",
+  "dispatch":false,
+  "qualification":"NOT_VALIDATED",
+  "newProviderCalls":0,
+  "limitations":["Public documentation observation, not account-specific access, current contract permission or measured performance.","No price refresh or provider ranking; previous historical rate receipts remain historical.","New Gemini public model option is not an automatic replacement or authorized teacher.","ER01 partial; ER02 and ER03I not activated."]
+}

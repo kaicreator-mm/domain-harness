@@ -1,0 +1,2035 @@
+{
+  "schema": "dh-r56-source-inventory/v1",
+  "scope": "Tracked R5.6 inventory sources at cutoff, plus selected verbatim Issue evidence and curated cards. No claim of full remote logs/tensors or semantic review.",
+  "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+  "sourceTree": "b73f8bc2b1c4737229904080f88b7faab14819c0",
+  "trackedSources": [
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/EXPERIENCE.md",
+      "blob": "1caa6e5e2f82139fa602b341aa1181636d019f6f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/README.md",
+      "blob": "5b5b9c5538e93b1a3275cb2c4fc77af0e7b07a7c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/acquire-model.py",
+      "blob": "f830c9033de7c3a9043e619c832660f927c652b4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/author-pilot-dev.json",
+      "blob": "ba88de0d279ce1af85891165c9a99df4da675515"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/author-pilot-pack.json",
+      "blob": "8c7446b7ea3ac559df55282d18e4cad980083f4e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/base-pooling/README.md",
+      "blob": "64251b4decc173fcb4f15a1f4fecee5690c40746"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/base-pooling/base.sha256",
+      "blob": "a6d1f249ef935e5056d873264988773ee7a8104d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/base-pooling/capture-inventory.py",
+      "blob": "36f934601e59c8b077d1cfce3951d2534d2f764e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/base-pooling/capture-repair.py",
+      "blob": "c3583ca4c5fc733623cd44f0696c00058de71034"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/base-pooling/fit.py",
+      "blob": "31ec9e5237f85ed96dfcf1460f29da0f027d7505"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/base-pooling/ridge.py",
+      "blob": "5b79573fa2c2370122bdb631e9310841053a4fee"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/base-pooling/run.sh",
+      "blob": "53396e3171d5ee4468b556bc0ad8ac2c640b3b98"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-probe/README.md",
+      "blob": "15f0c09b18aebec7b7bb2f9a6daa0e6ed6703151"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-probe/batch.sha256",
+      "blob": "2b537d8085ed0328e626f4c84e1ef98c1d234872"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-probe/compare.py",
+      "blob": "37d363baca4f70f8e4e4c30a4b2c6bf5ddfdfc85"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-probe/cv.py",
+      "blob": "0df7f9bea525ecba72fa8d499b42a5c80ed7bdd9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-probe/probe.py",
+      "blob": "bc86dd5c2d41456b7daaf53e93360f7389a02014"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-probe/run.sh",
+      "blob": "0171c821d130d3b84cdb739b2f8a2f7618998751"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-train-throughput/README.md",
+      "blob": "295f6107cfb41803b37998801f200e1ae236460e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-train-throughput/probe.py",
+      "blob": "334eb75b21bab8dbb889af80bd7b67a6557b3bbc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-train-throughput/probe.sha256",
+      "blob": "8b3a60d8e59d28246e6ac0d44853f387a2246554"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/batch-train-throughput/run.sh",
+      "blob": "8e42348d1a3adcd3c9367521290d62ccec3517fe"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/bilingual-head/README.md",
+      "blob": "8992ee9ac9cff846e2c30f749409c7cd181beecf"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/bilingual-head/bilingual.sha256",
+      "blob": "aa0df256e3a5e5d8087fc03c878212a42dfdcf19"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/bilingual-head/fit.py",
+      "blob": "ff8f9ec9b8f5d4053a81e6838d444ff3a5d26213"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cache-precision/README.md",
+      "blob": "59e71f35a7fb0b42947a4778e226a55cf8db279c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cache-precision/fit.py",
+      "blob": "5d0e646bd71cb126d29ee91d4866c8d5b9df658b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cache-precision/precision.sha256",
+      "blob": "6ce94a576b74b8535094f823e1bccc0382abb954"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/chat-contract/README.md",
+      "blob": "5f57bc91e9fe964be6eb6e565a50911cbaecd630"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/chat-contract/probe.py",
+      "blob": "c5d5afa4a0d971b46eb30ea42fc8ec31d67a3a53"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/chat-contract/probe.sha256",
+      "blob": "9a44e1321b14deaaa7c67729e9431dfa1b683195"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/chat-contract/run.sh",
+      "blob": "2965d3d7eca29f0599f7e337b43d0ff0fa3b7be6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/coherent-head/README.md",
+      "blob": "6b83390fc85648a1dfe39571a8c79b42d06674f8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/coherent-head/coherent.sha256",
+      "blob": "4d661f9b20571adb6787ddcb1dbc3e8166bb9695"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/coherent-head/evaluate.py",
+      "blob": "5614d047342f803d173b1fd442cf3188212eaf6c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/coherent-head/fit.py",
+      "blob": "9c2509f06ae29dca82915e740fd4a549a2846532"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/coherent-head/replay.py",
+      "blob": "e7334b769e0f8f44a222ac089ed7d4dbe87f82a1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/coherent-head/run.sh",
+      "blob": "1f1ee1e149d9aa0ae63281f256cda0debfcf218b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/coherent-head/structured.py",
+      "blob": "615bf680827f4ddef80071347d976081e73523aa"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/coherent-head/test-structured.py",
+      "blob": "19866c316eaca964b62aef8ce736e975a39f45c1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/compact-residual/README.md",
+      "blob": "c27e407e8acc8e8be48a49e7ecba5e86c0b586fb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/compact-residual/capture.py",
+      "blob": "818c9417473bbdb3506a834c7142d9f9cf51a15c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/compact-residual/compact.sha256",
+      "blob": "693d7e7de313ae9cc37407943b55e6b4607d780d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/compact-residual/compress.py",
+      "blob": "0591a486a9baeb31a667645128f1c0bfa66bfcfd"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/compact-residual/fit.py",
+      "blob": "c369485f7dfccb05ef7fa375c4abdd18d65c7fdd"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/compact-residual/run.sh",
+      "blob": "ca56f7ba1a893859e0b6f769f741f11f42ebd4a7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/compare-author-arms.py",
+      "blob": "04450d2e1bfad713f7c75a4baeaffd8ee851d731"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/continuation/README.md",
+      "blob": "eb158f59fbf383a903cf8ac57ba04d0bc63f3c2d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/continuation/compare.py",
+      "blob": "1002c0082196a88eba2d5c6fad5895a0678b04f4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/continuation/continuation.sha256",
+      "blob": "7d5c3492f7857e684cfad6292a6b1635a1cd0c92"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/continuation/evaluate.py",
+      "blob": "7c983e5e53714b4ade0be3168d808afb8f1e4497"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/continuation/run.sh",
+      "blob": "2c317bdb1ab24e949ee725b8d8e823759aa0b437"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/continuation/train-low-lr.py",
+      "blob": "e4369a6b753f3e32440b91e1fbb788f2efc9e4f2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/contrast/README.md",
+      "blob": "24fdedd79ed61928def832f5c2925b11d3a87ed0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/contrast/build-panel.py",
+      "blob": "a2d1f348e32581da1d96b58553b1542f79b5467f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/contrast/contrast.sha256",
+      "blob": "9256ec8c0a564a08da1fd9bb1127bfa097d2f5ab"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/contrast/contrast.tsv",
+      "blob": "4db6362c7e7f66a6184394b681ed8a0f3f5c30d7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/contrast/contrast_metrics.py",
+      "blob": "593974eb04552eecfaa67a612879ff8d91f582c4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/contrast/evaluate.py",
+      "blob": "f3b4f00e9b3fefdde3b5c9b8b60b98269d8b70e3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/contrast/panel.json",
+      "blob": "ee2b9879675a30bf1413e99b33541edb3d03f131"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/contrast/test-contrast.py",
+      "blob": "7264d80589c9140372d239f2cd3ff17e2fc2b369"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/count-head/README.md",
+      "blob": "6709124492a97e05271f3513d89ae37a1e9af119"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/count-head/count.sha256",
+      "blob": "28b168da51f63dca921646f0192a360b4be44ab3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/count-head/fit.py",
+      "blob": "970831f4fc5243be34fc1d29d184adc562379c90"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-depth/README.md",
+      "blob": "2b4d4f5f59d3c5bee00750119da82c64b2e33286"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-depth/cross.sha256",
+      "blob": "2b117266810395e11a9fb3e87ddbd53b499c2b2a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-depth/experiment.py",
+      "blob": "185495b161cd5374a1c242b64f1785d622e49ab1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-depth/panel.py",
+      "blob": "2cccbba86b3e4d78ae0660e43f0a5155149935c9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-depth/run.sh",
+      "blob": "ca68adf0626b2c70c801c5171fd7b3c5e88b1cee"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-encoder-export/README.md",
+      "blob": "a7a5ceabdb725c28c67ae225adc5354a80888646"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-encoder-export/experiment.py",
+      "blob": "e108d047b2e070573e850a134be7aa8b11f52239"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-encoder-export/export.sha256",
+      "blob": "09b05dbba616edda6241fd50f53baaab21964b74"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-encoder-export/run.sh",
+      "blob": "31a8904a6b3294d9409f1c51002fadc44f29f787"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-fresh/README.md",
+      "blob": "c1642e9362580ac4ebc9a0877673f3077bb69939"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-fresh/cpu.py",
+      "blob": "14a583ba5736676916038c32840363ac4843003b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-fresh/experiment.py",
+      "blob": "6ece361c99a5e2a301436574ad8fae40875a5c27"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-fresh/fresh.sha256",
+      "blob": "6d20a5b7f5fc2e2b2fa58dfe47c6de7b4ebbf63d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-fresh/panel.py",
+      "blob": "6ce77ec548d44eb9793ae2dd1cb5b3c3ad1dcf8c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-fresh/run.sh",
+      "blob": "ffab7a53f77c7708d7498165ce77319ecb5c96d2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-pooling/README.md",
+      "blob": "4f8012627cb492285594906e5b753a9d18f09dd7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-pooling/experiment.py",
+      "blob": "79826192264fb3037e4d4db7da09602b5a8d06f0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-pooling/pooling.sha256",
+      "blob": "1290ed4616529ae740c68e8540c71e50949f8040"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-pooling/run.sh",
+      "blob": "eee7334d01ad0357f1024dfd1f076c9894363dc8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-readout/README.md",
+      "blob": "13d43b0fa6231f1c32e547978aa0e5013fb9968d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-readout/capture.py",
+      "blob": "9058660d53056e21bf731c42b9f44730b8e1f0a3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-readout/composition.py",
+      "blob": "ffa47d96dfc93d907fcba4ea82fca8e6f89077e3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-readout/depth.sha256",
+      "blob": "06628815fac2e50e53c3af3fbfdea19c5a02d6eb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-readout/fit-depth.py",
+      "blob": "1f31edbf4feea7b342f9d827a65182fafccc47c1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-readout/run.sh",
+      "blob": "d27b4b2d09ac561227b018dd377183e74c2b9e0d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-runtime/README.md",
+      "blob": "29e8266dcc5d094b344c03a10fcd9c938b329322"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-runtime/composition.py",
+      "blob": "919023d3d7fd95e66b84d049395f41398ac26e66"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-runtime/fit.py",
+      "blob": "fb3d24e0976e1187f6091a976a04d49e89621ea4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-runtime/probe.py",
+      "blob": "8a1937d26bbcc5703cf39dd20b0d6fb49a09b7f1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-runtime/run.sh",
+      "blob": "8b291e51c31eea818d6e026d9e016c2fe58ea432"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/depth-runtime/runtime.sha256",
+      "blob": "167e9735c0f475dc1bed5680def746a395ba6d9d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/diagnostics/README.md",
+      "blob": "eb215a83394d55ec3bfb82c86f9c2e2a678f5367"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/diagnostics/analyze.py",
+      "blob": "59273102d2437c6d62c6580aafa92a56476e44b3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/diagnostics/diagnostics.sha256",
+      "blob": "519801d3fc01b1d4b08c970009e5a4befb100f13"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-atomic/README.md",
+      "blob": "f44a6827d307c569abdab9b7011ecf61a5196965"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-atomic/atomic.py",
+      "blob": "f7d303b09bb13616b633fdfafe28332736cd3376"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-atomic/atomic.sha256",
+      "blob": "45891880a1a66d089864e7a56463629ee73ecbdc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-atomic/run.sh",
+      "blob": "9523027a8de6d882dfb9a8ff0ad2a455f7e0ca40"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-calibration/README.md",
+      "blob": "72885d537d183613badaf4311583dc8d16ca9d4c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-calibration/calibration.sha256",
+      "blob": "24ac2cf63f3260c4e396ae81a3828fef3af6e9cf"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-calibration/experiment.py",
+      "blob": "73cadfc5b228b011f257cf1ede0c67b19c394283"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-calibration/panel.py",
+      "blob": "9ee27094a7974890ed9d1b6b9253b8085744e617"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-calibration/parser.py",
+      "blob": "310f572feea98015230f09397dd81d3fca7bfe83"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-calibration/run.sh",
+      "blob": "6e36fbf2790bcd9cf68ab924398b7d97c48a368b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-candidate-rank/README.md",
+      "blob": "4ba840e46eaf46bf1c643b34bda8fc59c544a2ec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-candidate-rank/experiment.py",
+      "blob": "0d5cd0439697478186b5171e274dd374ea0f67cb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-candidate-rank/panel.py",
+      "blob": "0cdb561289d09fa64d67f357cf2159d2059374c6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-candidate-rank/rank.sha256",
+      "blob": "3ba5d55b381c50348599762d2a153fe456aefe09"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-candidate-rank/run.sh",
+      "blob": "0fac2e7f8f62195cd38bad3b04d1b2543ecd7919"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-compose/README.md",
+      "blob": "f8c2350288e70aa5e1755e7181bca03450b2311f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-compose/compose.sha256",
+      "blob": "4ab7707cb184745f622d57811d6218c4f30e747a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-compose/experiment.py",
+      "blob": "2ceac13f4376cafb0238d39b5e31dfefa72004f7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-compose/panel.py",
+      "blob": "a08b4727f2f834da81725b77851656596e3541f9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-compose/run.sh",
+      "blob": "519c2ed89640b9a4de0a1d0b09ad05e6529590df"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-compose/segment.py",
+      "blob": "5d165d3547a19fd13461c7ab875c18c40cd8e771"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-context-intent/README.md",
+      "blob": "5111a8f409713f29991235fbf0ed00778545fd7c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-context-intent/context.sha256",
+      "blob": "007ee36f6f5331fb8c95de342825967a114dde66"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-context-intent/experiment.py",
+      "blob": "dca812d70127ce822f9b124724afd53c91e98ae5"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-context-intent/panel.py",
+      "blob": "8869258f59df38403eca9a0e8d1c21851354bfbe"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-context-intent/run.sh",
+      "blob": "b719d709d0a2f5f17318ed8dec101fa037be5669"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth-batch/README.md",
+      "blob": "7a7515b970fc4f49dec7bd9a7d8627818934a34f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth-batch/batch.sha256",
+      "blob": "bbe3cc4097f499648118b3a26b767422be86ce98"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth-batch/experiment.py",
+      "blob": "1ef6f7649ddcc1b59b1d60309fd7c088d30d5e04"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth-batch/panel.py",
+      "blob": "0f3de88fb74f679f29d95c41d567b9ec3d1f34f2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth-batch/run.sh",
+      "blob": "556a1de3a5cca32be7c299bc0dc3507df2652f9b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth/README.md",
+      "blob": "195a2dd1badbe0e5bdf1838ad77433f2a358c8c9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth/depth.sha256",
+      "blob": "cbd82d2204427deb4c4ba905f4229f39bc622d57"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth/experiment.py",
+      "blob": "43f27d1f5bd4893e6f31f88552bfef6f5a680ced"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-depth/run.sh",
+      "blob": "420591fd78c73cef0c33220df09faa604a91b8c4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-factor/README.md",
+      "blob": "f1c9ea69d7c98e6e012ec6c17ef9d64ec02d4106"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-factor/experiment.py",
+      "blob": "8a0ffcc753f9e489bc2fe5f691dd119596516946"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-factor/factor.sha256",
+      "blob": "7697a4a1c85a6434f5c26e06b1f233ecc8fd7341"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-factor/panel.py",
+      "blob": "06685c521273084b4bd501438666507ebe8c0c27"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-factor/run.sh",
+      "blob": "a943ab622369c52ae545b91065ebbead87a5d43f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/README.md",
+      "blob": "846b38c68769da6fc8cff3ea32043756c5bf3001"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+      "blob": "8530e6e009d8f02d725e938cd45d77db2d45eeed"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/experiment.py",
+      "blob": "3169fe8b62643fb49aa328c6c2073a45748a053d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/paired.sha256",
+      "blob": "5fb72b5cf3d2282515b0f0809f8db2a942e96b70"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/panel.py",
+      "blob": "19780a43cd876c19d37f5090536c96bdc3a81887"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/run.sh",
+      "blob": "0ddae47c41cb1d407f03403628ee60771532af94"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-reload/README.md",
+      "blob": "4c1b0b874d77417ab508d409f06c8141b7303b82"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-reload/experiment.py",
+      "blob": "48da2a310d6ae2a97b2f5a35c9a58539827a7e5f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-reload/reload.sha256",
+      "blob": "2bdf5dba00401a951c7468d65ebe328abb0d63dc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-reload/run.sh",
+      "blob": "ed92e98cfd18f370ae3f1459030ba0778c1a55c5"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-joint/README.md",
+      "blob": "14e3411bb69134845d513b9a8a91ff39d047f987"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-joint/experiment.py",
+      "blob": "23754426671cbd17bae92681d28470fe316a2a75"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-joint/joint.sha256",
+      "blob": "51fa2c1a3ac2b7bc3adb82ab5bad9220b1ccea2c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-joint/panel.py",
+      "blob": "7faa27514799962e8bd1ccfacb5d9d1162396de4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-joint/run.sh",
+      "blob": "33da9f45398e8e664f3611a51d4c4809c0eebf38"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-multicap-reload/README.md",
+      "blob": "b61ff3d96a622060b40151d4f9ef05c1df1afb2c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-multicap-reload/experiment.py",
+      "blob": "d68ee8c4d1a853747fbcdd1d44e9425d06efe15d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-multicap-reload/reload.sha256",
+      "blob": "a783c37e76596afc079e4e42d93a1957f68343fd"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-multicap-reload/run.sh",
+      "blob": "958535069cb7a30833351c5d13cf5d830f557253"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-physical-depth/README.md",
+      "blob": "101d144ab82a48e376dc1e19c7598b5d8feb0783"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-physical-depth/experiment.py",
+      "blob": "1c2c8a04cad024c13ca417193de1ae3433b926c4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-physical-depth/physical.sha256",
+      "blob": "67ac56faa86603b79b8836e570c56f8b9ad194e8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-physical-depth/run.sh",
+      "blob": "4a0e4cd6029827be5f65ba59a41a2bac930fd9a7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/README.md",
+      "blob": "53088a0ae041a880a349ff68a1c0abf870c33d97"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/baseline.py",
+      "blob": "c88210b0728fcca4676ecd56576821ded0edd390"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/build.py",
+      "blob": "1abcd4f1a2efd626e204cf47c7d250e8738f81a9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/data-pins.json",
+      "blob": "5d2921895abe212e8cc6a0bb811387cad4ef29b2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/dev.jsonl",
+      "blob": "7f297612d7b4aa429b94e31efc1d7bef6c7381ea"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/experiment.py",
+      "blob": "5a3d43e598ea819d629e23d8fb0c6b8018e9f936"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/metrics.py",
+      "blob": "cc24ce44704014de98105a985a31d7ad46574890"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/pilot.sha256",
+      "blob": "9f452a400c7d93601966ac1f4be7b73b2808bb78"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/run.sh",
+      "blob": "e3362afea327d1bd84d80c74158455ef0ea26151"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-pilot/train.jsonl",
+      "blob": "5207d3e52e98d1a22206d567e65b585e34d1a03e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-result-consumption/README.md",
+      "blob": "c057b3918fff33cf01df81dbac60851ef92cbd11"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-result-consumption/RECEIPT.md",
+      "blob": "bfc407319692bc3355b090cbae67633058b6bb9a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-result-consumption/experiment.py",
+      "blob": "e2aa5fe5074b1ccfe75ba387e49c769f40ebadcd"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-result-consumption/panel.py",
+      "blob": "2ae855ac965e2942c8ff3b0f36d86686e76a219a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-result-consumption/result.sha256",
+      "blob": "a32b34b1fed886ec2d57b679dcd5d46dfdb85f93"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-result-consumption/run.sh",
+      "blob": "34ecd0a92995fc65800439b785a6925e03e4dc3a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-role/README.md",
+      "blob": "10e5a447d126133edf853f0344ace609b020a9ab"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-role/experiment.py",
+      "blob": "1bdde0a63d57e6ba9e103c8ea4e91092c547c2e7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-role/panel.py",
+      "blob": "f236f6e05c01193d63ce623360d85dcfe6b3eef6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-role/role.sha256",
+      "blob": "2e6bb59bffc79a89ddc6dae07e0ef6a7b270e9ab"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-role/run.sh",
+      "blob": "c353f89de257926b6c4c63af5148d99f85721c8f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/README.md",
+      "blob": "d09500553963f6225a0c3dbb6b257012da831a04"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/RECEIPT.md",
+      "blob": "4a986e5644b3f98ea72e578698899633dc31d070"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/experiment.py",
+      "blob": "74fd50f5323fab51707205d15f9d49eb742f7ab4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/panel.py",
+      "blob": "82b37add9f668078c8fbdd9d8bca2dba8124b8c2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/run.sh",
+      "blob": "a7e0ecea3a49de818a7bf874192b43ea72c9d71a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/shared.sha256",
+      "blob": "477b269792aaf18f16f2ed562414ca49e4aa0486"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/README.md",
+      "blob": "47dbc1fd23e29f8fd32bcf9e019bda728201cc61"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+      "blob": "bb999a1446dee8006f6f5a19bb449a0d68ed912e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/experiment.py",
+      "blob": "8ffdfd6ff4fb7eb93a2912c3d732b0c29fdada12"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/panel.py",
+      "blob": "311ebe2256e030445215f8ffce276eb00d924fdb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/route.sha256",
+      "blob": "47aa578437d19fbb1e53d33b946388dde1b38ed6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/run.sh",
+      "blob": "b24cc7935853ec66123023c703707573666747ce"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/README.md",
+      "blob": "b88c87cfaada8182f70a97967a17384d578aebd7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+      "blob": "75c15c771a558ba38ce25547b97b826930d47d46"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/experiment.py",
+      "blob": "8aa5dfed336f91988cf3b2d5e964c2686b7802b8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/export.sha256",
+      "blob": "8942f45649aa756b5fac0a92c90808afb06c6602"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/run.sh",
+      "blob": "ece0eeb91b1cd53d78e41d1b1ef6ee2084001eb2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-weight-quant/README.md",
+      "blob": "5fe6241b1d52175f63d3ea2f7d1d1252ed87153c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-weight-quant/experiment.py",
+      "blob": "4abd573890fc9a246af5f5bf9b4c6a7abb9dc0bf"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-weight-quant/quant.sha256",
+      "blob": "f80995a9eb1ca3683a85b974abe0871e2b6aebf8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-weight-quant/run.sh",
+      "blob": "c8d39ad67c4c999ad2461874e62e672430cab536"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/env/README.md",
+      "blob": "758b83fe7c5470ee6c96300d061a7b9156d136e7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/env/bootstrap-local.py",
+      "blob": "4e09d30aa4021ec059e2f7158e7a224ffa9d08ba"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/env/requirements.lock",
+      "blob": "b3085093f05d452b59e7fa722d4f5261e08686f6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/eval-author-pilot.py",
+      "blob": "4d1362f348e4c4d0b1d376a3131180c22c12a85d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/feature-compression/README.md",
+      "blob": "e465f85090e4c754610ed62da17e6f32fd824797"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/feature-compression/compression.sha256",
+      "blob": "96e25ebd0506513f28466dfd61438120414a93df"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/feature-compression/fit.py",
+      "blob": "304b9cd971563ee386cf2ad01bc66dcdf0ec974f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/fieldwise-chat/README.md",
+      "blob": "4802055d16940053b5c6624feb8c848fe6d59518"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/fieldwise-chat/probe.py",
+      "blob": "0370ae070b9f19232499d79f7de9484b471dcb07"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/fieldwise-chat/probe.sha256",
+      "blob": "ef887ea1fe6f0cbdf5ed75cb215a2734d6ed33c9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/fieldwise-chat/run.sh",
+      "blob": "4edfa40a62c288d67c804729882c3a6a8c7bc970"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/fit-factorized-intent.py",
+      "blob": "55443bf3d66fbda90c08a2b584dccff866892691"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/format-robustness/README.md",
+      "blob": "ef09b472409f9a44451c74160cd9fb14dd4253d4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/format-robustness/capture.py",
+      "blob": "25a4887c3d152ac2f2fec7b309861c93bcfcf5aa"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/format-robustness/format.sha256",
+      "blob": "a01f7043b3fd6d5711d4f3370cb0773fdcbcf916"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/format-robustness/overlap.py",
+      "blob": "7115edd3f5c1c51f33cc35ed30c5cf6da3a87d4a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/format-robustness/run.sh",
+      "blob": "5deab3018c420baeb48068aa6db0f2fb47fff508"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/format-robustness/score.py",
+      "blob": "5599521d75e3c909cd6e689942e542598ce6ffed"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/grouped-adaptation/README.md",
+      "blob": "febbc3b096148d8dac52f1916f9ab944eef4f7f6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/grouped-adaptation/experiment.py",
+      "blob": "17bad0e3db0d652f160b54ee01081981f34d3132"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/grouped-adaptation/grouped.sha256",
+      "blob": "b720a681a98fbb8999b981e5a31ebe87177a1c3e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/grouped-adaptation/refit.py",
+      "blob": "761dbee1b7c617b7c475663e95ec9cb8fce94252"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/grouped-adaptation/run.sh",
+      "blob": "4f94d71aff073d65d3d82b4e28c2616ed236b565"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/head-retention/README.md",
+      "blob": "b45ddc80479329db9b0eeb8f4262d457677b2b10"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/head-retention/capture.py",
+      "blob": "dcc97e21aa2b88535bebd2f5bcbb83a42515a835"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/head-retention/evaluate.py",
+      "blob": "0eb35c3dbe705d7a93f060a5e9b371ea3cd66a17"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/head-retention/fit.py",
+      "blob": "d2d9ec58e30c248ef522148bfa022390d41ee24e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/head-retention/head-retention.sha256",
+      "blob": "9ea55058fb0022bb6c71b2ca2ca3817ce82665d6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/head-retention/run.sh",
+      "blob": "1d46e4c6fa4a772440660d42a613d160dd2a1b7d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/head-retention/summarize.py",
+      "blob": "7744628d0645c2bfc75819414839e66b257ea7a4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/intent-train-author-expanded.json",
+      "blob": "a0c187ecf4b8055911a42de2e2975093fcd3a3aa"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/intent-train-supplement.tsv",
+      "blob": "1a3f9a6fddcc2f804add4cbfd675ff82bbd0e012"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/interaction-probe/README.md",
+      "blob": "848918c7c2ed3b0dfae184b825b07e0917a18389"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/interaction-probe/capture-eval.py",
+      "blob": "0417901ef57a079e6dab263f319156628b26c6a1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/interaction-probe/evaluate-full.py",
+      "blob": "60969165142a7255537c7c109dc8b0a53a6792ba"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/interaction-probe/fit-full.py",
+      "blob": "839b06e4435825939ad437b4103a1e5159d09164"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/interaction-probe/fit.py",
+      "blob": "dac2c31a64a378d9f7df1e07d63f39ddf6fe6ab3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/interaction-probe/interaction.sha256",
+      "blob": "ecfeca7cdb4ff9c9f9f917798ecc15004bd63224"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/interaction-probe/run.sh",
+      "blob": "9c3a5de242baf851e5778b73e9764856483b4df9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-depth/README.md",
+      "blob": "d564db9dcd985b9419bfc6f21bfd012aa2454c5b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-depth/capture.py",
+      "blob": "84f118bbcb168e56bee0657dbe540967ab68c9d6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-depth/depth.sha256",
+      "blob": "6849f7f077772bb768232bb8a89c9021661e9a94"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-depth/fit.py",
+      "blob": "1889d54aebb7a6d04176f6889207bd22284c3303"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-depth/language-transfer.py",
+      "blob": "d7b8e93abf665edbb038684451fa7bdae303c73c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-depth/run.sh",
+      "blob": "fa94a470be5b0fd266e448c66be731a4a4b4cc33"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-objective/README.md",
+      "blob": "e6163620309caa5c10c6dab16c62de8e570f8350"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-objective/evaluate-corrected.py",
+      "blob": "18dc1c003184bb7aac6c9654aa39ef6f81322318"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-objective/evaluate.sh",
+      "blob": "9a25928ff986e6f3b5254a3c3cf6d2edfcf14efe"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-objective/evaluate.sha256",
+      "blob": "40de8d2e7822c58ef4bece4c8bed73a5e92a3ef0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-objective/experiment.py",
+      "blob": "9c7bd65763c5ba635b8f2cdba78dce8eac1f322f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-objective/objective.sha256",
+      "blob": "25ed2e68af41a85c421c8e6d44d3d17f0934cfce"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/inventory-objective/run.sh",
+      "blob": "26fc2bc8fc7787e1abf830592512b9e05dd1d63b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/kernel-readout/README.md",
+      "blob": "4cf62bfcc09e7f3c490e655d00041e39bdda11c6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/kernel-readout/fit.py",
+      "blob": "90f13793e61493a4147c728b877f66512f375ede"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/kernel-readout/kernel.sha256",
+      "blob": "97821501473f73ce40fb59359d5e3cf78a78381c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/launch-author-pilot.sh",
+      "blob": "788d57325d35e6b771c484c5d4a149f7379b0e80"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/lexical-control/README.md",
+      "blob": "0eb14238c3aa0a3e27c579e8f5feff4f0d75ebbe"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/lexical-control/fit.py",
+      "blob": "4d33657b7b87077d6957c0b60ec935a588a2dd7a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/lexical-control/lexical.sha256",
+      "blob": "cb32e9da131f7f3d832e8412a35dfe70b21f54b6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/merge-parity/README.md",
+      "blob": "c9ddf149dfe91e7a0da19d1caba2520cadee9792"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/merge-parity/compare.py",
+      "blob": "a95b31602b6ad5561cc0353b5218bba4453145f2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/merge-parity/merge.sha256",
+      "blob": "2260593c9ce1f9f7a3a97bb891dc8d181ab37b63"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/merge-parity/probe.py",
+      "blob": "d56fdd744ec61aa52f8c74cabf911a04abfc7f07"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/merge-parity/run.sh",
+      "blob": "25138327e54577dcdcea526c2f835f0591b634fe"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-fit/README.md",
+      "blob": "24e92e968c2723d327bb8a9941ce56b1bb129590"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-fit/experiment.py",
+      "blob": "1eb2647fae279c9584fbce73ce62b3c86a15b41b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-fit/fit.sha256",
+      "blob": "9face4f2730cf528720e3966e3bcba108abb7553"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-fit/run.sh",
+      "blob": "8a25f35974fc272555e7e64a910763fe6808d290"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-transfer/README.md",
+      "blob": "772a5d811cf1f895360bace2cf8fa97702171abe"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-transfer/capture.py",
+      "blob": "d6f991bd9d4f8c01b174e911f249bff912a138d9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-transfer/fit.py",
+      "blob": "153d1b4e8862175efa21c1cdd35c1d7b4e7757b8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-transfer/run.sh",
+      "blob": "852fb39b91f5d5ae6727ea33cfcefd0211d2c904"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/midlayer-transfer/transfer.sha256",
+      "blob": "466857d2cadfbab5f4b043b9e8a7739eaaffa943"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/overnight/README.md",
+      "blob": "6497188beea2b5d17024726831089d3747a04a55"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/overnight/build-corpus.py",
+      "blob": "a040ac766180fb1fce9ac5d45809b449ec3693c9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/overnight/overnight.sha256",
+      "blob": "7227f2ac13e0578b09ba2a515a60d192251e94e1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/overnight/plan.json",
+      "blob": "e11da21a7f0c7a95bea58b2b7d8d7ff1176db2d1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/overnight/run.sh",
+      "blob": "dc451e407c961fc2cdc2e9e461c154af785d0a08"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/overnight/supervise.py",
+      "blob": "cb70ed32d020db027fd7862edd1290322a0c928d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/overnight/train-arm.py",
+      "blob": "396daff040b6c5d73bea50929e8ebde126f8318f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/physical-shallow-lora/README.md",
+      "blob": "be5b37427e66ed5cf11646c706fa514452b9f946"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/physical-shallow-lora/experiment.py",
+      "blob": "5f347822ba09d3f8a6048a6adbe0fb4d00c23729"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/physical-shallow-lora/lora.sha256",
+      "blob": "9b0f2418d25ccc91ce57a043c00643062eea5102"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/physical-shallow-lora/panel.py",
+      "blob": "f8b4a6ee1330492867d1547edc62cae90bc1ef8e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/physical-shallow-lora/run.sh",
+      "blob": "4d8a08bc36f87db5ab6741df375efa2b3fecda9e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/pooling-transfer/README.md",
+      "blob": "e2d8eb35e98dce0456bad954184bfe79c760cbe7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/pooling-transfer/capture.py",
+      "blob": "0e007b51f6685ccbef9cd96a882073a8f621399d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/pooling-transfer/fit.py",
+      "blob": "ea3ac8af34a9af2c3d67971ad1142d18ce5eef56"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/pooling-transfer/pooling.sha256",
+      "blob": "c93d4042fed0974191b869d357b2504f8e79ff76"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/pooling-transfer/run.sh",
+      "blob": "c7cec267f15ebe112ccbdc7978eea0ac0882cad7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-hidden-fit/README.md",
+      "blob": "aba20b4b5293aee4fa013ed182916799bbb0ea28"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-hidden-fit/capture.cpp",
+      "blob": "c3a210cf1375d68c29838f5ce6bc9b20a91cce7e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-hidden-fit/cpu.py",
+      "blob": "15a0472d0eb535fa1a661cd5a01d9bb427fdad0a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-hidden-fit/experiment.py",
+      "blob": "4ca02dbd40569dbc9cf29ed7b58c8ab4c68c281a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-hidden-fit/fit.sha256",
+      "blob": "70df6d622f9972e8581d5eebd8edfa825fc814aa"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-hidden-fit/run.sh",
+      "blob": "c480efe37cece46fed2466242f6cf195cf496ccf"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/README.md",
+      "blob": "da99a681b7d8287224df7901193b9495b853cddf"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/RECEIPT.md",
+      "blob": "1dc8940bba17353a69bebc534ee8471d6b4e09b7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/capture.cpp",
+      "blob": "2d18c2836233edc166bec4e6d3d8ef71143fb2a9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/cpu.py",
+      "blob": "444af7da229992db0e5cd5489db9b3ddaf92c000"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/experiment.py",
+      "blob": "e1bddf20130490249aad0e3e3f3856d95fd2d7da"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/intermediate.sha256",
+      "blob": "83b56cda687b0253c01f05706b460a05906b3ff0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/panel.py",
+      "blob": "f8b4a6ee1330492867d1547edc62cae90bc1ef8e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/run.sh",
+      "blob": "67ef53bd43d2f754fc8fe1cccf3249bc844984e5"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-native-lora/README.md",
+      "blob": "7041f671e022687bf2f2cd7c70098fea45e2262e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-native-lora/experiment.py",
+      "blob": "940fa10abc2c75bf023d5ec159f8bf9e2351345f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-native-lora/lora.sha256",
+      "blob": "944f61164b9ad1c5214cf09a2781d63ff53cfcb6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-native-lora/panel.py",
+      "blob": "f8b4a6ee1330492867d1547edc62cae90bc1ef8e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-native-lora/run.sh",
+      "blob": "bf058d10eb011d3a5773a4eb047aadf2fb123199"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-repair/README.md",
+      "blob": "12ebf4ccc9efb9da2cf6f523afc661da2d337acc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-repair/probe.py",
+      "blob": "9a4ff2b4db01e628f7ed8487fc20bc2818d5af10"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-repair/probe.sha256",
+      "blob": "f694069c29f5adb7312b41224777b1f84b835f40"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-repair/run.sh",
+      "blob": "93ab39086b08f4ef2b2b4400e121a2836fdc6c21"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-user-pooling/README.md",
+      "blob": "a221c449d727187c71ca769258a858412d8e8f1b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-user-pooling/RECEIPT.md",
+      "blob": "68a2128cfc537f4b4e0628d69fe9687236a9132d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-user-pooling/capture.cpp",
+      "blob": "8e5bf288b84e3d7d41f170287c2d4f232f5bfb19"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-user-pooling/experiment.py",
+      "blob": "f130ed4683496162cd677bb5b11af50e62f1a7b5"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-user-pooling/pool.sha256",
+      "blob": "8e10dd8ed305e73bf4cf3bb7e4a29482b9d79cc4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-user-pooling/run.sh",
+      "blob": "767cc3db221e3c9f97bd016480e0e43a3467b307"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-witness/README.md",
+      "blob": "316b5c8d037793f81126bba7378e08bd923dee53"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-witness/gemma-4-12b.json",
+      "blob": "8a3bbfe2bd3d6443e528d7e0dc80ed8f6c6f5053"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-witness/minicpm5-15b-a2.5b.json",
+      "blob": "7b3956b779b5c2c33439d755b649cd594203122a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-witness/run.sh",
+      "blob": "ef47e95ede0c1fe5a8aab3e9e23bb2c7f83cdd1e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-witness/witness.py",
+      "blob": "7beecfb0ee981d23fd119b1c83e29fa1fc011244"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-witness/witness.sha256",
+      "blob": "09a7980f01c151390f3b9fcdcbf4ce98a3445c3e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/README.md",
+      "blob": "d9f8d794b9305a80bdc2e1897612cffce60a8e81"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/build-panel.py",
+      "blob": "fa43cd96b1b89507952b52227e19afb7e1d47da6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/diagnostic.json",
+      "blob": "62a16ae0ad8ae007766428f985f818466f908aa8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/diagnostic.tsv",
+      "blob": "63e4b46e0fb5aa4d91fe624f32381bdfc1209cde"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/metrics.py",
+      "blob": "53e82873f52ab1550aaa0b6cb5b52cd90cd10555"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/postfit.sha256",
+      "blob": "261a0075a14c5f821ac44ef862ed27615f36720c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/reload-evaluate.py",
+      "blob": "42aba67b25984e256e03683fc0dd8f525a902b22"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/run-comparison.sh",
+      "blob": "b2cc1e79d415d3e00f959f3eaa16df841a387b96"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/summarize.py",
+      "blob": "60edb0d03daefe23bb34fcb99e224977a1cec758"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/postfit/test-metrics.py",
+      "blob": "eb6e667e09477e45b1b4a86e45edff6351126975"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-cache-training/README.md",
+      "blob": "e4521af97651e77c23cb4e8eaf044da5c58f488a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-cache-training/probe.py",
+      "blob": "1fd69d0aaec3c63f2f9547c059a1237233111fd1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-cache-training/probe.sha256",
+      "blob": "2b203a6bcb823ce84e5b8f888176fc059b3af17b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-cache-training/run.sh",
+      "blob": "05375500ac8d35af18d75b435b11ea9d28d05220"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-quality/README.md",
+      "blob": "0ced4e24106cb35b6676dc4ae4efabe964a8c2fb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-quality/capture.py",
+      "blob": "83daa59d338f3667d0e663768636cd988d58ebd0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-quality/quality.sha256",
+      "blob": "acf3f809b23774dafc63f6c72a4e0c42a2622b20"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-quality/refit.py",
+      "blob": "2d5125f237460586d44ce830b77cf6fccd321099"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prefix-quality/run.sh",
+      "blob": "3a20d43531bd5dfccc981bcf5a34e0cb58819cb7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prepare-author-pilot.py",
+      "blob": "0ebe7c842cb02983d534f73042392c0aac4e2db4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prototype-readout/README.md",
+      "blob": "6f069cb0bdc7bf361768e8d7645411efec08514a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prototype-readout/fit.py",
+      "blob": "0475b7c6449cc9310653a46add41fecc63e8379e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/prototype-readout/prototype.sha256",
+      "blob": "1a3345fcb1529afc8a4c0f0e2a5d25e231867df2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/quantized-readout/README.md",
+      "blob": "4e9f9ef6a0c3cc7c293f3307a86de83cd8896bc8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/quantized-readout/capture.py",
+      "blob": "30cd2ab1d4aeabcf19e182327d377491878214c9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/quantized-readout/cpu-control.py",
+      "blob": "4dc86312f760a2e171b90b3c767f5f006688cab5"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/quantized-readout/fit.py",
+      "blob": "e818e5f008ddbbbe6f108340e427840653f407da"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/quantized-readout/readout.sha256",
+      "blob": "066f40f16fb190e95a7df9d0c49456ad22bc9cbb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/quantized-readout/run.sh",
+      "blob": "baa1027b3537578a6bc6ae48cce1fd1cf4d36a97"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/queue.json",
+      "blob": "753e5fe34f2cfa7be6888e68e322aed866884cc0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer-readout/README.md",
+      "blob": "32d7bb51132c9e4d72c5548a8934a7125c00f4bf"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer-readout/capture.py",
+      "blob": "cf99a16602360a1201f6f02460c7c7a47a9213b1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer-readout/fit.py",
+      "blob": "9d92ccaaca96652561137fb74a35e711d9147d89"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer-readout/readout.sha256",
+      "blob": "41d417042a1d0efb03c4c0c81310180569a44457"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer-readout/run.sh",
+      "blob": "6fa6c52905c7b7b33551a4b62f6cc85743714f3f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer/README.md",
+      "blob": "90454166fd43bba10cd7a8d5a50553c42f24d140"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer/experiment.py",
+      "blob": "657908614d6de838e9650b5d88b51ace967bc669"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer/repair.sha256",
+      "blob": "af2e276579a9fadb3d4d5e47149e32d487a2be98"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer/run.sh",
+      "blob": "f435704fb8a54b653c44c2e139888e2a18956784"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-midlayer/transfer-cv.py",
+      "blob": "2c257f90b8caf999694b9258658da00ff20a6f34"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/README.md",
+      "blob": "a9ccaa7b6e4947af60a5930075eea800f14f9710"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/build.py",
+      "blob": "85367ac8661a878eeca53f16ccf23414eab28b31"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/cardinality.py",
+      "blob": "251a83f3eae16503a463f1040200a2d00812b559"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/clause-control/README.md",
+      "blob": "5b9ecb2eb0dcd12ad3243d87729dbc53228c9a33"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/clause-control/actual-summary.json",
+      "blob": "8ba80b59bd779df076d13a1bc49a89c39e542487"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/clause-control/evidence.sha256",
+      "blob": "01f7dadaaa317ae105aed392f7e4f54e54289310"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/clause-control/fit.py",
+      "blob": "497a161e0d427c2e12b6afbdef70331ed91a1b18"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/dev.json",
+      "blob": "de1655b2167e2c72c5a109d90c70ef08c694298f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/dev.tsv",
+      "blob": "2fb770279c76e3b76e37b8edbd5877112de26000"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/evaluate.py",
+      "blob": "26a54ceba8193e99a16450106c79c64e26f14b53"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/fit.py",
+      "blob": "4c30708d9f4ee69b6d6579b612e5a895c51ea4f6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/frozen-capture.py",
+      "blob": "1d6f2c9069de61c7fb144e99094b7bd7951286b9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/frozen-head.py",
+      "blob": "1fcf376969117f51170014daa7e9d561895dc02d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/frozen.sha256",
+      "blob": "abfd625d4f8dd93e3e217fd4fca18582841c5675"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/frozen_capture_alias.py",
+      "blob": "0020190c5a7b5973ace6a2a00bb23dbf68bc7be0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/lexical.py",
+      "blob": "8a82a6d1e8f9bc2fbe9b933020f14cc874328da4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/metrics.py",
+      "blob": "274937c5312ff0565ff1798d1caa72934b427521"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/pool-capture.py",
+      "blob": "54f1903c118a6b336792e2d1adcfe3fc1c11412a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/pool.sha256",
+      "blob": "19a41c73b4ebaa57b7b42c2d3440f7645daa8142"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/repair.sha256",
+      "blob": "cd1aacadc71476b05edbad8646b4d71cd742019e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/run-frozen.sh",
+      "blob": "f79c85f3ba980db05557183d211c5d72ec4d1c40"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/run-pool.sh",
+      "blob": "2eba87a5cc65fc10a5ea9bcf838b78cad35f9a3b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/run.sh",
+      "blob": "ba45e43afd77a32bc4d373e33d149972ac46048a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/structured.py",
+      "blob": "a516758c10bf989960eaaad3dc6c96f339710d5a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/summarize.py",
+      "blob": "18a0138523f5b1d91d932a5fa5e33c6058301bf6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/repair-transfer/train.jsonl",
+      "blob": "77305ef3680d975c8186f42c9d823b735b7dccce"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/README.md",
+      "blob": "6e8ba5f8b55815f0baabc509fc82b5dce4618b2f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/compare.py",
+      "blob": "ece57063b2ff04ad21924a8b57067b8863507815"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/compress.py",
+      "blob": "e09862bea65c91446182a593eebe29d3baa93542"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/direct.sha256",
+      "blob": "40e6675010e22a950e329b54faad60439b2d5d3c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/evaluate-direct.py",
+      "blob": "59c19dbc4ce8a1826e59ecaee7fd4c86c1d211af"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/evaluate.py",
+      "blob": "93283e4ed64f1eae05bb43790c62d748228ca81d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/fit-direct.py",
+      "blob": "ba24750c5b021da45ea81d40df18c9239e5db554"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/residual.sha256",
+      "blob": "d1d8218e4e41829a6a68e9604201bb4d3aa6655e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/run-direct.sh",
+      "blob": "4f350dc44b9d96b6fb1a477180750960331cad3e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/residual-adapter/run.sh",
+      "blob": "90d9332739d66d1daa0449ce4d048b05d021ee64"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/resume-local-pilot.sh",
+      "blob": "186875822bcb6b93f6dd5c47d3da42152ea0f361"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/retention/README.md",
+      "blob": "618b6aa2acf41a144ea472e655ec90f8eeca971e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/retention/build-balanced.py",
+      "blob": "31bc41ca620df37336a39e737606529dc400a565"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/retention/retention.sha256",
+      "blob": "16ce2a10618f71e673a5953cccc63a5db69bfbb3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/retention/run.sh",
+      "blob": "3bf49bcf620ed3649a9075472d4bf29d903a1920"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/retention/train-balanced.py",
+      "blob": "34a698229e46897d8880482022ad27c2a6ac9d88"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/reusable-prefix/README.md",
+      "blob": "3a81374aa23633b94bea15fa1c67a49d82c50e3c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/reusable-prefix/component.sha256",
+      "blob": "84079033a963977d195bdacda8bf229ac2d52b6f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/reusable-prefix/prefix_cache.py",
+      "blob": "e4f65e64cf325fee333e97b702a0ed23bb603cb9"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/reusable-prefix/test_prefix_cache.py",
+      "blob": "8fc66c4b03b3d5a4122bc6e8744a75a5475732de"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/route-study/README.md",
+      "blob": "1dcdc987adbe708ffc991f27e930d8461d645cc6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/route-study/replay.py",
+      "blob": "aa7380076ec38869d88073bc43f1e3fbb914c83c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/route-study/route-study.sha256",
+      "blob": "ee10e984b9240b5f877f764487d87149f45f6df8"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/route-study/test-replay.py",
+      "blob": "800d95f9c9db2666da3aa84606bfbbf789ed7c5f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/run-author-contrasts.sh",
+      "blob": "100e06373693940d657252f248230aa01567de7d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/run-factorized-intent.sh",
+      "blob": "e02def2df1a492077ddd110aa44341c54d3a8423"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/run-stage.sh",
+      "blob": "3b02def6e971aa96ceacc6f40d00667b9e1b647a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/runtime-requalification/README.md",
+      "blob": "cf38b6c59033809cdfe8a645b51b957c492d4569"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/runtime-requalification/historical-witness.json",
+      "blob": "497dc789b4257bb53da0c9db0b096ab66a70f50c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/runtime-requalification/run.sh",
+      "blob": "f521a8b12486ef3c6e51e709200ef51a5a2a46cc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/runtime-requalification/witness.py",
+      "blob": "3792a66cf2897ab8d70a2afb214107380f47cc34"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/runtime-requalification/witness.sha256",
+      "blob": "faafb4aae57fc8324227fdfff6ada5867ec33e52"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/seal-cached-model.py",
+      "blob": "52f58a09f741bb2ca70229f363035e4141e73b27"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/README.md",
+      "blob": "690938ce110d3f8b81acb806f1a72a46a6f61962"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/RECEIPT.md",
+      "blob": "0d8bb24a5f5044c8e923071560694254e7f2ef16"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/evidence.sha256",
+      "blob": "440a21833012b43042f1ebf1baa8e274670385a1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/experiment.py",
+      "blob": "9f5455f477de941047bcac7f8964740f23798692"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/panel.py",
+      "blob": "e40f48a135eb3a519c82ab23fd24cb739a71953f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/run.sh",
+      "blob": "3c6532ee55fcbdf2a71ce878df9df8185a1324ae"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/README.md",
+      "blob": "efb6032132ac18525220aca546bcaa42822edc7d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/build.py",
+      "blob": "e23306b9b8fcb4148bc35314c733a64c33657624"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/contracts.py",
+      "blob": "a66bfd5b2f45c0f08aabafeca1ea9b370498252a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/effective-drift.py",
+      "blob": "5653a18fbac7aeacf463f673ed6f05e24f4f5f06"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/evaluate.py",
+      "blob": "18bd031810545ec46e130bb05939a814283178f0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/fit.py",
+      "blob": "da44d4c10479ce39aadaa4383ccf903aeae323f2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/run.sh",
+      "blob": "36ecad8c156625095e0fdfd3d4a3ecc4373dc67f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/shared.sha256",
+      "blob": "bf0aa68660abd7fc7bea60eb3c80ebad2b61962b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shared-adapter/structured.py",
+      "blob": "615bf680827f4ddef80071347d976081e73523aa"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/sparse-readout/README.md",
+      "blob": "cd6654b14732cb83557ec246d4db76eac9ea038d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/sparse-readout/fit.py",
+      "blob": "dc21c55c429adc41f3237d9831e0aff9fe38a417"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/sparse-readout/sparse.sha256",
+      "blob": "feea64a1eb412e553349b88b45fa7b56f1d2f687"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/stability/README.md",
+      "blob": "6a00cd6281a055f5fa0d1a97838a706306956fdc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/stability/build-train.py",
+      "blob": "817f4897122a85cc494a86e32798f759d6d5533a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/stability/evaluate-stable.py",
+      "blob": "9c85410db33ea6ea99d9ffd0dcd70356efa6f97a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/stability/run.sh",
+      "blob": "cc35949031907505c74463ed93c947958abd805d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/stability/stability.sha256",
+      "blob": "7e6ed70513714d2d9dcafdc7522569617d668a56"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/stability/stable_amp.py",
+      "blob": "2a1dcb3e2e5ba58cabba1ae88f607a648724a0cf"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/stability/train-stable.py",
+      "blob": "9fcd098494dd6400e99255df187f66989d6cee5f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/stability/train.jsonl",
+      "blob": "256d0cf3687cb99ef8390a84dc73357d2617e341"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/train.py",
+      "blob": "9a81860b94f351d925287817ac4a175534da115f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/transfer-retention/README.md",
+      "blob": "a2e50de6c9b21bf7173950be2556fd51355f84df"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/transfer-retention/coherent_head_alias.py",
+      "blob": "615bf680827f4ddef80071347d976081e73523aa"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/transfer-retention/evaluate.py",
+      "blob": "d0f036ad181b8dd4b94976d2ca8b0259419a4669"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/transfer-retention/retention.sha256",
+      "blob": "9513d94e0e98fcf060a6f97e7979899dc8a62553"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/transfer-retention/run.sh",
+      "blob": "07f89f0f143585c620453b05134ae60ccca70060"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/transfer-retention/sample-efficiency.py",
+      "blob": "64d7d388af9333767507aec349accc64f82b9845"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/worker.sha256",
+      "blob": "95f38dbf08670614753a220c0f1bc63889303765"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-context-intent/README.md",
+      "blob": "e7d2781a8d340f507f3bd875aa1df271b06a7d70"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-context-intent/context.sha256",
+      "blob": "4b4ec2c78a5f59da8563d3060986d489ae0b3193"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-context-intent/experiment.py",
+      "blob": "afa9688e761f14c1cf2b304f81ba2201e69fdd67"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-context-intent/panel.py",
+      "blob": "f708a8b70f58ff3ebc9ae8c22da6fe3d66e59fbc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-context-intent/run.sh",
+      "blob": "03b57009cbf01f9c78d691901402e598d7329a08"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/README.md",
+      "blob": "b3d16b335cc406b1dd1c3738e1f5b61219c97ec7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/baseline.py",
+      "blob": "cf95824a80aa67a713de41e5b6083d831d6096a7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/build.py",
+      "blob": "f7017ed4769601237bdf0be02e46d3c595980315"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/data-pins.json",
+      "blob": "e48b78f8886e91ff5f69555c58c6a62d060241f4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/dev.jsonl",
+      "blob": "4f96de4746b8b5d73ecca64c9c42ae57d1dd1398"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/experiment.py",
+      "blob": "b0d3941e27fc7e18cb273057db596bcc36efcbb4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/metrics.py",
+      "blob": "cef9829ce23ed57b1d7cb3ac08f15dc0aa7981ef"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/pilot.sha256",
+      "blob": "db10360c94dda44036424458a9fb99671993e004"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/run.sh",
+      "blob": "4f1f49f1154b0944b3258c8afa0122d64ad20509"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-pilot/train.jsonl",
+      "blob": "c6184fe88e59909412abb9359feb6e8b8d295539"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/intent-pilot-author.json",
+      "blob": "3b119728bf1327b06c4a95be04b5c9ca512669f7"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/intent-sft.mjs",
+      "blob": "4b60f44c2c5572baae5eef542ac3113dc1279033"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/intent-sft.test.mjs",
+      "blob": "f28b4882fcebbe7cce4332f2da14abce4bc54294"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/native-head-capture.cpp",
+      "blob": "58e91aabadfb2fa47e4a32e6a9bba23af2baabcb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/run-native-fit.py",
+      "blob": "5db7e5bfa3543f8262ecde278744f745ad1ec20e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/run-v100.sh",
+      "blob": "3f349096c6f3a1d31fffc63d502f90e698fa6a7b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r56-inventory/worker.sha256",
+      "blob": "4a5dc8d4efa7fcfa311de67850cbd95a527b6eea"
+    }
+  ],
+  "issueSnapshotHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+  "issueSnapshots": [
+    {
+      "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+      "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+      "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9",
+      "commentIds": [
+        7637589165,
+        7637962924,
+        7645766348,
+        7646656390,
+        7647007862,
+        7647389383,
+        7647681407,
+        7647880924,
+        7648244841,
+        7648612745,
+        7648829227,
+        7648925155,
+        7648963977,
+        7649087119,
+        7649960243,
+        7650028334,
+        7650100066
+      ]
+    },
+    {
+      "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+      "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+      "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544",
+      "commentIds": [
+        7650234036,
+        7650330081,
+        7650456402,
+        7650729490,
+        7650791945,
+        7651190769,
+        7651281287,
+        7651398760,
+        7651463893,
+        7651533385,
+        7651589278,
+        7651724527,
+        7651794222,
+        7651983774,
+        7652090238,
+        7652195151,
+        7652535652
+      ]
+    },
+    {
+      "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+      "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-3.json",
+      "sha256": "e25ba75a779336cd99d22cfeccab77361dc353e48695b092ea1840e505c20644",
+      "commentIds": [
+        7652590656,
+        7652651464,
+        7652763139,
+        7652865575,
+        7653035752,
+        7653120542,
+        7653168406,
+        7653256729,
+        7653355945,
+        7653524285,
+        7654211183
+      ]
+    }
+  ],
+  "curatedRecordIds": [
+    "R56-01",
+    "R56-02",
+    "R56-03",
+    "R56-04",
+    "R56-05",
+    "R56-06",
+    "R56-07",
+    "R56-08",
+    "R56-09",
+    "R56-10",
+    "R56-11",
+    "R56-12",
+    "R56-13",
+    "R56-14",
+    "R56-15",
+    "R56-16",
+    "R56-17",
+    "R56-18",
+    "R56-19",
+    "R56-20",
+    "R56-21",
+    "R56-22",
+    "R56-23",
+    "R56-24"
+  ]
+}

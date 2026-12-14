@@ -1,0 +1,335 @@
+[
+  {
+    "id": "r55-air-quality-train-0001-a",
+    "family": "r55-air-quality-train-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "GOOD",
+    "mechanism": "good/moderate boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0001-b",
+    "family": "r55-air-quality-train-0001",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "MODERATE",
+    "mechanism": "good/moderate boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0002-a",
+    "family": "r55-air-quality-train-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "SENSITIVE",
+    "mechanism": "sensitive/unhealthy boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0002-b",
+    "family": "r55-air-quality-train-0002",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "UNHEALTHY",
+    "mechanism": "sensitive/unhealthy boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0003-a",
+    "family": "r55-air-quality-train-0003",
+    "expectedStatus": "WAIT",
+    "mechanism": "pending overrides observation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0003-b",
+    "family": "r55-air-quality-train-0003",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "MODERATE",
+    "mechanism": "pending overrides observation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0004-a",
+    "family": "r55-air-quality-train-0004",
+    "expectedStatus": "WAIT",
+    "mechanism": "pending versus missing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0004-b",
+    "family": "r55-air-quality-train-0004",
+    "expectedStatus": "ASK",
+    "mechanism": "pending versus missing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0005-a",
+    "family": "r55-air-quality-train-0005",
+    "expectedStatus": "ASK",
+    "mechanism": "missing observation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0005-b",
+    "family": "r55-air-quality-train-0005",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "MODERATE",
+    "mechanism": "missing observation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0006-a",
+    "family": "r55-air-quality-train-0006",
+    "expectedStatus": "ASK",
+    "mechanism": "missing versus unverified",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0006-b",
+    "family": "r55-air-quality-train-0006",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing versus unverified",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0007-a",
+    "family": "r55-air-quality-train-0007",
+    "expectedStatus": "ASK",
+    "mechanism": "missing report date",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0007-b",
+    "family": "r55-air-quality-train-0007",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "MODERATE",
+    "mechanism": "missing report date",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0008-a",
+    "family": "r55-air-quality-train-0008",
+    "expectedStatus": "ASK",
+    "mechanism": "missing scheme versus foreign scheme",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0008-b",
+    "family": "r55-air-quality-train-0008",
+    "expectedStatus": "REJECT",
+    "mechanism": "missing scheme versus foreign scheme",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0009-a",
+    "family": "r55-air-quality-train-0009",
+    "expectedStatus": "REJECT",
+    "mechanism": "foreign station",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0009-b",
+    "family": "r55-air-quality-train-0009",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "MODERATE",
+    "mechanism": "foreign station",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0010-a",
+    "family": "r55-air-quality-train-0010",
+    "expectedStatus": "REJECT",
+    "mechanism": "station rejection versus missing data",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0010-b",
+    "family": "r55-air-quality-train-0010",
+    "expectedStatus": "ASK",
+    "mechanism": "station rejection versus missing data",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0011-a",
+    "family": "r55-air-quality-train-0011",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "stale versus current",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0011-b",
+    "family": "r55-air-quality-train-0011",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "SENSITIVE",
+    "mechanism": "stale versus current",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0012-a",
+    "family": "r55-air-quality-train-0012",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "future mismatch versus invalid day",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0012-b",
+    "family": "r55-air-quality-train-0012",
+    "expectedStatus": "REJECT",
+    "mechanism": "future mismatch versus invalid day",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0013-a",
+    "family": "r55-air-quality-train-0013",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "source identity",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0013-b",
+    "family": "r55-air-quality-train-0013",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "SENSITIVE",
+    "mechanism": "source identity",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0014-a",
+    "family": "r55-air-quality-train-0014",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "source versus station",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0014-b",
+    "family": "r55-air-quality-train-0014",
+    "expectedStatus": "REJECT",
+    "mechanism": "source versus station",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0015-a",
+    "family": "r55-air-quality-train-0015",
+    "expectedStatus": "REJECT",
+    "mechanism": "negative versus unsupported",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0015-b",
+    "family": "r55-air-quality-train-0015",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "negative versus unsupported",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0016-a",
+    "family": "r55-air-quality-train-0016",
+    "expectedStatus": "REJECT",
+    "mechanism": "fraction versus maximum",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0016-b",
+    "family": "r55-air-quality-train-0016",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "HAZARDOUS",
+    "mechanism": "fraction versus maximum",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0017-a",
+    "family": "r55-air-quality-train-0017",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "report period conflict",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0017-b",
+    "family": "r55-air-quality-train-0017",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "MODERATE",
+    "mechanism": "report period conflict",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0018-a",
+    "family": "r55-air-quality-train-0018",
+    "expectedStatus": "ASK",
+    "mechanism": "ambiguous period versus pending",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0018-b",
+    "family": "r55-air-quality-train-0018",
+    "expectedStatus": "WAIT",
+    "mechanism": "ambiguous period versus pending",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0019-a",
+    "family": "r55-air-quality-train-0019",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "VERY_UNHEALTHY",
+    "mechanism": "audience-specific handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0019-b",
+    "family": "r55-air-quality-train-0019",
+    "expectedStatus": "WAIT",
+    "mechanism": "audience-specific handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0020-a",
+    "family": "r55-air-quality-train-0020",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "archive versus collection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-air-quality-train-0020-b",
+    "family": "r55-air-quality-train-0020",
+    "expectedStatus": "ASK",
+    "mechanism": "archive versus collection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]

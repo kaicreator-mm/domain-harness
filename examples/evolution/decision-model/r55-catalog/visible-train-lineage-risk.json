@@ -1,0 +1,738 @@
+{
+  "schema": "dh-r55-visible-train-lineage-risk/v1",
+  "status": "ACTUAL_LEXICAL_SCREEN_NOT_SEMANTIC_SEAL",
+  "datasetSHA256": "fd50498288b24fff43bc9d46ffe2eaf5bf041a7293d6dc88ea098e4c3fa446e1",
+  "reviewComment": 7535985333,
+  "candidateFamilies": 45,
+  "calDevInputFamilies": 75,
+  "calDevInputCases": 150,
+  "sameLanguageComparisons": 1689,
+  "exactVisibleCollisions": 0,
+  "lexicalRiskAt060": 0,
+  "sharedPublicStratum": 45,
+  "comparisons": [
+    {
+      "family": "r55-cat-train-1369",
+      "language": "en",
+      "mechanismGroup": "budgetBoundary",
+      "nearest": {
+        "family": "r55-cat-cal-0017",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.14423076923076922,
+        "coreSimilarity": 0.14423076923076922,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1389",
+      "language": "en",
+      "mechanismGroup": "budgetBoundary",
+      "nearest": {
+        "family": "r55-cat-dev-0037",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.15384615384615385,
+        "coreSimilarity": 0.15384615384615385,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1349",
+      "language": "en",
+      "mechanismGroup": "budgetBoundary",
+      "nearest": {
+        "family": "r55-cat-dev-0017",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.1598984771573604,
+        "coreSimilarity": 0.1598984771573604,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1370",
+      "language": "zh",
+      "mechanismGroup": "budgetBoundary",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.005649717514124294,
+        "coreSimilarity": 0.005649717514124294,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1230",
+      "language": "zh",
+      "mechanismGroup": "budgetBoundary",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.011049723756906077,
+        "coreSimilarity": 0.011049723756906077,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1371",
+      "language": "en",
+      "mechanismGroup": "clarifyCriterion",
+      "nearest": {
+        "family": "r55-cat-dev-0031",
+        "stratum": "clarifyCriterion",
+        "rawSimilarity": 0.17346938775510204,
+        "coreSimilarity": 0.17346938775510204,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1391",
+      "language": "en",
+      "mechanismGroup": "clarifyCriterion",
+      "nearest": {
+        "family": "r55-cat-dev-0031",
+        "stratum": "clarifyCriterion",
+        "rawSimilarity": 0.18393782383419688,
+        "coreSimilarity": 0.1752021563342318,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1172",
+      "language": "zh",
+      "mechanismGroup": "clarifyCriterion",
+      "nearest": {
+        "family": "r55-cat-cal-0024",
+        "stratum": "increment",
+        "rawSimilarity": 0.012269938650306749,
+        "coreSimilarity": 0.012269938650306749,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1312",
+      "language": "zh",
+      "mechanismGroup": "clarifyCriterion",
+      "nearest": {
+        "family": "r55-cat-dev-0012",
+        "stratum": "clarifyCriterion",
+        "rawSimilarity": 0.011695906432748537,
+        "coreSimilarity": 0.011695906432748537,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1212",
+      "language": "zh",
+      "mechanismGroup": "clarifyCriterion",
+      "nearest": {
+        "family": "r55-cat-cal-0024",
+        "stratum": "increment",
+        "rawSimilarity": 0.012345679012345678,
+        "coreSimilarity": 0.012345679012345678,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1197",
+      "language": "en",
+      "mechanismGroup": "conditionalReimbursement",
+      "nearest": {
+        "family": "r55-cat-dev-0017",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.15803108808290156,
+        "coreSimilarity": 0.15803108808290156,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1157",
+      "language": "en",
+      "mechanismGroup": "conditionalReimbursement",
+      "nearest": {
+        "family": "r55-cat-cal-0017",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.1447721179624665,
+        "coreSimilarity": 0.15384615384615385,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1247",
+      "language": "en",
+      "mechanismGroup": "feasibility",
+      "nearest": {
+        "family": "r55-cat-dev-0037",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.16199376947040497,
+        "coreSimilarity": 0.16199376947040497,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1287",
+      "language": "en",
+      "mechanismGroup": "feasibility",
+      "nearest": {
+        "family": "r55-cat-dev-0037",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.1525974025974026,
+        "coreSimilarity": 0.16541353383458646,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1188",
+      "language": "zh",
+      "mechanismGroup": "feasibility",
+      "nearest": {
+        "family": "r55-cat-dev-0014",
+        "stratum": "restrictedLedger",
+        "rawSimilarity": 0.010810810810810811,
+        "coreSimilarity": 0.010810810810810811,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1268",
+      "language": "zh",
+      "mechanismGroup": "feasibility",
+      "nearest": {
+        "family": "r55-cat-dev-0014",
+        "stratum": "restrictedLedger",
+        "rawSimilarity": 0.01092896174863388,
+        "coreSimilarity": 0.01092896174863388,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1288",
+      "language": "zh",
+      "mechanismGroup": "feasibility",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.006134969325153374,
+        "coreSimilarity": 0.006134969325153374,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1263",
+      "language": "en",
+      "mechanismGroup": "increment",
+      "nearest": {
+        "family": "r55-cat-dev-0031",
+        "stratum": "clarifyCriterion",
+        "rawSimilarity": 0.15942028985507245,
+        "coreSimilarity": 0.15942028985507245,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1243",
+      "language": "en",
+      "mechanismGroup": "increment",
+      "nearest": {
+        "family": "r55-cat-dev-0037",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.1513353115727003,
+        "coreSimilarity": 0.1513353115727003,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1223",
+      "language": "en",
+      "mechanismGroup": "increment",
+      "nearest": {
+        "family": "r55-cat-dev-0017",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.16273584905660377,
+        "coreSimilarity": 0.16273584905660377,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1304",
+      "language": "zh",
+      "mechanismGroup": "increment",
+      "nearest": {
+        "family": "r55-cat-cal-0004",
+        "stratum": "increment",
+        "rawSimilarity": 0.01764705882352941,
+        "coreSimilarity": 0.01764705882352941,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1284",
+      "language": "zh",
+      "mechanismGroup": "increment",
+      "nearest": {
+        "family": "r55-cat-dev-0004",
+        "stratum": "increment",
+        "rawSimilarity": 0.024691358024691357,
+        "coreSimilarity": 0.024691358024691357,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1185",
+      "language": "en",
+      "mechanismGroup": "largerRemaining",
+      "nearest": {
+        "family": "r55-cat-dev-0031",
+        "stratum": "clarifyCriterion",
+        "rawSimilarity": 0.16296296296296298,
+        "coreSimilarity": 0.16296296296296298,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1205",
+      "language": "en",
+      "mechanismGroup": "largerRemaining",
+      "nearest": {
+        "family": "r55-cat-dev-0037",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.1452991452991453,
+        "coreSimilarity": 0.1452991452991453,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1246",
+      "language": "zh",
+      "mechanismGroup": "largerRemaining",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.010869565217391304,
+        "coreSimilarity": 0.010869565217391304,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1346",
+      "language": "zh",
+      "mechanismGroup": "largerRemaining",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.0106951871657754,
+        "coreSimilarity": 0.0106951871657754,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1226",
+      "language": "zh",
+      "mechanismGroup": "largerRemaining",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.010810810810810811,
+        "coreSimilarity": 0.010810810810810811,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 4,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1235",
+      "language": "en",
+      "mechanismGroup": "mandatoryDependency",
+      "nearest": {
+        "family": "r55-cat-dev-0031",
+        "stratum": "clarifyCriterion",
+        "rawSimilarity": 0.14363143631436315,
+        "coreSimilarity": 0.14363143631436315,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1355",
+      "language": "en",
+      "mechanismGroup": "mandatoryDependency",
+      "nearest": {
+        "family": "r55-cat-dev-0031",
+        "stratum": "clarifyCriterion",
+        "rawSimilarity": 0.15013404825737264,
+        "coreSimilarity": 0.15013404825737264,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1315",
+      "language": "en",
+      "mechanismGroup": "mandatoryDependency",
+      "nearest": {
+        "family": "r55-cat-dev-0013",
+        "stratum": "restrictedLedger",
+        "rawSimilarity": 0.15675675675675677,
+        "coreSimilarity": 0.15675675675675677,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1356",
+      "language": "zh",
+      "mechanismGroup": "mandatoryDependency",
+      "nearest": {
+        "family": "r55-cat-dev-0036",
+        "stratum": "mandatoryDependency",
+        "rawSimilarity": 0.023255813953488372,
+        "coreSimilarity": 0.023255813953488372,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1239",
+      "language": "en",
+      "mechanismGroup": "priorClearance",
+      "nearest": {
+        "family": "r55-cat-cal-0019",
+        "stratum": "priorClearance",
+        "rawSimilarity": 0.12912912912912913,
+        "coreSimilarity": 0.12912912912912913,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1219",
+      "language": "en",
+      "mechanismGroup": "priorClearance",
+      "nearest": {
+        "family": "r55-cat-dev-0017",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.13866666666666666,
+        "coreSimilarity": 0.13866666666666666,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1220",
+      "language": "zh",
+      "mechanismGroup": "priorClearance",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.006802721088435374,
+        "coreSimilarity": 0.006802721088435374,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1400",
+      "language": "zh",
+      "mechanismGroup": "priorClearance",
+      "nearest": {
+        "family": "r55-cat-cal-0002",
+        "stratum": "remaining",
+        "rawSimilarity": 0,
+        "coreSimilarity": 0,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1160",
+      "language": "zh",
+      "mechanismGroup": "priorClearance",
+      "nearest": {
+        "family": "r55-cat-cal-0020",
+        "stratum": "priorClearance",
+        "rawSimilarity": 0.007194244604316547,
+        "coreSimilarity": 0.007194244604316547,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1161",
+      "language": "en",
+      "mechanismGroup": "remaining",
+      "nearest": {
+        "family": "r55-cat-dev-0031",
+        "stratum": "clarifyCriterion",
+        "rawSimilarity": 0.14921465968586387,
+        "coreSimilarity": 0.12709030100334448,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1321",
+      "language": "en",
+      "mechanismGroup": "remaining",
+      "nearest": {
+        "family": "r55-cat-cal-0017",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.13348946135831383,
+        "coreSimilarity": 0.13348946135831383,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1381",
+      "language": "en",
+      "mechanismGroup": "remaining",
+      "nearest": {
+        "family": "r55-cat-dev-0037",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.15,
+        "coreSimilarity": 0.15,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1242",
+      "language": "zh",
+      "mechanismGroup": "remaining",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.011363636363636364,
+        "coreSimilarity": 0.011363636363636364,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1262",
+      "language": "zh",
+      "mechanismGroup": "remaining",
+      "nearest": {
+        "family": "r55-cat-cal-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.005917159763313609,
+        "coreSimilarity": 0.005917159763313609,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 5,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1333",
+      "language": "en",
+      "mechanismGroup": "restrictedLedger",
+      "nearest": {
+        "family": "r55-cat-dev-0017",
+        "stratum": "conditionalReimbursement",
+        "rawSimilarity": 0.1246376811594203,
+        "coreSimilarity": 0.1246376811594203,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1373",
+      "language": "en",
+      "mechanismGroup": "restrictedLedger",
+      "nearest": {
+        "family": "r55-cat-dev-0007",
+        "stratum": "feasibility",
+        "rawSimilarity": 0.12380952380952381,
+        "coreSimilarity": 0.12380952380952381,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1334",
+      "language": "zh",
+      "mechanismGroup": "restrictedLedger",
+      "nearest": {
+        "family": "r55-cat-dev-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.006211180124223602,
+        "coreSimilarity": 0.006211180124223602,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    },
+    {
+      "family": "r55-cat-train-1254",
+      "language": "zh",
+      "mechanismGroup": "restrictedLedger",
+      "nearest": {
+        "family": "r55-cat-cal-0022",
+        "stratum": "remaining",
+        "rawSimilarity": 0.006944444444444444,
+        "coreSimilarity": 0.006944444444444444,
+        "exactVisible": false
+      },
+      "exactVisibleCollisions": 0,
+      "lexicalRiskAt060": false,
+      "samePublicStratum": 3,
+      "disposition": "UNRESOLVED_LATENT_TEMPLATE_PROVENANCE"
+    }
+  ],
+  "limits": "Character-trigram Jaccard after NFKC/number masking, with optional removal of exact CAT batch bracket prefix; 0.60 is heuristic screening only, not a pass/fail threshold. Cross-language semantic/template reuse is not established by this comparison. No cal/dev references read, no evaluation text exported, no model dispatch or training admission.",
+  "fitAuthorized": false,
+  "admitted": 0
+}

@@ -1,0 +1,89 @@
+{
+  "sourceHead": "9371b801479064d5c6bfe9cd91e0464fc2a16dc8",
+  "sourcePins": {
+    "r55-repair/pilot-03-inputs.json": "c372f9fa3ccb3e0c6c9990b2ea74bbdbfddfab771cba9e15f464e3348b5a679a",
+    "r55-air/pilot-03-inputs.json": "9eecf34c51856bef7344e667d41d40d84bd454f063d46cca2ef0dc043e99fc15",
+    "r55-water/pilot-03-inputs.json": "d14332eadd33610b348fec1d0da4b6e213119726ebcda7cd29b21cbb4feddc5a",
+    "r55-water/pilot-03-host-worlds.json": "987c6a80e7666ee46d28223cdb840542ad4e4271e3b62a7af57492b0ea47d0ff",
+    "r55-workshop/pilot-03-inputs.json": "0af4f2f49a43e5da301e9c48a2f6224efe122c138414c39b80880b7d8f1b9d25",
+    "r55-workshop/pilot-03-host-worlds.json": "e1c3962e99d6fa5c03967b779c18dd23492edf4ffc2878363fde3353f4d29746",
+    "r55-inventory/pilot-03-inputs.json": "b6013c940b5e595262b70349a26929c146315a45166e50a69f71807cec1219d0",
+    "r55-inventory/pilot-03-host-worlds.json": "482dfc0e338171f18b27c65f6a7da9c2a0ad84f0c62fcf3e56b4af0e762048d5",
+    "r55-order/pilot-03-inputs.json": "7d7b436514212404450bb7f80b40e5146c17e22395265672bd30ea7d8f1e3e41",
+    "r55-order/pilot-03-host-worlds.json": "4893bd4820e9de0ca2c28bb82eb5c9f128c637b7054da9803701ca89cfd22683",
+    "r55-transport/pilot-03-inputs.json": "b71e9d97edd871a54aa0de65634cbc9058e4bd4376213ce5ad35d72d565ca278",
+    "r55-transport/pilot-03-host-worlds.json": "ef511b99cd465228e86ae3093fcf3d9494f87c625a1bcc1d8dc925d56c08aaf5",
+    "r55-education/pilot-03-inputs.json": "7db1d6f6a252917750f6179b86f83bb96d399d330258d2303b6e61f2975f3a92",
+    "r55-education/pilot-03-host-worlds.json": "4e7b872dfe77c66a915bb9943347a24069097a5d66b426a6aefe8454877139e8",
+    "r55-support/pilot-03-inputs.json": "01ea6dcb61c3ad28de16f510e11a5e763d307d1fd73b69756872c671f1dc0f8b",
+    "r55-support/pilot-03-host-worlds.json": "b5996bf574edaf0783f14120d2ebfe81c6973cb8799247efc2917c5ad1ab6c78",
+    "r55-energy/pilot-03-inputs.json": "e65e817e50b183a830dc158faedd5ebcc4d6db7591b5505ed5d56d6d9d4e7d88",
+    "r55-energy/pilot-03-host-worlds.json": "99b4c8a317c1b59c396d608b9d23dc10e383c23676c07f88f1d2c9112ffa003e",
+    "r55-compliance/pilot-03-inputs.json": "e13ebcb6dfc454e567515a581df397a01a860a9e6e652201ee03e9f7f69d3e4c",
+    "r55-compliance/pilot-03-host-worlds.json": "0b77184341e4ac831e7a5d8350b6ee44e62a80b18b8b21db169f887b46a34212",
+    "r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd"
+  },
+  "selection": {
+    "repair": [
+      "ceiling",
+      "ambiguous-rule"
+    ],
+    "air": [
+      "category-boundary",
+      "unverified-source"
+    ],
+    "water": [
+      "similarity-vs-flow",
+      "directed-reachability"
+    ],
+    "workshop": [
+      "downtime",
+      "budget"
+    ],
+    "inventory": [
+      "zero-stock",
+      "permission-boundary"
+    ],
+    "order": [
+      "policy-contrast",
+      "missing-policy"
+    ],
+    "transport": [
+      "segment-window",
+      "priority"
+    ],
+    "education": [
+      "transitive",
+      "item-scope"
+    ],
+    "support": [
+      "sla-boundary",
+      "waiting"
+    ],
+    "energy": [
+      "threshold",
+      "missing-slot"
+    ],
+    "compliance": [
+      "attachment",
+      "pending"
+    ]
+  },
+  "manifest": {
+    "schema": "dh-r55-d0-semantic-pilot-source/v1",
+    "sourceSHA256": "7ed136b9d4ff3eee057f0736d16cc5185e367128ac86c4a18898a218c9d4dc59",
+    "rulesSHA256": "1754d11ba9a143fdffbb617dd146796f1df330f0aec6d54a3f35ad513c13880a",
+    "taskSHA256": "db2bc4ca72a249cd28a40813960a3f2a2d3fbc590efdfff07fc9f9bdca12fb4c",
+    "rows": 44,
+    "pairs": 22,
+    "domains": 11,
+    "languages": {
+      "en": 22,
+      "zh": 22
+    },
+    "qualification": "NOT_QUALIFIED",
+    "sourceSplit": "train-candidate",
+    "dispatch": false
+  },
+  "scope": "NO_HOLDOUT_NO_MODEL_EVALUATION"
+}

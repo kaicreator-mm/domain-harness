@@ -1,0 +1,271 @@
+{
+  "schema": "dh-r52-formal-stage-evidence-reconciliation/v1",
+  "sourceHead": "c83fbc7c6781708c2c1ca49fcf54e7690d01d300",
+  "status": "ACTUAL_RECONCILIATION_CHECKS_PASS_NO_FORMAL_AGGREGATE_RELEASE",
+  "checks": [
+    {
+      "id": "successor-freeze-blob",
+      "pass": true
+    },
+    {
+      "id": "feedback-freeze-blob",
+      "pass": true
+    },
+    {
+      "id": "lawfreeze-freeze-blob",
+      "pass": true
+    },
+    {
+      "id": "active-policy",
+      "pass": true
+    },
+    {
+      "id": "nodes",
+      "pass": true
+    },
+    {
+      "id": "edges",
+      "pass": true
+    },
+    {
+      "id": "modes",
+      "pass": true
+    },
+    {
+      "id": "original-scopes",
+      "pass": true
+    },
+    {
+      "id": "successor-distinct",
+      "pass": true
+    },
+    {
+      "id": "successor-lock",
+      "pass": true
+    },
+    {
+      "id": "successor-strata",
+      "pass": true
+    },
+    {
+      "id": "successor-counts",
+      "pass": true
+    },
+    {
+      "id": "successor-not-original",
+      "pass": true
+    },
+    {
+      "id": "successor-negative",
+      "pass": true
+    },
+    {
+      "id": "feedback-prior",
+      "pass": true
+    },
+    {
+      "id": "feedback-registration",
+      "pass": true
+    },
+    {
+      "id": "feedback-manifest",
+      "pass": true
+    },
+    {
+      "id": "feedback-counts",
+      "pass": true
+    },
+    {
+      "id": "feedback-minimum",
+      "pass": true
+    },
+    {
+      "id": "feedback-consumption",
+      "pass": true
+    },
+    {
+      "id": "feedback-optimizer",
+      "pass": true
+    },
+    {
+      "id": "feedback-fit-pin",
+      "pass": true
+    },
+    {
+      "id": "post-update",
+      "pass": true
+    },
+    {
+      "id": "shift-negative",
+      "pass": true
+    },
+    {
+      "id": "law-manifest",
+      "pass": true
+    },
+    {
+      "id": "law-labels",
+      "pass": true
+    },
+    {
+      "id": "law-calls",
+      "pass": true
+    },
+    {
+      "id": "law-negative",
+      "pass": true
+    },
+    {
+      "id": "law-private-limit",
+      "pass": true
+    },
+    {
+      "id": "queue-manifest",
+      "pass": true
+    },
+    {
+      "id": "queue-split-identity",
+      "pass": true
+    },
+    {
+      "id": "queue-counts",
+      "pass": true
+    },
+    {
+      "id": "transfer-fits",
+      "pass": true
+    },
+    {
+      "id": "transfer-two-domains",
+      "pass": true
+    },
+    {
+      "id": "old-config",
+      "pass": true
+    },
+    {
+      "id": "transfer-parity",
+      "pass": true
+    },
+    {
+      "id": "transfer-negative",
+      "pass": true
+    },
+    {
+      "id": "formal-exclusion",
+      "pass": true
+    },
+    {
+      "id": "resource-identities",
+      "pass": true
+    },
+    {
+      "id": "resource-limits",
+      "pass": true
+    }
+  ],
+  "pins": {
+    "dag": {
+      "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+      "blob": "0573d169a38ee059d75f2165854495f88e17bd21"
+    },
+    "reg": {
+      "path": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json",
+      "blob": "81663a8986e597ec36aa9d762a9cd673d73b68f5"
+    },
+    "cross": {
+      "path": "examples/evolution/decision-model/r52-mode-crosswalk.json",
+      "blob": "1e2af0d4cc3fb708338609591946053c9b4045cc"
+    },
+    "successor": {
+      "path": "examples/evolution/decision-model/r5_2-p02-p06-successor-manifest.json",
+      "blob": "122691730a38347ebf228d94bbb53290ec92fcd8",
+      "freezeRef": "a457bf87252a7f7b958f200882916c52da68d2d5"
+    },
+    "feedback": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/manifest.json",
+      "blob": "565b6ef8ccc4b991e643a94e904f6855d8468146",
+      "freezeRef": "82a66ad8dea355187a7333644aef3d911a797748"
+    },
+    "collection": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/collection-receipt.json",
+      "blob": "59be4682bdf19bb9d898b396d7f2e6773055fb49"
+    },
+    "fit": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/fit-receipt.json",
+      "blob": "1205834228f60023c69285f4d893eb6fdeabc485"
+    },
+    "post": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/summary.json",
+      "blob": "27babab2e50fa62384ed558465ba6bf72a81ecf3"
+    },
+    "lawfreeze": {
+      "path": "examples/evolution/decision-model/r52-p07-original-law/freeze.json",
+      "blob": "ee5aa3a80d3d997ffc205566fbf08ae790b3906c",
+      "freezeRef": "1e0443f61341ae0141aa9b72b8c87f4372f4208d"
+    },
+    "law": {
+      "path": "examples/evolution/decision-model/r52-p07-original-law/summary.json",
+      "blob": "1eda6d1d031cb72ec66d900a1d51f00b1ee6bd78"
+    },
+    "queue": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-queue-reference-manifest.json",
+      "blob": "4f0accf30e2e8dbbd0c6fda5a8f0ebe0b0958726"
+    },
+    "freeze": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-transfer-freeze.json",
+      "blob": "7fdd32de8161b9ac9a7fb55f738a5c4386dae596"
+    },
+    "transfer": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-original-law-results/reconciliation.json",
+      "blob": "cae9af72f3e116babee94bf21319670b619add5f"
+    },
+    "resource": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/resource-summary.json",
+      "blob": "fe1e4ce381d5f0109d5133b2eee19b145111c41e"
+    }
+  },
+  "scopeFindings": [
+    {
+      "group": "P02/P06",
+      "disposition": "R52_AUTHORIZED_DISTINCT_SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE",
+      "actual": 11280,
+      "next": "Use authorized successor as scoped evidence. Map exact registered mode rows; do not claim old raw or old frozen tests, generalized solver or business witness."
+    },
+    {
+      "group": "P07",
+      "disposition": "ACTUAL_SELECTED_ACTION_UPDATE_AND_FRESH_CONDITIONAL_RETENTION_NEGATIVE",
+      "actual": {
+        "collection": 240,
+        "feedbackRows": 47,
+        "postUpdate": 480,
+        "retention": 320
+      },
+      "next": "Retain negative result. Retrospective supplemental law evaluation is not a full prefit formal stage certificate; original private family distribution unestablished. Explicit bounded compatibility disposition or prospective valid scope, no repeat proxy sweep."
+    },
+    {
+      "group": "D1-11",
+      "disposition": "TWO_ACTUAL_DISTINCT_DOMAIN_TECHNICAL_CHAIN_RECONCILED_NEGATIVE",
+      "actual": {
+        "fits": 3,
+        "reloads": 1016,
+        "newBridgeCalls": 80
+      },
+      "next": "Queue freeze explicitly excludes formal D1-11. Prefer research-only exact compatibility disposition or genuinely novel prospective registered scope; no unchanged refit just to relabel."
+    }
+  ],
+  "unchanged": {
+    "nodes": 68,
+    "edges": 116,
+    "overallComplete": 22,
+    "dm1Complete": 16,
+    "productQ": "NOT_ACCESSED",
+    "adoption": "NOT_AUTHORIZED",
+    "release": "NO"
+  },
+  "limits": [
+    "Actual connector readback and semantic reconciliation, not training, independent research, raw archive verification or qualification.",
+    "Frozen blob equality does not independently establish all historical partitions or artifact hashes.",
+    "No scope waiver, no formal closure or graph changes."
+  ]
+}

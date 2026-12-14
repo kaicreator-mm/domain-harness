@@ -1,0 +1,12 @@
+{
+  "id": "R57-DM3-05",
+  "status": "ADDITIVE_LOCAL_CONTRACTS_RECORDED_VALIDATOR_TEST_PASS",
+  "sourceHead": "670d9245742f13dd5f1dfc59af350085af060955",
+  "execution": "job_01M9Q7CX9D00CKQ945GWER93TT",
+  "exit": 0,
+  "registrySha256": "e60aecf643e62332228978999e160a907b777bed73b0ac725eea4a7313f5b858",
+  "result": "Four immutable local-only additive purpose contracts, three valid local preparation classifications, one bounded no-use fallback classification, forty rejected invalid requests including self-recomputed digest for an altered contract. Two source pins and deterministic snapshot verified.",
+  "method": "Record optional research and bounded no-use at exact scope granularity, with explicit original-witness non-substitution. A digest validates content identity but not membership: check the known registered contract as well as its digest. Keep local preparation distinct from actual provider invocation, student release, and production qualification.",
+  "limitations": "Read-only contract validator, not a dispatch or predecessor evidence consumer. Canonical registration integration, original required applicability, external provider needs and actual predecessor receipts remain unresolved. No aggregate ER02 closure, new provider calls, model training, GPU or authorization; DM2 M04-L2 restriction unchanged.",
+  "invalidation": "Changed scope, source, purpose, language, candidate, or authority requires a new immutable contract identity and affected evidence."
+}

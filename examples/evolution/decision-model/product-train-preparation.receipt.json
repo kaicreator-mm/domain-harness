@@ -1,0 +1,20 @@
+{
+  "schema": "dh-domain-template-preparation-receipt/v1",
+  "status": "CPU_PREPARATION_PASS_NOT_TRAINED",
+  "sourceHead": "a055b51abb642359c02624c7dd8a213eccf7725a",
+  "sourceTree": "9931c23fb97007d009ce743b93afdbdb612b4d8f",
+  "gatewayJob": "job_01M92G4FJ700YY72XBJ296C2RA",
+  "node": "24.21.0",
+  "tests": {
+    "passed": 4,
+    "total": 4
+  },
+  "trainRows": 80,
+  "families": 40,
+  "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f",
+  "trainSha256": "f5f5b41eaa9ccdcc49d84d01909e3f97dadfd6fe6f3ab26aec62d9f30a9b0713",
+  "planSha256": "e8921638581773d2ff965012bb8810fd76ba782073efdb819e03dc46a5e1b298",
+  "originalIntakeByteComparison": "IDENTICAL",
+  "pythonSyntax": "PASS_PREDECESSOR_ADAPTER",
+  "scope": "No GPU, no test labels, no product training. Temporary output reproducible from pinned GitHub inputs; no artifact depends on temporary host storage."
+}

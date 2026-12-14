@@ -1,0 +1,139 @@
+{
+  "schema": "dh-r59-experience-raw-status-overlay/v1",
+  "sourceHead": "c398e63324ba12374dc250cd2f209a28636b24d1",
+  "sourcePins": {
+    "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-01.json": "dae8e46c621c3afacfe3fe892ed675188c41f70a",
+    "examples/evolution/decision-model/r58-design/experience-recovery-raw-verification-01.json": "15e78da698e03483ae28c38204069a4af537095d",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-02.json": "a81980655009e889b9b648aa70239c62b2e80066",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-03.json": "3af399714936b43bc7fe575b9f373abee417ebb7",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-04.json": "ff15c42c89381283a7f81e551d15fb071b109b55"
+  },
+  "knownContext": 1202,
+  "priorDirectStatusOrContext": 94,
+  "newDirectStatusOnly": 6,
+  "totalDirectStatusOrContext": 100,
+  "remainingSourceOnly": 1102,
+  "records": [
+    {
+      "jobId": "job_01M9NA8CDA00JBDMAS28PCGWBR",
+      "source": [
+        1857,
+        7653256729
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "sourceReportedObservation": "er steps. Seven calibration margins for 18->42 recompute, selected0 (12/14 shallow, any escalation candidate11/14); no dynamic escalation gain. Actual terminal job_01M9NA8CDA00JBDMAS28PCGWBR EXIT0 22:24:40+08, elapsed11.300451s peak reserved5186MiB GPU0. New dev exact45/49/53/50/48 of56 (18/26/34/42 heads/18 LoRA), both-correct pairs20/22/25/22/22 of28, shallow LoRA paired gain3 loss0. F",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "lesson": "Depth escalation did not gain on this calibration panel; select only when paired gain warrants extra work."
+    },
+    {
+      "jobId": "job_01M9N8CP0A000F8CYT9BZ5JKTK",
+      "source": [
+        1857,
+        7652763139
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "sourceReportedObservation": "ozen34, CE head54 and suffix4 rank8 MLP LoRA54 optimizer steps, 24 adapter tensors nonzero B verified, same initial head/batches, 3 passes physical12. Terminal job_01M9N8CP0A000F8CYT9BZ5JKTK EXIT0 21:52:03+08 inactive success, elapsed12.758658s peak reserved4486MiB GPU0 released. D0/centroid/head/LoRA exact96/159/202/206 of288, falseActive192/27/19/17, missActive0/52/26/27. Head vs LoRA",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "lesson": "Report role-head and LoRA gains alongside falseActive and missActive, not exact alone."
+    },
+    {
+      "jobId": "job_01M9N7Q05V00EYB957XD8ATC2A",
+      "source": [
+        1857,
+        7652590656
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "sourceReportedObservation": "mentation43/48, new CE head42/48, CE LoRA44/48, whole old head24/48, D0-first CE fallback43/48. LoRA FP2 FN3 falseAsk0; matched new head FP4 FN5. Paired actual job_01M9N7Q05V00EYB957XD8ATC2A EXIT0: gain2 loss0 both correct42 both wrong4, LoRA EN23/24 ZH21/24, single24/26 multi18/20 ask2/2. Four remaining errors: example/practice confusion, declarative context overclassified, Chinese comm",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "lesson": "Paired gain/loss and language slices distinguish limited adapter benefit from aggregate score."
+    },
+    {
+      "jobId": "job_01M9N62SHA00E6W39KBTF2A64N",
+      "source": [
+        1847,
+        7652195737
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "sourceReportedObservation": "ical/frozen/joint/refit exact216/60/140/125/140 of256, multi70/6/39/32/39 of90, negation68/16/27/24/27 of82, F1 .953614/.489281/.842105/.808511/.842105. Paired job_01M9N62SHA00E6W39KBTF2A64N EXIT0: joint vs frozen197/256 same, gain8 loss23; refit256/256 identical. D0 vs frozen both correct121, D0-only95, frozen-only19, neither21. Oracle upper bound235/256 not achievable measured routing;",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "lesson": "A successful job can establish a negative method result; retain joint regression and refit parity."
+    },
+    {
+      "jobId": "job_01M9N61M5C00YT3QNJJXQH7XCT",
+      "source": [
+        1847,
+        7652195737
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "sourceReportedObservation": "03db7dee1fb01de8981a5b92d8dd21bbece34eee3012f003225f3fe1ec8f615, exact in-process reload only. Five actual CPU ridge solves (2 gate,2 full,1 adapted). Terminal job_01M9N61M5C00YT3QNJJXQH7XCT EXIT0 21:11:06+08, total30.193928s peak reserved7396MiB, GPU0, all queues terminal. Dev D0/lexical/frozen/joint/refit exact216/60/140/125/140 of256, multi70/6/39/32/39 of90, negation68/16/27/24/27 of82, F1 .953614/.489281/.842105",
+      "sourceReportedLesson": "Bind exact artifact, representation and process to replay; technical parity does not establish new semantic qualification.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "lesson": "In-process reload is not target-process reload; distinguish identity from qualification."
+    },
+    {
+      "jobId": "job_01M9N5PDDS00BCBSKKZWBZ8JEY",
+      "source": [
+        1847,
+        7652090796
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "sourceReportedObservation": ".988327 multi50/54 neg95/98 ask32/32 falseAsk3 missing9 extra0; ridge133/256 F1.773171 multi23/54 neg30/98 ask31/32 falseAsk4 missing73 extra113. Paired actual job_01M9N5PDDS00BCBSKKZWBZ8JEY EXIT0: both correct130, D0-only117, ridge-only3, neither6. D0 all9 errors English job_identity; zh128/128 en119/128; ridge zh62/128 en71/128. Keep D0 as research candidate, do not tune exposed dev or",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "lesson": "D0 advantage over ridge is substantial but English errors remain; do not tune exposed evaluation."
+    }
+  ],
+  "limits": [
+    "Status only, not raw semantic or model artifacts. Unknown local or unreferenced attempts outside denominator."
+  ],
+  "currentAttempt": [
+    {
+      "id": "R59-A03-03",
+      "outcome": "INITIAL_PR_FILENAME_ARGUMENT_SCHEMA_REJECTED",
+      "lesson": "Use repo_full_name for list_pr_changed_filenames and repository_full_name for get_pr_info."
+    },
+    {
+      "id": "R59-A03-04",
+      "outcome": "CORRECTED_PR_METADATA_READ_AND_EXACT_COMMIT_PATH_LOOKUP",
+      "lesson": "Large PR file list may omit desired changed paths; inspect exact commit."
+    },
+    {
+      "id": "R59-A03-05",
+      "outcome": "DESIGN_PROPERTY_ASSUMPTION_FAILED_THEN_CORRECTED",
+      "lesson": "Inspect schema keys before extracting gateAmendment; avoid undefined slice."
+    },
+    {
+      "id": "R59-A03-06",
+      "outcome": "SIX_GATEWAY_TERMINAL_STATUS_QUERIES_SUCCEEDED",
+      "lesson": "Record exact source pairs and distinct status versus reported semantics."
+    }
+  ]
+}

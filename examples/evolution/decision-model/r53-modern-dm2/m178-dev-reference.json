@@ -1,0 +1,98 @@
+[
+  {
+    "id": "m178-digitization-permit-missing-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate",
+    "split": "dev",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  }
+]

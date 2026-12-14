@@ -1,0 +1,904 @@
+{
+  "schema": "dh-cross-version-methodology-catalog/v1",
+  "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be",
+  "scope": "R4 through R5.5 curated cross-version lessons; earlier experiments inherited through source index and original references. Not a new active registry or qualification.",
+  "records": [
+    {
+      "id": "R4-01",
+      "version": "R4",
+      "topic": "设计审核与历史继承",
+      "trigger": "新 DAG 可能让模型实验成为交付主体或取消既有资格",
+      "observedEvidenceSummary": "R4 自我对抗发现 A1/A3/A5/A7 P0；先登记复用、真实残余、独立参考与实际后续消费；R4 历史25节点36边及原门槛继承。",
+      "method": "设计审查、执行、独立资格和发布分离；逐任务记录方法而非结束后补写。",
+      "applicability": "架构和 Task DAG 调整",
+      "contraindications": "同一会话对抗审核不是独立人员验收；旧技术 fixture 不是独立资格",
+      "action": "保留 prior mapping、原证据及受影响门，禁止为了满足参数目标训练",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r4Inheritance/head",
+          "sha256": "abd5492214fc6fa96932c6eab1270e935ac4fc24e34c13349c9a2de2fa7c71e5",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r4Inheritance/originalGates",
+          "sha256": "92e51d3a88401cbdc9ac99be875c1c0a70c4c702a0c9bbb0acaf523c816d53bf",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R4_REVIEW_RECORD.md",
+          "sha256": "3605260aa6e8994d296a06bbec0336ef39f2c7602fd99d37ee4c2a797d249f19",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "examples/evolution/decision-model/R4_B0_TECHNICAL_BASELINE.md",
+          "sha256": "8bddfadd8cd634710e4b5a4e213ab0e0dfbae04ed560d3bde8931a243130f37c",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R5-01",
+      "version": "R5",
+      "topic": "角色与目标",
+      "trigger": "模型需求尚未证明",
+      "observedEvidenceSummary": "R5 把 DM0 确定性能力、DM1 结构化剩余判断、DM2 领域语义和 DM3 辅助分开；DM1 不做语言适配。",
+      "method": "先证明残余决策，按角色分派，而非按模型大小分派。",
+      "applicability": "领域能力缺口明确",
+      "contraindications": "不能以合成模型能力替代原生授权或把语言职责塞进 DM1",
+      "action": "登记 scope、原生强基线、成本/覆盖及拒答边界",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/rolePolicy/DM1",
+          "sha256": "9575d713e546fe5e32051757d51aeed4894c7856a3d2a7b2685559e4a7aad2fb",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/rolePolicy/DM2",
+          "sha256": "d46547f33e20ec0b70561df75ae69ca0314d32b78db73bccaa558f2e5a4e46f8",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/rolePolicy/deterministic",
+          "sha256": "5e7655b140107451632dd9f6a2d6a8f8204bbc26021d8584b7dc3ab9148b0089",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R5-02",
+      "version": "R5",
+      "topic": "结构化模型组合",
+      "trigger": "存在多个可行机制",
+      "observedEvidenceSummary": "BR05 历史组合保留线性/统计/学习路线，原 Workshop 单独；不强制选胜者。",
+      "method": "形成适用边界组合，不做全局冠军排序。",
+      "applicability": "同任务、同可见信息、同成本口径",
+      "contraindications": "不同 scope 或任务复杂度不能横向排名",
+      "action": "先用最强原生/统计路线，有限预算比较学习路线",
+      "evidenceRefs": [
+        {
+          "path": "examples/evolution/decision-model/R5_DM1_TRAIN_DEPLOY_TEMPLATE.md",
+          "sha256": "08d8c85ae4ecf4b39978ad718bee3d19cbfd8260cd992619a609f98e5e3949a9",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R51-01",
+      "version": "R5.1",
+      "topic": "复用与范围",
+      "trigger": "历史模型/评价可能复用",
+      "observedEvidenceSummary": "原 scope、配方、运行时、消费和指标身份均需保持；新研究不能继承旧产品 Q。",
+      "method": "按组件与证据身份复用；变更只重验受影响部分。",
+      "applicability": "精确依赖匹配且范围兼容",
+      "contraindications": "不可将重放语义等同原始收据字节或产品认证",
+      "action": "先查既有模型和执行证据，再决定是否重训",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_1DM1/scopePolicy",
+          "sha256": "366deabb32a9a2a600f9a178d777a331ad2548f7c812cf9e133522207eab9028",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "examples/evolution/decision-model/R5_1_DM1_REUSE_AND_TRANSFER_METHOD.md",
+          "sha256": "ae7d17f9453bf726402dfd3c57c22389e8a852ecbf72246dd5460b4cdabfe677",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R51-02",
+      "version": "R5.1",
+      "topic": "参考数据覆盖",
+      "trigger": "满足数量却缺乏区分力",
+      "observedEvidenceSummary": "P02 最初正购买最优仅2/80、6/80、1/80，重构后32/80、16/80、40/80；P06 参考可能返回不等于模型实际到达。",
+      "method": "先验证任务机制覆盖和可判别性，再封存参考；固定样本数不是充分条件。",
+      "applicability": "受控决策/模拟参考设计",
+      "contraindications": "不可把定向分布当真实频率，把可能结果当观测反馈",
+      "action": "覆盖正例、零行动、拒答、预算对照及真实到达路径",
+      "evidenceRefs": [
+        {
+          "path": "examples/evolution/decision-model/R5_1_DM1_REUSE_AND_TRANSFER_METHOD.md",
+          "sha256": "ae7d17f9453bf726402dfd3c57c22389e8a852ecbf72246dd5460b4cdabfe677",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R51-03",
+      "version": "R5.1",
+      "topic": "模型家族与资源",
+      "trigger": "结构化输入机制不同",
+      "observedEvidenceSummary": "R5.1 登记多种模型家族，方法文档记录32资产、96候选和144控制独立面板；资源分别测量。",
+      "method": "以结构类型和决策机制选候选，保留强控制；模型体积、加载、暖推理、全 Workflow 分开计量。",
+      "applicability": "结构化模型的同形状可比任务",
+      "contraindications": "不可用稀疏图推断任意图；不能把共享进程 RSS 当模型占用",
+      "action": "先固定候选/控制、输入形状和目标预算再执行",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_1DM1/familyPlan",
+          "sha256": "a2c9425571e8811cbad681898c03f9bd2fed5f0d77b3497c239a255a87573831",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "examples/evolution/decision-model/R5_1_DM1_REUSE_AND_TRANSFER_METHOD.md",
+          "sha256": "ae7d17f9453bf726402dfd3c57c22389e8a852ecbf72246dd5460b4cdabfe677",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R52-01",
+      "version": "R5.2",
+      "topic": "证据兼容与独立性",
+      "trigger": "旧原始收据无法取得",
+      "observedEvidenceSummary": "4700历史轨迹、8620语义步重现；原始收据字节未核对。Owner 仅接受研究基线兼容。",
+      "method": "分别记载原始证据、重放语义、当前授权；禁止静默替代。",
+      "applicability": "已有历史执行与精确候选",
+      "contraindications": "重放不能冒充原始收据或扩大正式资格",
+      "action": "记录缺口并采用已授权的限定研究兼容或新参考",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_2Execution/p02p06ResearchSuccessor",
+          "sha256": "c3f87efccb1e7cc8db1f3d237a6317d84a0dda86d889508c8143d373d89e5fe7",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R52-02",
+      "version": "R5.2",
+      "topic": "共享生成与迁移",
+      "trigger": "同一训练核心能运行但收益未知",
+      "observedEvidenceSummary": "两域迁移1040 SDK调用、6个队列对照均无正效用；旧资产和消费保持一致。",
+      "method": "共享核心技术通过不代表新领域效用；先验证新任务机制。",
+      "applicability": "复用训练/运行核心与独立领域适配",
+      "contraindications": "不得从可执行或局部预测推断业务收益",
+      "action": "保留原路线和新领域强控制，按实际成本裁决",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_2Execution/scopedDomainTransfer",
+          "sha256": "9f6dfd9e5198e5541a5e40a5dee30e205622952b74a85b6db002a2609846f293",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R52-03",
+      "version": "R5.2",
+      "topic": "工具消费与语义权威",
+      "trigger": "JSON正确但语义或工具使用失败",
+      "observedEvidenceSummary": "紧凑 PROPOSE/ADVISE 技术训练出口120条，88原生工具收据；教师强制回放不证明自主提议能力。",
+      "method": "把权限、计算、工具绑定留给宿主；提议与真实结果后的解释分阶段评价。",
+      "applicability": "领域动态内容、工具辅助任务",
+      "contraindications": "模型不得自报权威金额、授权或副作用",
+      "action": "以实际调用、绑定结果、解释一致性和拒答分别评分",
+      "evidenceRefs": [
+        {
+          "path": "examples/evolution/decision-model/R5_2_DM2_REUSE_AND_ADAPTATION_METHOD.md",
+          "sha256": "454c37cfda6a51416bfc6aa85a0fab6878e08ae5ea1c42a3c9d17ed92b205fef",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R52-04",
+      "version": "R5.2",
+      "topic": "反馈驱动进化",
+      "trigger": "已收集模型实际执行反馈，拟增加更新",
+      "observedEvidenceSummary": "P07实际收集240，47有观察、193排除、25贡献家族；更新后480次评价，shiftPositiveUtility=false，原规律保持未建立。",
+      "method": "区分观察、未观察和反事实；反馈选择偏差先处理，比较冻结基线与等预算旧数据回放；保留真正负收益。",
+      "applicability": "可追溯授权行为和真实反馈",
+      "contraindications": "未观察不得补造标签；代理 retention 不能替代原规律保留，不允许自主在线更新",
+      "action": "反馈先经合法绑定与谱系审计，冻结新评价并按业务效用裁决",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_2Execution/p07ScopedFeedback",
+          "sha256": "dc8b5334d0b72bdb218b492bb8a80ae8a5cac47a6e067fff7b6f8030673dbce4",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R53-01",
+      "version": "R5.3",
+      "topic": "领域优先选型",
+      "trigger": "候选模型数量增长",
+      "observedEvidenceSummary": "三模型研究组合为 MiniCPM5-2B、Gemma 4 12B、MiniCPM5-15B-A2.5B；目标不是通用最强模型。",
+      "method": "以领域机制、资源约束和可复用证据决定候选；避免模型×领域×方法笛卡尔穷举。",
+      "applicability": "明确的研究 scope 和资源预算",
+      "contraindications": "元数据准入不等于下载、原生执行、业务资格",
+      "action": "先最小适合候选、再有依据扩展容量/架构",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_3DomainFirst/objective",
+          "sha256": "82d9c7dbffaa0df703a534c31446eb5b8f10d99537b53df8bfa12bdd7878e6ae",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_3DomainFirst/scopeFamilyRule",
+          "sha256": "c0d048d33a8bd17c866a99b3eebebd00fe6576c7b04090408dda19c2571e1df1",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_3DomainFirst/threeModelPortfolio",
+          "sha256": "ea5456587d09c6ae98b0ef3c095bc81a5cea95f86cce3bdbef79d4279c3f47c9",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R53-02",
+      "version": "R5.3",
+      "topic": "量化与原生等价",
+      "trigger": "离线梯度正确但原生扰动不一致",
+      "observedEvidenceSummary": "M174 未模拟激活量化的绝对和非零扰动验证失败；M175 针对小输出位置复现特定量化路径后通过。",
+      "method": "量化内核与 batch/输出位置决定计算合同；有限差分正确不代表原生参数更新正确。",
+      "applicability": "精确架构、内核和运行时指纹",
+      "contraindications": "不得外推到其他 GPU、量化格式、MMQ 或批形状",
+      "action": "执行 scale=0、非零扰动、实际重载与资源验证",
+      "evidenceRefs": [
+        {
+          "path": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+          "sha256": "f07c84a6c976bd8d7eae8f3daea4f8080c80347c05615abd0a28ff8d6393fae0",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R54-01",
+      "version": "R5.4",
+      "topic": "技术准入与调度",
+      "trigger": "领域数据阻塞而模型技术可验证",
+      "observedEvidenceSummary": "R5.4 分离技术准入和领域实验许可；保留 E67 阻塞与原产品门槛。",
+      "method": "让互不依赖的技术任务并行，真实业务/训练仍需各自前驱与预算。",
+      "applicability": "精确模型身份、原生资源和当前许可",
+      "contraindications": "技术 fixture 不可提升为业务证据",
+      "action": "查已登记模型、原生 recipe、预算与失败停止条件",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_4DM2/policyDelta",
+          "sha256": "a2824fcf8f790fd3a6f5230766dbaa9df487156bf005d02117c0b234992410dc",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "examples/evolution/decision-model/R54_DM2_FIRST_JOINT_EVOLUTION_PRIORITY.md",
+          "sha256": "055ee545e8dd6fee6b2cd9bbc2eaf918b441a899139f7825125d295c8e77058a",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R54-02",
+      "version": "R5.4",
+      "topic": "经验合同",
+      "trigger": "重复下载、编译或验证",
+      "observedEvidenceSummary": "R5.4 已建立19字段模型处理合同和 E68 扩展；已有加载器、消费者、迁移规则。",
+      "method": "复用现有 Experience registry/contract；精确依赖变更只触发受影响回归。",
+      "applicability": "已有配方与已核验精确证据",
+      "contraindications": "不能用 fixture、未知依赖或失效证据自动放行",
+      "action": "记录问题、假设、方案、实际结果、失败恢复、适用范围、失效规则",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_4DM2/experience",
+          "sha256": "b216bf1f232d6353c179b58619289797ef6d71a93e8754b420fc01ffcf916e1c",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "examples/evolution/decision-model/model-processing/experience-registry.json",
+          "sha256": "391d7d7d9e2a48e2e649e078c3e195bdfd10f70b47c88c71489c557838aad880",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "examples/evolution/decision-model/model-processing/experience-registry-e68.json",
+          "sha256": "4d8891b1a02493a87e96bdb46788c8faaa8436f26510daefd7982869d2c04dc3",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-01",
+      "version": "R5.5",
+      "topic": "模拟域研究",
+      "trigger": "真实业务来源 E67 阻塞",
+      "observedEvidenceSummary": "Owner 冻结12域、60000样本目标；模拟研究允许，但实际执行、原资格与发布边界不变。",
+      "method": "模拟数据验证方法与受限领域机制；保留真实数据合同，不静默豁免。",
+      "applicability": "SYNTHETIC_DOMAIN_RESEARCH",
+      "contraindications": "生成数不能冒充封存/实际执行；不声称真实客户收益",
+      "action": "明确 Train/Cal/Dev/Test、场景族及单域准入",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/policy",
+          "sha256": "7c12f825c2a9f59d276a279ba422c9e55b9eae9a820199b03d314259a97f0c84",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_R5_5_DM2_FREEZE.md",
+          "sha256": "6482954fe9427afcd2d7cb90db38e3e9b2dcd444232fc44b2e5cbf75fa49a91c",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-02",
+      "version": "R5.5",
+      "topic": "外部生成与原生验证",
+      "trigger": "Gemini 数据不完整或来源阻塞",
+      "observedEvidenceSummary": "B001–B006 分批接收、修复、谱系筛查及原生回放；B006实际2400/2400，累计生成37800，仍非语义封存。",
+      "method": "来源不可访问先提供 source-only 包；数据作者与原生验证分工；保留批次不可变身份与拒绝原因。",
+      "applicability": "外部生成的合成候选",
+      "contraindications": "原生数值相符不等于语义标签正确；不可自动准入",
+      "action": "按不可变文件ID/hash接收、校验/隔离、回放，独立核定语义",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/geminiB001/b006NativeCompletion",
+          "sha256": "abfd0567480dfc5c8ab3c35acfe2f8f81c274dee9f2bae0576c44bb4bfc7f672",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/geminiB001/b002B003NativeCompletion",
+          "sha256": "d51814690dadd1422bdfca523175cc4460b0fb5b0d34a56293cb4bef6a988ea8",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/EXPERIENCE.md",
+          "sha256": "d41f1374c2ee6c69b423d627dc1743b15255a1066a8c4111ebf102ee4d0890d4",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-03",
+      "version": "R5.5",
+      "topic": "领域多机制与原生控制",
+      "trigger": "确定性基线可能足够",
+      "observedEvidenceSummary": "12域各有不同 typed workflow 和原生控制；Catalog pilot64 CPM2 接口负结果，不建立业务见证。",
+      "method": "同信息强 D0、基模和有限替代；先解决具体接口与语义缺陷。",
+      "applicability": "当前 scope、同一输入合同和预算",
+      "contraindications": "不得以 native facts、金标焦点或 grammar 成功冒充语义成功",
+      "action": "阶段化编译、拒绝/失败计数、真实工具与结果绑定",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/pilot64CPM2Actual",
+          "sha256": "82e7374d68d72f54e2433bc8de5c4b7360675846dab87146b1e73dd2c6ea0db7",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/portfolioE2E",
+          "sha256": "e95b5574676331c4963eab597b4baa83ec4a19086d514f7d2b99dcbf247ed114",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-04",
+      "version": "R5.5",
+      "topic": "候选对照与失败保留",
+      "trigger": "工程选择结果看似有优势",
+      "observedEvidenceSummary": "三模型工程选择及端到端对照均未取得正式资格；Gemma 独立接受的是负证据，未证实因果参数缺口。",
+      "method": "评价分离选项能力、接口、完整业务、参考和资格；不因单项胜率推断应该微调。",
+      "applicability": "同一 scope、评价信息与任务机制",
+      "contraindications": "ACCEPT_SCOPED 负证据不等于模型通过",
+      "action": "保留全部基线与负结果，只有明确可训练缺口才进入适配",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/portfolioSelection",
+          "sha256": "85dc5bb16024c6c00a64c2953762bf1b965e98b33d85cf5dc4a2503671fd5b58",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/gemmaPilot64IndependentSemanticReview",
+          "sha256": "6d6abaf8a049546105e62c16cc30fb9199462c952df843b5685d306b933a0963",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-05",
+      "version": "R5.5",
+      "topic": "语义监督与谱系",
+      "trigger": "标签/模板跨批次污染",
+      "observedEvidenceSummary": "独立 source-only 极性标注仅限来源核定；角色冲突、可见标签及近重复需要隔离；Residual-01 重建参考仍限定诊断。",
+      "method": "先验证语义、完整家族与声明身份；来源作者、评价参考、执行及打分权限分别记录。",
+      "applicability": "多批次多语言语义候选",
+      "contraindications": "exact hash 不证明语义正确；不能凭不完整标签启动正式 fit",
+      "action": "检查精确/掩码/结构化和机制谱系，保留 quarantine",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/polaritySourceIndependentAnnotation",
+          "sha256": "4f18b9afcc69a64519c88c47ba5b54951d7b9b9717f9af7a5ee0086d4189cc19",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01IndependentConsumption",
+          "sha256": "2ae61a0156f1a1dcdd2a5e45c47c42719dc6ab413b5f0560db68be2b3857e5b0",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/trainRoleConflictQuarantine",
+          "sha256": "e16ca5b11a8cdfa252c40477d14841cba9b3a3d17be95d4c2bfc810f3d844e9d",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-06",
+      "version": "R5.5",
+      "topic": "ADAPT04 内部适配",
+      "trigger": "训练损失改善但新评价退化",
+      "observedEvidenceSummary": "Gemma FFN rank4技术更新及原生重载通过，48个新表达的实测支持位与完整组未获益，Adapter 不合格。",
+      "method": "技术适配可行与语义迁移分离。",
+      "applicability": "同基模、同冻结配对评价",
+      "contraindications": "不因此否定所有 Gemma/LoRA；不在评分面板上重训",
+      "action": "检查监督分布与目标，再为新假设冻结新评价",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt04ActualFitAndNativeReload",
+          "sha256": "888f6dabc66b2b5d8c17f6844f8303aefbf59ca75702618cf27f0781766fe7de",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt04MatchedFreshEvaluation",
+          "sha256": "4bc622dd27959854c51452c809ebfcd833c189aecfad5edc737b80f7b48d9e99",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-07",
+      "version": "R5.5",
+      "topic": "ADAPT05 原子目标",
+      "trigger": "联合生成难以归因",
+      "observedEvidenceSummary": "四标签原生 token/EOG 校验、原生捕获和输出头配对技术更新通过；原子目标帮助分辨每证据错误。",
+      "method": "在因果正确的粒度上监督并验证原生 token 契约、有限差分、scale0与非零重载。",
+      "applicability": "模型原子证据判断",
+      "contraindications": "技术通过不等于完整声明/业务通过",
+      "action": "先做独立接口/捕获回归，再比较原子与联合输出",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt05AtomicObjectiveEntry",
+          "sha256": "8b99b30d54719e185390c57060196ace542c43c5dd87a4a2da759b93a9dd33db",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt05ActualMatchedAtomicFit",
+          "sha256": "86cf420197247e799999a72c9dac220324d70b9b28765210fdea2df1bd47fef2",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-08",
+      "version": "R5.5",
+      "topic": "ADAPT05 盲态与坍缩",
+      "trigger": "参考盲态 HOLD 或高总体命中",
+      "observedEvidenceSummary": "经 Owner 授权非严格盲研究，1850位中 I=1712；普通 Adapter 1718/1850，反对/不确定0；加权没有实质净收益。",
+      "method": "盲态降级需明确授权；报告多数类、分层召回及完整组，不以总体命中晋级。",
+      "applicability": "限定研究诊断",
+      "contraindications": "评分后面板不再是 prospective；不能声称严格独立或正式 test",
+      "action": "修订新的监督，保留失败；停止盲目 rank/步数扩张",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt05NonStrictBlindResearchEvaluationActivation",
+          "sha256": "480b9d48f7c0976ff08e2b836e999cdf0d438faecbe5129790a8b80fa3bbe990",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt05NonStrictBlindResearchEvaluationActual",
+          "sha256": "8d9ba46016e829724f9cb19c181cc440748c865baacfdc5dcab810e5c70b1f8d",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-09",
+      "version": "R5.5",
+      "topic": "ADAPT06 输入合同",
+      "trigger": "训练和评价请求声明结构不同",
+      "observedEvidenceSummary": "240历史训练使用 id/kind/meaning、1850评价使用 claimKey/claim；128配对坐标在512次实际判断中显示格式敏感；统一 compiler 6/6 测试。",
+      "method": "训练/评价/消费由同一语义合同编译，身份和语义漂移 fail-closed。",
+      "applicability": "已登记声明与同一业务含义",
+      "contraindications": "格式差异不能认定历史失败唯一根因；不重算旧成绩",
+      "action": "先修合同、做单变量配对、再冻结新数据",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt06SemanticContrastAndCanonicalClaimContract",
+          "sha256": "e1ae746adddea78726d223fc1f71ca427f6c0963a3b2893d3822d422d85704f5",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-10",
+      "version": "R5.5",
+      "topic": "ADAPT06 四类风险目标",
+      "trigger": "缺失 U、类别偏斜及误判成本",
+      "observedEvidenceSummary": "新96样本四类均衡，普通和成本目标各12次更新；新128评价66/66/70，实际合成代价0.6875/0.8125/0.7578，全部完整组0/16。",
+      "method": "训练收益必须在新评价上检查跨声明和误判代价；合成矩阵仅作研究假设。",
+      "applicability": "可训练的四类机制",
+      "contraindications": "不能将训练损失下降、同类改善或假设成本称为业务收益",
+      "action": "分组、跨机制评价，保留两个负结果",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt06ActualBalancedRiskObjectiveFit",
+          "sha256": "e3186f5496829e8f0e1b1f8e8d9829040f8411b04d2754d2ecb54fa9af849932",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt06ProspectiveCanonicalSemanticTransfer",
+          "sha256": "f71e36eaf51809566b8ed0e2f6a135893ec52ed39d3aee6159e88c316b915ce5",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-11",
+      "version": "R5.5",
+      "topic": "ADAPT07 内部表示",
+      "trigger": "输出头多次适配收益低",
+      "observedEvidenceSummary": "96训练坐标七层捕获；Block29 group-out80/96、claim-out76/96，原生45/96。首次 token 轴断言停止，修正后最终捕获逐字节一致。",
+      "method": "先用训练池分组探针诊断表示；检查 native graph token 轴，优先更轻适配。",
+      "applicability": "精确模型层与捕获合同",
+      "contraindications": "探针可分性不等于因果理解或独立泛化；不得用评分面板选择层",
+      "action": "冻结候选特征与头，在全新反例检验",
+      "evidenceRefs": [
+        {
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt07-layer-actual/probe-result.json",
+          "sha256": "9ebfe8968bd412d49bef7cfe10ca8bf1867ef73b35c8fc8dee25b43f631f95ff",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt07-layer-actual/success/receipt.json",
+          "sha256": "9f69c1ec0770f97bd33fd88e2796aa7949c51ef94c7c7f320cbee90e876d8b0a",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-12",
+      "version": "R5.5",
+      "topic": "ADAPT07 轻量头与反词汇捷径",
+      "trigger": "分组探针有较高准确率",
+      "observedEvidenceSummary": "两个10,240参数类中心头用96训练特征冻结；新64反例词袋19、原生26、Block29 31、最终24；Block29同时正确9/16极性配对，I→O13/16，U→O8/16。",
+      "method": "通过同词汇、互换权威关系的反例检验语义迁移；分解相关性、时效、极性、确定性作为下一假设。",
+      "applicability": "当前 Catalog 研究 scope",
+      "contraindications": "不能以配对能力或中层可分性提升为四类完整能力；分解方案尚未实施",
+      "action": "保留冻结头，新的训练监督和 prospective 面板；不继续调已评分反例",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt07LightweightReadoutAndContextControlEntry",
+          "sha256": "242eddd1a83438959721e381e0a6a35c41e21e6edc349939e9f7106c89966f94",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt07ActualContextHeadComparison",
+          "sha256": "7231ecc96972214549c2902c2537450c373981100633fe217a862b05306335f9",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-13",
+      "version": "R5.5",
+      "topic": "后端适用边界",
+      "trigger": "GPU 占用或换后端",
+      "observedEvidenceSummary": "CPU8历史坐标：Block29 8/8一致，final6/8，原生5/8；即使特征 cosine 高也不能保证分类一致。",
+      "method": "后端是模型身份的一部分；CPU 可以推进技术诊断，不自动替代 GPU 评价。",
+      "applicability": "相同权重但执行后端改变",
+      "contraindications": "不能抢占实际GPU任务；小样本不代表广泛后端等价",
+      "action": "固定输入、模型、头和阈值做后端配对；分后端维护证据",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt07CpuBackendParityPilot",
+          "sha256": "883df56cb6d9237be89b3148ceea5b43f568722af7fda4af2562b8d1e09f070e",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-14",
+      "version": "R5.5",
+      "topic": "静态前缀裁剪",
+      "trigger": "任务只使用早期表示",
+      "observedEvidenceSummary": "42→30层保留273/381张量逐字节一致，8历史CPU样本 Block29 exact；1.561→1.216GB。",
+      "method": "先验证消费的表示边界，能复用精确前缀就不重训。",
+      "applicability": "同一 GGUF 结构与静态特征头",
+      "contraindications": "不是自适应退出，不能泛化到 GPU 或尚未通过的业务任务",
+      "action": "验证逐张量哈希、模型加载、同后端特征及性能",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt07Prefix30CpuTechnicalPilot",
+          "sha256": "4b7b15a21cdbcd40ceaa94936df1b030c51be271b752fdc38329fbd15463c743",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-15",
+      "version": "R5.5",
+      "topic": "分类专用计算图",
+      "trigger": "不需要词表生成",
+      "observedEvidenceSummary": "LAST池化跳过词表投影，8条特征 exact、词表节点0、logits buffer null；单次CPU耗时31.82→24.39→19.89s。",
+      "method": "优先复用原生已有能力，减少不消费的计算；性能与质量分别验证。",
+      "applicability": "同后端、静态前缀、分类任务",
+      "contraindications": "原词表权重仍存储加载；非同时重复基准，不声称GPU收益或业务准入",
+      "action": "实际图节点、缓冲区、完整端到端对照；语义先于性能",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt07PrefixPoolCpuTechnicalPilot",
+          "sha256": "a6d9854ea024c0b52c91935ba5c14c0515c453b5d626ca9b85367640e7f88b9d",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    },
+    {
+      "id": "R55-16",
+      "version": "R5.5",
+      "topic": "失败恢复与可复现",
+      "trigger": "SSH/资源/解析/归档错误",
+      "observedEvidenceSummary": "ADAPT05 transport/lock、ADAPT07 axis stop、池化评分 regex 与 tee 掩盖退出、Git 忽略日志均有记录。",
+      "method": "区分未启动、执行失败、评分失败和归档失败；只重做失败阶段，保留负面记录。",
+      "applicability": "实际实验多阶段执行",
+      "contraindications": "不得把 job 成功或代码编译当语义通过；不可绕过资源/授权",
+      "action": "fail-closed、pipefail、逐阶段证据、原始日志Drive回读和Git哈希",
+      "evidenceRefs": [
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt05NonStrictBlindResearchEvaluationActivation",
+          "sha256": "480b9d48f7c0976ff08e2b836e999cdf0d438faecbe5129790a8b80fa3bbe990",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt07PrefixPoolCpuTechnicalPilot",
+          "sha256": "a6d9854ea024c0b52c91935ba5c14c0515c453b5d626ca9b85367640e7f88b9d",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        },
+        {
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "pointer": "/r5_5DM2/executionEvidence/domains/catalog/residual01Adapt07ActualContextHeadComparison",
+          "sha256": "7231ecc96972214549c2902c2537450c373981100633fe217a862b05306335f9",
+          "sourceHead": "07e3e75a82e8190801afb3181b7390a8b036f4be"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "scope, model, input contract, runtime, hardware, budget or reference changes as applicable"
+      ]
+    }
+  ]
+}

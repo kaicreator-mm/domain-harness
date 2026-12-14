@@ -1,0 +1,1407 @@
+{
+  "schema": "dh-r58-attempt-experience-backfill/v1",
+  "sourceHead": "25037be684830711c94ff3787a12ab2bb60b8629",
+  "scope": "R5.8 observable primary issue timeline from initial design through L01 focused review, plus current actual L01 jobs; inherited R5.5–R5.7 receipts remain source-only.",
+  "policy": {
+    "recordEveryAttempt": true,
+    "includeFailuresNegativeResultsBlockedAbortedRetriesAndSuccess": true,
+    "identity": "one durable job ID per execution; issue event ID for non-job attempts; deduplicate without collapsing failed attempt and recovery",
+    "required": [
+      "goal",
+      "method or exact source",
+      "result and evidence",
+      "lesson and reuse boundary",
+      "recovery link where applicable"
+    ],
+    "unknown": "Mark UNKNOWN or NOT_REQUERIED, never infer success or rerun solely to backfill.",
+    "progress": "No DAG credit for experience index; no change to production or execution authority."
+  },
+  "historicalEventCount": 38,
+  "historicalReferencedJobCount": 39,
+  "currentActualJobCount": 4,
+  "events": [
+    {
+      "eventId": "issue-1847-7671544057",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7671544057",
+      "stage": "DESIGN",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_DIRECTED_RESEARCH_CONVERGENCE_DESIGN_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QK8VP000FJBJJP2QX71DJV"
+      ],
+      "existingExperienceIds": [
+        "R58-DESIGN-01"
+      ],
+      "lesson": "Initial design and CPU fixture do not establish independent acceptance; keep HOLD and required corrections.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7671577634",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7671577634",
+      "stage": "DESIGN",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_DIRECTED_RESEARCH_CONVERGENCE_DESIGN_REVIEW",
+      "verdicts": [
+        "VERDICT=HOLD",
+        "P0=0; P1=2; P2=2"
+      ],
+      "jobIds": [
+        "job_01M9QK8VP000FJBJJP2QX71DJV"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Initial design and CPU fixture do not establish independent acceptance; keep HOLD and required corrections.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7671891696",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7671891696",
+      "stage": "DESIGN_DELTA",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_TWO_P1_FOCUSED_DELTA_ACCEPTANCE",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QMR2MZ00PT79KSA95QEPPP"
+      ],
+      "existingExperienceIds": [
+        "R58-DESIGN-02"
+      ],
+      "lesson": "Freeze exact manifests, resolve active leaves, distinguish actual-artifact dependencies from limitation reconciliation, and activate only accepted scope.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7671961875",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7671961875",
+      "stage": "DESIGN_DELTA",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_TWO_P1_FOCUSED_DELTA_ACCEPTANCE",
+      "verdicts": [
+        "VERDICT=ACCEPT_SCOPED_DESIGN",
+        "P0=0; P1=0; P2=0 outstanding within this design delta."
+      ],
+      "jobIds": [
+        "job_01M9QMR2MZ00PT79KSA95QEPPP"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Freeze exact manifests, resolve active leaves, distinguish actual-artifact dependencies from limitation reconciliation, and activate only accepted scope.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7672027053",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7672027053",
+      "stage": "DESIGN_DELTA",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_OWNER_CONFIRMATION",
+      "verdicts": [],
+      "jobIds": [],
+      "existingExperienceIds": [],
+      "lesson": "Freeze exact manifests, resolve active leaves, distinguish actual-artifact dependencies from limitation reconciliation, and activate only accepted scope.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7672171730",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7672171730",
+      "stage": "A01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A01_MANIFEST_AND_INVENTORY_ACCEPTANCE",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QNDQ0800P6JYP90VF7WND9"
+      ],
+      "existingExperienceIds": [
+        "R58-A01-PREP-02"
+      ],
+      "lesson": "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7672410320",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7672410320",
+      "stage": "A01",
+      "headline": "A01 targeted evidence addendum to #1847/7672171730 (same candidate manifest and source tree). Exact head 97326d625a8869dc449d6676cd77e9cdc406e55c. Gateway connection restored job_01M9QPTYQ500FRX16CQWFAF1WV EXIT0, GPU idle 0/16384MiB. Pending metadata coverage verification job_01M",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QPTYQ500FRX16CQWFAF1WV",
+        "job_01M9QPW64200AANJ9CVHY8AT7Z"
+      ],
+      "existingExperienceIds": [
+        "R58-A01-PREP-03"
+      ],
+      "lesson": "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7672609953",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7672609953",
+      "stage": "A01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A01_LOCAL_CACHE_METADATA_DELTA",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QQMS1M0077KZAR5KCMS9K4",
+        "job_01M9QQN8TZ00TEN0SM93MEP50W"
+      ],
+      "existingExperienceIds": [
+        "R58-A01-PREP-04"
+      ],
+      "lesson": "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7672691802",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7672691802",
+      "stage": "A01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A01_DRIVE_SOURCE_IDENTITY_DELTA",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QQX6AV007K6DDGT8RPNHTH"
+      ],
+      "existingExperienceIds": [
+        "R58-A01-PREP-05"
+      ],
+      "lesson": "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7672778254",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7672778254",
+      "stage": "A01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A01_MANIFEST_AND_INVENTORY_ACCEPTANCE",
+      "verdicts": [
+        "VERDICT=ACCEPT_SCOPED",
+        "P0=0; P1=0; P2=0 outstanding for the bounded A01 inventory/review scope."
+      ],
+      "jobIds": [
+        "job_01M9QNG76W00GPX2F6KP7BRXD2",
+        "job_01M9QNDQ0800P6JYP90VF7WND9",
+        "job_01M9QPW64200AANJ9CVHY8AT7Z",
+        "job_01M9QQN8TZ00TEN0SM93MEP50W",
+        "job_01M9QQX6AV007K6DDGT8RPNHTH"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7672938550",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7672938550",
+      "stage": "A01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A01_FORMAL_CLOSEOUT",
+      "verdicts": [],
+      "jobIds": [],
+      "existingExperienceIds": [
+        "R58-A01-CLOSE-01"
+      ],
+      "lesson": "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7673090394",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7673090394",
+      "stage": "SUCCESSOR_PREP",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_E01_PURPOSE_MANIFEST_INDEPENDENT_ACCEPTANCE",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QS3RK7005K1T3WEQPHPC9K"
+      ],
+      "existingExperienceIds": [
+        "R58-SUCCESSOR-PREP-01"
+      ],
+      "lesson": "Prepare independent frontiers in parallel, consolidate reviews without weakening exact scope, and keep candidate status until freeze.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7673542141",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7673542141",
+      "stage": "SUCCESSOR_PREP",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_B01_SCOPE_MANIFEST_INDEPENDENT_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QTW69K0097F6E8VKCAC85H",
+        "job_01M9QTVR4V004R4HMXJCXX8FGR"
+      ],
+      "existingExperienceIds": [
+        "R58-SUCCESSOR-PREP-02"
+      ],
+      "lesson": "Prepare independent frontiers in parallel, consolidate reviews without weakening exact scope, and keep candidate status until freeze.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7673697076",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7673697076",
+      "stage": "SUCCESSOR_PREP",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A02_B01_E01_COMBINED_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QVD09Z00PC068PZX95EFGT"
+      ],
+      "existingExperienceIds": [
+        "R58-A02-PREP-03"
+      ],
+      "lesson": "Prepare independent frontiers in parallel, consolidate reviews without weakening exact scope, and keep candidate status until freeze.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7673765470",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7673765470",
+      "stage": "SUCCESSOR_PREP",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A02_B01_E01_COMBINED_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [
+        "VERDICT=APPROVE_EXACT_MANIFEST",
+        "P0=0; P1=0 manifest defects; P2=0 manifest defects. Mandatory implementation gaps below are not waived.",
+        "VERDICT=APPROVE_EXACT_MANIFEST",
+        "P0=0; P1=0 manifest defects; P2=1 bounded historical-status clarification.",
+        "VERDICT=ACCEPT_SCOPED",
+        "P0=0; P1=0; P2=0 for bounded E01 contract artifact."
+      ],
+      "jobIds": [
+        "job_01M9QVD09Z00PC068PZX95EFGT",
+        "job_01M9QTW69K0097F6E8VKCAC85H",
+        "job_01M9QS3RK7005K1T3WEQPHPC9K"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Prepare independent frontiers in parallel, consolidate reviews without weakening exact scope, and keep candidate status until freeze.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674002795",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674002795",
+      "stage": "A02",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_E01_CLOSEOUT_AND_A02_ACTUAL_VERIFICATION_DELTA",
+      "verdicts": [],
+      "jobIds": [],
+      "existingExperienceIds": [
+        "R58-E01-CLOSE-02",
+        "R58-A02-VERIFY-04"
+      ],
+      "lesson": "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674161142",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674161142",
+      "stage": "A02",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A02_ACTUAL_REUSE_AND_ADMISSION_FOCUSED_DELTA_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QX3MNQ00PSBHWVWY9AZMPA"
+      ],
+      "existingExperienceIds": [
+        "R58-A02-ADMISSION-05"
+      ],
+      "lesson": "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674269003",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674269003",
+      "stage": "B01_E03",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_B01_DELIVERY_AND_E03_MANIFEST_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QXEWQF00H7QGNZTF4X90DB",
+        "job_01M9QXGF0W00RY9044ZCXQ87P6"
+      ],
+      "existingExperienceIds": [
+        "R58-B01-BOUNDARY-06",
+        "R58-E03-INHERIT-07"
+      ],
+      "lesson": "Preserve five partial leaves and all 32 reconciled rows; technical local replay is not semantic qualification; no repeated fit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674519532",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674519532",
+      "stage": "A02",
+      "headline": "R5.8 A02 controller integration delta, addendum to pending #1847/7674161142 (not a new broad review). Exact head c5b526a9f2755fc41cacdce87a78e73316ef388c, controller blob 10229cc42042742cd879dfb674a3871b6f91afd8, test 649358fd9fb94f7894cd52c05445ce69061e5ba9, receipt 766f980df680",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QYEMCY00TE2ZCD69PTTFTA"
+      ],
+      "existingExperienceIds": [
+        "R58-A02-CONTROLLER-08"
+      ],
+      "lesson": "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674761210",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674761210",
+      "stage": "B01_E03",
+      "headline": "R5.8 B01 partial receipt persistence (no new review request): five dispositions explicitly accepted for inheritance in combined review #1847/7673765470 and PR1855/7673766270 now persisted at dbf67d08e2bbc1104bdd1834ee8b4481d56e103c, b01-item-receipts.json blob db16225d8c96fe61f9b",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9QZAYG0009EDT3Y7HTCZEFF"
+      ],
+      "existingExperienceIds": [
+        "R58-B01-PARTIAL-09"
+      ],
+      "lesson": "Preserve five partial leaves and all 32 reconciled rows; technical local replay is not semantic qualification; no repeated fit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674879894",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674879894",
+      "stage": "A02",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A02_ACTUAL_REUSE_AND_ADMISSION_FOCUSED_DELTA_REVIEW",
+      "verdicts": [
+        "VERDICT=ACCEPT_SCOPED (reviewed A02 evidence and one exact purpose-specific grant only)",
+        "P0=0; P1=0 defects in reviewed bounded delta; P2=1 evidence-method limitation (not a new experiment requirement)."
+      ],
+      "jobIds": [
+        "job_01M9QX3MNQ00PSBHWVWY9AZMPA",
+        "job_01M9QYEMCY00TE2ZCD69PTTFTA"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674886811",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674886811",
+      "stage": "A02",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A02_ACTUAL_REUSE_AND_ADMISSION_FOCUSED_DELTA_REVIEW",
+      "verdicts": [
+        "POLICY_ISSUANCE=AUTHENTIC_EXACT_SCOPED"
+      ],
+      "jobIds": [],
+      "existingExperienceIds": [],
+      "lesson": "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674907404",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674907404",
+      "stage": "B01_E03",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_B01_DELIVERY_AND_E03_MANIFEST_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [
+        "P0=0; P1=0; P2=0 outstanding in scoped delivery evidence; previous P2 clarification CLOSED.",
+        "P0=0; P1=0; P2=0 outstanding in bounded local engineering scope."
+      ],
+      "jobIds": [
+        "job_01M9QXEWQF00H7QGNZTF4X90DB",
+        "job_01M9QZAYG0009EDT3Y7HTCZEFF",
+        "job_01M9QXGF0W00RY9044ZCXQ87P6",
+        "job_01M9QF8SGE00AP0EJ5WPVRM5WX",
+        "job_01M9QGV2FQ009AH64DGP635JJK"
+      ],
+      "existingExperienceIds": [
+        "R58-B01-BOUNDARY-06",
+        "R58-B01-PARTIAL-09",
+        "R58-E03-INHERIT-07"
+      ],
+      "lesson": "Preserve five partial leaves and all 32 reconciled rows; technical local replay is not semantic qualification; no repeated fit.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7674969380",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7674969380",
+      "stage": "A02",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A02_FINAL_RECEIPT_READBACK",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9R00GVM003KAQWSJD7NR5QG",
+        "job_01M9R03EWN00M8K9T3FZYRFCJ2"
+      ],
+      "existingExperienceIds": [
+        "R58-A02-AUTHORIZED-10",
+        "R58-B01-E03-CLOSE-11"
+      ],
+      "lesson": "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7675109559",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7675109559",
+      "stage": "A02",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_A02_FINAL_RECEIPT_READBACK",
+      "verdicts": [
+        "VERDICT=ACCEPT_SCOPED_FINAL_READBACK",
+        "P0=0; P1=0; inherited P2=1 nonblocking alternate-verifier limitation."
+      ],
+      "jobIds": [
+        "job_01M9R00GVM003KAQWSJD7NR5QG",
+        "job_01M9R01YV000RC63N3CK4NA2PW",
+        "job_01M9R03EWN00M8K9T3FZYRFCJ2"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7676842916",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7676842916",
+      "stage": "E02_AND_PARTIAL_L01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_E02_DATA_REUSE_AND_CUSTODY_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9R6XTT600RSG25BGRA81MN9",
+        "job_01M9R6ZHFT00V75KM5RH7KQN8X"
+      ],
+      "existingExperienceIds": [
+        "R58-A02-FINAL-CLOSE-13",
+        "R58-E02-DATA-BOUNDARY-14"
+      ],
+      "lesson": "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7676882907",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7676882907",
+      "stage": "L01",
+      "headline": "R5.8 L01 bounded metadata reconciliation: commit 2ea903d98189aae643bbac0b1e6f30eb0ec10254, l01-registered-scope-and-fit-crosswalk.json blob c6342caaf971159efd6ceaed226cdbc7a346560a exact readback. Actual Gateway CPU job_01M9R74R4Z00PMXB6BZGSAD6XW EXIT0: 2 canonical registered con",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9R74R4Z00PMXB6BZGSAD6XW"
+      ],
+      "existingExperienceIds": [
+        "R58-L01-REGISTERED-SCOPE-15"
+      ],
+      "lesson": "Distinguish canonical scopes from receipt-local plans; negative development comparisons and technical reloads remain bounded; repair exact reusable recipe pins and semantic anchor wording, not historical experiments.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7676915428",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7676915428",
+      "stage": "L01",
+      "headline": "R5.8 L01 R5.6 method evidence inheritance delta: commit 23ff6b1d181c299ac4664b278c34450f535065eb, l01-r56-method-receipt-index.json blob 98431dd8d4c31aa16b952e176dac3f76a669eb56 exact readback. Actual Code Mode verified 13 exact receipt documents and 39 summary anchors (all match",
+      "verdicts": [],
+      "jobIds": [],
+      "existingExperienceIds": [
+        "R58-L01-METHOD-PORTFOLIO-16"
+      ],
+      "lesson": "Distinguish canonical scopes from receipt-local plans; negative development comparisons and technical reloads remain bounded; repair exact reusable recipe pins and semantic anchor wording, not historical experiments.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7677354440",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7677354440",
+      "stage": "L01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_L01_FINITE_SCOPE_AND_HISTORICAL_ACTUAL_EVIDENCE_FOCUSED_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9R8X5AC00FVR9ZFR5KPX87X"
+      ],
+      "existingExperienceIds": [
+        "R58-L01-FINITE-MANIFEST-17"
+      ],
+      "lesson": "Distinguish canonical scopes from receipt-local plans; negative development comparisons and technical reloads remain bounded; repair exact reusable recipe pins and semantic anchor wording, not historical experiments.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7677460584",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7677460584",
+      "stage": "L01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_L01_FINITE_SCOPE_AND_HISTORICAL_ACTUAL_EVIDENCE_FOCUSED_REVIEW",
+      "verdicts": [
+        "MANIFEST_VERDICT=APPROVE_EXACT_MANIFEST",
+        "UNIT_VERDICT=HOLD_PENDING_ONE_REQUIRED_ARTIFACT_AND_FORMAL_RECEIPTS",
+        "P0=0; P1=1 (recipe-and-handoff deliverable, not a manifest defect); P2=1 (receipt-index wording correction)."
+      ],
+      "jobIds": [
+        "job_01M9R8X5AC00FVR9ZFR5KPX87X"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Distinguish canonical scopes from receipt-local plans; negative development comparisons and technical reloads remain bounded; repair exact reusable recipe pins and semantic anchor wording, not historical experiments.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7677480962",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7677480962",
+      "stage": "E02_AND_PARTIAL_L01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_E02_DATA_REUSE_AND_CUSTODY_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [
+        "VERDICT=ACCEPT_SCOPED",
+        "P0=0; P1=0; P2=0 NEW in E02 bounded scope; inherited A02 nonblocking alternate-verifier limitation retained."
+      ],
+      "jobIds": [
+        "job_01M9R6ZHFT00V75KM5RH7KQN8X",
+        "job_01M9R6XTT600RSG25BGRA81MN9",
+        "job_01M9R9ANSG00T74CMPMPTWC1YB",
+        "job_01M9R98WA600K6WTHBD59QZ2QP",
+        "job_01M9R99R2E007WV1Q3Q4FKNJ1F",
+        "job_01M9QGMMD2002SP3Q3KJFVZAJ6",
+        "job_01M9QGV2FQ009AH64DGP635JJK"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7677535397",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7677535397",
+      "stage": "E02_AND_PARTIAL_L01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_L01_RECIPE_HANDOFF_P1_FOCUSED_DELTA_ACCEPTANCE",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9R9DNH100GZPH3F9D7FA9DR",
+        "job_01M9R9EYJ600RM176KP9CC5TQH"
+      ],
+      "existingExperienceIds": [
+        "R58-E02-CLOSE-L01-PARTIAL-18",
+        "R58-L01-RECIPE-HANDOFF-19"
+      ],
+      "lesson": "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7677574926",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7677574926",
+      "stage": "E04",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_E04_FOUR_PURPOSE_FINITE_RESULT_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9R9P2DH00KT2XPJ9ZKG4RQT"
+      ],
+      "existingExperienceIds": [
+        "R58-E04-PURPOSE-BOUNDARY-20"
+      ],
+      "lesson": "Actual gray negative (40/64, zero family matches) is not success; optional/no-use dispositions remain distinct; required original obligations preserved.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7678705134",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7678705134",
+      "stage": "E04",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_E04_FOUR_PURPOSE_FINITE_RESULT_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [
+        "MANIFEST_VERDICT=APPROVE_EXACT_MANIFEST",
+        "VERDICT=ACCEPT_SCOPED",
+        "P0=0; P1=0; P2=0."
+      ],
+      "jobIds": [
+        "job_01M9R9P2DH00KT2XPJ9ZKG4RQT"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Actual gray negative (40/64, zero family matches) is not success; optional/no-use dispositions remain distinct; required original obligations preserved.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7679058435",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7679058435",
+      "stage": "E04",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_E05_PORTFOLIO_CONSUMPTION_HANDOFF_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9REMSG900N72PPT13W8GKMY",
+        "job_01M9RENX7P00FRC5RDPYWDSM4D",
+        "job_01M9REQ4Y0003941QSGT8K6G5A"
+      ],
+      "existingExperienceIds": [
+        "R58-E04-CLOSE-21",
+        "R58-E05-PORTFOLIO-22"
+      ],
+      "lesson": "Actual gray negative (40/64, zero family matches) is not success; optional/no-use dispositions remain distinct; required original obligations preserved.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7679094815",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7679094815",
+      "stage": "E05",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_E05_PORTFOLIO_CONSUMPTION_HANDOFF_FOCUSED_INDEPENDENT_REVIEW",
+      "verdicts": [
+        "MANIFEST_VERDICT=APPROVE_EXACT_MANIFEST",
+        "VERDICT=ACCEPT_SCOPED",
+        "P0=0; P1=0; P2=0."
+      ],
+      "jobIds": [
+        "job_01M9RENX7P00FRC5RDPYWDSM4D",
+        "job_01M9REQ4Y0003941QSGT8K6G5A"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Compose bounded portfolio and consumption artifact with known/unknown costs; no provider/teacher authority, no positive capability claim.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7679131582",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7679131582",
+      "stage": "E05",
+      "headline": "R5.8 E05 formal closure: independent #1847/7679094815 ACCEPT_SCOPED, P0/P1/P2=0. Frozen manifest, two active leaves and unit receipt persisted at 8d32a80db5af14283bd6479d4541a3f28890f270, 3/3 exact readbacks; job_01M9REZB4G00R3FDNKS8B66808 EXIT0, unit receipt ec689b70031f39e495dc",
+      "verdicts": [],
+      "jobIds": [
+        "job_01M9REZB4G00R3FDNKS8B66808",
+        "job_01M9RF0FF000JQHDYRT17YV51W"
+      ],
+      "existingExperienceIds": [
+        "R58-E05-CLOSE-23"
+      ],
+      "lesson": "Compose bounded portfolio and consumption artifact with known/unknown costs; no provider/teacher authority, no positive capability claim.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    },
+    {
+      "eventId": "issue-1847-7679270150",
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7679270150",
+      "stage": "L01",
+      "headline": "OUTPUT_LABEL=DH_V01110_R5_8_L01_RECIPE_HANDOFF_P1_FOCUSED_DELTA_ACCEPTANCE",
+      "verdicts": [
+        "VERDICT=ACCEPT_SCOPED_FOCUSED_DELTA",
+        "P0=0; P1=0; P2=0"
+      ],
+      "jobIds": [
+        "job_01M9R9DNH100GZPH3F9D7FA9DR"
+      ],
+      "existingExperienceIds": [],
+      "lesson": "Distinguish canonical scopes from receipt-local plans; negative development comparisons and technical reloads remain bounded; repair exact reusable recipe pins and semantic anchor wording, not historical experiments.",
+      "evidenceKind": "ISSUE_RECEIPT_OR_REVIEW",
+      "backfill": "INDEXED_FROM_EXISTING_SOURCE_NOT_NEW_EXECUTION"
+    }
+  ],
+  "historicalJobAttempts": [
+    {
+      "jobId": "job_01M9QK8VP000FJBJJP2QX71DJV",
+      "sourceComments": [
+        7671544057,
+        7671577634
+      ],
+      "observations": [
+        "d076c733ad4; active PR1855 remains unchanged. Four files under examples/evolution/decision-model/r58-design/. Actual Gateway CPU self-check job_01M9QK8VP000FJBJJP2QX71DJV EXIT0 44/44 at test head44ef4577efede74b5772243d2ccef2506013731d; subsequent commits archive receipt and Product/L2 description, no checker/plan mutation. Cand",
+        "ved, including full DM2 head 267122693a00ea64d62a2a08175bca512b302b69; restricted reports remain metadata only.  Actual self-check: Gateway job_01M9QK8VP000FJBJJP2QX71DJV read back succeeded/exit0, stdout exactly matches receipt's actual object; 44 distinct checks, input proposal and canonical node projection independently equal"
+      ],
+      "stages": [
+        "DESIGN"
+      ],
+      "lesson": [
+        "Initial design and CPU fixture do not establish independent acceptance; keep HOLD and required corrections."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QMR2MZ00PT79KSA95QEPPP",
+      "sourceComments": [
+        7671891696,
+        7671961875
+      ],
+      "observations": [
+        "ource head/blob pins full, DM2 reported head full, separate reported metadata/verified bytes/admission/execution states. Actual focused CPU job_01M9QMR2MZ00PT79KSA95QEPPP EXIT0 32/32 at tested head b5b8e58d86e0e13bd823bbbecc18abeb152474cb; final commits only update Product/L2 prose and record receipt. Proposal blob 76abd437d1fc2",
+        "reusable execution; A01 actual full inventory remains outstanding; restricted DM2 report metadata-only.  Actual 32/32 confirmed via Gateway job_01M9QMR2MZ00PT79KSA95QEPPP succeeded exit0, 32 distinct named checks, stdout object equals checked-in receipt, stdin proposal equals exact review-head JSON. Tested head b5b8e58d86e0e13bd"
+      ],
+      "stages": [
+        "DESIGN_DELTA"
+      ],
+      "lesson": [
+        "Freeze exact manifests, resolve active leaves, distinguish actual-artifact dependencies from limitation reconciliation, and activate only accepted scope."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QNDQ0800P6JYP90VF7WND9",
+      "sourceComments": [
+        7672171730,
+        7672778254
+      ],
+      "observations": [
+        "es,284 subdirs,52 groups, blob0ec4d3e165109dcbd0d155fc0bc196b5ef136abc; readback six metadata checks PASS, prior actual local6/6 hash match job_01M9QNDQ0800P6JYP90VF7WND9. Current Gateway coverage check and one bounded retry both exit255 SSH banner timeout; no new local pass claimed. Review manifest and existing preparatory arti",
+        "estricted report remains metadata-only, independent reference remains custodian-only, DM3 E5 weights not qualified. Actual prior local hash job_01M9QNDQ0800P6JYP90VF7WND9 exit0, stdout exactly matches archived 6/6 specific file byte checks. Coverage job_01M9QPW64200AANJ9CVHY8AT7Z exit0; input manifest/contract/groups/counts matc"
+      ],
+      "stages": [
+        "A01"
+      ],
+      "lesson": [
+        "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QPTYQ500FRX16CQWFAF1WV",
+      "sourceComments": [
+        7672410320
+      ],
+      "observations": [
+        "1847/7672171730 (same candidate manifest and source tree). Exact head 97326d625a8869dc449d6676cd77e9cdc406e55c. Gateway connection restored job_01M9QPTYQ500FRX16CQWFAF1WV EXIT0, GPU idle 0/16384MiB. Pending metadata coverage verification job_01M9QPW64200AANJ9CVHY8AT7Z EXIT0, three item templates, 52 groups, 3690 files, 284 direc"
+      ],
+      "stages": [
+        "A01"
+      ],
+      "lesson": [
+        "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QPW64200AANJ9CVHY8AT7Z",
+      "sourceComments": [
+        7672410320,
+        7672778254
+      ],
+      "observations": [
+        "e9cdc406e55c. Gateway connection restored job_01M9QPTYQ500FRX16CQWFAF1WV EXIT0, GPU idle 0/16384MiB. Pending metadata coverage verification job_01M9QPW64200AANJ9CVHY8AT7Z EXIT0, three item templates, 52 groups, 3690 files, 284 directories, six prior local byte matches, manifest/contract digest verified. Web actual Git tree SHA1 ",
+        "fied. Actual prior local hash job_01M9QNDQ0800P6JYP90VF7WND9 exit0, stdout exactly matches archived 6/6 specific file byte checks. Coverage job_01M9QPW64200AANJ9CVHY8AT7Z exit0; input manifest/contract/groups/counts match archive; local input is six state/hash/expected projections, not new file reads. Prior transport failures re"
+      ],
+      "stages": [
+        "A01"
+      ],
+      "lesson": [
+        "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QQMS1M0077KZAR5KCMS9K4",
+      "sourceComments": [
+        7672609953
+      ],
+      "observations": [
+        "t change reviewed files or assert acceptance. Gateway dispatched actual local V100-host CPU-only persistent cache root inventory. First job job_01M9QQMS1M0077KZAR5KCMS9K4 exit1, implementer-set 256-entry limit exceeded (not missing assets or model failure). One bounded technical correction used summary-only scan (8192 entries/5s"
+      ],
+      "stages": [
+        "A01"
+      ],
+      "lesson": [
+        "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QQN8TZ00TEN0SM93MEP50W",
+      "sourceComments": [
+        7672609953,
+        7672778254
+      ],
+      "observations": [
+        "ry limit exceeded (not missing assets or model failure). One bounded technical correction used summary-only scan (8192 entries/5s cap), job job_01M9QQN8TZ00TEN0SM93MEP50W EXIT0: /home/cc/.cache/domain-harness/v01110 complete root-only metadata snapshot, 372 entries (370 directories, 2 regular files), SHA256 of canonical sorted n",
+        "repo payloads, other roots, unknown types, rights/lineage, protected reference and restricted side branches. Supplemental actual cache root job_01M9QQN8TZ00TEN0SM93MEP50W exit0, 372 root entries (370 directories, 2 files), digest f52ef5273fc37354227835dbcf1cd67c28150f2e0ef2843442d3b362d00fea16; preceding bounded scan exit1 retai"
+      ],
+      "stages": [
+        "A01"
+      ],
+      "lesson": [
+        "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QQX6AV007K6DDGT8RPNHTH",
+      "sourceComments": [
+        7672691802,
+        7672778254
+      ],
+      "observations": [
+        "li3rd_wvYHwgsxTzT and 1ODFKERJZv7UYATDx90QUL783FhsyI2Oh must remain separate until lineage verified. Actual Gateway local CPU normalization job_01M9QQX6AV007K6DDGT8RPNHTH EXIT0: canonical sorted ID/parent/title/type index SHA256 68a1900d72aa00a8c7568940a2c7a5d727f2eac1166ca525741f1a8752a3f1fa; unique ID and parent checks pass, d",
+        "6; preceding bounded scan exit1 retained. Root summary metadata only, no recursion or payload identity. Drive actual metadata normalization job_01M9QQX6AV007K6DDGT8RPNHTH exit0, 19 unique folder IDs / 18 names, digest 68a1900d72aa00a8c7568940a2c7a5d727f2eac1166ca525741f1a8752a3f1fa; duplicate-name distinct IDs retained. This ver"
+      ],
+      "stages": [
+        "A01"
+      ],
+      "lesson": [
+        "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QNG76W00GPX2F6KP7BRXD2",
+      "sourceComments": [
+        7672778254
+      ],
+      "observations": [
+        "ly covers asset-index, lineage-and-limits, unverified-inventory, all ARTIFACT, one bounded ALL inventory scope. Actual manifest preparation job_01M9QNG76W00GPX2F6KP7BRXD2 succeeded exit0; stdout exact match to archived contract/manifest, subsequent actual coverage check recomputed digests and required item IDs. Approve unchanged"
+      ],
+      "stages": [
+        "A01"
+      ],
+      "lesson": [
+        "Inventory, remote recovery, cache/Drive source metadata and bytes/admission are distinct; retain gateway recovery and unknown custody; exact readback precedes unit credit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QS3RK7005K1T3WEQPHPC9K",
+      "sourceComments": [
+        7673090394,
+        7673765470
+      ],
+      "observations": [
+        "ified. E01 candidate manifest SHA256 59e7dabeec4088bb8379a8b6414e20615699f892e000de2705c1ecf7438e7df2; Gateway aliyun-sg temporary CPU-only job_01M9QS3RK7005K1T3WEQPHPC9K EXIT0, four existing contract digests and purpose coverage verified. Review E01 exact manifest and inherited bounded purpose evidence, independently verify all",
+        "ister blob ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1 and convergence-batch02 blob 28271926d3f84ff39d930308d4941b7e0d6875f9 readback; Gateway job_01M9QS3RK7005K1T3WEQPHPC9K EXIT0 all four contracts and manifest output match. Source contracts include exact task, input projection, native comparator, metrics/thresholds, reference obl"
+      ],
+      "stages": [
+        "SUCCESSOR_PREP"
+      ],
+      "lesson": [
+        "Prepare independent frontiers in parallel, consolidate reviews without weakening exact scope, and keep candidate status until freeze."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QTW69K0097F6E8VKCAC85H",
+      "sourceComments": [
+        7673542141,
+        7673765470
+      ],
+      "observations": [
+        "48b61acff4bd165e3f1291; successor-preparation-batch02.json blob dc3ed5ab9ef2ae6a9191ad1e9bff59856dee9032 exact readback. Actual CPU Gateway job_01M9QTW69K0097F6E8VKCAC85H EXIT0: 9/9 canonical contract digests, 32 historical model rows exact scope mapping, nine DISPOSITION items plus one recipe-and-boundary ARTIFACT. Corrected on",
+        "t #1856/7464359357 actual independent review and #1856/7464705180 sole P1 delta acceptance (D1-12 scoped research); no model rerun. Gateway job_01M9QTW69K0097F6E8VKCAC85H EXIT0 exact output; earlier exit1 shell quoting not model failure. Accept inherited five scope disposition evidence: Workshop linear-28 frozen additive simulat"
+      ],
+      "stages": [
+        "SUCCESSOR_PREP"
+      ],
+      "lesson": [
+        "Prepare independent frontiers in parallel, consolidate reviews without weakening exact scope, and keep candidate status until freeze."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QTVR4V004R4HMXJCXX8FGR",
+      "sourceComments": [
+        7673542141
+      ],
+      "observations": [
+        "l model rows exact scope mapping, nine DISPOSITION items plus one recipe-and-boundary ARTIFACT. Corrected one shell-quoting technical fault job_01M9QTVR4V004R4HMXJCXX8FGR exit1 using same input. Review exact registered roster completeness (BR02/M01 + D1-03), manifest freeze and permissible evidence inheritance; do not award B01 "
+      ],
+      "stages": [
+        "SUCCESSOR_PREP"
+      ],
+      "lesson": [
+        "Prepare independent frontiers in parallel, consolidate reviews without weakening exact scope, and keep candidate status until freeze."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QVD09Z00PC068PZX95EFGT",
+      "sourceComments": [
+        7673697076,
+        7673765470
+      ],
+      "observations": [
+        "enarios, 224 binary labels/648 action-cost labels, 24-family prefix 112 binary labels. Source metadata/locator resolved. Actual Gateway CPU job_01M9QVD09Z00PC068PZX95EFGT EXIT0 9/9 synthetic fixture checks, no actual train bytes read. Three files published/read back exact. Verifier is bounded byte/schema/consumption checker, not",
+        "n of this single released train export after current operation authority checked; not new fit or redistribution or ADMITTED_SCOPED. Gateway job_01M9QVD09Z00PC068PZX95EFGT EXIT0, nine synthetic fixture checks; stdin verifier exactly matches current source, test function body matches with module import/CLI wrapper added for file p"
+      ],
+      "stages": [
+        "SUCCESSOR_PREP"
+      ],
+      "lesson": [
+        "Prepare independent frontiers in parallel, consolidate reviews without weakening exact scope, and keep candidate status until freeze."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QX3MNQ00PSBHWVWY9AZMPA",
+      "sourceComments": [
+        7674161142,
+        7674879894
+      ],
+      "observations": [
+        "17267339093279f891a3d925, test 7fe564589ca5751921a9e000dadaa77a2d900373, delta b1780063242d4d4714f3fae9d272c80a745a6f9f. Actual Gateway CPU job_01M9QX3MNQ00PSBHWVWY9AZMPA EXIT0, 17/17 checks; real asset denies without trusted policy, synthetic exact grant positive, wrong identity/purpose/split/hash/source/authority/evidence, for",
+        "_SCOPED_ARTIFACT, gate af70e8db04349f5817267339093279f891a3d925, controller 10229cc42042742cd879dfb674a3871b6f91afd8. Read raw Gateway jobs job_01M9QX3MNQ00PSBHWVWY9AZMPA and job_01M9QYEMCY00TE2ZCD69PTTFTA; both EXIT0, 17/17 + 18/18 checks. Independently compared submitted gate/controller source byte-for-byte with exact Git file"
+      ],
+      "stages": [
+        "A02"
+      ],
+      "lesson": [
+        "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QXEWQF00H7QGNZTF4X90DB",
+      "sourceComments": [
+        7674269003,
+        7674907404
+      ],
+      "observations": [
+        "oth exact readback. 32 historical model rows matched eight identity fields against five registered batches in actual Code Mode; Gateway CPU job_01M9QXEWQF00H7QGNZTF4X90DB EXIT0 verifies projected 9 scopes,32 models,96 panels,92 coverage passes,1 utility pass,44 resource pairs; digest 265fb6701a62b54c779e98eb09720e00ce83fde94d311",
+        "contract/route/objective, candidate asset, source/split/consumption identities, panels and resource pairs. Zero differences. Direct Gateway job_01M9QXEWQF00H7QGNZTF4X90DB EXIT0, 9 scopes, 32 models, 96 panels, 92 coverage passes, one utility pass, 44 resource pairs; projection digest 265fb6701a62b54c779e98eb09720e00ce83fde94d311"
+      ],
+      "stages": [
+        "B01_E03"
+      ],
+      "lesson": [
+        "Preserve five partial leaves and all 32 reconciled rows; technical local replay is not semantic qualification; no repeated fit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QXGF0W00RY9044ZCXQ87P6",
+      "sourceComments": [
+        7674269003,
+        7674907404
+      ],
+      "observations": [
+        "dc8afd2bb4e851423a598e5594c14de599. Candidate gray local scope 2 ACTUAL items and 1 external-boundary ARTIFACT. Actual Gateway CPU metadata job_01M9QXGF0W00RY9044ZCXQ87P6 EXIT0 verified E01 receipt/manifest, source receipt consistency, historical two actual local fits and reload parity, guard checks. Review scope roster complete",
+        "mmon contract 7a9fe339be1cdb3f06b7b71b82f383d08cedefd1d60fbfcede9721d0dd04b6d4 explicitly retains provider/SDK obligations. Direct metadata job_01M9QXGF0W00RY9044ZCXQ87P6 EXIT0, manifest/digests and scope roster agree with checked-in file. All seven E03 source pin blobs and model blob 87949f4529e339a20adb8f785c9bf0b1f9b82ce2 rea"
+      ],
+      "stages": [
+        "B01_E03"
+      ],
+      "lesson": [
+        "Preserve five partial leaves and all 32 reconciled rows; technical local replay is not semantic qualification; no repeated fit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QYEMCY00TE2ZCD69PTTFTA",
+      "sourceComments": [
+        7674519532,
+        7674879894
+      ],
+      "observations": [
+        "79dfb674a3871b6f91afd8, test 649358fd9fb94f7894cd52c05445ce69061e5ba9, receipt 766f980df68007d412cf4ae653c8c12685655ee2. Actual Gateway CPU job_01M9QYEMCY00TE2ZCD69PTTFTA EXIT0 18/18 checks, including actual CLI default deny/argv deny, registry/manifest/A01 receipt pins, strict JSON, trusted policy configuration isolated from re",
+        "9f5817267339093279f891a3d925, controller 10229cc42042742cd879dfb674a3871b6f91afd8. Read raw Gateway jobs job_01M9QX3MNQ00PSBHWVWY9AZMPA and job_01M9QYEMCY00TE2ZCD69PTTFTA; both EXIT0, 17/17 + 18/18 checks. Independently compared submitted gate/controller source byte-for-byte with exact Git files; test bodies match (imports/CLI w"
+      ],
+      "stages": [
+        "A02"
+      ],
+      "lesson": [
+        "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QZAYG0009EDT3Y7HTCZEFF",
+      "sourceComments": [
+        7674761210,
+        7674907404
+      ],
+      "observations": [
+        "isted at dbf67d08e2bbc1104bdd1834ee8b4481d56e103c, b01-item-receipts.json blob db16225d8c96fe61f9b0d49985201f18dcbb44b7 exact readback; CPU job_01M9QZAYG0009EDT3Y7HTCZEFF EXIT0, partial coverage digest d5cc18aafdeb82e4c37827d3321b84db80f9090b465820adf574760cd1de0419. Five reviewed leaves, five outstanding keys (four newer scope ",
+        "private product Q. No inherited production credit. Addendum five active leaves and five pending keys match frozen ten required keys; direct job_01M9QZAYG0009EDT3Y7HTCZEFF EXIT0 and partial digest d5cc18aafdeb82e4c37827d3321b84db80f9090b465820adf574760cd1de0419. Inherit prior five accepted receipts unchanged. Remaining necessary "
+      ],
+      "stages": [
+        "B01_E03"
+      ],
+      "lesson": [
+        "Preserve five partial leaves and all 32 reconciled rows; technical local replay is not semantic qualification; no repeated fit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QF8SGE00AP0EJ5WPVRM5WX",
+      "sourceComments": [
+        7674907404
+      ],
+      "observations": [
+        "a91f29c0d corroborated by original job output, not independently recomputed from connector serialization.  Accept local-adapter ACTUAL: raw job_01M9QF8SGE00AP0EJ5WPVRM5WX EXIT0, literal26/30 to scoped30/30 on same visible dev, same-author12/12, 10 invalid/out-of-scope controls, fixture SHA c4b8e5f33ea0a394ce6363ec5ae9048056ffef9"
+      ],
+      "stages": [
+        "B01_E03"
+      ],
+      "lesson": [
+        "Preserve five partial leaves and all 32 reconciled rows; technical local replay is not semantic qualification; no repeated fit."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QGV2FQ009AH64DGP635JJK",
+      "sourceComments": [
+        7674907404,
+        7677480962
+      ],
+      "observations": [
+        "input. Clause rule and model study are separate local components, not one integrated learned SDK route. Accept guard-and-reload ACTUAL: raw job_01M9QGV2FQ009AH64DGP635JJK EXIT0; exact study/result/experience reviewed, actual two local CPU fits, 1450 params each, train80/cal24/dev40, logistic 120 updates, loss0.693147->0.297321. ",
+        "data: exact R57-DM3-11 experience blob b647e22cc1e2f0fc89a328e3ebc15bab59edebfe/source f1418bc2ec158907b1a9a7227f73ed6f5c2a4d69, historical job_01M9QGV2FQ009AH64DGP635JJK exit0 as recorded, resultSHA5dc40fecf44ad782e2c6d93f03f5ec8a42c457446c57e36af6cdf0eedd1b985e and assetSHA8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe5"
+      ],
+      "stages": [
+        "B01_E03",
+        "E02_AND_PARTIAL_L01"
+      ],
+      "lesson": [
+        "Preserve five partial leaves and all 32 reconciled rows; technical local replay is not semantic qualification; no repeated fit.",
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R00GVM003KAQWSJD7NR5QG",
+      "sourceComments": [
+        7674969380,
+        7675109559
+      ],
+      "observations": [
+        "bad6f7f8216d0e0e1d4527231a8 PR=#1855 A02 independent acceptance #1847/7674879894 and authentic policy #1847/7674886811 consumed; actual CLI job_01M9R00GVM003KAQWSJD7NR5QG EXIT0, ADMITTED_SCOPED exact train-only verification grant, dataRead/newFit/fitAuthorized/redistributionAuthorized false. Owner-controlled ephemeral policy fil",
+        "a3f0617995a482f90e89aca22e63073, one descendant adding only a01-successor-metadata-handoff.json; A02 exact scope unaffected.  1. Actual CLI job_01M9R00GVM003KAQWSJD7NR5QG EXIT0 independently read raw stdin/command/stdout: actual exact request ADMITTED_SCOPED, same single grant and canonical policy SHA256 c684dbd2a0fb96edbd16da82"
+      ],
+      "stages": [
+        "A02"
+      ],
+      "lesson": [
+        "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R03EWN00M8K9T3FZYRFCJ2",
+      "sourceComments": [
+        7674969380,
+        7675109559
+      ],
+      "observations": [
+        "cdfd. Job_01M9R01YV000RC63N3CK4NA2PW EXIT0 prepared all eight exact files, 8/8 readback at 9c63ed329299cb2afbbb29d12b601a2182cc2af8; ledger job_01M9R03EWN00M8K9T3FZYRFCJ2 EXIT0, readback blob eb1a7c3ddc91c302f5667dbc19da00aef9aaf004. Research4/11, A02 held ONLY for final independent receipt/decision/ledger confirmation required ",
+        " checklist conditions true. Raw preparation job_01M9R01YV000RC63N3CK4NA2PW EXIT0 matches all three persisted A02 objects exactly. 4. Ledger job_01M9R03EWN00M8K9T3FZYRFCJ2 EXIT0; stdout exactly equals Git ledger blob eb1a7c3ddc91c302f5667dbc19da00aef9aaf004. Observed 4/11 delivered, A02 RECEIPTS_PERSISTED_PENDING_INDEPENDENT_READ"
+      ],
+      "stages": [
+        "A02"
+      ],
+      "lesson": [
+        "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R01YV000RC63N3CK4NA2PW",
+      "sourceComments": [
+        7675109559
+      ],
+      "observations": [
+        "fec5d2d4d, dependency 3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb. All five checklist conditions true. Raw preparation job_01M9R01YV000RC63N3CK4NA2PW EXIT0 matches all three persisted A02 objects exactly. 4. Ledger job_01M9R03EWN00M8K9T3FZYRFCJ2 EXIT0; stdout exactly equals Git ledger blob eb1a7c3ddc91c302f5"
+      ],
+      "stages": [
+        "A02"
+      ],
+      "lesson": [
+        "Verify one exact already released train-only asset, bind authentic policy and controller decision; alternate verifier limitation remains; no DM2/DM3 admission."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R6XTT600RSG25BGRA81MN9",
+      "sourceComments": [
+        7676842916,
+        7677480962
+      ],
+      "observations": [
+        "7/7675109559 consumed; ledger commit 659c11451e39fc0c7d423d1875fbde51a50eee78 blob 651ecef5b7811461b7fef148f734989451644fd6 exact readback, job_01M9R6XTT600RSG25BGRA81MN9 EXIT0. Research 5/11, L01/E02 own manifest preparation eligible, no dispatch. E02 candidate exact head bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb, blob 8880558b3",
+        "ified head and current PR head; candidate unchanged. Reviewed original preparation job_01M9R6ZHFT00V75KM5RH7KQN8X EXIT0 and ledger readback job_01M9R6XTT600RSG25BGRA81MN9 EXIT0; manifest/ledger exact output corroborated. Independent CPU metadata-only verification job_01M9R9ANSG00T74CMPMPTWC1YB EXIT0, 18 named predicates true; re"
+      ],
+      "stages": [
+        "E02_AND_PARTIAL_L01"
+      ],
+      "lesson": [
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R6ZHFT00V75KM5RH7KQN8X",
+      "sourceComments": [
+        7676842916,
+        7677480962
+      ],
+      "observations": [
+        "b, blob 8880558b38b410f1449cc2cca58d8cb777974e6d, manifest SHA256 4feeda8f306309911ee7ad26385793892a8c32386410add43eaa9e62a1823d53. Gateway job_01M9R6ZHFT00V75KM5RH7KQN8X EXIT0: two exact dependencies and two E01 contracts, teacher48/24 families/16 distinct texts, consumed independent64, local144 train80/cal24/dev40; actual DM3 ",
+        "es. All10/10 source blobs independently read back at specified head and current PR head; candidate unchanged. Reviewed original preparation job_01M9R6ZHFT00V75KM5RH7KQN8X EXIT0 and ledger readback job_01M9R6XTT600RSG25BGRA81MN9 EXIT0; manifest/ledger exact output corroborated. Independent CPU metadata-only verification job_01M9R"
+      ],
+      "stages": [
+        "E02_AND_PARTIAL_L01"
+      ],
+      "lesson": [
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R74R4Z00PMXB6BZGSAD6XW",
+      "sourceComments": [
+        7676882907
+      ],
+      "observations": [
+        "f30eb0ec10254, l01-registered-scope-and-fit-crosswalk.json blob c6342caaf971159efd6ceaed226cdbc7a346560a exact readback. Actual Gateway CPU job_01M9R74R4Z00PMXB6BZGSAD6XW EXIT0: 2 canonical registered contract digests verified, 12 R55 scope plan identities (not promoted to registered contract or admission), 2 permitted historica"
+      ],
+      "stages": [
+        "L01"
+      ],
+      "lesson": [
+        "Distinguish canonical scopes from receipt-local plans; negative development comparisons and technical reloads remain bounded; repair exact reusable recipe pins and semantic anchor wording, not historical experiments."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R8X5AC00FVR9ZFR5KPX87X",
+      "sourceComments": [
+        7677354440,
+        7677460584
+      ],
+      "observations": [
+        "on blob 05d904e99d96850603eec7d48914f3fd329eac3f, manifest SHA256 bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0. Gateway job_01M9R8X5AC00FVR9ZFR5KPX87X EXIT0 checked two dependency receipts, two canonical scope digests, five required items, four historical fit receipts, twelve R55 scope plans and thirteen R56 ",
+        "d to registered product scope. Future actual formal registration requires affected manifest review; no proactive expansion. Raw preparation job_01M9R8X5AC00FVR9ZFR5KPX87X EXIT0; stdout manifest, scope pairs, common digest and counts exactly match candidate. Independently recalculated manifest, scope set and common SHA256; prepar"
+      ],
+      "stages": [
+        "L01"
+      ],
+      "lesson": [
+        "Distinguish canonical scopes from receipt-local plans; negative development comparisons and technical reloads remain bounded; repair exact reusable recipe pins and semantic anchor wording, not historical experiments."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R9ANSG00T74CMPMPTWC1YB",
+      "sourceComments": [
+        7677480962
+      ],
+      "observations": [
+        "ledger readback job_01M9R6XTT600RSG25BGRA81MN9 EXIT0; manifest/ledger exact output corroborated. Independent CPU metadata-only verification job_01M9R9ANSG00T74CMPMPTWC1YB EXIT0, 18 named predicates true; recomputed both dependency receipts, A02 admission leaf, E01 frozen manifest and all four canonical scope contract digests, E0"
+      ],
+      "stages": [
+        "E02_AND_PARTIAL_L01"
+      ],
+      "lesson": [
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R98WA600K6WTHBD59QZ2QP",
+      "sourceComments": [
+        7677480962
+      ],
+      "observations": [
+        "d exact teacher preparation, gray consumption pins, local experience and whole A01 inventory/side-branch metadata. Earlier reviewer scripts job_01M9R98WA600K6WTHBD59QZ2QP and job_01M9R99R2E007WV1Q3Q4FKNJ1F failed on reviewer comparison of nested inventory shape, not source data/hash defects; corrected exact comparison verifies f"
+      ],
+      "stages": [
+        "E02_AND_PARTIAL_L01"
+      ],
+      "lesson": [
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R99R2E007WV1Q3Q4FKNJ1F",
+      "sourceComments": [
+        7677480962
+      ],
+      "observations": [
+        "onsumption pins, local experience and whole A01 inventory/side-branch metadata. Earlier reviewer scripts job_01M9R98WA600K6WTHBD59QZ2QP and job_01M9R99R2E007WV1Q3Q4FKNJ1F failed on reviewer comparison of nested inventory shape, not source data/hash defects; corrected exact comparison verifies full inventory object, no source cha"
+      ],
+      "stages": [
+        "E02_AND_PARTIAL_L01"
+      ],
+      "lesson": [
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9QGMMD2002SP3Q3KJFVZAJ6",
+      "sourceComments": [
+        7677480962
+      ],
+      "observations": [
+        "2273f41be3873cad496228c4f2be135ea36, evaluation SHA dc6f18f3893165a4e16c4a91775034add8f8215e261970d3153f567af02a14b4, historical evaluation job_01M9QGMMD2002SP3Q3KJFVZAJ6 exit0 as recorded. Actual historic 64 synthetic rows/24 paired families; all three frozen methods40/64 exact,0/24 matched families,24 missed previews,0 wrong/i"
+      ],
+      "stages": [
+        "E02_AND_PARTIAL_L01"
+      ],
+      "lesson": [
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R9DNH100GZPH3F9D7FA9DR",
+      "sourceComments": [
+        7677535397,
+        7679270150
+      ],
+      "observations": [
+        "P1 only). L01/E02 approved manifests and 4+3 accepted item receipts persisted 0990c623d4b76c2ea238c743446bf915b709e7eb, 5/5 exact readback; job_01M9R9DNH100GZPH3F9D7FA9DR EXIT0. E02 unit receipt 75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1, ledger job_01M9R9EYJ600RM176KP9CC5TQH EXIT0, ledger aee1e2e35ec811697",
+        "40afc7bf57c4a8178b94396e60b138a2a2 remain immutable, accepted under #1847/7677460584; pendingItems exactly the fifth key. Prior persistence job_01M9R9DNH100GZPH3F9D7FA9DR EXIT0. Inherit 0807d4f46946ffdb54008bf2ff55a566e7cd6ac0664850890e52a3e910ba1598, 459664ebbe682432c36fd885a9454ba02777b8ecbddc9f364978b06db383ce94, 59e6c7c0bef9"
+      ],
+      "stages": [
+        "E02_AND_PARTIAL_L01",
+        "L01"
+      ],
+      "lesson": [
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units.",
+        "Distinguish canonical scopes from receipt-local plans; negative development comparisons and technical reloads remain bounded; repair exact reusable recipe pins and semantic anchor wording, not historical experiments."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R9EYJ600RM176KP9CC5TQH",
+      "sourceComments": [
+        7677535397
+      ],
+      "observations": [
+        "t readback; job_01M9R9DNH100GZPH3F9D7FA9DR EXIT0. E02 unit receipt 75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1, ledger job_01M9R9EYJ600RM176KP9CC5TQH EXIT0, ledger aee1e2e35ec8116979ed8a789c7dbc16ccdebf82 blob 5ecbbf77a00f2f4149c2ccab7724795d6677b6c5 exact readback: research6/11, L01 frozen4/5, E04 own manif"
+      ],
+      "stages": [
+        "E02_AND_PARTIAL_L01"
+      ],
+      "lesson": [
+        "Separate previously consumed independent reference, teacher candidate and released training data; do not reuse consumed panel as fresh; partial receipts do not close units."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9R9P2DH00KT2XPJ9ZKG4RQT",
+      "sourceComments": [
+        7677574926,
+        7678705134
+      ],
+      "observations": [
+        "89c2a3158d783cef3658008a74990f3eb exact readback; manifest SHA256 3d84ab51d7feca928ab73dbcaa0738973944fd2898f072f51fb02aeeff3675c7. Gateway job_01M9R9P2DH00KT2XPJ9ZKG4RQT EXIT0 verified 2 exact E02/E03 dependencies, 4 E01 purpose contract hashes and 4 required disposition items. Teacher optional 48/48 reviewed candidate only, no",
+        "ab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd; E01 113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599. Raw preparation job_01M9R9P2DH00KT2XPJ9ZKG4RQT EXIT0: output manifest/digest/pairs/checks exactly matches candidate. Metadata checks only, not new execution. All four required purpose-result DISPOSITION key"
+      ],
+      "stages": [
+        "E04"
+      ],
+      "lesson": [
+        "Actual gray negative (40/64, zero family matches) is not success; optional/no-use dispositions remain distinct; required original obligations preserved."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9REMSG900N72PPT13W8GKMY",
+      "sourceComments": [
+        7679058435
+      ],
+      "observations": [
+        "ndent #1847/7678705134 accepted; frozen manifest, 4 leaves and unit persisted f0c7f2c8debfc59857dca3a3a063af4235da4688, 3/3 exact readback; job_01M9REMSG900N72PPT13W8GKMY EXIT0, receipt 38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1. Ledger a2c9e72d317d26f7afdc8a825c93e0b4841835c5 blob b5526b30ff1ef166df5396f9c"
+      ],
+      "stages": [
+        "E04"
+      ],
+      "lesson": [
+        "Actual gray negative (40/64, zero family matches) is not success; optional/no-use dispositions remain distinct; required original obligations preserved."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9RENX7P00FRC5RDPYWDSM4D",
+      "sourceComments": [
+        7679058435,
+        7679094815
+      ],
+      "observations": [
+        "f230ad82464199d2080aa64ff8a1. Ledger a2c9e72d317d26f7afdc8a825c93e0b4841835c5 blob b5526b30ff1ef166df5396f9c5ef5b2fcae56cfa exact readback, job_01M9RENX7P00FRC5RDPYWDSM4D EXIT0, research7/11. E05 candidate e05-candidate-manifest-and-portfolio.json blob 16064a55708dabca4f8bb59c612afa5bd5a2bb4b exact readback, manifest SHA256 d43f",
+        "ns read back exact at a2c9e72d317d26f7afdc8a825c93e0b4841835c5. E04 ledger blob b5526b30ff1ef166df5396f9c5ef5b2fcae56cfa matches raw ledger job_01M9RENX7P00FRC5RDPYWDSM4D EXIT0 output exactly, E04 delivered once. E04 unit blob a13389f890450618811179bacbfd090bc5c43cf1, receipt 38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d20"
+      ],
+      "stages": [
+        "E04",
+        "E05"
+      ],
+      "lesson": [
+        "Actual gray negative (40/64, zero family matches) is not success; optional/no-use dispositions remain distinct; required original obligations preserved.",
+        "Compose bounded portfolio and consumption artifact with known/unknown costs; no provider/teacher authority, no positive capability claim."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9REQ4Y0003941QSGT8K6G5A",
+      "sourceComments": [
+        7679058435,
+        7679094815
+      ],
+      "observations": [
+        "5708dabca4f8bb59c612afa5bd5a2bb4b exact readback, manifest SHA256 d43f87c74278cac9a336a965622ab10e34125775de22ccafdae7d934d251bb1f. Gateway job_01M9REQ4Y0003941QSGT8K6G5A EXIT0 verified E04 unit and 4 active leaves, 2 required ARTIFACT items, one negative and three no-use, positive capabilities0, DM3 admitted0. Review exact mani",
+        "capabilities. E04->E05 LIMITATION_RECONCILIATION_ALLOWED exactly matches active DAG: no positive service/capability claim.  Raw preparation job_01M9REQ4Y0003941QSGT8K6G5A EXIT0, output checks/manifest/digest/common/scope pairs exactly match candidate. Metadata-only verification, not new experiment. Independently recalculated com"
+      ],
+      "stages": [
+        "E04",
+        "E05"
+      ],
+      "lesson": [
+        "Actual gray negative (40/64, zero family matches) is not success; optional/no-use dispositions remain distinct; required original obligations preserved.",
+        "Compose bounded portfolio and consumption artifact with known/unknown costs; no provider/teacher authority, no positive capability claim."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9REZB4G00R3FDNKS8B66808",
+      "sourceComments": [
+        7679131582
+      ],
+      "observations": [
+        "P0/P1/P2=0. Frozen manifest, two active leaves and unit receipt persisted at 8d32a80db5af14283bd6479d4541a3f28890f270, 3/3 exact readbacks; job_01M9REZB4G00R3FDNKS8B66808 EXIT0, unit receipt ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c. Ledger commit d2a705701cc3baba6390ac5a5e6eb58fb0d28b21 blob aa7b22d0d09a9"
+      ],
+      "stages": [
+        "E05"
+      ],
+      "lesson": [
+        "Compose bounded portfolio and consumption artifact with known/unknown costs; no provider/teacher authority, no positive capability claim."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    },
+    {
+      "jobId": "job_01M9RF0FF000JQHDYRT17YV51W",
+      "sourceComments": [
+        7679131582
+      ],
+      "observations": [
+        "234a24e8426409d4c8e2c. Ledger commit d2a705701cc3baba6390ac5a5e6eb58fb0d28b21 blob aa7b22d0d09a96132aa61e9ecd202e189cbc7793 exact readback, job_01M9RF0FF000JQHDYRT17YV51W EXIT0. Research8/11, DM3 E01-E05 complete. R58-E05-CLOSE-23 persisted. L01 one P1 review #1847/7677535397 remains pending on observed issue. X01 cannot freeze "
+      ],
+      "stages": [
+        "E05"
+      ],
+      "lesson": [
+        "Compose bounded portfolio and consumption artifact with known/unknown costs; no provider/teacher authority, no positive capability claim."
+      ],
+      "status": "HISTORICAL_SOURCE_REPORTED_NOT_REQUERIED"
+    }
+  ],
+  "currentActualJobAttempts": [
+    {
+      "jobId": "job_01M9RG5DD4009K89HBZ72WKG7R",
+      "status": "FAILED",
+      "result": "KeyError: scopePairs; frozen L01 manifest does not expose that redundant field.",
+      "lesson": [
+        "Validate the actual frozen manifest schema before assuming candidate-manifest fields. Reconstruct unique scope/contract pairs from immutable manifest items and verify the digest; never weaken validation."
+      ],
+      "recovery": "job_01M9RG5STR00XF8QZ68HXQ8HKP"
+    },
+    {
+      "jobId": "job_01M9RG5STR00XF8QZ68HXQ8HKP",
+      "status": "SUCCEEDED",
+      "result": "Verified exact manifest and common/scope digests, four immutable leaves, A01/A02 dependency digests; fifth leaf and unit constructed; exact two-file readback at 25037be684830711c94ff3787a12ab2bb60b8629.",
+      "lesson": [
+        "Recover by correcting schema projection, not changing the manifest or skipping digest checks. Preserve all historical leaves."
+      ],
+      "unitReceipt": "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b"
+    },
+    {
+      "jobId": "job_01M9RG6TYD005FWRA15931MPZ5",
+      "status": "SUCCEEDED",
+      "result": "Re-read five leaves and unit, verify digests/coverage/dependencies/review, generate ledger 9/11 and X01 manifest eligibility.",
+      "lesson": [
+        "Read back persisted acceptance before advancing ledger; research artifact credit is not model quality or execution admission."
+      ]
+    },
+    {
+      "jobId": "job_01M9RGA5E2002SFG0HW16KKFG0",
+      "status": "SUCCEEDED",
+      "result": "Three dependency receipt identities and three frozen-design required item templates verified; X01 candidate manifest created, zero actual configuration runs and no dispatch.",
+      "lesson": [
+        "Separate interface index and actual distinct-contract verification; verify real eligibility before configuration execution. Limitation edges cannot turn historical handoff into execution permission."
+      ],
+      "manifestDigest": "1a176d30541983202093719271a21c6fb458f6568bbaa51a73a2627be1b5577e"
+    }
+  ],
+  "inheritedEvidencePointers": [
+    "l01-r56-method-receipt-index.json",
+    "l01-registered-scope-and-fit-crosswalk.json",
+    "a01-git-tree-index.json",
+    "e03-candidate-manifest-and-engineering-evidence.json",
+    "e04-candidate-manifest-and-purpose-results.json",
+    "../FOUNDATION_RESEARCH_METHOD.md"
+  ],
+  "coverageLimit": "Primary issue references are not a complete job listing; unreferenced failed dispatches, local agent logs and older individual experiment receipts still require reconciliation. No claim that all historical attempts have been recovered."
+}

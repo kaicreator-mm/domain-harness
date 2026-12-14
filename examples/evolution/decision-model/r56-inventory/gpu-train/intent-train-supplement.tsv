@@ -1,0 +1,53 @@
+# group|focus|English|Chinese
+loading-dock-slot|availability|The dock is booked for this order. Tell me whether stock can cover the full requested quantity.|装货月台已经预约了，先确认库存能不能覆盖整笔需求。
+branch-transfer-whole|availability|Before requesting a branch transfer, check if the entire amount is available here.|向分店调货前，确认本地能否满足全部数量。
+event-kit-complete|availability|The event kit must be complete; is the whole requested lot available?|活动套件必须配齐，目前所需数量能否全部供应？
+no-split-customer|availability|The customer refuses split deliveries. I need a yes-or-no check on full availability.|客户不接受拆单交货，我只要确认是否能足量供应。
+packing-line-shift|partial_quantity|The packing line has a short shift today. What quantity can we process from verified stock?|今天包装线只开半个班次，根据已核定库存最多能先发多少？
+split-loading|partial_quantity|We have room for a partial load; identify the amount that can be supplied.|车上只打算装一部分，先明确实际能供应的数量。
+temporary-receipt|partial_quantity|Tell me the quantity the receiving team could accept immediately from the known stock.|收货组现在就能收一部分，根据现有已核定库存能先收多少？
+limited-storage|partial_quantity|I need the fulfillable portion of this request to allocate a temporary shelf.|我得预留一个临时货架，需要知道这次需求中实际可满足的部分数量。
+replacement-supplier|shortfall|The backup vendor needs the number we cannot cover ourselves, not our total stock.|备用供应商只需要我们自己无法满足的数量，不需要总库存。
+purchase-requisition|shortfall|What exact unmet quantity should go onto the supplementary purchase requisition?|补充采购申请上应该填多少未满足数量？
+missing-kit-parts|shortfall|For the incomplete kits, quantify the missing units needed to complete the request.|针对配不齐的套件，算清完成本次需求还缺多少件。
+remaining-demand-ledger|shortfall|Update my planning notes with the outstanding demand after the available portion.|在计划记录中注明扣除可供应部分后的剩余需求数量。
+snapshot-absence|stock_evidence|Do we have an actual inventory entry for the item, rather than just an empty search result?|请确认这个物品是否有真实库存记录，而不是只有空的查询结果。
+zero-observation|stock_evidence|Before calling the item out of stock, verify whether zero was actually recorded.|在说缺货之前，先核实是否真的记录了零库存。
+record-identity|stock_evidence|I need to know whether the quantity is supported by a record for this exact item.|我要确认这个数量是否有对应于该物品本身的库存记录支持。
+unverified-screenshot|stock_evidence|A number was mentioned in a screenshot; can the inventory record itself substantiate it?|截图里有人提到一个数量，库存记录本身能否佐证？
+automatic-hold|reservation_authority|Does checking the item mean it has been reserved, or is no hold confirmed?|查询这个商品就等于已经预留了吗，还是没有确认预留？
+allocation-confirmation|reservation_authority|Before telling the customer the goods are secured, verify whether reservation was authorized.|向客户承诺货已经留好之前，请确认预留是否真正获准。
+read-only-report|reservation_authority|I have a read-only report. Does it establish that an actual reservation was granted?|我手里只有只读报告，它能证明预留已经实际获准吗？
+authorization-separation|reservation_authority|Please distinguish a possible supply from permission to reserve the goods.|请把可能供货和实际获准预留货品区分开来。
+policy-record|policy_evidence|Which applicable permission policy can be substantiated by the verified record?|已核定记录能够证明适用的是哪项权限政策？
+control-regime|policy_evidence|For the control review, identify the access regime recorded for this lookup.|做控制审查时，指出此次查询记录的访问权限制度。
+rule-document|policy_evidence|I need evidence of the applicable rule, not a guess based on the stock count.|我需要适用规则的依据，不要根据库存数量猜测。
+lookup-basis|policy_evidence|Please report the permission-rule evidence attached to this inventory lookup.|请报告这次库存查询所绑定的权限规则依据。
+full-or-short|availability,shortfall|Can we supply the entire order, and if not, how many units remain unmet?|这笔订单能否全部供应，如果不能，还差多少件？
+dispatch-or-balance|partial_quantity,shortfall|Give the deliverable amount now and the balance still needed for completion.|告诉我现在可交付数量，以及完成需求仍需补齐多少。
+complete-and-held|availability,reservation_authority|Check full fulfillment separately from whether a reservation is authorized.|分别确认能否足量交付，以及预留有没有获得授权。
+partial-and-record|partial_quantity,stock_evidence|Show the quantity we could supply and whether the underlying stock record is verified.|说明可供应数量，同时确认其依据的库存记录是否核实过。
+gap-and-record|shortfall,stock_evidence|Quantify the shortage, but make clear whether the supporting stock entry is actually present.|算出缺口数量，同时明确支持该结论的库存记录是否确实存在。
+policy-and-hold|reservation_authority,policy_evidence|For this inquiry, report the documented access rule and the separate reservation decision.|针对本次询问，报告有记录的访问规则和独立的预留授权结论。
+full-and-rule|availability,policy_evidence|Before promising complete delivery, identify full availability and the applicable permission evidence.|承诺足量交货前，核对能否全部满足，以及适用权限制度的依据。
+partial-and-rule|partial_quantity,policy_evidence|Tell me what portion is deliverable and what permission regime is supported by the record.|告诉我能交付多少，以及记录支持哪种权限制度。
+gap-and-hold|shortfall,reservation_authority|I need the unmet amount and confirmation of whether any stock hold was granted.|我需要知道未满足数量，并确认库存预留是否获准。
+record-and-hold|reservation_authority,stock_evidence|Is the stock observation verified, and has a reservation actually been granted?|库存观察是否已经核实，预留是否已经真正获准？
+gap-and-rule|shortfall,policy_evidence|Report the remaining deficit alongside the documented permission policy.|同时报告剩余缺口和有记录支持的权限政策。
+full-and-evidence|availability,stock_evidence|Check complete supply feasibility and state whether the stock information is backed by an entry.|核查全部供货是否可行，并说明库存信息是否有记录支撑。
+handover-three|availability,partial_quantity,shortfall|The handover needs full-supply feasibility, the deliverable amount, and any outstanding units.|交接单需要三项：能否足量供应、可交付数量、剩余缺口。
+customer-three|availability,reservation_authority,stock_evidence|For customer service, separate full availability, reservation authorization, and verified stock evidence.|客服答复要分别说明能否足量供应、预留是否获准、库存证据是否核实。
+finance-three|partial_quantity,shortfall,policy_evidence|Finance needs the deliverable quantity, unmet amount and evidence of the applicable permission rule.|财务需要可交付数量、缺口数量和适用权限规则的依据。
+warehouse-three|partial_quantity,reservation_authority,stock_evidence|The warehouse needs the possible partial delivery, actual reservation authority, and confirmed stock evidence.|仓库需要知道可能的部分交付数量、实际预留授权和已核实库存依据。
+exception-three|shortfall,reservation_authority,policy_evidence|For the exception report, include shortage, whether a hold was granted, and documented permission rules.|异常报告包括缺口数量、预留是否获准和有记录的权限规则。
+control-three|reservation_authority,stock_evidence,policy_evidence|The reviewer needs stock-record evidence, policy evidence and the separate reservation authorization outcome.|复核人员需要库存记录依据、权限制度依据以及独立的预留授权结论。
+dispatch-four|availability,partial_quantity,shortfall,reservation_authority|Before dispatch planning, tell me whether the whole order fits, what can go, what is missing and whether a hold is authorized.|安排发货前，明确能否足量、可发多少、差多少以及预留是否获准。
+quality-four|availability,partial_quantity,shortfall,stock_evidence|For the quality note, report whether all can be supplied, the possible portion, the deficit and the supporting stock evidence.|质量说明需要能否全部满足、可供部分、缺口和库存证据依据。
+review-four|availability,reservation_authority,stock_evidence,policy_evidence|Check full availability, authorization of a hold, verified stock record and recorded permission policy separately.|分别核对足量供应可能性、预留授权、库存记录核实情况和已记录权限政策。
+handoff-four|partial_quantity,shortfall,reservation_authority,stock_evidence|For the transfer note, give the deliverable and missing quantities, hold status and stock-record evidence.|调拨交接单写明可交数量、未满足数量、预留授权状态和库存记录依据。
+complete-six|availability,partial_quantity,shortfall,reservation_authority,stock_evidence,policy_evidence|Prepare a complete inventory decision summary: full availability, fulfillable portion, deficit, reservation authorization, stock evidence and permission-policy evidence.|整理完整库存决策摘要：足量可能性、可满足部分、缺口、预留授权、库存依据和权限制度依据。
+ambiguous-reference|ASK|Can you confirm the same one as last time? I have not specified which inventory result I mean.|能确认和上次一样的那个吗？我还没说要核对哪项库存结果。
+ambiguous-field|ASK|Put the relevant inventory figure in the form. The form field has not been identified.|把相关库存数字填到表里，但现在还没明确是哪一栏。
+ambiguous-goal|ASK|Check if the arrangement works, but I cannot tell you what outcome is required yet.|看看这个安排是否可行，不过现在还没说要求达到什么结果。
+ambiguous-output|ASK|Just give me the right answer about the stock; I have not decided which information to ask for.|给我一个库存方面的正确答案就行，我还没想好具体问什么。
+ambiguous-request|ASK|Handle the inventory issue from the meeting; no request details were provided here.|处理会议上说的库存问题，但这里没有给出具体需求。

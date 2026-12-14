@@ -1,0 +1,37 @@
+{
+  "schema": "dh-domain-decision-training/v1",
+  "id": "r59-rfe-catalog-reference-projection",
+  "projectionRevision": "1",
+  "contracts": [
+    {
+      "id": "catalog.preview-intent",
+      "contextKeys": [
+        "request",
+        "task",
+        "utterance",
+        "visiblePriorTurn"
+      ],
+      "requiredContextKeys": [
+        "utterance"
+      ],
+      "candidateIds": [
+        "not-preview",
+        "preview"
+      ],
+      "nativeBoundary": "read-only preview; native source verification, never effect authorization"
+    }
+  ],
+  "abstainDefinition": "The visible request and context do not establish a unique eligible intent. Ask or defer.",
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "referenceSeal": {
+    "manifestSha256": "334777efbb3ae6a3f90da0e6ff6c3a7e05a565af53fc1a19194fd8a625c12947",
+    "policySha256": "ec3890139c65119511bdf17c250b8b4269d2d0a59c9e1c221d693086b1a930c7"
+  },
+  "backend": {
+    "kind": "projection-only",
+    "execution": "NO_FIT_NO_MODEL"
+  }
+}

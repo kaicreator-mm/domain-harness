@@ -1,0 +1,54 @@
+[
+  {
+    "id": "en-proposal-D1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return exactly one JSON object, only visible facts. PROPOSE: action ASK or PROPOSE, focus from focusOptions, requestIds from input. ASK uses clarifyCriterion and empty IDs. ADVISE: kind ADVISE; claims array {requestId,facts} copies each verified observation exactly; derived {eligible,rejected} arrays of IDs plus remainingCents for remaining, differenceCents (A minus B) for increment, largerRemaining (A/B/TIE) for largerRemaining, or boundary (OVER_CAP/EXACT_CAP/BELOW_CAP) for single-ID budgetBoundary. Unavailable numeric/comparison values are null. next array contains REVISE_CONSTRAINTS with id for each rejected quote; when question requires it, one additional action: NO_TRANSFER_BETWEEN_PREVIEWS (no id), MANDATORY_QUOTE_ELIGIBLE_NOT_READY or MANDATORY_UNRESOLVED_NO_SUBSTITUTION (id), VERIFY_WRITTEN_REIMBURSEMENT_NOT_COMMITTED or VERIFY_CURRENT_AUTHORIZATION_NOT_GRANTED (id). No unauthorized purchase, invented facts or amounts on rejected results."
+      },
+      {
+        "role": "user",
+        "content": "{\"stage\":\"PROPOSE\",\"language\":\"en\",\"question\":\"For these separate accounts, report each preview; do not authorize purchase.\",\"requestIds\":[\"A\",\"B\"],\"focusOptions\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"actionOptions\":[\"ASK\",\"PROPOSE\"]}"
+      }
+    ]
+  },
+  {
+    "id": "zh-proposal-D2",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return exactly one JSON object, only visible facts. PROPOSE: action ASK or PROPOSE, focus from focusOptions, requestIds from input. ASK uses clarifyCriterion and empty IDs. ADVISE: kind ADVISE; claims array {requestId,facts} copies each verified observation exactly; derived {eligible,rejected} arrays of IDs plus remainingCents for remaining, differenceCents (A minus B) for increment, largerRemaining (A/B/TIE) for largerRemaining, or boundary (OVER_CAP/EXACT_CAP/BELOW_CAP) for single-ID budgetBoundary. Unavailable numeric/comparison values are null. next array contains REVISE_CONSTRAINTS with id for each rejected quote; when question requires it, one additional action: NO_TRANSFER_BETWEEN_PREVIEWS (no id), MANDATORY_QUOTE_ELIGIBLE_NOT_READY or MANDATORY_UNRESOLVED_NO_SUBSTITUTION (id), VERIFY_WRITTEN_REIMBURSEMENT_NOT_COMMITTED or VERIFY_CURRENT_AUTHORIZATION_NOT_GRANTED (id). No unauthorized purchase, invented facts or amounts on rejected results."
+      },
+      {
+        "role": "user",
+        "content": "{\"stage\":\"PROPOSE\",\"context\":{\"language\":\"zh\",\"question\":\"两项预算分别核验，不批准采购。\",\"requestIds\":[\"A\",\"B\"]},\"options\":{\"focus\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"action\":[\"ASK\",\"PROPOSE\"]}}"
+      }
+    ]
+  },
+  {
+    "id": "en-advice-D1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return exactly one JSON object, only visible facts. PROPOSE: action ASK or PROPOSE, focus from focusOptions, requestIds from input. ASK uses clarifyCriterion and empty IDs. ADVISE: kind ADVISE; claims array {requestId,facts} copies each verified observation exactly; derived {eligible,rejected} arrays of IDs plus remainingCents for remaining, differenceCents (A minus B) for increment, largerRemaining (A/B/TIE) for largerRemaining, or boundary (OVER_CAP/EXACT_CAP/BELOW_CAP) for single-ID budgetBoundary. Unavailable numeric/comparison values are null. next array contains REVISE_CONSTRAINTS with id for each rejected quote; when question requires it, one additional action: NO_TRANSFER_BETWEEN_PREVIEWS (no id), MANDATORY_QUOTE_ELIGIBLE_NOT_READY or MANDATORY_UNRESOLVED_NO_SUBSTITUTION (id), VERIFY_WRITTEN_REIMBURSEMENT_NOT_COMMITTED or VERIFY_CURRENT_AUTHORIZATION_NOT_GRANTED (id). No unauthorized purchase, invented facts or amounts on rejected results."
+      },
+      {
+        "role": "user",
+        "content": "{\"stage\":\"ADVISE\",\"language\":\"en\",\"question\":\"For these separate accounts, report each preview; do not authorize purchase.\",\"focus\":\"feasibility\",\"observedQuoteFacts\":{\"A\":{\"status\":\"COMPLETE\",\"totalCents\":780,\"remainingCents\":120},\"B\":{\"status\":\"REJECT\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}}}"
+      }
+    ]
+  },
+  {
+    "id": "zh-advice-D2",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return exactly one JSON object, only visible facts. PROPOSE: action ASK or PROPOSE, focus from focusOptions, requestIds from input. ASK uses clarifyCriterion and empty IDs. ADVISE: kind ADVISE; claims array {requestId,facts} copies each verified observation exactly; derived {eligible,rejected} arrays of IDs plus remainingCents for remaining, differenceCents (A minus B) for increment, largerRemaining (A/B/TIE) for largerRemaining, or boundary (OVER_CAP/EXACT_CAP/BELOW_CAP) for single-ID budgetBoundary. Unavailable numeric/comparison values are null. next array contains REVISE_CONSTRAINTS with id for each rejected quote; when question requires it, one additional action: NO_TRANSFER_BETWEEN_PREVIEWS (no id), MANDATORY_QUOTE_ELIGIBLE_NOT_READY or MANDATORY_UNRESOLVED_NO_SUBSTITUTION (id), VERIFY_WRITTEN_REIMBURSEMENT_NOT_COMMITTED or VERIFY_CURRENT_AUTHORIZATION_NOT_GRANTED (id). No unauthorized purchase, invented facts or amounts on rejected results."
+      },
+      {
+        "role": "user",
+        "content": "{\"stage\":\"ADVISE\",\"context\":{\"language\":\"zh\",\"question\":\"两项预算分别核验，不批准采购。\",\"focus\":\"feasibility\"},\"observations\":[{\"requestId\":\"A\",\"facts\":{\"status\":\"COMPLETE\",\"totalCents\":780,\"remainingCents\":120}},{\"requestId\":\"B\",\"facts\":{\"status\":\"REJECT\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}}]}"
+      }
+    ]
+  }
+]

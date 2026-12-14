@@ -1,0 +1,32 @@
+{
+  "schema": "dh-domain-training-experience-entry/v1",
+  "id": "<attempt-id>",
+  "status": "PROPOSED_NOT_RUN",
+  "domainContractIds": [],
+  "rootContractRef": null,
+  "sourceEvidenceRefs": [],
+  "failureAttribution": {
+    "classification": null,
+    "evidenceRefs": [],
+    "alternativesConsidered": []
+  },
+  "hypothesis": null,
+  "profileSha256": null,
+  "dataSealRef": null,
+  "backendAndConfig": null,
+  "runReceiptRef": null,
+  "observations": {
+    "actualUpdates": null,
+    "skippedUpdates": null,
+    "resources": null,
+    "checkpointRef": null,
+    "calibrationRef": null,
+    "evaluationRef": null,
+    "baselineComparison": null,
+    "businessResults": null
+  },
+  "decision": null,
+  "applicability": null,
+  "limitations": [],
+  "next": null
+}

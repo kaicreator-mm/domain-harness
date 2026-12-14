@@ -1,0 +1,29 @@
+{
+  "schema": "dh-r55-adapt09-selective-transfer-receipt/v1",
+  "status": "ACTUAL_POST_HOC_TRANSFER_RISK_NEGATIVE_COMPLETE",
+  "sourceHead": "1074847c10b604d4433db9ccb746afc2066cc257",
+  "codeHead": "73a8e62b5c5cef1f3089eb12265fab8e1fb93094",
+  "jobs": {
+    "resourceCheck": "job_01M9FJG3G900WYKC79BX3RXBXZ",
+    "actual": "job_01M9FJHYZV00N18ZK8QN3SXR72"
+  },
+  "codeSHA256": "e82965367d5f3b762556934faed851f0aa7afa0ba610e907584199515982b5fb",
+  "resultSHA256": "f8f91a13967f96385a1138877a3723eb04ab13b6fe969dd14fc846322585d18d",
+  "rows": 120,
+  "thresholds": [
+    0,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.6
+  ],
+  "weightSHA256": "7b0dee3ff49e05bd508db7f99269d823a801a6c451215ce00f99fdea4de1740a",
+  "priorPredictionSHA256": "3a91e8a39cee29092bdf6d276c61f4b2936d8e0e54f6215fb213b04a15704f4a",
+  "fitUpdates": 0,
+  "llmCalls": 0,
+  "thresholdSelected": false,
+  "qualification": "NOT_QUALIFIED",
+  "disposition": "Exact frozen predictor replay reproduced all 480 historical decisions. Combined kernel at raw gap .1: train family-out100 accepted/0 wrong, historical author panel120/84 wrong; .4 accepts93/60 wrong, .6 accepts49/28 wrong. All 24 each alias/coreference/both-alias wrong and accepted at .1. Fixed gap rejection fails under observed shift. This is post-hoc diagnostic on previously scored panel, not fresh evaluation or independent calibration. No threshold selected or tuned. Raw margin not calibrated confidence; use input applicability gate before learned risk gate. Original GPU capture0/216, other actual process12264MiB; prior context prospective incomplete.",
+  "next": "Retain negative transfer evidence. Independently validate input applicability and calibration on new controls before any selective deployment, preserve original GPU protocol."
+}

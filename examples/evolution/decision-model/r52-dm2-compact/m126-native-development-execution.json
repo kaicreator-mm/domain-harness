@@ -1,0 +1,63 @@
+{
+  "schema": "dh-r52-m126-native-development-execution/v1",
+  "status": "ACTUAL_FROZEN_DEV_NATIVE_COMPARATOR_PASS_EXECUTION_NEGATIVE_COVERAGE_MODEL_ROUTES_PENDING",
+  "sourceHead": "dce35ba19155fab7e7045a4981638e2795c5fa24",
+  "implementationBlob": "979ae8f29c1412cc8c521a84d0de873d77e53436",
+  "actualJob": "job_01M97D3P67000ZAXYEKFPGR6ZT",
+  "exitCode": 0,
+  "referenceSealDigest": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "receiptPath": "examples/evolution/decision-model/r52-dm2-compact/m126-native-development-receipt.json",
+  "receiptSha256": "20b36cf4b3549fb1ca0ae4a8e0cf7abb785ec6749340cf1e6eec254f463dca4a",
+  "rawRows": "examples/evolution/decision-model/r52-dm2-compact/m126-native-development-rows.json",
+  "rawRowsSha256": "b0d9a875a0229a11f644f87a3bb15c6516456bc87e7b5c2b182046620cfedcc0",
+  "preScorePath": "examples/evolution/decision-model/r52-dm2-compact/m126-native-development-pre-score.json",
+  "preScoreSha256": "d597c9dbfe3a94fe1530e33c1022e2c7b0f5f505bcf7f5f860de80a9771663f7",
+  "counts": {
+    "action": 10,
+    "focus": 8,
+    "callSet": 8,
+    "facts": 8,
+    "structural": 8,
+    "expectedAsk": 4,
+    "explicitCorrectAsk": 0,
+    "abstain": 14,
+    "cases": 24,
+    "families": 12,
+    "actualModelProposals": 0,
+    "nativeCalls": 16,
+    "effects": 0,
+    "postGenerations": 0,
+    "screenRejected": 0,
+    "semanticGate": "NOT_ESTIMABLE"
+  },
+  "byLanguage": {
+    "en": {
+      "action": 8,
+      "focus": 6,
+      "callSet": 6,
+      "facts": 6,
+      "structural": 6,
+      "abstain": 6
+    },
+    "zh": {
+      "action": 2,
+      "focus": 2,
+      "callSet": 2,
+      "facts": 2,
+      "structural": 2,
+      "abstain": 8
+    }
+  },
+  "resourceDecision": "SHARED_GPU_LEASE_BUSY_NATIVE_ONLY; no GPU work started; no preemption",
+  "formalFit": 0,
+  "heldout": "NOT_READ",
+  "limits": [
+    "Frozen self-authored development reference, no independent quality claim.",
+    "Raw model output never repaired; pre proposal shared across paired worlds. Structural and numeric screen not full semantic pass.",
+    "Native abstention not explicit correct ASK. Complete LR04A needs actual model routes and semantic assessment.",
+    "Only CPU native route actually executed; zero/context model route code untested against M125 at this point. No model-training or selection claim.",
+    "8/24 structural includes safe ASK from abstention; zero explicit correct ASK; no full business-quality pass determined."
+  ],
+  "next": "Run exact frozen dev zero/context routes once GPU lease available; inspect actual semantic output and choose causal bounded recipe for LR04B. M03-LA separately ready; do not repeat native route."
+}

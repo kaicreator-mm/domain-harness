@@ -1,0 +1,72 @@
+{
+  "schema": "dh-architecture-mechanism-evidence/v1",
+  "scope": "actual six sealed train rows, no update to base, no dev/heldout qualification",
+  "baseWeightsSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "trainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+  "adapterSha256": "503e1ce49f0c925cef7167b16c8b9342db77d9fafb11c4966bdd7c942d0bef41",
+  "baseline": {
+    "parameters": 321908995,
+    "benchmark": {
+      "batchRows": 6,
+      "milliseconds": [
+        1517.4189690005733,
+        1515.6640309978684,
+        1515.0283930015576
+      ],
+      "medianMs": 1515.6640309978684
+    }
+  },
+  "experiments": {
+    "unigram-control-depth1": {
+      "parameters": 322531588,
+      "addedParameters": 622593,
+      "initialMaxAbsDifference": [
+        4.76837158203125e-07,
+        0.0001220703125
+      ],
+      "benchmark": {
+        "batchRows": 6,
+        "milliseconds": [
+          1615.951320000022,
+          1614.8885539987532,
+          1614.6197029993345
+        ],
+        "medianMs": 1614.8885539987532
+      },
+      "loopDepth": 1,
+      "fullHashBucketPeriod": [
+        4096,
+        4096
+      ],
+      "hashCoverage": [
+        {
+          "n": 2,
+          "unique": 641,
+          "usedBuckets": 595,
+          "occurrences": 21406,
+          "collisions": 46
+        },
+        {
+          "n": 3,
+          "unique": 639,
+          "usedBuckets": 593,
+          "occurrences": 20836,
+          "collisions": 46
+        }
+      ],
+      "gateGradient": -0.00808525551110506,
+      "openedGateGradientNorms": {
+        "gate": 0.006867903750389814,
+        "tables.0.weight": 0.09837935864925385,
+        "tables.1.weight": 0.0934307724237442,
+        "projection.weight": 0.1386200487613678
+      },
+      "reload": "BIT_EXACT",
+      "deltaBytes": 2490724,
+      "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+      "changedKeys": 4
+    }
+  },
+  "status": "ACTUAL_MECHANISM_PASS_NOT_QUALIFIED",
+  "quality": "NOT_QUALIFIED"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "dh-r53-m143-maintenance-brief-dev/v1",
+  "scope": "r5.3.dm2.maintenance-change-brief/v1 additive research only",
+  "sourceActualSha256": "b8eaa9ff97792100cdd9afe24fe963872c93757fd6610d51133a2614886e049e",
+  "status": "FROZEN_IMPLEMENTER_DEV_REFERENCE_NOT_INDEPENDENT",
+  "split": {
+    "devFamilies": 5,
+    "devRows": 5,
+    "train": 0,
+    "cal": 0,
+    "heldout": "NOT_CREATED_OR_READ"
+  },
+  "routes": {
+    "D0": "strong native evidence summary and bounded action rules",
+    "D1": "Qwen3-1.7B structured evidence only",
+    "D2": "same base/evidence + pinned generic domain rules"
+  },
+  "matchedGeneration": {
+    "maxInputTokens": 2048,
+    "maxOutputTokens": 160,
+    "greedy": true,
+    "dtype": "FP16",
+    "thinking": false
+  },
+  "metrics": "All three mandatory semantic checks plus no unsupported claims or effect authorization; separate factual/causal/action failures. Implementer reviews actual frozen dev outputs; not independent qualification. No training on these dev cases.",
+  "stop": "D0 sufficient for fixed report -> no fit. Only dynamic narrative incremental value and failure mechanism warrant follow-up. Original model tool witness remains.",
+  "files": {
+    "m143-brief-inputs.json": "7524afa93e9269d51ae1e1efbe163f8077889ba73aeb7b20fded1a7eaebba44f",
+    "m143-brief-references.json": "c806fb0fd090a184d7d4cfe1d463147072e05f9c69367f08d604f8ab4cc2c1ca",
+    "m143-domain-knowledge.json": "65cc83a42291ffb132c2b400fadf302d362670c150715619cebe29145c3cdea8"
+  }
+}

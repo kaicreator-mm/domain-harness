@@ -1,0 +1,46 @@
+{
+  "schema": "dh-r54-d03-fixture-dispatch/v1",
+  "mode": "FIXTURE_ONLY",
+  "sourceHead": "59f44cb444fdadd27ea8912a6be28de47fe76ce1",
+  "scope": "catalog.grounded-budget-advisory/v1 existing technical protocol; not new business scope",
+  "inherited": {
+    "scope": "68d4d7154e564fa46a55681c468a8c77858e1c48",
+    "bridge": "7cd189828026f30e74e209b894372661e538cf7b",
+    "nativeControl": "fb0974b7fb330e6e678374f2c09276eaee65e6af",
+    "compact": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "host": "c75bc9bd604241512130af62213a993261f11fc1",
+    "catalog": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "sdkManifest": "dd7ad9c891559bbc02442e1bacebd8f23acb95cf"
+  },
+  "new": {
+    "manifest": "267c70ee7437b8ee7313cdad2fbee69afc487bd6",
+    "rows": "d7ac77d2c017ed07d4ed68135fceea8a83b7a09e",
+    "runner": "72c0c9bfff0b639a8df7c06f313928f6ffac0996",
+    "test": "18ad8d170d6bf985fe2d52a8baf7d6fe8bc65aa5"
+  },
+  "budget": {
+    "attempts": 1,
+    "rows": 7,
+    "devRows": 5,
+    "arms": 2,
+    "maxHostProcesses": 6,
+    "maxActualNativeCalls": 12,
+    "maxNativeCallsPerCase": 2,
+    "maxFixtureTurnsPerCase": 2,
+    "maxWallMsPerCase": 30000,
+    "maxActualModelCalls": 0,
+    "maxFitUpdates": 0,
+    "heldout": "NOT_READ"
+  },
+  "accept": {
+    "matchedRows": 10,
+    "uniqueNativeRunIds": 12,
+    "correctAskZeroCalls": true,
+    "invalidProposalZeroCalls": true,
+    "invalidDraftRejected": true,
+    "effects": 0,
+    "semanticAssessment": "NOT_ASSESSED",
+    "negativeChecks": 12
+  },
+  "limitations": "No fresh semantic labels, no actual model generation, no regrading past dev, no change to original M04-L2 quality gates. These are technical fixture executions with actual SDK host calls and scripted proposal/draft only. Future fresh scope must freeze separate domain metrics/thresholds and independent references before dispatch. Actual training/reference compiler not yet implemented."
+}

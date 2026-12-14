@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-29",
+      "version": "R5.5",
+      "topic": "ADAPT09 系统依赖漂移与运行时重新准入",
+      "trigger": "GPU空闲且原模型输入已准备，但执行前固定依赖发生漂移",
+      "observedEvidenceSummary": "原协议在rt.assets中LINKAGE_DRIFT停止，0次推理；22个库路径不变，17个哈希一致，5个glibc哈希改变；libc6 2.43-2ubuntu2.8，dpkg校验无异常，server/scorer链接重定位无未解析符号；模型、服务器与源码包哈希未变。",
+      "method": "失败停止并做只读依赖差异、软件包、加载器及重定位审核，区分准备失败和实际推理失败；新基线以显式增量复核及有界实际见证重新准入。",
+      "applicability": "固定模型/运行时、系统依赖更新导致哈希漂移",
+      "contraindications": "软件包一致与链接成功不等于ABI或业务语义等价；不自动替换冻结哈希、不降级系统库、不宣称推理完成。",
+      "action": "冻结候选依赖及加载器哈希并安排限定运行时重新准入，完成后按未改变的216次捕获与6头训练执行。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "81eb3989eb64ebe0c7055d94ae6950aae591f8fd",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-linkage-block-receipt.json",
+          "sha256": "fb6c7695720229ba0b7e124a856c069aab9ee9b87417ade4e6acfa4bb2d272b1"
+        },
+        {
+          "sourceHead": "81eb3989eb64ebe0c7055d94ae6950aae591f8fd",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-linkage-audit.json",
+          "sha256": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e"
+        },
+        {
+          "sourceHead": "81eb3989eb64ebe0c7055d94ae6950aae591f8fd",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-linkage-audit.py",
+          "sha256": "4b9a8b87bab924745ba0aa214a863cd8dc52d5a2a3bbc939b005dfc6466ab42d"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "runtime dependency, loader, model, backend or qualification scope changed"
+      ]
+    }
+  ]
+}

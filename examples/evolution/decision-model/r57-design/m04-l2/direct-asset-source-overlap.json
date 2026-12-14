@@ -1,0 +1,170 @@
+{
+  "schema": "dh-r57-direct-asset-source-overlap/v1",
+  "status": "SCOPED_TEXT_AUDIT_ONLY",
+  "currentHead": "d183131632bf582485c8e76e85b0b20d7da0fa7f",
+  "currentPins": {
+    "development-source.py": "c1dfdbfacc39ee55c5ea94c1552c0989a87139f3fc7401c3356abe2dbe533570",
+    "dev-input.json": "6716d7f863469462e00a586144832f2a3bd4b77c8219d00a7e6d38751189ea50",
+    "dev-source.json": "dcecc2b24f9cb79123a3eefc2b292e620e7aa83a8d73aad7fe20e55547bb593a",
+    "dev-reference.json": "306440d87622347e2e9d547d20c3052cd79c25b639dece4738d525e659a19713"
+  },
+  "currentRequests": 64,
+  "currentReports": 96,
+  "uniqueNormalizedRequests": 64,
+  "uniqueNormalizedReports": 49,
+  "matrix": [
+    {
+      "archive": "r56-education-typed-route01",
+      "split": "fit",
+      "sha256": "0c5f3b8425b150704153fc0b5300fbecd9ee0c4d85822a4313887a44a76358bb",
+      "rows": 70,
+      "historicalFamilies": 35,
+      "rawFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "punctuationInsensitiveContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      }
+    },
+    {
+      "archive": "r56-education-typed-route01",
+      "split": "cal",
+      "sha256": "dcc16d65567d92428271aa00a696bd9443b45410f181d6f37ca0a0de0d7349ef",
+      "rows": 28,
+      "historicalFamilies": 14,
+      "rawFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "punctuationInsensitiveContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      }
+    },
+    {
+      "archive": "r56-education-typed-route01",
+      "split": "dev",
+      "sha256": "1275b8647d57c3f314ddcb46a7d30026a643dc6928037098791537ea297f7931",
+      "rows": 56,
+      "historicalFamilies": 28,
+      "rawFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "punctuationInsensitiveContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      }
+    },
+    {
+      "archive": "r56-education-evidence-paired01",
+      "split": "fit",
+      "sha256": "52b9ccf1bff951afe1797c9ddfbd418428359840407bec0b4a0b6e4b4a58baad",
+      "rows": 368,
+      "historicalFamilies": 26,
+      "rawFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "punctuationInsensitiveContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      }
+    },
+    {
+      "archive": "r56-education-evidence-paired01",
+      "split": "cal",
+      "sha256": "ce88e5f260e5551a932f6a356c9ca8e44bc9ddd2e8e71c2b6dbc82074d41c6ca",
+      "rows": 48,
+      "historicalFamilies": 3,
+      "rawFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "punctuationInsensitiveContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      }
+    },
+    {
+      "archive": "r56-education-evidence-paired01",
+      "split": "dev",
+      "sha256": "cc60d87ba489ddb57cfec9616daae32df0bc94ae795405547d88ef01d8d96807",
+      "rows": 192,
+      "historicalFamilies": 12,
+      "rawFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedFullText": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "normalizedContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      },
+      "punctuationInsensitiveContent": {
+        "distinctMatches": 0,
+        "currentRowsMatched": 0
+      }
+    }
+  ],
+  "scopeLimit": "Direct historical fit/cal/dev for reused typed and evidence assets only; textual matching not semantic independence; historical evidence topic prefixes stripped for additional comparison; family identifiers differ across corpora and cannot establish lineage; no other archive, held-out set, model call, or qualification.",
+  "dispatch": false,
+  "qualification": false,
+  "execution": {
+    "job": "job_01M9PY8TKQ00C4BJARDX3T1JZB",
+    "exit": 0,
+    "verifiedCurrentDevPins": [
+      "dev-input.json",
+      "dev-source.json"
+    ],
+    "otherCurrentPins": "recorded from proposal, not re-read in this audit",
+    "historicalRows": 762,
+    "historicalFiles": 6,
+    "normalizedReportDuplicateRows": 47
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schema": "dh-r55-adapt04-matched-fresh-result/v1",
+  "status": "ACTUAL_MATCHED_WITHIN_FAMILY_DIAGNOSTIC_NOT_QUALIFIED",
+  "seal": {
+    "protocolSHA256": "61e29263108f4c771b282cc820d5c4568a9ac89570a51b41e0d98dc8e31e3315",
+    "arms": {
+      "base": {
+        "journalSHA256": "7782b0dd8d59b83f92978d42eeccd4cd295743c0bc942a4e022e358a37f4dfb5",
+        "chainHead": "727062759c0ea9dcea54aeafcda027d7bd313912783b22b3983b34a7cc8fdc9a",
+        "receiptSHA256": "7ea84fc8551fe38a63785ca9e6f5815f2f6092682e51d97674e4aea4c0466763",
+        "spent": {
+          "endpointCalls": 193,
+          "modelCalls": 48,
+          "completionTokens": 7680,
+          "promptTokens": 33317,
+          "exposures": 48
+        },
+        "responses": 48,
+        "valid": 48,
+        "stop": null,
+        "gpuSeconds": 61.3817914550018,
+        "peakMiB": 8005,
+        "finalMiB": 0,
+        "state": []
+      },
+      "adapted": {
+        "journalSHA256": "fc13e9f7294758457b7a2cb52b6c9b39976a947e9d6a5ad069159214fb6dac99",
+        "chainHead": "0c96b4ff15054a6bfe46676fb2e594c379a74764d13c9470e6b14752ad370155",
+        "receiptSHA256": "792a15a80e9ef1e04e7a976dd0bfbdef216f1b676d38a53585cb3291eb52f699",
+        "spent": {
+          "endpointCalls": 193,
+          "modelCalls": 48,
+          "completionTokens": 7680,
+          "promptTokens": 33317,
+          "exposures": 48
+        },
+        "responses": 48,
+        "valid": 48,
+        "stop": null,
+        "gpuSeconds": 61.309436155992444,
+        "peakMiB": 8005,
+        "finalMiB": 0,
+        "state": [
+          {
+            "id": 0,
+            "path": "/home/cc/.cache/domain-harness/v01110/r55-adapt04-fit-02/adapter.gguf",
+            "scale": 1.0,
+            "task_name": "",
+            "prompt_prefix": ""
+          }
+        ]
+      }
+    },
+    "referenceAccess": "NOT_READ_DURING_INFERENCE"
+  },
+  "referenceSHA256": "14f7751dd12976d30df9a10169c01e92f116ecd4bc210337130ead656ebba5f4",
+  "metrics": {
+    "base": {
+      "total": {
+        "expressions": 48,
+        "validExpressions": 48,
+        "exactExpressions": 0,
+        "claims": 480,
+        "vectorMatched": 102,
+        "aggregateMatched": 142,
+        "conflicts": 0,
+        "conflictsRetained": 0,
+        "spans": 1690,
+        "matched": 1135,
+        "substantive": 204,
+        "substantiveMatched": 40,
+        "falseSupport": 348,
+        "missedOpposition": 111,
+        "reversedOpposition": 18
+      },
+      "families": {
+        "role": {
+          "expressions": 24,
+          "validExpressions": 24,
+          "exactExpressions": 0,
+          "claims": 240,
+          "vectorMatched": 75,
+          "aggregateMatched": 98,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "spans": 920,
+          "matched": 672,
+          "substantive": 72,
+          "substantiveMatched": 17,
+          "falseSupport": 171,
+          "missedOpposition": 30,
+          "reversedOpposition": 12
+        },
+        "scope": {
+          "expressions": 24,
+          "validExpressions": 24,
+          "exactExpressions": 0,
+          "claims": 240,
+          "vectorMatched": 27,
+          "aggregateMatched": 44,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "spans": 770,
+          "matched": 463,
+          "substantive": 132,
+          "substantiveMatched": 23,
+          "falseSupport": 177,
+          "missedOpposition": 81,
+          "reversedOpposition": 6
+        }
+      },
+      "wholeGroupsExact": 0,
+      "confusion": {
+        "I->I": 1095,
+        "O->S": 18,
+        "I->S": 348,
+        "S->S": 17,
+        "O->I": 111,
+        "I->O": 18,
+        "O->O": 23,
+        "S->I": 28,
+        "S->O": 3,
+        "I->U": 25,
+        "O->U": 4
+      }
+    },
+    "adapted": {
+      "total": {
+        "expressions": 48,
+        "validExpressions": 48,
+        "exactExpressions": 0,
+        "claims": 480,
+        "vectorMatched": 94,
+        "aggregateMatched": 134,
+        "conflicts": 0,
+        "conflictsRetained": 0,
+        "spans": 1690,
+        "matched": 1111,
+        "substantive": 204,
+        "substantiveMatched": 36,
+        "falseSupport": 373,
+        "missedOpposition": 118,
+        "reversedOpposition": 22
+      },
+      "families": {
+        "role": {
+          "expressions": 24,
+          "validExpressions": 24,
+          "exactExpressions": 0,
+          "claims": 240,
+          "vectorMatched": 61,
+          "aggregateMatched": 83,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "spans": 920,
+          "matched": 646,
+          "substantive": 72,
+          "substantiveMatched": 18,
+          "falseSupport": 199,
+          "missedOpposition": 28,
+          "reversedOpposition": 14
+        },
+        "scope": {
+          "expressions": 24,
+          "validExpressions": 24,
+          "exactExpressions": 0,
+          "claims": 240,
+          "vectorMatched": 33,
+          "aggregateMatched": 51,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "spans": 770,
+          "matched": 465,
+          "substantive": 132,
+          "substantiveMatched": 18,
+          "falseSupport": 174,
+          "missedOpposition": 90,
+          "reversedOpposition": 8
+        }
+      },
+      "wholeGroupsExact": 0,
+      "confusion": {
+        "I->I": 1075,
+        "O->S": 22,
+        "I->S": 373,
+        "S->S": 23,
+        "O->I": 118,
+        "S->I": 21,
+        "I->U": 22,
+        "O->U": 3,
+        "S->O": 4,
+        "O->O": 13,
+        "I->O": 16
+      }
+    }
+  },
+  "paired": {
+    "repaired": 81,
+    "introduced": 105,
+    "changed": 206,
+    "unchanged": 1484,
+    "substantiveRepaired": 10,
+    "substantiveIntroduced": 14
+  },
+  "retention": "NOT_RUN",
+  "nativeBusiness": "NOT_RUN",
+  "fitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Fresh within-family evaluation only. Eight training expressions, one fixed adapter, no tuning on reference. No cross-mechanism, retention or product qualification."
+}

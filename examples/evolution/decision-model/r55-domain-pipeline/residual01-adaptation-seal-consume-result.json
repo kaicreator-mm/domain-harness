@@ -1,0 +1,55 @@
+{
+  "schema": "dh-r55-adapt04-sealed-supervision-consumption/v1",
+  "status": "TRAIN_SEAL_CONSUMED_TARGETS_COMPILED_EVAL_LABELS_NOT_READ",
+  "reviewComment": 7546179628,
+  "trainReferenceSHA256": "38bdccef75246d50d7c79d425bb4bb6777020b8cd54a9b0bedb454d5db31a05a",
+  "evaluationReferenceSHA256": "14f7751dd12976d30df9a10169c01e92f116ecd4bc210337130ead656ebba5f4",
+  "evaluationReferenceMetadataOnly": true,
+  "trainGroups": 16,
+  "trainExpressions": 64,
+  "trainClaims": 640,
+  "trainPositions": 1920,
+  "counts": {
+    "I": 1688,
+    "S": 64,
+    "O": 168
+  },
+  "aggregates": {
+    "SUPPORTED": 64,
+    "INSUFFICIENT": 408,
+    "UNRESOLVED": 168
+  },
+  "bilingualAggregatePairs": 32,
+  "pilotGroups": 2,
+  "pilotExpressions": 8,
+  "pilotNonIrrelevant": 24,
+  "pilotIds": [
+    "vis-d36f5316e72b",
+    "vis-f5de8b49c279",
+    "vis-dece84a657e4",
+    "vis-6dee1038326d",
+    "vis-1b740372569f",
+    "vis-22ad39cbb761",
+    "vis-6dd3cc38a81e",
+    "vis-c31c0c52fa29"
+  ],
+  "evaluationExpressions": 48,
+  "evaluationPositions": 1690,
+  "files": {
+    "train-supervision.json": {
+      "sha256": "1457ef39ec990b6fcdf10bd5d26743eb8f5a626e6daf90039d366f4b111b70f4",
+      "bytes": 270714
+    },
+    "pilot-train-supervision.json": {
+      "sha256": "4a00c98be50848380a11ec7ced80f01052db07ea6325909aca196dd4e9cfe47a",
+      "bytes": 33798
+    },
+    "evaluation-visible-requests.json": {
+      "sha256": "8ac4be200143193a86152edb525334f700325b38366cca1f800a458697e2b860",
+      "bytes": 184252
+    }
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "limits": "Reference source scope accepted; pilot selection by recipe/group ID before scoring. Exact assistant strings compiled, not native token IDs or actual training. Evaluation reference contents not accessed. No formal split seal."
+}

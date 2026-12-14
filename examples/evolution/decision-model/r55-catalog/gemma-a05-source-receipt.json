@@ -1,0 +1,279 @@
+{
+  "schema": "dh-r54-g12-a04-a05-terminal/v1",
+  "status": "TECH_PASS",
+  "scope": [
+    "G12-A04",
+    "G12-A05"
+  ],
+  "activeHead": "79a348ca1fd31b7f1da168ec1dabdaba4d24d672",
+  "owner": 7509810406,
+  "dispatch": {
+    "head": "17a6b17b6670e580bea0fd581a33a2825f54eeb8",
+    "blob": "41e09a899b3951cb6143f7aec2f21d781184179c",
+    "comment": 7511465914
+  },
+  "sourceBlobs": {
+    "r54_gemma_a04_a05.py": "a6176fdc665daa73715bfecda06d13d3029ce474",
+    "r54-gemma-capture.cpp": "7feca9ab412e63c473542c1d770f39bd80de35d7",
+    "r54_gemma_compile.py": "2d10220c45b41e5fe65fa53718bc1bd5fab3731e",
+    "r54_native_gemma_bos.py": "e1ae54a7356efe974f6d54da8ea5f5bf95723b2c"
+  },
+  "executionJob": "job_01M9ADKNQ70075QY60R4RMF1YJ",
+  "exitCode": 0,
+  "readbackJob": "job_01M9ADMS380095ESY0RN7PDGBM",
+  "readbackExit": 0,
+  "rawPath": "/home/cc/.cache/domain-harness/v01110/r54-g12-a04-a05/attempt-01",
+  "actual": {
+    "status": "TECH_PASS",
+    "gpuWallSeconds": 5.154344198001127,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 7863,
+    "headroomMiB": 8282,
+    "samples": 51,
+    "residency": {
+      "hybridCacheCells": [
+        [
+          "non-SWA",
+          "4096"
+        ],
+        [
+          "SWA",
+          "1536"
+        ]
+      ],
+      "offloadedLayers": [
+        [
+          "49",
+          "49"
+        ]
+      ],
+      "modelBuffersMiB": [
+        [
+          "CUDA0",
+          6637.69
+        ]
+      ],
+      "kvBuffersMiB": [
+        [
+          "CUDA0",
+          160
+        ],
+        [
+          "CUDA0",
+          480
+        ]
+      ],
+      "computeBuffersMiB": [
+        [
+          "CUDA0",
+          217.02
+        ],
+        [
+          "CUDA_Host",
+          42.02
+        ]
+      ],
+      "gpuModelMiB": 6637.69,
+      "context": 4096,
+      "parallel": 1
+    },
+    "capture": {
+      "rows": 6,
+      "targets": 18,
+      "trainTargets": 12,
+      "calTargets": 6,
+      "eogIds": [
+        106
+      ],
+      "httpCppTokenParity": true,
+      "compiledDigest": "beccbbdc6b30159e4bcac0cb3c46ef0dbb860e0226e9606ec22079d9f8172cfe",
+      "captureBytes": 19150848,
+      "captureSHA256": "62b8649d9d08a5a860efcc64d157c92624b7055c4b867532c5751220ca6e8cc9",
+      "internalBytes": 1935360,
+      "internalSHA256": "eb956b3e5b0cb65312f17c1d4afe1784a0565a0afde4d29c5a31112a3ba71ebd",
+      "internalOrder": [
+        "ffn_geglu-47:15360",
+        "ffn_out-47:3840",
+        "attn_out-47:3840",
+        "l_out-47:3840"
+      ],
+      "weights": [
+        [
+          "CUDA0",
+          6637.69
+        ]
+      ],
+      "kv": [
+        [
+          "CUDA0",
+          20
+        ],
+        [
+          "CUDA0",
+          160
+        ]
+      ]
+    },
+    "error": null,
+    "pins": {
+      "modelSha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "modelBytes": 6975879296,
+      "directorySha256": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+      "directorySource": "E26 actual inventory; whole file rehash matches",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "libraries": 22
+    },
+    "priorPerfReceiptSHA256": "0a5f2dad6a22bcf4feb0c4e647e271e5455f8deea2f46cea41344aef7142131e",
+    "fixtureChecks": 19,
+    "files": {
+      "T02.history": "30b9fd5a45ee7cac2e65325b223e5ac2a81f0c934577234c799f1beadbad004c",
+      "C01.history": "0ee85d8c0790ef5dbd16ee5beb56937e2226d7c1b04668492e48705969b1668a",
+      "T03.history": "b87dd1b7d0e8738197b836270f56036f91fc5f2ad10664fc7dfcc6be67964d93",
+      "template-derivation.json": "c3eb562c82afb2406cd8659d265454ad97507d4af3123471f66df45f417d42f8",
+      "capture.log": "fa010e84b6a6e16d5eb5aef9829efbc2548313fc7aebd74ccc6292cb82557bce",
+      "C01.raw": "af7c1c7026c443aa867b8aa0dd71db89694f0fed6058b515d56c7a39af731f41",
+      "T03.full": "c8e923794c121497a2d808b3b700925fecb9c735bf94bf265d8cf73a46bff188",
+      "T03.prompt": "70621b471d50ff5acd9c5b57f4f0070f2271317d5c8f005e37724694d445b813",
+      "native-tokens.json": "b755ab62c7ee5310e32b6d33595f5872c046507916b9fbeefe03f4b4ff256345",
+      "C02.raw": "e8217dc8a1673c283d00151cba91a829f6025429bb9f948bb16f02daab37fefd",
+      "capture.tsv": "fb27a728073dc1fb298343e2e02c9dccc98ffe830f2d56ef02d831fa592bb18c",
+      "T04.full": "b17ccd0989bb7b07a57b3732fed047fa3580f8caf6ccd7b7af8507901fe12886",
+      "T04.history": "0f9edb3af5fa6726d540c50b459a0f6a8c6fd6ac18a3c7943557af929ff30244",
+      "T04.prompt": "fafd7f3d5a50b3f05c23e9dbe60c7876c8aa673c3cf2fc2d7da3e9a606e8e209",
+      "C02.prompt": "35a41fc607864d8d25112a0a89488f8d682429b13a38703b75e57eeef2aa7650",
+      "start.json": "677d669d32ffd58d2f5f335a86845d4419b6b2fc5e0fb4d952273568cafda816",
+      "server-args.json": "a4b8cfc983db808b6d57b29f9480b034512d777ffe8134eff08919fee4918a28",
+      "server.log": "352ae9721fe7857b1f2687e32d1136b1d59e9a5a3262c66b235262352d8c1fc8",
+      "capture.bin": "62b8649d9d08a5a860efcc64d157c92624b7055c4b867532c5751220ca6e8cc9",
+      "T01.history": "1be2ffbc506d864935b60ed73a2d2488779e047e6d9f474a93c5abe328aaf6f0",
+      "T01.prompt": "622787640ca18da535e14778629b1fe7c969bea4ec87a2a8a8c6331a03a14604",
+      "internal.bin": "eb956b3e5b0cb65312f17c1d4afe1784a0565a0afde4d29c5a31112a3ba71ebd",
+      "T03.raw": "00396d210dee95c0b7619aff753bef2e11e40040600f953bab20beafd75695aa",
+      "C02.history": "98edeee5e7970d88483c330679ecac4ad86515498b7b48c18d24b5e5582b24e3",
+      "T01.full": "7b0065b039644e92666bd55cbba15bba353d57a6970b478239bb2492c7b08d13",
+      "gpu.csv": "0fac72897b5c17576745ad837fa7a79f414411a0a893c6b604433f5cf3a43cff",
+      "T04.raw": "a698f556320857013c46b1f0a9102c9cff0bd863eda89386f47636b913cd3513",
+      "compiled.json": "035e24eb0d9b13a4b53d52a36194ab4a8307e57be34dc56120053067dc9b691b",
+      "fixture-tests.json": "cdee436eda2c9db9fef9eac75476ff798c94514b975935e7bb84fd5ec8de4dc2",
+      "C02.full": "d5169c28b53a5e0fb4c2f7fd9168fec12687a76a5c7be754916e3d87d18c00b6",
+      "T02.raw": "35ce6be775a9d58560460326ed1748b7ac7c4c1503e80fbb7d80f541d42692ab",
+      "T02.full": "3a2577bc6c9eea05d6274f6fbcb779600745224409fdab291432842c809790c6",
+      "build.log": "d797091598177929c3448d1eb0dc068b541176a974924c8b664ee8f21c1e31ba",
+      "T01.raw": "516f49e0cc771a44324664aa05a81dc028003025aa5baca8489edc2db47dc6ec",
+      "capture": "02b646a3288bb23c558af69371106100ef64d46dba55322de64ca8dc5a5f93e7",
+      "T02.prompt": "2666cbc0364cb959a5fbec700ba4c4f4db2b188bec973d4078ce1bef708a6f6c",
+      "manifest.txt": "b6ebf7aac8bffbea924c8304426ddd872dff530b4554d8d276f3c93e3cbf64dc",
+      "C01.prompt": "bc65f459ef1ae780501d1cb6745730f4f39e533aaf42aa961eb09736b3a94958",
+      "tokens.tsv": "1e54da15c1396913e0802c4373c2a3446160f55c574f81d3ad42a357e8ddf24d",
+      "C01.full": "22bccd24b53fd3190b3c6fa2a07436d0baf60909b4fde93eb74f392e59d564a6"
+    },
+    "fit": "NOT_RUN",
+    "business": "NOT_RUN"
+  },
+  "readback": {
+    "status": "PASS",
+    "receiptSHA256": "7a865b173693647564f87efc1774924d804016ed617344f1c6ae788f601dc6e5",
+    "filesVerified": 40,
+    "finiteFloat32Values": 5271552,
+    "captureSHA256": "62b8649d9d08a5a860efcc64d157c92624b7055c4b867532c5751220ca6e8cc9",
+    "internalSHA256": "eb956b3e5b0cb65312f17c1d4afe1784a0565a0afde4d29c5a31112a3ba71ebd",
+    "trainIds": [
+      "T01",
+      "T02",
+      "T03",
+      "T04"
+    ],
+    "calIds": [
+      "C01",
+      "C02"
+    ],
+    "templateTail": [
+      {
+        "id": "T01",
+        "historySHA256": "1be2ffbc506d864935b60ed73a2d2488779e047e6d9f474a93c5abe328aaf6f0",
+        "rawSHA256": "516f49e0cc771a44324664aa05a81dc028003025aa5baca8489edc2db47dc6ec",
+        "excludedFormattingToken": 107,
+        "endCandidate": 106,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "T02",
+        "historySHA256": "30b9fd5a45ee7cac2e65325b223e5ac2a81f0c934577234c799f1beadbad004c",
+        "rawSHA256": "35ce6be775a9d58560460326ed1748b7ac7c4c1503e80fbb7d80f541d42692ab",
+        "excludedFormattingToken": 107,
+        "endCandidate": 106,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "T03",
+        "historySHA256": "b87dd1b7d0e8738197b836270f56036f91fc5f2ad10664fc7dfcc6be67964d93",
+        "rawSHA256": "00396d210dee95c0b7619aff753bef2e11e40040600f953bab20beafd75695aa",
+        "excludedFormattingToken": 107,
+        "endCandidate": 106,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "T04",
+        "historySHA256": "0f9edb3af5fa6726d540c50b459a0f6a8c6fd6ac18a3c7943557af929ff30244",
+        "rawSHA256": "a698f556320857013c46b1f0a9102c9cff0bd863eda89386f47636b913cd3513",
+        "excludedFormattingToken": 107,
+        "endCandidate": 106,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "C01",
+        "historySHA256": "0ee85d8c0790ef5dbd16ee5beb56937e2226d7c1b04668492e48705969b1668a",
+        "rawSHA256": "af7c1c7026c443aa867b8aa0dd71db89694f0fed6058b515d56c7a39af731f41",
+        "excludedFormattingToken": 107,
+        "endCandidate": 106,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "C02",
+        "historySHA256": "98edeee5e7970d88483c330679ecac4ad86515498b7b48c18d24b5e5582b24e3",
+        "rawSHA256": "e8217dc8a1673c283d00151cba91a829f6025429bb9f948bb16f02daab37fefd",
+        "excludedFormattingToken": 107,
+        "endCandidate": 106,
+        "promptTokens": 18,
+        "fullTokens": 21
+      }
+    ],
+    "cleanUnload": true
+  },
+  "budget": {
+    "attempts": 1,
+    "builds": 1,
+    "nativeCaptures": 1,
+    "gpuWallSeconds": 5.154344198001127,
+    "newGenerationRequests": 0,
+    "fitUpdates": 0,
+    "closed": "ON_PASS_NO_REDISPATCH"
+  },
+  "experience": {
+    "id": "E43",
+    "evidenceLevel": "NATIVE_TECH_ACTUAL",
+    "method": "Read exact GGUF canonical template. Generation prompt has empty thought channel absent from historical assistant rendering; preserve both raw history and actual prompt, extract only exact answer plus turn closure from native history, append to exact generation prefix, remove terminal newline only after exact native token-prefix proof; add_special=true verifies BOS2, C++ native EOG106, formatting107 excluded. HTTP/C++ IDs identical. Reuse E42 measured 4K performance and raw pins instead of generating duplicates. Capture real last GEGLU, raw FFN output, attention residual, scaled layer output plus post-output-norm hidden and final softcapped logits, enabling architecture-specific suffix reference. 19 inherited compiler regression checks rerun with 262144 vocabulary, not 19 new independent tests.",
+    "limits": "Six neutral lexical rows with 12 train and 6 cal positions; no business or semantic generalization. No parameter fit or native softcap/head parity yet; output-only shared embedding isolation not established. Last-layer callback captures real boundaries, not actual derivative. E42 performance is two single probes, no sustained benchmark. A06 should first verify actual post-FFN RMSNorm, out_scale, output norm, tied Q6_K head and softcap with source-derived activation quantization, then bounded fit if parity supported."
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": false
+}

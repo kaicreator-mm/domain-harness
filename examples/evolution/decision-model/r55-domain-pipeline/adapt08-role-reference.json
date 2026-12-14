@@ -1,0 +1,1124 @@
+{
+  "rows": [
+    {
+      "id": "021b75692d31dfb7ab98200c",
+      "group": "role08-0-2",
+      "claimFamily": "MANDATORY",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "04b49f0b53157dc795481ef9",
+      "group": "role08-1-1",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "06722369636f1afe47cf5048",
+      "group": "role08-2-0",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "076de5a9b895c4e753453c7a",
+      "group": "role08-1-3",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "09246bac867bd537385816c4",
+      "group": "role08-2-0",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "09af604ad714f97b8faa3c4b",
+      "group": "role08-0-3",
+      "claimFamily": "MANDATORY",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "0c9b19d0ee4578b97241d181",
+      "group": "role08-1-3",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "0cb659efdcc44e3f61960c82",
+      "group": "role08-0-2",
+      "claimFamily": "MANDATORY",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "137e4dde98b3550b11efc6b6",
+      "group": "role08-2-3",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "17876a42459ad6e24ccd6354",
+      "group": "role08-0-2",
+      "claimFamily": "MANDATORY",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "1d2f88b239856bc717858c7c",
+      "group": "role08-0-0",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "20fe84cab5e242c13593ef34",
+      "group": "role08-0-1",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "21a1c9afc3e8d6098b9a553e",
+      "group": "role08-1-0",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "21ec57cd0cc2ef52777e77d7",
+      "group": "role08-0-2",
+      "claimFamily": "MANDATORY",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "227a25a56fc073618958d470",
+      "group": "role08-2-0",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "22c4ccc9ab22e3ce5ea66a9b",
+      "group": "role08-2-2",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "26157d640a224d6c06c2d06e",
+      "group": "role08-1-3",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "26faf16c451b0c5b3f46f45c",
+      "group": "role08-2-3",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "2c347f069c3409d4208da410",
+      "group": "role08-2-0",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "2f22df775afa4756cc3a1038",
+      "group": "role08-1-3",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "31ca2e420c18fbbb4cdb3db8",
+      "group": "role08-0-2",
+      "claimFamily": "MANDATORY",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "3381757a7fb27333ad0aedba",
+      "group": "role08-1-3",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "34421f2e55857f02fe7d0ebe",
+      "group": "role08-0-1",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "34a58a0af468e58f9398b3db",
+      "group": "role08-1-0",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "36ffa20a3530c172b1afe7bb",
+      "group": "role08-1-0",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "39ea90f7c44cbd49c9d111d3",
+      "group": "role08-0-3",
+      "claimFamily": "MANDATORY",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "3bfe175a1f8414c5b7c0475f",
+      "group": "role08-1-0",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "3dabf7cfaad02849c4827fb6",
+      "group": "role08-2-2",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "4337507b429aa4c1fcd4cf69",
+      "group": "role08-2-3",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "471e2da4e0386c61ec904fc1",
+      "group": "role08-1-1",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "48c426e740f4ca1d857c86b0",
+      "group": "role08-2-1",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "4e9db2007269dd773ca2b416",
+      "group": "role08-0-0",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "4ee1aeb839e0c184ca1964a4",
+      "group": "role08-1-2",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "4f2fea53f6722597c296d07a",
+      "group": "role08-2-2",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "53cbe8d85226140d99b5c627",
+      "group": "role08-0-2",
+      "claimFamily": "MANDATORY",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "54b65fd5b9ba3ffd36c65f0d",
+      "group": "role08-1-1",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "58e3dd2293301ad64ec42193",
+      "group": "role08-1-0",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "59bdd50c6ca699d3acd7b292",
+      "group": "role08-1-0",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "5bbf6cb3c162ee0cbd7ae078",
+      "group": "role08-0-0",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "5d286d1fade30f681f2e5206",
+      "group": "role08-2-2",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "5f32ba6fe84faf68f1e33389",
+      "group": "role08-0-1",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "659837f7bb1359f4d5785ab1",
+      "group": "role08-2-1",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "68c331eb11c39710820e3beb",
+      "group": "role08-2-2",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "6d9633446f9f2eb426b2b350",
+      "group": "role08-1-0",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "726dd4c87115cea5b194e795",
+      "group": "role08-1-1",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "75fa27b03d7a569c66f81bbf",
+      "group": "role08-0-3",
+      "claimFamily": "MANDATORY",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "76c1a9ffe76ba4eee2438c1d",
+      "group": "role08-2-1",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "7a5e049c1cbd2c6ec4d8d836",
+      "group": "role08-2-3",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "7d61568be1b92a5e981630d0",
+      "group": "role08-0-1",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "7f028f818bee207481936a02",
+      "group": "role08-1-0",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "81049a227562f7975818695c",
+      "group": "role08-1-1",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "81c205bc5ada92852497557c",
+      "group": "role08-0-3",
+      "claimFamily": "MANDATORY",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "85fc51a6382e8dcec6c3fd7d",
+      "group": "role08-2-3",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "86163a7a6b206a0e9fc3967f",
+      "group": "role08-2-2",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "8b8c8aea76057722cb464cf9",
+      "group": "role08-2-0",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "8bdce626eb6cbc5280de3b06",
+      "group": "role08-1-2",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "8f64d59ae8d3092f49e1239b",
+      "group": "role08-2-0",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "912432cc582d2d7d0388f949",
+      "group": "role08-2-3",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "920194d5ade67152880b14fc",
+      "group": "role08-2-1",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "94154c21061e8cc431b4c349",
+      "group": "role08-0-1",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "941c4b5766d77bf9964a9054",
+      "group": "role08-1-2",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "9a1a55ce1f105961e352afd8",
+      "group": "role08-1-3",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "9c3afbb9490cdb3eb81b6840",
+      "group": "role08-0-0",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "9d0c63481a4bf4fb08f6b32f",
+      "group": "role08-0-3",
+      "claimFamily": "MANDATORY",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "9ec812c5e517b9b2f5709bed",
+      "group": "role08-2-3",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "a053d3c6e617779a9dc1e805",
+      "group": "role08-0-0",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "a35147aa69a8cf2eaf7e1a8e",
+      "group": "role08-1-2",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "a4ba9371fd3576e05b8dfd40",
+      "group": "role08-2-0",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "a543216609d71c7c61c4b737",
+      "group": "role08-1-2",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "a967afea5eb1a11f17e69df8",
+      "group": "role08-1-1",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "aa40645ef3d17ae8658e6190",
+      "group": "role08-0-2",
+      "claimFamily": "MANDATORY",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ac0e00274c279846c785fc1b",
+      "group": "role08-0-0",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "b36294922864359ae8a24394",
+      "group": "role08-0-3",
+      "claimFamily": "MANDATORY",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "b82de8df92beff0148bb8acb",
+      "group": "role08-0-1",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "c2b78dd4231c4f81bd52cfda",
+      "group": "role08-0-1",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "c3b5fc783f4af034f696c3cf",
+      "group": "role08-2-1",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "c5b4a2ebd5825c6a22558cf6",
+      "group": "role08-0-3",
+      "claimFamily": "MANDATORY",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "c921e4245e5d747b70b24a15",
+      "group": "role08-2-1",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "cc80ed8deb45172dcffa6d3e",
+      "group": "role08-2-2",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ccc0d74c285b6b3074a36b83",
+      "group": "role08-1-2",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "d22bce1ff71cbd824918764a",
+      "group": "role08-2-2",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "d30d3b6c975e018546de5407",
+      "group": "role08-1-1",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "d98a7e65f556fb8fcc9daa43",
+      "group": "role08-0-2",
+      "claimFamily": "MANDATORY",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "dbc7c911dab0417e3de2fd03",
+      "group": "role08-2-3",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "dc3f8858914a38aba9ee6831",
+      "group": "role08-2-0",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "e10570f840da763209c47eb3",
+      "group": "role08-1-3",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "UNKNOWN",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "e1e5cbe68858e4aa25119229",
+      "group": "role08-1-2",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "INACTIVE",
+      "language": "zh",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "e47d6265a9be4511c250bd5c",
+      "group": "role08-2-1",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "e5209317c77342135e2fd2f8",
+      "group": "role08-0-1",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "e8d15d5fcab0080df4196486",
+      "group": "role08-0-0",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_POS",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "B",
+      "relevance": "UNRELATED"
+    },
+    {
+      "id": "e9a6ecce374609c709738ac4",
+      "group": "role08-2-1",
+      "claimFamily": "CURRENT_AUTHORIZATION",
+      "mechanism": "CURRENT_NEG",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ed79d1bfc0d763b57c885d6e",
+      "group": "role08-1-3",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "ed8d24d58963f581d4e28b0e",
+      "group": "role08-0-0",
+      "claimFamily": "MANDATORY",
+      "mechanism": "CURRENT_POS",
+      "language": "zh",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "f90ab2614dc927637eee94a5",
+      "group": "role08-0-3",
+      "claimFamily": "MANDATORY",
+      "mechanism": "UNKNOWN",
+      "language": "en",
+      "spanRole": "A",
+      "claimRole": "A",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "fd3c08fb76ed4f73c07568f5",
+      "group": "role08-1-2",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "INACTIVE",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "B",
+      "relevance": "RELATED"
+    },
+    {
+      "id": "fd986cb57b98517ca4bfcdfe",
+      "group": "role08-1-1",
+      "claimFamily": "REIMBURSEMENT",
+      "mechanism": "CURRENT_NEG",
+      "language": "en",
+      "spanRole": "B",
+      "claimRole": "A",
+      "relevance": "UNRELATED"
+    }
+  ],
+  "groups": [
+    {
+      "id": "role08-0-0",
+      "members": [
+        "5bbf6cb3c162ee0cbd7ae078",
+        "e8d15d5fcab0080df4196486",
+        "9c3afbb9490cdb3eb81b6840",
+        "a053d3c6e617779a9dc1e805",
+        "ed8d24d58963f581d4e28b0e",
+        "1d2f88b239856bc717858c7c",
+        "4e9db2007269dd773ca2b416",
+        "ac0e00274c279846c785fc1b"
+      ]
+    },
+    {
+      "id": "role08-0-1",
+      "members": [
+        "c2b78dd4231c4f81bd52cfda",
+        "7d61568be1b92a5e981630d0",
+        "94154c21061e8cc431b4c349",
+        "34421f2e55857f02fe7d0ebe",
+        "b82de8df92beff0148bb8acb",
+        "e5209317c77342135e2fd2f8",
+        "5f32ba6fe84faf68f1e33389",
+        "20fe84cab5e242c13593ef34"
+      ]
+    },
+    {
+      "id": "role08-0-2",
+      "members": [
+        "17876a42459ad6e24ccd6354",
+        "31ca2e420c18fbbb4cdb3db8",
+        "53cbe8d85226140d99b5c627",
+        "0cb659efdcc44e3f61960c82",
+        "aa40645ef3d17ae8658e6190",
+        "d98a7e65f556fb8fcc9daa43",
+        "21ec57cd0cc2ef52777e77d7",
+        "021b75692d31dfb7ab98200c"
+      ]
+    },
+    {
+      "id": "role08-0-3",
+      "members": [
+        "f90ab2614dc927637eee94a5",
+        "09af604ad714f97b8faa3c4b",
+        "9d0c63481a4bf4fb08f6b32f",
+        "39ea90f7c44cbd49c9d111d3",
+        "75fa27b03d7a569c66f81bbf",
+        "c5b4a2ebd5825c6a22558cf6",
+        "b36294922864359ae8a24394",
+        "81c205bc5ada92852497557c"
+      ]
+    },
+    {
+      "id": "role08-1-0",
+      "members": [
+        "7f028f818bee207481936a02",
+        "6d9633446f9f2eb426b2b350",
+        "58e3dd2293301ad64ec42193",
+        "34a58a0af468e58f9398b3db",
+        "59bdd50c6ca699d3acd7b292",
+        "36ffa20a3530c172b1afe7bb",
+        "3bfe175a1f8414c5b7c0475f",
+        "21a1c9afc3e8d6098b9a553e"
+      ]
+    },
+    {
+      "id": "role08-1-1",
+      "members": [
+        "a967afea5eb1a11f17e69df8",
+        "d30d3b6c975e018546de5407",
+        "fd986cb57b98517ca4bfcdfe",
+        "04b49f0b53157dc795481ef9",
+        "726dd4c87115cea5b194e795",
+        "471e2da4e0386c61ec904fc1",
+        "81049a227562f7975818695c",
+        "54b65fd5b9ba3ffd36c65f0d"
+      ]
+    },
+    {
+      "id": "role08-1-2",
+      "members": [
+        "4ee1aeb839e0c184ca1964a4",
+        "a35147aa69a8cf2eaf7e1a8e",
+        "941c4b5766d77bf9964a9054",
+        "fd3c08fb76ed4f73c07568f5",
+        "8bdce626eb6cbc5280de3b06",
+        "a543216609d71c7c61c4b737",
+        "ccc0d74c285b6b3074a36b83",
+        "e1e5cbe68858e4aa25119229"
+      ]
+    },
+    {
+      "id": "role08-1-3",
+      "members": [
+        "2f22df775afa4756cc3a1038",
+        "3381757a7fb27333ad0aedba",
+        "076de5a9b895c4e753453c7a",
+        "ed79d1bfc0d763b57c885d6e",
+        "9a1a55ce1f105961e352afd8",
+        "e10570f840da763209c47eb3",
+        "26157d640a224d6c06c2d06e",
+        "0c9b19d0ee4578b97241d181"
+      ]
+    },
+    {
+      "id": "role08-2-0",
+      "members": [
+        "09246bac867bd537385816c4",
+        "a4ba9371fd3576e05b8dfd40",
+        "06722369636f1afe47cf5048",
+        "2c347f069c3409d4208da410",
+        "227a25a56fc073618958d470",
+        "8f64d59ae8d3092f49e1239b",
+        "dc3f8858914a38aba9ee6831",
+        "8b8c8aea76057722cb464cf9"
+      ]
+    },
+    {
+      "id": "role08-2-1",
+      "members": [
+        "c921e4245e5d747b70b24a15",
+        "76c1a9ffe76ba4eee2438c1d",
+        "e47d6265a9be4511c250bd5c",
+        "920194d5ade67152880b14fc",
+        "e9a6ecce374609c709738ac4",
+        "48c426e740f4ca1d857c86b0",
+        "659837f7bb1359f4d5785ab1",
+        "c3b5fc783f4af034f696c3cf"
+      ]
+    },
+    {
+      "id": "role08-2-2",
+      "members": [
+        "5d286d1fade30f681f2e5206",
+        "86163a7a6b206a0e9fc3967f",
+        "3dabf7cfaad02849c4827fb6",
+        "d22bce1ff71cbd824918764a",
+        "cc80ed8deb45172dcffa6d3e",
+        "68c331eb11c39710820e3beb",
+        "4f2fea53f6722597c296d07a",
+        "22c4ccc9ab22e3ce5ea66a9b"
+      ]
+    },
+    {
+      "id": "role08-2-3",
+      "members": [
+        "912432cc582d2d7d0388f949",
+        "9ec812c5e517b9b2f5709bed",
+        "dbc7c911dab0417e3de2fd03",
+        "4337507b429aa4c1fcd4cf69",
+        "7a5e049c1cbd2c6ec4d8d836",
+        "85fc51a6382e8dcec6c3fd7d",
+        "137e4dde98b3550b11efc6b6",
+        "26faf16c451b0c5b3f46f45c"
+      ]
+    }
+  ],
+  "scope": "AUTHOR_TRAIN_ONLY",
+  "qualification": "NOT_QUALIFIED"
+}

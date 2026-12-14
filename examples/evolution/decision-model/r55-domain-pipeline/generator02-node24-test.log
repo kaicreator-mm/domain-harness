@@ -1,0 +1,22 @@
+✔ registry exposes 4 frozen domains, 10 runnable recipes, and 6 model-error-category strategies (14.443986ms)
+✔ all 10 recipes generate >=4 groups x 2 arms x 2 languages and pass full contract/span/polarity/leakage validation (143.447634ms)
+✔ same seed reproduces bit-exact identical output across all 10 recipes; different seed varies output (415.570804ms)
+✔ difficulty tiers (easy, medium, hard) vary interpretable semantic span structure across all 10 recipes (112.268515ms)
+✔ Catalog increment focus strictly enforces requestIds.length === 2 (10.856352ms)
+✔ model-error-category targeted strategy resolves recipes cleanly without real model failure logs (6.881895ms)
+✔ single-language mode and custom parameterRanges work cleanly (2.722277ms)
+✔ UTF-16 and Unicode code-point span indexing stays exact on bilingual + emoji/surrogate text (0.803318ms)
+✔ negative test: rejects Catalog increment with 1 requestId and ASK with non-empty requestIds (5.143246ms)
+✔ negative test: rejects illegal/unknown fields, out-of-range values, and missing required fields across domains (2.053008ms)
+✔ negative test: rejects leaky visibleId or forbidden metadata keys/tokens in visible records (1.328683ms)
+✔ negative test: rejects tampered visible digest in validateBatchArtifacts (3.094092ms)
+✔ custom recipe registration works without modifying core engine (3.694262ms)
+✔ diagnostics track unique questions and repeated typed-request clusters accurately (7.991134ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 860.168711

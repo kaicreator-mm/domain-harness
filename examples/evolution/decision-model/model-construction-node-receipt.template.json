@@ -1,0 +1,23 @@
+{
+  "schema": "dh-model-construction-node-receipt/v1",
+  "status": "TEMPLATE_NOT_EXECUTED",
+  "nodeId": null,
+  "scopeId": null,
+  "priorEvidenceRefs": [],
+  "applicabilityAndReuseDecision": null,
+  "necessaryDeltaAndReason": null,
+  "actualResult": null,
+  "experienceAndMethodRefs": [],
+  "identity": {
+    "contractDigest": null,
+    "candidateDigest": null,
+    "runtimeRepresentationDigest": null,
+    "projectionSchemaAdapterDigest": null,
+    "routeManifestDigest": null,
+    "referenceSealDigest": null,
+    "thresholdPolicyDigest": null
+  },
+  "applicableArtifactReceipts": [],
+  "limitations": [],
+  "next": []
+}

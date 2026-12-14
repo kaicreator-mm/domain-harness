@@ -1,0 +1,75 @@
+{
+  "schema": "dh-r55-catalog-pilot-02-realization-receipt/v1",
+  "status": "ACTUAL_CANDIDATE_REALIZATION_MECHANICAL_PASS_NOT_SEALED",
+  "claim": {
+    "issue": 1857,
+    "comment": 7523941351
+  },
+  "parentHead": "c6c113d4dba55a16e02c400d65635e7d985c4f09",
+  "parentTree": "38ad46243318602dcd878f015c501201fa47049c",
+  "sourcePins": {
+    "examples/evolution/decision-model/r55-catalog/family-plan.json": "e52c8b33842e5578829afd7f9d38a56216d8c392",
+    "examples/evolution/decision-model/r55-catalog/scope.json": "171e31a6c9df011004a6d2d55ddec81516a99087",
+    "examples/evolution/decision-model/r55-catalog/pilot-01-inputs.json": "8f92b5f3daa7300776dc0f32aade00964e48c356",
+    "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6"
+  },
+  "testedBlobs": {
+    "examples/evolution/decision-model/r55-catalog/pilot-02-specs.json": "97e856754eda4e72417d945c9e66743d03a93be1",
+    "examples/evolution/decision-model/r55-catalog/realize-pilot-02.mjs": "d4bbe12b63fafb368a8035cdb6fa536cffc74656"
+  },
+  "execution": {
+    "job": "job_01M9B8RFAX00YFNQ1KSXC6HKJS",
+    "exit": 0,
+    "node": "24.21.0",
+    "host": "aliyun-sg temporary CPU staging",
+    "sourcePins": 4,
+    "observedOutputSHA256": {
+      "pilot-02-cal-inputs.json": "1c40e3d4732a3668623679b4be1deea571a7b2a8e17a6629992f6daec00408f9",
+      "pilot-02-cal-references.json": "bf990c7ceb8a4b0255b4f79e49d22c7fcaefef1b66088c0fc1b3a094dffc9254",
+      "pilot-02-dev-inputs.json": "986450248a8a6f59ae51eae7560cf03378511de41c0e1761aeb9bbc8ed6a0260",
+      "pilot-02-dev-references.json": "e03c7d5acd1fddd0b21953ae0fd14f87904e3e75d359dabe6167e7a2bfbba44c",
+      "pilot-02-summary.json": "42393cd27b1b316c5b26b0695109de46cc4f8a4328e919b38f16484c257d74ef"
+    },
+    "rawOutputReadback": "complete via max_bytes=262144"
+  },
+  "actual": {
+    "status": "ACTUAL_CANDIDATE_REALIZATION_MECHANICAL_PASS_NOT_SEALED",
+    "newCases": 114,
+    "newFamilies": 57,
+    "cumulativeCases": 154,
+    "cumulativeFamilies": 77,
+    "normalizedExactQuestionOverlap": 0,
+    "mechanismLabels": 57,
+    "semanticLineageAudit": "PENDING_NOT_ESTABLISHED_BY_UNIQUE_LABELS",
+    "cal": {
+      "families": 25,
+      "cases": 50,
+      "en": 26,
+      "zh": 24,
+      "expectedAsk": 4,
+      "expectedPreviewCalls": 80,
+      "changedFactPairs": 20
+    },
+    "dev": {
+      "families": 32,
+      "cases": 64,
+      "en": 32,
+      "zh": 32,
+      "expectedAsk": 8,
+      "expectedPreviewCalls": 96,
+      "changedFactPairs": 26
+    },
+    "dev64": "INPUT_REFERENCE_CANDIDATES_REALIZED_NOT_SCORED",
+    "actualNativeCalls": 0,
+    "actualModelCalls": 0,
+    "heldout": "NOT_READ",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "limitations": [
+    "Inputs and oracle candidates manually authored by implementer. Exact normalized question uniqueness and nominal mechanism IDs do not establish semantic or latent-template independence. Cal/dev reuse fixed public task semantics; possible paraphrase-equivalent families require consolidation or replacement before seal.",
+    "No independently authored final reference; no actual host/tool call or model result. No claim of fit-ready data or business quality. Dev64 is the exact preregistered family-ID slice, not a scored or qualified panel.",
+    "Cal 26 EN/24 ZH due to 25-family count. Cases are paired worlds, not independent samples. Current host fixed two ISBNs and prices; insufficient semantic diversity may require reviewed same-scope host generalization, not more nominal IDs.",
+    "Do not count forecast oracle calls as actual calls. No GPU, fit, heldout or E67 retry."
+  ],
+  "next": "Complete semantic/lineage audit of 77 families and address overlap before further bulk generation; build strong same-information native control, actual scoped D0 after freeze; 130 train and 18 dev pilot families still unrealized. Preserve actual negative data quality findings."
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "dm1-generation-config/v1",
+  "required": [
+    "schema",
+    "scopeId",
+    "source",
+    "recipe",
+    "families",
+    "dataSha256",
+    "fields",
+    "flags",
+    "actions",
+    "costs"
+  ],
+  "source": [
+    "EXISTING_SEALED_TABULAR",
+    "TECHNICAL_COST_FIXTURE",
+    "TECHNICAL_LEGAL_QUEUE_FIXTURE",
+    "R52_SCOPED_QUEUE_REFERENCE"
+  ],
+  "families": [
+    24,
+    48
+  ],
+  "fields": "ordered unique finite normalized values",
+  "flags": {
+    "force": "boolean feature binding",
+    "available": "boolean feature binding"
+  },
+  "actions": {
+    "continue": "native binding",
+    "intervene": "native binding",
+    "ask": "native binding"
+  },
+  "costs": {
+    "adverse": "nonnegative",
+    "intervene": "nonnegative",
+    "ask": "nonnegative"
+  },
+  "authority": "RESEARCH_ONLY: existing sealed scope, historical technical fixtures, or R5.2 frozen scoped synthetic queue reference; no product qualification or formal D1-11 closure."
+}
