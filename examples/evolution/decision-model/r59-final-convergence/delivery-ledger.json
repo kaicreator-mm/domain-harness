@@ -10,15 +10,17 @@
     },
     {
       "id": "A01",
-      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
+      "status": "ACTUAL_STRUCTURED_MODEL_AND_NATIVE_SOLVER_DEV_PASS_SUCCESSOR_Q_PENDING",
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
     },
     {
       "id": "A02",
-      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
+      "status": "ACTUAL_NATIVE_TOOL_DEV_PASS_DM2_ACTUAL_RESULT_LOOP_PENDING",
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
     },
     {
       "id": "A03",
-      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
+      "status": "SIMULATED_PURPOSE_NECESSITY_PENDING_ACTUAL_SCOPE_EVIDENCE"
     },
     {
       "id": "B01",
@@ -30,7 +32,7 @@
     },
     {
       "id": "C01",
-      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
+      "status": "HISTORICAL_THIRD_CONTRACT_PREFLIGHT_PASS_INDEPENDENT_REFERENCE_REQUESTED"
     },
     {
       "id": "Z01",
@@ -54,7 +56,7 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 preparation remains 1/8. Real-source and field deployment blocker removed for limited simulated engineering delivery; actual scope identity, independent reference, quality, adoption and release gates remain. No new qualification/production credit.",
+  "note": "R00 only delivered 1/8. Fresh actual developer-native Catalog and structured Workshop tests passed, not independent qualification, adoption or original completion. Original field deployment deferred, not passed.",
   "simulatedWitnessAmendment": {
     "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
     "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
@@ -63,6 +65,9 @@
     "realWorld": "DEFERRED_BY_EXPLICIT_REVIEWED_SCOPE_CHANGE; not PASS or production authority",
     "successorQualification": "NOT_RUN",
     "scopeIdentity": "PENDING_EXACT_CONTRACT_REFERENCE_THRESHOLD_AND_ADMISSION",
-    "creditPolicy": "Separate successor engineering completion and deferred original field obligation; no design or preparation credit."
+    "creditPolicy": "Separate successor engineering completion and deferred original field obligation; no design or preparation credit.",
+    "independentReferenceWork": "#1847/7689900385",
+    "independentReferenceStatus": "REQUEST_POSTED_AWAITING_INDEPENDENT_AUTHOR",
+    "actualDevReceipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
   }
 }

@@ -1,0 +1,139 @@
+{
+  "schema": "dh-r59-simulated-witness-development-receipt/v1",
+  "status": "ACTUAL_SCOPED_DEVELOPMENT_PASS_NOT_QUALIFIED",
+  "sourceHead": "2fe9028f9002a6cfb3db54f2acc7ba08872a466d",
+  "testCommit": "3caccca23500fa1aa735f865a316e938f4f51ba7",
+  "testTree": "2068aa07099db186035cec97675e6454dc7e0023",
+  "testBlob": "84d96a69eb06dbb0b6509eab02e44437c1614eec",
+  "testPath": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev.test.mjs",
+  "activationBlob": "3fed57ea21e1af1fdb7973cd4a6b890e12be4fd1",
+  "sourcePins": {
+    "examples/evolution/decision-model/r4-small-dm1/linear.json": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+    "examples/evolution/decision-model/r4-small-dm1/forecast-workflow.mjs": "b3608524ce2aaf1d5ea1595c2ba17827dcf1fc23",
+    "examples/evolution/decision-model/r4-small-dm1/structured-feature-runtime.mjs": "e20c11672bde37b84837b06fce4b48c866a4595f",
+    "examples/evolution/decision-model/r4-small-dm1/structured-forecast-baseline.mjs": "11bc09f697fbd3d9c0a61a8edbc9fbf0637ba86a",
+    "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "packages/ext-solver/package.json": "a75f3f71e7e6e625442b6dbe81bc43ef92cd87d0",
+    "package-lock.json": "c29910c4256debb02f8c45d0109feecbd4881aa7"
+  },
+  "data": {
+    "kind": "DEVELOPER_AUTHORED_FRESH_SYNTHETIC_FIXTURE_ONLY",
+    "rights": "Owner authorized isolated synthetic engineering validation",
+    "source": "test code only; no real records, prior independent payload, training or protected labels",
+    "split": "DEV_FIXTURE_ONLY_EXCLUDED_FROM_INDEPENDENT_TEST",
+    "candidateSelection": false,
+    "independentReference": false
+  },
+  "actual": {
+    "job": "job_01M9SM4TZ400W3JHH17CZ5BAWY",
+    "exit": 0,
+    "node": "24.21.0",
+    "environment": "aliyun-sg temporary CPU build; removed on exit",
+    "npmCi": "PASS",
+    "sdkBuild": "PASS",
+    "solverBuild": "PASS",
+    "syntax": "PASS",
+    "eslint": "PASS",
+    "tests": {
+      "passed": 2,
+      "total": 2
+    },
+    "catalog": {
+      "role": "DM0_NATIVE_TOOL_ONLY",
+      "actualQuotes": 2,
+      "overBudgetRejections": 1,
+      "totalsCents": [
+        3333,
+        4137
+      ],
+      "unchangedReadState": true,
+      "dm2Model": "NOT_RUN",
+      "candidateAdoption": "NONE"
+    },
+    "workshop": {
+      "role": "DM1_STRUCTURED_ACTUAL_DEVELOPMENT",
+      "modelSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "paired": [
+        {
+          "duration": 2,
+          "status": "COMPLETE",
+          "modelCalls": 1,
+          "reads": 1,
+          "solves": 1,
+          "makespan": 7
+        },
+        {
+          "duration": 5,
+          "status": "COMPLETE",
+          "modelCalls": 1,
+          "reads": 1,
+          "solves": 1,
+          "makespan": 10
+        }
+      ],
+      "native": {
+        "status": "COMPLETE",
+        "modelCalls": 0,
+        "solves": 1,
+        "makespan": 7
+      },
+      "zeroEffects": true,
+      "unchangedInput": true,
+      "scope": "Exact reused additive forecast candidate; not original Workshop semantic witness or successor Q."
+    }
+  },
+  "independentWork": {
+    "request": "#1847/7689900385",
+    "status": "REQUEST_POSTED_AWAITING_INDEPENDENT_AUTHOR",
+    "counts": "48+48 fresh test and 10 distinct shadow categories; applicable extra panels and exact threshold crosswalk retained",
+    "thirdContract": "C01 independent reference requested; prior preflight inherited; not M04-T complete"
+  },
+  "remaining": {
+    "A01": "Exact successor identity/reference/threshold and independent Q before sandbox adoption; original semantic witness separate.",
+    "A02": "Native result counterfactual validated only. Actual permitted DM2 backend, model result consumption, native/base/tuned and required language/retention remain. Historic platform refusal record unchanged, no retry or alternate-channel execution of refused operation.",
+    "A03": "Purpose-specific necessity unresolved; no provider calls, prior optional/negative evidence unchanged.",
+    "B01": "Standalone developer fixtures do not establish mixed/route applicability or exact C/X receipt. Required scope-specific evidence precedes Q.",
+    "B02": "Await exact lawful sandbox adoption; future-task/feedback/rollback not run.",
+    "C01": "Reuse previous 5+5 preflight; await independent third contract and applicable actual two-role receipts.",
+    "Z01": "Pending all mandatory actual successor scope chains, CI, independent final acceptance and separate release."
+  },
+  "experience": [
+    {
+      "id": "R59-SIM-ACT-02",
+      "outcome": "NONFORCE_ACTIVATION_AND_READBACK_PASS",
+      "head": "2fe9028f9002a6cfb3db54f2acc7ba08872a466d",
+      "lesson": "Verify 14 unchanged source pins and preserve historical ledger pin, successor ledger separately."
+    },
+    {
+      "id": "R59-SIM-REF-01",
+      "outcome": "INDEPENDENT_WORK_PACKAGE_POSTED_NOT_CLAIMED",
+      "evidence": "#1847/7689900385",
+      "lesson": "Author/custodian separate from implementer; keep test data private and thresholds frozen."
+    },
+    {
+      "id": "R59-SIM-DEV-01",
+      "outcome": "FAILED_LINT_BEFORE_EXECUTION",
+      "job": "job_01M9SM1R2E00RPD868SJ894XN4",
+      "detail": "two no-undef errors for structuredClone; install/SDK and solver build passed, tests NOT_RUN, no commit",
+      "lesson": "Use globalThis.structuredClone in MJS per project quality conventions."
+    },
+    {
+      "id": "R59-SIM-DEV-02",
+      "outcome": "RECOVERED_NEW_TESTS_2_OF_2_PASS",
+      "job": "job_01M9SM4TZ400W3JHH17CZ5BAWY",
+      "lesson": "Actual fixture quote/solver result depends on changed state; actual structured model executes before read and solver; native-only evidence not DM2 proof. No historic panel repeated."
+    },
+    {
+      "id": "R59-SIM-DEV-03",
+      "outcome": "EXACT_TEST_COMMIT_READBACK_PASS",
+      "head": "3caccca23500fa1aa735f865a316e938f4f51ba7",
+      "lesson": "Persist successful new development code after syntax/lint/test; verify live PR and immutable test blob before recording actual result."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "production": false,
+  "release": false,
+  "ci": "NOT_RUN",
+  "gpu": "NOT_USED"
+}
