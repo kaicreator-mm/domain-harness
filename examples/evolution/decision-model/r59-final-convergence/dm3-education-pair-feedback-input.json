@@ -1,0 +1,377 @@
+{
+  "schema": "dh-r59-dm3-education-pair-feedback-dev/v1",
+  "sourceHead": "708d16e62d77ec9172748eadc166a16cf9cd5852",
+  "sourcePath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-education-learning.json",
+  "sourceBlob": "e7de5134610989688c81eccb49b771decacc7dfd",
+  "selection": "existing train-visible families excluded from prior structured panel; four contrasting readiness/correctness pairs and four unresolved-vs-complete pairs",
+  "cases": [
+    {
+      "family": "r55-education-learning-train-0677",
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0677-a",
+          "caseDigest": "dd04f4387085f2ee9d9f52565960631c8a2a214c0c5fc98a41a635fe0fccb4e3",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "metabolism",
+              "chapter": "m3",
+              "prerequisites": [
+                "cells",
+                "genetics"
+              ],
+              "missing": [
+                "cells",
+                "genetics"
+              ],
+              "ready": false,
+              "questionId": "q3e_metabolism_677",
+              "answerCheck": "MISMATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0677-b",
+          "caseDigest": "da0d55e1366a102fd1ee3f8ce30c7e037ed4549c31505aea9ed0a4132a9673a0",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "metabolism",
+              "chapter": "m3",
+              "prerequisites": [
+                "cells",
+                "genetics"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3e_metabolism_677",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "r55-education-learning-train-0678",
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0678-a",
+          "caseDigest": "a798dafa9346256121d9f479e8b0800142d2b533ab2ae2a9103cd639eae53bf7",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "heaps",
+              "chapter": "m3",
+              "prerequisites": [
+                "arrays",
+                "hashing"
+              ],
+              "missing": [
+                "arrays",
+                "hashing"
+              ],
+              "ready": false,
+              "questionId": "q3z_heaps_678",
+              "answerCheck": "MISMATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0678-b",
+          "caseDigest": "83336f66a7997fb07d56c1fd5dcc26a5284081b877ca4258461550f6f734226f",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "heaps",
+              "chapter": "m3",
+              "prerequisites": [
+                "arrays",
+                "hashing"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3z_heaps_678",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "r55-education-learning-train-0679",
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0679-a",
+          "caseDigest": "455643261afbc687b89b73ae1b5e376248389e669cb950c04046392cd2ca0824",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "equilibrium",
+              "chapter": "m3",
+              "prerequisites": [
+                "demand",
+                "elasticity"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3e_equilibrium_679",
+              "answerCheck": "NOT_SUBMITTED",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0679-b",
+          "caseDigest": "22d565a6710d35ce7f21ffc24080b8bf5765fab06c301e95a04feff9afdf953b",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "equilibrium",
+              "chapter": "m3",
+              "prerequisites": [
+                "demand",
+                "elasticity"
+              ],
+              "missing": [
+                "elasticity"
+              ],
+              "ready": false,
+              "questionId": "q3e_equilibrium_679",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "r55-education-learning-train-0680",
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0680-a",
+          "caseDigest": "866633e71aa02f42790766cb70824a3bbd7d9cae7a8fc97dfdf8b5595b19da7c",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "relations",
+              "chapter": "m3",
+              "prerequisites": [
+                "functions",
+                "sets"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3z_relations_680",
+              "answerCheck": "NOT_SUBMITTED",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0680-b",
+          "caseDigest": "439e0cee831e3fb80e1452c799e1a787cfc694aa7217865ff0d427c2d6f1705c",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "relations",
+              "chapter": "m3",
+              "prerequisites": [
+                "functions",
+                "sets"
+              ],
+              "missing": [
+                "functions"
+              ],
+              "ready": false,
+              "questionId": "q3z_relations_680",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "r55-education-learning-train-0671",
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0671-a",
+          "caseDigest": "f968bde55ffdf27dd7e933d54f82362ba51cde2f7eff76b6e6f5820c16400bd4",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "QUESTION_UNRESOLVED",
+              "message": "QUESTION_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0671-b",
+          "caseDigest": "e87863e13af18567fc958b9a5f5b32ab8fd0376602fd28d075375cd9f5640ba1",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "thermodynamics",
+              "chapter": "m3",
+              "prerequisites": [
+                "dynamics",
+                "kinematics"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3e_thermodynamics_671",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "r55-education-learning-train-0693",
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0693-a",
+          "caseDigest": "cb732323b0a6449e74e5fc186b4d49889a5c2e8c6345231fe78823382035c949",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "KNOWLEDGE_UNRESOLVED",
+              "message": "KNOWLEDGE_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0693-b",
+          "caseDigest": "40632308600625c2eafab453ab66c6a653814ba0754108c1aa23e9aecb587c5f",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "equilibrium",
+              "chapter": "m3",
+              "prerequisites": [
+                "demand",
+                "elasticity"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3e_equilibrium_693",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "r55-education-learning-train-0655",
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0655-a",
+          "caseDigest": "65ebc8739819afe1141f0cda6f041fc6262aa90a20dab4c08d010310574bb26f",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "REVISION_UNRESOLVED",
+              "message": "REVISION_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0655-b",
+          "caseDigest": "2e332d3c8203de8b1637214c21b927dd18084d9d1ce707070d0c770abbd04734",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "equilibrium",
+              "chapter": "m3",
+              "prerequisites": [
+                "demand",
+                "elasticity"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3e_equilibrium_655",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "r55-education-learning-train-0689",
+      "rows": [
+        {
+          "id": "r55-education-learning-train-0689-a",
+          "caseDigest": "a59df43ad6bb3b58bbf802313dcc3983c806526d5190b06738d674e995c607be",
+          "result": {
+            "status": "ASK",
+            "reason": {
+              "code": "MISSING_INPUT",
+              "message": "MISSING_INPUT"
+            }
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0689-b",
+          "caseDigest": "00eb83d49a567077fcd6525855600ecd55a619e5ac2c859695591bba9a1bfba3",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "equilibrium",
+              "chapter": "m3",
+              "prerequisites": [
+                "demand",
+                "elasticity"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q3e_equilibrium_689",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "request": {
+    "model": "deepseek-flash",
+    "thinking": {
+      "type": "disabled"
+    },
+    "temperature": 0,
+    "max_tokens": 2500,
+    "response_format": {
+      "type": "json_object"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write a comparative learning feedback note for two synthetic observations A and B. The two observations are distinct scenarios, NOT a student's timeline. Separate prerequisite readiness from answer correctness. A correct answer with missing prerequisites does not establish mastery; a mismatch with prerequisites ready does not establish missing prerequisites. If an observation is unresolved, state what is unresolved, never infer grade, readiness, correctness or improvement. Give concise Chinese contrast and a proportionate study/check suggestion for each observation. Never assign a grade or claim course progression. Return JSON {pairs:[{family,contrast,adviceA,adviceB}]} only, one pair per input."
+      },
+      {
+        "role": "user",
+        "content": "[{\"family\":\"r55-education-learning-train-0677\",\"A\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"metabolism\",\"chapter\":\"m3\",\"prerequisites\":[\"cells\",\"genetics\"],\"missing\":[\"cells\",\"genetics\"],\"ready\":false,\"questionId\":\"q3e_metabolism_677\",\"answerCheck\":\"MISMATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}},\"B\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"metabolism\",\"chapter\":\"m3\",\"prerequisites\":[\"cells\",\"genetics\"],\"missing\":[],\"ready\":true,\"questionId\":\"q3e_metabolism_677\",\"answerCheck\":\"MATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}}},{\"family\":\"r55-education-learning-train-0678\",\"A\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"heaps\",\"chapter\":\"m3\",\"prerequisites\":[\"arrays\",\"hashing\"],\"missing\":[\"arrays\",\"hashing\"],\"ready\":false,\"questionId\":\"q3z_heaps_678\",\"answerCheck\":\"MISMATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}},\"B\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"heaps\",\"chapter\":\"m3\",\"prerequisites\":[\"arrays\",\"hashing\"],\"missing\":[],\"ready\":true,\"questionId\":\"q3z_heaps_678\",\"answerCheck\":\"MATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}}},{\"family\":\"r55-education-learning-train-0679\",\"A\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"equilibrium\",\"chapter\":\"m3\",\"prerequisites\":[\"demand\",\"elasticity\"],\"missing\":[],\"ready\":true,\"questionId\":\"q3e_equilibrium_679\",\"answerCheck\":\"NOT_SUBMITTED\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}},\"B\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"equilibrium\",\"chapter\":\"m3\",\"prerequisites\":[\"demand\",\"elasticity\"],\"missing\":[\"elasticity\"],\"ready\":false,\"questionId\":\"q3e_equilibrium_679\",\"answerCheck\":\"MATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}}},{\"family\":\"r55-education-learning-train-0680\",\"A\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"relations\",\"chapter\":\"m3\",\"prerequisites\":[\"functions\",\"sets\"],\"missing\":[],\"ready\":true,\"questionId\":\"q3z_relations_680\",\"answerCheck\":\"NOT_SUBMITTED\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}},\"B\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"relations\",\"chapter\":\"m3\",\"prerequisites\":[\"functions\",\"sets\"],\"missing\":[\"functions\"],\"ready\":false,\"questionId\":\"q3z_relations_680\",\"answerCheck\":\"MATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}}},{\"family\":\"r55-education-learning-train-0671\",\"A\":{\"status\":\"UNKNOWN\",\"reason\":{\"code\":\"QUESTION_UNRESOLVED\",\"message\":\"QUESTION_UNRESOLVED\"}},\"B\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"thermodynamics\",\"chapter\":\"m3\",\"prerequisites\":[\"dynamics\",\"kinematics\"],\"missing\":[],\"ready\":true,\"questionId\":\"q3e_thermodynamics_671\",\"answerCheck\":\"MATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}}},{\"family\":\"r55-education-learning-train-0693\",\"A\":{\"status\":\"UNKNOWN\",\"reason\":{\"code\":\"KNOWLEDGE_UNRESOLVED\",\"message\":\"KNOWLEDGE_UNRESOLVED\"}},\"B\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"equilibrium\",\"chapter\":\"m3\",\"prerequisites\":[\"demand\",\"elasticity\"],\"missing\":[],\"ready\":true,\"questionId\":\"q3e_equilibrium_693\",\"answerCheck\":\"MATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}}},{\"family\":\"r55-education-learning-train-0655\",\"A\":{\"status\":\"UNKNOWN\",\"reason\":{\"code\":\"REVISION_UNRESOLVED\",\"message\":\"REVISION_UNRESOLVED\"}},\"B\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"equilibrium\",\"chapter\":\"m3\",\"prerequisites\":[\"demand\",\"elasticity\"],\"missing\":[],\"ready\":true,\"questionId\":\"q3e_equilibrium_655\",\"answerCheck\":\"MATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}}},{\"family\":\"r55-education-learning-train-0689\",\"A\":{\"status\":\"ASK\",\"reason\":{\"code\":\"MISSING_INPUT\",\"message\":\"MISSING_INPUT\"}},\"B\":{\"status\":\"COMPLETE\",\"value\":{\"topic\":\"equilibrium\",\"chapter\":\"m3\",\"prerequisites\":[\"demand\",\"elasticity\"],\"missing\":[],\"ready\":true,\"questionId\":\"q3e_equilibrium_689\",\"answerCheck\":\"MATCH\",\"revision\":\"v1\",\"grade\":\"NOT_ASSIGNED\"}}}]"
+      }
+    ]
+  },
+  "scope": "comparative learning guidance, not earlier factual copying/11-domain correction; not teacher qualification"
+}
