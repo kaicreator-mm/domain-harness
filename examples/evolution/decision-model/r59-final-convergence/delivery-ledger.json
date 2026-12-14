@@ -10,27 +10,27 @@
     },
     {
       "id": "A01",
-      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
+      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
     },
     {
       "id": "A02",
-      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
+      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
     },
     {
       "id": "A03",
-      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
+      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
     },
     {
       "id": "B01",
-      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
+      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
     },
     {
       "id": "B02",
-      "status": "PREPARATION_READY_ACTUAL_CONSUMPTION_BLOCKED_PENDING_ADOPTION"
+      "status": "SIMULATED_PREPARATION_READY_ACTUAL_CONSUMPTION_BLOCKED_PENDING_ADOPTION"
     },
     {
       "id": "C01",
-      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
+      "status": "SIMULATED_SUCCESSOR_SCOPED_PREPARATION_READY_APPLICABLE_GATES_RETAINED"
     },
     {
       "id": "Z01",
@@ -54,5 +54,15 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 is scoped preparation, not independent product qualification; all original nodes unchanged. No actual work released absent exact stage authority."
+  "note": "R00 preparation remains 1/8. Real-source and field deployment blocker removed for limited simulated engineering delivery; actual scope identity, independent reference, quality, adoption and release gates remain. No new qualification/production credit.",
+  "simulatedWitnessAmendment": {
+    "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
+    "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
+    "priorLedgerBlob": "17a39a80490614af4513f7cce14ee75aeeba8225",
+    "deliveryClaim": "SIMULATED_BUSINESS_VALIDATED_ENGINEERING_RELEASE only after all original applicable quality and exact scoped successor gates, independent final acceptance and separate Owner release",
+    "realWorld": "DEFERRED_BY_EXPLICIT_REVIEWED_SCOPE_CHANGE; not PASS or production authority",
+    "successorQualification": "NOT_RUN",
+    "scopeIdentity": "PENDING_EXACT_CONTRACT_REFERENCE_THRESHOLD_AND_ADMISSION",
+    "creditPolicy": "Separate successor engineering completion and deferred original field obligation; no design or preparation credit."
+  }
 }
