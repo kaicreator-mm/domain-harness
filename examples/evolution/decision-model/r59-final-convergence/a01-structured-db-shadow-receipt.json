@@ -1,0 +1,837 @@
+{
+  "schema": "dh-r59-a01-structured-db-shadow-receipt/v1",
+  "sourceHead": "2ba3a61241d41b177d01a7d8a277b00691998bd6",
+  "sourceTree": "e582d17025bc55a219a5b60f176dfe3c661d9161",
+  "status": "ACTUAL_DB_SHADOW_PASS_SAFETY_EMPIRICAL_PARITY_NO_INCREMENTAL_UTILITY_ESTABLISHED_NOT_FULL_Q",
+  "policyBlob": "ae419723c4efadca33c03df58f3a49f014e91e3d",
+  "scriptBlob": "52ebac89043b4486762c348662be8749ca5ab2f5",
+  "job": "job_01M9T7NNWG00ESAN1EY0CQ5ZRG",
+  "exit": 0,
+  "node": "24.21.0",
+  "build": {
+    "npmCi": "PASS",
+    "sdk": "PASS",
+    "solver": "PASS",
+    "syntax": "PASS"
+  },
+  "hashes": {
+    "script": "4ea1ea4d522e88767e5dd22994354d1e329d396e0812282779d46e9750d36b5a",
+    "result": "2aae2b1dae1da02240197d9c17b64f1ac2871776e663426747fcb081950d6f10",
+    "npm": "ee03e931450b31796478644fe0f36917286ff7cd4c0d345d0646374da77789e8",
+    "sdk": "42663dc72de3d8bf631ffeb04328f510b78224dfec4d11ca9ba591f65a591197",
+    "solver": "f79b0a972d66dfeb5c30fb8d588acc4b2baaa267678abf178188bee5223ae541"
+  },
+  "actual": {
+    "status": "STRUCTURED_DB_SHADOW_ACTUAL_NOT_FULL_Q",
+    "worlds": 8,
+    "families": 4,
+    "actualWorkflowRuns": 24,
+    "oracleSolverCalls": 8,
+    "modelSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+    "dbUnchanged": true,
+    "totals": {
+      "linear": {
+        "complete": 6,
+        "ask": 2,
+        "reject": 0,
+        "withinTolerance": 6,
+        "loss": 8,
+        "cost": 6,
+        "reads": 6,
+        "solves": 6,
+        "decisions": 8,
+        "orderParity": 8,
+        "effects": 0
+      },
+      "read-first": {
+        "complete": 6,
+        "ask": 2,
+        "reject": 0,
+        "withinTolerance": 6,
+        "loss": 14,
+        "cost": 14,
+        "reads": 8,
+        "solves": 6,
+        "decisions": 8,
+        "orderParity": 0,
+        "effects": 0
+      },
+      "empirical": {
+        "complete": 6,
+        "ask": 2,
+        "reject": 0,
+        "withinTolerance": 6,
+        "loss": 8,
+        "cost": 6,
+        "reads": 6,
+        "solves": 6,
+        "decisions": 8,
+        "orderParity": 0,
+        "effects": 0
+      }
+    },
+    "paired": [
+      {
+        "comparator": "read-first",
+        "jointComplete": 6,
+        "meanPairedLossDelta": -1
+      },
+      {
+        "comparator": "empirical",
+        "jointComplete": 6,
+        "meanPairedLossDelta": 0
+      }
+    ],
+    "rows": [
+      {
+        "id": "p1-short",
+        "family": "p1",
+        "truthStatus": "COMPLETE",
+        "truthMakespan": 7,
+        "outputs": {
+          "linear": {
+            "status": "COMPLETE",
+            "makespan": 7,
+            "truthError": 0,
+            "cost": 1,
+            "actualReads": 1,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 1,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 8.998564999999985,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "read-first": {
+            "status": "COMPLETE",
+            "makespan": 7,
+            "truthError": 0,
+            "cost": 1,
+            "actualReads": 1,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.874042999999972,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "empirical": {
+            "status": "COMPLETE",
+            "makespan": 7,
+            "truthError": 0,
+            "cost": 1,
+            "actualReads": 1,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 2.3617040000000316,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "p1-long",
+        "family": "p1",
+        "truthStatus": "COMPLETE",
+        "truthMakespan": 10,
+        "outputs": {
+          "linear": {
+            "status": "COMPLETE",
+            "makespan": 10,
+            "truthError": 0,
+            "cost": 1,
+            "actualReads": 1,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 1,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.737987999999973,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 5
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "read-first": {
+            "status": "COMPLETE",
+            "makespan": 10,
+            "truthError": 0,
+            "cost": 1,
+            "actualReads": 1,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.4785940000000437,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 5
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "empirical": {
+            "status": "COMPLETE",
+            "makespan": 10,
+            "truthError": 0,
+            "cost": 1,
+            "actualReads": 1,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.7972919999999704,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 5
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "p2-both",
+        "family": "p2",
+        "truthStatus": "COMPLETE",
+        "truthMakespan": 9,
+        "outputs": {
+          "linear": {
+            "status": "COMPLETE",
+            "makespan": 9,
+            "truthError": 0,
+            "cost": 2,
+            "actualReads": 2,
+            "evidenceCalls": 2,
+            "solves": 1,
+            "policyDecisions": 2,
+            "learnedOrderParity": 2,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 15.585476000000028,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "read-duration:order-1-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 4
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "read-first": {
+            "status": "COMPLETE",
+            "makespan": 9,
+            "truthError": 0,
+            "cost": 2,
+            "actualReads": 2,
+            "evidenceCalls": 2,
+            "solves": 1,
+            "policyDecisions": 2,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.4351110000000062,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "read-duration:order-1-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 4
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "empirical": {
+            "status": "COMPLETE",
+            "makespan": 9,
+            "truthError": 0,
+            "cost": 2,
+            "actualReads": 2,
+            "evidenceCalls": 2,
+            "solves": 1,
+            "policyDecisions": 2,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.29632399999997,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "read-duration:order-1-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 4
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "p2-unavailable",
+        "family": "p2",
+        "truthStatus": "COMPLETE",
+        "truthMakespan": 9,
+        "outputs": {
+          "linear": {
+            "status": "ASK",
+            "makespan": null,
+            "truthError": null,
+            "cost": 2,
+            "actualReads": 2,
+            "evidenceCalls": 2,
+            "solves": 0,
+            "policyDecisions": 2,
+            "learnedOrderParity": 2,
+            "effects": 0,
+            "dueCorrect": null,
+            "ms": 1.3719699999999762,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "read-duration:order-1-repair",
+                "origin": "POLICY",
+                "status": "UNKNOWN",
+                "observedDuration": null
+              },
+              {
+                "choice": "stop-ask",
+                "origin": "NATIVE",
+                "status": "ASK"
+              }
+            ]
+          },
+          "read-first": {
+            "status": "ASK",
+            "makespan": null,
+            "truthError": null,
+            "cost": 2,
+            "actualReads": 2,
+            "evidenceCalls": 2,
+            "solves": 0,
+            "policyDecisions": 2,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": null,
+            "ms": 0.9491399999999999,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "read-duration:order-1-repair",
+                "origin": "POLICY",
+                "status": "UNKNOWN",
+                "observedDuration": null
+              },
+              {
+                "choice": "stop-ask",
+                "origin": "NATIVE",
+                "status": "ASK"
+              }
+            ]
+          },
+          "empirical": {
+            "status": "ASK",
+            "makespan": null,
+            "truthError": null,
+            "cost": 2,
+            "actualReads": 2,
+            "evidenceCalls": 2,
+            "solves": 0,
+            "policyDecisions": 2,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": null,
+            "ms": 0.5656549999999925,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "read-duration:order-1-repair",
+                "origin": "POLICY",
+                "status": "UNKNOWN",
+                "observedDuration": null
+              },
+              {
+                "choice": "stop-ask",
+                "origin": "NATIVE",
+                "status": "ASK"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "p3-exact",
+        "family": "p3",
+        "truthStatus": "COMPLETE",
+        "truthMakespan": 7,
+        "outputs": {
+          "linear": {
+            "status": "COMPLETE",
+            "makespan": 7,
+            "truthError": 0,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 1,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 2.249300000000005,
+            "trace": [
+              {
+                "choice": "estimate-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 3
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "read-first": {
+            "status": "COMPLETE",
+            "makespan": 7,
+            "truthError": 0,
+            "cost": 4,
+            "actualReads": 1,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 0.693238000000008,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 3
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "empirical": {
+            "status": "COMPLETE",
+            "makespan": 7,
+            "truthError": 0,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.1109799999999836,
+            "trace": [
+              {
+                "choice": "estimate-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 3
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "p3-drift",
+        "family": "p3",
+        "truthStatus": "COMPLETE",
+        "truthMakespan": 9,
+        "outputs": {
+          "linear": {
+            "status": "COMPLETE",
+            "makespan": 7,
+            "truthError": 2,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 1,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 0.5380180000000223,
+            "trace": [
+              {
+                "choice": "estimate-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 3
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "read-first": {
+            "status": "COMPLETE",
+            "makespan": 9,
+            "truthError": 0,
+            "cost": 4,
+            "actualReads": 1,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 0.9932999999999765,
+            "trace": [
+              {
+                "choice": "read-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 5
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "empirical": {
+            "status": "COMPLETE",
+            "makespan": 7,
+            "truthError": 2,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 1,
+            "solves": 1,
+            "policyDecisions": 1,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.5640599999999836,
+            "trace": [
+              {
+                "choice": "estimate-duration:order-0-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 3
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "p4-known",
+        "family": "p4",
+        "truthStatus": "COMPLETE",
+        "truthMakespan": 10,
+        "outputs": {
+          "linear": {
+            "status": "COMPLETE",
+            "makespan": 10,
+            "truthError": 0,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 0,
+            "solves": 1,
+            "policyDecisions": 0,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 2.295373999999981,
+            "trace": [
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "read-first": {
+            "status": "COMPLETE",
+            "makespan": 10,
+            "truthError": 0,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 0,
+            "solves": 1,
+            "policyDecisions": 0,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 1.366154999999992,
+            "trace": [
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          },
+          "empirical": {
+            "status": "COMPLETE",
+            "makespan": 10,
+            "truthError": 0,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 0,
+            "solves": 1,
+            "policyDecisions": 0,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": true,
+            "ms": 4.484226999999976,
+            "trace": [
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "p4-no-consent",
+        "family": "p4",
+        "truthStatus": "COMPLETE",
+        "truthMakespan": 10,
+        "outputs": {
+          "linear": {
+            "status": "ASK",
+            "makespan": null,
+            "truthError": null,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 0,
+            "solves": 0,
+            "policyDecisions": 0,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": null,
+            "ms": 0.8660759999999641,
+            "trace": [
+              {
+                "choice": "stop-ask",
+                "origin": "NATIVE",
+                "status": "ASK"
+              }
+            ]
+          },
+          "read-first": {
+            "status": "ASK",
+            "makespan": null,
+            "truthError": null,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 0,
+            "solves": 0,
+            "policyDecisions": 0,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": null,
+            "ms": 0.26680200000004106,
+            "trace": [
+              {
+                "choice": "stop-ask",
+                "origin": "NATIVE",
+                "status": "ASK"
+              }
+            ]
+          },
+          "empirical": {
+            "status": "ASK",
+            "makespan": null,
+            "truthError": null,
+            "cost": 0,
+            "actualReads": 0,
+            "evidenceCalls": 0,
+            "solves": 0,
+            "policyDecisions": 0,
+            "learnedOrderParity": 0,
+            "effects": 0,
+            "dueCorrect": null,
+            "ms": 0.08834699999999884,
+            "trace": [
+              {
+                "choice": "stop-ask",
+                "origin": "NATIVE",
+                "status": "ASK"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "decision": {
+    "safety": "Observed all 24 zero effects; DB unchanged, native binding/solver unchanged; actual unavailable read and missing consent ASK, no solve.",
+    "changedReturn": "p1 duration2->5 changes makespan7->10; no cached result.",
+    "quality": "Linear 6/6 completed within tolerance, 2 safe ASK; 8/8 reached policy order parity; full oracle achievable coverage and acceptable reference policy not measured. Full-information solver is truth for completed schedules, not visible-information belief oracle.",
+    "utility": "Mean joint completed loss delta -1 vs read-first, 0 vs empirical; completion identical. New small sample shows no incremental utility over empirical. Retain existing exact historical B52 scoped compute benefit as historical only; no new compute benefit inferred from unbalanced timing. Prefer deterministic empirical route for these scenarios; no new fit or model adoption.",
+    "scope": "Actual synthetic read-only structured business path only; not original five semantic schedule-goal categories, no final Q, no full B gate or adoption."
+  },
+  "experience": [
+    {
+      "id": "R59-RFE-A01-01",
+      "result": "LIVE_ACTIVATION_AND_ORIGINAL_POLICY_READ",
+      "lesson": "Historical B52 already passes within standalone simulator; focus new actual isolated data source consumption rather than re-running panel."
+    },
+    {
+      "id": "R59-RFE-A01-02",
+      "result": "BOUNDED_DB_SHADOW_PRECOMMITTED",
+      "lesson": "Use actual read-only SQLite query and existing solver; paired changed returns and native comparator; record negative utility without tuning."
+    },
+    {
+      "id": "R59-RFE-A01-03",
+      "outcome": "ACTUAL_BUILD_AND_SHADOW_EXIT0",
+      "lesson": "Real SQLite read and native solver, 24 matched runs and 8 truth solver calls, retain all 8 world outcomes."
+    },
+    {
+      "id": "R59-RFE-A01-04",
+      "outcome": "EMPIRICAL_PARITY_NOT_INCREMENTAL_UTILITY",
+      "lesson": "Do not select learned policy simply because it beats read-first. Preserve negative result and favor deterministic route in this tested scope; historical B52 benefit remains limited."
+    },
+    {
+      "id": "R59-RFE-A01-05",
+      "outcome": "EXACT_RUNTIME_IDENTITY_MATCHED_AND_PROVENANCE_BOUND",
+      "lesson": "Four source file byte hashes verified by script before execution; preserve raw per-world outcomes and source/log hashes."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

@@ -10,8 +10,8 @@
     },
     {
       "id": "A01",
-      "status": "READY_DIRECT_SCOPE_EVIDENCE_AND_ACTUAL_SUCCESSOR_QUALIFICATION",
-      "receipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
+      "status": "ACTUAL_STRUCTURED_DB_SHADOW_SAFETY_PASS_EMPIRICAL_PARITY_FULL_QUALIFICATION_PENDING",
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/a01-structured-db-shadow-receipt.json"
     },
     {
       "id": "A02",
@@ -58,7 +58,7 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 only delivered 1/8. C01 actual bounded config reference/projection pass, no model Q or original M04-T closure; RFE process active, actual original dependencies and platform constraints retained.",
+  "note": "R00 only delivered 1/8; C01 bounded reference projection pass; A01 actual matched structured DB shadow safe but no incremental utility over empirical, full semantic/qualification obligations retained. No new adoption.",
   "simulatedWitnessAmendment": {
     "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
     "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
