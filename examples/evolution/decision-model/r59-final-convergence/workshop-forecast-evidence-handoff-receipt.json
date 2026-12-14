@@ -1,0 +1,101 @@
+{
+  "schema": "dh-r59-workshop-forecast-evidence-handoff-receipt/v1",
+  "sourceHead": "01703ea88ddfbf2b9d77c008d2960daec5ade5da",
+  "status": "ACTUAL_HISTORICAL_RESULT_CONSUMPTION_AND_PAIRED_REPLAY_DEV",
+  "code": {
+    "path": "examples/evolution/decision-model/r59-final-convergence/workshop-forecast-evidence-handoff.mjs",
+    "blob": "f84e7e9ec5a73fe27d074ba2a805595dffd1f981"
+  },
+  "source": {
+    "path": "examples/evolution/decision-model/r59-final-convergence/a01-structured-db-shadow-receipt.json",
+    "blob": "a10186db50713a1f1471327c4053de5f71c30f70",
+    "historicalWorlds": 8,
+    "historicalActualWorkflowOutputs": 24
+  },
+  "actual": {
+    "job": "job_01M9TN5D2X00DS53TGJQQ0WPFJ",
+    "server": "aliyun-sg",
+    "status": "succeeded",
+    "evidenceCounts": {
+      "NO_ESTIMATES_IN_TRACE": 14,
+      "NO_COMPLETE_FORECAST": 6,
+      "PROVISIONAL_ESTIMATE": 4
+    },
+    "metrics": {
+      "linear": {
+        "rows": 8,
+        "complete": 6,
+        "ask": 2,
+        "absoluteError": 2,
+        "evidenceCost": 6,
+        "estimatedComplete": 2,
+        "effects": 0
+      },
+      "read-first": {
+        "rows": 8,
+        "complete": 6,
+        "ask": 2,
+        "absoluteError": 0,
+        "evidenceCost": 14,
+        "estimatedComplete": 0,
+        "effects": 0
+      },
+      "empirical": {
+        "rows": 8,
+        "complete": 6,
+        "ask": 2,
+        "absoluteError": 2,
+        "evidenceCost": 6,
+        "estimatedComplete": 2,
+        "effects": 0
+      },
+      "verificationFirstReplay": {
+        "rows": 8,
+        "complete": 6,
+        "ask": 2,
+        "absoluteError": 0,
+        "evidenceCost": 14,
+        "estimatedComplete": 0,
+        "effects": 0
+      }
+    },
+    "resultSHA256": "82b2008e093b4152c7f3661559a75a6db25ccfac45431e804da91d8a79cbf19e"
+  },
+  "findings": {
+    "drift": "p3-drift estimated duration 3, makespan 7; measured duration 5, makespan 9. Estimated forecast labeled provisional.",
+    "unavailable": "p2-unavailable preserves failed read and native ASK.",
+    "noConsent": "p4-no-consent preserves native stop, no forecast.",
+    "decision": "No new fit justified by these observed paired results. Use empirical route for low-cost provisional forecast when applicable; read-first when actual measurement is required. VerificationFirstReplay is a retrospective arm-selection comparison, not demonstrated deployable policy or actual rerun."
+  },
+  "experience": [
+    {
+      "id": "R59-A01-HANDOFF-01",
+      "result": "Read existing A01 actual DB shadow and DM1 workflow source",
+      "lesson": "Native solver completion does not certify estimated input durations; workflow trace retains read vs estimate origin."
+    },
+    {
+      "id": "R59-A01-HANDOFF-02",
+      "result": "Implemented forecast evidence handoff preserving measured/estimated/unavailable input, native status and authority NONE",
+      "lesson": "Mark no-estimates-in-trace rather than assert all facts measured; do not use result completeness to imply actual scheduling authority."
+    },
+    {
+      "id": "R59-A01-HANDOFF-03",
+      "result": "Actual CPU consumer executed 24 historical outputs, including four provisional estimates and six ASK results",
+      "lesson": "Preserve evidence provenance at model handoff; no new native workflow execution."
+    },
+    {
+      "id": "R59-A01-HANDOFF-04",
+      "result": "Retrospective verification-first replay ties read-first, absolute error 0 versus 2 at evidence cost14 versus6",
+      "lesson": "Do not train a new model or claim hybrid superiority without incremental benefit. Separate cost and error and distinguish historical counterfactual from new actual execution."
+    }
+  ],
+  "limits": [
+    "Example-scope handoff not wired into production SDK; no change to existing candidate or exact qualified identity.",
+    "No new model invocation, no DeepSeek semantic generation, no teacher benefit, no original qualification or adoption. Earlier platform-blocked operation not retried.",
+    "Only 8 previously exposed developer worlds. No independent evaluation, no generalization claim."
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false,
+  "formalR59": "1/8 unchanged"
+}
