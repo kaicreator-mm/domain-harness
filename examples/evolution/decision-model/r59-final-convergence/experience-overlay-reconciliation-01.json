@@ -1,0 +1,85 @@
+{
+  "schema": "dh-r59-experience-overlay-reconciliation/v1",
+  "sourceHead": "f94930655b0a6e2fdc39867f5451c2a8b6283336",
+  "sourcePins": {
+    "examples/evolution/decision-model/r58-design/experience-recovery-raw-verification-01.json": "15e78da698e03483ae28c38204069a4af537095d",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-02.json": "a81980655009e889b9b648aa70239c62b2e80066",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-03.json": "3af399714936b43bc7fe575b9f373abee417ebb7",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-04.json": "ff15c42c89381283a7f81e551d15fb071b109b55",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-05.json": "2cb1b2f0c656941f694a660d2830b2a2eacab70b",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-06.json": "181a96a5414f7f6e6b08b1ef5b293fcf87d60b6a",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-07.json": "5fd3eae85ead724884c0d5480658a3ea0280eb92"
+  },
+  "status": "OVERLAY_UNIQUENESS_AND_ACCOUNTING_VERIFIED",
+  "knownContexts": 1202,
+  "baselineDirect": 57,
+  "additionalDirect": 53,
+  "directStatusOrContext": 110,
+  "sourceOnly": 1092,
+  "distinctAttemptedLookups": 84,
+  "batches": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-raw-verification-01.json",
+      "attempts": 30,
+      "upgraded": 21,
+      "unavailable": 9,
+      "cumulative": 78
+    },
+    {
+      "path": "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-02.json",
+      "attempts": 12,
+      "upgraded": 6,
+      "unavailable": 6,
+      "cumulative": 84
+    },
+    {
+      "path": "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-03.json",
+      "attempts": 12,
+      "upgraded": 6,
+      "unavailable": 6,
+      "cumulative": 90
+    },
+    {
+      "path": "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-04.json",
+      "attempts": 12,
+      "upgraded": 4,
+      "unavailable": 8,
+      "cumulative": 94
+    },
+    {
+      "path": "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-05.json",
+      "attempts": 6,
+      "upgraded": 6,
+      "unavailable": 0,
+      "cumulative": 100
+    },
+    {
+      "path": "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-06.json",
+      "attempts": 6,
+      "upgraded": 6,
+      "unavailable": 0,
+      "cumulative": 106
+    },
+    {
+      "path": "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-07.json",
+      "attempts": 6,
+      "upgraded": 4,
+      "unavailable": 2,
+      "cumulative": 110
+    }
+  ],
+  "limits": [
+    "No claim of raw payload completeness or independently audited baseline57. This audit proves overlays have no repeated lookup job IDs and cumulative arithmetic; no new historical status lookup. Unknown local/unreferenced/expired evidence outside denominator. Preserve existing unavailable records incl account terms notice; no retry."
+  ],
+  "experience": [
+    {
+      "id": "R59-EXPERIENCE-08",
+      "result": "SEVEN_OVERLAYS_READ_AND_RECONCILED",
+      "jobs": [
+        "job_01M9T37XF10045ZK4NQ94ZSS7Y",
+        "job_01M9T38DE000YZMDP6MBK11K38"
+      ],
+      "lesson": "Audit cumulative counts and duplicate IDs before adding more historical records; avoid counting repeated checks as new experiences."
+    }
+  ]
+}
