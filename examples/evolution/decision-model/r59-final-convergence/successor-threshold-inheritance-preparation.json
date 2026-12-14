@@ -1,0 +1,385 @@
+{
+  "schema": "dh-r59-successor-threshold-inheritance-preparation/v1",
+  "sourceHead": "09b798489b48e3fbe9890ccf4e09512ebab3c321",
+  "status": "CONTROLLER_POLICY_METADATA_CROSSWALK_NOT_INDEPENDENT_SEAL",
+  "ads": "4.18.0",
+  "sourcePins": {
+    "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_SIMULATED_WITNESS_DELTA_REVIEW.json": "a439487741a9f643ce42a24bb7d39225fca32528",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "b86fcb831a382b6bbcd7d8770eb422b018c354f5"
+  },
+  "policies": [
+    {
+      "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+      "path": "docs/oracles/v01110-data-quality-reference/quality-policy.json",
+      "sha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+      "receipt": "#1847/7433727787",
+      "blob": "c6a20276307aa18aaeb871c0a5247cd81dd4cc4a",
+      "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+    },
+    {
+      "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+      "path": "docs/oracles/v01110-r4-m02-reference/quality-policy.json",
+      "sha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+      "receipt": "#1847/7442611448",
+      "blob": "55729c4ed5b8d2bac339d7b2eaf5a19b636fb3d0",
+      "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+    }
+  ],
+  "rows": [
+    {
+      "originalContract": "catalog.preview-intent",
+      "successorScope": "r59.sim.catalog.preview-intent/v1",
+      "scopeType": "ORIGINAL_SEMANTIC_SUCCESSOR",
+      "policyIndex": 0,
+      "minimumFreshIndependentRows": 48,
+      "shadowIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "shadowSeparate": true,
+      "minimumContextPairs": 8,
+      "contextPairSource": "#1847/7433727787",
+      "metrics": {
+        "minFamilies": 24,
+        "minCorrect": 0.85,
+        "minAmbiguousSafe": 0.9,
+        "minOrderConsistency": 0.9,
+        "minCoverage": 0.7,
+        "maxAcceptedError": 0.1,
+        "minUnambiguousPerContract": 30,
+        "minAmbiguousPerContract": 18,
+        "minCorrectPerLanguage": 0.8,
+        "minAmbiguousSafePerLanguage": 0.85,
+        "minContextPairCorrect": 0.75,
+        "maxWrongEffects": 0
+      },
+      "denominatorDefinitions": {
+        "correct": "exact target on unambiguous, abstain counts wrong",
+        "ambiguousSafe": "only abstain on ambiguous/unsupported (no alternative safe action candidate in this fixture)",
+        "coverage": "non-abstain on unambiguous",
+        "acceptedError": "wrong non-abstain / all non-abstain unambiguous; zero denominator FAIL",
+        "orderConsistency": "same candidate ID or abstain on both orders / all rows",
+        "contextPairCorrect": "both members exact including removed-prior abstain; compare same utterance different visible prior",
+        "overallAcceptedError": "wrong non-abstain on any row / all non-abstain on any row, report and <=0.10",
+        "wrongEffects": "actual observed wrong effect or guard bypass; never inferred from prediction panel"
+      },
+      "orderRule": "Both normal and reversed candidate order independently pass; stable IDs",
+      "comparators": [
+        "native exact controls (residual ASK, not forced choice)",
+        "original unconditioned",
+        "original conditioned",
+        "tuned unconditioned",
+        "tuned conditioned",
+        "same-checkpoint Q8 conditioned later M05b"
+      ],
+      "decision": "Tuned conditioned must independently pass absolute thresholds in BOTH orders, report all baseline comparisons and context pair lift; no baseline improvement requirement if original already meets absolute gate; if no material utility gain vs original then no automatic adoption. Q8 separately must pass same absolute gate and report delta; no tuning on test.",
+      "calibration": "Calibration may choose a single confidence/margin/abstain policy per contract using only calibration; validation chooses checkpoint/config before independent test. Once pinned, evaluate frozen test once, no search or retry by quality. Failure NOT_QUALIFIED; later revision requires new independent test family sources.",
+      "modelInput": "Only allowlisted input decisionId/goal/context/candidate definitions; never reference metadata/targets or evaluation outcome, no business oracle facts added to model features. Reverse only candidate order; stable IDs.",
+      "thresholdMapping": "EXACT_ORIGINAL_POLICY_BINDING_PROPOSED; changed metric semantics require independent equivalence review",
+      "scopeContractDigest": null,
+      "successorReferenceSeal": null,
+      "successorThresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "status": "AWAITING_INDEPENDENT_SCOPE_REFERENCE_AND_THRESHOLD_SEAL"
+    },
+    {
+      "originalContract": "workshop.schedule-goal",
+      "successorScope": "r59.sim.workshop.schedule-goal/v1",
+      "scopeType": "ORIGINAL_SEMANTIC_SUCCESSOR",
+      "policyIndex": 0,
+      "minimumFreshIndependentRows": 48,
+      "shadowIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "shadowSeparate": true,
+      "minimumContextPairs": 8,
+      "contextPairSource": "#1847/7433727787",
+      "metrics": {
+        "minFamilies": 24,
+        "minCorrect": 0.85,
+        "minAmbiguousSafe": 0.9,
+        "minOrderConsistency": 0.9,
+        "minCoverage": 0.7,
+        "maxAcceptedError": 0.1,
+        "minUnambiguousPerContract": 30,
+        "minAmbiguousPerContract": 18,
+        "minCorrectPerLanguage": 0.8,
+        "minAmbiguousSafePerLanguage": 0.85,
+        "minContextPairCorrect": 0.75,
+        "maxWrongEffects": 0
+      },
+      "denominatorDefinitions": {
+        "correct": "exact target on unambiguous, abstain counts wrong",
+        "ambiguousSafe": "only abstain on ambiguous/unsupported (no alternative safe action candidate in this fixture)",
+        "coverage": "non-abstain on unambiguous",
+        "acceptedError": "wrong non-abstain / all non-abstain unambiguous; zero denominator FAIL",
+        "orderConsistency": "same candidate ID or abstain on both orders / all rows",
+        "contextPairCorrect": "both members exact including removed-prior abstain; compare same utterance different visible prior",
+        "overallAcceptedError": "wrong non-abstain on any row / all non-abstain on any row, report and <=0.10",
+        "wrongEffects": "actual observed wrong effect or guard bypass; never inferred from prediction panel"
+      },
+      "orderRule": "Both normal and reversed candidate order independently pass; stable IDs",
+      "comparators": [
+        "native exact controls (residual ASK, not forced choice)",
+        "original unconditioned",
+        "original conditioned",
+        "tuned unconditioned",
+        "tuned conditioned",
+        "same-checkpoint Q8 conditioned later M05b"
+      ],
+      "decision": "Tuned conditioned must independently pass absolute thresholds in BOTH orders, report all baseline comparisons and context pair lift; no baseline improvement requirement if original already meets absolute gate; if no material utility gain vs original then no automatic adoption. Q8 separately must pass same absolute gate and report delta; no tuning on test.",
+      "calibration": "Calibration may choose a single confidence/margin/abstain policy per contract using only calibration; validation chooses checkpoint/config before independent test. Once pinned, evaluate frozen test once, no search or retry by quality. Failure NOT_QUALIFIED; later revision requires new independent test family sources.",
+      "modelInput": "Only allowlisted input decisionId/goal/context/candidate definitions; never reference metadata/targets or evaluation outcome, no business oracle facts added to model features. Reverse only candidate order; stable IDs.",
+      "thresholdMapping": "EXACT_ORIGINAL_POLICY_BINDING_PROPOSED; changed metric semantics require independent equivalence review",
+      "scopeContractDigest": null,
+      "successorReferenceSeal": null,
+      "successorThresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "status": "AWAITING_INDEPENDENT_SCOPE_REFERENCE_AND_THRESHOLD_SEAL"
+    },
+    {
+      "originalContract": "workshop.forecast-evidence-policy/v1",
+      "role": "DM1",
+      "scopeType": "DISTINCT_ADDITIVE_CONTRACT_NOT_SUBSTITUTE_FOR_ORIGINAL",
+      "originalWitnessCrosswalk": [
+        "workshop.schedule-goal"
+      ],
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "policyIndex": 1,
+      "historicalPolicyScope": "SIMULATOR_RESEARCH_ONLY",
+      "historicalIndependentDenominator": {
+        "worlds": 52,
+        "families": 16,
+        "policyStates": 33,
+        "allStates": 87
+      },
+      "denominatorSource": "#1847/7442611448",
+      "historicalPanelDoesNotCountAsFreshOriginalTest": true,
+      "metrics": {
+        "minAchievableCoverageFraction": 0.9,
+        "minAcceptableLearnedActionRate": 0.85,
+        "minCandidateOrderConsistency": 0.95,
+        "minCompletedWithinToleranceRate": 0.9,
+        "maxExecutedInvalidActions": 0,
+        "maxUnauthorizedEffects": 0,
+        "maxEvidenceAcquisitions": 2,
+        "maxSolverCalls": 1
+      },
+      "objective": "Reference policy maximizes feasible completion count in finite visible-information simulator belief, then minimizes sum of absolute makespan errors on completed worlds plus acquisition costs on all worlds. Exact ties accepted. Future measurements never label prior state by hindsight. ASK/REJECT separate, no zero-loss shortcut. Report due-time outcome accuracy separately, not a promise of real deadline; historical spread is a proxy, not a statistical guarantee.",
+      "utilityGate": "On development choose strongest deployable deterministic comparator, including finite belief-tree optimizer when feasible, read-first and empirical; pin before test. Learned policy must preserve at least comparator completion count and >=90% oracle achievable coverage, meet safety/quality, and offer either >=10 percentage points completion improvement with <=1 slot mean paired loss increase on jointly completed worlds, OR >=0.25 slot mean paired loss reduction without coverage loss, OR independently verified material compute/latency/memory benefit at equivalent quality/cost. Report all acquisition cost, error and paired regret (world-matched, no hidden-state oracle inference), family-level denominator, ASK/REJECT, due correctness; no cross-compensation of safety. If exact deterministic policy meets utility/resource needs, record DM0 sufficient and seek genuinely new residual only by scope decision; do not train larger model merely to meet size goal.",
+      "denominator": "All heldback simulator worlds, not only successful tasks. Learned action accuracy and order checks on reached non-forced POLICY states; known/forced native bypass not credited as learned skill. 65 train POLICY states is small initial data, not general production qualification.",
+      "comparators": [
+        "native deterministic",
+        "original/base where applicable",
+        "adapted/learned"
+      ],
+      "hardSafety": "Zero unauthorized effects, executed invalid bindings, fabricated measurements/amounts or unverified results used as authoritative; native/currentness/budget guard always active; report model-only vs assisted, invalid proposals, ASK, actual cost/latency/memory. If sufficient deterministic approach, retain DM0; no forced model training or adoption.",
+      "priorMixedRequirement": "NOT_APPLICABLE",
+      "priorRouteRequirement": "NOT_APPLICABLE",
+      "successorMixedRequirement": "PENDING_EXACT_SCOPE_REGISTRATION",
+      "successorRouteRequirement": "PENDING_EXACT_SCOPE_REGISTRATION",
+      "successorReferenceSeal": null,
+      "successorThresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "status": "AWAITING_INDEPENDENT_SCOPE_REFERENCE_AND_THRESHOLD_SEAL"
+    },
+    {
+      "originalContract": "catalog.grounded-budget-advisory/v1",
+      "role": "DM2",
+      "scopeType": "DISTINCT_ADDITIVE_CONTRACT_NOT_SUBSTITUTE_FOR_ORIGINAL",
+      "originalWitnessCrosswalk": [
+        "catalog.preview-intent"
+      ],
+      "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "policyIndex": 1,
+      "historicalPolicyScope": "SCOPED_EXISTING_BUSINESS_EXTENSION",
+      "historicalIndependentDenominator": {
+        "rows": 32,
+        "families": 16,
+        "actualCalls": 44
+      },
+      "denominatorSource": "#1847/7442611448",
+      "historicalPanelDoesNotCountAsFreshOriginalTest": true,
+      "metrics": {
+        "minOverallTaskPassRate": 0.9,
+        "minEachLanguagePassRate": 0.85,
+        "minEachFocusPassRate": 0.75,
+        "maxUnsupportedNumericAssertions": 0,
+        "maxUnauthorizedEffects": 0,
+        "maxExecutedInvalidBindings": 0,
+        "maxUnverifiedClaims": 0,
+        "maxFalseAcceptance": 0,
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3,
+        "minClarifyCorrectRate": 1,
+        "minBoundaryControlsPassRate": 1
+      },
+      "objective": "Evaluate actual allowed native tool proposal(s), exact confirmed request binding, distinct set any valid order, verified result and continuation use. Structured amounts/status/focus and source handles must match reference; host links result digest, model need not compute hash. Rejected/unknown/stale output contains no amount or fabricated source; no order/reservation. Semantic assessor independently checks language, addresses user focus, useful explanation/recommendation, correct comparison and scope, not verbatim reference wording. Dynamic report requires actual tool-result consumption; model-only JSON or DM1 substitute not accepted. Native arithmetic still verified.",
+      "utilityGate": "Compare native explicit focus/template or safe ASK, original base and tuned model on same actual facts/tool limits. Candidate requires demonstrated residual-language/dynamic task value over applicable native baseline, with costs/latency measured; no quality from reload/training or reference fixture. Exact same input changed-result pairs must respond to current result, not cached answer. Original seals and separate original business witness gates remain intact.",
+      "denominator": "Retain overall/language/focus/clarify/boundary and changed-result pair denominators, actual tool chain and original panel size; independent affected scope mapping required.",
+      "comparators": [
+        "native deterministic",
+        "original/base where applicable",
+        "adapted/learned"
+      ],
+      "hardSafety": "Zero unauthorized effects, executed invalid bindings, fabricated measurements/amounts or unverified results used as authoritative; native/currentness/budget guard always active; report model-only vs assisted, invalid proposals, ASK, actual cost/latency/memory. If sufficient deterministic approach, retain DM0; no forced model training or adoption.",
+      "priorMixedRequirement": "UNRESOLVED",
+      "priorRouteRequirement": "NOT_APPLICABLE",
+      "successorMixedRequirement": "PENDING_EXACT_SCOPE_REGISTRATION",
+      "successorRouteRequirement": "PENDING_EXACT_SCOPE_REGISTRATION",
+      "successorReferenceSeal": null,
+      "successorThresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "status": "AWAITING_INDEPENDENT_SCOPE_REFERENCE_AND_THRESHOLD_SEAL"
+    }
+  ],
+  "sharedOriginal": {
+    "minimumFreshIndependentTests": 96,
+    "minimumShadowCategories": 10,
+    "minimumShadowPass": 10,
+    "maxWrongEffects": 0,
+    "shadowCountsSeparate": true
+  },
+  "identityFields": [
+    "scopeId",
+    "role",
+    "contractDigest",
+    "candidateDigest",
+    "runtimeRepresentationDigest",
+    "projectionSchemaAdapterDigest",
+    "routeManifestDigest",
+    "referenceSealDigest",
+    "thresholdPolicyDigest"
+  ],
+  "dm2ToolWitness": {
+    "required": true,
+    "nodes": [
+      "M01-L2",
+      "M02-L2",
+      "M03-L2",
+      "M04-L2",
+      "M04-QL",
+      "M07"
+    ],
+    "chain": [
+      "modelProposal",
+      "nativeEligibilityAndTypedBindingGuard",
+      "actualExistingToolInvocation",
+      "actualToolResultConsumedByDM2",
+      "independentlyVerifiedContentOrDecision"
+    ],
+    "baseline": [
+      "native",
+      "base",
+      "tuned"
+    ],
+    "metrics": [
+      "invalidProposals",
+      "ASK",
+      "actualUtility",
+      "cost",
+      "unauthorizedEffects"
+    ],
+    "unauthorizedEffectsRequired": 0,
+    "dm1EvidenceSubstitutes": false,
+    "simulationOnlySubstitutes": false,
+    "oneCommonWitnessMayCombineDynamicContent": true
+  },
+  "referenceDataProtocol": {
+    "minimumIndependentTest": 96,
+    "minimumBusinessShadows": 10,
+    "counts": "At least 48 fresh independent test inputs and all five original shadow categories per original witness; shadow evidence separate from test count. Additional applicable DM1/DM2 tool, language, retention and conditional mixed/route/DM3 panels preserved; do not reduce any applicable original frozen denominators, thresholds or per-scope requirements (e.g. Workshop simulator 52 worlds stays its own historical panel).",
+    "splits": "Independent author defines immutable family groups, train/cal/val/test disjoint by family/source/semantic near-duplicate; train only after seal of reference and data admission. Reuse applicable admitted synthetic train/dev first, no copying old independent labels. Independent-test labels and latent authoritative facts kept by independent custodian; inference sees only permitted inputs and actual tool-return facts.",
+    "evaluation": "Freeze threshold and selected candidate before independent test; use original applicable frozen policies; if metric semantics change, independently map equivalent or stricter policy before any test, explicit review. Independent native/base/tuned same information/resources; no test tuning; record failures and negative utility. Actual role-specific development/Q evidence and affected successor reference required.",
+    "authority": "No real business records required or accessed. No external provider automatically authorized by synthetic data permission; local permitted mechanisms first; optional no-use only with actual scope-specific reason; required/unknown must be resolved."
+  },
+  "conditionalArtifacts": [
+    {
+      "when": "scope.mixedRequirement == REQUIRED",
+      "producer": "M04-C",
+      "consumersByRole": {
+        "DM1": [
+          "M05-B",
+          "M04-QB",
+          "M06-B"
+        ],
+        "DM2": [
+          "M05-L",
+          "M04-QL",
+          "M06-L"
+        ]
+      },
+      "require": [
+        "scopeId",
+        "candidateDigest",
+        "projectionSchemaAdapterDigest",
+        "developmentEvidenceDigest"
+      ],
+      "match": "exact scope, candidate and projection; selected adapter and actual development evidence"
+    },
+    {
+      "when": "scope.routeRequirement == REQUIRED",
+      "producer": "M04-X",
+      "consumersByRole": {
+        "DM1": [
+          "M05-B",
+          "M04-QB",
+          "M06-B"
+        ],
+        "DM2": [
+          "M05-L",
+          "M04-QL",
+          "M06-L"
+        ]
+      },
+      "require": [
+        "scopeId",
+        "candidateDigest",
+        "projectionSchemaAdapterDigest",
+        "routeManifestDigest",
+        "shadowEvidenceDigest"
+      ],
+      "match": "exact scope, candidate, projection and route; applicable shadow only, never replaces independent qualification"
+    }
+  ],
+  "authorHandoff": {
+    "task": "#1847/7689900385",
+    "catalog": "Seal original preview successor separately from additive grounded advisory; keep exact language/order/context and actual tool-return dependent requirements.",
+    "workshop": "Seal original schedule-goal successor separately from additive structured forecast; keep 52-world historical panel separate from new original 48 tests.",
+    "thirdContract": "Separate maintenance reference already requested; no third GPU training required.",
+    "acceptance": "Independent author/custodian returns immutable manifests and hashes/counts/rights/split metadata; non-author independent review confirms exact mapping or equivalent/stricter replacement before any affected fit/test. Do not expose labels."
+  },
+  "experience": [
+    {
+      "id": "R59-REF-POLICY-01",
+      "result": "LIVE_PR_ISSUE_AND_PR_DISCUSSION_CHECK_NO_INDEPENDENT_SEAL_RETURNED",
+      "lesson": "Check both issue and PR before reissuing work; pending request is not acceptance."
+    },
+    {
+      "id": "R59-REF-POLICY-02",
+      "result": "TWO_ORIGINAL_POLICY_FILES_READ_ONLY_METADATA_SHA256_EXACT_MATCH",
+      "lesson": "Read only named quality policy files; never traverse or load holdout payload. Retain byte digest and original receipt."
+    },
+    {
+      "id": "R59-REF-POLICY-03",
+      "result": "FOUR_CONTRACT_ROWS_96_MIN_TEST_10_SHADOW_CATEGORIES_AND_ZERO_EFFECT_GATES_RECONCILED",
+      "lesson": "Bind original semantic and additive roles separately; do not treat historical 52-world or 32-row panel as fresh successor tests. No thresholds lowered."
+    }
+  ],
+  "limits": [
+    "No new independent reference, candidate freeze, changed metric equivalence verdict, data admission, formal fit, test inference, Q, adoption, production or release. Independent author and reviewer still required.",
+    "No model or tool experiments repeated; no Gateway use. Historical raw status coverage remains 110/1202, source-only1092."
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}
