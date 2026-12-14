@@ -1,4 +1,23 @@
 <!-- DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
+# CURRENT · 0.11.x 唯一剩余版本索引（2026-12-15）
+PROJECT_MASTER=#1563
+OWNER_DIRECTION=MERGE_0.11.11_AND_0.11.12_SDK_FIRST
+DESIGN_STATUS=PRODUCT_L1_CANDIDATE_PENDING_ADS_ACCEPTANCE
+本次按 Owner 对话确认的范围推进，详细设计尚未冻结，旧权威段保留历史。本候选分支不改变 .10 精确交付，不授权实现或发布。
+| 版本 | 主 Issue | 内容 | 状态 |
+| --- | --- | --- | --- |
+| 0.11.9 | #1619 | SDK 架构优化、Ext 与进化准备 | COMPLETED_SCOPED / RELEASE_NOT_AUTHORIZED |
+| 0.11.10 | #1847 | DM0–DM3 模型工程研究及限定工程交付 | COMPLETED_SCOPED_ENGINEERING / MODEL_NOT_QUALIFIED / RELEASE_NO |
+| 0.11.11 | #1848 | Evolution-Ready SDK & Reference Evolution Loop；新增能力固化 + 已有能力优化 | PRODUCT_L1_CANDIDATE |
+| 原 0.11.12 | #1849 | 全部有效义务移入 #1848，保留历史索引 | SCOPE_TRANSFERRED_NOT_IMPLEMENTED |
+| 0.11.12+ | — | 未规划 | UNASSIGNED |
+- .10 [最终收据](https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7709026089)；PR1855 exact 2c183f5c41436f9d66708796cab246e54585647c，CI3487 SUCCESS，未合并/发布；原剩余20义务 #1876，按实际需要拉取，不降低门槛。
+- .11 [R1 Product/L1 & L2 候选](./DomainHarness_v0.11.11_R1_EVOLUTION_READY_SDK.md)；[DAG 候选](./DomainHarness_v0.11.11_R1_TASK_DAG_CANDIDATE.json)。正式交付 SDK/Ext 的必要通用缺口、实际双起点进化闭环和迁移清单；外部研究与产品正式交付非阻塞。0.11.x 收官候选，不代表独立发布授权。
+- 继承 .9 完整历史验收及原始发布义务；两起点共用候选、独立验证、采用、后续消费、反馈和回退。旧编号及历史结论不改写。
+<!-- /DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
+
+## 历史 2026-12-04 索引（原文保留，已被上述 Owner 范围候选取代）
+<!-- DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
 # CURRENT · 0.11.x 唯一剩余版本索引（2026-12-04）
 PROJECT_MASTER=#1563
 SOURCE_DECISIONS=#1563/7392322105,#1563/7392562594,#1563/7392828569,#1563/7411701382,#1563/7412120122,#1563/7413219245
@@ -21,6 +40,7 @@ SOURCE_DECISIONS=#1563/7392322105,#1563/7392562594,#1563/7392828569,#1563/741170
 - .9 是原 0.11.0–.9 SDK train 最终重构/资格；.10–.12 为项目 Evolution 建设阶段，主要 Business/Extension，不是强制 SDK 再重构或独立 Backend/Forge/Simulator 发布编号。后续各阶段当前只登记范围，不是实施准入或已发布。无需重复历史审核；仅实际变化受影响验证。
 - .9 最终开发交付已完成（2026-12-05）：[当前交付索引](./DomainHarness_v0.11.9_DELIVERY.md)，[独立最终裁决](https://github.com/kaicreator-mm/domain-harness/issues/1854#issuecomment-7432639615)，exact CI3481 SUCCESS，P0/P1/P2=0/0/0。SDK49/157、12 Ext/36、实际 W1–W3/S1–S2 与 16 个实际工件通过。独立发布授权仍待 Owner；.10–.12 保持原规划状态。本条仅更新实际交付状态，不改变编号、范围或发布授权。
 <!-- /DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
+
 
 <!-- DH_V011X_PROJECT_ARCHITECTURE_SCOPE_RECONCILIATION -->
 ## 【CURRENT · 项目架构与最终 SDK 范围修订】
