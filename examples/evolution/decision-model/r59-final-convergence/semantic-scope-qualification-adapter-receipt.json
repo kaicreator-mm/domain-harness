@@ -1,0 +1,127 @@
+{
+  "schema": "dh-r59-semantic-scope-qualification-adapter-receipt/v1",
+  "sourceHead": "8ebab85e42d3ec5baea9280997247242a93d706b",
+  "sourceTree": "de93467f13d914f827f69e6e88be7857988ba18a",
+  "status": "TWO_SEMANTIC_SCOPE_IDENTITIES_AND_AUTHORITY_BOUND_ADAPTER_ACTUAL_CONTRACT_CONTROLS_PASS_NOT_QUALIFIED",
+  "sourcePins": {
+    "examples/evolution/decision-model/r59-final-convergence/semantic-scope-registration.json": "82db23dfc12ef94fd376fbb317118d955dff26eb",
+    "examples/evolution/decision-model/r59-final-convergence/catalog-semantic-scope-policy.json": "94ba3d693760023b84f32b3eb3c039050068dd70",
+    "examples/evolution/decision-model/r59-final-convergence/workshop-semantic-scope-policy.json": "4e90b3546e6a053bb8051cd47f708d1ff93cbe84",
+    "examples/evolution/decision-model/r59-final-convergence/verify-semantic-scope-qualification.mjs": "48cfcacde46473904b6eb916f802097a44314ac2",
+    "examples/evolution/decision-model/r59-final-convergence/verify-semantic-scope-qualification.control.mjs": "14ea1856752158df426ceeca8e2646dc641fc6ec",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "2e0165d651e241b47aec7e411928db4cb14d5465"
+  },
+  "scopes": [
+    {
+      "scopeId": "r59.sim.catalog.preview-intent/v1",
+      "contractDigest": "35ad31a212c2f968816a1cd96fa27efcd0552f4263b9a6d906a3298ce6a335b1",
+      "policySha256": "ec3890139c65119511bdf17c250b8b4269d2d0a59c9e1c221d693086b1a930c7",
+      "requiredShadows": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "referenceSealDigest": null,
+      "candidateDigest": null
+    },
+    {
+      "scopeId": "r59.sim.workshop.schedule-goal/v1",
+      "contractDigest": "901202092c13e3bfae1672c0f5ed55ce9f8e18c5bc76b5635c85e5308f0a5cfe",
+      "policySha256": "e13803dc422e16efb48dc648cd182133dac236809d405793e3055b1cf4a17fab",
+      "requiredShadows": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "referenceSealDigest": null,
+      "candidateDigest": null
+    }
+  ],
+  "attempts": [
+    {
+      "id": "job_01M9T95B6D00MHK3H8C1JV06HK",
+      "head": "6e11b84131d29f83faf74d092b44baea88d57024",
+      "exit": 0,
+      "result": {
+        "status": "SEMANTIC_SCOPE_ADAPTER_CONTRACT_CONTROL_PASS_ONLY",
+        "scopes": 2,
+        "positiveContractControls": 2,
+        "denials": 16,
+        "historicalHolds": 2,
+        "cumulativeWitnessIds": 10,
+        "actualModelCalls": 0,
+        "actualQualification": false,
+        "adoption": false
+      },
+      "legacyTests": {
+        "passed": 3,
+        "failed": 0
+      },
+      "logSha256": "206c88833779bfaf58ed86417586296263dee16dd3e7b1b36c5eb83ef503ec4b",
+      "legacyLogSha256": "ac670eca74643dea111154a17578928ab51465d141923cbfa62d8180a4aec90a",
+      "limitation": "Initial denial control used a throwing callback; denial alone cannot demonstrate that authority was never called."
+    },
+    {
+      "id": "job_01M9T96TFK00E921YS1DDT3RD3",
+      "head": "8ebab85e42d3ec5baea9280997247242a93d706b",
+      "exit": 0,
+      "result": {
+        "status": "SEMANTIC_SCOPE_ADAPTER_CONTRACT_CONTROL_PASS_ONLY",
+        "scopes": 2,
+        "positiveContractControls": 2,
+        "denials": 16,
+        "historicalHolds": 2,
+        "cumulativeWitnessIds": 10,
+        "actualModelCalls": 0,
+        "invalidAuthorityCalls": 0,
+        "actualQualification": false,
+        "adoption": false
+      },
+      "logSha256": "e3e416886a1c9a823061127ed5e7f76e621b722529e164f6312cb4893fb63a3f",
+      "controlSha256": "7da3fdc303d44cf89f39dbcfc460055715f788e3c58152a34c83ce4f8c4038ac",
+      "change": "Only control callback strengthened to count invocation and return true; actual verifier unchanged."
+    }
+  ],
+  "adapterSha256": "8ec2f4c390adf3f3deeddaa5e9c9f2f0c7859267f26b7eb2a60ddf62c9abb9cd",
+  "registrationSha256": "15b70760fc52d112c045101e040d2eb882fc32834aacb04660b86cd0636cf915",
+  "limits": [
+    "Two original semantic scopes only; no standalone structured B/L qualification substitution. Original cumulative verifier, policy and ten-shadow threshold unchanged. Single-scope candidate must be genuinely pinned to that scope; historical joint model bytes cannot simply be relabeled.",
+    "Actual host must authenticate full candidate/reference/evaluation/utility/business evidence, objective RFE authority and immutable registration; fixture callback is not production authorization. Adapter validates receipt identities, not independent correctness of arbitrary host evidence. Positive controls synthetic only.",
+    "Catalog revision2 structured context not automatically equivalent to revision1 text profile; applicable route mapping and exact candidate/runtime/projection/reference remain unresolved. No formal data seal/fit/model inference or scope Q. No alternative execution of prior refused operation."
+  ],
+  "experience": [
+    {
+      "id": "R59-RFE-SEM-01",
+      "result": "ORIGINAL_PROFILE_POLICY_AND_CURRENT_WORKFLOW_METADATA_MATCHED",
+      "lesson": "Distinguish original semantic profile from DM1 forecast and DM2 additive advisory. Preserve full original policy definitions."
+    },
+    {
+      "id": "R59-RFE-SEM-02",
+      "result": "TWO_EXACT_SCOPE_CONTRACTS_AND_RESTRICTED_POLICY_VIEWS",
+      "lesson": "Five required categories per scope, ten cumulative; no threshold relaxation or historical candidate identity substitution."
+    },
+    {
+      "id": "R59-RFE-SEM-03",
+      "result": "ACTUAL_ADAPTER_AND_LEGACY_CONTROLS_EXIT0",
+      "lesson": "Reuse original verifier for scoped policy and exact shadow identities; do not copy its numeric checks or weaken cumulative contract."
+    },
+    {
+      "id": "R59-RFE-SEM-04",
+      "result": "CONTROL_ASSERTION_WEAKNESS_FOUND_AND_STRENGTHENED",
+      "lesson": "A throwing authority stub can mask a gate regression; use observed callback count and successful return, assert zero calls on invalid receipts."
+    },
+    {
+      "id": "R59-RFE-SEM-05",
+      "result": "ACTUAL_STRONGER_CONTROL_EXIT0",
+      "lesson": "Two positive schema controls, 16 denials (including 2 explicit untrusted authorities), two actual historical receipt holds; zero calls for malformed evidence; distinguish controls from actual Q."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "production": false,
+  "release": false
+}

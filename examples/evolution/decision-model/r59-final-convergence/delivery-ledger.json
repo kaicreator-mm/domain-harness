@@ -58,7 +58,7 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 only delivered 1/8; C01 bounded reference projection pass; A01 actual matched structured DB shadow safe but no incremental utility over empirical, full semantic/qualification obligations retained. No new adoption.",
+  "note": "R00 delivered 1/8; C01 bounded config projection, A01 actual structured DB shadow, two original semantic scope identities and scoped qualification entry validated; actual references, candidates and required business evidence remain. No new Q/adoption.",
   "simulatedWitnessAmendment": {
     "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
     "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
@@ -178,5 +178,13 @@
     ],
     "finalGate": "ONE_VERSION_QUALITY_CHECK_AND_EXACT_CI_SEPARATE_OWNER_RELEASE",
     "newGrant": 0
+  },
+  "semanticScopeQualification": {
+    "registration": "examples/evolution/decision-model/r59-final-convergence/semantic-scope-registration.json",
+    "receipt": "examples/evolution/decision-model/r59-final-convergence/semantic-scope-qualification-adapter-receipt.json",
+    "status": "SCOPED_ENTRY_ENGINEERING_READY_ACTUAL_REFERENCE_CANDIDATE_AND_BUSINESS_GATES_PENDING",
+    "scopes": 2,
+    "cumulativeShadowCount": 10,
+    "actualQualification": false
   }
 }
