@@ -1,0 +1,85 @@
+{
+  "schema": "dh-r59-b02-qualification-boundary-dev/v1",
+  "sourceHead": "dfba77cdf19b03d63f572cbf82a57ed2cbc437b8",
+  "status": "ACTUAL_EXISTING_QUALIFICATION_NEGATIVE_CONTROLS_PASS_POST_ADOPTION_BLOCKED",
+  "sourcePins": {
+    "examples/evolution/decision-model/verify-product-qualification.mjs": "1a7e102c0f9a4afd594335890d7872a78450173b",
+    "examples/evolution/decision-model/prepare-prediction.mjs": "b0f30015ba4bc32e9fef19a220a74d7e3e862e4f",
+    "examples/evolution/decision-model/model-asset.ts": "a66eaac3bc2a8aaf678b40672d7a3fa445fbcf97",
+    "examples/evolution/decision-model/template-cpu-qualification.receipt.json": "bc2e6ae94c2cfd27a7924deb12b33764583264f7",
+    "examples/evolution/decision-model/r59-final-convergence/successor-threshold-inheritance-preparation.json": "0900643dd66f6d44dbad1f65667babcbf7537b9e",
+    "examples/evolution/decision-model/r59-final-convergence/a01-workshop-identity-and-witness-handoff.json": "ac98ca1adfc17d0cecc94599d1d3738c76c73921",
+    "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json": "ede08f421c7c7f45ba67de27f12fffe76d3bac64",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "b86fcb831a382b6bbcd7d8770eb422b018c354f5"
+  },
+  "testPath": "examples/evolution/decision-model/r59-final-convergence/b02-qualification-boundary-dev.test.mjs",
+  "testSha256": "675beac4c62a450004943f4916e718450746701673d33867742f4f68fe0dd88c",
+  "actual": {
+    "node": "24.21.0",
+    "syntax": "PASS",
+    "tests": {
+      "passed": 2,
+      "total": 2
+    },
+    "negativeControls": 4,
+    "rows": [
+      {
+        "scope": "B02 current metadata negative control",
+        "result": "NOT_QUALIFIED",
+        "reason": "CANDIDATE",
+        "authorityCalls": 0,
+        "postAdoptionCollection": false
+      },
+      {
+        "scope": "B02 legacy gate negative controls",
+        "fiveShadow": "BUSINESS_GATE",
+        "otherScope": "POLICY_SCOPE\n+ actual - expected\n\n  [\n+   'catalog.preview-intent',\n+   'workshop.schedule-goal'\n-   'workshop.forecast-evidence-policy/v1'\n  ]\n",
+        "untrustedAuthority": "INDEPENDENT_AUTHORITY\n\nfalse !== true\n",
+        "qualified": 0
+      }
+    ],
+    "actualQualified": 0,
+    "adoption": false,
+    "postAdoptionCollection": false
+  },
+  "attempts": [
+    {
+      "id": "R59-B02-GATE-01",
+      "outcome": "LIVE_PR_ISSUE_REVIEW_AND_CANONICAL_EXISTING_VERIFIER_READ",
+      "lesson": "Use existing model verification and full independent qualification guard, not new generic SDK or synthetic adoption."
+    },
+    {
+      "id": "R59-B02-GATE-02",
+      "job": "job_01M9T0JSFN00D3NEC4MM7FJ4F4",
+      "exit": 1,
+      "initialTestSha256": "03b3ec915608e4c171d0524b62adcc6e12eafd0f751c859935718d6cc27d1b51",
+      "logSha256": "85be7881583bc9c81334723c50705e24b34da3d67500d20ba58c98ec6776f9e7",
+      "outcome": "ACTUAL_DENIAL_BUT_TEST_ASSERTION_EXPECTED_EXACT_POLICY_SCOPE_TEXT",
+      "lesson": "Assert status plus anchored reason prefix; Node assert.deepEqual appends diagnostics."
+    },
+    {
+      "id": "R59-B02-GATE-03",
+      "job": "job_01M9T0KKCD0065GFPMZJ1M7C3X",
+      "exit": 1,
+      "testSha256": "233bfb0fb49f94e04e6cec9641d85e95e68b70339dd58b29365010f0ac8864da",
+      "logSha256": "ddde359ccd1c83a1113ab188e3642978197c7d350e722b6fb494c3942a852028",
+      "outcome": "POLICY_SCOPE_ASSERTION_RECOVERED_INDEPENDENT_AUTHORITY_DIAGNOSTIC_STILL_FAILED",
+      "lesson": "Fix diagnostic prefix checks consistently for assert-based denial paths; no production verifier change."
+    },
+    {
+      "id": "R59-B02-GATE-04",
+      "job": "job_01M9T0M1F700W41YWYMR2213X3",
+      "exit": 0,
+      "logSha256": "9237f089d8259af4ba4b030741c3a49a7e8f6be34431b4913447ff71a56a5f73",
+      "outcome": "2_OF_2_TESTS_4_NEGATIVE_CONTROLS_PASS",
+      "lesson": "Current actual readiness metadata is not a candidate. Five shadows cannot pass the old joint ten-witness gate, another scope cannot substitute, and independent authority is mandatory."
+    }
+  ],
+  "limits": [
+    "Legacy joint checker is not sufficient for R5.9 separate role/successor qualification; five shadows are valid as a role-specific subset only under exact scoped policy and separate independent Q, not a replacement for cumulative ten. Synthetic fixture reports used only for negative controls and never written as actual Q receipts.",
+    "Actual B02 collection must wait matching independent Q and authorized adoption; no real model or tool execution, provider, production effects, CI, GPU, holdout, or prior refused operation. No formal node credit."
+  ],
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}
