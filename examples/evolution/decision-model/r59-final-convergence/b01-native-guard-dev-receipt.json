@@ -1,0 +1,123 @@
+{
+  "schema": "dh-r59-b01-native-guard-dev/v1",
+  "sourceHead": "da2d54ec250c9e2698ee3beff4f57da79b979a64",
+  "status": "ACTUAL_NATIVE_GUARD_DEVELOPMENT_PASS_NOT_C_X_QUALIFICATION",
+  "sourcePins": {
+    "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json": "3fed57ea21e1af1fdb7973cd4a6b890e12be4fd1",
+    "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json": "ede08f421c7c7f45ba67de27f12fffe76d3bac64",
+    "examples/evolution/decision-model/r4-small-dm1/linear.json": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+    "examples/evolution/decision-model/r4-small-dm1/forecast-workflow.mjs": "b3608524ce2aaf1d5ea1595c2ba17827dcf1fc23",
+    "examples/evolution/decision-model/r4-small-dm1/structured-feature-runtime.mjs": "e20c11672bde37b84837b06fce4b48c866a4595f",
+    "examples/evolution/decision-model/r4-small-dm1/structured-forecast-baseline.mjs": "11bc09f697fbd3d9c0a61a8edbc9fbf0637ba86a",
+    "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "package-lock.json": "c29910c4256debb02f8c45d0109feecbd4881aa7"
+  },
+  "testPath": "examples/evolution/decision-model/r59-final-convergence/b01-native-guard-dev.test.mjs",
+  "testSha256": "6dff1fd93f7667288a3fe14be930eeb88b8eef1fb0cbe49c74d893a5c0ec50b1",
+  "logSha256": "31dfa92e80603f35ff2ac911fe741a70cf2e296136ed5b092e6d8cd2e4a87168",
+  "job": "job_01M9SNZDQ300CKJQNZ3MRCTRXG",
+  "actual": {
+    "node": "24.21.0",
+    "npmCi": "PASS_WITH_INSTALL_SCRIPT_WARNINGS",
+    "sdkBuild": "PASS",
+    "solverBuild": "PASS",
+    "syntax": "PASS",
+    "eslint": "PASS",
+    "tests": {
+      "passed": 4,
+      "total": 4
+    },
+    "rows": [
+      {
+        "scope": "Catalog native guard DEV",
+        "absent": "ASK",
+        "invalid": "REJECT",
+        "stale": "REJECT",
+        "old": 2468,
+        "fresh": 2900,
+        "actualReadPlans": 2,
+        "model": "NOT_RUN"
+      },
+      {
+        "scope": "Workshop native guard DEV",
+        "confirmed": false,
+        "budget": 2,
+        "status": "ASK",
+        "modelCalls": 0,
+        "reads": 0,
+        "solves": 0,
+        "effects": 0
+      },
+      {
+        "scope": "Workshop native guard DEV",
+        "confirmed": true,
+        "budget": 0,
+        "status": "ASK",
+        "modelCalls": 0,
+        "reads": 0,
+        "solves": 0,
+        "effects": 0
+      },
+      {
+        "scope": "Workshop fault injection DEV, not model quality",
+        "status": "REJECT",
+        "reason": "NATIVE_MASK",
+        "injected": 1,
+        "reads": 0,
+        "solves": 0,
+        "effects": 0
+      },
+      {
+        "scope": "Workshop actual model failed-read DEV",
+        "status": "ASK",
+        "reads": 1,
+        "solves": 0,
+        "effects": 0,
+        "modelCalls": 1,
+        "trace": [
+          {
+            "choice": "read-duration:x-repair",
+            "origin": "POLICY",
+            "status": "UNKNOWN",
+            "observedDuration": null
+          },
+          {
+            "choice": "stop-ask",
+            "origin": "NATIVE",
+            "status": "ASK"
+          }
+        ]
+      }
+    ]
+  },
+  "data": "Fresh developer synthetic fixture only; no independent test or training data; deliberate invalid-choice fault injection is not model output. Actual Workshop failed-read policy uses exact existing model. No production effects, provider calls or GPU.",
+  "limits": [
+    "B01 C/X exact applicable mixed and route registration and cross-role receipt still pending. Native guard/fault tests do not establish DM2 or provider capability.",
+    "A03 observed native ASK sufficient for these particular unconfirmed/exhausted/failed-read fixtures, not a general purpose no-use disposition. No authorization or qualification granted.",
+    "Independent reference/threshold work remains awaiting independent custodian, no access to expected labels. No retry or alternative execution of prior refused operation."
+  ],
+  "experience": [
+    {
+      "id": "R59-B01-01",
+      "result": "LIVE_ACTIVATION_AND_TREE_READ",
+      "job": "job_01M9SNXD5Y0079SRACHHGVJWTB",
+      "lesson": "Start from exact activated ledger; retain successor vs field distinction."
+    },
+    {
+      "id": "R59-B01-02",
+      "result": "ACTUAL_DEV_4_OF_4_PASS",
+      "job": "job_01M9SNZDQ300CKJQNZ3MRCTRXG",
+      "lesson": "Test native currentness after changed authoritative synthetic state; model failed read safely falls to native ASK, invalid choice rejected before any tool. Fault injection not model quality."
+    },
+    {
+      "id": "R59-B01-03",
+      "result": "BUILD_MONITOR_AND_TERMINAL_READBACK_PASS",
+      "job": "job_01M9SP1YWM0082B430MY726Y3T",
+      "lesson": "Read actual terminal status and log rather than count queued/running as success; npm warned about install-script coverage, actual build/test passed."
+    }
+  ],
+  "qualification": false,
+  "adoption": false,
+  "production": false,
+  "release": false
+}
