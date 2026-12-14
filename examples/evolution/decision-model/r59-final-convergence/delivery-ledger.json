@@ -261,6 +261,21 @@
         "modelTextPublished": 0,
         "scope": "exposed developer panel; no generalization or incremental model benefit established"
       }
+    },
+    "educationPairAnalysis": {
+      "path": "examples/evolution/decision-model/r59-final-convergence/dm3-education-pair-analysis.mjs",
+      "commit": "83bf891dca14b506eab0c7623c0e658bd419fef0",
+      "blob": "d0db8ce9ed07216df34dbe1e8bb9bbf88e4fe2c9",
+      "rows": 500,
+      "families": 250,
+      "complete": 394,
+      "unresolved": 106,
+      "readyMismatch": 38,
+      "notReadyMatch": 74,
+      "notSubmitted": 36,
+      "oppositePairs": 14,
+      "modelAttempt": "PLATFORM_BLOCKED_BEFORE_EXECUTION_NOT_RETRIED",
+      "newModelResponses": 0
     }
   }
 }
