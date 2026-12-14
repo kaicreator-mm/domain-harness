@@ -1,0 +1,68 @@
+{
+  "schema": "dh-r59-a03-workshop-purpose-necessity/v1",
+  "sourceHead": "fa04a695bd98658b964fe608380e31bb2c43c3e3",
+  "status": "SCOPED_HISTORICAL_ACTUAL_EVIDENCE_RECONCILED_NOT_ER02_COMPLETE",
+  "sourceReceipt": {
+    "path": "examples/evolution/decision-model/r59-final-convergence/a01-structured-db-shadow-receipt.json",
+    "blob": "a10186db50713a1f1471327c4053de5f71c30f70",
+    "job": "job_01M9T7NNWG00ESAN1EY0CQ5ZRG"
+  },
+  "scope": "Eight existing synthetic structured Workshop DB shadow worlds only",
+  "actualHistorical": {
+    "empiricalComplete": 6,
+    "empiricalAsk": 2,
+    "effects": 0,
+    "loss": 8,
+    "linearLoss": 8,
+    "providerCalls": 0
+  },
+  "dispositions": [
+    {
+      "purpose": "TEACHER",
+      "state": "NO_NEW_FIT_JUSTIFIED_FOR_OBSERVED_SCOPE",
+      "reason": "Linear and empirical loss parity; no demonstrated incremental student benefit. Broader teacher scope unresolved."
+    },
+    {
+      "purpose": "DIAGNOSIS",
+      "state": "NATIVE_TRACE_SUFFICIENT_FOR_OBSERVED_ASK_CAUSES",
+      "reason": "p2-unavailable records UNKNOWN read; p4-no-consent records ASK. No external diagnosis necessary to identify these observed stops."
+    },
+    {
+      "purpose": "GRAY",
+      "state": "NATIVE_ORACLE_SUFFICIENT_FOR_COMPLETED_STRUCTURED_WORLDS",
+      "reason": "Six completed within tolerance; semantic residual cases remain unresolved."
+    },
+    {
+      "purpose": "FALLBACK",
+      "state": "NO_PROVIDER_CALL_FOR_OBSERVED_MISSING_FACT_OR_CONSENT",
+      "reason": "Do not fabricate authoritative duration or consent. ASK preserved; no claim of general fallback qualification."
+    }
+  ],
+  "mixedInput": {
+    "state": "NOT_NEEDED_FOR_EXACT_OBSERVED_STRUCTURED_INPUTS",
+    "limits": "Not a formal M04-C closure or mixed/semantic qualification; original dependencies retained."
+  },
+  "experience": [
+    {
+      "id": "R59-RFE-A03-01",
+      "outcome": "Original ER02 draft stale relative to canonical ER01 completed public research",
+      "lesson": "Use canonical status; historical research is not operational provider permission."
+    },
+    {
+      "id": "R59-RFE-A03-02",
+      "outcome": "Eight historical empirical traces reconciled: six COMPLETE, two ASK, zero effects",
+      "lesson": "Distinguish missing authoritative facts and missing consent from semantic reasoning residual; external model adds no demonstrated value to those stops."
+    },
+    {
+      "id": "R59-RFE-A03-03",
+      "outcome": "Scoped purpose dispositions persisted without repeating experiment",
+      "lesson": "Do not expand no-use evidence to other purposes/scopes or claim independent Q."
+    }
+  ],
+  "newModelCalls": 0,
+  "newProviderCalls": 0,
+  "newExperiments": 0,
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}
