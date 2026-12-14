@@ -29,7 +29,22 @@
     },
     {
       "id": "B02",
-      "status": "SIMULATED_PREPARATION_READY_ACTUAL_CONSUMPTION_BLOCKED_PENDING_ADOPTION"
+      "status": "HISTORICAL_FEEDBACK_ROLLBACK_REPLAY_PASS_ACTUAL_POST_ADOPTION_PENDING",
+      "feedbackReplay": {
+        "path": "examples/evolution/decision-model/r59-final-convergence/b02-historical-feedback-replay.mjs",
+        "commit": "b768013066a90ce5101735204be5c060ca1a8e92",
+        "blob": "354693099bf51698e38eb9a6f671151770ed8198",
+        "worlds": 8,
+        "historicalWorkflowRuns": 24,
+        "transition": "p3-drift",
+        "estimatedMakespan": 7,
+        "measuredMakespan": 9,
+        "measurementCost": 4,
+        "duplicateIgnored": true,
+        "policyRestored": true,
+        "futureEstimateCases": 0,
+        "postAdoption": false
+      }
     },
     {
       "id": "C01",
