@@ -1,0 +1,133 @@
+{
+  "schema": "dh-r59-experience-raw-status-overlay/v1",
+  "sourceHead": "19c91e4e41de52e0764b52707de62463ef5ee47d",
+  "sourcePins": {
+    "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-01.json": "dae8e46c621c3afacfe3fe892ed675188c41f70a",
+    "examples/evolution/decision-model/r58-design/experience-recovery-raw-verification-01.json": "15e78da698e03483ae28c38204069a4af537095d",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-02.json": "a81980655009e889b9b648aa70239c62b2e80066",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-03.json": "3af399714936b43bc7fe575b9f373abee417ebb7",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-04.json": "ff15c42c89381283a7f81e551d15fb071b109b55",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-05.json": "2cb1b2f0c656941f694a660d2830b2a2eacab70b",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-06.json": "181a96a5414f7f6e6b08b1ef5b293fcf87d60b6a"
+  },
+  "knownContext": 1202,
+  "priorDirectStatusOrContext": 106,
+  "newDirectStatusOnly": 4,
+  "totalDirectStatusOrContext": 110,
+  "remainingSourceOnly": 1092,
+  "records": [
+    {
+      "jobId": "job_01M9MHB4ZC00FC0G7ARJ1ZBXTV",
+      "source": [
+        1847,
+        7647008446
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 7098,
+      "sourceReportedObservation": "07ccf46e74ae8e0a0292fc663ee631bdecdb90691f factor d428c2f6d4faf2e095cc7a380950b0b1c6052c9ecbb7a334473b3c2067d4f750. Actual four balanced reloaded panel results job_01M9MHB4ZC00FC0G7ARJ1ZBXTV EXIT0: joint dev44/64 vs parent51 targeted39, F1.845238 multi5/22 vs13/0, negation12/12 vs10/12; contrast46/64 vs49/33, all-four11/16 vs10/5, delta22/32 vs22/14; result SHAs339a8a7e762ae4d868d10c4d9a",
+      "sourceReportedLesson": "Bind exact artifact, representation and process to replay; technical parity does not establish new semantic qualification.",
+      "lesson": "Retain negative joint exact vs parent and positive negation slice separately.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9MGX40300Y6WWRMG68Y8735",
+      "source": [
+        1847,
+        7646867781
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 578,
+      "sourceReportedObservation": "active waiting; no GPU lock while waiting, bounded predecessor wait9600s, runtime14400s, capture480s CPU fit180s per evaluation480s, no retry. Actual readback job_01M9MGX40300Y6WWRMG68Y8735 EXIT0 at15:01:36+08: balanced FIT_mlp-factor939 successful updates267.5578401828534s skip0 scale256 checkpoint844, GPU5441MiB/32%; continuation WAIT_BALANCED_FIT PID3384166; head-retention WAIT_CONTI",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "lesson": "A status-monitor job exit does not establish downstream terminal fit.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9MFZSWZ009XNR7VTKRDQ8YS",
+      "source": [
+        1847,
+        7646657056
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1729,
+      "sourceReportedObservation": "resh contrast64 eval dispatch job_01M9MFVSVD000JWSGXCQY75TWX EXIT0 service dh-r56-inventory-contrast64-01 invocation aeb6387254d24a549f2d4a88e91230af, terminal job_01M9MFZSWZ009XNR7VTKRDQ8YS EXIT0 all4 arms 256 inference, GPU0MiB. Row exact / all-four family / correct delta pairs: joint parent49/64 10/16 22/32, successor33/64 5/16 14/32; factor parent44/64 9/16 19/32, successor37/64 5/16",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "lesson": "Keep all-four family and delta-pair regressions alongside row exact.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9KN877600FMX248G38GE88C",
+      "source": [
+        1847,
+        7637963802
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 3514,
+      "sourceReportedObservation": "R5.6 Owner continue V100. Actual completed generative contrasts readback job_01M9KN877600FMX248G38GE88C EXIT0, service inactive success, V1000MiB: base/attention/MLP/joint exact1/2/4/4 of8, strict3/7/8/8, ask recall1/0/1/1 of2, focus microF1 0/.4/.47619/.47619. Attention256 steps69.1236255s, MLP256 ste",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "lesson": "Small contrast denominators cannot establish model qualification.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9CBYX8700T48GVKR7C9XQT2",
+      "source": [
+        1857,
+        7538830938
+      ],
+      "lookup": "LOOKUP_UNAVAILABLE_ACCOUNT_NOTICE",
+      "detail": "Gateway INVALID_ARGUMENT response included account-holder Terms of Use update notice; no terminal status obtained; no retry.",
+      "sourceReportedObservation": "ctual generation responses,72 native previews,287.239s GPU execution,8007MiB peak/8138MiB headroom/0MiB final, exact base unchanged. Actual structural assessor job_01M9CBYX8700T48GVKR7C9XQT2 EXIT0: D1 30/64, D2 32/64, each32 holds (18 unresolved visible context +14 unsupported context claim blocked), D1 additional2 focus mismatches; clarify8/8 and boundary8/8 both, zero observed hard fai",
+      "sourceReportedLesson": "Use actual resource metrics and terminal evidence; successful probes do not demonstrate training or current availability.",
+      "lesson": "Lookup denied; preserve source report without asserting raw proof or retrying.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9CBMQTQ00CX6E1M0VBWF03F",
+      "source": [
+        1857,
+        7538830938
+      ],
+      "lookup": "LOOKUP_UNAVAILABLE_ACCOUNT_NOTICE",
+      "detail": "Gateway INVALID_ARGUMENT response included account-holder Terms of Use update notice; no terminal status obtained; no retry.",
+      "sourceReportedObservation": "6db330 TREE=dbe7e6de6f5ac8dfe5934fd76569af2567e86e11;22/22 exact remote blob readbacks job_01M9CC1GQB006625RYT1SERK4C EXIT0. Frozen1060625 / #7538705438 actual job_01M9CBMQTQ00CX6E1M0VBWF03F EXIT0, normal acquisition wait2.989s,49/49 GPU layers,128 exposures/64 paired cases,210 actual generation responses,72 native previews,287.239s GPU execution,8007MiB peak/8138MiB headroom/0MiB final, exact base unchanged. Actual ",
+      "sourceReportedLesson": "Use actual resource metrics and terminal evidence; successful probes do not demonstrate training or current availability.",
+      "lesson": "Lookup denied; preserve source report without asserting raw proof or retrying.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "outputCompleteness": "NOT_ASSERTED"
+    }
+  ],
+  "limits": [
+    "Status only; two account-notice lookup failures remain source-only. Unknown local or unreferenced attempts not counted."
+  ],
+  "currentAttempt": [
+    {
+      "id": "R59-B01-WIRE-01",
+      "outcome": "LIVE_PR_AND_ISSUE_AND_CANONICAL_EXIT_REQUIREMENTS_READ",
+      "lesson": "Separate currentness from authority and structured representation from mixed model qualification."
+    },
+    {
+      "id": "R59-B01-WIRE-02",
+      "job": "job_01M9SZQR7400S8DH9D6F9MPY8A",
+      "outcome": "CATALOG_CALLER_SOURCE_SCAN_EXIT0",
+      "lesson": "Existing authority is separate from native currentness; do not change Plan schema without affected scope review."
+    },
+    {
+      "id": "R59-B01-WIRE-03",
+      "outcome": "4_DIRECT_STATUS_AND_2_LOOKUP_UNAVAILABLE",
+      "lesson": "Retain both negative method results and lookup errors."
+    }
+  ]
+}
