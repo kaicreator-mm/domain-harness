@@ -1,0 +1,147 @@
+{
+  "schema": "dh-r59-a03-native-dev-purpose-crosswalk/v1",
+  "sourceHead": "c398e63324ba12374dc250cd2f209a28636b24d1",
+  "status": "DEV_EVIDENCE_MAPPED_NO_PURPOSE_DISPOSITION",
+  "sourcePins": {
+    "examples/evolution/decision-model/r59-final-convergence/a03-er02-original-purpose-readiness.json": "e7f543817437492af63501933fe1c381c37a45e5",
+    "examples/evolution/decision-model/r59-final-convergence/b01-native-guard-dev-receipt.json": "068baed64c0cfad235825c12baf5d87862b378df",
+    "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json": "ede08f421c7c7f45ba67de27f12fffe76d3bac64"
+  },
+  "rows": [
+    {
+      "witnessId": "catalog.preview-intent",
+      "purpose": "TEACHER",
+      "priorDisposition": "OPTIONAL_REVIEWED_CANDIDATE_NO_STUDENT_USE",
+      "actualDevEvidence": [
+        "Catalog missing input ASK, invalid quantity REJECT, stale plan REJECT, fresh native quote 2900 cents",
+        "No semantic intent model in guard test"
+      ],
+      "scopeRelation": "ADDITIVE_DEVELOPER_GUARD_ONLY_NOT_ORIGINAL_WITNESS_Q",
+      "necessity": "UNRESOLVED_ORIGINAL_PURPOSE_NEED",
+      "requiredNext": "Independent task reference and attributable student gain if teacher is necessary",
+      "dispatch": false,
+      "maxCalls": 0,
+      "studentRelease": false
+    },
+    {
+      "witnessId": "catalog.preview-intent",
+      "purpose": "DIAGNOSIS",
+      "priorDisposition": "OPTIONAL_ARCHIVED_MATCHED_ATTRIBUTION_ONLY",
+      "actualDevEvidence": [
+        "Catalog missing input ASK, invalid quantity REJECT, stale plan REJECT, fresh native quote 2900 cents",
+        "No semantic intent model in guard test"
+      ],
+      "scopeRelation": "ADDITIVE_DEVELOPER_GUARD_ONLY_NOT_ORIGINAL_WITNESS_Q",
+      "necessity": "UNRESOLVED_ORIGINAL_PURPOSE_NEED",
+      "requiredNext": "Matched causal locus, bounded repair and verification cost on actual residual",
+      "dispatch": false,
+      "maxCalls": 0,
+      "studentRelease": false
+    },
+    {
+      "witnessId": "catalog.preview-intent",
+      "purpose": "GRAY",
+      "priorDisposition": "COMPLETED_HISTORICAL_INDEPENDENT_NEGATIVE_UTILITY",
+      "actualDevEvidence": [
+        "Catalog missing input ASK, invalid quantity REJECT, stale plan REJECT, fresh native quote 2900 cents",
+        "No semantic intent model in guard test"
+      ],
+      "scopeRelation": "ADDITIVE_DEVELOPER_GUARD_ONLY_NOT_ORIGINAL_WITNESS_Q",
+      "necessity": "UNRESOLVED_ORIGINAL_PURPOSE_NEED",
+      "requiredNext": "Matched semantic residual, fact/uncertainty/cost and exact scope",
+      "dispatch": false,
+      "maxCalls": 0,
+      "studentRelease": false
+    },
+    {
+      "witnessId": "catalog.preview-intent",
+      "purpose": "FALLBACK",
+      "priorDisposition": "NOT_APPLICABLE_NATIVE_ASK_NO_PROVIDER",
+      "actualDevEvidence": [
+        "Catalog missing input ASK, invalid quantity REJECT, stale plan REJECT, fresh native quote 2900 cents",
+        "No semantic intent model in guard test"
+      ],
+      "scopeRelation": "ADDITIVE_DEVELOPER_GUARD_ONLY_NOT_ORIGINAL_WITNESS_Q",
+      "necessity": "NATIVE_ASK_SUFFICIENT_FOR_OBSERVED_DEV_BRANCHES_ONLY",
+      "requiredNext": "Exact independent residual assessment before any scoped non-use or provider proposal",
+      "dispatch": false,
+      "maxCalls": 0,
+      "studentRelease": false
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "purpose": "TEACHER",
+      "priorDisposition": "OPTIONAL_REVIEWED_CANDIDATE_NO_STUDENT_USE",
+      "actualDevEvidence": [
+        "Workshop unconfirmed and exhausted budget ASK before tool",
+        "Invalid choice fault rejected by native mask; fault injection not model inference",
+        "Actual structured policy failed read -> native ASK; zero solver/effects"
+      ],
+      "scopeRelation": "ADDITIVE_DEVELOPER_GUARD_ONLY_NOT_ORIGINAL_WITNESS_Q",
+      "necessity": "UNRESOLVED_ORIGINAL_PURPOSE_NEED",
+      "requiredNext": "Independent task reference and attributable student gain if teacher is necessary",
+      "dispatch": false,
+      "maxCalls": 0,
+      "studentRelease": false
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "purpose": "DIAGNOSIS",
+      "priorDisposition": "OPTIONAL_ARCHIVED_MATCHED_ATTRIBUTION_ONLY",
+      "actualDevEvidence": [
+        "Workshop unconfirmed and exhausted budget ASK before tool",
+        "Invalid choice fault rejected by native mask; fault injection not model inference",
+        "Actual structured policy failed read -> native ASK; zero solver/effects"
+      ],
+      "scopeRelation": "ADDITIVE_DEVELOPER_GUARD_ONLY_NOT_ORIGINAL_WITNESS_Q",
+      "necessity": "UNRESOLVED_ORIGINAL_PURPOSE_NEED",
+      "requiredNext": "Matched causal locus, bounded repair and verification cost on actual residual",
+      "dispatch": false,
+      "maxCalls": 0,
+      "studentRelease": false
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "purpose": "GRAY",
+      "priorDisposition": "COMPLETED_HISTORICAL_INDEPENDENT_NEGATIVE_UTILITY",
+      "actualDevEvidence": [
+        "Workshop unconfirmed and exhausted budget ASK before tool",
+        "Invalid choice fault rejected by native mask; fault injection not model inference",
+        "Actual structured policy failed read -> native ASK; zero solver/effects"
+      ],
+      "scopeRelation": "ADDITIVE_DEVELOPER_GUARD_ONLY_NOT_ORIGINAL_WITNESS_Q",
+      "necessity": "UNRESOLVED_ORIGINAL_PURPOSE_NEED",
+      "requiredNext": "Matched semantic residual, fact/uncertainty/cost and exact scope",
+      "dispatch": false,
+      "maxCalls": 0,
+      "studentRelease": false
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "purpose": "FALLBACK",
+      "priorDisposition": "NOT_APPLICABLE_NATIVE_ASK_NO_PROVIDER",
+      "actualDevEvidence": [
+        "Workshop unconfirmed and exhausted budget ASK before tool",
+        "Invalid choice fault rejected by native mask; fault injection not model inference",
+        "Actual structured policy failed read -> native ASK; zero solver/effects"
+      ],
+      "scopeRelation": "ADDITIVE_DEVELOPER_GUARD_ONLY_NOT_ORIGINAL_WITNESS_Q",
+      "necessity": "NATIVE_ASK_SUFFICIENT_FOR_OBSERVED_DEV_BRANCHES_ONLY",
+      "requiredNext": "Exact independent residual assessment before any scoped non-use or provider proposal",
+      "dispatch": false,
+      "maxCalls": 0,
+      "studentRelease": false
+    }
+  ],
+  "limits": [
+    "Native guard evidence does not establish original preview-intent or schedule-goal semantic Q, teacher benefit or blanket non-use.",
+    "Independent reference/threshold work #1847/7689900385 pending. No provider authorization, student release, fit, adoption or closure."
+  ],
+  "experience": [
+    {
+      "id": "R59-A03-02",
+      "result": "8_UNIQUE_PURPOSE_ROWS_5_GUARD_ROWS_RECONCILED",
+      "lesson": "Use native ASK for observed blocked branches, not as proof that DM3 is never needed; distinguish original witness from additive structured policy."
+    }
+  ]
+}
