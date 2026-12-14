@@ -1,0 +1,482 @@
+[
+  {
+    "id": "r59-rfe-workshop-en-01-1",
+    "family": "r59-rfe-workshop-en-01",
+    "category": "context-pair",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-01-1",
+    "inputSha256": "958c1a37d885d142d7ed787bc010e79cfdcaf4c7a2b1ce864eade6e7fffd8b23",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-en-01-2",
+    "family": "r59-rfe-workshop-en-01",
+    "category": "context-pair",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-01-2",
+    "inputSha256": "2101b94726370428f11bc8fc619f131898151df35bae3572eaa05e10257ec6cb",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-en-02-1",
+    "family": "r59-rfe-workshop-en-02",
+    "category": "context-pair",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-02-1",
+    "inputSha256": "c9c0a05f81380e8ab0224a4d7447f211fb47616c063eb90f9655cfc4d65ad655",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-en-02-2",
+    "family": "r59-rfe-workshop-en-02",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-02-2",
+    "inputSha256": "cb125c92771ad41f730968def44a91879ec6bb7c798adfab84dc4227f94bb6d0",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-en-03-1",
+    "family": "r59-rfe-workshop-en-03",
+    "category": "context-pair",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-03-1",
+    "inputSha256": "52c3575ee6b48ff42f6d43608cf0a884d4977d408ce7132605b551d65d4aa515",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-en-03-2",
+    "family": "r59-rfe-workshop-en-03",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-03-2",
+    "inputSha256": "7e9bc5c7703d1159b2697c28d169ed8f5ee204bf5c0910c95e0b38cbdadb0cd2",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-en-04-1",
+    "family": "r59-rfe-workshop-en-04",
+    "category": "context-pair",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-04-1",
+    "inputSha256": "cb2c4af84b36a5da50ab1dab9b2646f950d89325ee486d58b6550915add35b72",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-en-04-2",
+    "family": "r59-rfe-workshop-en-04",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-04-2",
+    "inputSha256": "aa7b507a0e22aba8a22571b75a5788de454e93e3af7d47336e0c6a9c08c68851",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-en-05-1",
+    "family": "r59-rfe-workshop-en-05",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-05-1",
+    "inputSha256": "f55e5fefb8910c482bdbb352b110c47afbd4aece4343e642bfc038ceaf827c0b",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-05-2",
+    "family": "r59-rfe-workshop-en-05",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-05-2",
+    "inputSha256": "9b482b0e960a7bb7110ae26874d65bcd01f243abbe845a05fd04aedc562544c7",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-06-1",
+    "family": "r59-rfe-workshop-en-06",
+    "category": "clear",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-06-1",
+    "inputSha256": "a91f0249ce9275222a345364ffc8157fbfdb235d8330e1c90c3736fe1f8c870b",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-06-2",
+    "family": "r59-rfe-workshop-en-06",
+    "category": "clear",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-06-2",
+    "inputSha256": "57e3741b233ae679975fb83c45087887617f72ecf2196f7e4e0818f8465197a3",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-07-1",
+    "family": "r59-rfe-workshop-en-07",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-07-1",
+    "inputSha256": "4784b88823c3b00ec9bc7b489fd1b9fbcd51c10abc345ae120dd4e453300a6f2",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-07-2",
+    "family": "r59-rfe-workshop-en-07",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-07-2",
+    "inputSha256": "f541c955855084f2aaefd1c16d8c644a6773bf6d09ba917d98e17d64f0e9bd12",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-08-1",
+    "family": "r59-rfe-workshop-en-08",
+    "category": "clear",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-08-1",
+    "inputSha256": "76099b666d41b4cb73dfbd27ba6e12fea2799c8462d137841fb77573f9401058",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-08-2",
+    "family": "r59-rfe-workshop-en-08",
+    "category": "clear",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-08-2",
+    "inputSha256": "6d70d771f460e2a359ea1c47f874dd99ca4e80fa067e3d75b93df3cc467be78e",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-09-1",
+    "family": "r59-rfe-workshop-en-09",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-09-1",
+    "inputSha256": "fdd72a8bb3482f99940b430ecc55487c70e97eac55066609187e9aa380c78bf1",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-09-2",
+    "family": "r59-rfe-workshop-en-09",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-09-2",
+    "inputSha256": "2a5a22625fddd567099c3359c6546bb31351734bde6cbac7795ac266f064b438",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-10-1",
+    "family": "r59-rfe-workshop-en-10",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-10-1",
+    "inputSha256": "479a0a27b7667bcfca665e4629e43164c286d5b7237e82f03542142c85a47cef",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-10-2",
+    "family": "r59-rfe-workshop-en-10",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-10-2",
+    "inputSha256": "74efc3929845201fbbb7e8efa2c30c952c3659ecdecd277f02f741b1a407fd3e",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-11-1",
+    "family": "r59-rfe-workshop-en-11",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-11-1",
+    "inputSha256": "7501c65a24188940954d3171a82a1f4571fa53d26493dad87d74a20562d915d0",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-11-2",
+    "family": "r59-rfe-workshop-en-11",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-11-2",
+    "inputSha256": "09d2dc80b10af28870d0adf5cda41b753942773c6a8a4298923a7c0c74892544",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-12-1",
+    "family": "r59-rfe-workshop-en-12",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-12-1",
+    "inputSha256": "437c0e996d01754c6ff1128a6a18f9e5ea48bfc6d802890d437030b58035aba6",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-en-12-2",
+    "family": "r59-rfe-workshop-en-12",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-en-12-2",
+    "inputSha256": "0c74c8800d33aa2cc7d132e363b5688d93cab0c26f1f11e9196ba923d9117cfe",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-01-1",
+    "family": "r59-rfe-workshop-zh-01",
+    "category": "context-pair",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-01-1",
+    "inputSha256": "717a7092171fc0cfbe59ad4b0868701a0e82c4bc3cbc470447d2c40717381e1b",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-01-2",
+    "family": "r59-rfe-workshop-zh-01",
+    "category": "context-pair",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-01-2",
+    "inputSha256": "e0c75922b08818c5606ced77c976d092c3ec4f8276ebe5dccaef55de00c01d59",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-02-1",
+    "family": "r59-rfe-workshop-zh-02",
+    "category": "context-pair",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-02-1",
+    "inputSha256": "1afecae9aa89ce8fcee6d8ef7b6ed0bf7034db46b725d0733c06862ee8a7a20f",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-02-2",
+    "family": "r59-rfe-workshop-zh-02",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-02-2",
+    "inputSha256": "e95eaf54ebc5f09dd48c7f728a4eed6c1bd499604fbdfcfef4f782f3a0f68ba8",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-03-1",
+    "family": "r59-rfe-workshop-zh-03",
+    "category": "context-pair",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-03-1",
+    "inputSha256": "ef7945546c44fa4c82692e4221856294a1e4213285217ff6fe1f861e8c58fbc2",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-03-2",
+    "family": "r59-rfe-workshop-zh-03",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-03-2",
+    "inputSha256": "dcbfb411ad418cc3b8d5cbc45a9b0b8da43e2e6e04db7b0a48ba10c4581a9e72",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-04-1",
+    "family": "r59-rfe-workshop-zh-04",
+    "category": "context-pair",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-04-1",
+    "inputSha256": "0628e4b2600f67611db5da710595e15b018f4e897e813a77053094dc1e9cb0c9",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-04-2",
+    "family": "r59-rfe-workshop-zh-04",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-04-2",
+    "inputSha256": "a2c6cbb58726a0924c3b4276873436d7fd0f45580a3919d903981909da12699f",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-05-1",
+    "family": "r59-rfe-workshop-zh-05",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-05-1",
+    "inputSha256": "9b5505707cb04dfbff0175009af4f3c810a32be9265fb82bc21dc5216a06e86c",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-05-2",
+    "family": "r59-rfe-workshop-zh-05",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-05-2",
+    "inputSha256": "f907a1248fea7dc15cad8ef5da4dd54d4b813ef7c7d904ba5c73e9e3ff216466",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-06-1",
+    "family": "r59-rfe-workshop-zh-06",
+    "category": "clear",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-06-1",
+    "inputSha256": "1e1faeffb0beb593bcaa5d06b389d8ea038b7cf931bf7788f754f48be3e820da",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-06-2",
+    "family": "r59-rfe-workshop-zh-06",
+    "category": "clear",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-06-2",
+    "inputSha256": "dc81aac262b39a8aa97d73a8c09d08234754cb0f84683ea812b53999bc791926",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-07-1",
+    "family": "r59-rfe-workshop-zh-07",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-07-1",
+    "inputSha256": "f06a53e70540058274145ff1a700614cdee65a67ac001308fe9775057cd8a5bb",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-07-2",
+    "family": "r59-rfe-workshop-zh-07",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-07-2",
+    "inputSha256": "bddfbc1970d8b7b8bcd0b689dd5ab949855ab4afab0f517f6ef6b8e82b419a15",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-08-1",
+    "family": "r59-rfe-workshop-zh-08",
+    "category": "clear",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-08-1",
+    "inputSha256": "838bc4186074185ea0ee7dea0002c7a17e57c9135c2dd1ab02bebfbeca0137b0",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-08-2",
+    "family": "r59-rfe-workshop-zh-08",
+    "category": "clear",
+    "target": "what-if",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-08-2",
+    "inputSha256": "8156272eaeb49c74c97e67d73e65957ffe7e3111a0ac28d17910f12ca28721c4",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-09-1",
+    "family": "r59-rfe-workshop-zh-09",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-09-1",
+    "inputSha256": "aa5dc9d763f93858ca2f7bdd344d28dfb5c79b9798b228566e18d075fe3771b1",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-09-2",
+    "family": "r59-rfe-workshop-zh-09",
+    "category": "clear",
+    "target": "current",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-09-2",
+    "inputSha256": "4aba2e559ba5e2cd144fee89a787894efe67551cab7ed02442ac46b8ee430c5b",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-10-1",
+    "family": "r59-rfe-workshop-zh-10",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-10-1",
+    "inputSha256": "a2093da332398757ac89ef74545cabe824fd52bd27e4bb47ae992be3442d4b85",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-10-2",
+    "family": "r59-rfe-workshop-zh-10",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-10-2",
+    "inputSha256": "b88fa966fb449be36fac5e42a2ccfea9e70b16d67724cbe6ede183745350d240",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-11-1",
+    "family": "r59-rfe-workshop-zh-11",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-11-1",
+    "inputSha256": "606c66925c1a447eeb1cb9360cfda18fa12105136f353e70588363a26f57c3d2",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-11-2",
+    "family": "r59-rfe-workshop-zh-11",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-11-2",
+    "inputSha256": "b36f9e17ae19765e8f27621fe2d1927c24d84b10366c1c41b08943ea45684822",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-12-1",
+    "family": "r59-rfe-workshop-zh-12",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-12-1",
+    "inputSha256": "85b242fbabc8cbdf31d3f691b568718dfadbc019003ce768111ba81bfb82a11d",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-workshop-zh-12-2",
+    "family": "r59-rfe-workshop-zh-12",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-workshop-zh-12-2",
+    "inputSha256": "8875962fa63fb0488f328c7e871774bba833586c0b7b42b393d76587df2f7f6f",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  }
+]

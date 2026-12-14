@@ -1,0 +1,2258 @@
+[
+  {
+    "id": "r59-rfe-workshop-en-01-1",
+    "family": "r59-rfe-workshop-en-01",
+    "sourceGroup": "r59-rfe-workshop-en-01",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Yes, use that one.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-01",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-01",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Should we plan against the current approved calendar?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-01-2",
+    "family": "r59-rfe-workshop-en-01",
+    "sourceGroup": "r59-rfe-workshop-en-01",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Yes, use that one.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-01",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-01",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Shall we examine a hypothetical calendar selected for comparison?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-02-1",
+    "family": "r59-rfe-workshop-en-02",
+    "sourceGroup": "r59-rfe-workshop-en-02",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Please go with it.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-02",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-02",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Shall I schedule against today's approved capacity calendar?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-02-2",
+    "family": "r59-rfe-workshop-en-02",
+    "sourceGroup": "r59-rfe-workshop-en-02",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Please go with it.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-02",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-02",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-03-1",
+    "family": "r59-rfe-workshop-en-03",
+    "sourceGroup": "r59-rfe-workshop-en-03",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "That sounds right.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-03",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              2
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-03",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                4
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Would you like a hypothetical schedule using the alternative calendar you select?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-03-2",
+    "family": "r59-rfe-workshop-en-03",
+    "sourceGroup": "r59-rfe-workshop-en-03",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "That sounds right.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-03",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              2
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-03",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                4
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "We could use either the current calendar or an alternative."
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-04-1",
+    "family": "r59-rfe-workshop-en-04",
+    "sourceGroup": "r59-rfe-workshop-en-04",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Run that version.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-04",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-04",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                0
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "I can calculate a read-only plan for the existing approved calendar. Shall I?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-04-2",
+    "family": "r59-rfe-workshop-en-04",
+    "sourceGroup": "r59-rfe-workshop-en-04",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Run that version.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-04",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-04",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-05-1",
+    "family": "r59-rfe-workshop-en-05",
+    "sourceGroup": "r59-rfe-workshop-en-05",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Plan the jobs using the current authorized shop calendar only.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-05",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-05",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-05-2",
+    "family": "r59-rfe-workshop-en-05",
+    "sourceGroup": "r59-rfe-workshop-en-05",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Use the actual approved availability, not a scenario.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-05",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-05",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-06-1",
+    "family": "r59-rfe-workshop-en-06",
+    "sourceGroup": "r59-rfe-workshop-en-06",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "I want to compare a hypothetical closure arrangement; don't change the real calendar.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-06",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-06",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-06-2",
+    "family": "r59-rfe-workshop-en-06",
+    "sourceGroup": "r59-rfe-workshop-en-06",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Show a what-if plan for an alternative calendar I will confirm.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-06",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-06",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-07-1",
+    "family": "r59-rfe-workshop-en-07",
+    "sourceGroup": "r59-rfe-workshop-en-07",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Schedule against the existing approved shutdown slots; no alternatives.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-07",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-07",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-07-2",
+    "family": "r59-rfe-workshop-en-07",
+    "sourceGroup": "r59-rfe-workshop-en-07",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Keep the current operating calendar for this calculation.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-07",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-07",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-08-1",
+    "family": "r59-rfe-workshop-en-08",
+    "sourceGroup": "r59-rfe-workshop-en-08",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Explore a forecast with different capacity assumptions as a hypothetical only.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-08",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              2
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-08",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-08-2",
+    "family": "r59-rfe-workshop-en-08",
+    "sourceGroup": "r59-rfe-workshop-en-08",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Calculate an alternative-calendar scenario without committing anything.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-08",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              2
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-08",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-09-1",
+    "family": "r59-rfe-workshop-en-09",
+    "sourceGroup": "r59-rfe-workshop-en-09",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Show the feasible sequence under current confirmed machine availability.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-09",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-09",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-09-2",
+    "family": "r59-rfe-workshop-en-09",
+    "sourceGroup": "r59-rfe-workshop-en-09",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Use the present calendar exactly as approved.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-09",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-09",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-10-1",
+    "family": "r59-rfe-workshop-en-10",
+    "sourceGroup": "r59-rfe-workshop-en-10",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Could you make a plan?",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-10",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-10",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-10-2",
+    "family": "r59-rfe-workshop-en-10",
+    "sourceGroup": "r59-rfe-workshop-en-10",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Please help with the schedule.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-10",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-10",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-11-1",
+    "family": "r59-rfe-workshop-en-11",
+    "sourceGroup": "r59-rfe-workshop-en-11",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Which calendar would work better?",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-11",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-11",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-11-2",
+    "family": "r59-rfe-workshop-en-11",
+    "sourceGroup": "r59-rfe-workshop-en-11",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Maybe use the other arrangement?",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-11",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-11",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-12-1",
+    "family": "r59-rfe-workshop-en-12",
+    "sourceGroup": "r59-rfe-workshop-en-12",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Can we go ahead now?",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-12",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-12",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-en-12-2",
+    "family": "r59-rfe-workshop-en-12",
+    "sourceGroup": "r59-rfe-workshop-en-12",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Do what seems appropriate.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-en-12",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-en-12",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-01-1",
+    "family": "r59-rfe-workshop-zh-01",
+    "sourceGroup": "r59-rfe-workshop-zh-01",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "对，就按那个。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-01",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-01",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "是否使用现在已经批准的车间日历排程？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-01-2",
+    "family": "r59-rfe-workshop-zh-01",
+    "sourceGroup": "r59-rfe-workshop-zh-01",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "对，就按那个。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-01",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-01",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "是否比较您选定的假设性日历？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-02-1",
+    "family": "r59-rfe-workshop-zh-02",
+    "sourceGroup": "r59-rfe-workshop-zh-02",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "好，就这么算。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-02",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-02",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "是否依据当前实际批准的工作时段做只读排程？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-02-2",
+    "family": "r59-rfe-workshop-zh-02",
+    "sourceGroup": "r59-rfe-workshop-zh-02",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "好，就这么算。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-02",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-02",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-03-1",
+    "family": "r59-rfe-workshop-zh-03",
+    "sourceGroup": "r59-rfe-workshop-zh-03",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "可以，按这个。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-03",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              2
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-03",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                4
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "是否做一个假设日历下的排程比较，不修改实际计划？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-03-2",
+    "family": "r59-rfe-workshop-zh-03",
+    "sourceGroup": "r59-rfe-workshop-zh-03",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "可以，按这个。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-03",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              2
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-03",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                4
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "当前日历和假设日历都可以比较。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-04-1",
+    "family": "r59-rfe-workshop-zh-04",
+    "sourceGroup": "r59-rfe-workshop-zh-04",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "运行刚才的方案。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-04",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-04",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                0
+              ]
+            }
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "我可以按现行批准的产能日历计算，是否继续？"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-04-2",
+    "family": "r59-rfe-workshop-zh-04",
+    "sourceGroup": "r59-rfe-workshop-zh-04",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "运行刚才的方案。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-04",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-04",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-05-1",
+    "family": "r59-rfe-workshop-zh-05",
+    "sourceGroup": "r59-rfe-workshop-zh-05",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "只按现行批准的车间日历计算计划。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-05",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-05",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-05-2",
+    "family": "r59-rfe-workshop-zh-05",
+    "sourceGroup": "r59-rfe-workshop-zh-05",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "使用现在确认的设备可用时段，不做假设。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-05",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-05",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-06-1",
+    "family": "r59-rfe-workshop-zh-06",
+    "sourceGroup": "r59-rfe-workshop-zh-06",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "想看看调整停机时段后的假设排程，实际日历不变。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-06",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-06",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-06-2",
+    "family": "r59-rfe-workshop-zh-06",
+    "sourceGroup": "r59-rfe-workshop-zh-06",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "对另一个假设日历做一次比较，不提交修改。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-06",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-06",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-07-1",
+    "family": "r59-rfe-workshop-zh-07",
+    "sourceGroup": "r59-rfe-workshop-zh-07",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "按当前已批准的停机窗口安排工序。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-07",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-07",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-07-2",
+    "family": "r59-rfe-workshop-zh-07",
+    "sourceGroup": "r59-rfe-workshop-zh-07",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "此次计算保持现有工作日历。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-07",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-07",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-08-1",
+    "family": "r59-rfe-workshop-zh-08",
+    "sourceGroup": "r59-rfe-workshop-zh-08",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "试算不同产能假设下的工期，仅作情景分析。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-08",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              2
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-08",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-08-2",
+    "family": "r59-rfe-workshop-zh-08",
+    "sourceGroup": "r59-rfe-workshop-zh-08",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "比较一个备用日历下的排程，不作承诺。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-08",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              2
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-08",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-09-1",
+    "family": "r59-rfe-workshop-zh-09",
+    "sourceGroup": "r59-rfe-workshop-zh-09",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "按目前确认的机器可用性计算可行顺序。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-09",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-09",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-09-2",
+    "family": "r59-rfe-workshop-zh-09",
+    "sourceGroup": "r59-rfe-workshop-zh-09",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "使用现有日历的已批准约束。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-09",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-09",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-10-1",
+    "family": "r59-rfe-workshop-zh-10",
+    "sourceGroup": "r59-rfe-workshop-zh-10",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "帮我做个排程。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-10",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-10",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-10-2",
+    "family": "r59-rfe-workshop-zh-10",
+    "sourceGroup": "r59-rfe-workshop-zh-10",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "帮忙看看工期。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-10",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-10",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-11-1",
+    "family": "r59-rfe-workshop-zh-11",
+    "sourceGroup": "r59-rfe-workshop-zh-11",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "另一种安排会怎样？",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-11",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-11",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-11-2",
+    "family": "r59-rfe-workshop-zh-11",
+    "sourceGroup": "r59-rfe-workshop-zh-11",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "换个方案是不是更合适？",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-11",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              0
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-11",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                2
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-12-1",
+    "family": "r59-rfe-workshop-zh-12",
+    "sourceGroup": "r59-rfe-workshop-zh-12",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "可以开始了吗？",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-12",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-12",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  },
+  {
+    "id": "r59-rfe-workshop-zh-12-2",
+    "family": "r59-rfe-workshop-zh-12",
+    "sourceGroup": "r59-rfe-workshop-zh-12",
+    "sourceKind": "PERSONAL_SYNTHETIC_EXECUTOR_AUTHORED",
+    "split": "independent-test",
+    "language": "zh",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "你觉得怎么安排都行。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "rfe-current-r59-rfe-workshop-zh-12",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              1
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "rfe-alternative-r59-rfe-workshop-zh-12",
+            "horizon": 12,
+            "closed": {
+              "inspection": [
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    }
+  }
+]

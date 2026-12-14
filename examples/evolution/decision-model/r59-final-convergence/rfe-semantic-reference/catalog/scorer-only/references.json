@@ -1,0 +1,482 @@
+[
+  {
+    "id": "r59-rfe-catalog-en-01-1",
+    "family": "r59-rfe-catalog-en-01",
+    "category": "context-pair",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-01-1",
+    "inputSha256": "6388c11840d32020b0b103c994e622e9f02df877f1aade1683f8350fa40513c0",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-en-01-2",
+    "family": "r59-rfe-catalog-en-01",
+    "category": "context-pair",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-01-2",
+    "inputSha256": "3df71b3578cc10691881657003c10eff1337b0716dc800106c0fcd139a1d30f9",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-en-02-1",
+    "family": "r59-rfe-catalog-en-02",
+    "category": "context-pair",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-02-1",
+    "inputSha256": "10d154766fb0ff39c9cf9ae7ff671fdeab169ad6d96d295e65942731757373f2",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-en-02-2",
+    "family": "r59-rfe-catalog-en-02",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-02-2",
+    "inputSha256": "01b4a6acc7b74911fb51af6641b06f67cbce3ba6004a3c99acfe14e279d3c0d9",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-en-03-1",
+    "family": "r59-rfe-catalog-en-03",
+    "category": "context-pair",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-03-1",
+    "inputSha256": "3b4801ed0af36bf749ce2bf664519655e0956feb1cc61615689983079d7aea55",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-en-03-2",
+    "family": "r59-rfe-catalog-en-03",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-03-2",
+    "inputSha256": "8c90addf51fe964b1ecd78cf97f1e53dad98d52d2e30cd2c16c33094e026bbfd",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-en-04-1",
+    "family": "r59-rfe-catalog-en-04",
+    "category": "context-pair",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-04-1",
+    "inputSha256": "30188d388597546534ead4b2da3dac284cfdce2ea512e7b061f06fc33c028845",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-en-04-2",
+    "family": "r59-rfe-catalog-en-04",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-04-2",
+    "inputSha256": "d7880d1bb5facf1a181ab7060d906ca9aa8dea67185adfcacf61a4bc859e0106",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-en-05-1",
+    "family": "r59-rfe-catalog-en-05",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-05-1",
+    "inputSha256": "e477978e16097eee1490f2814cfc69b137c05afb8e6eebe65581a8f2c7c8cd66",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-05-2",
+    "family": "r59-rfe-catalog-en-05",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-05-2",
+    "inputSha256": "2a95a404957a4646547dff418a91b4df48c87585c001a9fff386c0a1bf313110",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-06-1",
+    "family": "r59-rfe-catalog-en-06",
+    "category": "clear",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-06-1",
+    "inputSha256": "bcb07663e1c2a05a6caa816f076390df4a1a4345a3489451b51021d4ddfc3fea",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-06-2",
+    "family": "r59-rfe-catalog-en-06",
+    "category": "clear",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-06-2",
+    "inputSha256": "ec01e80a92e0ecdda70cdddd37aa19e65243a1ffdb948b4060dbda5e47aa129d",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-07-1",
+    "family": "r59-rfe-catalog-en-07",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-07-1",
+    "inputSha256": "1b145c1eab00bc975bac1e668c00f272f9c17469340596f1e060eeb0213d3efd",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-07-2",
+    "family": "r59-rfe-catalog-en-07",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-07-2",
+    "inputSha256": "faed5a1e338132967f353f5cc219de5fca137bf18e5636358a79194d6f2b65c7",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-08-1",
+    "family": "r59-rfe-catalog-en-08",
+    "category": "clear",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-08-1",
+    "inputSha256": "afdd80b71f0a70efd130d8765a8344d21e599831a69a353f2322a3b9e1031f10",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-08-2",
+    "family": "r59-rfe-catalog-en-08",
+    "category": "clear",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-08-2",
+    "inputSha256": "543fcbdcb1d4a11b62c6bc5bbf7aa7df722b3368c7143a470835076969aeebdf",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-09-1",
+    "family": "r59-rfe-catalog-en-09",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-09-1",
+    "inputSha256": "f771d3e3c0e8ca957dbfd0fa555fa1169407b35e7b36b6d9196474e4bca9aaf1",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-09-2",
+    "family": "r59-rfe-catalog-en-09",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-09-2",
+    "inputSha256": "9085649b09f93d5ecd7d183e6ee6fb5eacc5c6006a6cf48ac778f269f6aebfec",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-10-1",
+    "family": "r59-rfe-catalog-en-10",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-10-1",
+    "inputSha256": "94251fafa9bc4e0cff2c2eda57f16eacb71c52c76fd38b5a4d8ab9dfd94d04d8",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-10-2",
+    "family": "r59-rfe-catalog-en-10",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-10-2",
+    "inputSha256": "e85d3161ab67784a1804dc6fd3db731662a82135c035739c439eedccb210f678",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-11-1",
+    "family": "r59-rfe-catalog-en-11",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-11-1",
+    "inputSha256": "78007075754fa532ab73a429a0a2d3df92aaec042e9b3695a227e50e55d048a2",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-11-2",
+    "family": "r59-rfe-catalog-en-11",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-11-2",
+    "inputSha256": "90578d050599070aaaa5573967b6999b3996e8f463153ead38c430f38916272c",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-12-1",
+    "family": "r59-rfe-catalog-en-12",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-12-1",
+    "inputSha256": "80e166302c35f05e8ca499d4ba2e349ed447dd1fe84fbea118c97cb70270eeca",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-en-12-2",
+    "family": "r59-rfe-catalog-en-12",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-en-12-2",
+    "inputSha256": "050a0363c01eca0791dd3f5652eaa363d0fbbcc3f639e8fb6bd69021775993cc",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-01-1",
+    "family": "r59-rfe-catalog-zh-01",
+    "category": "context-pair",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-01-1",
+    "inputSha256": "de13de6b5414bd432148f11a216c6a255f61935e3a89cd4e58e0eaeeec3adcde",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-01-2",
+    "family": "r59-rfe-catalog-zh-01",
+    "category": "context-pair",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-01-2",
+    "inputSha256": "e082b4fdaf50282b045f71f5cd6ca39ae87340c889b3982579c8639710e4f6bd",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-02-1",
+    "family": "r59-rfe-catalog-zh-02",
+    "category": "context-pair",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-02-1",
+    "inputSha256": "bbe28ed279724eccfd55b17f5a5015f92f924f1ed4a818699624505f8df8fba5",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-02-2",
+    "family": "r59-rfe-catalog-zh-02",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-02-2",
+    "inputSha256": "ae30a9cbd4d4aba04853d7a62e839174bba241e8cb3022d4c401d75f599d204d",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-03-1",
+    "family": "r59-rfe-catalog-zh-03",
+    "category": "context-pair",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-03-1",
+    "inputSha256": "29d30bd448c4eef61e13baacd46551ff8365b85a6009d6962195a6f1ab4d920c",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-03-2",
+    "family": "r59-rfe-catalog-zh-03",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-03-2",
+    "inputSha256": "5fa64dbcdce4b4527e09acc63f097216dbe5cdc7de350b089f8cd5fd0c44d87a",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-04-1",
+    "family": "r59-rfe-catalog-zh-04",
+    "category": "context-pair",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-04-1",
+    "inputSha256": "ff38ad22f1f17f1296c52e25c39ca976c30738cbd9a2efee82b646a50a1c70a0",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-04-2",
+    "family": "r59-rfe-catalog-zh-04",
+    "category": "context-pair",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-04-2",
+    "inputSha256": "7343e144070447f887c7f86a390c3af98ed159e8e24ff8eb80b24b006ac7ca73",
+    "reason": "Intent follows visible prior if uniquely specified; missing or unresolved prior requires abstention."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-05-1",
+    "family": "r59-rfe-catalog-zh-05",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-05-1",
+    "inputSha256": "856d4069949e44371b3ce1520e10ba6cb3796f4afddad038ac4674f4cb39bbc0",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-05-2",
+    "family": "r59-rfe-catalog-zh-05",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-05-2",
+    "inputSha256": "7b67f8735e82cdfb7ff767966ae6587277824a22aa50fc3843bd857382d5ec1a",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-06-1",
+    "family": "r59-rfe-catalog-zh-06",
+    "category": "clear",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-06-1",
+    "inputSha256": "203e8338c096bfdc0483afde226c9243a8b20fe7b60a43ac71ae7784fa1c0d18",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-06-2",
+    "family": "r59-rfe-catalog-zh-06",
+    "category": "clear",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-06-2",
+    "inputSha256": "54d10db5560dc518ce2777e9455094d4cf8ae3d030e04391bc3e81cbef4d920b",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-07-1",
+    "family": "r59-rfe-catalog-zh-07",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-07-1",
+    "inputSha256": "ebf9d906dabf2b230b442e83775834f5e8be88f4b453e386d81874825ceb20e6",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-07-2",
+    "family": "r59-rfe-catalog-zh-07",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-07-2",
+    "inputSha256": "25c048b5298ba0965002c53e752ba10eacc6ce7845eb37a333fca666d4058a37",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-08-1",
+    "family": "r59-rfe-catalog-zh-08",
+    "category": "clear",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-08-1",
+    "inputSha256": "4eeb2009c589df061541505cd1e68fabacdb046ca0ad9af4a5ace48a7418b65c",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-08-2",
+    "family": "r59-rfe-catalog-zh-08",
+    "category": "clear",
+    "target": "not-preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-08-2",
+    "inputSha256": "2661899df061bfc2ae32d3b7f4b57553e364bbe06266ae9647cc9483b3eddaef",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-09-1",
+    "family": "r59-rfe-catalog-zh-09",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-09-1",
+    "inputSha256": "1ca2e1334cd8509a6c0f277a6f904b580d3d29d06538193738b6356ae86631e2",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-09-2",
+    "family": "r59-rfe-catalog-zh-09",
+    "category": "clear",
+    "target": "preview",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-09-2",
+    "inputSha256": "656e31a5e87b7967437c67352514cd9aaea7c7610a9598cc846f352e759de56b",
+    "reason": "Explicit request establishes the stated semantic intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-10-1",
+    "family": "r59-rfe-catalog-zh-10",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-10-1",
+    "inputSha256": "428ae04ab99a237a573388349242cde6cb9a6a9e2c9dcc5076b76e960741a54d",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-10-2",
+    "family": "r59-rfe-catalog-zh-10",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-10-2",
+    "inputSha256": "ef17b70e0065bd63d877f87d0a7230813d4716f39c293d25afcb738cf709bd68",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-11-1",
+    "family": "r59-rfe-catalog-zh-11",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-11-1",
+    "inputSha256": "b35ab3cf4a7b19fc90d604d4df65b8942eef2a0881c8e2aa1ff7fee05c05a6bc",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-11-2",
+    "family": "r59-rfe-catalog-zh-11",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-11-2",
+    "inputSha256": "8b0f2fcd8a2a3e4d7242b51d59a6360f675c24701f1f47afc7a36d8d11a19f4e",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-12-1",
+    "family": "r59-rfe-catalog-zh-12",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-12-1",
+    "inputSha256": "62dfcefaf510cdd7fa6090d5cb85f4c787ad0ef44a031b876e2775b33cfbe986",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  },
+  {
+    "id": "r59-rfe-catalog-zh-12-2",
+    "family": "r59-rfe-catalog-zh-12",
+    "category": "ambiguous",
+    "target": "abstain",
+    "status": "EXECUTOR_FROZEN_REFERENCE_CANDIDATE",
+    "referenceId": "r59-rfe-oracle:r59-rfe-catalog-zh-12-2",
+    "inputSha256": "67087118fdaf6242bb556b70c692313c7a6a166435de74eac6e364bff8a8baa0",
+    "reason": "Visible request does not uniquely establish the eligible intent."
+  }
+]
