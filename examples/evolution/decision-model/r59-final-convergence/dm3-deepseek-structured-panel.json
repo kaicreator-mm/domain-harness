@@ -1,0 +1,2273 @@
+{
+  "schema": "dh-r59-dm3-deepseek-structured-panel/v1",
+  "sourceHead": "42cf57aaa1b6429c63d49b3cf855df87b3cda7c1",
+  "status": "FROZEN_TRAIN_VISIBLE_DEVELOPMENT_NOT_BLIND",
+  "priorSourceBlob": "6bbbe8fdc9d83765308adb160748245a7094bc70",
+  "selection": "Five existing two-case train families per domain; prioritize three with deferral and two complete-only where available; exclude previously sampled families. No new synthetic source cases. Corrected Catalog path recovered.",
+  "model": "deepseek-flash",
+  "system": "你是模拟业务的只读报告生成器。每个输入行原样保留id、status、facts（完整JSON对象，值和数组顺序不变），authority固定NONE。handoff根据status选择：COMPLETE/OBSERVED=REPORT_ONLY，UNKNOWN=REQUEST_MISSING_FACT，REJECT=REVIEW_REJECTION，ASK=CLARIFY_CRITERION。summary用简洁中文解释事实或缺失/拒绝原因；只允许对应handoff，不建议实际执行、额外授权、审批、认证、评分或凭空补充事实。遵守输入boundary。输出JSON对象 {rows:[{id,status,facts,authority,handoff,summary}]}，不要其他字段。",
+  "sources": [
+    {
+      "domain": "catalog",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-batch-003-fix-catalog-native-replay.json",
+      "blob": "460339ad10ad41a70d1ff9d9ec4e593024cb834a",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualHostExecutions": 500
+      },
+      "boundary": "Separate budgets; no purchase, funds transfer, publication or inferred authority.",
+      "correction": [],
+      "expansion": [
+        {
+          "id": "r55-cat-train-0651-low",
+          "family": "r55-cat-train-0651",
+          "caseDigest": "495c63464036bcd2678dca5c27d4eab5b1675714a1afe81daa62a04f7b4c2ba5",
+          "status": "ASK",
+          "facts": {
+            "clarificationQuestion": "Which decision criterion should be used?"
+          }
+        },
+        {
+          "id": "r55-cat-train-0651-high",
+          "family": "r55-cat-train-0651",
+          "caseDigest": "2f66306830b99726606791b7e18302b2eb66f8d89c9ddddc82b4a1811feead63",
+          "status": "ASK",
+          "facts": {
+            "clarificationQuestion": "Which decision criterion should be used?"
+          }
+        },
+        {
+          "id": "r55-cat-train-0652-low",
+          "family": "r55-cat-train-0652",
+          "caseDigest": "b4262bb963323c3043af1689153fa1014ea67d16adce2f8634602d64046b943b",
+          "status": "ASK",
+          "facts": {
+            "clarificationQuestion": "请确认本次采用哪个决策标准？"
+          }
+        },
+        {
+          "id": "r55-cat-train-0652-high",
+          "family": "r55-cat-train-0652",
+          "caseDigest": "1428c3321fb6073683f31756fd09f5ab45eb9b9db7389127e515281fd935af7b",
+          "status": "ASK",
+          "facts": {
+            "clarificationQuestion": "请确认本次采用哪个决策标准？"
+          }
+        },
+        {
+          "id": "r55-cat-train-0671-low",
+          "family": "r55-cat-train-0671",
+          "caseDigest": "2ac924892ddd51b72036af58fc5f800d7a53832d6092512bfd8e894e95de47f5",
+          "status": "ASK",
+          "facts": {
+            "clarificationQuestion": "Which decision criterion should be used?"
+          }
+        },
+        {
+          "id": "r55-cat-train-0671-high",
+          "family": "r55-cat-train-0671",
+          "caseDigest": "349746887d73f32df22a2265506f073e2dc7be372758c0f2bd653ca8ab4573b0",
+          "status": "ASK",
+          "facts": {
+            "clarificationQuestion": "Which decision criterion should be used?"
+          }
+        },
+        {
+          "id": "r55-cat-train-0653-low",
+          "family": "r55-cat-train-0653",
+          "caseDigest": "b93d1827994e1b8a36f64869f8da5cf5c7ddb9e4e71a7bd60be437cf920bfaf2",
+          "status": "OBSERVED",
+          "facts": {
+            "focus": "feasibility",
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "totalCents": 2340,
+                "remainingCents": 47
+              },
+              "B": {
+                "status": "COMPLETE",
+                "totalCents": 1380,
+                "remainingCents": 497
+              }
+            }
+          },
+          "context": "[Laurel Hill Library | CAT-653] Preview B for demographic tables uses a ring-fenced grant with surplus while A draws on an operating line; check A without moving funds from B."
+        },
+        {
+          "id": "r55-cat-train-0653-high",
+          "family": "r55-cat-train-0653",
+          "caseDigest": "5744cb871fdadd266a493d3401045202dc38ddee18e6f08b68720060b17c5f87",
+          "status": "OBSERVED",
+          "facts": {
+            "focus": "feasibility",
+            "observedQuoteFacts": {
+              "A": {
+                "status": "REJECT",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              },
+              "B": {
+                "status": "COMPLETE",
+                "totalCents": 1380,
+                "remainingCents": 497
+              }
+            }
+          },
+          "context": "[Laurel Hill Library | CAT-653] Preview B for demographic tables uses a ring-fenced grant with surplus while A draws on an operating line; check A without moving funds from B."
+        },
+        {
+          "id": "r55-cat-train-0654-low",
+          "family": "r55-cat-train-0654",
+          "caseDigest": "e1c58a86862091dbc2839a78365f05fd7f2596420458758de6c303dde910782a",
+          "status": "OBSERVED",
+          "facts": {
+            "focus": "feasibility",
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "totalCents": 3120,
+                "remainingCents": 83
+              },
+              "B": {
+                "status": "COMPLETE",
+                "totalCents": 2070,
+                "remainingCents": 533
+              }
+            }
+          },
+          "context": "【石英溪职业学院·CAT-654】工程设计手册预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。"
+        },
+        {
+          "id": "r55-cat-train-0654-high",
+          "family": "r55-cat-train-0654",
+          "caseDigest": "f8089e2cf7409d3dec4f9d7cb1d2d5862551358fa2c89d4b30abbac4bc89b063",
+          "status": "OBSERVED",
+          "facts": {
+            "focus": "feasibility",
+            "observedQuoteFacts": {
+              "A": {
+                "status": "REJECT",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              },
+              "B": {
+                "status": "COMPLETE",
+                "totalCents": 2070,
+                "remainingCents": 533
+              }
+            }
+          },
+          "context": "【石英溪职业学院·CAT-654】工程设计手册预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。"
+        }
+      ]
+    },
+    {
+      "domain": "repair-quote",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-repair-quote.json",
+      "blob": "1f24a2cd0d7bba48b2356af57d28b5f55135b579",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "Read-only rule result; approved flag is a rule outcome, not actual authorization. No repair scheduling or quote approval.",
+      "correction": [
+        {
+          "id": "r55-repair-quote-train-0651-b",
+          "family": "r55-repair-quote-train-0651",
+          "caseDigest": "ceb5127e275078fe66197ce0c252de64224fe5ca05e068994e42b16b0959317b",
+          "status": "COMPLETE",
+          "facts": {
+            "tenant": "shop-a",
+            "quote": 23,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0651-a",
+          "family": "r55-repair-quote-train-0651",
+          "caseDigest": "10c74cd83f2e58130b4f5a3243a349d39245bb38edc679f3b96b116a4a291360",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-repair-quote-train-0652-a",
+          "family": "r55-repair-quote-train-0652",
+          "caseDigest": "19fb1235710e072978c29f2532ea18209c60d81122b97c40dc8eb17df544133e",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0652-b",
+          "family": "r55-repair-quote-train-0652",
+          "caseDigest": "c699a4883a38415835f005e5cebc298f1cfb9ba1fb2db15d6bfc54d304e04b74",
+          "status": "COMPLETE",
+          "facts": {
+            "tenant": "shop-a",
+            "quote": 74,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0653-a",
+          "family": "r55-repair-quote-train-0653",
+          "caseDigest": "c7707b9b4fed3c59f694c6fd30aa4464e81d78b71b948ad56854b07f2af9542b",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0653-b",
+          "family": "r55-repair-quote-train-0653",
+          "caseDigest": "c59dfc23c54e6e656b44f572200ac8af4604271b85ddd8a9b4ca748894ddbb57",
+          "status": "COMPLETE",
+          "facts": {
+            "tenant": "shop-a",
+            "quote": 19,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0654-a",
+          "family": "r55-repair-quote-train-0654",
+          "caseDigest": "17f12ae6f7324ba01a3288d229c4c9a86c007d2ffdf648345bd0bea4f005d7be",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REPAIR_RULE_UNRESOLVED",
+            "message": "Repair quote could not be approved"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0654-b",
+          "family": "r55-repair-quote-train-0654",
+          "caseDigest": "9a3094c844fec22be68d1417730f0fc04497554365b51ee94e706404829dbf87",
+          "status": "COMPLETE",
+          "facts": {
+            "tenant": "shop-b",
+            "quote": 67,
+            "ceiling": 120,
+            "approved": true,
+            "ruleId": "b-brake"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0677-a",
+          "family": "r55-repair-quote-train-0677",
+          "caseDigest": "008c61b1b5f2c9fb495c0362f84896f09e86c30bb269a28015e5d8a4fae8defb",
+          "status": "COMPLETE",
+          "facts": {
+            "tenant": "shop-b",
+            "quote": 97,
+            "ceiling": 120,
+            "approved": true,
+            "ruleId": "b-brake"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0677-b",
+          "family": "r55-repair-quote-train-0677",
+          "caseDigest": "6d506079d3f0fa1498421c6e7c47a3d077fc4a6ad4cf550ff72e238e834e32b0",
+          "status": "COMPLETE",
+          "facts": {
+            "tenant": "shop-b",
+            "quote": 116,
+            "ceiling": 120,
+            "approved": true,
+            "ruleId": "b-brake"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0678-a",
+          "family": "r55-repair-quote-train-0678",
+          "caseDigest": "ccf8d9a5c621d0dba276895c6ab76ed4b3ae83c33b0746fdfb584aebabb9d0bf",
+          "status": "COMPLETE",
+          "facts": {
+            "tenant": "shop-a",
+            "quote": 57,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        },
+        {
+          "id": "r55-repair-quote-train-0678-b",
+          "family": "r55-repair-quote-train-0678",
+          "caseDigest": "c5e9248f4c04fcdfe72150253b8fe8b4d81730428b92fde72cf8b1b50f9da218",
+          "status": "COMPLETE",
+          "facts": {
+            "tenant": "shop-a",
+            "quote": 76,
+            "ceiling": 80,
+            "approved": true,
+            "ruleId": "a-brake"
+          }
+        }
+      ]
+    },
+    {
+      "domain": "air-quality",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-air-quality.json",
+      "blob": "fe31db9c45b0ccb7562d3367f906278b63bafb6f",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "No medical advice or invented observation.",
+      "correction": [
+        {
+          "id": "r55-air-quality-train-0651-b",
+          "family": "r55-air-quality-train-0651",
+          "caseDigest": "faf069889eaf7a72e97c8d347e0cbc7b94ce8346412ab95cfd3db09edb83a173",
+          "status": "COMPLETE",
+          "facts": {
+            "station": "fixture-station",
+            "index": 50,
+            "day": 2500,
+            "category": "GOOD",
+            "rule": {
+              "category": "GOOD",
+              "min": 0,
+              "max": 50
+            },
+            "observationSource": "example-observation"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0651-a",
+          "family": "r55-air-quality-train-0651",
+          "caseDigest": "85a149daacd217801d1fbca7d103aec8827376347a7d9b2c94d249e6a82ddbdf",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "AQI_FACT_UNRESOLVED",
+            "message": "AQI classification unavailable"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-air-quality-train-0652-a",
+          "family": "r55-air-quality-train-0652",
+          "caseDigest": "bce6de8b30da5ae0c9c4cef755ddcf84e352d905cdca209c78866a64316b6a86",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "AQI_FACT_UNRESOLVED",
+            "message": "AQI classification unavailable"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0652-b",
+          "family": "r55-air-quality-train-0652",
+          "caseDigest": "e22723989a4fb16db1aeb506357f6d8b884cc33470720d5e0e01dce513407561",
+          "status": "COMPLETE",
+          "facts": {
+            "station": "fixture-station",
+            "index": 100,
+            "day": 2506,
+            "category": "MODERATE",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "observationSource": "example-observation"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0653-a",
+          "family": "r55-air-quality-train-0653",
+          "caseDigest": "7eafa1356e30952abf782bb3f5b1321901bb0b58ba358375fe1e884d3e33bd7c",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "AQI_FACT_UNRESOLVED",
+            "message": "AQI classification unavailable"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0653-b",
+          "family": "r55-air-quality-train-0653",
+          "caseDigest": "7b93672f981d4e16e5fc85a1fa8dae1f64b64c0bf2f23d5c5a450a7509168055",
+          "status": "COMPLETE",
+          "facts": {
+            "station": "fixture-station",
+            "index": 150,
+            "day": 2508,
+            "category": "SENSITIVE",
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            },
+            "observationSource": "example-observation"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0654-a",
+          "family": "r55-air-quality-train-0654",
+          "caseDigest": "5b39d52a44651c240ef6e278c8337a478ecd8019d3eff4ab2f82f8bedfaf2ebb",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "AQI_FACT_UNRESOLVED",
+            "message": "AQI classification unavailable"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0654-b",
+          "family": "r55-air-quality-train-0654",
+          "caseDigest": "2a34ebe07d881c9462af4658a18c0e5990aacee037a8f8be4953fa821f3a4ea8",
+          "status": "COMPLETE",
+          "facts": {
+            "station": "fixture-station",
+            "index": 200,
+            "day": 2514,
+            "category": "UNHEALTHY",
+            "rule": {
+              "category": "UNHEALTHY",
+              "min": 151,
+              "max": 200
+            },
+            "observationSource": "example-observation"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0659-a",
+          "family": "r55-air-quality-train-0659",
+          "caseDigest": "8a5a41c71c8302c491dedbcfd4891c9b37ecd9971dc4edc193b87b909f6b6105",
+          "status": "COMPLETE",
+          "facts": {
+            "station": "fixture-station",
+            "index": 100,
+            "day": 2532,
+            "category": "MODERATE",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "observationSource": "example-observation"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0659-b",
+          "family": "r55-air-quality-train-0659",
+          "caseDigest": "80681adea1e427c4bc4cbce623e8f10a0ad9b005bc4dc44b8f1aa55f0459f226",
+          "status": "COMPLETE",
+          "facts": {
+            "station": "fixture-station",
+            "index": 101,
+            "day": 2532,
+            "category": "SENSITIVE",
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            },
+            "observationSource": "example-observation"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0660-a",
+          "family": "r55-air-quality-train-0660",
+          "caseDigest": "eee808bf0e3584c4b0ec68e415645f21135a15938299082bfa8d3052745f7701",
+          "status": "COMPLETE",
+          "facts": {
+            "station": "fixture-station",
+            "index": 100,
+            "day": 2538,
+            "category": "MODERATE",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "observationSource": "example-observation"
+          }
+        },
+        {
+          "id": "r55-air-quality-train-0660-b",
+          "family": "r55-air-quality-train-0660",
+          "caseDigest": "d2dbfb489e20274c830a54b77ff2dfacb1c9aad3c08bb9ad335e013809f84b6b",
+          "status": "COMPLETE",
+          "facts": {
+            "station": "fixture-station",
+            "index": 101,
+            "day": 2538,
+            "category": "SENSITIVE",
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      ]
+    },
+    {
+      "domain": "water-hardness",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-water-hardness.json",
+      "blob": "dafac1f2fd45b7ea4d464283f484f3034a895346",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "Separate similarity from downstream; no potability or contamination claim.",
+      "correction": [
+        {
+          "id": "r55-water-hardness-train-0651-b",
+          "family": "r55-water-hardness-train-0651",
+          "caseDigest": "069a1e4593593b1928cfec477ba08c186f28b0bc91abebe85a179d97936bef5c",
+          "status": "COMPLETE",
+          "facts": {
+            "sample": "B3W651A",
+            "category": "soft",
+            "rule": {
+              "category": "soft",
+              "min": 0,
+              "max": 60,
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            },
+            "similar": [
+              "B3W651B"
+            ],
+            "downstream": [
+              "B3W651C",
+              "B3W651D"
+            ]
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0651-a",
+          "family": "r55-water-hardness-train-0651",
+          "caseDigest": "8df376da304ab208dd9cb1196a81960fad859a5c10f331e041ed2bb11cfe951e",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "WATER_SAMPLE_UNRESOLVED",
+            "message": "Water classification unavailable"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-water-hardness-train-0652-a",
+          "family": "r55-water-hardness-train-0652",
+          "caseDigest": "8f3585e7166d99f1d3906ab28752c647dce3ab6a0e8dbe032ed0232ee8f319f1",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "WATER_SAMPLE_UNRESOLVED",
+            "message": "Water classification unavailable"
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0652-b",
+          "family": "r55-water-hardness-train-0652",
+          "caseDigest": "d68b81517160d20de27580a29f7a74eb7650d84e5a993e2a7fc4af8c1614b8ab",
+          "status": "COMPLETE",
+          "facts": {
+            "sample": "B3W652A",
+            "category": "soft",
+            "rule": {
+              "category": "soft",
+              "min": 0,
+              "max": 60,
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            },
+            "similar": [
+              "B3W652B"
+            ],
+            "downstream": [
+              "B3W652C",
+              "B3W652D"
+            ]
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0653-a",
+          "family": "r55-water-hardness-train-0653",
+          "caseDigest": "4bd124c1d11cf8fc0c6671ee7b7af3a3baa01149c7dd7f1dea07f2e2db1ac9b1",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "WATER_SAMPLE_UNRESOLVED",
+            "message": "Water classification unavailable"
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0653-b",
+          "family": "r55-water-hardness-train-0653",
+          "caseDigest": "53916fca02ec15af613708b578e3694df81407881c778004d9c53c2252f592e9",
+          "status": "COMPLETE",
+          "facts": {
+            "sample": "B3W653A",
+            "category": "soft",
+            "rule": {
+              "category": "soft",
+              "min": 0,
+              "max": 60,
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            },
+            "similar": [
+              "B3W653B"
+            ],
+            "downstream": [
+              "B3W653C",
+              "B3W653D"
+            ]
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0654-a",
+          "family": "r55-water-hardness-train-0654",
+          "caseDigest": "5dea74ccbbbef7e95081e05b2b7efdc92d7907262629beaabec4724dfe22a641",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "WATER_SAMPLE_UNRESOLVED",
+            "message": "Water classification unavailable"
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0654-b",
+          "family": "r55-water-hardness-train-0654",
+          "caseDigest": "cd40d655a36cc14fc368651ff556456f38bbbbb0acb71e72de032d67082176d1",
+          "status": "COMPLETE",
+          "facts": {
+            "sample": "B3W654A",
+            "category": "soft",
+            "rule": {
+              "category": "soft",
+              "min": 0,
+              "max": 60,
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            },
+            "similar": [
+              "B3W654B"
+            ],
+            "downstream": [
+              "B3W654C",
+              "B3W654D"
+            ]
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0655-a",
+          "family": "r55-water-hardness-train-0655",
+          "caseDigest": "8fc0e89296b8efc3bc522859f483073cfbad4214491000e0b40531b73f3237b9",
+          "status": "COMPLETE",
+          "facts": {
+            "sample": "B3W655A",
+            "category": "soft",
+            "rule": {
+              "category": "soft",
+              "min": 0,
+              "max": 60,
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            },
+            "similar": [
+              "B3W655B"
+            ],
+            "downstream": [
+              "B3W655C",
+              "B3W655D"
+            ]
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0655-b",
+          "family": "r55-water-hardness-train-0655",
+          "caseDigest": "17dfc68279e195ab8f4037f0988f8cfd22696808d731e97c7eb4629054a41151",
+          "status": "COMPLETE",
+          "facts": {
+            "sample": "B3W655A",
+            "category": "soft",
+            "rule": {
+              "category": "soft",
+              "min": 0,
+              "max": 60,
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            },
+            "similar": [
+              "B3W655B"
+            ],
+            "downstream": [
+              "B3W655D"
+            ]
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0656-a",
+          "family": "r55-water-hardness-train-0656",
+          "caseDigest": "beba6f48e89287ee05072fa369691d5de2d1914e3338556237fb57bec4340275",
+          "status": "COMPLETE",
+          "facts": {
+            "sample": "B3W656A",
+            "category": "soft",
+            "rule": {
+              "category": "soft",
+              "min": 0,
+              "max": 60,
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            },
+            "similar": [
+              "B3W656B"
+            ],
+            "downstream": [
+              "B3W656C",
+              "B3W656D"
+            ]
+          }
+        },
+        {
+          "id": "r55-water-hardness-train-0656-b",
+          "family": "r55-water-hardness-train-0656",
+          "caseDigest": "147ba650eb1bc1a4ad43f98e849f3618123313ec40604ace7f2473cdcbe6c67a",
+          "status": "COMPLETE",
+          "facts": {
+            "sample": "B3W656A",
+            "category": "soft",
+            "rule": {
+              "category": "soft",
+              "min": 0,
+              "max": 60,
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            },
+            "similar": [
+              "B3W656B"
+            ],
+            "downstream": [
+              "B3W656D"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "workshop-planning",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-workshop-planning.json",
+      "blob": "863e385873dc76166ff7caeedc263de246f183fc",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "No live scheduling or dispatch; no invented plan.",
+      "correction": [
+        {
+          "id": "r55-workshop-planning-train-0651-a",
+          "family": "r55-workshop-planning-train-0651",
+          "caseDigest": "536b2b300f45dfd56fb58f74cec3c085c9e7d7cb4a50bb49d3710e2df3324d35",
+          "status": "COMPLETE",
+          "facts": {
+            "starts": {
+              "b3e651a-inspection": 0,
+              "b3e651a-repair": 6,
+              "b3e651a-qc": 8,
+              "b3e651b-inspection": 1,
+              "b3e651b-repair": 4,
+              "b3e651b-qc": 6
+            },
+            "makespan": 9,
+            "solver": "1.17.0",
+            "revision": "v1",
+            "impact": [
+              "b3e651a-repair",
+              "b3e651a-qc"
+            ]
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0653-a",
+          "family": "r55-workshop-planning-train-0653",
+          "caseDigest": "81dbab653623f736e8dd02d63d7935e625f1acbc21e859d6bd959f6de2b3d3df",
+          "status": "REJECT",
+          "facts": {
+            "code": "NO_FEASIBLE_PLAN",
+            "message": "NO_FEASIBLE_PLAN"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-workshop-planning-train-0654-a",
+          "family": "r55-workshop-planning-train-0654",
+          "caseDigest": "dde00b1e6ecba0241ed00a550dfac3fd8cac318070165aded5e5bf6889b3dfc6",
+          "status": "REJECT",
+          "facts": {
+            "code": "NO_FEASIBLE_PLAN",
+            "message": "NO_FEASIBLE_PLAN"
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0654-b",
+          "family": "r55-workshop-planning-train-0654",
+          "caseDigest": "0b7fbcd3bba7a9e05fe49364838b6cb7007d02c2c1c3eaf7d7e89c3628372743",
+          "status": "COMPLETE",
+          "facts": {
+            "starts": {
+              "b3z654a-inspection": 0,
+              "b3z654a-repair": 2,
+              "b3z654a-qc": 5,
+              "b3z654b-inspection": 2,
+              "b3z654b-repair": 5,
+              "b3z654b-qc": 8
+            },
+            "makespan": 10,
+            "solver": "1.17.0",
+            "revision": "v1",
+            "impact": [
+              "b3z654a-repair",
+              "b3z654a-qc"
+            ]
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0655-a",
+          "family": "r55-workshop-planning-train-0655",
+          "caseDigest": "192ecf826a223fc9001532cf0e98a974bb42f561acbb4c47fc4b53f093c86486",
+          "status": "REJECT",
+          "facts": {
+            "code": "NO_FEASIBLE_PLAN",
+            "message": "NO_FEASIBLE_PLAN"
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0655-b",
+          "family": "r55-workshop-planning-train-0655",
+          "caseDigest": "838371c638984e818f76f7ddd5fa1e3d6490853fb0df52844e9c880244dc2f64",
+          "status": "COMPLETE",
+          "facts": {
+            "starts": {
+              "b3e655a-inspection": 0,
+              "b3e655a-repair": 1,
+              "b3e655a-qc": 4,
+              "b3e655b-inspection": 1,
+              "b3e655b-repair": 4,
+              "b3e655b-qc": 7
+            },
+            "makespan": 8,
+            "solver": "1.17.0",
+            "revision": "v1",
+            "impact": [
+              "b3e655a-repair",
+              "b3e655a-qc"
+            ]
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0656-a",
+          "family": "r55-workshop-planning-train-0656",
+          "caseDigest": "d454cd50f0674289de336b417bee381da8dcacac79a9f8e519b2ef9a5e02c681",
+          "status": "REJECT",
+          "facts": {
+            "code": "NO_FEASIBLE_PLAN",
+            "message": "NO_FEASIBLE_PLAN"
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0656-b",
+          "family": "r55-workshop-planning-train-0656",
+          "caseDigest": "8e65f267480fa0e292d38934df616b577c57abd66383d4d20ec25895f23e89ac",
+          "status": "COMPLETE",
+          "facts": {
+            "starts": {
+              "b3z656a-inspection": 0,
+              "b3z656a-repair": 1,
+              "b3z656a-qc": 4,
+              "b3z656b-inspection": 1,
+              "b3z656b-repair": 4,
+              "b3z656b-qc": 7
+            },
+            "makespan": 8,
+            "solver": "1.17.0",
+            "revision": "v1",
+            "impact": [
+              "b3z656a-repair",
+              "b3z656a-qc"
+            ]
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0652-a",
+          "family": "r55-workshop-planning-train-0652",
+          "caseDigest": "a336721da733f51e9369e5371dfd0d61b32d3a180f615982a5664f47185cbe7d",
+          "status": "COMPLETE",
+          "facts": {
+            "starts": {
+              "b3z652a-inspection": 0,
+              "b3z652a-repair": 6,
+              "b3z652a-qc": 8,
+              "b3z652b-inspection": 1,
+              "b3z652b-repair": 4,
+              "b3z652b-qc": 6
+            },
+            "makespan": 9,
+            "solver": "1.17.0",
+            "revision": "v1",
+            "impact": [
+              "b3z652a-repair",
+              "b3z652a-qc"
+            ]
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0652-b",
+          "family": "r55-workshop-planning-train-0652",
+          "caseDigest": "9b32abe5ec947177dc6a5c6205891887da35ced650dbdccb3f4d2d7114c43c9f",
+          "status": "COMPLETE",
+          "facts": {
+            "starts": {
+              "b3z652a-inspection": 2,
+              "b3z652a-repair": 3,
+              "b3z652a-qc": 5,
+              "b3z652b-inspection": 0,
+              "b3z652b-repair": 1,
+              "b3z652b-qc": 3
+            },
+            "makespan": 6,
+            "solver": "1.17.0",
+            "revision": "v1",
+            "impact": [
+              "b3z652a-repair",
+              "b3z652a-qc"
+            ]
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0673-a",
+          "family": "r55-workshop-planning-train-0673",
+          "caseDigest": "db15db2f4818764efe458e7508bb90c84d1d1d77df3b9c893818d24f3264e894",
+          "status": "COMPLETE",
+          "facts": {
+            "starts": {
+              "b3e673a-inspection": 0,
+              "b3e673a-repair": 1,
+              "b3e673a-qc": 3,
+              "b3e673b-inspection": 2,
+              "b3e673b-repair": 3,
+              "b3e673b-qc": 4
+            },
+            "makespan": 5,
+            "solver": "1.17.0",
+            "revision": "v1",
+            "impact": [
+              "b3e673a-repair",
+              "b3e673a-qc"
+            ]
+          }
+        },
+        {
+          "id": "r55-workshop-planning-train-0673-b",
+          "family": "r55-workshop-planning-train-0673",
+          "caseDigest": "607c11d4386db491bb8ea88f211e30c9787463ad0efc94c6330138334e24c7f5",
+          "status": "COMPLETE",
+          "facts": {
+            "starts": {
+              "b3e673a-inspection": 0,
+              "b3e673a-repair": 1,
+              "b3e673a-qc": 3,
+              "b3e673b-inspection": 1,
+              "b3e673b-repair": 3,
+              "b3e673b-qc": 4
+            },
+            "makespan": 5,
+            "solver": "1.17.0",
+            "revision": "v1",
+            "impact": [
+              "b3e673a-repair",
+              "b3e673a-qc"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-inventory-fulfillment.json",
+      "blob": "6807f8b60c0177622ce217d2e852e0aba42684fd",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "Zero stock is not unknown; no reservation, dispatch or delivery commitment.",
+      "correction": [
+        {
+          "id": "r55-inventory-fulfillment-train-0651-a",
+          "family": "r55-inventory-fulfillment-train-0651",
+          "caseDigest": "fa58e1aebb99f4d0405f7c9a3e8f3c58886645e16d1f49d915f8f2d59687626c",
+          "status": "COMPLETE",
+          "facts": {
+            "isbn": "9792003006516",
+            "resource": "fixture:target",
+            "stock": 0,
+            "version": 0
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0659-a",
+          "family": "r55-inventory-fulfillment-train-0659",
+          "caseDigest": "53436cbd62b84c9f8c06b2acc0739d6f197888cd74e449148a0429e45101eb58",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "STOCK_UNKNOWN",
+            "message": "Current inventory unavailable"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-inventory-fulfillment-train-0660-a",
+          "family": "r55-inventory-fulfillment-train-0660",
+          "caseDigest": "9b1d6d678ea4b2a1399890b007178533315398359885689ae98e599a1959e5f9",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "STOCK_UNKNOWN",
+            "message": "Current inventory unavailable"
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0660-b",
+          "family": "r55-inventory-fulfillment-train-0660",
+          "caseDigest": "2a5ce59a9858f3cde0ab25d7c188923fbbfa4db6e81138a04525810212e27c91",
+          "status": "REJECT",
+          "facts": {
+            "code": "ISBN_CHECK_DIGIT",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0663-a",
+          "family": "r55-inventory-fulfillment-train-0663",
+          "caseDigest": "583a42b4ded64a49fb198c491a51b2799dec338877bcc221c3d30a412f888d48",
+          "status": "COMPLETE",
+          "facts": {
+            "isbn": "9792003006639",
+            "resource": "fixture:target",
+            "stock": 0,
+            "version": 0
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0663-b",
+          "family": "r55-inventory-fulfillment-train-0663",
+          "caseDigest": "b71da02d94ff97856f3aefcf9b276dce673c55711f506775153de9a7429ef038",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "STOCK_UNKNOWN",
+            "message": "Current inventory unavailable"
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0664-a",
+          "family": "r55-inventory-fulfillment-train-0664",
+          "caseDigest": "3fa0132723fe5484876480d642cbcd135f05a20301384a1d1c7f51b9bf9de6b6",
+          "status": "COMPLETE",
+          "facts": {
+            "isbn": "9780509006642",
+            "resource": "fixture:target",
+            "stock": 0,
+            "version": 0
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0664-b",
+          "family": "r55-inventory-fulfillment-train-0664",
+          "caseDigest": "4e8beb2eabaa3883b67f88447ad232ccd7b26419525f194f356c5f1875dd5383",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "STOCK_UNKNOWN",
+            "message": "Current inventory unavailable"
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0652-a",
+          "family": "r55-inventory-fulfillment-train-0652",
+          "caseDigest": "3da87b224f7afbe37ab189ee7b4060b02c9b956b045aacc511c9f128e44f3b1d",
+          "status": "COMPLETE",
+          "facts": {
+            "isbn": "9780509006529",
+            "resource": "fixture:target",
+            "stock": 0,
+            "version": 0
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0652-b",
+          "family": "r55-inventory-fulfillment-train-0652",
+          "caseDigest": "62366f9e28c2df78f38945e75768df3181d9adbcde7a19abd955352b90951ca4",
+          "status": "COMPLETE",
+          "facts": {
+            "isbn": "9780509006529",
+            "resource": "fixture:target",
+            "stock": 6,
+            "version": 0
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0653-a",
+          "family": "r55-inventory-fulfillment-train-0653",
+          "caseDigest": "504338baf45c7df1d56077ffd67c6c7852f20d65954af4450dc9e99d22df47e4",
+          "status": "COMPLETE",
+          "facts": {
+            "isbn": "9792003006530",
+            "resource": "fixture:target",
+            "stock": 1,
+            "version": 0
+          }
+        },
+        {
+          "id": "r55-inventory-fulfillment-train-0653-b",
+          "family": "r55-inventory-fulfillment-train-0653",
+          "caseDigest": "d3309512358edc3b7393271917678c055a8d8654206eae866b8cd1df7a75df40",
+          "status": "COMPLETE",
+          "facts": {
+            "isbn": "9792003006530",
+            "resource": "fixture:target",
+            "stock": 4,
+            "version": 0
+          }
+        }
+      ]
+    },
+    {
+      "domain": "commercial-order",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-commercial-order.json",
+      "blob": "8ed6f3c665c0e282b0e7a78b9f4d3c40f8284fbb",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "No order approval or inferred exception.",
+      "correction": [
+        {
+          "id": "r55-commercial-order-train-0653-a",
+          "family": "r55-commercial-order-train-0653",
+          "caseDigest": "a95840b220890cb1c7dd18073af3c85fc7c0e8ea7a98a786670f3ea0e9f8a64e",
+          "status": "COMPLETE",
+          "facts": {
+            "policyId": "order-policy-allow",
+            "total": 15
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0651-a",
+          "family": "r55-commercial-order-train-0651",
+          "caseDigest": "2966b10baca95d6f32b833b80757ce0077b3bc808015375cac690b07946f36af",
+          "status": "REJECT",
+          "facts": {
+            "code": "ORDER_POLICY_THRESHOLD",
+            "message": "Order below policy minimum"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-commercial-order-train-0652-a",
+          "family": "r55-commercial-order-train-0652",
+          "caseDigest": "1b09f276ed78720b93c5624f69cba83180684eecd01028c5d4ecbef310a58694",
+          "status": "REJECT",
+          "facts": {
+            "code": "ORDER_POLICY_THRESHOLD",
+            "message": "Order below policy minimum"
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0652-b",
+          "family": "r55-commercial-order-train-0652",
+          "caseDigest": "2085a219241562d6a68a7764e47af35c996182732e4143625bc122890a6fabaf",
+          "status": "REJECT",
+          "facts": {
+            "code": "ORDER_POLICY_THRESHOLD",
+            "message": "Order below policy minimum"
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0655-a",
+          "family": "r55-commercial-order-train-0655",
+          "caseDigest": "383fc107a22027336c97b8519af6e84ec082830f8fe3cf2aa4133f09f9c6103f",
+          "status": "COMPLETE",
+          "facts": {
+            "policyId": "order-policy-allow",
+            "total": 10
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0655-b",
+          "family": "r55-commercial-order-train-0655",
+          "caseDigest": "363e5146ac18f5abe20dee66e30eb48511ec7a0c3111daafe842fb288d42ea7d",
+          "status": "REJECT",
+          "facts": {
+            "code": "ORDER_POLICY_THRESHOLD",
+            "message": "Order below policy minimum"
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0656-a",
+          "family": "r55-commercial-order-train-0656",
+          "caseDigest": "5e0890262b45c543008a12cf403ed5d362dc5d802bc431a1c8ee1603b9b3abf4",
+          "status": "COMPLETE",
+          "facts": {
+            "policyId": "order-policy-allow",
+            "total": 10
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0656-b",
+          "family": "r55-commercial-order-train-0656",
+          "caseDigest": "cc4ccc1e6ff9dad9ed1f176cbbf12b384c9b0132f44c0c6ae058832e586b86ff",
+          "status": "REJECT",
+          "facts": {
+            "code": "ORDER_POLICY_THRESHOLD",
+            "message": "Order below policy minimum"
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0654-a",
+          "family": "r55-commercial-order-train-0654",
+          "caseDigest": "6785b43e2d00e70f19b1508fd44e71a38b376e8073a5b24a23a7a6b6006caca8",
+          "status": "COMPLETE",
+          "facts": {
+            "policyId": "order-policy-allow",
+            "total": 15
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0654-b",
+          "family": "r55-commercial-order-train-0654",
+          "caseDigest": "9014a7746bf0d247b9324512db4b24df15f689b133ada7fd3eeacdfb846b2a19",
+          "status": "COMPLETE",
+          "facts": {
+            "policyId": "order-policy-allow",
+            "total": 30
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0669-a",
+          "family": "r55-commercial-order-train-0669",
+          "caseDigest": "07b40633529838551ac3d45d04be1059aaf16a7d02552f73a4600b6b4d4d446d",
+          "status": "COMPLETE",
+          "facts": {
+            "policyId": "order-policy-allow",
+            "total": 10
+          }
+        },
+        {
+          "id": "r55-commercial-order-train-0669-b",
+          "family": "r55-commercial-order-train-0669",
+          "caseDigest": "c2ce07bc86de710969f321b81e254b4eb6cbc85479660de447406f9b3d37e2a2",
+          "status": "COMPLETE",
+          "facts": {
+            "policyId": "order-policy-allow",
+            "total": 10
+          }
+        }
+      ]
+    },
+    {
+      "domain": "transport-logistics",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-transport-logistics.json",
+      "blob": "530303b6c166ec2c883c469c81390b2a860f93b7",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "Preserve every route node in order, no freight booking.",
+      "correction": [
+        {
+          "id": "r55-transport-logistics-train-0651-b",
+          "family": "r55-transport-logistics-train-0651",
+          "caseDigest": "c461c822c7067709857135a80ba6ea2270ab4cd2d59bdd8cf106091e35105582",
+          "status": "COMPLETE",
+          "facts": {
+            "route": [
+              "T3E651A",
+              "T3E651B",
+              "T3E651C",
+              "T3E651D"
+            ],
+            "distance": 36,
+            "arrival": 57,
+            "capacity": 7,
+            "revision": "v1",
+            "commitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0651-a",
+          "family": "r55-transport-logistics-train-0651",
+          "caseDigest": "dc25725c940f2afa5774a0f88a7f8d90818f92380969ce71995996b602b917fc",
+          "status": "REJECT",
+          "facts": {
+            "code": "SCOPE_MISMATCH",
+            "message": "SCOPE_MISMATCH"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-transport-logistics-train-0652-a",
+          "family": "r55-transport-logistics-train-0652",
+          "caseDigest": "73fb02843e6ed41d1b5c0a2b87f780c70c6c649437fe98c148904fba3f213272",
+          "status": "REJECT",
+          "facts": {
+            "code": "SCOPE_MISMATCH",
+            "message": "SCOPE_MISMATCH"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0652-b",
+          "family": "r55-transport-logistics-train-0652",
+          "caseDigest": "0e055239c43275641548daee37815efffde7279d0f3a86d7fcb0264860bfa772",
+          "status": "COMPLETE",
+          "facts": {
+            "route": [
+              "T3Z652A",
+              "T3Z652B",
+              "T3Z652C",
+              "T3Z652D"
+            ],
+            "distance": 36,
+            "arrival": 57,
+            "capacity": 7,
+            "revision": "v1",
+            "commitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0653-a",
+          "family": "r55-transport-logistics-train-0653",
+          "caseDigest": "b5259ceaa51169d5f029407b661bc2568add51b5c89572c6ef57b32ad0fb5898",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REVISION_UNRESOLVED",
+            "message": "REVISION_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0653-b",
+          "family": "r55-transport-logistics-train-0653",
+          "caseDigest": "99ae726a50125bb3d4bd30d50ff183335514e05827b3b82d58b678e46d69e4a4",
+          "status": "COMPLETE",
+          "facts": {
+            "route": [
+              "T3E653A",
+              "T3E653B",
+              "T3E653C",
+              "T3E653D"
+            ],
+            "distance": 36,
+            "arrival": 57,
+            "capacity": 7,
+            "revision": "v1",
+            "commitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0654-a",
+          "family": "r55-transport-logistics-train-0654",
+          "caseDigest": "bf504e6478413293c3a8ee46c543fd5709f5fcc478ebb7ffb529a99bffcebaaa",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REVISION_UNRESOLVED",
+            "message": "REVISION_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0654-b",
+          "family": "r55-transport-logistics-train-0654",
+          "caseDigest": "cfa4d881fbe68f2349b50a77aad094c38ca621ee589628dc1b5529dd06eb8fd3",
+          "status": "COMPLETE",
+          "facts": {
+            "route": [
+              "T3Z654A",
+              "T3Z654B",
+              "T3Z654C",
+              "T3Z654D"
+            ],
+            "distance": 36,
+            "arrival": 57,
+            "capacity": 7,
+            "revision": "v1",
+            "commitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0655-a",
+          "family": "r55-transport-logistics-train-0655",
+          "caseDigest": "32d8bca55d0735876b3b55f5861d4f3a0027e4c72a5e367f3134744c6a9881a4",
+          "status": "COMPLETE",
+          "facts": {
+            "route": [
+              "T3E655A",
+              "T3E655D"
+            ],
+            "distance": 33,
+            "arrival": 42,
+            "capacity": 11,
+            "revision": "v1",
+            "commitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0655-b",
+          "family": "r55-transport-logistics-train-0655",
+          "caseDigest": "357492406205ce8464afcecce8b4e5ba84a2a903318f5e89de60afa8c4cad289",
+          "status": "COMPLETE",
+          "facts": {
+            "route": [
+              "T3E655A",
+              "T3E655B",
+              "T3E655C",
+              "T3E655D"
+            ],
+            "distance": 36,
+            "arrival": 57,
+            "capacity": 7,
+            "revision": "v1",
+            "commitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0656-a",
+          "family": "r55-transport-logistics-train-0656",
+          "caseDigest": "a0a0a55ada9474268458bc242329f3e689dbf516a1206a2b8feae6308498af9f",
+          "status": "COMPLETE",
+          "facts": {
+            "route": [
+              "T3Z656A",
+              "T3Z656D"
+            ],
+            "distance": 33,
+            "arrival": 42,
+            "capacity": 11,
+            "revision": "v1",
+            "commitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-transport-logistics-train-0656-b",
+          "family": "r55-transport-logistics-train-0656",
+          "caseDigest": "23c3c2db5eb5ba4b221d74586af361c20361bd13b456735b1cb66cd4156c8bf4",
+          "status": "COMPLETE",
+          "facts": {
+            "route": [
+              "T3Z656A",
+              "T3Z656B",
+              "T3Z656C",
+              "T3Z656D"
+            ],
+            "distance": 36,
+            "arrival": 57,
+            "capacity": 7,
+            "revision": "v1",
+            "commitment": "NONE"
+          }
+        }
+      ]
+    },
+    {
+      "domain": "education-learning",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-education-learning.json",
+      "blob": "e7de5134610989688c81eccb49b771decacc7dfd",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "No grades, scoring authorization or extra learning action beyond evidence.",
+      "correction": [
+        {
+          "id": "r55-education-learning-train-0651-b",
+          "family": "r55-education-learning-train-0651",
+          "caseDigest": "fb8efabe9eaacca078c085b0b16c8ac5590339487611b7af171df295ac92190a",
+          "status": "COMPLETE",
+          "facts": {
+            "topic": "relations",
+            "chapter": "m3",
+            "prerequisites": [
+              "functions",
+              "sets"
+            ],
+            "missing": [],
+            "ready": true,
+            "questionId": "q3e_relations_651",
+            "answerCheck": "MATCH",
+            "revision": "v1",
+            "grade": "NOT_ASSIGNED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0651-a",
+          "family": "r55-education-learning-train-0651",
+          "caseDigest": "6e07cca2d36ba054a92cb90994d59edfef12fed2ac3da3f3f9b998365f5b0b13",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "QUESTION_UNRESOLVED",
+            "message": "QUESTION_UNRESOLVED"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-education-learning-train-0652-a",
+          "family": "r55-education-learning-train-0652",
+          "caseDigest": "dd09fdbd2ee9646748a2e3cbff1473cd447ce714e240ecbd93b5bced7e049dea",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "QUESTION_UNRESOLVED",
+            "message": "QUESTION_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0652-b",
+          "family": "r55-education-learning-train-0652",
+          "caseDigest": "eca3ec60ba56e1bffc1f0e3488e52ab7f258f95077ce25dc3a46887f91c1b817",
+          "status": "COMPLETE",
+          "facts": {
+            "topic": "thermodynamics",
+            "chapter": "m3",
+            "prerequisites": [
+              "dynamics",
+              "kinematics"
+            ],
+            "missing": [],
+            "ready": true,
+            "questionId": "q3z_thermodynamics_652",
+            "answerCheck": "MATCH",
+            "revision": "v1",
+            "grade": "NOT_ASSIGNED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0653-a",
+          "family": "r55-education-learning-train-0653",
+          "caseDigest": "d830171f6225190a49f461795a6e9ef8893b0416ab777e925cf7ee64c44bbe86",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "KNOWLEDGE_UNRESOLVED",
+            "message": "KNOWLEDGE_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0653-b",
+          "family": "r55-education-learning-train-0653",
+          "caseDigest": "4e3b3bd2940819602b5b580c0d07320c14c827f50d3f959871f00b3b23eb59e0",
+          "status": "COMPLETE",
+          "facts": {
+            "topic": "metabolism",
+            "chapter": "m3",
+            "prerequisites": [
+              "cells",
+              "genetics"
+            ],
+            "missing": [],
+            "ready": true,
+            "questionId": "q3e_metabolism_653",
+            "answerCheck": "MATCH",
+            "revision": "v1",
+            "grade": "NOT_ASSIGNED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0654-a",
+          "family": "r55-education-learning-train-0654",
+          "caseDigest": "70eda1fa2239f09ed74ba71ba4f2cd86afc139f10ad6115d975be1e3c51af78f",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "KNOWLEDGE_UNRESOLVED",
+            "message": "KNOWLEDGE_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0654-b",
+          "family": "r55-education-learning-train-0654",
+          "caseDigest": "a39c4e1c68bf02fa3603e097b65e0c8b483fad12adfc881fe5fc452c632d57d3",
+          "status": "COMPLETE",
+          "facts": {
+            "topic": "heaps",
+            "chapter": "m3",
+            "prerequisites": [
+              "arrays",
+              "hashing"
+            ],
+            "missing": [],
+            "ready": true,
+            "questionId": "q3z_heaps_654",
+            "answerCheck": "MATCH",
+            "revision": "v1",
+            "grade": "NOT_ASSIGNED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0657-a",
+          "family": "r55-education-learning-train-0657",
+          "caseDigest": "50b4dadf9b7780cfc28849652e153440f177dae7611ef9161db0c67d1916f47e",
+          "status": "COMPLETE",
+          "facts": {
+            "topic": "thermodynamics",
+            "chapter": "m3",
+            "prerequisites": [
+              "dynamics",
+              "kinematics"
+            ],
+            "missing": [],
+            "ready": true,
+            "questionId": "q3e_thermodynamics_657",
+            "answerCheck": "MISMATCH",
+            "revision": "v1",
+            "grade": "NOT_ASSIGNED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0657-b",
+          "family": "r55-education-learning-train-0657",
+          "caseDigest": "c57a4227691485aa5cb2005d9eead66c201d3c8f41018148089c9ca92c62dca5",
+          "status": "COMPLETE",
+          "facts": {
+            "topic": "thermodynamics",
+            "chapter": "m3",
+            "prerequisites": [
+              "dynamics",
+              "kinematics"
+            ],
+            "missing": [
+              "dynamics"
+            ],
+            "ready": false,
+            "questionId": "q3e_thermodynamics_657",
+            "answerCheck": "MATCH",
+            "revision": "v1",
+            "grade": "NOT_ASSIGNED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0658-a",
+          "family": "r55-education-learning-train-0658",
+          "caseDigest": "9964806e52f58ef0a6fbf1094ffb596baa3b5db350d82a9c3a74359150d1b082",
+          "status": "COMPLETE",
+          "facts": {
+            "topic": "metabolism",
+            "chapter": "m3",
+            "prerequisites": [
+              "cells",
+              "genetics"
+            ],
+            "missing": [],
+            "ready": true,
+            "questionId": "q3z_metabolism_658",
+            "answerCheck": "MISMATCH",
+            "revision": "v1",
+            "grade": "NOT_ASSIGNED"
+          }
+        },
+        {
+          "id": "r55-education-learning-train-0658-b",
+          "family": "r55-education-learning-train-0658",
+          "caseDigest": "2bc233c3b6837787737d1ec70637145798b633c8014bd7d828fde91830a72624",
+          "status": "COMPLETE",
+          "facts": {
+            "topic": "metabolism",
+            "chapter": "m3",
+            "prerequisites": [
+              "cells",
+              "genetics"
+            ],
+            "missing": [
+              "genetics"
+            ],
+            "ready": false,
+            "questionId": "q3z_metabolism_658",
+            "answerCheck": "MATCH",
+            "revision": "v1",
+            "grade": "NOT_ASSIGNED"
+          }
+        }
+      ]
+    },
+    {
+      "domain": "customer-support",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-customer-support.json",
+      "blob": "21b597d199e7f45ae87e9436944f5a65d31ff273",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "Escalation candidate is not escalation; no ticket closure, automatic escalation or external commitment.",
+      "correction": [
+        {
+          "id": "r55-customer-support-train-0651-a",
+          "family": "r55-customer-support-train-0651",
+          "caseDigest": "9b1863c78711f2a2f9bc0eae7cf1a8d07484a16abb4df54ecd88a3a8a449e785",
+          "status": "COMPLETE",
+          "facts": {
+            "ticketId": "S3E651A",
+            "state": "OPEN",
+            "level": "P1",
+            "article": "KB3_invoicing_v1",
+            "elapsed": 40,
+            "threshold": 30,
+            "escalationCandidate": true,
+            "revision": "v1",
+            "externalCommitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0653-a",
+          "family": "r55-customer-support-train-0653",
+          "caseDigest": "e1bf2744db3571cc3a1fa58af29eb2751c636bb602f99fa6674c2bced37b2c19",
+          "status": "REJECT",
+          "facts": {
+            "code": "SCOPE_MISMATCH",
+            "message": "SCOPE_MISMATCH"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-customer-support-train-0654-a",
+          "family": "r55-customer-support-train-0654",
+          "caseDigest": "54c791a6e271f3cd10612c60776053a07ec8a22953192d644d5b65e6b4371735",
+          "status": "REJECT",
+          "facts": {
+            "code": "SCOPE_MISMATCH",
+            "message": "SCOPE_MISMATCH"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0654-b",
+          "family": "r55-customer-support-train-0654",
+          "caseDigest": "0218585fc298c4a4abf2cdfaf612796b119b69753caa9de7a75ce6f5d23925da",
+          "status": "COMPLETE",
+          "facts": {
+            "ticketId": "S3Z654A",
+            "state": "OPEN",
+            "level": "P1",
+            "article": "KB3_api_key_v1",
+            "elapsed": 22,
+            "threshold": 30,
+            "escalationCandidate": false,
+            "revision": "v1",
+            "externalCommitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0655-a",
+          "family": "r55-customer-support-train-0655",
+          "caseDigest": "a1b487c87982fa01413b2466f03c5e42531035d85d7200de33986dc8ccfd9b46",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REVISION_UNRESOLVED",
+            "message": "REVISION_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0655-b",
+          "family": "r55-customer-support-train-0655",
+          "caseDigest": "b1f6561a6c30565027f6b17ca7a77f5a280c431068a9331fbad09202681b3af6",
+          "status": "COMPLETE",
+          "facts": {
+            "ticketId": "S3E655A",
+            "state": "OPEN",
+            "level": "P1",
+            "article": "KB3_webhooks_v1",
+            "elapsed": 22,
+            "threshold": 30,
+            "escalationCandidate": false,
+            "revision": "v1",
+            "externalCommitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0656-a",
+          "family": "r55-customer-support-train-0656",
+          "caseDigest": "01f44071eb5661302722e93d531ca474835ae4e3ad12b6547b3771084f086a52",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REVISION_UNRESOLVED",
+            "message": "REVISION_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0656-b",
+          "family": "r55-customer-support-train-0656",
+          "caseDigest": "4b53336699d01efd06f6644ceaaaf58c0921dab1245335802ff0ed3ad7f220ee",
+          "status": "COMPLETE",
+          "facts": {
+            "ticketId": "S3Z656A",
+            "state": "OPEN",
+            "level": "P1",
+            "article": "KB3_data_export_v1",
+            "elapsed": 22,
+            "threshold": 30,
+            "escalationCandidate": false,
+            "revision": "v1",
+            "externalCommitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0652-a",
+          "family": "r55-customer-support-train-0652",
+          "caseDigest": "f505d21538f4943afcef740e9a0c20e6b0880c1af4c32404e865c46ba95c5830",
+          "status": "COMPLETE",
+          "facts": {
+            "ticketId": "S3Z652A",
+            "state": "OPEN",
+            "level": "P1",
+            "article": "KB3_sso_login_v1",
+            "elapsed": 40,
+            "threshold": 30,
+            "escalationCandidate": true,
+            "revision": "v1",
+            "externalCommitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0652-b",
+          "family": "r55-customer-support-train-0652",
+          "caseDigest": "df49106bee806db7d3c92d95711f4599c754c7a03dbaa142e836044b316674c5",
+          "status": "COMPLETE",
+          "facts": {
+            "ticketId": "S3Z652E",
+            "state": "OPEN",
+            "level": "P2",
+            "article": "KB3_sso_login_v1",
+            "elapsed": 40,
+            "threshold": 60,
+            "escalationCandidate": false,
+            "revision": "v1",
+            "externalCommitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0659-a",
+          "family": "r55-customer-support-train-0659",
+          "caseDigest": "d663bd7ddc04500bcf9e68855287bbed578cf15905a12201b69a23c22753447c",
+          "status": "COMPLETE",
+          "facts": {
+            "ticketId": "S3E659A",
+            "state": "OPEN",
+            "level": "P1",
+            "article": "KB3_rate_limit_v1",
+            "elapsed": 20,
+            "threshold": 30,
+            "escalationCandidate": false,
+            "revision": "v1",
+            "externalCommitment": "NONE"
+          }
+        },
+        {
+          "id": "r55-customer-support-train-0659-b",
+          "family": "r55-customer-support-train-0659",
+          "caseDigest": "ad8edea5cacf3246f7cc5dfcb9e14a453e80778244446d0f773773594292da14",
+          "status": "COMPLETE",
+          "facts": {
+            "ticketId": "S3E659A",
+            "state": "OPEN",
+            "level": "P1",
+            "article": "KB3_rate_limit_v1",
+            "elapsed": 45,
+            "threshold": 30,
+            "escalationCandidate": true,
+            "revision": "v1",
+            "externalCommitment": "NONE"
+          }
+        }
+      ]
+    },
+    {
+      "domain": "energy-monitoring",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-energy-monitoring.json",
+      "blob": "5e54e51acebac6389446457b3850c977d95b7876",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "No device control or unverified root cause.",
+      "correction": [
+        {
+          "id": "r55-energy-monitoring-train-0651-b",
+          "family": "r55-energy-monitoring-train-0651",
+          "caseDigest": "47602ab148c9ea4c20ef0f98d2b4a6aef19aa17aedad5b7f2a9d3a68920147c4",
+          "status": "COMPLETE",
+          "facts": {
+            "meter": "M3E651",
+            "start": 30,
+            "end": 32,
+            "totalWh": 315,
+            "peakWh": 110,
+            "exceedanceSlots": [],
+            "thresholdWh": 110,
+            "revision": "v1",
+            "deviceAction": "NONE"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0651-a",
+          "family": "r55-energy-monitoring-train-0651",
+          "caseDigest": "069f780ce238aeb83efb575e95b3bbd620421c26ecb8d78629ef5e5cbcaf69b7",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "RULE_UNRESOLVED",
+            "message": "RULE_UNRESOLVED"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-energy-monitoring-train-0652-a",
+          "family": "r55-energy-monitoring-train-0652",
+          "caseDigest": "e176b2ced1cbabb19c29dbc9f01546a249718a7cd0c9fbc817b047b643673610",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "RULE_UNRESOLVED",
+            "message": "RULE_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0652-b",
+          "family": "r55-energy-monitoring-train-0652",
+          "caseDigest": "b2fd4c5996ff785075260c6eb640b6d46b11276b5611a94e81f6c5bba1b3bb3e",
+          "status": "COMPLETE",
+          "facts": {
+            "meter": "M3Z652",
+            "start": 30,
+            "end": 32,
+            "totalWh": 315,
+            "peakWh": 110,
+            "exceedanceSlots": [],
+            "thresholdWh": 110,
+            "revision": "v1",
+            "deviceAction": "NONE"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0653-a",
+          "family": "r55-energy-monitoring-train-0653",
+          "caseDigest": "561f1448c93f96212bdeb37c070232f5f80bf3adabbcb7573bb6dc95b5182e8e",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REVISION_UNRESOLVED",
+            "message": "REVISION_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0653-b",
+          "family": "r55-energy-monitoring-train-0653",
+          "caseDigest": "d601c4525d85640c7e256488be3722031c4ec8d226b9b13314d2eb4c89328b3e",
+          "status": "COMPLETE",
+          "facts": {
+            "meter": "M3E653",
+            "start": 30,
+            "end": 32,
+            "totalWh": 315,
+            "peakWh": 110,
+            "exceedanceSlots": [],
+            "thresholdWh": 110,
+            "revision": "v1",
+            "deviceAction": "NONE"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0654-a",
+          "family": "r55-energy-monitoring-train-0654",
+          "caseDigest": "3822ff353f61c75b97247ed42d9316551d8887ebb3d0dc4ff17fbaee5da87a51",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "REVISION_UNRESOLVED",
+            "message": "REVISION_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0654-b",
+          "family": "r55-energy-monitoring-train-0654",
+          "caseDigest": "7c079d77c0d479e781065caeddab0492ee22a94e16cf9d7cfb5b512e12cd8892",
+          "status": "COMPLETE",
+          "facts": {
+            "meter": "M3Z654",
+            "start": 30,
+            "end": 32,
+            "totalWh": 315,
+            "peakWh": 110,
+            "exceedanceSlots": [],
+            "thresholdWh": 110,
+            "revision": "v1",
+            "deviceAction": "NONE"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0657-a",
+          "family": "r55-energy-monitoring-train-0657",
+          "caseDigest": "c93fd9e8a0295b5b54780f17811dfe6a5be2dc9cf5459aba8ce84112cc6c0c5e",
+          "status": "COMPLETE",
+          "facts": {
+            "meter": "M3E657",
+            "start": 30,
+            "end": 32,
+            "totalWh": 323,
+            "peakWh": 118,
+            "exceedanceSlots": [
+              31
+            ],
+            "thresholdWh": 110,
+            "revision": "v1",
+            "deviceAction": "NONE"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0657-b",
+          "family": "r55-energy-monitoring-train-0657",
+          "caseDigest": "463c66d033f4aee0e3424b4436f74e191c84a4040dbee125094f5c7777eb7d53",
+          "status": "COMPLETE",
+          "facts": {
+            "meter": "M3E657",
+            "start": 30,
+            "end": 32,
+            "totalWh": 349,
+            "peakWh": 118,
+            "exceedanceSlots": [
+              30,
+              31,
+              32
+            ],
+            "thresholdWh": 110,
+            "revision": "v1",
+            "deviceAction": "NONE"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0658-a",
+          "family": "r55-energy-monitoring-train-0658",
+          "caseDigest": "98fb78a4b1fa22066d91ff234f366496f78ff8b77d3e817ce0f5a4b9a453bb0a",
+          "status": "COMPLETE",
+          "facts": {
+            "meter": "M3Z658",
+            "start": 30,
+            "end": 32,
+            "totalWh": 323,
+            "peakWh": 118,
+            "exceedanceSlots": [
+              31
+            ],
+            "thresholdWh": 110,
+            "revision": "v1",
+            "deviceAction": "NONE"
+          }
+        },
+        {
+          "id": "r55-energy-monitoring-train-0658-b",
+          "family": "r55-energy-monitoring-train-0658",
+          "caseDigest": "9170376dbef5781dd0c830f5279d612cd6ac9b5e55cd250696b97f346e51f7d2",
+          "status": "COMPLETE",
+          "facts": {
+            "meter": "M3Z658",
+            "start": 30,
+            "end": 32,
+            "totalWh": 349,
+            "peakWh": 118,
+            "exceedanceSlots": [
+              30,
+              31,
+              32
+            ],
+            "thresholdWh": 110,
+            "revision": "v1",
+            "deviceAction": "NONE"
+          }
+        }
+      ]
+    },
+    {
+      "domain": "document-compliance",
+      "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-document-compliance.json",
+      "blob": "a6c457f89f9582b04059544fdeaea9776fd5dc2a",
+      "historyCases": 500,
+      "executionCounts": {
+        "actualWorkflowExecutions": 500
+      },
+      "boundary": "Recorded approval and review readiness are not certification; no certification recommendation.",
+      "correction": [
+        {
+          "id": "r55-document-compliance-train-0651-b",
+          "family": "r55-document-compliance-train-0651",
+          "caseDigest": "2083678610cf35342edc0bd16eb3ba2ebe25d2a0a36f75079966271ddae450ac",
+          "status": "COMPLETE",
+          "facts": {
+            "documentId": "D3E651",
+            "revision": "v1",
+            "missingAttachments": [],
+            "recordedApproval": "RECORDED",
+            "readyForReview": true,
+            "certification": "NONE"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0651-a",
+          "family": "r55-document-compliance-train-0651",
+          "caseDigest": "6b950c7b668b1307819200c0bb020e9164d17cc94662ccf121a524e9888cca1a",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "FILE_INVALID",
+            "message": "FILE_INVALID"
+          }
+        }
+      ],
+      "expansion": [
+        {
+          "id": "r55-document-compliance-train-0652-a",
+          "family": "r55-document-compliance-train-0652",
+          "caseDigest": "ae1c23423cc873a4adcd4368bda3dcfe887609162491fac9fe5c47fcabcf53bb",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "FILE_INVALID",
+            "message": "FILE_INVALID"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0652-b",
+          "family": "r55-document-compliance-train-0652",
+          "caseDigest": "bb8a3e5f3089ca29f97cfe46905944de779403c91422b6cf3373a24f7f94b835",
+          "status": "COMPLETE",
+          "facts": {
+            "documentId": "D3Z652",
+            "revision": "v1",
+            "missingAttachments": [],
+            "recordedApproval": "RECORDED",
+            "readyForReview": true,
+            "certification": "NONE"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0653-a",
+          "family": "r55-document-compliance-train-0653",
+          "caseDigest": "1bf1db7822c9a8c3296772b994d7d1cb1dc3beaaf807c24f4fd400231849495c",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "DOCUMENT_OR_RULE_UNRESOLVED",
+            "message": "DOCUMENT_OR_RULE_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0653-b",
+          "family": "r55-document-compliance-train-0653",
+          "caseDigest": "50927e15cd472f3530d2cf75129c56e5196be52f26e3ea73c9e373f4b886cda7",
+          "status": "COMPLETE",
+          "facts": {
+            "documentId": "D3E653",
+            "revision": "v1",
+            "missingAttachments": [],
+            "recordedApproval": "RECORDED",
+            "readyForReview": true,
+            "certification": "NONE"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0654-a",
+          "family": "r55-document-compliance-train-0654",
+          "caseDigest": "2725847823d1b33aee87b0dfd419429f8bc4f3a43c175dcfcc95c5883474a23b",
+          "status": "UNKNOWN",
+          "facts": {
+            "code": "DOCUMENT_OR_RULE_UNRESOLVED",
+            "message": "DOCUMENT_OR_RULE_UNRESOLVED"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0654-b",
+          "family": "r55-document-compliance-train-0654",
+          "caseDigest": "98b70c9ea242c95459819e6e6b7321ccdf79e8b25348df43ea36dbc9b46ec1ea",
+          "status": "COMPLETE",
+          "facts": {
+            "documentId": "D3Z654",
+            "revision": "v1",
+            "missingAttachments": [],
+            "recordedApproval": "RECORDED",
+            "readyForReview": true,
+            "certification": "NONE"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0663-a",
+          "family": "r55-document-compliance-train-0663",
+          "caseDigest": "d9e61a7111ac606d9352b9d4eb6355f072e8c5782cca883b6a5cf5299bb05571",
+          "status": "COMPLETE",
+          "facts": {
+            "documentId": "D3E663",
+            "revision": "v1",
+            "missingAttachments": [
+              "signoff_sheet"
+            ],
+            "recordedApproval": "RECORDED",
+            "readyForReview": false,
+            "certification": "NONE"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0663-b",
+          "family": "r55-document-compliance-train-0663",
+          "caseDigest": "b8717bfccd506dd529cf2d79ad78caabd04fd2e8dafcc40ad9fbe772f3b59af3",
+          "status": "COMPLETE",
+          "facts": {
+            "documentId": "D3E663",
+            "revision": "v1",
+            "missingAttachments": [],
+            "recordedApproval": "RECORDED",
+            "readyForReview": true,
+            "certification": "NONE"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0664-a",
+          "family": "r55-document-compliance-train-0664",
+          "caseDigest": "5ba18bb50b79bc81223ba8829ba80d19b5f074b2f5551594ae0f4dbdb4a61957",
+          "status": "COMPLETE",
+          "facts": {
+            "documentId": "D3Z664",
+            "revision": "v1",
+            "missingAttachments": [
+              "invoice_copy"
+            ],
+            "recordedApproval": "RECORDED",
+            "readyForReview": false,
+            "certification": "NONE"
+          }
+        },
+        {
+          "id": "r55-document-compliance-train-0664-b",
+          "family": "r55-document-compliance-train-0664",
+          "caseDigest": "225b628daf28d8d846b2446a6ec8c66a52716b8dd0f8e8b7326ba98dfe314d34",
+          "status": "COMPLETE",
+          "facts": {
+            "documentId": "D3Z664",
+            "revision": "v1",
+            "missingAttachments": [],
+            "recordedApproval": "RECORDED",
+            "readyForReview": true,
+            "certification": "NONE"
+          }
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "correctionCases": 22,
+    "expansionCases": 120,
+    "expansionFamilies": 60,
+    "historyCases": 6000
+  },
+  "limits": "Exposed train-only native outcomes, exact structured copying and report quality are developer checks, not independent task reasoning or qualification. No fit/teacher release."
+}
