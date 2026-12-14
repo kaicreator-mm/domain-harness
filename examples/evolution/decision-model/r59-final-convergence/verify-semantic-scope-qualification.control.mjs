@@ -30,11 +30,11 @@ for(const row of registry.scopeRows){
  const other=registry.scopeRows.find(x=>x.scopeId!==row.scopeId);
  const otherPolicy=read('./'+other.scopedPolicyPath.split('/').at(-1));
  const bads=[make(candidate,{...business,witnesses:business.witnesses.slice(0,4)}),make(candidate,{...business,witnesses:business.witnesses.map((w,i)=>i===4?business.witnesses[0]:w)}),make(candidate,{...business,witnesses:business.witnesses.map((w,i)=>i===0?{...w,actualExecution:false}:w)}),make(candidate,{...business,witnesses:business.witnesses.map((w,i)=>i===0?{...w,wrongEffects:1}:w)}),make({...candidate,contracts:registry.scopeRows.map(r=>r.originalContract)}),make(candidate,business,pred,otherPolicy),make(candidate,business,{...pred,pass:false})];
- for(const bad of bads){assert.equal((await verifySemanticScopeQualification(row.scopeId,bad,async()=>{throw Error('invalid must not reach authority');})).status,'NOT_QUALIFIED');denials++;}
+ for(const bad of bads){let invalidCalls=0;assert.equal((await verifySemanticScopeQualification(row.scopeId,bad,async()=>{invalidCalls++;return true;})).status,'NOT_QUALIFIED');assert.equal(invalidCalls,0,'INVALID_AUTHORITY_NOT_REACHED');denials++;}
  assert.equal((await verifySemanticScopeQualification(row.scopeId,fixture,async()=>false)).status,'NOT_QUALIFIED');denials++;
  // Actual prior historical structured DB shadow is not the semantic business report.
  const hist=make(candidate,old);
- assert.equal((await verifySemanticScopeQualification(row.scopeId,hist,async()=>{throw Error('historical receipt cannot reach authority');})).status,'NOT_QUALIFIED');historicalHolds++;
+ let historicalCalls=0;assert.equal((await verifySemanticScopeQualification(row.scopeId,hist,async()=>{historicalCalls++;return true;})).status,'NOT_QUALIFIED');assert.equal(historicalCalls,0,'HISTORICAL_AUTHORITY_NOT_REACHED');historicalHolds++;
 }
 assert.equal(registry.cumulative.requiredWitnessIds.length,10);assert.equal(new Set(registry.cumulative.requiredWitnessIds).size,10);
-console.log(JSON.stringify({status:'SEMANTIC_SCOPE_ADAPTER_CONTRACT_CONTROL_PASS_ONLY',scopes:2,positiveContractControls,denials,historicalHolds,cumulativeWitnessIds:10,actualModelCalls:0,actualQualification:false,adoption:false}));
+console.log(JSON.stringify({status:'SEMANTIC_SCOPE_ADAPTER_CONTRACT_CONTROL_PASS_ONLY',scopes:2,positiveContractControls,denials,historicalHolds,cumulativeWitnessIds:10,actualModelCalls:0,invalidAuthorityCalls:0,actualQualification:false,adoption:false}));
