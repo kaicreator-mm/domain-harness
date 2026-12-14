@@ -33,7 +33,8 @@
     },
     {
       "id": "C01",
-      "status": "READY_DIRECT_MAINTENANCE_PROFILE_REFERENCE_AND_ACTUAL_VALIDATION"
+      "status": "ACTUAL_RFE_CONFIG_REFERENCE_PROJECTION_PASS_ORIGINAL_DEPENDENCIES_PENDING",
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-rfe-reference-receipt.json"
     },
     {
       "id": "Z01",
@@ -57,7 +58,7 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 1/8 only; Owner-approved scoped procedural amendment removes separate human/agent approval waits, retains all actual objective quality, isolation and platform constraints; no new qualification, fit or adoption claimed.",
+  "note": "R00 only delivered 1/8. C01 actual bounded config reference/projection pass, no model Q or original M04-T closure; RFE process active, actual original dependencies and platform constraints retained.",
   "simulatedWitnessAmendment": {
     "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
     "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
