@@ -73,7 +73,7 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 delivered 1/8; two original semantic reference candidate panels created and projected using exact existing adapter; actual candidate eligibility/evaluation and business gates remain. No procedural review wait, no new Q/adoption.",
+  "note": "Original R59 progress frozen at 1/8, not converted to pass. Owner-directed rapid scoped engineering closeout active: E00 done, E01 integration/version/build/CI and E02 final scoped closure remain; 20 open original obligations transferred to #1876, M03-LA negative terminal retained.",
   "simulatedWitnessAmendment": {
     "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
     "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
@@ -277,5 +277,48 @@
       "modelAttempt": "PLATFORM_BLOCKED_BEFORE_EXECUTION_NOT_RETRIED",
       "newModelResponses": 0
     }
+  },
+  "rapidCloseout": {
+    "status": "ACTIVE_RESEARCH_ENGINEERING_SCOPE",
+    "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_RAPID_CLOSEOUT.json",
+    "commit": "9f1d94a5ce33d3a59011ed5f4fc998c3d550cd15",
+    "blob": "9a246f7def3dfda48a94aa4966275770c606027a",
+    "successorIssue": 1876,
+    "transferredOpen": 20,
+    "optionalNegativeRetained": 1,
+    "legacyR59Frozen": true,
+    "complete": 1,
+    "total": 3,
+    "tasks": [
+      {
+        "id": "E00",
+        "name": "Freeze scoped deliverables and transfer research obligations",
+        "depends": [],
+        "status": "COMPLETE_SCOPED",
+        "evidence": "#1876, exact 20 open obligation transfer and one retained negative disposition; R58 11/11 inherited."
+      },
+      {
+        "id": "E01",
+        "name": "Integrate existing engineering package and prepare release version",
+        "depends": [
+          "E00"
+        ],
+        "status": "PENDING",
+        "exit": "Check retained entrypoints and packaging, version consistency (root currently 0.11.9), no default unqualified route, scope-accurate release notes; fix only concrete build/runtime defects. Run existing npm verify and Woodpecker exact-head CI once; no model research or separate reviewer loops."
+      },
+      {
+        "id": "E02",
+        "name": "Close scoped engineering delivery",
+        "depends": [
+          "E01"
+        ],
+        "status": "PENDING",
+        "exit": "Verify actual passing retained engineering checks at final head, record precise package/commit and exclusions, close scoped engineering delivery; separate publication authorization and normal release process. No production or model qualification claim."
+      }
+    ],
+    "qualification": false,
+    "adoption": false,
+    "production": false,
+    "release": false
   }
 }
