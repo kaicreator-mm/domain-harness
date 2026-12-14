@@ -1,0 +1,106 @@
+{
+  "schema": "dh-r59-c01-maintenance-preflight/v1",
+  "sourceHead": "8a50feb7e91ff61b568c01dfad7112160845af1e",
+  "status": "DEV_TEMPLATE_PREFLIGHT_PASS_NOT_M04_T_COMPLETE",
+  "sourcePins": {
+    "examples/evolution/decision-model/compile-domain.mjs": "e2d4111a0149b3cb713294ffa0fa2f2d0c895be5",
+    "examples/evolution/decision-model/test-compile-domain.mjs": "3d7d336e781c0185b3d4377680167db199fe800f",
+    "examples/evolution/decision-model/DOMAIN_TRAINING_TEMPLATE.md": "fcedf3a03a2f520a57affb36a8824253f8905fdb",
+    "examples/evolution/decision-model/r58-design/x01-toolchain-and-legacy-handoff.json": "42662af6dd62016d32a1541ab72b495ae48772fa"
+  },
+  "compilerUnchanged": true,
+  "compilerSha256": "375542d5ce2b622b850efdcc58d422524b967462d9da7a8123828a8f0b683b54",
+  "testSha256": "60ee169325565d24a9ab639a53b621b47671a7f64b6c29855c3a3a4e1358a405",
+  "runtime": "Node v24.21.0 CPU aliyun-sg temporary build only",
+  "gatewayJob": "job_01M9SHJRQW00R35DKGYW35553P",
+  "baselineTests": {
+    "passed": 5,
+    "total": 5
+  },
+  "newTests": {
+    "passed": 5,
+    "total": 5,
+    "cases": 6,
+    "families": 6,
+    "labels": {
+      "inspect": 2,
+      "repair": 1,
+      "replace": 1,
+      "abstain": 2
+    },
+    "planSha256": "6931d1e201305f9289b1b38fa851ad39172aa67049e3bddad931b8a1d202e1dc",
+    "trainSha256": "cca8bf4035b742349b85810edf7bba966e5911067e939c9b979e07a77b8783e6",
+    "logSha256": "8965784ec5b813eda5fefd15fb4042a226f45e0ef9d11a6c7a0b222dee1bfd18"
+  },
+  "referenceAuthority": "Developer-authored synthetic fixture only; no independent author/qualification/actual business data; compiler ACCEPTED field is a test input, not actual seal",
+  "remaining": [
+    "Independent task reference for applicable third distinct contract",
+    "Actual M04-B2/M04-L2 applicable development receipts",
+    "M07 post-adoption feedback/rollback method closure"
+  ],
+  "otherGaps": [
+    "A01 original actual business witness/Q/adoption",
+    "A02 admitted exact DM2 candidate and original actual tool result consumption",
+    "A03 actual purpose necessity and provider authority",
+    "B01 actual mixed/route evidence",
+    "B02 exact adoption before future task collection"
+  ],
+  "experience": [
+    {
+      "id": "R59-CONTROLLER-01",
+      "result": "READBACK_PASS",
+      "evidence": "PR 8a50feb and #1847/7681595709; exact active ledger pins",
+      "lesson": "Start from live PR not stale prior approval head."
+    },
+    {
+      "id": "R59-CONTROLLER-02",
+      "result": "GATEWAY_READY",
+      "evidence": "job_01M9SHESZ000EVMABY5BSB21WF",
+      "lesson": "Use jump host for temporary CPU build only."
+    },
+    {
+      "id": "R59-C01-01",
+      "result": "FAILED_METADATA_CONTENT_DECODE",
+      "detail": "GitHub contents API default content field empty; JSONDecodeError",
+      "lesson": "Use pinned raw git blob API for canonical large JSON."
+    },
+    {
+      "id": "R59-C01-02",
+      "result": "RECOVERED_CANONICAL_GATE_READ",
+      "evidence": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+      "lesson": "Original exitEvidence governs, not shortened overlay."
+    },
+    {
+      "id": "R59-C01-03",
+      "result": "SOURCE_REUSE_CHECK",
+      "evidence": "Pinned X01/template/compiler/test sources; tree read untruncated; no holdout payload",
+      "lesson": "Extend existing third maintenance fixture with configuration only; keep independent reference distinct."
+    },
+    {
+      "id": "R59-C01-04",
+      "result": "PASS_BASELINE_5_OF_5",
+      "evidence": "job_01M9SHJRQW00R35DKGYW35553P",
+      "lesson": "Baseline unaffected before adding fresh fixture."
+    },
+    {
+      "id": "R59-C01-05",
+      "result": "PASS_NEW_5_OF_5",
+      "evidence": "job_01M9SHJRQW00R35DKGYW35553P",
+      "lesson": "Compiler respects eligible subset, rejects stale/seal/leakage/duplicate; no model inference claimed."
+    },
+    {
+      "id": "R59-EXPERIENCE-02",
+      "result": "INDEX_AND_OVERLAY_READ",
+      "evidence": [
+        "job_01M9SHKBPM00PSZNDRNRFV5ZY6",
+        "job_01M9SHKR1500QA1ASZ4X6FRDV0",
+        "job_01M9SHM3YE00VDXF0HQFPQ3FGV",
+        "job_01M9SHN5AT003MCNTCJQQJ3CWF"
+      ],
+      "lesson": "Preserve source records, select disjoint lookups, retain six unavailable attempts."
+    }
+  ],
+  "production": false,
+  "adoption": false,
+  "release": false
+}
