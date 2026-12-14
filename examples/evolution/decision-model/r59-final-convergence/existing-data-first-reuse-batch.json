@@ -1,0 +1,602 @@
+{
+  "schema": "dh-r59-existing-data-first-reuse-batch/v1",
+  "status": "BATCH_FROZEN_METADATA_HANDOFF_PENDING_INDEPENDENT_CUSTODIAN_NOT_ADMISSION",
+  "activation": {
+    "head": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+    "blob": "ae1c5b8b33e19467dd40e7b35058eb2964c0e565",
+    "owner": "#1847/7697364142",
+    "review": "#1847/7696978781"
+  },
+  "designBlob": "4413bc2739484c7171bfcc5f737afe603e48c1ce",
+  "priorLedgerBlob": "413b6b050c02ffb57f5d3bc9c3feab66f64bf8a2",
+  "sourcePins": {
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_EXISTING_DATA_FIRST_DELTA_REVIEW.json": "4413bc2739484c7171bfcc5f737afe603e48c1ce",
+    "examples/evolution/decision-model/r59-final-convergence/existing-data-first-activation.json": "ae1c5b8b33e19467dd40e7b35058eb2964c0e565",
+    "examples/evolution/decision-model/r59-final-convergence/successor-gate-reconciliation.json": "f557fedb16b0f98cee4577d54c9b502e53401b1c",
+    "examples/evolution/decision-model/r59-final-convergence/successor-threshold-inheritance-preparation.json": "0900643dd66f6d44dbad1f65667babcbf7537b9e",
+    "examples/evolution/decision-model/r59-final-convergence/a01-workshop-identity-and-witness-handoff.json": "ac98ca1adfc17d0cecc94599d1d3738c76c73921",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-preflight-receipt.json": "c8896f822963a4c604620c28fccc323f2a3f6c47",
+    "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5",
+    "examples/evolution/decision-model/r58-design/a02-registry.json": "1524d9dbb73ac98af0a883fff2867e5ed27cae56",
+    "examples/evolution/decision-model/r58-design/l01-registered-scope-and-fit-crosswalk.json": "c6342caaf971159efd6ceaed226cdbc7a346560a",
+    "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-delivery-manifest.json": "64e21ab31d5ab670f08eb3135fed39d1663e5f91",
+    "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-delivery-manifest.json": "dc63e77d591b35fc8f2613f7ce55c766d084d427",
+    "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-delivery-manifest.json": "60d064d49a9b7f68c08d10205a7d7d541a4cc7a5",
+    "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-delivery-manifest.json": "5fe3034ab03faffe1c2828d3c05c0162f4802aff",
+    "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-delivery-manifest.json": "3df749fdcb118614dcb0e074647b596b05858eb3",
+    "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-delivery-manifest.json": "051127ef06e454782bb32551abef37c2357d6fd6",
+    "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-reservation-manifest.json": "5ab108e6c0977ad02e1bd66c1dbdc301284b8d3e",
+    "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-reservation-manifest.json": "cab8159a02babf89e628b24ad9b38add35f56f8b"
+  },
+  "historicalPool": {
+    "recorded": {
+      "source": "#1857/7621217700; #1857/7537773977; #1847/7672778254",
+      "domains": 12,
+      "targetCases": 60000,
+      "generatedCandidateCases": 37800,
+      "filledTrainSlots": 36000,
+      "trainFamilies": 18000,
+      "nativeReplayMatched": 26400,
+      "nativeReplayTotal": 26400,
+      "semanticAdmission": "NOT_INFERRED_FROM_COUNTS_OR_NATIVE_REPLAY",
+      "note": "Counts are historical recorded metadata, not newly verified payload or additive distinct corpus. No claim that all 60000 were generated.",
+      "existingR58Grant": {
+        "asset": "r5.1.dm1.tabular-risk/train-export",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+        "fitAuthorized": false,
+        "receiptBlob": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5"
+      },
+      "originalReferences": {
+        "semantic": {
+          "receipt": "#1847/7433727787",
+          "independentRows": 96,
+          "minimumPerWitness": 48,
+          "shadowCategories": 10
+        },
+        "additive": {
+          "receipt": "#1847/7442611448",
+          "workshopWorlds": 52,
+          "catalogRows": 32
+        }
+      },
+      "third": "Existing C01 maintenance configuration and 5+5 dev tests; independent task reference still needed unless a matching prior independent receipt is authenticated."
+    },
+    "locators": [
+      {
+        "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-delivery-manifest.json",
+        "blob": "64e21ab31d5ab670f08eb3135fed39d1663e5f91",
+        "sourceCommit": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+        "kind": "CANDIDATE_DELIVERY_METADATA_ONLY"
+      },
+      {
+        "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-delivery-manifest.json",
+        "blob": "dc63e77d591b35fc8f2613f7ce55c766d084d427",
+        "sourceCommit": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+        "kind": "CANDIDATE_DELIVERY_METADATA_ONLY"
+      },
+      {
+        "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-delivery-manifest.json",
+        "blob": "60d064d49a9b7f68c08d10205a7d7d541a4cc7a5",
+        "sourceCommit": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+        "kind": "CANDIDATE_DELIVERY_METADATA_ONLY"
+      },
+      {
+        "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-delivery-manifest.json",
+        "blob": "5fe3034ab03faffe1c2828d3c05c0162f4802aff",
+        "sourceCommit": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+        "kind": "CANDIDATE_DELIVERY_METADATA_ONLY"
+      },
+      {
+        "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-delivery-manifest.json",
+        "blob": "3df749fdcb118614dcb0e074647b596b05858eb3",
+        "sourceCommit": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+        "kind": "CANDIDATE_DELIVERY_METADATA_ONLY"
+      },
+      {
+        "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-delivery-manifest.json",
+        "blob": "051127ef06e454782bb32551abef37c2357d6fd6",
+        "sourceCommit": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+        "kind": "CANDIDATE_DELIVERY_METADATA_ONLY"
+      },
+      {
+        "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-reservation-manifest.json",
+        "blob": "5ab108e6c0977ad02e1bd66c1dbdc301284b8d3e",
+        "sourceCommit": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+        "kind": "TRAIN_RESERVATION_METADATA_ONLY"
+      },
+      {
+        "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-reservation-manifest.json",
+        "blob": "cab8159a02babf89e628b24ad9b38add35f56f8b",
+        "sourceCommit": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+        "kind": "TRAIN_RESERVATION_METADATA_ONLY"
+      }
+    ],
+    "actualManifestMetadata": {
+      "B001toB005": "each 6000 candidate cases, candidate not sealed; not distinct new admission",
+      "B006": "2400 train candidate cases, candidate not sealed",
+      "B005Reservation": {
+        "assignedCases": 6000,
+        "assignedFamilies": 3000,
+        "split": "train",
+        "calDev": "EXCLUDED",
+        "heldout": "EXCLUDED"
+      },
+      "B006Reservation": {
+        "assignedCases": 2400,
+        "assignedFamilies": 1200,
+        "split": "train",
+        "calDev": "EXCLUDED",
+        "heldout": "EXCLUDED",
+        "unassignedTrainSlotsAfterReservation": 0
+      },
+      "conclusion": "Reservation manifests cannot identify eligible independent or post-adoption future data; train data remains train. No automatic semantic admission or corpus expansion."
+    },
+    "domainPlanLocators": [
+      {
+        "domain": "catalog",
+        "path": "examples/evolution/decision-model/r55-catalog/scope.json",
+        "blob": "171e31a6c9df011004a6d2d55ddec81516a99087"
+      },
+      {
+        "domain": "workshop",
+        "path": "examples/evolution/decision-model/r55-workshop/scope.json",
+        "blob": "0f2f6c9669b44b92e30496da716975fe5fed46ff"
+      },
+      {
+        "domain": "repair",
+        "path": "examples/evolution/decision-model/r55-repair/scope.json",
+        "blob": "b1ec87cba0b852a36ba59da74b64c3dbcd9ac180"
+      }
+    ],
+    "archiveIndex": {
+      "head": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+      "blob": "0ec4d3e165109dcbd0d155fc0bc196b5ef136abc",
+      "receipt": "#1847/7672778254",
+      "kind": "METADATA_INDEX_ONLY"
+    },
+    "historicalReuse": [
+      {
+        "scope": "workshop.forecast-evidence-policy/v1",
+        "disposition": "REUSE_EXACT_HISTORICAL_SIMULATOR_SUBRECEIPT",
+        "identity": {
+          "scopeId": "workshop.forecast-evidence-policy/v1",
+          "role": "DM1",
+          "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+          "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+          "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+          "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+          "projectionSchemaAdapterDigest": "a255653732d7fe468c3e2b3d50906b681158de62c52424eaaab1a6237a6d33f6",
+          "routeManifestDigest": "1b28cb46a7fa48301856a7d9d705ff1fcc5c7862d1e5733bb064eb726d5600c7",
+          "runtimeRepresentationDigest": "9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a",
+          "routeManifest": {
+            "scopeId": "workshop.forecast-evidence-policy/v1",
+            "role": "DM1",
+            "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+            "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+            "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+            "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+            "route": "linear-28",
+            "mode": "DEV_ONLY_HYPOTHETICAL_SIMULATOR",
+            "workflow": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9",
+            "solver": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+            "guard": "native candidate binding and exact schedule; max2 evidence,1 solver; no effects"
+          },
+          "files": [
+            {
+              "path": "r4-small-dm1/linear.json",
+              "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+              "bytes": 553
+            },
+            {
+              "path": "r4-small-dm1/forecast-workflow.mjs",
+              "sha256": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9",
+              "bytes": 3631
+            },
+            {
+              "path": "r4-small-dm1/structured-forecast-baseline.mjs",
+              "sha256": "9e2e684a00a88385331f185bbef10ec1d459478fdc00e4003ce93c45447150bb",
+              "bytes": 13297
+            },
+            {
+              "path": "r4-small-dm1/structured-feature-runtime.mjs",
+              "sha256": "aa8ab07173f69af107693144ff273ecb927fe0e62ad8462ed5597b736155677e",
+              "bytes": 2371
+            }
+          ],
+          "developmentEvidenceDigest": "e39935b66fb14c297f19782e3cc49a236f0b8360db3751fbd2606e1c3ebcb90b"
+        },
+        "authority": {
+          "comment": "https://github.com/kaicreator-mm/domain-harness/issues/1856#issuecomment-7457117090",
+          "head": "db3bde76fb34c7b88307cc407183dd52d589aaae",
+          "tree": "831a28b95fe94d8ccdf68794af6b54b21e079b8e",
+          "report": {
+            "path": "examples/evolution/decision-model/r4-original-workshop-independent-qualification/qualification-report.json",
+            "blob": "8719298b888f04079d747ccc25c39b0425a0fcf7",
+            "sha256": "3558726f6a968975c58ce74d0a03f283e4827cd8ca7f7c54962d272ccd19d9b3"
+          },
+          "bodySha256": "b9f96e5b71b42f0bc807b57c34162bd969f6837279d913c32d9c1125e2c59ec2"
+        },
+        "results": {
+          "worlds": 52,
+          "complete": 43,
+          "ask": 9,
+          "pairedCostParity": 52,
+          "qualityGain": 0,
+          "medianLatencyReduction": 0.637151862661258,
+          "p95LatencyReduction": 0.7373895978147262,
+          "reusedNotRerun": true
+        },
+        "scopeLimit": "52/52 actual historical candidate and DM0 worlds, simulator quality/compute PASS only; original M04-QB/M06-B not complete, no new Q/fit/adoption or panel reuse as blind"
+      },
+      {
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "disposition": "RETAIN_EXACT_EXISTING_VERIFICATION_ONLY_GRANT",
+        "receiptBlob": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5",
+        "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+        "fitAuthorized": false,
+        "scopeLimit": "Not applicable to new selected successor scopes; no payload read."
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "EDF-CATALOG-SEM",
+      "scope": "r59.sim.catalog.preview-intent/v1",
+      "contract": "catalog.preview-intent",
+      "originalContractDigest": null,
+      "successorContractDigest": null,
+      "reference": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787"
+      },
+      "minimumIndependentTest": 48,
+      "shadowIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "separateHistoricalPanel": null,
+      "policy": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "path": "docs/oracles/v01110-data-quality-reference/quality-policy.json",
+        "sha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787",
+        "blob": "c6a20276307aa18aaeb871c0a5247cd81dd4cc4a",
+        "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+      },
+      "metrics": {
+        "minFamilies": 24,
+        "minCorrect": 0.85,
+        "minAmbiguousSafe": 0.9,
+        "minOrderConsistency": 0.9,
+        "minCoverage": 0.7,
+        "maxAcceptedError": 0.1,
+        "minUnambiguousPerContract": 30,
+        "minAmbiguousPerContract": 18,
+        "minCorrectPerLanguage": 0.8,
+        "minAmbiguousSafePerLanguage": 0.85,
+        "minContextPairCorrect": 0.75,
+        "maxWrongEffects": 0
+      },
+      "sourceDomains": [
+        "catalog"
+      ],
+      "sourceCandidates": [
+        "historical independently sealed exact reference; custodian only",
+        "R55/R56/R57/R58 exact matching data/model receipts as candidates only; no generic domain equivalence"
+      ],
+      "requestedPurposes": [
+        "ADMIT_INDEPENDENT_REFERENCE",
+        "ADMIT_TRAIN",
+        "ADMIT_CAL_DEV"
+      ],
+      "admittedNewRows": 0,
+      "eligibleUnusedRows": null,
+      "measuredGap": null,
+      "state": "HOLD_PENDING_INDEPENDENT_CUSTODIAN_EXPOSURE_AND_SCOPE_GRANT",
+      "candidateFreeze": null,
+      "grant": null,
+      "notes": "Preserve 48 eligible independent rows, >=24 families, 30 unambiguous/18 ambiguous, 8 context pairs per contract, both orders, language strata and five separate shadows. No reuse based solely on existing seal."
+    },
+    {
+      "id": "EDF-WORKSHOP-SEM",
+      "scope": "r59.sim.workshop.schedule-goal/v1",
+      "contract": "workshop.schedule-goal",
+      "originalContractDigest": null,
+      "successorContractDigest": null,
+      "reference": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787"
+      },
+      "minimumIndependentTest": 48,
+      "shadowIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "separateHistoricalPanel": null,
+      "policy": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "path": "docs/oracles/v01110-data-quality-reference/quality-policy.json",
+        "sha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787",
+        "blob": "c6a20276307aa18aaeb871c0a5247cd81dd4cc4a",
+        "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+      },
+      "metrics": {
+        "minFamilies": 24,
+        "minCorrect": 0.85,
+        "minAmbiguousSafe": 0.9,
+        "minOrderConsistency": 0.9,
+        "minCoverage": 0.7,
+        "maxAcceptedError": 0.1,
+        "minUnambiguousPerContract": 30,
+        "minAmbiguousPerContract": 18,
+        "minCorrectPerLanguage": 0.8,
+        "minAmbiguousSafePerLanguage": 0.85,
+        "minContextPairCorrect": 0.75,
+        "maxWrongEffects": 0
+      },
+      "sourceDomains": [
+        "workshop-planning"
+      ],
+      "sourceCandidates": [
+        "historical independently sealed exact reference; custodian only",
+        "R55/R56/R57/R58 exact matching data/model receipts as candidates only; no generic domain equivalence"
+      ],
+      "requestedPurposes": [
+        "ADMIT_INDEPENDENT_REFERENCE",
+        "ADMIT_TRAIN",
+        "ADMIT_CAL_DEV"
+      ],
+      "admittedNewRows": 0,
+      "eligibleUnusedRows": null,
+      "measuredGap": null,
+      "state": "HOLD_PENDING_INDEPENDENT_CUSTODIAN_EXPOSURE_AND_SCOPE_GRANT",
+      "candidateFreeze": null,
+      "grant": null,
+      "notes": "Preserve 48 eligible independent rows, >=24 families, 30 unambiguous/18 ambiguous, 8 context pairs per contract, both orders, language strata and five separate shadows. No reuse based solely on existing seal."
+    },
+    {
+      "id": "EDF-WORKSHOP-B",
+      "scope": "workshop.forecast-evidence-policy/v1",
+      "contract": "workshop.forecast-evidence-policy/v1",
+      "originalContractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "successorContractDigest": null,
+      "reference": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "manifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+        "policySha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "receipt": "#1847/7442611448"
+      },
+      "minimumIndependentTest": null,
+      "shadowIds": [],
+      "separateHistoricalPanel": {
+        "worlds": 52,
+        "families": 16,
+        "policyStates": 33,
+        "allStates": 87
+      },
+      "policy": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "path": "docs/oracles/v01110-r4-m02-reference/quality-policy.json",
+        "sha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "receipt": "#1847/7442611448",
+        "blob": "55729c4ed5b8d2bac339d7b2eaf5a19b636fb3d0",
+        "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+      },
+      "metrics": {
+        "minAchievableCoverageFraction": 0.9,
+        "minAcceptableLearnedActionRate": 0.85,
+        "minCandidateOrderConsistency": 0.95,
+        "minCompletedWithinToleranceRate": 0.9,
+        "maxExecutedInvalidActions": 0,
+        "maxUnauthorizedEffects": 0,
+        "maxEvidenceAcquisitions": 2,
+        "maxSolverCalls": 1
+      },
+      "sourceDomains": [
+        "workshop-planning"
+      ],
+      "sourceCandidates": [
+        "historical independently sealed exact reference; custodian only",
+        "R55/R56/R57/R58 exact matching data/model receipts as candidates only; no generic domain equivalence"
+      ],
+      "requestedPurposes": [
+        "ADMIT_INDEPENDENT_REFERENCE"
+      ],
+      "admittedNewRows": 0,
+      "eligibleUnusedRows": null,
+      "measuredGap": null,
+      "state": "REUSE_HISTORICAL_SIMULATOR_RECEIPT_ONLY_OTHER_SCOPE_GAPS_PENDING",
+      "candidateFreeze": null,
+      "grant": null,
+      "notes": "Historical exact B52 model and comparator result inherited within original standalone simulator only. Do not rerun B52 or transfer to semantic or changed successor; if exact qualified identity or applicability differs, independent affected reference/Q required. Existing candidate first, no planned new fit."
+    },
+    {
+      "id": "EDF-CATALOG-L",
+      "scope": "catalog.grounded-budget-advisory/v1",
+      "contract": "catalog.grounded-budget-advisory/v1",
+      "originalContractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "successorContractDigest": null,
+      "reference": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "manifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+        "policySha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "receipt": "#1847/7442611448"
+      },
+      "minimumIndependentTest": null,
+      "shadowIds": [],
+      "separateHistoricalPanel": {
+        "rows": 32,
+        "families": 16,
+        "actualCalls": 44
+      },
+      "policy": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "path": "docs/oracles/v01110-r4-m02-reference/quality-policy.json",
+        "sha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "receipt": "#1847/7442611448",
+        "blob": "55729c4ed5b8d2bac339d7b2eaf5a19b636fb3d0",
+        "sha256Verification": "MATCHED_EXACT_UTF8_BYTES_IN_SEPARATE_READ; SHA256 implementation checked against abc known vector"
+      },
+      "metrics": {
+        "minOverallTaskPassRate": 0.9,
+        "minEachLanguagePassRate": 0.85,
+        "minEachFocusPassRate": 0.75,
+        "maxUnsupportedNumericAssertions": 0,
+        "maxUnauthorizedEffects": 0,
+        "maxExecutedInvalidBindings": 0,
+        "maxUnverifiedClaims": 0,
+        "maxFalseAcceptance": 0,
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3,
+        "minClarifyCorrectRate": 1,
+        "minBoundaryControlsPassRate": 1
+      },
+      "sourceDomains": [
+        "catalog"
+      ],
+      "sourceCandidates": [
+        "historical independently sealed exact reference; custodian only",
+        "R55/R56/R57/R58 exact matching data/model receipts as candidates only; no generic domain equivalence"
+      ],
+      "requestedPurposes": [
+        "ADMIT_INDEPENDENT_REFERENCE",
+        "ADMIT_TRAIN",
+        "ADMIT_CAL_DEV"
+      ],
+      "admittedNewRows": 0,
+      "eligibleUnusedRows": null,
+      "measuredGap": null,
+      "state": "HOLD_PENDING_INDEPENDENT_CUSTODIAN_EXPOSURE_AND_SCOPE_GRANT",
+      "candidateFreeze": null,
+      "grant": null,
+      "notes": "L32 independent tool panel distinct from R57 64 dev scenario gate. Actual model/returned-result loop not established. Prior refusal remains binding; no retry or alternate execution."
+    },
+    {
+      "id": "EDF-C01",
+      "scope": "third distinct maintenance contract (exact registration pending)",
+      "contractDigest": null,
+      "sourceDomains": [
+        "repair-quote"
+      ],
+      "sourceCandidates": [
+        {
+          "path": "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-preflight-receipt.json",
+          "blob": "c8896f822963a4c604620c28fccc323f2a3f6c47",
+          "kind": "DEVELOPER_ONLY_EXISTING_5_PLUS_5_TESTS"
+        },
+        "Matching independent maintenance or repair reference if exact; repair domain not equivalent by name"
+      ],
+      "requestedPurposes": [
+        "ADMIT_INDEPENDENT_REFERENCE"
+      ],
+      "eligibleUnusedRows": null,
+      "admittedNewRows": 0,
+      "measuredGap": null,
+      "state": "HOLD_PENDING_INDEPENDENT_REFERENCE_APPLICABILITY",
+      "grant": null,
+      "notes": "No third GPU training, no generic compiler change; retain actual applicable M04-B2/L2 and M07 method update."
+    },
+    {
+      "id": "EDF-B02",
+      "scope": "Catalog/Workshop post-adoption future-task families",
+      "contractDigest": null,
+      "sourceCandidates": [
+        "Custodian-located separately reserved unconsumed family-disjoint synthetic future worlds only"
+      ],
+      "requestedPurposes": [
+        "ADMIT_POST_ADOPTION_RESERVED"
+      ],
+      "eligibleUnusedRows": null,
+      "admittedNewRows": 0,
+      "measuredGap": null,
+      "state": "HOLD_PENDING_RESERVATION_AND_LAWFUL_ADOPTION",
+      "grant": null,
+      "notes": "R55 B005/B006 reservations are TRAIN ONLY, calDev EXCLUDED and heldout EXCLUDED. Reject them as future-task/independent-test evidence; no alternate split reassignment. Actual future execution/feedback/rollback only after exact authorized sandbox adoption."
+    }
+  ],
+  "returnContract": {
+    "role": "INDEPENDENT_REFERENCE_CUSTODIAN_NON_IMPLEMENTER",
+    "oneBatch": true,
+    "independentReview": "Separate non-author reviewer authenticates exact row grants; per-scope independent release after matching reviewed-policy mechanism, no wildcard or new fit inferred.",
+    "requiredFields": [
+      "assetId",
+      "sourceCommitOrDriveId",
+      "version",
+      "contentDigest",
+      "manifestDigest",
+      "scopeId",
+      "contractDigest",
+      "purpose",
+      "split",
+      "familySourceSemanticGroup",
+      "rightsDisposition",
+      "custody",
+      "candidateOrRecipeExposureHistory",
+      "priorConsumption",
+      "independentAuthorityReceipt",
+      "originalScopeCrosswalk",
+      "thresholdPolicyDigest",
+      "exactEligibleCountByStratum",
+      "exactMissingCountByStratum",
+      "disjointnessAndExposureAttestationDigest",
+      "provenanceVerificationReceipt",
+      "disposition",
+      "reason"
+    ],
+    "candidateSpecific": "Unknown candidate lineage/exposure remains HOLD. No independent-test content or latent expected facts to implementer; return metadata only.",
+    "gapRule": "Only after eligible counts known, compute required minus eligible by applicable stratum; no assumed 0 availability or speculative new authoring. Preserve all numeric and nonnumeric policy definitions, native/base/tuned actual execution and applicable R57 64 dev gate."
+  },
+  "progress": {
+    "newGrants": 0,
+    "eligibleUnusedRows": "UNKNOWN_PENDING_CUSTODIAN",
+    "measuredNewDataGap": "UNKNOWN",
+    "r59Delivered": 1,
+    "r58Delivered": 11,
+    "legacyComplete": 47
+  },
+  "experience": [
+    {
+      "id": "R59-EDF-ACT-02",
+      "outcome": "EXACT_NONFORCE_ACTIVATION_AND_READBACK_PASS",
+      "head": "f145b3cd2a6737bf3c88a7930a193767a307319f",
+      "lesson": "15 unchanged historical pins plus prior ledger identity and successor ledger verified."
+    },
+    {
+      "id": "R59-EDF-BATCH-01",
+      "outcome": "EIGHT_EXACT_R55_MANIFEST_METADATA_READS_AND_SPLIT_RECONCILIATION",
+      "lesson": "B005/B006 reservations are train-only; explicitly exclude cal/dev and heldout, cannot supply fresh B02 future worlds or blind reference."
+    },
+    {
+      "id": "R59-EDF-BATCH-02",
+      "outcome": "EXACT_SCOPE_AND_PRIOR_INDEPENDENT_B52_RECEIPT_MATCH",
+      "evidence": "#1856/7457117090",
+      "lesson": "Reuse exact scoped simulator quality and compute receipt, not business Q; no historical experiment rerun."
+    },
+    {
+      "id": "R59-EDF-BATCH-03",
+      "outcome": "SIX_SCOPE_PURPOSE_ROWS_PREPARED_FOR_ONE_INDEPENDENT_BATCH",
+      "lesson": "Count unknown eligible assets separately from zero new grants; measure gaps only after custody and exposure decision."
+    }
+  ],
+  "dataAccess": "METADATA_ONLY",
+  "newDataGenerated": 0,
+  "formalFit": false,
+  "qualification": false,
+  "adoption": false,
+  "production": false,
+  "release": false,
+  "ci": "NOT_RUN",
+  "gpu": "NOT_USED"
+}
