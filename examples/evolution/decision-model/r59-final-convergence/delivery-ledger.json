@@ -198,7 +198,7 @@
     "actualModelCalls": 0
   },
   "dm3Research": {
-    "status": "ACTUAL_DEEPSEEK_PILOT_AND_NATIVE_DIAGNOSIS_CONSUMER_DEV_PENDING_MODEL_SEMANTIC_EFFECT",
+    "status": "ACTUAL_DEEPSEEK_12_DOMAIN_DEV_AND_CATALOG_CONTEXT_ADVISORY_POSITIVE_COVERAGE_DEFECTS_REMAIN",
     "provider": "DeepSeek",
     "model": "deepseek-flash",
     "scope": "examples/evolution/decision-model/r59-final-convergence/dm3-deepseek-only-scope.json",
@@ -211,15 +211,27 @@
     "domains": 12,
     "actualHistoricalNativeRowsConsumedForDiagnosis": 6000,
     "distinctNativeReasons": 49,
-    "providerActualCases": 22,
-    "providerNewCasesThisAttempt": 0,
+    "providerActualCases": 38,
+    "providerNewCasesThisAttempt": 16,
     "providerDraftPublished": 0,
     "preparedExpansionCases": 120,
     "unsupportedPriorStatusRows": 148,
-    "actualModelQuality": "NOT_ESTABLISHED",
+    "actualModelQuality": "DEV_CONTEXT_COVERAGE_OBSERVED_FORMAL_QUALITY_NOT_ESTABLISHED",
     "teacherBenefit": "NOT_RUN",
     "qualification": false,
     "adoption": false,
-    "remaining": "Actual DeepSeek semantic generation/diagnosis evaluation on eligible scoped inputs and downstream useful consumption; prior blocked corrected inference not retried; native mapping and draft containment do not qualify DM3."
+    "remaining": "Correct contextual over-inference, actual downstream use and teacher benefit, role qualification. Prior blocked 11-domain correction request not retried.",
+    "actualProviderCaseExposures": 54,
+    "catalogContextAdvisory": {
+      "receipt": "examples/evolution/decision-model/r59-final-convergence/dm3-catalog-context-advisory-dev-receipt.json",
+      "blob": "839319e76f1407c837508da7202155630d64300c",
+      "uniqueCases": 16,
+      "families": 8,
+      "nonThinkingRequiredClauseCoverage": 16,
+      "nonThinkingExactClauseRows": 8,
+      "defaultThinkingCompleteRows": 4,
+      "nonThinkingCompleteRows": 16,
+      "semanticDefects": "Unsupported mandatory budget in sponsor scenarios; extra constraints; not independent quality."
+    }
   }
 }
