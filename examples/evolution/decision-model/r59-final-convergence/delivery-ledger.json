@@ -58,7 +58,7 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 delivered 1/8; C01 bounded config projection, A01 actual structured DB shadow, two original semantic scope identities and scoped qualification entry validated; actual references, candidates and required business evidence remain. No new Q/adoption.",
+  "note": "R00 delivered 1/8; two original semantic reference candidate panels created and projected using exact existing adapter; actual candidate eligibility/evaluation and business gates remain. No procedural review wait, no new Q/adoption.",
   "simulatedWitnessAmendment": {
     "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
     "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
@@ -186,5 +186,15 @@
     "scopes": 2,
     "cumulativeShadowCount": 10,
     "actualQualification": false
+  },
+  "semanticReferenceCandidates": {
+    "status": "CREATED_AND_PROJECTED_96_ROWS_48_FAMILIES_PENDING_CANDIDATE_SPECIFIC_ELIGIBILITY_AND_ACTUAL_EVALUATION",
+    "batch": "examples/evolution/decision-model/r59-final-convergence/rfe-semantic-reference/batch.json",
+    "receipt": "examples/evolution/decision-model/r59-final-convergence/rfe-semantic-reference/projection-receipt.json",
+    "rows": 96,
+    "families": 48,
+    "requests": 384,
+    "admittedRows": 0,
+    "actualModelCalls": 0
   }
 }
