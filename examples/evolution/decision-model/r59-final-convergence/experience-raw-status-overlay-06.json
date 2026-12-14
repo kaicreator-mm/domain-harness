@@ -1,0 +1,136 @@
+{
+  "schema": "dh-r59-experience-raw-status-overlay/v1",
+  "sourceHead": "219ffffbd1e7490c239b61c9d249cbf935dff6a5",
+  "sourcePins": {
+    "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-01.json": "dae8e46c621c3afacfe3fe892ed675188c41f70a",
+    "examples/evolution/decision-model/r58-design/experience-recovery-raw-verification-01.json": "15e78da698e03483ae28c38204069a4af537095d",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-02.json": "a81980655009e889b9b648aa70239c62b2e80066",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-03.json": "3af399714936b43bc7fe575b9f373abee417ebb7",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-04.json": "ff15c42c89381283a7f81e551d15fb071b109b55",
+    "examples/evolution/decision-model/r59-final-convergence/experience-raw-status-overlay-05.json": "2cb1b2f0c656941f694a660d2830b2a2eacab70b"
+  },
+  "knownContext": 1202,
+  "priorDirectStatusOrContext": 100,
+  "newDirectStatusOnly": 6,
+  "totalDirectStatusOrContext": 106,
+  "remainingSourceOnly": 1096,
+  "records": [
+    {
+      "jobId": "job_01M9MYTPTB00XJ2NKC3D6ERDMF",
+      "source": [
+        1847,
+        7650456863
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 892,
+      "sourceReportedObservation": "s, 27.328564s synchronized training, peak4474MiB, 815111 trainable params, adapterSHA8b9c40c96a1bc299cf0837ff585e0bb3effefe03fd75c8f542e2d7bb01e41aa2. Terminal job_01M9MYTPTB00XJ2NKC3D6ERDMF EXIT0 19:04:57+08, fresh native reload dev47/64 F1.868571 multi11/22 ask12/12 falseAsk0 omitted16 extra7; contrast41/64 F1.806452 multi9/16 ask4/4 falseAsk1 omitted21 extra15. CPU matched head-only c",
+      "sourceReportedLesson": "Bind exact artifact, representation and process to replay; technical parity does not establish new semantic qualification.",
+      "lesson": "Retain multi-objective omission and contrast results even when native reload succeeds.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9MYAYTZ00JTK42BPFY8NRAC",
+      "source": [
+        1847,
+        7650330686
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 4008,
+      "sourceReportedObservation": "d2e7431eeb9cafe6adc74f388a53f875da935bbfc187739c1aa250747a17598. New HEAD e29f65cb83a66c0aab4b80e8485ffbe53454b71a TREE87222d3d094f58dd6e6b6674690123220b86bb47 job_01M9MYAYTZ00JTK42BPFY8NRAC EXIT0 push/deploy + CPU composition fivefold ridge34/38: 290/290 and283/290, both zero extra, omissions0/7, bilingual exact145/145 and139/145. Prior42 284/290, same splits, correlated synthetic templ",
+      "sourceReportedLesson": "Use actual resource metrics and terminal evidence; successful probes do not demonstrate training or current availability.",
+      "lesson": "Depth comparison on correlated synthetic templates is development evidence; preserve paired splits and do not generalize.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9MNMWV00049ZC5SSZ5TB0J5",
+      "source": [
+        1847,
+        7648245415
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 2287,
+      "sourceReportedObservation": "R5.6 actual backward retention terminal job_01M9MNMWV00049ZC5SSZ5TB0J5 EXIT0 at16:24:30+08, GPU0MiB; original inventory head with exact repair-transfer LoRA reloaded, legacy dev42/64 contrast41/64, coherent42/64 and44/64 vs original coherent46/46; true ask12/12 and4/4,",
+      "sourceReportedLesson": "Bind exact artifact, representation and process to replay; technical parity does not establish new semantic qualification.",
+      "lesson": "Backward retention on prior domain is separate from transfer performance; record regressions.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9MJQ83P00WXKBKN2J76P4HN",
+      "source": [
+        1847,
+        7647389948
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 2098,
+      "sourceReportedObservation": "ad recipes dev45/64 contrast44/64, gained/lost0/0 versus legacy parent; dev falseAsk3 vs1 parent, contrast4 vs4. No proven teacher gain. Coherent head terminal job_01M9MJQ83P00WXKBKN2J76P4HN EXIT0 128 CPU updates .16043939s adapter4f71ac68962d8f2927f89f64966d1010eba62202d0be6c1051b3f7ab614a90e1, dev46/64 contrast45/64 coherent vs legacy45/44, falseAsk0/1, all true ask correct16/16, paren",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "lesson": "Teacher attribution requires paired student gains; no proven gain remains negative despite coherent head improvement.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9MJ0SB4009QEK51F4F2HYNQ",
+      "source": [
+        1857,
+        7647184402
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 2319,
+      "sourceReportedObservation": "NING54 updates15.528295896132477s zero skips, GPU5441MiB/27%, head-retention WAIT_CONTINUATION, coherent WAIT_HEAD_RETENTION. Actual joint low-LR eval readback job_01M9MJ0SB4009QEK51F4F2HYNQ EXIT0: dev44/64 F1.850299 multi5/22, contrast46/64 F1.827586 multi8/16 all-four9/16, same exact counts as balanced higher LR, below parent51/49. Result SHA3ab10a70da67fe8845502b0a2793b9c340875b4c5cb2",
+      "sourceReportedLesson": "Retain exact comparator, panel identity, denominator and negative outcomes; no reused panel is fresh independent evidence.",
+      "lesson": "Lower LR did not recover parent exact scores; retain negative result without repeating.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "outputCompleteness": "NOT_ASSERTED"
+    },
+    {
+      "jobId": "job_01M9MHR1KC00YT4Z5S9TEKWQDM",
+      "source": [
+        1847,
+        7647092010
+      ],
+      "lookup": "DIRECT_JOB_STATUS",
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 575,
+      "sourceReportedObservation": "1f9c84136909c036094f2e8a9 PID3400397 active waiting, finite predecessor wait14400s/runtime16000s, CPU fit180s each eval480s no retries. Current actual readback job_01M9MHR1KC00YT4Z5S9TEKWQDM EXIT0 15:16:18+08: continuation FIT_LOW_LR_joint-sft1524 updates444.8198250515852s zero skips scale512 GPU7177MiB/34%; head-retention WAIT_CONTINUATION, coherent WAIT_HEAD_RETENTION. No active worker",
+      "sourceReportedLesson": "Record actual method, run scope, measured result and limits; do not confuse fit success with quality, adoption or independent evaluation.",
+      "lesson": "Gateway monitor EXIT0 does not mean training terminal; preserve running/waiting observation.",
+      "evidenceTier": "DIRECT_STATUS_SOURCE_REPORTED_SEMANTICS",
+      "outputInspection": "STATUS_ONLY_NO_PAYLOAD_RETAINED",
+      "outputCompleteness": "NOT_ASSERTED"
+    }
+  ],
+  "limits": [
+    "Direct Gateway terminal status only, not complete raw outputs or training qualification. Monitor job may describe nonterminal downstream work. Unknown local/unreferenced attempts outside denominator."
+  ],
+  "currentAttempt": [
+    {
+      "id": "R59-B01-SERIAL-01",
+      "outcome": "LIVE_PR_AND_ISSUE_AND_EXACT_SOURCE_READ",
+      "lesson": "No independent reference receipt yet; keep actual development tests distinct."
+    },
+    {
+      "id": "R59-B01-SERIAL-02",
+      "outcome": "SIX_DISJOINT_HISTORICAL_STATUS_LOOKUPS_PASS",
+      "lesson": "Do not conflate monitor EXIT0 with completed fit or better model quality."
+    }
+  ]
+}
