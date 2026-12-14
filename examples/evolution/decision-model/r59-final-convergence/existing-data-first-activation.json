@@ -1,0 +1,86 @@
+{
+  "schema": "dh-v01110-r59-existing-data-first-activation/v1",
+  "status": "FROZEN_ACTIVE_ON_EXACT_INTEGRATION_READBACK",
+  "ads": "4.18.0",
+  "version": "0.11.10",
+  "ownerConfirmation": "#1847/7697364142",
+  "acceptedDesign": {
+    "head": "149f43af25580fbce4cb4227856c2e6db63d275d",
+    "tree": "6ed6859953d3d53b10d09938717bbccb64b49110",
+    "blob": "4413bc2739484c7171bfcc5f737afe603e48c1ce",
+    "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_EXISTING_DATA_FIRST_DELTA_REVIEW.json",
+    "review": "#1847/7696978781",
+    "prReview": 6329534644,
+    "verdict": "ACCEPT_SCOPED_DESIGN",
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "affectedStages": [
+    "PRODUCT",
+    "L2",
+    "TASK_DAG"
+  ],
+  "frozenSourcePins": {
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_SIMULATED_WITNESS_DELTA_REVIEW.json": "a439487741a9f643ce42a24bb7d39225fca32528",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_FINAL_CONVERGENCE_REVIEW.json": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "docs/product/DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md": "a9f5b909bc24e7a5feb56c13b2b81cb1e451318f",
+    "docs/architecture/DomainHarness_EVOLUTION_ARCHITECTURE.md": "c05ba9920bf4cd1dd4e238e9f39bdabaccedd925",
+    "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json": "3fed57ea21e1af1fdb7973cd4a6b890e12be4fd1",
+    "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json": "b86fcb831a382b6bbcd7d8770eb422b018c354f5",
+    "examples/evolution/decision-model/r59-final-convergence/successor-gate-reconciliation.json": "f557fedb16b0f98cee4577d54c9b502e53401b1c",
+    "examples/evolution/decision-model/r59-final-convergence/successor-threshold-inheritance-preparation.json": "0900643dd66f6d44dbad1f65667babcbf7537b9e",
+    "examples/evolution/decision-model/r59-final-convergence/a01-workshop-identity-and-witness-handoff.json": "ac98ca1adfc17d0cecc94599d1d3738c76c73921",
+    "examples/evolution/decision-model/r59-final-convergence/c01-maintenance-preflight-receipt.json": "c8896f822963a4c604620c28fccc323f2a3f6c47",
+    "examples/evolution/decision-model/r58-design/research-ledger.json": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516",
+    "examples/evolution/decision-model/r58-design/a02-registry.json": "1524d9dbb73ac98af0a883fff2867e5ed27cae56",
+    "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5",
+    "examples/evolution/decision-model/r58-design/l01-registered-scope-and-fit-crosswalk.json": "c6342caaf971159efd6ceaed226cdbc7a346560a",
+    "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997"
+  },
+  "predecessorActivation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
+  "preflight": {
+    "verifiedPins": 16,
+    "units": 8,
+    "mapping": 21,
+    "originalNodes": 68,
+    "staticEdges": 114,
+    "conditionalLanguageEdges": 2,
+    "r59Delivered": 1,
+    "r58Delivered": 11,
+    "legacyComplete": 47,
+    "legacyTerminal": 48
+  },
+  "activationRule": "Effective only after exact nonforce integration and readback. Supersede new-authorship mandate only; all previous accepted scope, original quality and authority gates remain. Historical ledger pin remains predecessor; new ledger is successor.",
+  "reusePriority": [
+    "INHERIT_EXACT_ACCEPTED_RECEIPT",
+    "ADMIT_EXISTING_ELIGIBLE_ASSET_FOR_EXACT_PURPOSE",
+    "FILL_ONLY_MEASURED_GAP"
+  ],
+  "dispatchPolicy": "One bounded custodian reuse batch with separately authenticated exact scope/purpose/split grants; actual unused independent data/reference admission only after custody, lineage, exposure/disjointness and rights review. Controller metadata preparation and exact historical receipt inheritance within unchanged scope allowed. Fill only measured gaps; no peripheral tests or new bulk generation. Formal fit/test/adoption conditional on original exact independent reference, admission, identity, applicable stage and authority; no alternate execution of previously refused operations.",
+  "supersedesNewAuthorshipOnly": [
+    "#1847/7689900385",
+    "#1847/7689257402"
+  ],
+  "dataAdmission": false,
+  "fit": false,
+  "qualification": false,
+  "adoption": false,
+  "production": false,
+  "release": false,
+  "merge": false,
+  "experience": [
+    {
+      "id": "R59-EDF-ACT-01",
+      "outcome": "OWNER_CONFIRMATION_AND_EXACT_16_SOURCE_PINS_VERIFIED",
+      "evidence": [
+        "#1847/7697364142",
+        "#1847/7696978781",
+        "PR1855 review6329534644",
+        "149f43af25580fbce4cb4227856c2e6db63d275d"
+      ],
+      "lesson": "Use immutable reviewed delta and existing ledger; independent design acceptance is not an asset grant."
+    }
+  ]
+}

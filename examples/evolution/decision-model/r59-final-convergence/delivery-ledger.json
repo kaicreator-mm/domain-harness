@@ -57,7 +57,7 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 only delivered 1/8; prior native Catalog and actual structured Workshop development plus new B01 native guard controls passed, not independent qualification or adoption. Original field deployment deferred, not passed.",
+  "note": "R00 only delivered 1/8. Previous actual development receipts retained. Existing-data-first activated after exact readback; no new data grant or model qualification. Original field deployment deferred, not passed.",
   "simulatedWitnessAmendment": {
     "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
     "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
@@ -68,7 +68,17 @@
     "scopeIdentity": "PENDING_EXACT_CONTRACT_REFERENCE_THRESHOLD_AND_ADMISSION",
     "creditPolicy": "Separate successor engineering completion and deferred original field obligation; no design or preparation credit.",
     "independentReferenceWork": "#1847/7689900385",
-    "independentReferenceStatus": "REQUEST_POSTED_AWAITING_INDEPENDENT_AUTHOR",
+    "independentReferenceStatus": "EXISTING_DATA_FIRST_CUSTODIAN_BATCH_SUPERSEDES_NEW_AUTHORSHIP_ONLY",
     "actualDevReceipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
+  },
+  "existingDataFirst": {
+    "activation": "examples/evolution/decision-model/r59-final-convergence/existing-data-first-activation.json",
+    "acceptedDesignBlob": "4413bc2739484c7171bfcc5f737afe603e48c1ce",
+    "priorLedgerBlob": "b86fcb831a382b6bbcd7d8770eb422b018c354f5",
+    "policy": "INHERIT_EXACT_ACCEPTED_RECEIPT -> ADMIT_EXISTING_ELIGIBLE_ASSET_FOR_EXACT_PURPOSE -> FILL_ONLY_MEASURED_GAP",
+    "reuseBatch": "PENDING_CUSTODIAN_HANDOFF",
+    "scopeGrants": 0,
+    "newFitAuthorized": false,
+    "creditPolicy": "No original or successor completion credit from design, candidate inventory or data metadata."
   }
 }
