@@ -212,7 +212,7 @@
     "actualHistoricalNativeRowsConsumedForDiagnosis": 6000,
     "distinctNativeReasons": 49,
     "providerActualCases": 38,
-    "providerNewCasesThisAttempt": 16,
+    "providerNewCasesThisAttempt": 0,
     "providerDraftPublished": 0,
     "preparedExpansionCases": 120,
     "unsupportedPriorStatusRows": 148,
@@ -220,7 +220,7 @@
     "teacherBenefit": "NOT_RUN",
     "qualification": false,
     "adoption": false,
-    "remaining": "Correct contextual over-inference, actual downstream use and teacher benefit, role qualification. Prior blocked 11-domain correction request not retried.",
+    "remaining": "Actual model utility on distinct unresolved semantic contexts, teacher benefit, role qualification and post-adoption consumption; no repeated blocked operation.",
     "actualProviderCaseExposures": 54,
     "catalogContextAdvisory": {
       "receipt": "examples/evolution/decision-model/r59-final-convergence/dm3-catalog-context-advisory-dev-receipt.json",
@@ -231,7 +231,21 @@
       "nonThinkingExactClauseRows": 8,
       "defaultThinkingCompleteRows": 4,
       "nonThinkingCompleteRows": 16,
-      "semanticDefects": "Unsupported mandatory budget in sponsor scenarios; extra constraints; not independent quality."
+      "semanticDefects": "Unsupported mandatory budget in sponsor scenarios; extra constraints; not independent quality.",
+      "consumerReplay": {
+        "path": "examples/evolution/decision-model/r59-final-convergence/dm3-catalog-context-consumer-dev.mjs",
+        "commit": "abb0d847a97733561cee7500d3b6e0bc655b7bfa",
+        "blob": "5022682c4e09e8a5fbae1dd1b56ccb0a5082213f",
+        "rows": 16,
+        "ruleExact": 16,
+        "hybridExact": 16,
+        "rawModelExact": 8,
+        "unsupportedMandatoryInference": 2,
+        "droppedTagOccurrences": 12,
+        "incrementalSupportedTags": 0,
+        "modelTextPublished": 0,
+        "scope": "exposed developer panel; no generalization or incremental model benefit established"
+      }
     }
   }
 }
