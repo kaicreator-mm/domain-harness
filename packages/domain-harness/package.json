@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/domain-harness",
-  "version": "0.11.9",
+  "version": "0.11.10",
   "description": "Language-Native DomainHarness SDK \u2014 reusable Standard Elements for Node and TypeScript",
   "type": "module",
   "engines": {

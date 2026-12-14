@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/dh-ext-text",
-  "version": "0.11.9",
+  "version": "0.11.10",
   "description": "Bounded Unicode text normalization and grapheme chunking",
   "type": "module",
   "engines": {

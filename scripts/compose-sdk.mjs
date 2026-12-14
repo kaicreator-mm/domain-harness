@@ -43,7 +43,7 @@ function sourceFiles(dir){
 }
 export function composeSdk({sdkDir,extDirs=[],availableExtDirs=[],symbols=[],output}){
   const sdk=resolve(sdkDir),dist=join(sdk,'dist'),out=resolve(output),pkg=read(join(sdk,'package.json'));
-  assert.equal(pkg.name,sdkName);assert.equal(pkg.version,'0.11.9');
+  assert.equal(pkg.name,sdkName);assert.equal(pkg.version,'0.11.10');
   assert.ok(!existsSync(out),'COMPOSE_OUTPUT_EXISTS');
   assert.ok(!existsSync(join(sdk,'composition.json')),'COMPOSE_REQUIRES_FULL_SDK');
   const decl=namedRoot(join(dist,'index.d.ts')),runtime=namedRoot(join(dist,'index.js'));

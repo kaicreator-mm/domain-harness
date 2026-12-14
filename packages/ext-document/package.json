@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/dh-ext-document",
-  "version": "0.11.9",
+  "version": "0.11.10",
   "description": "Optional local structured document text extraction",
   "type": "module",
   "engines": {
@@ -23,6 +23,6 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@kaicreator/domain-harness": "0.11.9"
+    "@kaicreator/domain-harness": "0.11.10"
   }
 }
