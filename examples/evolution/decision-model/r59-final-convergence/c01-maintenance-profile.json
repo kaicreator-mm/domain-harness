@@ -1,0 +1,32 @@
+{
+  "schema": "dh-domain-decision-training/v1",
+  "id": "r59-maintenance-template-preflight",
+  "projectionRevision": "1",
+  "languages": [
+    "en"
+  ],
+  "abstainDefinition": "Ask for clarification or stop when no eligible requested route",
+  "contracts": [
+    {
+      "id": "maintenance.route",
+      "contextKeys": [
+        "request",
+        "asset"
+      ],
+      "requiredContextKeys": [
+        "request"
+      ],
+      "candidateIds": [
+        "inspect",
+        "repair",
+        "replace"
+      ],
+      "candidateMode": "eligible-subset",
+      "nativeBoundary": "Advisory route only; never perform work without native authorization"
+    }
+  ],
+  "backend": {
+    "kind": "fixture",
+    "execution": "DEV_ONLY_NO_FIT"
+  }
+}
