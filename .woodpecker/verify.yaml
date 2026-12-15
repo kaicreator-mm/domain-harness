@@ -42,6 +42,11 @@ labels:
 clone:
   git:
     image: woodpeckerci/plugin-git
+    # Bounded transport compatibility trial; keep TLS verification and sparse partial clone.
+    environment:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: http.version
+      GIT_CONFIG_VALUE_0: HTTP/1.1
     settings:
       partial: true
       depth: 1
@@ -67,6 +72,10 @@ clone:
 steps:
   - name: verify
     image: bash
+    environment:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: http.version
+      GIT_CONFIG_VALUE_0: HTTP/1.1
     commands:
       - test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
       - printf 'DH_CI_TESTED_HEAD=%s\nDH_CI_TESTED_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"

@@ -92,6 +92,16 @@
     {
       "id": "M05-09",
       "result": "Rechecked unchanged PR1898 head and failure context; persist actual attempt evidence and submit normal PR update for a new exact-head run. No business source, package, test or gate changes; new head must receive its own CI."
+    },
+    {
+      "id": "M05-10",
+      "head": "45b0917c1a5cda6045732e21aa6c0d5781909d50",
+      "pipeline": 3489,
+      "result": "FAIL clone reset lazy-fetch exit128, verify skipped; exact raw TLS unexpected EOF again for object 09ef7fd4e87cc14144d7c289fb0d337ee8b69378. Tree metadata readback job_01M9X1EFRJ00YYRE14WWKT7CM0 identifies unchanged .agents/skills/domain-harness-spec/SKILL.md (3917 bytes). Initial fetch uses tree:0, sparse checkout then git reset fails. No source/test failure inferred."
+    },
+    {
+      "id": "M05-11",
+      "result": "Bounded transport compatibility trial: step-local Git http.version=HTTP/1.1 for clone and later exact selected lazy reads in verify. Preserve TLS certificate verification, depth, partial/sparse scope, all build/test commands, exact SHA checks. Hypothesis only, pending actual remote outcome; no broad clone or host config change."
     }
   ],
   "ci": "Original verify preserved; add exact implementation branch, active v01111 sparse source lint and changed-file triggers, exact Git-tree selected public fixture extraction in actual clean Ext consumer for DM1 direct/feedback/replacement/guards, integrated shared lifecycle, actual future Catalog selection/feedback/rollback. No broad historical research checkout, no protected inputs, no weakening existing gates. Retain old M04 pins; explicit lint-only correction verified in new effective exact-tree pins.",
