@@ -1,0 +1,20 @@
+{
+  "status": "OWNER_APPROVED_OPEN_DM1_CAPABILITY_POOL",
+  "ownerDirection": "如果有缺少的模型，用类似架构的替代。同时不需要局限于 0.11.10 中 DM1 的模型，满足 0.11.11 DM1 的模型都可以加入",
+  "ownerReceipt": "#1899/7740923726",
+  "baseline": {
+    "historicalRecovered": 56,
+    "historicalKnownMinimum": 58,
+    "unrecoveredHistorical": 2,
+    "requiredArchitectureRoutes": 9
+  },
+  "policy": {
+    "historicalAssets": "reuse first, preserve original identities and negative evidence",
+    "replacement": "same/similar architecture with separate new identity and scope-specific evidence; never claim historical weight recovery",
+    "additional": "open architecture identifier; include models that satisfy .11 DM1 typed bounded inference and useful capabilities, with actual load and native Workflow validation",
+    "resource": "CPU portable preferred, neural default <=100M, architecture-specific accounting, no mandatory GPU/training in SDK",
+    "execution": "existing simulated data first, add only practical gaps; no Cartesian exhaustive expansion",
+    "final": "separate historic recovered/deferred, replacement, and new model counts; preserve objective technical, role, evolution, and exact CI requirements"
+  },
+  "release": false
+}

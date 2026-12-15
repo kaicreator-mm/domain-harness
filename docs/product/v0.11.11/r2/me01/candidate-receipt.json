@@ -1,0 +1,65 @@
+{
+  "status": "ME01_COMMON_INFERENCE_CANDIDATE_NATIVE_WORKFLOW_PASS",
+  "base": "d360957898b7133e51bb8721b5f65d7d0bc5c637",
+  "sourceSha256": "ff077a9a393a60d01fc852eb05bc40cdf8efa424f6f01550392d38e992facddf",
+  "compiledSha256": "427653f79c6d6e2872888b120b11f73e568903729c9bef424c7028185bd6e074",
+  "smokeSha256": "8996c666acbfec929733056ce51bf39e0b025d4e43ac534f1f0548d4ff17fabb",
+  "resultSha256": "106cbc80510c0e2cb1c99fc8e4951e5155966ac8953bc4b713ab79303ec7075d",
+  "core": "R1 installed 0.11.11 core from M05 consumer",
+  "actualModelInputs": [
+    {
+      "file": "linear.json",
+      "source": "examples/evolution/decision-model/r4-small-dm1/linear.json",
+      "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+      "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1"
+    },
+    {
+      "file": "r4-source.mjs",
+      "source": "examples/evolution/decision-model/r4-small-dm1/train-small-dm1.mjs",
+      "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+      "sha256": "278ac9f6a9ba6264633395a8cbd3e8c5a693e4a5ae421e23f47af5e07930b7ad"
+    },
+    {
+      "file": "direct-policy.json",
+      "source": "docs/product/v0.11.11/m01/direct-feedback-technical/policy.json",
+      "ref": "7e926806980ee39be9303fba6e95a52152de1319",
+      "sha256": "3995cb9381caa35619c4d8c8ccecceb46e1f562076a80df9af590bb53b67598d"
+    },
+    {
+      "file": "direct-runner.mjs",
+      "source": "docs/product/v0.11.11/m01/direct-feedback-technical/direct-runner.mjs",
+      "ref": "7e926806980ee39be9303fba6e95a52152de1319",
+      "sha256": "6c34c1611037ece800dc9262809e5b84501e36261d3b7a5258da8be1b706efc8"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "ME01-01",
+      "result": "PASS Owner open architecture scope and native API review; no extra engine."
+    },
+    {
+      "id": "ME01-02",
+      "job": "job_01M9X6M38G00P5QCTWBXFT0ERQ",
+      "result": "PASS initial strict TS compilation against installed core."
+    },
+    {
+      "id": "ME01-03",
+      "job": "job_01M9X6N0AY00648RHJECB0H971",
+      "result": "PASS initial 8 native root/child cases with actual original Linear and CART CLI."
+    },
+    {
+      "id": "ME01-04",
+      "job": "job_01M9X6NYD500VQTZ13JC583F1A",
+      "result": "PASS aggregate JSON traversal budget hardening, strict TS compile and 10 cases including nonfinite input and timeout with actual cooperative settlement fixture."
+    }
+  ],
+  "experience": "Use root.invokeOutcome and recordDecision; do not wrap a non-success as COMPLETE. Enforce pinned bytes, exact identity, input/output validation and cooperative cancellation with real settlement. Trusted backend supplies domain-specific bounded computation; no universal architecture enum. Separate actual original inference from synthetic timeout test.",
+  "remaining": [
+    "Public index registration and catalog sync; full ext-model build and regression on exact branch",
+    "Review native resource accounting and backend bounded-work contract; artifact/runtime size policy and managed clock/late result negative checks",
+    "ME01 remains open until cumulative technical acceptance, then dispatch family lanes"
+  ],
+  "noProtectedReferenceRead": true,
+  "newFit": 0,
+  "qualification": false
+}
