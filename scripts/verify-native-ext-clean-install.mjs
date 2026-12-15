@@ -151,8 +151,21 @@ try{
     professionalML='PASS_SCOPED';
   }
   const evolutionV01111=verifyV01111InstalledEvolution({root,combined,node,run,packages:manifest});
+  // R2: data-only portable weights; no lazy history fetch or protected corpus.
+  const r2PoolDir=join(root,'examples/evolution/v01111/dm1/pool');
+  const r2PoolVerifier=join(modelDir,'r2-verify-pool.mjs');
+  cpSync(join(r2PoolDir,'verify-pool.mjs'),r2PoolVerifier);
+  const r2Pool=JSON.parse(run('V01111_R2_MODEL_POOL',node,[r2PoolVerifier,r2PoolDir],modelDir).trim());
+  assert.equal(r2Pool.status,'R2_INSTALLED_ALL_58_MODEL_ASSETS_PASS');
+  assert.equal(r2Pool.available,58);
+  assert.equal(r2Pool.originalRecovered,56);
+  assert.equal(r2Pool.originalUnrecovered,2);
+  assert.equal(r2Pool.replacements,2);
+  assert.equal(r2Pool.architectures.length,9);
+  assert.equal(r2Pool.actualNativeCalls,58);
+  assert.equal(r2Pool.qualification,false);
   const result={status:'NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED',runtime,packages:Object.fromEntries(names.map(n=>[n,{version:manifest[n].version,sha256:manifest[n].sha256}])),
-    evolutionV01111,independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,independentWorkflow:true,workflowInteraction:true,sdkComposition:sdkComposition.profiles.map(p=>({name:p.name,sha256:p.sha256,tarballBytes:p.tarballBytes,distFiles:p.composition.retainedDistFiles,dependencies:p.composition.dependencies,extPackages:p.composition.extPackages})),expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
+    evolutionV01111,r2Pool,independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,independentWorkflow:true,workflowInteraction:true,sdkComposition:sdkComposition.profiles.map(p=>({name:p.name,sha256:p.sha256,tarballBytes:p.tarballBytes,distFiles:p.composition.retainedDistFiles,dependencies:p.composition.dependencies,extPackages:p.composition.extPackages})),expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
   if(process.env.DH_EXT_INSTALL_EVIDENCE_OUT)writeFileSync(process.env.DH_EXT_INSTALL_EVIDENCE_OUT,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(result));
 }finally{
