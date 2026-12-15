@@ -1,0 +1,5 @@
+# Ordinary Evolution Business lifecycle reference
+
+This is a shared Business implementation, not a new SDK engine. It reuses public StandardWorkflowSession, SourceEvidenceElement, CandidateAssetElement and contentFingerprint. Growth and repair use the same preparation, staged provider seam, verification/selection, subsequent consumption, immutable feedback and rollback. Scope admission, verifier, current facts, authority and selected version belong to the trusted Host. A digest is not proof of authorization. Real business scope is still gated by #1887; no production selection or persistent active pointer is changed here.
+
+Run the technical smoke only on an isolated clean installation of the SDK, Ext Data, Ext Asset and Ext Evidence packages: copy lifecycle.mjs and technical-smoke.mjs into the consumer and run `node technical-smoke.mjs`. Use exact package hashes in docs/product/v0.11.11/m02/receipt.json. The neutral counter fixture is exposed engineering validation, not a business candidate or independent comparison. No generic Memory or all-Ext completeness claim. The reference requires further integration and actual business validation in M03/M04.
