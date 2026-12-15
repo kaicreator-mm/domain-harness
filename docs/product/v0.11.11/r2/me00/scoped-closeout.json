@@ -1,0 +1,50 @@
+{
+  "schema": "dh-r2-me00-scoped-closeout/v1",
+  "status": "ACCEPT_SCOPED_RECOVERABLE_INVENTORY",
+  "ownerDirection": "找不到的先跳过，或者好类型架构的模型；按照 0.11.11 R2 推进",
+  "policy": "Unrecoverable historical weights are explicitly deferred, not counted as recovered or qualified. Use exact recovered assets of the same architecture to prove Element support; no new training merely for wrapper coverage. A separately fitted replacement has its own identity and evidence.",
+  "priorEvidenceHead": "7083b1bafbec69bc23c94636efef498b4c0a1f03",
+  "inventory": {
+    "registered": 32,
+    "registeredRecovered": 32,
+    "knownDistinctLearnedAssetsMinimum": 58,
+    "recoveredDistinct": 56,
+    "technicalReloadDistinct": 56,
+    "deferredDistinct": 2,
+    "architectureRoutes": 9,
+    "architectureRoutesCovered": 9,
+    "comparatorsSeparate": true
+  },
+  "deferred": [
+    {
+      "scope": "r5.2.dm1.queue-allocation/v1",
+      "recipe": "tree-cost",
+      "families": 24,
+      "digest": "50b0d8dc9b694312b864b970a00c6d9b3d98070963e5df59e1e6ea757e64e37c",
+      "status": "DEFERRED_UNRECOVERED",
+      "sameArchitecture": "Decision Tree: reuse recovered R5.2 tree-cost representation for technical implementation; no queue equivalence claim"
+    },
+    {
+      "scope": "r5.2.dm1.queue-allocation/v1",
+      "recipe": "tree-cost",
+      "families": 48,
+      "digest": "a02558259bbf4867ec8290e9fb66220f46aaec0208bf75e3af414499e02a92a3",
+      "status": "DEFERRED_UNRECOVERED",
+      "sameArchitecture": "Decision Tree: same treatment; later independent replacement only for a real domain need"
+    }
+  ],
+  "evidence": [
+    "r52-registered-model-inventory.json",
+    "registered-reload-result.json",
+    "supplemental-result.json",
+    "learning-curve-recovery-receipt.json",
+    "remaining-runtime-reload-receipt.json",
+    "typed-runtime-contract-map.json"
+  ],
+  "remaining": "Any newly discovered model assets are additive; no assumption known count exhausts all history. Historical comparator inventory remains separate; deferred identities and original evidence never removed.",
+  "downstream": "ME01 and ME02 proceed on 56 recoverable models and nine routes. ME05 reports known 56/58 minimum, two deferred, not 58/58. All technical, workflow, role, evolution, CI gates unchanged. No protected reference access, new training, model/business qualification or release.",
+  "experience": {
+    "id": "ME00-16",
+    "lesson": "Architecture support and exact historical weight recoverability are separate axes. Avoid unbounded search or redundant training; carry explicit missing identities and prove same architecture using recovered assets."
+  }
+}
