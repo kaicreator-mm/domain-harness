@@ -12,3 +12,7 @@
 - cosineSimilarity(a,b): numeric vector similarity, not probability.
 
 - rankVectors(query,candidates,limit): exact bounded cosine ranks, stable ties. EmbeddingRankElement(embedding).rank(query,candidates,limit,signal?): single batch of up to 63 candidates through actual EmbeddingElement, returns actual provider response identity and ranks; not cross-encoder reranking or calibrated probabilities.
+
+
+- DM1 bounded execution: reuse TypedDecisionElement and the native child/node loop. Finite candidate may represent a typed direct result or a pre-bound legal node/arguments; feed accepted node observations to the next decision. Host independently validates result, authority, freshness and shared budgets; abstention is not COMPLETE.
+- Pin full model capability revision per run; compatible, authorized replacement applies to future runs only. Architecture and operator/policy/state/dynamics/evaluator role are separate; no required per-combination class, no training or domain weights in the SDK. Model evaluation cannot replace hard verification.

@@ -26,6 +26,11 @@ if (result.kind === 'SUCCEEDED') console.log(result.value);
 SDK-only 应用只安装本 SDK。需要直接 import xstate 构建原生 actor 的应用，须复制本包 `vendor/xstate-5.33.2-dh.1.tgz` 到自己的 `vendor/`，声明 `"xstate": "file:vendor/xstate-5.33.2-dh.1.tgz"`，再执行 npm 安装和锁定。该兼容工件只修正上游两处声明及版本标识，SDK 内置的 XState 与 companion 同字节；详细来源、许可、完整性和退出条件见 `vendor/README.md` 和 `vendor/xstate-provenance.json`。不依赖安装脚本或消费者修改依赖。当前实际安装验收使用 npm。
 
 ## Workflow-first domain reasoning
+
+### Bounded learned domain execution (DM1)
+
+A specialized non-generative model can implement a typed calculation or a bounded child-task policy. Use the existing public `TypedDecisionElement` and a trusted adapter for finite choices/abstention; a host may map an allowed choice to a typed direct result or to a pre-bound node and arguments. Use `StandardWorkflowSession`, `root.child` and `child.node` for actual execution, preserving the root budget, currentness, joined observations and settlement. Independently validate the child result and the root completion; a model choice is not authority, and abstention is not success. No additional workflow engine is required. The optional Ext Model package provides reusable transports; domain model artifacts, feature projections, compatibility/authorization, constraints and training remain outside core.
+
 - 固定非模型：受控 `StandardWorkflowSession`、`root.node`、真实前置/后置与根目标验证。
 - 动态：`createWorkflowSlot`、`bindWorkflowFunction`、`bindWorkflowRegion`、`runWorkflowRegion` 使用显式可信能力和类型化输入输出；模型不是前置要求。
 - 可选模型：`ModelElement` 仅在同根有限调用内产生提案；领域负责安全投影、真正 Tool 执行、专业校验和授权。不是 Agent Runtime 或持久恢复。

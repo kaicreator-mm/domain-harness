@@ -1,0 +1,71 @@
+{
+  "status": "ACTUAL_DM1_B12_REPLACEMENT_ROLE_COMPOSITION_AND_DOCS_PACK_PASS",
+  "base": "3257ecc959366fefe6299f974e776db01fc35930",
+  "prior": "a49f45efa1588e6a0b5f81cb8a558357673f2344",
+  "files": {
+    "repacked-result.json": "a527db6951fec7b6b7ab8d3aea38308f2c4934b50224bb20127558a79d432341",
+    "policy-v2.json": "0c1f9503858d7f7382ba0848d0fb6d8e7ff39d7a636ebb55eacbf85ea6bcdef7",
+    "train-v2.mjs": "af1d3f2d4fb3c808e6e3d96d4c3ed0e2bf04bc9bd3432cd18dabab1f3e59d080",
+    "replacement-runner.mjs": "a0f585025f7ef2adbc52d1d704efc91f0354f2a8db76305a0ba748bbfbe4261c",
+    "training-v2-receipt.json": "a8e60975039317f8d0076f167524d336637df8dabac441fa2a83dad036a242d4",
+    "replacement-result.json": "a527db6951fec7b6b7ab8d3aea38308f2c4934b50224bb20127558a79d432341",
+    "replacement-smoke.mjs": "1c22856e6e7097fedaabfbab1c3ed503dd979f4e763390165dccc4fbcbca070f"
+  },
+  "actual": {
+    "B12": "two separately trained tree artifacts on same bounded task, old read-a/read-b and new read-b/read-a; authorized switch after first actual old observation does not mutate old manifest or strategyVersion; next actual run uses new artifact and same typed result; incompatible node revision and unauthorized replacement rejected",
+    "composition": "DM1-B + actual learned evaluator role using second artifact + independent deterministic root guard; correct result accepted, deliberately wrong classification rejected, invalid state rejected, no side effects. Evaluation not independent qualification.",
+    "coreOnly": "actual clean SDK-only install and shipped managed-region.mts fixed/native typed Function/Region witness; 7 lock entries, no dh-ext package",
+    "docsPack": "old/new tar member names identical, only core README and ext-model README/SKILL changed; 269 core and 10 ext-model file bytes unchanged, actual installed replacement result byte-identical"
+  },
+  "packSha256": {
+    "before": {
+      "sdk": "99960c7bdda64d0fb83922b932cce5caf60590b7bcf3203ef0f628d9b98dd441",
+      "extModel": "4f65109571a59a964d48d90cad62df78140d36c5e9815b1f1955bcac2e4b1aaa"
+    },
+    "docsRepack": {
+      "sdk": "223935ddb9d81b21155bcd655a9cc9d2ad12d79794cad296c78f0b8ade46d26e",
+      "extModel": "d437e60db31fc2dd0c04b147eabc134ccb0ba0b0a8731d3baa5cc873541a8a5b"
+    }
+  },
+  "attempts": [
+    {
+      "id": "M01-18",
+      "job": "job_01M9WVPYAW00TSN88WBC1M500M",
+      "result": "PASS exact prior inputs and packs"
+    },
+    {
+      "id": "M01-19",
+      "job": "job_01M9WVQMKZ001HP0FABT4PF9VT",
+      "result": "PASS separate B-first supervised CART training in tool environment and artifact transfer, 1840/1840 train and 464/464 exposed dev. Not independent quality."
+    },
+    {
+      "id": "M01-20",
+      "job": "job_01M9WVS0AE00TWJS72ZWGGK05A",
+      "result": "PASS actual full capability replacement and representative role composition, immutable manifest, negative cases"
+    },
+    {
+      "id": "M01-21",
+      "result": "Read actual native Function and SDK documentation; attempted packages/domain-harness/SKILL.md 404; actual packaged Skill path skills/domain-harness-spec/SKILL.md, existing public managed-region example selected. No source change from failed lookup."
+    },
+    {
+      "id": "M01-22",
+      "job": "job_01M9WVV1RE001215XFCDNZJ0Q2",
+      "result": "PASS old exact SDK-only clean install and actual documented managed Function/Region"
+    },
+    {
+      "id": "M01-23",
+      "job": "job_01M9WVX6QQ00HV8TG0V3K9AM71",
+      "result": "PASS docs-only package repack, exact non-doc member byte parity, clean install SDK/Ext and actual replacement regression"
+    },
+    {
+      "id": "M01-24",
+      "job": "job_01M9WVY0KZ00GV9QGVBV1S2G4Y",
+      "result": "PASS updated SDK-only clean install and native Function/Region; git diff check"
+    }
+  ],
+  "experience": "Capability identity includes model bytes, runner, typed schema/projection, node revisions, constraints, guard and resource limits, not only a weight digest. Two actual trained policies on one stable domain contract may choose different legal paths; pin selected revision until settlement, update only future tasks. Learned evaluator is auxiliary; deterministic verification remains mandatory. Docs-only pack changes require new package hashes; exact runtime member parity enables unchanged historical evidence reuse. Keep training and domain assets outside SDK. No need additional API for finite typed candidate pattern.",
+  "limitations": "Scope is exposed technical fixture, not independent quality or scheduling gain. C/D mapped roles only, E representative actual combination; no separate training for all roles. Live durable continuation and remote provider settlement not demonstrated by ordinary lifecycle. Final 0.11.11 pack/version/CI M05 remains. No protected reference, real business candidate, production adoption or release.",
+  "oracle": "NOT_ACCESSED",
+  "qualification": false,
+  "release": false
+}

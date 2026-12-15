@@ -1,0 +1,39 @@
+{
+  "schema": "dm1-b-exposed-duration-cap-tree/v1",
+  "features": [
+    "observed_duration_sum_minus_cap",
+    "a_observed",
+    "b_observed"
+  ],
+  "labels": [
+    "direct-within",
+    "direct-exceeds",
+    "read-a",
+    "read-b",
+    "abstain"
+  ],
+  "tree": {
+    "feature": 0,
+    "threshold": 0.5,
+    "left": {
+      "feature": 2,
+      "threshold": 0.5,
+      "left": {
+        "leaf": "read-b"
+      },
+      "right": {
+        "feature": 1,
+        "threshold": 0.5,
+        "left": {
+          "leaf": "read-a"
+        },
+        "right": {
+          "leaf": "direct-within"
+        }
+      }
+    },
+    "right": {
+      "leaf": "direct-exceeds"
+    }
+  }
+}
