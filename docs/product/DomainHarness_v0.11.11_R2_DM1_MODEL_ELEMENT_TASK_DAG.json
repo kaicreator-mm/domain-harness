@@ -1,0 +1,135 @@
+{
+  "schema": "dh-v01111-r2-dm1-element-task-dag/v1",
+  "version": "0.11.11",
+  "revision": "R2",
+  "master": 1848,
+  "scope": 1899,
+  "ownerDecision": "继续使用 0.11.11，这些内容就是这个版本的，再生成一个 Task dag 完成：DM1 Model Element Capability Pool & Domain Derivation",
+  "base": {
+    "head": "7e926806980ee39be9303fba6e95a52152de1319",
+    "tree": "762cdaf37b4c0bc9d4b0a7830389891288b11c71",
+    "ci": 3491,
+    "closedNodes": [
+      1880,
+      1881,
+      1882,
+      1883,
+      1884,
+      1885
+    ],
+    "oldEdges": [
+      [
+        1880,
+        1881
+      ],
+      [
+        1880,
+        1882
+      ],
+      [
+        1881,
+        1883
+      ],
+      [
+        1882,
+        1883
+      ],
+      [
+        1883,
+        1884
+      ],
+      [
+        1884,
+        1885
+      ]
+    ]
+  },
+  "mode": "RESEARCH_FIRST_EXECUTION + EXISTING_DATA_FIRST",
+  "nodes": [
+    {
+      "id": "ME00",
+      "issue": 1900,
+      "blockedBy": [
+        1885
+      ],
+      "scope": "inventory and exact asset/contract reconciliation",
+      "initialState": "OPEN"
+    },
+    {
+      "id": "ME01",
+      "issue": 1901,
+      "blockedBy": [
+        1900
+      ],
+      "scope": "common typed specialized inference contract",
+      "initialState": "OPEN"
+    },
+    {
+      "id": "ME02T",
+      "issue": 1902,
+      "blockedBy": [
+        1901
+      ],
+      "scope": "Linear/Logistic, Tree, RF, GBDT, MLP",
+      "initialState": "OPEN"
+    },
+    {
+      "id": "ME02S",
+      "issue": 1903,
+      "blockedBy": [
+        1901
+      ],
+      "scope": "Deep Sets, GNN",
+      "initialState": "OPEN"
+    },
+    {
+      "id": "ME02Q",
+      "issue": 1904,
+      "blockedBy": [
+        1901
+      ],
+      "scope": "GRU, TCN",
+      "initialState": "OPEN"
+    },
+    {
+      "id": "ME03",
+      "issue": 1905,
+      "blockedBy": [
+        1902,
+        1903,
+        1904
+      ],
+      "scope": "actual A–E role derivatives",
+      "initialState": "OPEN"
+    },
+    {
+      "id": "ME04",
+      "issue": 1906,
+      "blockedBy": [
+        1905
+      ],
+      "scope": "domain derivation and actual growth/repair evolution",
+      "initialState": "OPEN"
+    },
+    {
+      "id": "ME05",
+      "issue": 1907,
+      "blockedBy": [
+        1906
+      ],
+      "scope": "final package, catalog, clean consumer and exact CI",
+      "initialState": "OPEN"
+    }
+  ],
+  "newNodes": 8,
+  "newEdges": 10,
+  "totalNodes": 14,
+  "totalEdges": 16,
+  "protected": {
+    "independentHold": 1887,
+    "originalResearchBacklog": 1876,
+    "release": false,
+    "oldReceiptsUnchanged": true
+  },
+  "activation": "OWNER_APPROVED_SCOPE; native graph and exact target readback required before execution"
+}
