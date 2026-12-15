@@ -1,6 +1,6 @@
 {
   "schema": "dh-v01111-r1-dm1-evolution-sdk-delta-candidate/v1",
-  "status": "OWNER_APPROVED_SCOPE_PENDING_ADS_PRODUCT_L1_ACCEPTANCE_L2_DAG_PRECHECK_ONLY",
+  "status": "PRODUCT_L1_ACCEPTED_FROZEN_TWO_P1_L2_DAG_DELTA_PENDING_FOCUSED_ACCEPTANCE",
   "inheritsFrozenDagBlob": "acba7615071b2e9b17fe4886f581c22ab9fd0d7a",
   "targetBase": "e09a8e787b0f0bc7c9bdb89018529f2eb49d5b9a",
   "nodes": [
@@ -9,7 +9,13 @@
       "issue": 1880,
       "dependsOn": [],
       "writeSet": [
-        "docs/product/v0.11.11/m00/"
+        "docs/product/v0.11.11/m00/baseline-receipt.json",
+        "docs/product/v0.11.11/m00/ownership.json",
+        "docs/product/v0.11.11/m00/scope-oracle.json",
+        "docs/product/v0.11.11/m00/sdk-gap.json",
+        "docs/product/v0.11.11/m00/packed-consumer/",
+        "docs/product/v0.11.11/m00/catalog-baseline/",
+        "docs/product/v0.11.11/m00/sdk-readiness/"
       ],
       "acceptance": [
         "AC01",
@@ -17,7 +23,10 @@
         "AC07",
         "AC08"
       ],
-      "delta": "Technical readiness: existing A/B artifacts, actual baseline, SDK/Ext Evolution capability matrix, finite business scope proposal; exact evidence. Independent Oracle becomes separate M03 gate ONLY after reviewed freeze."
+      "delta": "Technical readiness: existing A/B artifacts, actual baseline, SDK/Ext Evolution capability matrix, finite business scope proposal; exact evidence. Independent Oracle becomes separate M03 gate ONLY after reviewed freeze. No broad ancestor prefix; technical exit only after accepted freeze and actual native gate readback.",
+      "excludedWriteSet": [
+        "docs/product/v0.11.11/m00/oracle-admission/"
+      ]
     },
     {
       "id": "M01",
@@ -35,7 +44,12 @@
         "AC02",
         "AC08"
       ],
-      "delta": "Complete necessary SDK/Ext gaps, actual A/B learned public consumption including direct and feedback-driven collaborative path; C/D/E mapping, compatibility, safety negatives, pack/tests/docs. No training in SDK."
+      "delta": "Complete necessary SDK/Ext gaps, actual A/B learned public consumption including direct and feedback-driven collaborative path; C/D/E mapping, compatibility, safety negatives, pack/tests/docs. No training in SDK.",
+      "witness": [
+        "A01–A03",
+        "B01–B12",
+        "EVO-SDK-AC1/AC2"
+      ]
     },
     {
       "id": "M02",
@@ -74,7 +88,10 @@
         "AC06",
         "AC07"
       ],
-      "delta": "Original two positive growth/repair candidates and independently admitted/frozen Oracle, accepted M01/M02; actual matched comparison, no protected label access."
+      "delta": "Original two positive growth/repair candidates and independently admitted/frozen Oracle, accepted M01/M02; actual matched comparison, no protected label access.",
+      "externalPrerequisites": [
+        1887
+      ]
     },
     {
       "id": "M04",
@@ -145,10 +162,52 @@
   "proposedExternalGate": {
     "issue": 1887,
     "blocksIssue": 1883,
-    "required": "independent frozen Oracle admission per scope before candidate construction/comparison",
-    "current": "original M00 gate remains until accepted delta and actual native edge readback"
+    "claimRole": "independent custodian non-implementer",
+    "branch": "task/v0.11.11-oracle-admission",
+    "writeSet": [
+      "docs/product/v0.11.11/m00/oracle-admission/"
+    ],
+    "evidenceHead": "19650652c42fe19054fcff9947b275577e31758d",
+    "evidenceBlobs": [
+      "2446b9c805de0b1a14e1be6a6e555e409f2c1388",
+      "0075b3355c15a641cc9a6e6fb57cc02db30d54ed",
+      "a20de51fa45a29c25fb7444972c7650391b3734e"
+    ],
+    "required": "signed positive immutable non-label admission for both scopes; rebind latest integrated M00 target; no closed/HOLD shortcut",
+    "integration": "Controller serialized exact head/tree and path validation after M00 technical evidence; no protected label access; no dispatch during transition",
+    "current": "original gate remains until accepted freeze/native readback"
   },
   "activation": false,
   "dispatch": false,
-  "release": false
+  "release": false,
+  "productFreeze": {
+    "head": "b40608a2c4ee324319687598fd6165d7075ce753",
+    "blob": "6a7c0810daa7d6f2a5aa8379b132488a833016e7",
+    "receipt": "#1889/7730523940",
+    "verdict": "ACCEPT_SCOPED",
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  },
+  "focusedL2": "docs/product/DomainHarness_v0.11.11_R1_DM1_L1_FREEZE_TWO_P1_L2_DELTA.md",
+  "nativeBlockedByCandidate": {
+    "1880": [],
+    "1881": [
+      1880
+    ],
+    "1882": [
+      1880
+    ],
+    "1883": [
+      1881,
+      1882,
+      1887
+    ],
+    "1884": [
+      1883
+    ],
+    "1885": [
+      1884
+    ]
+  }
 }
