@@ -1,0 +1,12 @@
+{
+ "status":"ACTUAL_MLP_REPLAY_NEGATIVE_FEEDBACK_SENSITIVITY",
+ "sourceHead":"7cf71c1bd8470347260b66d49d6cd72ac9f27087",
+ "modelSha256":"94a943e4bc9a8ef96ea03bb9321839541b34cd9dc8ced6d505235ed7c94e6604",
+ "parameters":961,"architecture":"MLP32 tanh, D28 exact trained weights; scoring formula matched existing dm1-benchmark-helper.mjs",
+ "scriptSha256":"e83c2cd64aa4d5bfde3cd433abc730f4072d2ac529e4358aaa968098d655df06",
+ "resultSha256":"f081506b39fcde59c96d978e299b81225047f51f0087750fb1c065261e04ab48",
+ "actual":{"exposedTechnicalStates":1008,"pairedReadPerturbations":2592,"actionChangingPairs":0,"distinctReportedCollaborativePaths":6,"projectionChangingExample":true},
+ "attempts":[{"id":"M01-08","job":"job_01M9WQNGKP002AHGZAA6SHRTXD","result":"PASS locate actual existing trained MLP32 and original scoring implementation"},{"id":"M01-09","job":"job_01M9WQPCB000RNTQD9M8WRDB8R","result":"PASS executable exact-weight replay; NEGATIVE feedback-changing decision search in 2592 pairs, even when legal set/projection changes"}],
+ "disposition":"Do not spend further budget sweeping same historical task. Both linear and MLP32 are useful for collaborative paths but neither supplies B01 direct result or B02/B03 feedback sensitivity witness in tested panel. Targeted technical model research must include observed result in features and direct/action/abstain training targets, separate from business candidate or independent Oracle. This replay is not an actual native MLP Workflow run or model qualification.",
+ "oracle":"NOT_ACCESSED","qualification":false,"release":false
+}
