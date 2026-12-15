@@ -1,0 +1,57 @@
+{
+  "status": "ACTUAL_PACKED_DM1_B_B01_B02_B03_SCOPED_TECHNICAL_PASS",
+  "integratedBase": "3257ecc959366fefe6299f974e776db01fc35930",
+  "priorM01": "5c2e51a270b1191ab8afab1a04b7e690c54724aa",
+  "reboundM01": "72c978bd7bfe4653c976ed0ad43a1bd6ca187d06",
+  "trainingHead": "43b2f6b621e6ee5a20be111a8d015ae4f649923b",
+  "packageHashes": {
+    "sdk": "99960c7bdda64d0fb83922b932cce5caf60590b7bcf3203ef0f628d9b98dd441",
+    "ext": "4f65109571a59a964d48d90cad62df78140d36c5e9815b1f1955bcac2e4b1aaa"
+  },
+  "files": {
+    "direct-smoke.mjs": "56ecfcd008dfbadbd87bee05c1524cf64e0b8986ac9047de9c809c62bb0a2a8a",
+    "training-receipt.json": "243fe3951d719e8b2d74cd75d85ed5f9181fe7d5cc871146db24e48097c79273",
+    "direct-result.json": "57ca1ab8d420cddafb18138de2b1e097c3967f22c31cdac8b783a4e71f7c57f9",
+    "policy.json": "3995cb9381caa35619c4d8c8ccecceb46e1f562076a80df9af590bb53b67598d",
+    "train.mjs": "c70ef7edae0db9d1be4c7a00036951214014b884df4922c6f2cf317052b329cc",
+    "direct-runner.mjs": "6c34c1611037ece800dc9262809e5b84501e36261d3b7a5258da8be1b706efc8"
+  },
+  "actual": {
+    "B01": "COMPLETE direct-within, one actual model inference, zero node calls",
+    "B02": "COMPLETE read-a observation 8 -> model chooses direct-exceeds; one actual node",
+    "B03": "COMPLETE read-a observation 2 -> model chooses read-b observation 2 -> direct-within; two actual nodes",
+    "paired": "same initial projection and same hidden second value, actual first observation changed; model next action differs",
+    "totalInferences": 6,
+    "totalNodes": 3,
+    "externalEffects": 0
+  },
+  "attempts": [
+    {
+      "id": "M01-13",
+      "result": "FAIL connector bulk read exceeded per-script tool-call limit; no write succeeded; exact PR readback unchanged"
+    },
+    {
+      "id": "M01-14",
+      "job": "job_01M9WV1P6B00RA214N35T232BD",
+      "result": "PASS disjoint Git rebind to accepted M02 target, 20 old files unchanged, exact new head/tree"
+    },
+    {
+      "id": "M01-15",
+      "result": "PASS actual supervised CART training in tool execution environment outside SDK; 460 train families/1840 states, 116 dev families/464 states, all correct against deterministic technical teacher; projected states may overlap; not independent quality"
+    },
+    {
+      "id": "M01-16",
+      "job": "job_01M9WV4X490026J6A7NFN8KB47",
+      "result": "PASS actual packed native direct and feedback-driven paths; six actual CLI model inferences and three actual read-only nodes"
+    },
+    {
+      "id": "M01-17",
+      "result": "PASS corrected tree complexity metadata and rerun same actual three cases; exact final artifacts recorded"
+    }
+  ],
+  "experience": "A tiny learned policy can encode bounded direct result as finite candidate without additional SDK interface; host maps selected direct classification to typed result and independently validates. Learned tree is trained against deterministic teacher for a deliberately bounded technical task, not new Workshop schedule model or business gain. Observed state feature explicitly feeds next model, paired perturbation changes actual policy. Tree splits not neural parameter count. Reuse prior Linear/MLP negative results, no repeated sweep.",
+  "limitations": "Supplemental exposed technical labels use historical six-task fixture structure, not the entire earlier corpus or independent evaluation; no qualification or adoption. Model training outside SDK, no V100, no heavy training on aliyun-sg. B12 full manifest replacement and complete remaining SDK closure matrix/acceptance still require review. No actual business Oracle or candidate.",
+  "oracle": "NOT_ACCESSED",
+  "qualification": false,
+  "release": false
+}
