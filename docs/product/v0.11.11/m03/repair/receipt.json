@@ -1,0 +1,61 @@
+{
+  "status": "ACTUAL_MATCHED_REPAIR_POSITIVE_RESEARCH_SCOPE",
+  "freeze": "1b474724972f84c414e097c78d3bbe66eabf6cd8",
+  "referenceSha256": "e2b6bd5bfa391d22f05a9e05ee9f678c46a28aa847e51eefcdac08f74f483d16",
+  "scorerSha256": "540ccea90764145ea0eb97958cf81bc781ea04bf0dd2b52cdf05b6bc013b228e",
+  "candidateSha256": "06852030d4b8aa79bf2f17e1b94a75afd84196e187b44f93f7e4ea7eddb70e6c",
+  "resultSha256": "1ada1e93b9ded98740d5abd106dbd89c835b52c78debe65b41fda9fe9a24b7e2",
+  "sdkSha256": "223935ddb9d81b21155bcd655a9cc9d2ad12d79794cad296c78f0b8ade46d26e",
+  "incumbentBlob": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+  "actual": {
+    "pass": true,
+    "denominator": 12,
+    "incumbent": 9,
+    "candidate": 12,
+    "gain": 3,
+    "loss": 0,
+    "wrongComplete": 0,
+    "completeRepairedDrift": 3
+  },
+  "cost": {
+    "incumbent": {
+      "calls": 12,
+      "steps": 12,
+      "maxCalls": 1,
+      "maxSteps": 1,
+      "elapsedMs": 2.4254209999999716,
+      "nativePlanHandles": 0
+    },
+    "candidate": {
+      "calls": 27,
+      "steps": 37,
+      "maxCalls": 4,
+      "maxSteps": 6,
+      "elapsedMs": 6.678321999999952,
+      "nativePlanHandles": 5
+    }
+  },
+  "attempts": [
+    {
+      "id": "M03-REPAIR-01",
+      "job": "job_01M9WZ6H7400GB7J29QB3HHPJ3",
+      "result": "PASS exact freeze before candidate, 18 distinct synthetic groups, 12 fixed evaluation cases, 4 reserved future cases"
+    },
+    {
+      "id": "M03-REPAIR-02",
+      "job": "job_01M9WZ85WJ008VCNNGQCM5BD4F",
+      "result": "FAIL Node strip-only cannot load existing Catalog parameter properties; installed SDK clean install succeeded; no evaluation executed"
+    },
+    {
+      "id": "M03-REPAIR-03",
+      "job": "job_01M9WZ8N7J00HMB20NKEBSESE8",
+      "result": "PASS actual matched 12/12 with existing SDK SQLite and native Catalog planIn/verifyCurrent; unchanged frozen scorer, run existing TS with Node transform-types"
+    }
+  ],
+  "experience": "Retain scalar guard for reservation/authority. Read-only full Plan output requires refreshing contextual arrays using actual current native tool, not merely rechecking old scalar facts. Use same root and pinned isolated snapshot, measure extra bounded calls; positive repaired output, not refusal only. Old TS parameter properties require transform-types or prior compilation. Distinct source groups are public and same-author, not independent/blind. No protected reference read.",
+  "limitations": "The candidate is a reusable read-only verification policy for the Catalog consumer, not a change to reservation authority, not yet wired into the shared Evolution lifecycle/adoption. Isolated matched snapshots only, no concurrent DB consistency claim. Four future families not executed; growth and actual M04 adoption/feedback/rollback pending. No model quality or production claims.",
+  "futureExecuted": 0,
+  "externalEffects": 0,
+  "qualification": false,
+  "release": false
+}
