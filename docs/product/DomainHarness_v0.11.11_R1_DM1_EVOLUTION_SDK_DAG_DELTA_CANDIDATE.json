@@ -1,0 +1,213 @@
+{
+  "schema": "dh-v01111-r1-dm1-evolution-sdk-delta-candidate/v1",
+  "status": "PRODUCT_L1_ACCEPTED_FROZEN_TWO_P1_L2_DAG_DELTA_PENDING_FOCUSED_ACCEPTANCE",
+  "inheritsFrozenDagBlob": "acba7615071b2e9b17fe4886f581c22ab9fd0d7a",
+  "targetBase": "e09a8e787b0f0bc7c9bdb89018529f2eb49d5b9a",
+  "nodes": [
+    {
+      "id": "M00",
+      "issue": 1880,
+      "dependsOn": [],
+      "writeSet": [
+        "docs/product/v0.11.11/m00/baseline-receipt.json",
+        "docs/product/v0.11.11/m00/ownership.json",
+        "docs/product/v0.11.11/m00/scope-oracle.json",
+        "docs/product/v0.11.11/m00/sdk-gap.json",
+        "docs/product/v0.11.11/m00/packed-consumer/",
+        "docs/product/v0.11.11/m00/catalog-baseline/",
+        "docs/product/v0.11.11/m00/sdk-readiness/"
+      ],
+      "acceptance": [
+        "AC01",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "delta": "Technical readiness: existing A/B artifacts, actual baseline, SDK/Ext Evolution capability matrix, finite business scope proposal; exact evidence. Independent Oracle becomes separate M03 gate ONLY after reviewed freeze. No broad ancestor prefix; technical exit only after accepted freeze and actual native gate readback.",
+      "excludedWriteSet": [
+        "docs/product/v0.11.11/m00/oracle-admission/"
+      ]
+    },
+    {
+      "id": "M01",
+      "issue": 1881,
+      "dependsOn": [
+        "M00"
+      ],
+      "writeSet": [
+        "packages/domain-harness/",
+        "packages/ext-model/",
+        "docs/product/v0.11.11/m01/"
+      ],
+      "acceptance": [
+        "AC01",
+        "AC02",
+        "AC08"
+      ],
+      "delta": "Complete necessary SDK/Ext gaps, actual A/B learned public consumption including direct and feedback-driven collaborative path; C/D/E mapping, compatibility, safety negatives, pack/tests/docs. No training in SDK.",
+      "witness": [
+        "A01–A03",
+        "B01–B12",
+        "EVO-SDK-AC1/AC2"
+      ]
+    },
+    {
+      "id": "M02",
+      "issue": 1882,
+      "dependsOn": [
+        "M00"
+      ],
+      "writeSet": [
+        "examples/evolution/v01111/shared/",
+        "examples/evolution/v01111/adapters/",
+        "docs/product/v0.11.11/m02/"
+      ],
+      "acceptance": [
+        "AC02",
+        "AC05",
+        "AC07"
+      ],
+      "delta": "Shared ordinary Evolution Business reference with actual lifecycle and external seams; parallel existing API scaffold only."
+    },
+    {
+      "id": "M03",
+      "issue": 1883,
+      "dependsOn": [
+        "M01",
+        "M02"
+      ],
+      "writeSet": [
+        "examples/evolution/v01111/growth/",
+        "examples/evolution/v01111/repair/",
+        "docs/product/v0.11.11/m03/growth/",
+        "docs/product/v0.11.11/m03/repair/"
+      ],
+      "acceptance": [
+        "AC03",
+        "AC04",
+        "AC06",
+        "AC07"
+      ],
+      "delta": "Original two positive growth/repair candidates and independently admitted/frozen Oracle, accepted M01/M02; actual matched comparison, no protected label access.",
+      "externalPrerequisites": [
+        1887
+      ]
+    },
+    {
+      "id": "M04",
+      "issue": 1884,
+      "dependsOn": [
+        "M03"
+      ],
+      "writeSet": [
+        "examples/evolution/v01111/integration/",
+        "docs/product/v0.11.11/m04/"
+      ],
+      "acceptance": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "delta": "Actual subsequent consumption, feedback, rejected candidate and observed isolated rollback; compatible model/asset replacement witness."
+    },
+    {
+      "id": "M05",
+      "issue": 1885,
+      "dependsOn": [
+        "M04"
+      ],
+      "writeSet": [
+        "docs/product/v0.11.11/m05/"
+      ],
+      "acceptance": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "delta": "Separate SDK readiness and full reference loop receipts, exact integrated CI and pack/install; all original AC retained."
+    }
+  ],
+  "edges": [
+    {
+      "from": "M00",
+      "to": "M01"
+    },
+    {
+      "from": "M00",
+      "to": "M02"
+    },
+    {
+      "from": "M01",
+      "to": "M03"
+    },
+    {
+      "from": "M02",
+      "to": "M03"
+    },
+    {
+      "from": "M03",
+      "to": "M04"
+    },
+    {
+      "from": "M04",
+      "to": "M05"
+    }
+  ],
+  "proposedExternalGate": {
+    "issue": 1887,
+    "blocksIssue": 1883,
+    "claimRole": "independent custodian non-implementer",
+    "branch": "task/v0.11.11-oracle-admission",
+    "writeSet": [
+      "docs/product/v0.11.11/m00/oracle-admission/"
+    ],
+    "evidenceHead": "19650652c42fe19054fcff9947b275577e31758d",
+    "evidenceBlobs": [
+      "2446b9c805de0b1a14e1be6a6e555e409f2c1388",
+      "0075b3355c15a641cc9a6e6fb57cc02db30d54ed",
+      "a20de51fa45a29c25fb7444972c7650391b3734e"
+    ],
+    "required": "signed positive immutable non-label admission for both scopes; rebind latest integrated M00 target; no closed/HOLD shortcut",
+    "integration": "Controller serialized exact head/tree and path validation after M00 technical evidence; no protected label access; no dispatch during transition",
+    "current": "original gate remains until accepted freeze/native readback"
+  },
+  "activation": false,
+  "dispatch": false,
+  "release": false,
+  "productFreeze": {
+    "head": "b40608a2c4ee324319687598fd6165d7075ce753",
+    "blob": "6a7c0810daa7d6f2a5aa8379b132488a833016e7",
+    "receipt": "#1889/7730523940",
+    "verdict": "ACCEPT_SCOPED",
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  },
+  "focusedL2": "docs/product/DomainHarness_v0.11.11_R1_DM1_L1_FREEZE_TWO_P1_L2_DELTA.md",
+  "nativeBlockedByCandidate": {
+    "1880": [],
+    "1881": [
+      1880
+    ],
+    "1882": [
+      1880
+    ],
+    "1883": [
+      1881,
+      1882,
+      1887
+    ],
+    "1884": [
+      1883
+    ],
+    "1885": [
+      1884
+    ]
+  }
+}

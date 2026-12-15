@@ -1,0 +1,192 @@
+{
+  "schema": "dh-v01111-m00-evolution-sdk-readiness/v1",
+  "status": "TECHNICAL_INVENTORY_COMPLETE_PENDING_ACCEPTED_INTEGRATION",
+  "sourceHead": "c8a0bb36167eb55c9dde26755e90dbf2501fde67",
+  "activation": "1848/7731156961",
+  "priorM00Head": "19650652c42fe19054fcff9947b275577e31758d",
+  "retainedBlobs": [
+    {
+      "path": "docs/product/v0.11.11/m00/baseline-receipt.json",
+      "sha": "8440f114f6b2b688bbb7ad4aafd200eecf18a172"
+    },
+    {
+      "path": "docs/product/v0.11.11/m00/catalog-baseline/catalog-baseline.ts",
+      "sha": "4d5e48d891917ee71a837be761f427c2066bd51c"
+    },
+    {
+      "path": "docs/product/v0.11.11/m00/catalog-baseline/receipt.json",
+      "sha": "0075b3355c15a641cc9a6e6fb57cc02db30d54ed"
+    },
+    {
+      "path": "docs/product/v0.11.11/m00/ownership.json",
+      "sha": "0b9e1178d00ae401ba827ca184d13aa8c9425000"
+    },
+    {
+      "path": "docs/product/v0.11.11/m00/packed-consumer/probe.mjs",
+      "sha": "bc3b21279930434c4329d4202944f991353decb9"
+    },
+    {
+      "path": "docs/product/v0.11.11/m00/packed-consumer/receipt.json",
+      "sha": "2446b9c805de0b1a14e1be6a6e555e409f2c1388"
+    },
+    {
+      "path": "docs/product/v0.11.11/m00/packed-consumer/runner.mjs",
+      "sha": "6742b5462265e5f491b41daa22d00184354ed1cd"
+    },
+    {
+      "path": "docs/product/v0.11.11/m00/scope-oracle.json",
+      "sha": "a20de51fa45a29c25fb7444972c7650391b3734e"
+    },
+    {
+      "path": "docs/product/v0.11.11/m00/sdk-gap.json",
+      "sha": "860319027afc095c23df6100ace30c81d259efbb"
+    }
+  ],
+  "referenceBoundary": "No Oracle admission claimed; #1887 independent prerequisite of M03. No business candidate or protected label access.",
+  "modelInventory": {
+    "A": {
+      "artifact": "Workshop linear 28 parameters, 553 bytes, 6500 updates, 65 training rows/24 families",
+      "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "receipt": "packed-consumer/receipt.json",
+      "status": "ACTUAL_PACKED_PUBLIC_TYPED_CHOICE_TECHNICAL_PASS_NOT_QUALIFIED",
+      "reuse": "unchanged package inputs only; rerun affected public consumer after changes"
+    },
+    "B": {
+      "artifact": "same linear plus existing MLP32 alternative (961 parameters, 19391 bytes, 6500 updates), sha256 94a943e4bc9a8ef96ea03bb9321839541b34cd9dc8ced6d505235ed7c94e6604",
+      "trainingReceipt": "b9ad5322d02ab7e8a9027dfbb4281c6e645aec56",
+      "historicalWorkflowReceipt": "cc1d582edf5258eb2a43dbcdbdc78462cb86f5de",
+      "workflowSource": "b3608524ce2aaf1d5ea1595c2ba17827dcf1fc23",
+      "actualHistorical": {
+        "cases": 28,
+        "complete": 23,
+        "ask": 5,
+        "modelCalls": 37,
+        "distinctTracePaths": 8,
+        "multiPolicyRows": 12,
+        "completeWithPolicy": 22,
+        "nativeForcedSolver": 23
+      },
+      "conclusion": "Existing trained score policy genuinely selects evidence actions across states and multiple steps, plausible collaborative witness reuse. Historical final solve forced by native code; ordinary Session not new managed child public witness. No learned standalone result, no isolated feedback perturbation, no B01–12 acceptance. First probe native child/node/invokeOutcome with real policy. If standalone domain direct result unavailable, targeted external training of a bounded direct/assist task; no fabricated result or SDK training."
+    },
+    "CDE": {
+      "status": "ROLE_MAPPING_ONLY",
+      "C": "typed bounded state estimate with source/uncertainty, not authoritative",
+      "D": "typed prediction or read-only simulation child, not actual outcome",
+      "E": "typed score/rank with independent hard verification; no self-qualification",
+      "reuse": "A/B runtime forms, existing Ext model/evaluation, Business projections; no new role framework"
+    }
+  },
+  "capabilityMatrix": [
+    {
+      "capability": "workflow",
+      "publicSurface": "StandardWorkflowSession / NativeWorkflowContext.child,node,invokeOutcome, remaining, signal; XStateWorkflowElement.runIn; runWorkflowRegion",
+      "sourceBlob": "90278a5581c9491ca6c301f70988a599d0a23c0c",
+      "evidence": "Historical actual Workshop and packed choice; dynamic managed B child, joined settlement and terminal guard not yet validated",
+      "next": "M01 B01–12; M02 shared independent evolution workflow",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "typed-invocation",
+      "publicSurface": "TypedDecisionElement, WorkflowNode, WorkflowElement, bindWorkflowFunction; CliElement",
+      "sourceBlob": "76c923a22424c7e761ce5a9c37352d657261eef1",
+      "evidence": "Actual A; direct typed model result/parameter contract not demonstrated; no generic Core gap established",
+      "next": "M01 native typed dispatch first; smallest Ext gap only if observed",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "evidence",
+      "publicSurface": "recordDecision, executionFlow, resolveEvidence/invalidateEvidence, SourceEvidenceElement",
+      "sourceBlob": "1c4a5c200319e698c3205a7ba4f2d08222536e8b",
+      "evidence": "Actual A verification record; source evidence and feedback lineage public exports; complete evolution chain pending",
+      "next": "M01 B occurrence and actual observation; M02 lineage, M04 feedback",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "memory",
+      "publicSurface": "WorkflowMemoryElement, ClientWorkflowStoreElement, DurableWorkflowElement, selectMemoryContext/compactMemoryContext",
+      "sourceBlob": "49665ca23928e46f422f39f8c365d11063eb2be4",
+      "evidence": "Public source inventory only in current scope; no proof ordinary root can access live durable memory outside admitted host; use actual approved durable context or explicit Business store seam",
+      "next": "M02 exposed persist/query/reuse, retention as needed; if generic gap evidenced exact JIT to M01",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "asset-version",
+      "publicSurface": "validateArtifactReference, DurableRebindManifest, CandidateAssetElement",
+      "sourceBlob": "1485252c5be995158f66acfe0506a2f8755229b1",
+      "evidence": "Public source inventory; durable artifact check requires attached admitted root, not generic ordinary root; Business owns selection/authority",
+      "next": "M01 B12 pinned full capability and compatible replacement; M02 candidate/reference, M04 authorization and rollback",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "model",
+      "publicSurface": "CliDecisionAdapter, embedding/rank, CliKnnRegressor; ModelElement dialogue path separate",
+      "sourceBlob": "4f697a8809be2a3a817a7a949a3851c9117c99a1",
+      "evidence": "Actual A learned artifact; B gap above; KNN not trained artifact, dialogue not DM1 role",
+      "next": "M01 A/B actual public package, C/D/E mapping",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "rule",
+      "publicSurface": "matchDecisionRows, findRuleConflicts",
+      "sourceBlob": "8ce08dea8ad0a2ae970764638e24d5b1e52f0ac3",
+      "evidence": "Public source inventory; no current new runtime proof",
+      "next": "M02 ordinary business scaffold for rule asset with guard; reuse or prove not needed optional route",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "knowledge",
+      "publicSurface": "LexicalSearchElement, fuseRankings",
+      "sourceBlob": "d729ff7e8967ea8324680f030ba92bcb50e3828b",
+      "evidence": "Public source inventory; actual Catalog baseline uses native facts, not new knowledge asset",
+      "next": "M02 reference acquisition seam; M03 admitted scope only",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "evaluation",
+      "publicSurface": "classificationMetrics, splitDataset",
+      "sourceBlob": "adb323ad89a4f58a5bb50e33de7a1848d200e5c2",
+      "evidence": "Public source inventory; not independent Oracle or all-purpose metric",
+      "next": "M02 evaluation seam technical case; M03 independent comparison fixed scope; external Simulator as needed",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "verification-lifecycle",
+      "publicSurface": "managed WorkflowCompletionPolicy, current, node before/after/cleanup, root ledger, cancellation/settlement, Outcome",
+      "sourceBlob": "90278a5581c9491ca6c301f70988a599d0a23c0c",
+      "evidence": "Catalog stale advisory baseline illustrates Business guard gap, not SDK defect; actual A stale UNKNOWN and malformed FAILED; B direct guard/timeout/settlement pending",
+      "next": "M01 negative witnesses, M02 reference lifecycle, M03/04 actual scope guard/rollback",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    },
+    {
+      "capability": "pack-docs",
+      "publicSurface": "SDK package exports root, 12 optional Ext workspaces, root scripts build/test:consumer/test:ext-consumer",
+      "sourceBlob": "309d583fd65d93f86224946058e64ec33010d1e5",
+      "evidence": "Prior .10 CI3487 and M00 actual two-package clean install; no exact final .11 CI",
+      "next": "M01 affected public install; M05 SDK-only/applicable Ext clean package and exact integrated CI",
+      "status": "MAPPED_NOT_FINAL_SDK_PASS"
+    }
+  ],
+  "technicalExit": {
+    "inventory": "complete",
+    "actualBaseline": "prior exact A and Catalog retained",
+    "scopeProposal": "prior draft retained, independent gate deferred to M03",
+    "sdkGap": "direct typed B and managed public execution need actual evidence; do not preemptively implement abstraction; lifecycle/Memory/Ext actual consumer gaps pending M01/M02",
+    "noNewTraining": true,
+    "noNewCode": true,
+    "qualification": false
+  },
+  "experience": [
+    {
+      "id": "DM1-PRE-12",
+      "finding": "Actual historical trace aggregation 28 rows/8 sequences/12 multi-policy/23 native solver. Multi-step model policy is promising collaborative evidence; forced native solve is not learned direct completion."
+    },
+    {
+      "id": "DM1-PRE-13",
+      "finding": "Public exports are inventory, not actual readiness. Durable artifact validation requires attached admitted root; do not assume ordinary root or Memory access compatible. Verify actual consumer, use native host seam first."
+    },
+    {
+      "id": "DM1-PRE-14",
+      "finding": "Preserve nine original M00 blobs via disjoint two-parent tree on accepted design freeze, no rerun or Oracle label access; map actual proofs separately from unvalidated SDK seams."
+    }
+  ]
+}
