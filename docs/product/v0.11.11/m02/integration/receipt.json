@@ -1,0 +1,57 @@
+{
+  "status": "ACTUAL_CUMULATIVE_TECHNICAL_INTEGRATION_PASS_PENDING_ACCEPTANCE",
+  "sourceHead": "7cf71c1bd8470347260b66d49d6cd72ac9f27087",
+  "priorM02": "65748ad3d15aac1acb8fde99064b3d667affc930",
+  "packageInputs": "unchanged, reuse exact M02 clean packed receipts",
+  "lifecycleSha256": "485fbc32408108e53d7e840352f8207476e12de70f1ed76f76f6492c9be0bb00",
+  "evidenceSha256": {
+    "integration-memory-result.json": "ba7dce0b98f736b6cbb767036799035cfd48c33af11957698d2a60b5c789dcd5",
+    "integration-smoke.mjs": "e2d77ae8681a6a2667776bdc420e7a13f84980694934a0f4cbe04f6a4bf0d0bd",
+    "integration-result.json": "8d3f44972038bc1a9c0c09ba686a2af3e0e55d9f68befa7f54a0232d2e005f69",
+    "integration-external-result.json": "3d14271f7595bf6b0bda7c7d0ed770f6ab36ab147dfaebf9283cbbad80719525",
+    "integration-provider.mjs": "e2c5cce24a9db601591234a7401537c982f6587375bd32aa43957ac72caa590a",
+    "integration-evidence-result.json": "03ba49430434d26e2cd6f8d0f04013c4b78eaccb064e5a4c616272adbd8c66df",
+    "integration-lifecycle-result.json": "0943aa1ab00a1df4de5b5f0a04533696c0ff0f311d97c0c52fcd4280324abb03"
+  },
+  "attempts": [
+    {
+      "id": "M02-09",
+      "job": "job_01M9WRNX2F004EJC5AE1F727RZ",
+      "result": "PASS exact current branch and inputs inspection; identify digest-only prepared and feedback proof gap"
+    },
+    {
+      "id": "M02-10",
+      "job": "job_01M9WRPSD200KXYPQ3H6182YHN",
+      "result": "PASS affected lifecycle/memory/evidence regressions after actual in-process receipt binding and freshness guards"
+    },
+    {
+      "id": "M02-11",
+      "job": "job_01M9WRRDS100TE2Z5K6KRQXHFH",
+      "result": "PASS actual combined retrieval/rule -> actual CLI fixture -> evaluation -> authorized selection -> actual consumer -> persisted restored Memory -> rollback -> old version reconsumption; rejected cloned/forged and mutated receipts"
+    },
+    {
+      "id": "M02-12",
+      "result": "PASS final affected lifecycle/memory/evidence/external-port regressions, read back exact result artifacts"
+    }
+  ],
+  "actual": {
+    "integratedPositive": "one isolated exposed technical growth path; prior growth and repair shared lifecycle regression both pass",
+    "sourceValueLineage": 2,
+    "externalProviderCalls": 1,
+    "consumerCalls": 2,
+    "actualNewValue": 10,
+    "actualOldValue": 11,
+    "memoryRestore": 1,
+    "forgedPrepared": "REJECT",
+    "clonedStage": "REJECT",
+    "forgedObservation": "REJECT",
+    "mutatedObservation": "REJECT",
+    "unauthorizedSelection": "REJECT"
+  },
+  "experience": "Digest proves content, not observation. Same live host instance receipts require issued object identity plus digest; host authorization remains independent. No automatic replay or cross-process receipt reuse. Actual provider receives the same native root as phase orchestration, uses root budget, not second engine. Selection is pinned before async verify. Changes to freshness guards require affected tests, not repeated unrelated tests.",
+  "limitations": "Local neutral fixture only; not real external products, independent business comparison, production adoption, durable continuation context or cross-process prepared/staged receipt reuse. Actual business gate #1887 before M03. M02 formal acceptance pending. No SDK Core changes.",
+  "oracle": "NOT_ADMITTED_NOT_ACCESSED",
+  "businessCandidate": false,
+  "qualification": false,
+  "release": false
+}
