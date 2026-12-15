@@ -1,8 +1,9 @@
 import {writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {scenario} from './generator.mjs';
+import {join} from 'node:path';
 const sha=b=>createHash('sha256').update(b).digest('hex'),digest=x=>sha(JSON.stringify(x));
-const inventory=JSON.parse(readFileSync('/tmp/dh-r2-me00.R0ab0c/registered-reload-result.json')).rows;
+const inventory=JSON.parse(readFileSync(join(process.argv[2],'registered-reload-result.json'))).rows;
 const scopes=[['tabular-risk','tabular-risk-01'],['set-ranking','set-ranking-02'],['temporal-risk','temporal-risk-01'],['topology-dependency','topology-dependency-01']];
 const splits={fit:{split:'train',start:100,count:48},eval:{split:'dev',start:200,count:16},future:{split:'dev',start:300,count:8}};
 const data={};

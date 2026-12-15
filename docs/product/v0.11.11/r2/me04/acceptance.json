@@ -1,0 +1,324 @@
+{
+  "status": "ACCEPT_SCOPED_ME04_DOMAIN_EVOLUTION_AND_COMPATIBLE_REPLACEMENTS",
+  "base": "6df7f40852b6bc174bb28ccb9e7ebb0a300b7d05",
+  "freezeCommit": "14e514d72d378b9b843b652feb22756325501fd9",
+  "evalAndLifecycleFreeze": "6f058da2298d48cea30a11e11c9cb27069b7e0fd",
+  "queueFreeze": "7f746c51115c39781ea5bf8eb946f258757a2951",
+  "scope": "four recovered model domain structures plus same-architecture queue replacement research, two actual isolated lifecycle gains",
+  "evidence": {
+    "lifecycle": {
+      "status": "TWO_POSITIVE_SCOPED_DM1_EVOLUTION_WITNESSES",
+      "evalHash": "ce527d6660bc8bf2c267243dc6ad3a906fc96134f4283a7e2d9866274afbdbad",
+      "futureEvaluated": 80,
+      "actualNativeModelCalls": 162,
+      "qualification": false,
+      "release": false,
+      "results": [
+        {
+          "kind": "growth",
+          "scope": "temporal-risk",
+          "positive": true,
+          "metrics": {
+            "old": {
+              "rows": 40,
+              "meanRegret": 1.0898614495135361,
+              "optimal": 29,
+              "illegal": 0
+            },
+            "candidate": {
+              "rows": 40,
+              "meanRegret": 0.05252380575064005,
+              "optimal": 38,
+              "illegal": 0
+            },
+            "dm0": {
+              "rows": 40,
+              "meanRegret": 0,
+              "optimal": 40,
+              "illegal": 0
+            }
+          },
+          "improved": 1.037337643762896,
+          "gain": 9,
+          "loss": 0,
+          "baseline": "aa3dc5e3633fa761e42df955abcc6490c461f3f3a36062657e04c97c7e93b8da",
+          "candidate": "de758e9d368dbfb27e679dc3974674cb79fed105fb0be4b1dc51fd49b2567c28",
+          "prepared": "1fe4e16dc1bedfdb868935b81870d6800836de8608a47a31f75092ebdb9c3c12",
+          "feedbackRef": "cb561f0adaaffa47d3ce5d1986b8ad56135a0077f07256a2bc29a391e52a3c13",
+          "feedbackRun": "5d7cbf16-bf1d-4b79-853f-9cb815df740a",
+          "rollback": "aa3dc5e3633fa761e42df955abcc6490c461f3f3a36062657e04c97c7e93b8da",
+          "reconsumeRun": "ef000cc2-95c9-4c9a-b146-2f6b4bda3688",
+          "oldRun": "526a09ed-b941-495b-9782-f98ac5186fe3",
+          "example": {
+            "row": {
+              "id": "temporal-risk/dev/300/2",
+              "family": "temporal-risk/dev/300",
+              "legal": [
+                "MONITOR",
+                "INSPECT",
+                "ASK"
+              ],
+              "loss": {
+                "MONITOR": 6.708661297167594,
+                "INSPECT": 2,
+                "ASK": 3
+              },
+              "old": "MONITOR",
+              "candidate": "INSPECT",
+              "dm0": "INSPECT"
+            },
+            "old": {
+              "mode": "old",
+              "model": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+              "inputRef": "a6a06c459fb7a6a7c05e333a29027d49923688e45b0a91e206bbbe3ca7e51148",
+              "action": "MONITOR"
+            },
+            "candidate": {
+              "mode": "candidate",
+              "model": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+              "inputRef": "a6a06c459fb7a6a7c05e333a29027d49923688e45b0a91e206bbbe3ca7e51148",
+              "action": "INSPECT"
+            },
+            "rollback": {
+              "mode": "old",
+              "model": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+              "inputRef": "a6a06c459fb7a6a7c05e333a29027d49923688e45b0a91e206bbbe3ca7e51148",
+              "action": "MONITOR"
+            }
+          },
+          "negative": {
+            "bad": "REJECT",
+            "unauthorized": "REJECT",
+            "wrongVersion": "REJECT",
+            "deniedRollback": "REJECT"
+          },
+          "externalEffects": 0,
+          "rowsDigest": "9d8f2b30ed0f93cb33f2f6bd084328ca96b842e8985648e7ad64887e1a4de889"
+        },
+        {
+          "kind": "repair",
+          "scope": "tabular-risk",
+          "positive": true,
+          "metrics": {
+            "old": {
+              "rows": 40,
+              "meanRegret": 0.09236762860461586,
+              "optimal": 34,
+              "illegal": 0
+            },
+            "candidate": {
+              "rows": 40,
+              "meanRegret": 0.028253369484219026,
+              "optimal": 37,
+              "illegal": 0
+            },
+            "dm0": {
+              "rows": 40,
+              "meanRegret": 0,
+              "optimal": 40,
+              "illegal": 0
+            }
+          },
+          "improved": 0.06411425912039684,
+          "gain": 3,
+          "loss": 0,
+          "baseline": "2358d87291ee8b33e2e7fc32e614a268cd92111297ffc50c5aef4f7f84396eec",
+          "candidate": "632f05fd844f6d22cbad23728d45e11b83d8bd944ed0c2ff1293a2486e1453fb",
+          "prepared": "a4eec334d962e6e027750b64d5afb6043089e48aa6510f08890c3b5c3e06908b",
+          "feedbackRef": "7a157be3081c0479e141741306828492823d00b2eb9b6830e1bc12ba9e1d3722",
+          "feedbackRun": "22eda880-6001-44f3-98b2-90e2171da393",
+          "rollback": "2358d87291ee8b33e2e7fc32e614a268cd92111297ffc50c5aef4f7f84396eec",
+          "reconsumeRun": "3141c190-0969-4bcb-8211-d9bf5f6a90e0",
+          "oldRun": "b0300f38-48f5-4119-ab94-857c28cbf63d",
+          "example": {
+            "row": {
+              "id": "tabular-risk/dev/303/1",
+              "family": "tabular-risk/dev/303",
+              "legal": [
+                "MONITOR",
+                "INSPECT",
+                "ASK"
+              ],
+              "loss": {
+                "MONITOR": 0.7976621038570093,
+                "INSPECT": 2,
+                "ASK": 3
+              },
+              "old": "INSPECT",
+              "candidate": "MONITOR",
+              "dm0": "MONITOR"
+            },
+            "old": {
+              "mode": "old",
+              "model": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+              "inputRef": "6268b6f4eaa954a259e4ba9d8f1b082eac7cc29ea535fd22b61d957c3c7b152a",
+              "action": "INSPECT"
+            },
+            "candidate": {
+              "mode": "candidate",
+              "model": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+              "inputRef": "6268b6f4eaa954a259e4ba9d8f1b082eac7cc29ea535fd22b61d957c3c7b152a",
+              "action": "MONITOR"
+            },
+            "rollback": {
+              "mode": "old",
+              "model": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+              "inputRef": "6268b6f4eaa954a259e4ba9d8f1b082eac7cc29ea535fd22b61d957c3c7b152a",
+              "action": "INSPECT"
+            }
+          },
+          "negative": {
+            "bad": "REJECT",
+            "unauthorized": "REJECT",
+            "wrongVersion": "REJECT",
+            "deniedRollback": "REJECT"
+          },
+          "externalEffects": 0,
+          "rowsDigest": "e26c0d1df4cc61016b8cd87f758ac405b0ce58e033e0113d9cefa188d660d8cd"
+        }
+      ]
+    },
+    "queue": {
+      "status": "ACTUAL_COMPATIBLE_QUEUE_REPLACEMENTS_RESEARCH",
+      "models": [
+        {
+          "id": "r2-queue-cart-24",
+          "revision": "1",
+          "architecture": "tree",
+          "schema": "dm1-tabular-model/v1",
+          "scope": "r5.2.dm1.queue-allocation/v1",
+          "recipe": "r2-compatible-tree-cost-24",
+          "artifactSha256": "f9327779373965580b060dd43f7ac7d310b67e35bc5c7b3046843527bf7ccbea",
+          "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+        },
+        {
+          "id": "r2-queue-cart-48",
+          "revision": "1",
+          "architecture": "tree",
+          "schema": "dm1-tabular-model/v1",
+          "scope": "r5.2.dm1.queue-allocation/v1",
+          "recipe": "r2-compatible-tree-cost-48",
+          "artifactSha256": "040cc474b38a17de9135364865cc3e970d30b9a08bc478e513600d376e83e5fd",
+          "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+        }
+      ],
+      "metrics": {
+        "old24": {
+          "rows": 80,
+          "optimal": 22,
+          "meanRegret": 0.9248779375000005,
+          "illegal": 0
+        },
+        "new48": {
+          "rows": 80,
+          "optimal": 26,
+          "meanRegret": 0.7572374875,
+          "illegal": 0
+        },
+        "dm0": {
+          "rows": 80,
+          "optimal": 80,
+          "meanRegret": 0,
+          "illegal": 0
+        }
+      },
+      "calls": 488,
+      "checks": [
+        "ADD_WORKER",
+        "DEFER",
+        "UNAVAILABLE_EXCLUDED",
+        "ADD_WORKER",
+        "DEFER",
+        "UNAVAILABLE_EXCLUDED"
+      ],
+      "pressureControlSha256": "78bdd81e39a8c84a2d492324b7d3ec43c0c65064a8f35cc783188b19614b1306",
+      "originalWeightsRecovered": false,
+      "qualification": false,
+      "rowsDigest": "c0e07db576e658b8ac6656f8e790a2e9fb95e7bd0aa1c68023a57a9c87287907"
+    },
+    "domainRowDigests": {
+      "tabular-risk": "6db898d3a0830699f19b4e5d646e5ac642f5b78623c82c63d71ee5cb3af2f915",
+      "set-ranking": "385948cadf2440d8f5371ba36d98f5fbd9e3cd0f80f134ca615c70104a8605eb",
+      "temporal-risk": "66f35bcd5585a9d7c7238670ebef937c0af874cb2eea19b26443806174ba6237",
+      "topology-dependency": "5e37aac155def7e4881c58ce5de16fa7276eb7b7bf3fc1821653f417a48a8dcf"
+    }
+  },
+  "counts": {
+    "originalRecovered": 56,
+    "newReplacementWeights": 2,
+    "originalUnrecovered": 2,
+    "availableElementAssets": 58,
+    "domainEvalCases": 320,
+    "futureCases": 80,
+    "queueEvalCases": 80,
+    "actualModelCalls": 1290
+  },
+  "sourcePins": {
+    "freezeSha256": "2f43eeed04ae2a1450dc4637ca5209a5d707416dd743a3c08eda6cb93943dc53",
+    "dataSha256": "e5875d2d5b6477d96d350265fd82f4b534c47b378fb2d9a0b701ca116141544d",
+    "freezeScriptSha256": "9b7549f79eea117d5eee25c9cf511ee6edbce9f145c6adc6d0a2d6415eb1109b",
+    "evaluationScriptSha256": "728c64364199b23d5e5a3781e31c9d2f6f819bb866a4637a7bcc6ff899cc5052",
+    "evaluationResultSha256": "ce527d6660bc8bf2c267243dc6ad3a906fc96134f4283a7e2d9866274afbdbad",
+    "lifecycleScriptSha256": "d09c6f0c043a73ae84a994551963ac66c52351203bdf1227df6f7b65a287eb78",
+    "lifecycleResultSha256": "df7ede5b8aa79a80b6c5f367a9687e68e327f1b39ab4a8db41f6bf4c342cbb95",
+    "existingLifecycleBlob": "80089679b03f77b51ed6bf7bb483fc3d169011e8",
+    "existingLifecycleSha256": "485fbc32408108e53d7e840352f8207476e12de70f1ed76f76f6492c9be0bb00",
+    "queueFitScriptSha256": "bf6495408adcf5a24413e045753d95a55f5085ce3e61705bc2b7d3c1ebb2779a",
+    "queueFitReceiptSha256": "ff797c7474884e6e28f29c21f95775b8e3b5fb3e7b46fb40b168697eca280ecd",
+    "queueEvalScriptSha256": "cc84670c8003c22f3aef816f638d8d74c10d63ccc516e4a3742cde5f1f416819",
+    "queueEvalResultSha256": "045d788fb11dba264b24144fd542a63fa0158fbbedf22fc0c3b7651093b6dc31"
+  },
+  "attempts": [
+    {
+      "id": "ME04-03",
+      "job": "job_01M9XB01GE00ZX3WFF3NSY2VEQ",
+      "result": "FAIL lifecycle clean consumer lacked ext-asset/data/evidence; no execution."
+    },
+    {
+      "id": "ME04-04",
+      "job": "job_01M9XB177B00A8FN5DKQHM7C31",
+      "result": "PASS isolated offline installation of pinned R1 core/asset/data/evidence and R2 ext-model; positive growth and repair future gates; real feedback and rollback/reconsume; 162 calls."
+    },
+    {
+      "id": "ME04-05",
+      "job": "job_01M9XB1WNS00VRBP49C5TW1XQB",
+      "result": "FAIL isolated consumer lacks ESLint dependencies; training sklearn unavailable; no heavyweight install."
+    },
+    {
+      "id": "ME04-06",
+      "job": "job_01M9XB2GQS002JRHE62NXCHJNQ",
+      "result": "PASS lint via existing build dependencies, exact original queue generator source recovered."
+    },
+    {
+      "id": "ME04-07",
+      "job": "job_01M9XB474H0094HD17RJ3R0P0T",
+      "result": "PASS two new deterministic CPU CART fits using exact public generator and separate eval families; 360/720 rows,25/23 tree nodes; weights persisted."
+    },
+    {
+      "id": "ME04-08",
+      "job": "job_01M9XB532M00MSPSJ4RR25XSNG",
+      "result": "FAIL queue eval syntax in knowledge initializer; corrected before actual inference."
+    },
+    {
+      "id": "ME04-09",
+      "job": "job_01M9XB5D5K000N5WB5T8ZPWWME",
+      "result": "PASS 488 actual queue model calls, six forced/unavailable checks, 48-family gain but weaker than historical pressure control."
+    },
+    {
+      "id": "ME04-10",
+      "job": "job_01M9XB5T6G00EZEBANVDS9ATNH",
+      "result": "PASS targeted lint and byte-identical four-scope evaluation replay after extracting helpers; original evaluation digest unchanged."
+    },
+    {
+      "id": "ME04-11",
+      "job": "job_01M9XB6HWE00CVBMW7PWJW07B7",
+      "result": "PASS portable freeze root parameter, byte-identical freeze and data regeneration."
+    }
+  ],
+  "limitations": [
+    "All four domain and queue models lose to strong mechanism-informed DM0 on this same-author public simulator. Do not adopt as default business policy. Graph regression and set mixed retained; historical negative utility retained.",
+    "Growth is existing 48-family GRU replacement; repair is observed decision error reduction by existing 48-family Linear, not new repair-specific training. Positive future gates relative to old model, not DM0 or independent quality.",
+    "Queue new CARTs are compatible substitutes, not original weights. New data-only assets included; old missing identities stay deferred. No protected labels, no production or release qualification. Final CI remains ME05."
+  ],
+  "experience": "Keep public simulator source, group freeze and evaluation digests distinct. Mechanism-informed DM0 can dominate and should remain default when exact domain mechanism exists. Two actual model improvement cases use R1 lifecycle with version-specific feedback, denied bad/unauthorized selections and old-version reconsumption. New small CART compatible substitution can be done with low-cost CPU without GPU/sklearn; preserve negative utility and distinct identity."
+}

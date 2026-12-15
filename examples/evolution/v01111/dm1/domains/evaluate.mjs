@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {StandardWorkflowSession} from '@kaicreator/domain-harness';
 import * as M from '@kaicreator/dh-ext-model';
 const [rootPath,output='evaluation.json']=process.argv.slice(2),root=resolve(rootPath)+sep;
@@ -46,6 +47,8 @@ async function consume(scope,model,v){
 }
 function control(scope,w,v){const c=Object.fromEntries(v.legal.map(a=>[a,risk(scope)?a==='MONITOR'?8*sigmoid(dot(w,feature(scope,v.state,a))):a==='INSPECT'?2:3:a==='ASK'?2.6:6*sigmoid(dot(w,feature(scope,v.state,a)))]));return rank(c,v.legal);}
 function metric(rows,arm){let regret=0,optimal=0,illegal=0;for(const r of rows){const a=r[arm];if(!r.legal.includes(a)){illegal++;continue;}const d=r.loss[a]-Math.min(...Object.values(r.loss));regret+=d;optimal+=+(Math.abs(d)<1e-9);}return {rows:rows.length,meanRegret:regret/rows.length,optimal,illegal};}
+export {load,consume,control,metric,fit,dig,freeze,data};
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
 const results=[];
 for(const p of freeze.scopePlan){const scope=p.scope,sets=data[scope];for(const k of ['fit','eval','future'])assert.equal(dig(sets[k]),p.data[k].digest);const w=fit(scope,sets.fit),old=load(p.old),candidate=load(p.candidate),rows=[];
  for(const {visible:v,reference:r} of sets.eval){
@@ -57,3 +60,4 @@ for(const p of freeze.scopePlan){const scope=p.scope,sets=data[scope];for(const 
 }
 const result={status:'PUBLIC_SIMULATOR_FOUR_SCOPE_ACTUAL_NATIVE_EVAL',freezeSha256:sha(readFileSync('freeze.json')),evaluated:320,nativeModelCalls:640,results,futureEvaluated:0,qualification:false};
 writeFileSync(output,JSON.stringify(result,null,2)+'\n');
+}
