@@ -1,0 +1,154 @@
+{
+  "schema": "dh-v01111-r1-dm1-evolution-sdk-delta-candidate/v1",
+  "status": "OWNER_APPROVED_SCOPE_PENDING_ADS_PRODUCT_L1_ACCEPTANCE_L2_DAG_PRECHECK_ONLY",
+  "inheritsFrozenDagBlob": "acba7615071b2e9b17fe4886f581c22ab9fd0d7a",
+  "targetBase": "e09a8e787b0f0bc7c9bdb89018529f2eb49d5b9a",
+  "nodes": [
+    {
+      "id": "M00",
+      "issue": 1880,
+      "dependsOn": [],
+      "writeSet": [
+        "docs/product/v0.11.11/m00/"
+      ],
+      "acceptance": [
+        "AC01",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "delta": "Technical readiness: existing A/B artifacts, actual baseline, SDK/Ext Evolution capability matrix, finite business scope proposal; exact evidence. Independent Oracle becomes separate M03 gate ONLY after reviewed freeze."
+    },
+    {
+      "id": "M01",
+      "issue": 1881,
+      "dependsOn": [
+        "M00"
+      ],
+      "writeSet": [
+        "packages/domain-harness/",
+        "packages/ext-model/",
+        "docs/product/v0.11.11/m01/"
+      ],
+      "acceptance": [
+        "AC01",
+        "AC02",
+        "AC08"
+      ],
+      "delta": "Complete necessary SDK/Ext gaps, actual A/B learned public consumption including direct and feedback-driven collaborative path; C/D/E mapping, compatibility, safety negatives, pack/tests/docs. No training in SDK."
+    },
+    {
+      "id": "M02",
+      "issue": 1882,
+      "dependsOn": [
+        "M00"
+      ],
+      "writeSet": [
+        "examples/evolution/v01111/shared/",
+        "examples/evolution/v01111/adapters/",
+        "docs/product/v0.11.11/m02/"
+      ],
+      "acceptance": [
+        "AC02",
+        "AC05",
+        "AC07"
+      ],
+      "delta": "Shared ordinary Evolution Business reference with actual lifecycle and external seams; parallel existing API scaffold only."
+    },
+    {
+      "id": "M03",
+      "issue": 1883,
+      "dependsOn": [
+        "M01",
+        "M02"
+      ],
+      "writeSet": [
+        "examples/evolution/v01111/growth/",
+        "examples/evolution/v01111/repair/",
+        "docs/product/v0.11.11/m03/growth/",
+        "docs/product/v0.11.11/m03/repair/"
+      ],
+      "acceptance": [
+        "AC03",
+        "AC04",
+        "AC06",
+        "AC07"
+      ],
+      "delta": "Original two positive growth/repair candidates and independently admitted/frozen Oracle, accepted M01/M02; actual matched comparison, no protected label access."
+    },
+    {
+      "id": "M04",
+      "issue": 1884,
+      "dependsOn": [
+        "M03"
+      ],
+      "writeSet": [
+        "examples/evolution/v01111/integration/",
+        "docs/product/v0.11.11/m04/"
+      ],
+      "acceptance": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "delta": "Actual subsequent consumption, feedback, rejected candidate and observed isolated rollback; compatible model/asset replacement witness."
+    },
+    {
+      "id": "M05",
+      "issue": 1885,
+      "dependsOn": [
+        "M04"
+      ],
+      "writeSet": [
+        "docs/product/v0.11.11/m05/"
+      ],
+      "acceptance": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "delta": "Separate SDK readiness and full reference loop receipts, exact integrated CI and pack/install; all original AC retained."
+    }
+  ],
+  "edges": [
+    {
+      "from": "M00",
+      "to": "M01"
+    },
+    {
+      "from": "M00",
+      "to": "M02"
+    },
+    {
+      "from": "M01",
+      "to": "M03"
+    },
+    {
+      "from": "M02",
+      "to": "M03"
+    },
+    {
+      "from": "M03",
+      "to": "M04"
+    },
+    {
+      "from": "M04",
+      "to": "M05"
+    }
+  ],
+  "proposedExternalGate": {
+    "issue": 1887,
+    "blocksIssue": 1883,
+    "required": "independent frozen Oracle admission per scope before candidate construction/comparison",
+    "current": "original M00 gate remains until accepted delta and actual native edge readback"
+  },
+  "activation": false,
+  "dispatch": false,
+  "release": false
+}
