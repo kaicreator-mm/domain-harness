@@ -1,0 +1,191 @@
+{
+  "schema": "dh-v01111-r3-dm1-adaptive-evolution-task-dag/v1",
+  "version": "0.11.11",
+  "revision": "R3",
+  "master": 1848,
+  "scope": 1909,
+  "ownerDecision": "R2 收尾，增加 0.11.11 R3 — DM1 Adaptive Composition & Autonomous Domain Evolution",
+  "base": {
+    "head": "4127adcaab03fef5fd2233848ce4d7acd4876f1a",
+    "tree": "bc3e56d0295103b5ef42d2be167d8f8b2d42b514",
+    "ci": 3493,
+    "closedNodes": [
+      1880,
+      1881,
+      1882,
+      1883,
+      1884,
+      1885,
+      1900,
+      1901,
+      1902,
+      1903,
+      1904,
+      1905,
+      1906,
+      1907
+    ],
+    "oldEdges": [
+      [
+        1880,
+        1881
+      ],
+      [
+        1880,
+        1882
+      ],
+      [
+        1881,
+        1883
+      ],
+      [
+        1882,
+        1883
+      ],
+      [
+        1883,
+        1884
+      ],
+      [
+        1884,
+        1885
+      ],
+      [
+        1885,
+        1900
+      ],
+      [
+        1900,
+        1901
+      ],
+      [
+        1901,
+        1902
+      ],
+      [
+        1901,
+        1903
+      ],
+      [
+        1901,
+        1904
+      ],
+      [
+        1902,
+        1905
+      ],
+      [
+        1903,
+        1905
+      ],
+      [
+        1904,
+        1905
+      ],
+      [
+        1905,
+        1906
+      ],
+      [
+        1906,
+        1907
+      ]
+    ]
+  },
+  "mode": "RESEARCH_FIRST_EXECUTION + EXISTING_DATA_FIRST",
+  "nodes": [
+    {
+      "id": "AC00",
+      "issue": 1910,
+      "blockedBy": [
+        1907
+      ],
+      "scope": "shared domain capability/selection/feedback contracts",
+      "write": [
+        "packages/ext-model/src/adaptive/contracts/",
+        "docs/product/v0.11.11/r3/ac00/"
+      ],
+      "initialState": "DESIGN_CANDIDATE_NOT_ACTIVATED"
+    },
+    {
+      "id": "AC01",
+      "issue": 1911,
+      "blockedBy": [
+        1910
+      ],
+      "scope": "actual adaptive selection and bounded composition",
+      "write": [
+        "packages/ext-model/src/adaptive/composition/",
+        "examples/evolution/v01111/dm1/adaptive/composition/",
+        "docs/product/v0.11.11/r3/ac01/"
+      ],
+      "initialState": "DESIGN_CANDIDATE_NOT_ACTIVATED"
+    },
+    {
+      "id": "AC02",
+      "issue": 1912,
+      "blockedBy": [
+        1910
+      ],
+      "scope": "automated domain derivation and actual portable fit/export",
+      "write": [
+        "examples/evolution/v01111/dm1/adaptive/derivation/",
+        "docs/product/v0.11.11/r3/ac02/"
+      ],
+      "initialState": "DESIGN_CANDIDATE_NOT_ACTIVATED"
+    },
+    {
+      "id": "AC03",
+      "issue": 1913,
+      "blockedBy": [
+        1911,
+        1912
+      ],
+      "scope": "actual feedback driven evolution and R1 candidate lifecycle",
+      "write": [
+        "examples/evolution/v01111/dm1/adaptive/evolution/",
+        "packages/ext-model/src/adaptive/evolution/",
+        "docs/product/v0.11.11/r3/ac03/"
+      ],
+      "initialState": "DESIGN_CANDIDATE_NOT_ACTIVATED"
+    },
+    {
+      "id": "AC04",
+      "issue": 1914,
+      "blockedBy": [
+        1913
+      ],
+      "scope": "multi-domain matched and future consumption evidence",
+      "write": [
+        "examples/evolution/v01111/dm1/adaptive/validation/",
+        "docs/product/v0.11.11/r3/ac04/"
+      ],
+      "initialState": "DESIGN_CANDIDATE_NOT_ACTIVATED"
+    },
+    {
+      "id": "AC05",
+      "issue": 1915,
+      "blockedBy": [
+        1914
+      ],
+      "scope": "public package, installed consumer, experience and final exact CI",
+      "write": [
+        "docs/product/v0.11.11/r3/ac05/",
+        "shared paths by JIT only"
+      ],
+      "initialState": "DESIGN_CANDIDATE_NOT_ACTIVATED"
+    }
+  ],
+  "newNodes": 6,
+  "newEdges": 7,
+  "totalNodes": 20,
+  "totalEdges": 23,
+  "activation": "OWNER_APPROVED_SCOPE; affected Product/L2/DAG design freeze and native graph readback before execution",
+  "protected": {
+    "independentHold": 1887,
+    "originalResearchBacklog": 1876,
+    "oldReceiptsUnchanged": true,
+    "release": false
+  },
+  "status": "DESIGN_CANDIDATE_NOT_ACTIVATED"
+}
