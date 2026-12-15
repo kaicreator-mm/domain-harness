@@ -1,0 +1,252 @@
+{
+  "status": "ACCEPT_SCOPED_ME02S_RELATIONAL_ELEMENTS",
+  "base": "0d0c7d2ea0bfa46ae24d861cc5f4457de5ecbcdf",
+  "models": 8,
+  "architectureCounts": {
+    "setMLP": 2,
+    "deepSets": 4,
+    "gnn": 2
+  },
+  "calls": 34,
+  "negativeChecks": 34,
+  "parity": "EXACT_RAW_JS_OUTPUT",
+  "modelEvidence": [
+    {
+      "identity": {
+        "id": "mlp-3d3c5b29a2428f4d",
+        "revision": "1",
+        "architecture": "mlp",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-01",
+        "artifactSha256": "3d3c5b29a2428f4d9f5cd0524c6e4c32e4a40d50ac12d772f9cead8bf66eda46",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "source": {
+        "blob": "52561d24c310c5fe996d3066de2facf1ff5ccd79",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-01-24.json",
+        "sha256": "3d3c5b29a2428f4d9f5cd0524c6e4c32e4a40d50ac12d772f9cead8bf66eda46"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/set_runtime.mjs",
+        "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df",
+        "sha256": "83defdce85ade2c303d22520b4fb31d31cb6bcafbf2024d0191fbf12af9f75a7"
+      },
+      "calls": 4,
+      "invalidCount": 4,
+      "resultDigest": "2a12cae1dc991723484a5950872d3f0ed314ddd522b343a60f764df6d9511695"
+    },
+    {
+      "identity": {
+        "id": "mlp-2dc921c9a4cfecf7",
+        "revision": "1",
+        "architecture": "mlp",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-01",
+        "artifactSha256": "2dc921c9a4cfecf7e26e0260bdae78134254c83fc4196c00e006786dfabb46f5",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "source": {
+        "blob": "f80114072b73484feca59ad75d7c70530f7e67eb",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-01-48.json",
+        "sha256": "2dc921c9a4cfecf7e26e0260bdae78134254c83fc4196c00e006786dfabb46f5"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/set_runtime.mjs",
+        "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df",
+        "sha256": "83defdce85ade2c303d22520b4fb31d31cb6bcafbf2024d0191fbf12af9f75a7"
+      },
+      "calls": 4,
+      "invalidCount": 4,
+      "resultDigest": "5b1fc56e029a4b710676d5a758e2eac306795651175a57eb875c7e4608bb28b6"
+    },
+    {
+      "identity": {
+        "id": "deep_sets-6161d1162235e7e0",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "source": {
+        "blob": "fa45c793cafcc0513cf0641025f49328270007a7",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-02-24.json",
+        "sha256": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/set_runtime.mjs",
+        "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df",
+        "sha256": "83defdce85ade2c303d22520b4fb31d31cb6bcafbf2024d0191fbf12af9f75a7"
+      },
+      "calls": 4,
+      "invalidCount": 4,
+      "resultDigest": "a8567b206fdb0e89723142aa4c2c4251e2e7c058049d8722245875d9f16d3fb7"
+    },
+    {
+      "identity": {
+        "id": "deep_sets-65778a85f455bb8a",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "source": {
+        "blob": "ba8b6b1592d8bda0ee74bc37a626c827834de67c",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-02-48.json",
+        "sha256": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/set_runtime.mjs",
+        "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df",
+        "sha256": "83defdce85ade2c303d22520b4fb31d31cb6bcafbf2024d0191fbf12af9f75a7"
+      },
+      "calls": 4,
+      "invalidCount": 4,
+      "resultDigest": "2eea3504e509af4b7c6f01e1d17cbd47ae9f3c29aafe54eb26b8f4bcf76eb5ed"
+    },
+    {
+      "identity": {
+        "id": "deep_sets-17f3ee4c3e1f4bed",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-03",
+        "artifactSha256": "17f3ee4c3e1f4bed3db61a5cd5937739fdc93ced58dfbb1d9c16e65c2bad7737",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "source": {
+        "blob": "a2473efa10f1b2e7c193f8303510a7313e87347b",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-03-24.json",
+        "sha256": "17f3ee4c3e1f4bed3db61a5cd5937739fdc93ced58dfbb1d9c16e65c2bad7737"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/set_runtime.mjs",
+        "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df",
+        "sha256": "83defdce85ade2c303d22520b4fb31d31cb6bcafbf2024d0191fbf12af9f75a7"
+      },
+      "calls": 4,
+      "invalidCount": 4,
+      "resultDigest": "0052979068e927e800173674bd6b41dbe5ed29b22398b25be400fb0fe806c51d"
+    },
+    {
+      "identity": {
+        "id": "deep_sets-a4a96a1a46e30b2d",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-03",
+        "artifactSha256": "a4a96a1a46e30b2d8c09db51ff4050fa1ce3037096eb0a95826238320a783ad7",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "source": {
+        "blob": "6ba3cfb03b7e3c58a45711b747591cd6c2eb1a23",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-03-48.json",
+        "sha256": "a4a96a1a46e30b2d8c09db51ff4050fa1ce3037096eb0a95826238320a783ad7"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/set_runtime.mjs",
+        "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df",
+        "sha256": "83defdce85ade2c303d22520b4fb31d31cb6bcafbf2024d0191fbf12af9f75a7"
+      },
+      "calls": 4,
+      "invalidCount": 4,
+      "resultDigest": "f707cbbdcbcce39916bcd82c6a91a53f99840e53ae43d910244df33cb9098096"
+    },
+    {
+      "identity": {
+        "id": "gnn-1f359ad97e33ae4d",
+        "revision": "1",
+        "architecture": "gnn",
+        "schema": "dm1-topology-dependency/v1",
+        "scope": "r5.1.dm1.topology-dependency/v1",
+        "recipe": "topology-dependency-01",
+        "artifactSha256": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "source": {
+        "blob": "4772832756ec678b51d9c037a6237b9b94d58951",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/models/topology-dependency-01-24.json",
+        "sha256": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/graph_runtime.mjs",
+        "blob": "c62bc0bb7472c2bd09288ed4585b1a02f7107164",
+        "sha256": "d17b455d0dbe6612a0763bb34d169ae6f80596079e930706d5376692c8ff722b"
+      },
+      "calls": 5,
+      "invalidCount": 5,
+      "resultDigest": "3b2e74fa1e566c0bfbbe11c78fa40b842875ae4dc5a7109657edfa32b5b8df1f"
+    },
+    {
+      "identity": {
+        "id": "gnn-d6985858e427f4bb",
+        "revision": "1",
+        "architecture": "gnn",
+        "schema": "dm1-topology-dependency/v1",
+        "scope": "r5.1.dm1.topology-dependency/v1",
+        "recipe": "topology-dependency-01",
+        "artifactSha256": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "source": {
+        "blob": "b660d1cbc7dc2ddfe18da12b7eec606d743b1d8f",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/models/topology-dependency-01-48.json",
+        "sha256": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/graph_runtime.mjs",
+        "blob": "c62bc0bb7472c2bd09288ed4585b1a02f7107164",
+        "sha256": "d17b455d0dbe6612a0763bb34d169ae6f80596079e930706d5376692c8ff722b"
+      },
+      "calls": 5,
+      "invalidCount": 5,
+      "resultDigest": "2eb7d793463b0e45e78d7971a14fc89e14b018bab78afab75d759caccf107d4d"
+    }
+  ],
+  "sourceSha256": "3054fdb955feed107e38581484009369d1f86a0c03942447f2bcfa2d3e972705",
+  "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+  "smokeSha256": "a778e10bf4150afe6b945c0858f5e398655c0ab28e8b7787d515da64eb95bfd3",
+  "fullResultSha256": "3c13d3967825e9122273d31b43f63497beb81c401a6ea41c6e8dc2583415334d",
+  "catalogSha256": "500c069e0a0d76b7229521cc70144af8f255d70a7011bb0a27adb5bb9ed8b857",
+  "attempts": [
+    {
+      "id": "ME02S-01",
+      "job": "job_01M9X9HANP005QV17KN4MW7ZNG",
+      "result": "PASS typed architecture implementations strict compile."
+    },
+    {
+      "id": "ME02S-02",
+      "job": "job_01M9X9J5E70018WXKNBMVZ9STS",
+      "result": "PASS eight exact original artifacts, 34 parity calls, 34 invalid checks; maximal complete graph and 64 set members, permutation and masks."
+    },
+    {
+      "id": "ME02S-03",
+      "job": "job_01M9X9JQEW003RH0KSC4XQPCQP",
+      "result": "PASS public export, strict build/lint, catalog 12 packs/48 values, existing regression3/3, public replay identical."
+    }
+  ],
+  "experience": "Pointwise MLP not Deep Sets. Preserve learned mean aggregation and original orientation/rounding; verify bounded graph adjacency with reverse-edge duplicates and masks, including maximal dense graph. Raw score direction remains recipe-specific. Conservative root work cap covers max input.",
+  "limitations": [
+    "Fixed historical weight representations; new compatible artifacts allowed, other representations require explicit loader.",
+    "No domain selection quality or full final CI; no additional training or protected data."
+  ],
+  "newFit": 0,
+  "qualification": false
+}

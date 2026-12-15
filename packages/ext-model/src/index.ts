@@ -43,3 +43,6 @@ export type {SpecializedModelIdentity,SpecializedModelLimits,SpecializedPredicti
 
 export {createLinearModelElement,createDecisionTreeModelElement,createRandomForestModelElement,createGBDTModelElement,createMLPModelElement,createCartPolicyModelElement,tabularRuntimeSha256} from './specialized/tabular/index.js';
 export type {TabularArchitecture,TabularModelConfig,CartPolicyInput} from './specialized/tabular/index.js';
+
+export {createSetMLPModelElement,createDeepSetsModelElement,createGNNModelElement,relationalRuntimeSha256} from './specialized/relational/index.js';
+export type {RelationalModelConfig,SetRankingInput,GraphRankingInput,CandidateScores} from './specialized/relational/index.js';

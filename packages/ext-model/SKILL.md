@@ -20,3 +20,5 @@
 - SpecializedModelElement<I,O>(config).infer(root,request,current): open typed DM1 model backend; exact artifact/runtime pins, bounded bytes and declared work, native managed Workflow budget/settlement, explicit prediction or abstain. Trusted backend must bound compute and honor cancellation; business validates results separately.
 
 - Tabular DM1: createLinearModelElement (linear/logistic), createDecisionTreeModelElement, createRandomForestModelElement, createGBDTModelElement, createMLPModelElement, createCartPolicyModelElement; tabularRuntimeSha256 binds the actual compiled runtime. Supply exact model bytes, identity, featureWidth and limits. Numeric output semantics are recipe-specific; legacy action projection/rescaling/native optimization belongs to host role composition. CART returns a legal candidate or abstain.
+
+- Relational DM1: createSetMLPModelElement, createDeepSetsModelElement, createGNNModelElement, relationalRuntimeSha256. Bounded eligible candidate scores, learned mean aggregation or graph message passing. Host validates selection, graph meaning and objective-specific score direction.
