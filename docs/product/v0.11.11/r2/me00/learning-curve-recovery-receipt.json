@@ -1,0 +1,162 @@
+{
+  "status": "ME00_PARTIAL_ADDITIONAL_ASSET_RECOVERY",
+  "priorHead": "79be1227a8c1c34eae0275d8f4c62a01549f732a",
+  "actual": {
+    "sourceStatus": "ACTUAL_HALF_FAMILY_TRAIN_ONLY_DEVELOPMENT_COMPARISON_PENDING",
+    "sourceBlob": "a44232a9cf123db16f502f1a4e8ce70c7a92e046",
+    "rows": [
+      {
+        "kind": "device-risk",
+        "route": "cost-mlp-half-family",
+        "assetSha256": "c9fbb3be0bea5e0a21f23f1cc2e855d6ba63e490d91bc0b9df1349ffb1bae60b",
+        "trainStates": 73,
+        "sourceBlob": "a44232a9cf123db16f502f1a4e8ce70c7a92e046",
+        "sourceSha256": "186a11657a13ebe222cd867d926ea5c158d3245577268933996ee8e0d3489cc4",
+        "status": "EXACT_TRAIN_ONLY_MLP_RELOAD_PASS",
+        "schema": "dm1-r5-data-model/v1",
+        "technicalInput": {
+          "temperature": 2,
+          "vibration": 1,
+          "age": 2,
+          "load": 1,
+          "unsafe": false,
+          "available": true
+        },
+        "output": {
+          "action": "INSPECT",
+          "origin": "MODEL",
+          "scores": {
+            "MONITOR": 3.886886676624686,
+            "INSPECT": 2.0325857514249908,
+            "ASK": 3.015906423661012
+          }
+        }
+      },
+      {
+        "kind": "device-risk",
+        "route": "train-frequency-risk-native-cost-half-family",
+        "assetSha256": "81f065438d5e1a77c17cd4733637eea6eae46ea3f6ec622430cff2ae1f6621a0",
+        "trainStates": 73,
+        "sourceBlob": "a44232a9cf123db16f502f1a4e8ce70c7a92e046",
+        "sourceSha256": "186a11657a13ebe222cd867d926ea5c158d3245577268933996ee8e0d3489cc4",
+        "status": "FITTED_STATISTICAL_NATIVE_COMPARATOR_INVENTORY",
+        "keys": [
+          "kind",
+          "route",
+          "prior",
+          "groups",
+          "shrink"
+        ]
+      },
+      {
+        "kind": "inventory-quantity",
+        "route": "cost-mlp-half-family",
+        "assetSha256": "a9a310758abfb94ccc0ba9304c7f4c84ded8205faad0081f4f3201b857bcf435",
+        "trainStates": 75,
+        "sourceBlob": "a44232a9cf123db16f502f1a4e8ce70c7a92e046",
+        "sourceSha256": "186a11657a13ebe222cd867d926ea5c158d3245577268933996ee8e0d3489cc4",
+        "status": "EXACT_TRAIN_ONLY_MLP_RELOAD_PASS",
+        "schema": "dm1-r5-data-model/v1",
+        "technicalInput": {
+          "stock": 3,
+          "unit": 2,
+          "budget": 30,
+          "recent": 6,
+          "trend": 1,
+          "category": 1,
+          "quantities": [
+            0,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "output": {
+          "action": "ASK",
+          "origin": "MODEL",
+          "scores": {
+            "Q0": 15.175050252189358,
+            "Q2": 17.00028954701625,
+            "Q4": 18.87053573966923,
+            "Q6": 20.770248420607942,
+            "Q8": 22.683153810673797,
+            "ASK": 8.956539688022936
+          }
+        }
+      },
+      {
+        "kind": "inventory-quantity",
+        "route": "train-category-residual-native-optimizer-half-family",
+        "assetSha256": "509f482efb13f25b720db008dc4340787346e1d4fc5743f62d70089596a3e345",
+        "trainStates": 75,
+        "sourceBlob": "a44232a9cf123db16f502f1a4e8ce70c7a92e046",
+        "sourceSha256": "186a11657a13ebe222cd867d926ea5c158d3245577268933996ee8e0d3489cc4",
+        "status": "FITTED_STATISTICAL_NATIVE_COMPARATOR_INVENTORY",
+        "keys": [
+          "kind",
+          "route",
+          "groups",
+          "residuals",
+          "minCategoryRows"
+        ]
+      }
+    ],
+    "scope": "technical reload on existing synthetic fixture; no training, protected reference or utility qualification"
+  },
+  "counts": {
+    "priorDistinctModelsMinimum": 54,
+    "newDistinctMLP": 2,
+    "distinctModelsMinimum": 56,
+    "priorOriginalRuntimeReload": 50,
+    "newOriginalRuntimeReload": 2,
+    "cumulativeOriginalRuntimeReload": 52,
+    "additionalFittedStatisticalComparators": 2,
+    "previousFittedPressureComparator": 1,
+    "queueIdentitiesUnrecovered": 2,
+    "newElementImplementations": 0
+  },
+  "p02p06": {
+    "bridgeBlob": "0b618cfea4d5d444b2e416dac0216f3c1b35d4b7",
+    "successorRunnerBlob": "a21686b2784e387f7edb25562dc961fdc322820d",
+    "finding": "Existing locked BR05 candidate assets + native/statistical controls composed via StandardWorkflowSession; successor runs same lock, no new fit in successor runner. Preserve actual projection, native legality, evidence read budget and digest constraints; not new architectures."
+  },
+  "queue": {
+    "status": "HOLD_MODEL_ONLY_SOURCE_NOT_LOCATED",
+    "metadataJob": "job_01M9X5ER3B0086M15NGKEKC8DV",
+    "sourceTree": "2c183f5c41436f9d66708796cab246e54585647c",
+    "mixedArchiveBlob": "855b1677dc7eca6b5ddee6c1e73d32335a09c394",
+    "archiveNotRead": true,
+    "reason": "Historical tree exposes combined data/receipts archive, no separate exact queue24/48 model-only file located in transfer subtree. Obtain authorized isolated model-only exports, no protected reference read."
+  },
+  "attempts": [
+    {
+      "id": "ME00-07",
+      "job": "job_01M9X5ER3B0086M15NGKEKC8DV",
+      "result": "PASS locate temporary prior workspace"
+    },
+    {
+      "id": "ME00-08",
+      "result": "FAIL git status: previous workspace is not a Git checkout; use pinned tree metadata instead; no source mutation"
+    },
+    {
+      "id": "ME00-09",
+      "result": "PASS exact historical tree metadata, learning-curve and pressure source inspection, P02/P06 code trace; no heldout files read"
+    },
+    {
+      "id": "ME00-10",
+      "job": "job_01M9X5GK2S00T29DXTVA94KFYV",
+      "result": "PASS byte-exact historical curve blob and two actual original runtime MLP reloads, legal finite deterministic synthetic-input outputs; two fitted statistical comparators indexed"
+    },
+    {
+      "id": "ME00-11",
+      "result": "Queue metadata only; exact separate model-only exports not located; mixed archive not opened"
+    }
+  ],
+  "experience": "A half-family learned variant is a distinct trained asset, even when architecture matches full-family MLP. Preserve train-only development-comparison-pending status; fitted statistical/native comparators are not pure rules. Bridge and successor consumers are not new model fits. Do not infer model qualification from runtime reload. Persist receipts in Git; temporary workspace is disposable.",
+  "remaining": [
+    "queue24/48 isolated exact model exports",
+    "full fitted comparator/runtime contract reconciliation and actual reload of remaining recovered R4/R1 CART",
+    "ME00 contract completion before ME01"
+  ]
+}
