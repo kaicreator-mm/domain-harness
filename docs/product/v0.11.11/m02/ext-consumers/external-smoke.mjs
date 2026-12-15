@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';import {StandardWorkflowSession} from '@kaicreator/domain-harness';
+import {ExternalEvolutionPort} from './external-port.mjs';
+const fixture=fileURLToPath(new URL('./external-fixture.mjs',import.meta.url));
+const base={role:'formal-tool',id:'exposed-sum-fixture',revision:'v1',executable:process.execPath,args:[fixture,'valid']};
+const q={input:{values:[2,3,7]},scopeRef:'technical-only',sourceRef:'fixture-observation'};
+const decode=x=>x&&Number.isSafeInteger(x.total)?{status:'COMPLETE',value:x}:{status:'REJECT',reason:{code:'INVALID_SUM',message:'INVALID_SUM'}};
+const run=(p,request=q,current=()=>true,decoder=decode,maxCalls=2)=>new StandardWorkflowSession({maxCalls,maxSteps:6,maxDepth:0}).run(root=>p.invoke(root,request,current,decoder));
+const p=new ExternalEvolutionPort(base);
+const result=await run(p);assert.equal(result.status,'COMPLETE');assert.equal(result.value.value.total,12);
+const foreign=await run(new ExternalEvolutionPort({...base,args:[fixture,'foreign']}));assert.equal(foreign.status,'REJECT');
+const stale=await run(p,q,()=>false);assert.equal(stale.status,'UNKNOWN');
+const invalid=await run(p,q,()=>true,()=>({status:'REJECT',reason:{code:'FIXTURE_INVALID',message:'FIXTURE_INVALID'}}));assert.equal(invalid.status,'REJECT');
+const limited=await run(p,{...q,input:{text:'x'.repeat(10000)}});assert.equal(limited.status,'REJECT');
+const budget=await run(p,q,()=>true,decode,0);assert.notEqual(budget.status,'COMPLETE');
+console.log(JSON.stringify({status:'ACTUAL_LOCAL_EXTERNAL_PORT_TECHNICAL_PASS',result,foreign:foreign.status,stale:stale.status,invalid:invalid.status,limited:limited.status,budget:budget.status,externalProjectProvider:'NOT_CONNECTED',scope:'local neutral fixture, not actual Simulator/Forge/formal-tools integration',qualification:false}));
