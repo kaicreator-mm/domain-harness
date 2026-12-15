@@ -1,0 +1,37 @@
+{
+  "schema": "dh-v01111-m00-scope-oracle-proposal/v1",
+  "status": "DRAFT_NOT_FROZEN_NOT_ADMITTED",
+  "sourceHead": "2c183f5c41436f9d66708796cab246e54585647c",
+  "roles": {
+    "planner": "this M00 claim",
+    "referenceCustodian": "separate independent non-candidate-author",
+    "candidateBuilder": "later M03; no access to protected labels"
+  },
+  "preferredGrowth": {
+    "domain": "Catalog",
+    "existing": "BookCatalogElement.plan/planIn; current facts and quote result",
+    "evidence": "historical actual native catalog plus exposed contextual constraints replay (16/16 rules; raw model 8/16). Not independent.",
+    "objective": "Turn verified contextual constraint advice into parameterized executable advisory asset over newly read current catalog/quote input; not past quotes or an answer cache. Keep separate ledgers/required vs optional/current approval and legitimate UNKNOWN, no inferred purchase/authority.",
+    "comparator": "actual existing native Plan plus ordinary advisory generation/absence as defined by current consumer contract, not a deliberately weakened baseline",
+    "proposedMetric": "independent required supported advisory clauses and actual native outcomes, positive correct supported coverage gain vs actual incumbent with zero unsupported claims/hard guard changes, measured invocation/cost; freeze exact threshold and cases before construction."
+  },
+  "preferredRepair": {
+    "domain": "Workshop",
+    "existing": "r4-small-dm1 forecast workflow and .10 empirical estimate policy",
+    "evidence": "actual native p3-drift estimate7/measured9, prior historical feedback replay only; whether avoidable inefficiency vs legitimate fact drift not yet established",
+    "objective": "Independent distinguish current allowed estimation/measurement tradeoff from a genuine avoidable existing-asset defect or loss; if confirmed target bounded risk-sensitive routing/strategy under same current contract. Do not promote based on raw makespan error alone; compare strong empirical baseline on business loss and cost with current authority, no artificial failure. If not a real repair opportunity, HOLD and select another actual evidenced defect before freeze.",
+    "proposedMetric": "original business utility/cost and error tradeoff, positive gain vs strong incumbent, preserve correct ASK/UNKNOWN, no hard regression."
+  },
+  "reasonSecondDomain": "Actual reusable DM1 trained artifact and historical repair evidence are Workshop; Catalog has separate actual new capability evidence. Custodian may select a single domain only if both genuine starting points verified, not require all domains.",
+  "admissionRequirements": [
+    "exact actual root/consumer and incumbent identity, source and allowed scope",
+    "separate independent reference custodian and candidate builder; only non-label admission metadata visible",
+    "family/state/support coverage, distinct development/evaluation/future actual input groups",
+    "exact gain/metric threshold/denominators/cost/hard regression and failed/unknown handling frozen before candidate construction",
+    "existing independent reference reuse only when exact provenance/scope matches; otherwise targeted minimal new families only",
+    "both actual growth and actual repair confirmed; positive witness cannot be replaced by negative/HOLD; no production effects"
+  ],
+  "protectedLabelsAccessed": false,
+  "independentReceipt": null,
+  "dispatchCandidate": false
+}

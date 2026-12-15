@@ -1,0 +1,92 @@
+{
+  "schema": "dh-v01111-component-ownership/v1",
+  "status": "EXACT_SOURCE_INVENTORY_PARTIAL_PENDING_ACTUAL_CONSUMER_AND_ORACLE",
+  "sourceHead": "2c183f5c41436f9d66708796cab246e54585647c",
+  "targetHead": "e09a8e787b0f0bc7c9bdb89018529f2eb49d5b9a",
+  "entries": [
+    {
+      "component": "core workflow/typed decision/invocation/evidence/Memory",
+      "owner": "SDK",
+      "currentLocation": "packages/domain-harness/",
+      "publicContract": "@kaicreator/domain-harness public root; existing StandardWorkflowSession, TypedDecisionElement/Adapter, CliElement",
+      "runtimeDependency": "Node/SDK existing dependencies only",
+      "publishWithSDK": true,
+      "migrationTarget": null,
+      "extractionCondition": null
+    },
+    {
+      "component": "reusable model inference",
+      "owner": "Ext",
+      "currentLocation": "packages/ext-model/",
+      "publicContract": "@kaicreator/dh-ext-model; CliDecisionAdapter, CliKnnRegressor, EmbeddingElement, EmbeddingRankElement, rankVectors",
+      "runtimeDependency": "SDK; optional trusted external inference runtime",
+      "publishWithSDK": false,
+      "migrationTarget": null,
+      "extractionCondition": null,
+      "source": {
+        "index": "4f697a8809be2a3a817a7a949a3851c9117c99a1",
+        "regression": "41b29fa9a12aae4985c79ce6684cc2fe9a883e23"
+      }
+    },
+    {
+      "component": "Workshop learned weights and feature projection",
+      "owner": "Domain App/Host",
+      "currentLocation": "examples/evolution/decision-model/r4-small-dm1/{linear.json,mlp32.json,structured-feature-runtime.mjs,forecast-workflow.mjs}",
+      "publicContract": "domain feature projection, pinned learned artifact and bounded typed choice, no automatic adoption",
+      "runtimeDependency": "Business + public SDK; potential Ext adapter",
+      "publishWithSDK": false,
+      "migrationTarget": "domain asset/reference consumer, not SDK npm",
+      "extractionCondition": "artifact identity, domain contract and scoped qualified adoption"
+    },
+    {
+      "component": "DM1 training recipes, DM2 adaptation, DM3 context research, synthetic scenarios and evaluation",
+      "owner": "Simulator",
+      "currentLocation": "examples/evolution/decision-model/ (historical); docs/research/evolution/",
+      "publicContract": "actual scoped research/evaluation/model artifact exchange; existing DAC/public SDK where applicable",
+      "runtimeDependency": "optional professional tools/SDK consumer",
+      "publishWithSDK": false,
+      "migrationTarget": "kaicreator-mm/domain-simulator#264",
+      "extractionCondition": "stable actual consumer contract, provenance/rights, preserve negative results; no forced bulk migration"
+    },
+    {
+      "component": "Evolution coordination",
+      "owner": "Evolution Business",
+      "currentLocation": "examples/evolution/ (historical); examples/evolution/v01111/shared/ (planned)",
+      "publicContract": "ordinary public SDK Workflow; domain evidence, candidate and App/Host adoption contract",
+      "runtimeDependency": "SDK; optional Ext/professional adapters",
+      "publishWithSDK": false,
+      "migrationTarget": "reference implementation retained, Backend if actual service demand",
+      "extractionCondition": "actual complete loop; no SDK back-dependency"
+    },
+    {
+      "component": "candidate asset building",
+      "owner": "Forge",
+      "currentLocation": "external; planned minimal examples/evolution/v01111/adapters/ only if needed",
+      "publicContract": "candidate payload/version/contract",
+      "runtimeDependency": "optional",
+      "publishWithSDK": false,
+      "migrationTarget": "Domain-Forge",
+      "extractionCondition": "reproducible build and stable consumer contract"
+    },
+    {
+      "component": "professional calculation and solving",
+      "owner": "formal-tools",
+      "currentLocation": "external; existing ext-solver optional adapter",
+      "publicContract": "existing typed tool interfaces",
+      "runtimeDependency": "optional",
+      "publishWithSDK": false,
+      "migrationTarget": "formal-tools for genuinely reusable algorithm gaps",
+      "extractionCondition": "actual cross-domain tool need; not DM0 ownership"
+    },
+    {
+      "component": "shared remote services",
+      "owner": "Backend",
+      "currentLocation": "external; no new service required",
+      "publicContract": "existing optional HTTP/CLI contracts",
+      "runtimeDependency": "optional",
+      "publishWithSDK": false,
+      "migrationTarget": "Domain-Backend",
+      "extractionCondition": "actual service demand"
+    }
+  ]
+}

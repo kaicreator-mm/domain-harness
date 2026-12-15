@@ -1,0 +1,38 @@
+{
+  "schema": "dh-v01111-m00-sdk-gap/v1",
+  "status": "PRELIMINARY_SOURCE_AND_TECHNICAL_PROBE_NOT_ACCEPTED_M00",
+  "sourceHead": "2c183f5c41436f9d66708796cab246e54585647c",
+  "findings": [
+    {
+      "id": "G01",
+      "surface": "typed learned choice",
+      "actualSource": "packages/ext-model/src/index.ts#CliDecisionAdapter plus SDK TypedDecisionElement",
+      "existing": "trusted CLI typed projection, rejects foreign candidate, abstain; fixture test is transport only",
+      "target": "consume historical pinned linear artifact with domain-owned 28D projection via ordinary typed adapter/Element; actual packed consumer with negative result",
+      "disposition": "REUSE_FIRST; do not introduce DM1 engine"
+    },
+    {
+      "id": "G02",
+      "surface": "learned numeric scoring/ranking",
+      "actualSource": "r4-small-dm1/forecast-workflow.mjs b3608524ce2aaf1d5ea1595c2ba17827dcf1fc23; structured-feature-runtime.mjs e20c11672bde37b84837b06fce4b48c866a4595f",
+      "existing": "Business-local loadStructuredPolicy validates exact artifact and dot-products candidate features; Ext rankVectors is cosine, not learned scoring; CliDecisionAdapter returns typed choice",
+      "observed": "actual pinned weight arithmetic technical probe passed; no proof existing typed adapter cannot serve actual business consumer",
+      "disposition": "M01 first actual clean public consumer; if reusable numeric scores/ranks needed, minimal typed Ext addition with bounded shape and pinned artifact, otherwise NO_CHANGE"
+    },
+    {
+      "id": "G03",
+      "surface": "regression",
+      "existing": "CliKnnRegressor optional host sklearn, bounded prediction; KNN is ephemeral supplied examples not offline trained artifact",
+      "disposition": "reuse, not falsely claim trained artifact regression; add model-backed adapter only actual consumer gap"
+    },
+    {
+      "id": "G04",
+      "surface": "core SDK",
+      "existing": "prior actual .10 workflow and packed evidence; no confirmed new SDK core defect",
+      "disposition": "NO_CORE_CHANGE_PROPOSED_PENDING_ACTUAL_CONSUMER; do not generalize before failure"
+    }
+  ],
+  "noTraining": true,
+  "noNewDependencies": true,
+  "requiredNext": "actual SDK packed consumer and independent M00 scope admission; no model qualification inferred"
+}
