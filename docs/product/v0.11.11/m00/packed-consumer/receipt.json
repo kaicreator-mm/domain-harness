@@ -1,0 +1,26 @@
+{
+  "schema":"dh-v01111-m00-packed-consumer/v1",
+  "status":"ACTUAL_PACKED_PUBLIC_TYPED_DECISION_TECHNICAL_PASS_NOT_QUALIFIED",
+  "sourceHead":"e09a8e787b0f0bc7c9bdb89018529f2eb49d5b9a",
+  "runtime":"Node 24.21.0; bounded temporary CPU build on aliyun-sg; no GPU",
+  "sdk":{"version":"0.11.10","sha256":"99960c7bdda64d0fb83922b932cce5caf60590b7bcf3203ef0f628d9b98dd441"},
+  "extModel":{"version":"0.11.10","sha256":"4f65109571a59a964d48d90cad62df78140d36c5e9815b1f1955bcac2e4b1aaa"},
+  "artifactSha256":"c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+  "runnerSha256":"324a2580026f2babeee619202e4c59266ef14f4c54e1512a9459f38e13d05278",
+  "probeSha256":"d1f04b4f7fc864dc794960011612939b6b76a44af17cbf327a35bba385b34889",
+  "publicContract":"StandardWorkflowSession -> TypedDecisionElement -> CliDecisionAdapter -> actual pinned linear weights; current Business feat and legal candidates; no effects",
+  "rows":[{"case":0,"candidates":3,"choice":"estimate-duration:a-repair","parity":true,"verification":true},{"case":1,"candidates":2,"choice":"estimate-duration:a-repair","parity":true,"verification":true},{"case":2,"candidates":5,"choice":"estimate-duration:a-repair","parity":true,"verification":true}],
+  "wrongFeatureWidth":"FAILED","staleInput":"UNKNOWN","effects":0,
+  "attempts":[
+    {"job":"job_01M9WDFTQG002A0XMK04CEK6RY","result":"PASS","experience":"No scoped existing checkout; 2 CPUs, ~2.4GiB available; temporary bounded build only."},
+    {"job":"job_01M9WDGFM300VAQFVET360MV8G","result":"PASS","experience":"Exact source sparse checkout; reuse cached npm dependencies."},
+    {"job":"job_01M9WDHQ9X000K97NCQB1ZZ02N","result":"FAIL","experience":"Sparse checkout omitted .agents skill; npm pack bare relative path interpreted as GitHub repo; use ./ path and fail-fast commands."},
+    {"job":"job_01M9WDJBNV00Z8J1J9WSH7P753","result":"FAIL","experience":"Pack projection also requires docs/specs/domain-harness; retain checks."},
+    {"job":"job_01M9WDK6Z90090C6B9TTCHPMH9","result":"FAIL","experience":"Pack projection needs historical crosswalk under docs/engineering; inspect full input map instead of iterative guessing."},
+    {"job":"job_01M9WDMCH300AQ6MB8B7Q5YYG8","result":"PASS","experience":"Full original SDK capability check/pack (49 values,157 types), Ext build, exact package hashes, clean external install and public import. Not full CI or release."},
+    {"job":"job_01M9WDPFV9005ANMZ5KTWJPYGN","result":"FAIL","experience":"Synthetic state omitted dueSlot; SDK correctly rejected nonfinite feature projection. Business validateState does not cover every consumed feature. Do not weaken SDK validation."},
+    {"job":"job_01M9WDQ73C00EMQZAK2R4PZ108","result":"PASS","experience":"Complete dueSlot input, 3/3 real trained-artifact choice parity and execution verification; malformed vector FAILED, stale UNKNOWN. All choices same, no quality or incremental utility inference."}
+  ],
+  "conclusion":"No demonstrated SDK/core or Ext typed-choice gap for this technical use; candidate for M01 NO_CHANGE subject to actual scope acceptance. Missing dueSlot Business validation is a bounded observation, not an independently admitted repair. No protected labels used.",
+  "independentOracle":"NOT_ADMITTED","businessGain":"NOT_RUN","qualification":false,"adoption":false
+}
