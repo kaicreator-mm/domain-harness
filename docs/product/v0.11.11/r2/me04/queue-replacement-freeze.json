@@ -1,0 +1,15 @@
+{
+  "status": "FROZEN_QUEUE_REPLACEMENT_RESEARCH",
+  "source": {
+    "path": "examples/evolution/decision-model/r5_1-generation-core/make_fixtures.py",
+    "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+    "blob": "10346a7a18b9fd88d20b9d970cf289a231dfa4c9",
+    "sha256": "21b3a302f014a4b333720928a13b3cac3c5ec94fe62585658a6218cca7aa1d54"
+  },
+  "missing": [
+    "50b0d8dc9b694312b864b970a00c6d9b3d98070963e5df59e1e6ea757e64e37c",
+    "a02558259bbf4867ec8290e9fb66220f46aaec0208bf75e3af414499e02a92a3"
+  ],
+  "replacement": "new CART regressor, same compatible schema and scope projection; exact original public generator train seed123 and 48 families, nested 24/48. Pure Python deterministic depth4 min leaf3 SSE; distinct model bytes and recipe id, not recovered original. CPU low cost.",
+  "eval": "16 fresh families seed124, 5 states/family, all three legal actions. Native mask/decision and historical fitted pressure control; report mean expected regret, optimum, illegal, no claim production or blind quality. Native forced/unavailable cases additionally tested. No protected archives."
+}
