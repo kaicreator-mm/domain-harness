@@ -1,0 +1,29 @@
+{
+  "sourceHead": "73ca30f8e7a266bd9f2157e6e3091b4e330b86f1",
+  "files": {
+    "examples/native-domain-app/combined/book-catalog.ts": "3ba50c19cb6e0e8bf200f3951525a2c5960653512044fe17f5e07f33d3517865",
+    "examples/evolution/v01111/shared/lifecycle.mjs": "485fbc32408108e53d7e840352f8207476e12de70f1ed76f76f6492c9be0bb00",
+    "examples/evolution/v01111/adapters/feedback-memory.mjs": "31ace6447ac80e93fe6c88d76e017b687beaf99f69ab47af420743d4c87903e5",
+    "examples/evolution/v01111/growth/incumbent.mjs": "2d5abd3ebc49b13ec9d1a375c7cd88314dc965c801c1739dd1d7030f8d555e80",
+    "examples/evolution/v01111/growth/compose-context.mjs": "8d6961625ea99c7f7c019f06e2f2bbca356d74577396d9bd6142b69ff8f51b03",
+    "examples/evolution/v01111/repair/verify-full-plan.mjs": "06852030d4b8aa79bf2f17e1b94a75afd84196e187b44f93f7e4ea7eddb70e6c",
+    "examples/evolution/decision-model/r55-catalog/strong-d0.mjs": "d21372bb098332ff6bceb2977331a7ef421d003abc7fa3d8fc0f6ed11c35859b",
+    "examples/evolution/decision-model/r55-catalog/business-brief.mjs": "fcf1936ee0a5b49415e48a4938cc064b1ce7751ae7d9918112335fe90993139c",
+    "examples/evolution/decision-model/r55-catalog/contextual-brief-extension.mjs": "441560180a34a0a1aa6311fb262b0eb0dab6e5bae31138df80e17c5a56d94d53",
+    "examples/evolution/decision-model/r55-catalog/matched-continuation-v2.mjs": "c876218c2ab67bb34f80c72406ebd04a748a68299ddefed351c759364c46611f",
+    "examples/evolution/decision-model/r53-modern-dm2/tm01_bridge.mjs": "9b9a84bdf4b1c2df6a70cecfc42722799bf259528f46e951455b8ce52fc60849",
+    "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7",
+    "docs/product/v0.11.11/m03/growth/reference.mjs": "915b4665b33c8bb726bf6ca581372adf21d68bd00ebb09bd41c8123edf994f4f",
+    "docs/product/v0.11.11/m03/growth/score.mjs": "2047e4a6a9a081f28cb3733d0f90097fa31d395a870b4133aeeaf5dbbe4121d9",
+    "docs/product/v0.11.11/m03/growth/freeze.json": "847cdad6dfcf3d78fa1f8167632038a6df98db9d373c628ef87846ed1da7c144",
+    "docs/product/v0.11.11/m03/growth/receipt.json": "f8e457a414d021c645806bb7b3fe532821f36f628e268c999de1fcf65484297f",
+    "docs/product/v0.11.11/m03/growth/actual-result.json": "78468c5f2cbce7ede276db03e00abee46bf35f172c82585bb1be5e0715de2ec8",
+    "docs/product/v0.11.11/m03/repair/reference.mjs": "e2b6bd5bfa391d22f05a9e05ee9f678c46a28aa847e51eefcdac08f74f483d16",
+    "docs/product/v0.11.11/m03/repair/score.mjs": "540ccea90764145ea0eb97958cf81bc781ea04bf0dd2b52cdf05b6bc013b228e",
+    "docs/product/v0.11.11/m03/repair/freeze.json": "f36898d46970ed7c72c2e59a347c293f8476a51c5c94c96fdcbb24a8c8787bb8",
+    "docs/product/v0.11.11/m03/repair/receipt.json": "ba5208d6a9cab3ab695c04c0519ffd1d151d4ab43679fd8083f4f7f20d37e0d7",
+    "docs/product/v0.11.11/m03/repair/actual-result.json": "1ada1e93b9ded98740d5abd106dbd89c835b52c78debe65b41fda9fe9a24b7e2",
+    "docs/product/v0.11.11/m03/growth/historical-dev.json": "df9d3688309fe47fe3fd31bfd240bf3533fdd9f6e0670790330853368846f02a"
+  },
+  "scope": "frozen future Catalog growth/repair episodes; exact M03 policy and original native inputs; no training, no protected labels, same-author non-blind"
+}

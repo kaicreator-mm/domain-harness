@@ -1,0 +1,94 @@
+{
+  "status": "ACTUAL_TWO_SCOPE_CATALOG_EVOLUTION_RESEARCH_PASS",
+  "sourceHead": "73ca30f8e7a266bd9f2157e6e3091b4e330b86f1",
+  "files": {
+    "docs/product/v0.11.11/m04/actual-result.json": "42109cffaf71d4f800a48b0b334e63d45f38c772486b11d4a1a12cdb97dde491",
+    "docs/product/v0.11.11/m04/first-result.json": "f3acb9358b020e6119d60144516844cb29244c48a4c322565215cf638cb19bd8",
+    "docs/product/v0.11.11/m04/first-smoke.mjs": "22fed2f9414dabb839a87e434c7de869dbb0cb61d7fa357a7ea4df2e6e35cab0",
+    "docs/product/v0.11.11/m04/pins.json": "16b8e9f0b3e9eb5c38684abeb96df956368e595de766672763eb364126563d8b",
+    "examples/evolution/v01111/integration/actual-evolution-smoke.mjs": "a4d4bef7005d3ecc7628a24bf383833c339ef32a7b7d4dbe7faecfe40c23df59",
+    "examples/evolution/v01111/integration/domain-consumers.mjs": "1bcc7fb3c857951444b569a046bac84bc04c8147b61d9d242d3c64830d2d7629"
+  },
+  "packs": {
+    "sdk": "223935ddb9d81b21155bcd655a9cc9d2ad12d79794cad296c78f0b8ade46d26e",
+    "asset": "18c616cbaf026042081dc3fea0af70da036ae30eda83f4b56024540fd678454b",
+    "data": "fcbaf42c66d55667caa0952a69c80701dce03520402f7a54fb5d85209675a2b6",
+    "evidence": "4ad224c7aab0a74ee97f815fca0676fc6b747989972c799bf87323e75d9db82f"
+  },
+  "scopes": {
+    "growth": {
+      "metrics": {
+        "denominator": 4,
+        "incumbent": 0,
+        "candidate": 4,
+        "gain": 4,
+        "loss": 0
+      },
+      "calls": {
+        "old": 20,
+        "newer": 20
+      },
+      "assetRefs": {
+        "baseline": "794e60354a0b82828615573ec36d21d1f9201907f547ba8a2050e32c08b927e8",
+        "selected": "9b8c7ae25ddcc29d46dfa0a8b474833738096ff0aa0269a5aebe0df188ae80d7",
+        "feedback": "0271f8149aa86c12726d44c0d4b8887f401e1115d8b7a6f72660d39172b2160d"
+      },
+      "negative": {
+        "badCandidate": "REJECT",
+        "badReason": "CATALOG_POLICY_INCOMPATIBLE",
+        "unauthorized": "REJECT",
+        "wrongFeedback": "REJECT"
+      },
+      "actualRollbackReconsumption": true,
+      "memoryRestore": 1
+    },
+    "repair": {
+      "metrics": {
+        "denominator": 4,
+        "incumbent": 2,
+        "candidate": 4,
+        "gain": 2,
+        "loss": 0
+      },
+      "calls": {
+        "old": 4,
+        "newer": 13
+      },
+      "assetRefs": {
+        "baseline": "284cfe8ad133719d20ff4777ade15120874b9e57d3e4842e699e33f0203553fc",
+        "selected": "a2a566423c3f106ba378ebe43177171ede41bb78acb962a2986dc3b44cc5273f",
+        "feedback": "a818beb92df001dc6467e33fabb0735dcfa2d01d8cd84c2ad95ef3986a405978"
+      },
+      "negative": {
+        "badCandidate": "REJECT",
+        "badReason": "CATALOG_POLICY_INCOMPATIBLE",
+        "unauthorized": "REJECT",
+        "wrongFeedback": "REJECT"
+      },
+      "actualRollbackReconsumption": true,
+      "memoryRestore": 1
+    }
+  },
+  "actual": "Both M03 frozen 4-case future panels (not executed in M03), actual old and adopted candidate future tasks, two distinct authorized immutable selections with exact artifact and prior evidence binding, 16 actual matched outer consumption runs and two new actual old-version rollback re-consumptions. New scopes positive. Two incompatible actual stored candidate proposals rejected, two unauthorized selections rejected, wrong-version feedback rejected. Two actual immutable feedback assets, duplicate refs equal, registered typed SQLite Memory close/open-known and reconsume exact feedback pointer, old-version rollback verified and authorized. Actual stored asset/feedback payloads read back and digest-checked, retained in actual-result.json. SQLite snapshot source unchanged and no external effects.",
+  "attempts": [
+    {
+      "id": "M04-01",
+      "job": "job_01M9X0139J00K9SV4CFB5JVECW",
+      "result": "PASS exact M03 dependency/target and historical package hash check"
+    },
+    {
+      "id": "M04-02",
+      "job": "job_01M9X04JKE009V7THA08PJ10W1",
+      "result": "PASS actual clean installed SDK/Asset/Data/Evidence, both future panels and full observed feedback+Memory+rollback; first result retained"
+    },
+    {
+      "id": "M04-03",
+      "job": "job_01M9X06MXX0026FX6XF5C9NDD8",
+      "result": "PASS rerun solely to export actual stored incumbent/candidate/bad and feedback assets before isolated stores removed; exact content reference checks and all actual scope assertions pass"
+    }
+  ],
+  "experience": "Bounded business evolution may adopt a verified deterministic policy asset directly, no new model needed. A version pin includes exact code and prior matched evidence; content-addressed bad proposal and wrong authorization are separate from rollback. Feedback must come from actual observed new task, then verify recovered Memory pointer against actual immutable asset and authorized old version. Preserve actual stored assets and observed outcome, not only their refs. Cross-run evidence identity differs, compare semantic output while retaining native actual run IDs. Future episode IDs/facts are distinct, shared exposed seed ancestry and same-author nonblind are disclosed. Host preallocates native task budgets and separately bounds the ordinary Evolution lifecycle; no claim of a cross-service global budget or new engine.",
+  "limitations": "Isolated temporary synthetic Catalog fixtures and actual SQLite/asset/Memory stores, removed after evidence export. Scoped literal bilingual composition, not general natural-language qualification or full historical dataset validation. User-authorized isolated rollback exercise, not actual production failure or side-effect reversal. No protected L32/heldout read, no new model training, no production or release. Final 0.11.11 version packaging and exact CI M05 pending.",
+  "qualification": false,
+  "release": false
+}
