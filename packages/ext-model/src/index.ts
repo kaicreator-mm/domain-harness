@@ -37,3 +37,6 @@ export type {EmbeddingProfile,EmbeddingResult,EmbeddingDecisionProfile,Embedding
 
 export {rankVectors,EmbeddingRankElement} from './ranking.js';
 export type {VectorCandidate,SimilarityRank,TextCandidate,TextRankingResult} from './ranking.js';
+
+export {SpecializedModelElement} from './specialized/inference.js';
+export type {SpecializedModelIdentity,SpecializedModelLimits,SpecializedPrediction,SpecializedInferenceRequest,SpecializedModelBackend,SpecializedModelConfiguration} from './specialized/inference.js';

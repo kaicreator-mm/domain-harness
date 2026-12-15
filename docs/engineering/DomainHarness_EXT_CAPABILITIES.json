@@ -523,6 +523,53 @@
           "kind": "interface"
         },
         {
+          "name": "SpecializedInferenceRequest",
+          "kind": "interface"
+        },
+        {
+          "name": "SpecializedModelBackend",
+          "kind": "interface"
+        },
+        {
+          "name": "SpecializedModelConfiguration",
+          "kind": "interface"
+        },
+        {
+          "name": "SpecializedModelElement",
+          "kind": "class",
+          "constructors": [
+            "<I, O>(config: SpecializedModelConfiguration<I, O>): SpecializedModelElement<I, O>"
+          ],
+          "members": [
+            {
+              "name": "identity",
+              "type": "SpecializedModelIdentity"
+            },
+            {
+              "name": "infer",
+              "signatures": [
+                "(root: NativeWorkflowContext, request: SpecializedInferenceRequest<I>, current: () => boolean): Promise<StandardWorkflowOutcome<SpecializedPrediction<O>>>"
+              ]
+            },
+            {
+              "name": "limits",
+              "type": "SpecializedModelLimits"
+            }
+          ]
+        },
+        {
+          "name": "SpecializedModelIdentity",
+          "kind": "interface"
+        },
+        {
+          "name": "SpecializedModelLimits",
+          "kind": "interface"
+        },
+        {
+          "name": "SpecializedPrediction",
+          "kind": "type"
+        },
+        {
           "name": "TextCandidate",
           "kind": "interface"
         },

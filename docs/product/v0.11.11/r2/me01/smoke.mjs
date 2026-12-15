@@ -11,7 +11,7 @@ const dir=resolve(assets)+sep;
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const ok=value=>({status:'COMPLETE',value});
 const knowledge={current:()=>({epoch:1,context:{scope:'root',revisions:new Map()}}),equal:Object.is,maxItems:0};
-const limits={requestBytes:8192,responseBytes:2048,timeoutMs:1500};
+const limits={requestBytes:8192,responseBytes:2048,timeoutMs:1500,artifactBytes:65536,runtimeBytes:65536,workUnits:4096};
 const make=(id,architecture,schema,asset,runner,load,custom={})=>{
  const artifact=readFileSync(dir+asset),runtime=readFileSync(dir+runner);
  const identity={id,revision:'1',architecture,schema,scope:'research-technical',recipe:'original-reload',artifactSha256:hash(artifact),runtimeSha256:hash(runtime)};
@@ -32,8 +32,8 @@ const tree=make('r1-cart','tree','dm1-b-exposed-duration-cap-tree/v1','direct-po
  }};
 });
 const req=(model,input)=>({identity:model.identity,factsRef:'synthetic-input-v1',planRef:'technical-guard-v1',input});
-async function run(model,input,{fresh=()=>true,request,callBudget=16}={}){
- const session=new StandardWorkflowSession({maxCalls:callBudget,maxSteps:40,maxDepth:1},{current:()=>true,knowledge,limits:{maxWork:2000000,maxEvents:200,maxActiveScopes:4,maxActiveMs:8000,maxSettlementMs:1000,maxNoProgress:8},executionFlow:{maxRecords:150}});
+async function run(model,input,{fresh=()=>true,request,callBudget=16,workBudget=2000000}={}){
+ const session=new StandardWorkflowSession({maxCalls:callBudget,maxSteps:40,maxDepth:1},{current:()=>true,knowledge,limits:{maxWork:workBudget,maxEvents:200,maxActiveScopes:4,maxActiveMs:8000,maxSettlementMs:1000,maxNoProgress:8},executionFlow:{maxRecords:150}});
  const result=await session.run(root=>root.child(0,child=>model.infer(child,request??req(model,input),fresh)),{goal:'specialized technical result',requiredKnowledge:[],terminalReads:0,validate:()=>ok(undefined)});
  return {result,decisions:session.executionFlow().records.filter(x=>x.kind==='decision').map(x=>x.metadata)};
 }
@@ -55,5 +55,9 @@ const slow=make('settlement-test','linear','r4-hdw/v1','linear.json','r4-source.
  })
 }),{timeoutMs:10});
 const timeout=await run(slow,inputs);assert.notEqual(timeout.result.status,'COMPLETE');assert(settled);
+const insufficient=await run(lin,inputs,{workBudget:100});assert.notEqual(insufficient.result.status,'COMPLETE');
+let freshnessCalls=0;
+const late=await run(lin,inputs,{fresh:()=>++freshnessCalls<3});assert.notEqual(late.result.status,'COMPLETE');
+assert.throws(()=>make('small','linear','r4-hdw/v1','linear.json','r4-source.mjs',()=>{throw Error('must not load');},{artifactBytes:1}),/SPECIALIZED_LOAD_LIMIT/);
 assert(a.decisions.length>=2);assert(b.decisions.length>=2);
-console.log(JSON.stringify({status:'ACTUAL_R1_INSTALLED_CORE_SPECIALIZED_CANDIDATE_PASS',tests:{linear:a,tree:b,treeDirect:c,treeAbstain:d,dimension:e,identity:f,stale:g,budget:h,nonFinite:bad,timeout},limits:'technical inputs; trusted local backend; no new training or business qualification'}));
+console.log(JSON.stringify({status:'ACTUAL_R1_INSTALLED_CORE_SPECIALIZED_CANDIDATE_PASS',tests:{linear:a,tree:b,treeDirect:c,treeAbstain:d,dimension:e,identity:f,stale:g,budget:h,nonFinite:bad,timeout,insufficient,late},limits:'technical inputs; trusted local backend; no new training or business qualification'}));

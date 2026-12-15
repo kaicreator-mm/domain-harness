@@ -16,3 +16,5 @@
 
 - DM1 bounded execution: reuse TypedDecisionElement and the native child/node loop. Finite candidate may represent a typed direct result or a pre-bound legal node/arguments; feed accepted node observations to the next decision. Host independently validates result, authority, freshness and shared budgets; abstention is not COMPLETE.
 - Pin full model capability revision per run; compatible, authorized replacement applies to future runs only. Architecture and operator/policy/state/dynamics/evaluator role are separate; no required per-combination class, no training or domain weights in the SDK. Model evaluation cannot replace hard verification.
+
+- SpecializedModelElement<I,O>(config).infer(root,request,current): open typed DM1 model backend; exact artifact/runtime pins, bounded bytes and declared work, native managed Workflow budget/settlement, explicit prediction or abstain. Trusted backend must bound compute and honor cancellation; business validates results separately.

@@ -1,0 +1,64 @@
+{
+  "status": "ACCEPT_SCOPED_ME01_COMMON_SPECIALIZED_INFERENCE",
+  "parent": "9d9412fa3640bb0357a2dedba88ef36730e23bfc",
+  "scope": "open DM1 model architecture base, public API, original native Workflow and actual installed Ext consumption",
+  "evidence": {
+    "buildJob": "job_01M9X8E6SW00GHWZ14294HMWG9",
+    "lintJob": "job_01M9X8FCM9002PXXSM60MH8Z16",
+    "packJob": "job_01M9X8G46P00DMWJFWRC4SK3BG",
+    "sourceSha256": "0258ee6ab4ce814dd0052ee425ac03c7a8f2eeb7711cd93092f8a83c45100695",
+    "compiledSha256": "d5c156960e600937333e2d1c537613cda7e95151b10ef7b59cd4676d215ff94e",
+    "catalogSha256": "5377944d808c38374e0b0de6e9c35595efc4ce4b10fcbfc65b59f15c1af325c7",
+    "packageSmokeSha256": "7cd2a3890068316021503e3debc5b0ebe87afbb676b4122e826b4b9718c04714",
+    "installedSmokeSha256": "5b03f5f13cd4b15d7b32e652a2d8232dfbb24d04050411a75344b09ac2bd1234",
+    "localCorePackSha256": "48dccca4281ac0f71364d44e85e882de04c08a8193bf296847c5ca93c49a586d",
+    "localExtPackSha256": "a7f87ef12a585c0e75213feb20e3c74b7b6fd762156ccd67e87036206fe0ba7d",
+    "strictBuild": "PASS",
+    "extTests": {
+      "pass": 3,
+      "fail": 0
+    },
+    "specializedSmoke": {
+      "cases": 12,
+      "pass": 12,
+      "loadLimitAssertion": "PASS",
+      "actualModels": 2
+    },
+    "catalog": {
+      "packages": 12,
+      "values": 37,
+      "newValue": 1,
+      "newTypes": 6,
+      "oldExportsUnchanged": true
+    },
+    "cleanOfflineInstall": "PASS"
+  },
+  "attempts": [
+    {
+      "id": "ME01-05",
+      "result": "PASS actual parent source path identity and clean baseline inspection; serial JIT extension #1901/7741911007"
+    },
+    {
+      "id": "ME01-06",
+      "result": "PASS explicit artifact/runtime bytes and managed work budget, late-currentness checks, public export, strict build and targeted smoke (12), existing Ext regression (3), catalog generation/check",
+      "job": "job_01M9X8E6SW00GHWZ14294HMWG9"
+    },
+    {
+      "id": "ME01-07",
+      "result": "PASS targeted lint and catalog unchanged older exports",
+      "job": "job_01M9X8FCM9002PXXSM60MH8Z16"
+    },
+    {
+      "id": "ME01-08",
+      "result": "PASS local npm pack offline clean installation with R1 local core pack and actual 12-case public consumer",
+      "job": "job_01M9X8G46P00DMWJFWRC4SK3BG"
+    }
+  ],
+  "limitations": [
+    "Local Core tarball hash is not the historic CI archive hash; this is a local installed-package witness, not new full exact CI.",
+    "Trusted backend declares conservative work and must actually settle; no arbitrary untrusted code sandbox or synchronous preemption. Family loaders must prove shape/compute/resource bounds.",
+    "The timeout/late/budget tests are controlled negative fixtures, not model qualification.",
+    "No additional training, no new architectures implemented yet, no protected data, no production/release qualification. Final full CI remains ME05."
+  ],
+  "experience": "Charge managed work before request snapshot and backend invocation. Check artifact bytes before copy. Check currentness after output validation. Register public value/type and generated catalog together. Run actual offline installed consumer; preserve older exports. Explicitly separate trusted backend bounds from hard sandbox claims."
+}

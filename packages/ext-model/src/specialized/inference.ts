@@ -8,6 +8,7 @@ export interface SpecializedModelIdentity {
 }
 export interface SpecializedModelLimits {
   readonly requestBytes:number; readonly responseBytes:number; readonly timeoutMs:number;
+  readonly artifactBytes:number; readonly runtimeBytes:number; readonly workUnits:number;
 }
 export type SpecializedPrediction<O> = Readonly<{kind:'prediction';value:O}> | Readonly<{kind:'abstain'}>;
 export interface SpecializedInferenceRequest<I> {
@@ -71,6 +72,9 @@ export class SpecializedModelElement<I,O>{
     const {identity:i,limits:l}=config;
     if(!fields.every(k=>text(i[k]))||!digest(i.artifactSha256)||!digest(i.runtimeSha256)||
       !limit(l.requestBytes,16*1024*1024)||!limit(l.responseBytes,16*1024*1024)||!limit(l.timeoutMs,2147483647))throw Error('SPECIALIZED_CONFIG');
+    if(!limit(l.artifactBytes,1024*1024*1024)||!limit(l.runtimeBytes,64*1024*1024)||!limit(l.workUnits,2**31-1)||
+      !(config.artifact instanceof Uint8Array)||!(config.runtime instanceof Uint8Array)||
+      config.artifact.byteLength>l.artifactBytes||config.runtime.byteLength>l.runtimeBytes)throw Error('SPECIALIZED_LOAD_LIMIT');
     const artifact=Uint8Array.from(config.artifact),runtime=Uint8Array.from(config.runtime);
     if(!artifact.length||!runtime.length||hash(artifact)!==i.artifactSha256||hash(runtime)!==i.runtimeSha256)throw Error('SPECIALIZED_IDENTITY');
     this.identity=Object.freeze({...i});this.limits=Object.freeze({...l});
@@ -84,12 +88,14 @@ export class SpecializedModelElement<I,O>{
     const fresh=()=>{try{return current()===true;}catch{return false;}};
     if(root.signal.aborted)return stop('FAILED','SPECIALIZED_CANCELLED');
     if(!fresh())return stop('UNKNOWN','SPECIALIZED_STALE');
-    let r:SpecializedInferenceRequest<I>;
-    try{
+    return root.work<SpecializedPrediction<O>>(l.workUnits+Math.ceil((l.requestBytes+l.responseBytes)/256)+1,async()=>{
+      if(root.signal.aborted)return stop('FAILED','SPECIALIZED_CANCELLED');
+      if(!fresh())return stop('UNKNOWN','SPECIALIZED_STALE');
+      let r:SpecializedInferenceRequest<I>;
+      try{
       r=snapshot(request,l.requestBytes) as SpecializedInferenceRequest<I>;
       if(!r||!r.identity||!fields.every(k=>r.identity[k]===i[k])||!text(r.factsRef)||!text(r.planRef)||!a.validateInput(r.input))throw Error('SPECIALIZED_REQUEST');
-    }catch{return stop('FAILED','SPECIALIZED_REQUEST');}
-    return root.invokeOutcome<SpecializedPrediction<O>>(async()=>{
+      }catch{return stop('FAILED','SPECIALIZED_REQUEST');}
       if(root.signal.aborted)return stop('FAILED','SPECIALIZED_CANCELLED');
       if(!fresh())return stop('UNKNOWN','SPECIALIZED_STALE');
       const metadata={rule:i.id,version:i.revision,applicability:i.scope,strategy:i.architecture,strategyVersion:i.artifactSha256,
@@ -110,6 +116,11 @@ export class SpecializedModelElement<I,O>{
           else result=stop('UNKNOWN','SPECIALIZED_RESULT');
         }
       }catch{result=stop('FAILED',root.signal.aborted?'SPECIALIZED_CANCELLED':timer.aborted||performance.now()-started>=l.timeoutMs?'SPECIALIZED_TIMEOUT':'SPECIALIZED_INFERENCE');}
+      if(result.status==='COMPLETE'){
+        if(root.signal.aborted)result=stop('FAILED','SPECIALIZED_CANCELLED');
+        else if(timer.aborted||performance.now()-started>=l.timeoutMs)result=stop('FAILED','SPECIALIZED_TIMEOUT');
+        else if(!fresh())result=stop('UNKNOWN','SPECIALIZED_STALE');
+      }
       const recorded=root.recordDecision({...metadata,phase:'verification',verification:'unknown',selected:i.id,
         reason:result.status==='COMPLETE'?'specialized-result-contract-valid':result.reason.code,outcomeStatus:result.status});
       return recorded.status==='COMPLETE'?result:stop('FAILED','SPECIALIZED_EVIDENCE');
