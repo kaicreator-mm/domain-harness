@@ -1,0 +1,111 @@
+{
+  "status": "ACTUAL_MATCHED_GROWTH_POSITIVE_SAME_AUTHOR_RESEARCH",
+  "referenceFreeze": "85c620164cbe2147b57b72aa3321a73c3da7779e",
+  "incumbentFreeze": "0938b96667ffcfe863a5326567d3403957876f5c",
+  "sourceBlob": "839319e76f1407c837508da7202155630d64300c",
+  "sdkSha256": "223935ddb9d81b21155bcd655a9cc9d2ad12d79794cad296c78f0b8ade46d26e",
+  "files": {
+    "docs/product/v0.11.11/m03/growth/score.mjs": "2047e4a6a9a081f28cb3733d0f90097fa31d395a870b4133aeeaf5dbbe4121d9",
+    "docs/product/v0.11.11/m03/growth/reference.mjs": "915b4665b33c8bb726bf6ca581372adf21d68bd00ebb09bd41c8123edf994f4f",
+    "docs/product/v0.11.11/m03/growth/actual-result.json": "78468c5f2cbce7ede276db03e00abee46bf35f172c82585bb1be5e0715de2ec8",
+    "docs/product/v0.11.11/m03/growth/historical-dev.json": "df9d3688309fe47fe3fd31bfd240bf3533fdd9f6e0670790330853368846f02a",
+    "docs/product/v0.11.11/m03/growth/attempt1-result.json": "6f780e1dfee367262f1917c1809393de5fd35872dbdb4c9fdd656a55644e60a7",
+    "docs/product/v0.11.11/m03/growth/matched-smoke-attempt1.mjs": "aca339c03f791c5671710b21fd1e6644f819ba80485272e578537faadb652c13",
+    "docs/product/v0.11.11/m03/growth/freeze.json": "847cdad6dfcf3d78fa1f8167632038a6df98db9d373c628ef87846ed1da7c144",
+    "docs/product/v0.11.11/m03/growth/matched-smoke.mjs": "fe45b23aee6e5575996ae785e0997e58ebe5b3ae61b17e7886ace3aa85c0fe9b",
+    "examples/evolution/v01111/growth/compose-context.mjs": "8d6961625ea99c7f7c019f06e2f2bbca356d74577396d9bd6142b69ff8f51b03",
+    "examples/evolution/v01111/growth/incumbent.mjs": "2d5abd3ebc49b13ec9d1a375c7cd88314dc965c801c1739dd1d7030f8d555e80"
+  },
+  "actual": {
+    "pass": true,
+    "denominator": 12,
+    "requiredClauses": 42,
+    "baseClauses": 14,
+    "candidateClauses": 42,
+    "baseFull": 4,
+    "candidateFull": 12,
+    "gain": 28,
+    "loss": 0,
+    "hardFailures": 0,
+    "wrongQuote": 0
+  },
+  "historicalControls": 8,
+  "cost": {
+    "dev": {
+      "incumbent": {
+        "calls": 40,
+        "steps": 72,
+        "nativePreviews": 16,
+        "actualNativeHandles": 16,
+        "modelCalls": 0,
+        "elapsedMs": 38.24485299999992,
+        "maxCalls": 5
+      },
+      "candidate": {
+        "calls": 40,
+        "steps": 72,
+        "nativePreviews": 16,
+        "actualNativeHandles": 16,
+        "modelCalls": 0,
+        "elapsedMs": 18.866094999999973,
+        "maxCalls": 5
+      }
+    },
+    "eval": {
+      "incumbent": {
+        "calls": 52,
+        "steps": 92,
+        "nativePreviews": 20,
+        "actualNativeHandles": 20,
+        "modelCalls": 0,
+        "elapsedMs": 21.209248999999943,
+        "maxCalls": 5
+      },
+      "candidate": {
+        "calls": 52,
+        "steps": 92,
+        "nativePreviews": 20,
+        "actualNativeHandles": 20,
+        "modelCalls": 0,
+        "elapsedMs": 25.46081400000014,
+        "maxCalls": 5
+      }
+    }
+  },
+  "attempts": [
+    {
+      "id": "M03-GROWTH-01",
+      "result": "Read actual historic strong-d0/ordinary/context extension/legacy R59 logic and train-visible receipt. Sparse local lookup initially absent; fetched only required implementation and public exposed source."
+    },
+    {
+      "id": "M03-GROWTH-02",
+      "job": "job_01M9WZJR1V00J5YKG3YQ84HN45",
+      "result": "PASS exact source-derived public roster and scorer freeze before candidate: 8 historical dev controls, 12 new eval, 4 reserved future. Distinct synthetic episode facts, identities and groups; historical seed lineage is shared."
+    },
+    {
+      "id": "M03-GROWTH-03",
+      "job": "job_01M9WZMQGY008QN44E0BB96Z05",
+      "result": "PASS exact incumbent adapter freeze before candidate. Native plan, actual old strong-d0/ordinary renderer/context extension, historical R59 single-match rules reproduced literally; no model inference or historical response fabricated."
+    },
+    {
+      "id": "M03-GROWTH-04",
+      "job": "job_01M9WZPQZT00ZJAN92Y584SNSG",
+      "result": "FAIL historical regression 4/8 due comparing actual per-run artifactDigest; frozen evaluation 42/42, zero loss. Preserve result and first harness."
+    },
+    {
+      "id": "M03-GROWTH-05",
+      "result": "Diagnosed all four historical object differences solely as run-bound artifactDigest; correct semantic comparison excludes only that digest, not text, context, status, evidence binding, quote or authority. Actual within-run original output parity still exact."
+    },
+    {
+      "id": "M03-GROWTH-06",
+      "job": "job_01M9WZS3R6004XQY4XMGJGMSJP",
+      "result": "PASS all 8 historical controls, all 12 fixed eval cases, unchanged score and actual run-id uniqueness. No future execution."
+    }
+  ],
+  "experience": "Reuse historical literal clause and contextual rules as actual baseline, not an artificially stripped quote comparator. Multiple confirmed constraints require compositional coverage; apply only finite completely recognized visible clauses and retain the existing advice and authority. Actual independent tool invocations yield different identity digests, so compare semantic output across runs and preserve distinct receipt identities. New evaluation episodes are deterministic same-author non-blind research, with shared historical numerical seed ancestry, not lineage-independent or broad natural-language/model qualification. No extra model or native calls relative to comparator.",
+  "limitations": "Exact finite bilingual clause grammar only; no broad paraphrase/negation inference. Actual synthetic source values recreated from 8 exposed historical developer cases; new episodes differ in amounts, entity IDs and combinations but share prior seed lineage. No protected L32 or historical heldout access. Existing ordinary/context failure paths retained. M04 actual authorized new-input adoption and feedback/rollback required; no production release.",
+  "futureExecuted": 0,
+  "externalEffects": 0,
+  "qualification": false,
+  "release": false
+}
