@@ -1,3 +1,6 @@
+## 0.11.11 R1 · Owner 范围调整与技术候选（2026-12-15）
+本轮将原 .11 动态成果固化与 .12 已有资产优化合并至 #1848，保留两起点全部义务；原 #1849 为历史追踪，.12+ 未规划。SDK/Ext 只补真实消费者必需的通用缺口并正式工程交付，Evolution Business 参考实现验证双起点实际闭环；专业能力暂存不等于 SDK 归属。DM3=Prompt/Context，DM2=领域微调，DM1=专项训练，DM0=规则化；formal-tools 是 DM1/2/3 独立使用的专业工具库而非 DM0。Simulator #264 继承 .10 模型工程、模拟评价与研究资产；Forge 构建候选；Backend 按需服务。App/Host 保留根合同及采用权限，SDK 不反向依赖；无新引擎。详细候选、所有权、验收见 [R1](../product/DomainHarness_v0.11.11_R1_EVOLUTION_READY_SDK.md)，尚待 ADS 接受/冻结；以下历史设计保持原文，旧版本编号仅供追溯。
+
 # DomainHarness Evolution · 独立领域能力进化架构
 STATUS=OWNER_DIRECTION_RECORDED_DESIGN_BASELINE
 PARENT=CORE-01A_CORE-01B_ARCH-12
