@@ -33,3 +33,7 @@ The public named factories createLinearModelElement, createDecisionTreeModelElem
 ## Relational specialized Elements
 
 createSetMLPModelElement and createDeepSetsModelElement accept at most 64 unique candidates with normalized quality, load and capacity. Pointwise MLP and learned Deep Sets mean pooling remain distinct. createGNNModelElement consumes at most 128 nodes and 8128 unique undirected non-self edges, with two learned message-passing layers. Only eligible candidates receive raw scores, which are not calibrated probabilities or authorization. relationalRuntimeSha256 identifies the compiled implementation; exact weights and scope-specific recipe semantics remain pinned. All use the native managed Workflow and conservative bounded-work contracts.
+
+## Temporal specialized Elements
+
+createGRUModelElement and createTCNModelElement preserve the historical GRU reset/update/new gates and three-layer dilated causal convolution respectively, with at most 64 normalized signal/load observations and optional valid prefix length. Masked suffix observations do not influence the result. The sigmoid risk output is a model estimate, not an authoritative fact. temporalRuntimeSha256 binds compiled runtime bytes; exact artifact, bounded compute and native Workflow scope remain pinned. No retraining or domain quality claim.

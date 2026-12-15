@@ -1,0 +1,147 @@
+{
+  "status": "ACCEPT_SCOPED_ME02Q_TEMPORAL_ELEMENTS",
+  "base": "9674d26dbb19e9772ef39fb382742afa94c77eb4",
+  "models": 4,
+  "architectureCounts": {
+    "gru": 2,
+    "tcn": 2
+  },
+  "calls": 20,
+  "negativeChecks": 24,
+  "parity": "EXACT_RAW_JS_OUTPUT",
+  "modelEvidence": [
+    {
+      "identity": {
+        "id": "gru-0b34281c7ea81988",
+        "revision": "1",
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "source": {
+        "blob": "31053997eb947aacb91a50ea3fe6dd17a19f8091",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-01-24.json",
+        "sha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/temporal_runtime.mjs",
+        "blob": "5472bef06d97d51a76d7cbed940413fcd0aa3dd9",
+        "sha256": "b78906d90ef25eeb5c8dd4f2c66238fb5c25d78834286ebce3ceb02d29978b2a"
+      },
+      "calls": 5,
+      "invalidCount": 6,
+      "resultDigest": "859a92a6e5912b500efb77c626b99c9af9e3768445160fce45d7a6d1ebba5a8f"
+    },
+    {
+      "identity": {
+        "id": "gru-0b57bd9567a12410",
+        "revision": "1",
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "source": {
+        "blob": "4f13828445aa43e1389fba4fac9e0810ba048639",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-01-48.json",
+        "sha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/temporal_runtime.mjs",
+        "blob": "5472bef06d97d51a76d7cbed940413fcd0aa3dd9",
+        "sha256": "b78906d90ef25eeb5c8dd4f2c66238fb5c25d78834286ebce3ceb02d29978b2a"
+      },
+      "calls": 5,
+      "invalidCount": 6,
+      "resultDigest": "5a5a680aefea76056f4a71558d99cc3b7b83ec63f44268242819990aa33f170e"
+    },
+    {
+      "identity": {
+        "id": "tcn-05e38991a47dc590",
+        "revision": "1",
+        "architecture": "tcn",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-02",
+        "artifactSha256": "05e38991a47dc590868130ae979a5bf99241a2e9d49cefd7b34c523a90ff0704",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "source": {
+        "blob": "62b9c171abd2837c2a8bf129a8120ab2b875c840",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-02-24.json",
+        "sha256": "05e38991a47dc590868130ae979a5bf99241a2e9d49cefd7b34c523a90ff0704"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/temporal_runtime.mjs",
+        "blob": "5472bef06d97d51a76d7cbed940413fcd0aa3dd9",
+        "sha256": "b78906d90ef25eeb5c8dd4f2c66238fb5c25d78834286ebce3ceb02d29978b2a"
+      },
+      "calls": 5,
+      "invalidCount": 6,
+      "resultDigest": "5ae22297bd9d245daa70823ef8ad6e7d313b847bf3547bea195a55ac9f6705b9"
+    },
+    {
+      "identity": {
+        "id": "tcn-e823964f06ddc3fb",
+        "revision": "1",
+        "architecture": "tcn",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-02",
+        "artifactSha256": "e823964f06ddc3fb8c6fe156368995759ae686ff6964be12066f5e0d43a00d0f",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "source": {
+        "blob": "3df4f8622af89ab3d7c3fb23dfb5274ca14247db",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-02-48.json",
+        "sha256": "e823964f06ddc3fb8c6fe156368995759ae686ff6964be12066f5e0d43a00d0f"
+      },
+      "originalRuntime": {
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/temporal_runtime.mjs",
+        "blob": "5472bef06d97d51a76d7cbed940413fcd0aa3dd9",
+        "sha256": "b78906d90ef25eeb5c8dd4f2c66238fb5c25d78834286ebce3ceb02d29978b2a"
+      },
+      "calls": 5,
+      "invalidCount": 6,
+      "resultDigest": "94eb9968ebab73e2581a10710679c1e1db283bfdfcd0fcd04ae329b9f33837cc"
+    }
+  ],
+  "sourceSha256": "d99ba6f27049bb67e6d21640314f96ddd54a96d6717e4fd8db4c389f6ceaae6f",
+  "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591",
+  "smokeSha256": "a778e10bf4150afe6b945c0858f5e398655c0ab28e8b7787d515da64eb95bfd3",
+  "fullResultSha256": "eff11d8927db571bbf6be463c5b65ce1f57986474417d4bac94f1f66f77b2546",
+  "catalogSha256": "cdc21e76f1606d0d55e37ae5b7e5246258cebb00c8f4aec9d9983829683f0723",
+  "attempts": [
+    {
+      "id": "ME02Q-01",
+      "job": "job_01M9X9HANP005QV17KN4MW7ZNG",
+      "result": "PASS typed GRU/TCN implementation strict compile."
+    },
+    {
+      "id": "ME02Q-02",
+      "job": "job_01M9X9J5E70018WXKNBMVZ9STS",
+      "result": "PASS four exact original assets,20 parity calls,24 negative checks including valid prefix invariance and maximum history."
+    },
+    {
+      "id": "ME02Q-03",
+      "job": "job_01M9X9NN4F00YME7ABN6FQ3B7W",
+      "result": "PASS public API, strict build/lint, catalog 12 packs/51 values, old regression3/3 and unchanged relational replay 8/34."
+    }
+  ],
+  "experience": "Retain original GRU gate order, TCN dilation and causal zero padding, exact arithmetic order and sigmoid; validate history and prefix length, bound max64. Masked suffix cannot affect output. State estimates are not authoritative facts.",
+  "limitations": [
+    "Fixed historical architectures and compatible artifacts; other formats require explicit loader.",
+    "Technical inference parity only, no domain quality/new fit/full final CI or release."
+  ],
+  "newFit": 0,
+  "qualification": false
+}

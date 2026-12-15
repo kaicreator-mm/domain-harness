@@ -598,6 +598,14 @@
           "kind": "type"
         },
         {
+          "name": "TemporalModelConfig",
+          "kind": "interface"
+        },
+        {
+          "name": "TemporalRiskInput",
+          "kind": "interface"
+        },
+        {
           "name": "TextCandidate",
           "kind": "interface"
         },
@@ -643,6 +651,10 @@
           ]
         },
         {
+          "name": "createGRUModelElement",
+          "kind": "value"
+        },
+        {
           "name": "createLinearModelElement",
           "kind": "value"
         },
@@ -656,6 +668,10 @@
         },
         {
           "name": "createSetMLPModelElement",
+          "kind": "value"
+        },
+        {
+          "name": "createTCNModelElement",
           "kind": "value"
         },
         {
@@ -675,6 +691,10 @@
           "signatures": [
             "(): string"
           ]
+        },
+        {
+          "name": "temporalRuntimeSha256",
+          "kind": "value"
         }
       ]
     },

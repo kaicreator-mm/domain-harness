@@ -46,3 +46,6 @@ export type {TabularArchitecture,TabularModelConfig,CartPolicyInput} from './spe
 
 export {createSetMLPModelElement,createDeepSetsModelElement,createGNNModelElement,relationalRuntimeSha256} from './specialized/relational/index.js';
 export type {RelationalModelConfig,SetRankingInput,GraphRankingInput,CandidateScores} from './specialized/relational/index.js';
+
+export {createGRUModelElement,createTCNModelElement,temporalRuntimeSha256} from './specialized/temporal/index.js';
+export type {TemporalModelConfig,TemporalRiskInput} from './specialized/temporal/index.js';

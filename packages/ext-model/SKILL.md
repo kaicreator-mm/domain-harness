@@ -22,3 +22,5 @@
 - Tabular DM1: createLinearModelElement (linear/logistic), createDecisionTreeModelElement, createRandomForestModelElement, createGBDTModelElement, createMLPModelElement, createCartPolicyModelElement; tabularRuntimeSha256 binds the actual compiled runtime. Supply exact model bytes, identity, featureWidth and limits. Numeric output semantics are recipe-specific; legacy action projection/rescaling/native optimization belongs to host role composition. CART returns a legal candidate or abstain.
 
 - Relational DM1: createSetMLPModelElement, createDeepSetsModelElement, createGNNModelElement, relationalRuntimeSha256. Bounded eligible candidate scores, learned mean aggregation or graph message passing. Host validates selection, graph meaning and objective-specific score direction.
+
+- Temporal DM1: createGRUModelElement, createTCNModelElement, temporalRuntimeSha256. At most 64 normalized signal/load observations and optional valid prefix length; raw binary-risk prediction, not authoritative fact. Native shared work and artifact/runtime identity bounds.
