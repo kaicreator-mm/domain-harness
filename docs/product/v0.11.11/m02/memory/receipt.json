@@ -1,0 +1,14 @@
+{
+ "status":"ACTUAL_PUBLIC_EVOLUTION_MEMORY_TECHNICAL_PASS",
+ "sourceHead":"7cf71c1bd8470347260b66d49d6cd72ac9f27087",
+ "previousM02":"c1a35521d69f0709a2ab2610d53ea7cf897ca4ad",
+ "sdkSha256":"99960c7bdda64d0fb83922b932cce5caf60590b7bcf3203ef0f628d9b98dd441",
+ "assetSha256":"18c616cbaf026042081dc3fea0af70da036ae30eda83f4b56024540fd678454b",
+ "codeSha256":{"adapter":"31ace6447ac80e93fe6c88d76e017b687beaf99f69ab47af420743d4c87903e5","smoke":"201da069e34c83a1e36ebe50c5c639fced9b3fb7cb361fb1698e32f71efc275a","result":"338768877afaa7fabc39ae0171cd8783d43bf31225f4167926a034de779edb7f"},
+ "actual":"Public ClientWorkflowStoreElement, registered typed app Memory, actual lifecycle consume and immutable feedback asset; capture observed pointer, query/read, close/open-known with exact store identity, new ordinary Workflow authorized read+source reverify+actual consumption 6->7, no external effects.",
+ "negative":"unobserved source denied; mismatched selected asset REJECT; unverified source, denied read, revoked or expired reference UNKNOWN; recapture revoked identical source REVISION_CONFLICT; detached selectMemoryContext rejected. One actual future consumer entered.",
+ "attempts":[{"id":"M02-04","job":"job_01M9WQQGD500H72MXYKFSDP57K","result":"FAIL assertion REVISION_CONFLICT on re-capture revoked identical source; outer shell falsely exit0 due tee without pipefail. Earlier persistence/restore/consumption assertions reached. Preserve failure, do not weaken Memory."},{"id":"M02-05","job":"job_01M9WQRBF7001CRXSAN1SSDZY1","result":"PASS with pipefail, assert replay rejected, obtain a distinct actual fresh observation/ref for retention expiry. All positives/negatives passed."}],
+ "experience":"Use public registered shared Memory as host-owned typed management seam; ordinary Workflow cannot use live continuation projection without admission. Pointer is an observed reference, not authorization or independent truth. Source confirmation, exact scope, revalidation and store continuity are required. Revocation is not reset by recapture; distinguish fresh evidence. Shell pipeline status requires pipefail.",
+ "remaining":"Live durable continuation context is distinct; not required for this ordinary management witness, no claim it was exercised. Rule/Knowledge/Evaluation seams and external adapters still require mapping/consumption. Actual business independent Oracle and M03/M04 witnesses remain gated.",
+ "businessCandidate":false,"oracle":"NOT_ADMITTED_NOT_ACCESSED","qualification":false,"release":false
+}
