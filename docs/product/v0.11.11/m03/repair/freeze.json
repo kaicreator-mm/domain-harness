@@ -1,0 +1,13 @@
+{
+ "status":"FROZEN_SAME_AUTHOR_EXPOSED_SYNTHETIC_REFERENCE_NOT_BLIND",
+ "base":"36448f049903f64e26c4ea79a06dbe84a7d0b362",
+ "scope":"Catalog full read-only Plan currentness",
+ "incumbent":"unchanged BookCatalogElement.verifyCurrent blob db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7, exact existing native schema/plan; full Plan fresh control",
+ "source":"0.11.10 Catalog synthetic schema and M00 exposed transition pattern; new finite snapshot episodes, no historical protected payload",
+ "roster":{"dev":2,"eval":12,"future":4,"familyIdentity":"distinct generated valid checksum synthetic ISBNs/tenants, source facts and changes, no actual ISBN assignment claim; common mechanisms recur"},
+ "scorer":"score.mjs exact expected typed scalar and both arrays or correct non-success status; require all 12 candidate outcomes correct, positive repaired drift >=1, no loss or false complete",
+ "caps":{"maxCalls":8,"maxSteps":24,"maxDepth":2,"effects":0},
+ "future":"reserved, public same-author not blind; do not run at M03, separate actual M04",
+ "constraints":"No scalar authority relaxation, no protected L32 use, no independent qualification; report actual invocations and wall time; bounded isolated snapshots, not concurrency guarantee",
+ "candidateBuilt":false
+}
