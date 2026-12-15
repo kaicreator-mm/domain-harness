@@ -1,0 +1,494 @@
+{
+  "status": "ME00_ALL_PREVIOUSLY_RECOVERED_56_MODELS_RELOADED_QUEUE_HOLD",
+  "priorHead": "04121ec60ddb6268aa2493c7b1a23be545ace5d3",
+  "actual": {
+    "pins": [
+      {
+        "path": "examples/evolution/decision-model/r4-small-dm1/train-small-dm1.mjs",
+        "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+        "blob": "e321707766b88a7005bdc0065748b66321eb1b33",
+        "sha256": "278ac9f6a9ba6264633395a8cbd3e8c5a693e4a5ae421e23f47af5e07930b7ad"
+      },
+      {
+        "path": "examples/evolution/decision-model/r4-small-dm1/linear.json",
+        "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+        "blob": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+        "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1"
+      },
+      {
+        "path": "examples/evolution/decision-model/r4-small-dm1/mlp32.json",
+        "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+        "blob": "a1dbcdb5975d64e9058106be10d5761895ceb9f6",
+        "sha256": "94a943e4bc9a8ef96ea03bb9321839541b34cd9dc8ced6d505235ed7c94e6604"
+      },
+      {
+        "path": "docs/product/v0.11.11/m01/direct-feedback-technical/direct-runner.mjs",
+        "ref": "7e926806980ee39be9303fba6e95a52152de1319",
+        "blob": "bf49a8a4275e06498bfaa85832d2b27f2a8067b2",
+        "sha256": "6c34c1611037ece800dc9262809e5b84501e36261d3b7a5258da8be1b706efc8"
+      },
+      {
+        "path": "docs/product/v0.11.11/m01/direct-feedback-technical/policy.json",
+        "ref": "7e926806980ee39be9303fba6e95a52152de1319",
+        "blob": "6a84883d2eca380e96d76709e25f3e37fae43c7b",
+        "sha256": "3995cb9381caa35619c4d8c8ccecceb46e1f562076a80df9af590bb53b67598d"
+      },
+      {
+        "path": "docs/product/v0.11.11/m01/capability-replacement/replacement-runner.mjs",
+        "ref": "7e926806980ee39be9303fba6e95a52152de1319",
+        "blob": "268f7e3dd409af2e3b1488f8194afddfd4b8a697",
+        "sha256": "a0f585025f7ef2adbc52d1d704efc91f0354f2a8db76305a0ba748bbfbe4261c"
+      },
+      {
+        "path": "docs/product/v0.11.11/m01/capability-replacement/policy-v2.json",
+        "ref": "7e926806980ee39be9303fba6e95a52152de1319",
+        "blob": "30a82b01cd654aa04ea4321ac91f6eec0da186d1",
+        "sha256": "0c1f9503858d7f7382ba0848d0fb6d8e7ff39d7a636ebb55eacbf85ea6bcdef7"
+      },
+      {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-train.mjs",
+        "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+        "blob": "2829a5283b1e1f694314e723f629be23c2b4e1c7",
+        "sha256": "f79926976df8de6296e1dc568f672d3637636baa2799c5a29d87fb9d4c8dc817"
+      },
+      {
+        "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/fitted-pressure-control.json",
+        "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+        "blob": "91d193d1a0530359e187416d0bda2226e957dd67",
+        "sha256": "78bdd81e39a8c84a2d492324b7d3ec43c0c65064a8f35cc783188b19614b1306"
+      }
+    ],
+    "rows": [
+      {
+        "name": "linear.json",
+        "kind": "R4",
+        "status": "EXACT_ORIGINAL_FORWARD_RELOAD_PASS",
+        "dimension": 28,
+        "hidden": 0,
+        "parameters": 28,
+        "inputs": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "outputs": [
+          0,
+          8.986681351807688,
+          5.090423807848919e-10
+        ]
+      },
+      {
+        "name": "mlp32.json",
+        "kind": "R4",
+        "status": "EXACT_ORIGINAL_FORWARD_RELOAD_PASS",
+        "dimension": 28,
+        "hidden": 32,
+        "parameters": 961,
+        "inputs": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            0,
+            0.2,
+            0.4
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "outputs": [
+          -0.44904948503805653,
+          18.647300225109223,
+          -0.7820737451878582
+        ]
+      },
+      {
+        "name": "direct-policy.json",
+        "kind": "R1-CART",
+        "status": "EXACT_ORIGINAL_CLI_RELOAD_PASS",
+        "inputs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "outputs": [
+          {
+            "kind": "choice",
+            "candidateId": "read-a"
+          },
+          {
+            "kind": "choice",
+            "candidateId": "direct-within"
+          },
+          {
+            "kind": "choice",
+            "candidateId": "direct-exceeds"
+          },
+          {
+            "kind": "abstain"
+          }
+        ]
+      },
+      {
+        "name": "policy-v2.json",
+        "kind": "R1-CART",
+        "status": "EXACT_ORIGINAL_CLI_RELOAD_PASS",
+        "inputs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "outputs": [
+          {
+            "kind": "choice",
+            "candidateId": "read-b"
+          },
+          {
+            "kind": "choice",
+            "candidateId": "direct-within"
+          },
+          {
+            "kind": "choice",
+            "candidateId": "direct-exceeds"
+          },
+          {
+            "kind": "abstain"
+          }
+        ]
+      },
+      {
+        "kind": "fitted-statistical-native-comparator",
+        "scope": "device-risk",
+        "variant": "half",
+        "route": "train-frequency-risk-native-cost",
+        "assetSha256": "81f065438d5e1a77c17cd4733637eea6eae46ea3f6ec622430cff2ae1f6621a0",
+        "status": "EXACT_ORIGINAL_ACTION_RELOAD_PASS",
+        "input": {
+          "temperature": 2,
+          "vibration": 1,
+          "age": 2,
+          "load": 1,
+          "unsafe": false,
+          "available": true
+        },
+        "output": "INSPECT"
+      },
+      {
+        "kind": "fitted-statistical-native-comparator",
+        "scope": "inventory-quantity",
+        "variant": "half",
+        "route": "train-category-residual-native-optimizer",
+        "assetSha256": "509f482efb13f25b720db008dc4340787346e1d4fc5743f62d70089596a3e345",
+        "status": "EXACT_ORIGINAL_ACTION_RELOAD_PASS",
+        "input": {
+          "stock": 3,
+          "unit": 2,
+          "budget": 30,
+          "recent": 6,
+          "trend": 1,
+          "category": 1,
+          "quantities": [
+            0,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "output": "ASK"
+      },
+      {
+        "kind": "fitted-statistical-native-comparator",
+        "scope": "device-risk",
+        "variant": "full",
+        "route": "train-frequency-risk-native-cost",
+        "assetSha256": "68f8a6ab0c8517cd7beef8eed24707e16db078ef781423c8d6ea51105eba8c23",
+        "status": "EXACT_ORIGINAL_ACTION_RELOAD_PASS",
+        "input": {
+          "temperature": 2,
+          "vibration": 1,
+          "age": 2,
+          "load": 1,
+          "unsafe": false,
+          "available": true
+        },
+        "output": "INSPECT"
+      },
+      {
+        "kind": "fitted-statistical-native-comparator",
+        "scope": "inventory-quantity",
+        "variant": "full",
+        "route": "train-category-residual-native-optimizer",
+        "assetSha256": "d96b571a37ea08b352e7e324bc802b0ac8ebd1ec23a821e947eed8062ad3db92",
+        "status": "EXACT_ORIGINAL_ACTION_RELOAD_PASS",
+        "input": {
+          "stock": 3,
+          "unit": 2,
+          "budget": 30,
+          "recent": 6,
+          "trend": 1,
+          "category": 1,
+          "quantities": [
+            0,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "output": "ASK"
+      },
+      {
+        "kind": "fitted-pressure-control",
+        "status": "FORMULA_RELOAD_PASS_NOT_ORIGINAL_RUNNER",
+        "input": {
+          "backlog": 2,
+          "arrivalRate": 1,
+          "serviceCapacity": 2,
+          "retryPressure": 0.4
+        },
+        "scores": {
+          "ADD_WORKER": 4.757234199752963,
+          "DEFER": 3.2000000000000006,
+          "HOLD": 6.000000000000002
+        }
+      }
+    ],
+    "limits": "R4 exact source forward function on synthetic feature vectors, not full Workflow; CART exact CLI original source; comparator exact function or explicit formula, no qualification, no training or protected data."
+  },
+  "counts": {
+    "minimumDistinctModelBytes": 56,
+    "previousDistinctOriginalRuntimeReload": 52,
+    "newDistinctOriginalRuntimeReload": 4,
+    "cumulativeDistinctOriginalRuntimeReload": 56,
+    "additionalComparatorOriginalActionReload": 4,
+    "pressureFormulaReload": 1,
+    "queueTreeAssetsUnrecovered": 2,
+    "newElements": 0
+  },
+  "attempts": [
+    {
+      "id": "ME00-12",
+      "result": "PASS previous workspace pinned tree metadata: recover exact model runtime paths"
+    },
+    {
+      "id": "ME00-13",
+      "result": "FAIL initial GitHub fetch used .10 ref for .11 CART files, 404; corrected to R1 exact head; no data mutation"
+    },
+    {
+      "id": "ME00-14",
+      "job": "job_01M9X5ZBH3005J9BAT1A5STKXM",
+      "result": "PASS nine exact source Git blob identities and four model reloads, four fitted comparator action reloads, one pressure formula check. No training or protected data."
+    },
+    {
+      "id": "ME00-15",
+      "result": "PASS inspect registered and supplemental contract representations; GitHub queue allocation commit search and r5_2 branch search no hits; no new model-only source located."
+    }
+  ],
+  "remaining": [
+    "queue24/48 exact model-only exports, retain HOLD identities; no mixed archive access",
+    "Complete any additional fitted comparator inventory and integrate ME00 using frozen objective gates"
+  ],
+  "experience": "Separate exact source forward on feature vectors from full native Workflow, CLI replay from direct implementation, and independently evaluated quality from technical reload. Do not flatten cost, ranking, probability, native optimization and typed abstention. A source path present in later tree is not necessarily present at .10 ref."
+}

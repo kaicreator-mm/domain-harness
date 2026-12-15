@@ -1,0 +1,117 @@
+{
+  "status": "ME00_TYPED_RUNTIME_CONTRACT_MAPPING_CANDIDATE_NOT_IMPLEMENTATION",
+  "sourceReceiptHeads": [
+    "04121ec60ddb6268aa2493c7b1a23be545ace5d3"
+  ],
+  "shared": {
+    "identity": [
+      "artifactSHA256",
+      "runtimeSHA256",
+      "schema",
+      "recipe",
+      "scope",
+      "version"
+    ],
+    "input": "tagged architecture-native typed request; bounded finite numeric features/structures, ordered feature schema and masks",
+    "output": "tagged raw prediction/ranking/action, distinct from validated native outcome",
+    "host": "root authority, candidate legality, budget, cancellation/settlement, deterministic final guard",
+    "failure": "typed abstain/error; never reinterpret as success"
+  },
+  "families": [
+    {
+      "schema": "dm1-tabular-model/v1",
+      "routes": [
+        "linear/logistic",
+        "tree",
+        "rf"
+      ],
+      "input": "ordered finite feature vector; exact action encoding",
+      "output": "scalar binary probability or regression cost; tree fround thresholds preserved"
+    },
+    {
+      "schema": "dm1-tabular-extended/v1",
+      "routes": [
+        "gbdt",
+        "mlp"
+      ],
+      "input": "ordered finite feature vector; exact layer orientation/activation",
+      "output": "objective-specific scalar, sigmoid only for binary risk"
+    },
+    {
+      "schema": "dm1-set-ranking/v1",
+      "routes": [
+        "mlp",
+        "deep_sets"
+      ],
+      "input": "bounded distinct candidate IDs, eligibility, normalized quality/load/capacity",
+      "output": "eligible ID to raw expected cost or pairwise score; preserve ordering semantics and true learned mean pooling"
+    },
+    {
+      "schema": "dm1-temporal-risk/v1",
+      "routes": [
+        "gru",
+        "tcn"
+      ],
+      "input": "bounded normalized signal/load history and length mask",
+      "output": "binary risk; recurrent gates/dilated causal convolution"
+    },
+    {
+      "schema": "dm1-topology-dependency/v1",
+      "routes": [
+        "gnn"
+      ],
+      "input": "bounded nodes and edges; undirected adjacency; eligibility",
+      "output": "eligible candidate costs, two message-passing layers"
+    },
+    {
+      "schema": "dm1-r5-data-model/v1",
+      "routes": [
+        "legacy linear/logistic",
+        "legacy boost",
+        "legacy tanh MLP"
+      ],
+      "input": "scope-specific visible state and action projection",
+      "output": "raw legal action scores or risk/demand prediction composed with native optimizer"
+    },
+    {
+      "schema": "R4 H/D/w legacy",
+      "routes": [
+        "linear",
+        "tanh MLP32"
+      ],
+      "input": "28-dimensional structured state/action feature projection",
+      "output": "raw higher-is-better action score; native evidence and scheduling authority separate"
+    },
+    {
+      "schema": "dm1-b-exposed-duration-cap-tree/v1",
+      "routes": [
+        "CART"
+      ],
+      "input": "ordered three finite features plus offered candidate IDs",
+      "output": "choice or abstain; threshold <=, eight traversal steps maximum"
+    },
+    {
+      "schema": "fitted native comparator",
+      "routes": [
+        "frequency shrinkage",
+        "category residual",
+        "pressure OLS"
+      ],
+      "input": "scope-specific state, native eligible actions and fixed basis",
+      "output": "fitted statistics/score composed with native optimizer, separate comparator inventory"
+    }
+  ],
+  "unrecovered": [
+    {
+      "route": "tree-cost",
+      "families": 24,
+      "candidateDigest": "50b0d8dc9b694312b864b970a00c6d9b3d98070963e5df59e1e6ea757e64e37c"
+    },
+    {
+      "route": "tree-cost",
+      "families": 48,
+      "candidateDigest": "a02558259bbf4867ec8290e9fb66220f46aaec0208bf75e3af414499e02a92a3"
+    }
+  ],
+  "limits": "No public Element implementation or qualification; schema tags preserve legacy representations. This is a candidate mapping, not ME01 contract freeze."
+}
