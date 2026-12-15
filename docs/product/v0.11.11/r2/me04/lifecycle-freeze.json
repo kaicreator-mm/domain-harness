@@ -1,0 +1,58 @@
+{
+  "status": "FROZEN_BEFORE_FUTURE_CONSUMPTION",
+  "evalReceipt": "ce527d6660bc8bf2c267243dc6ad3a906fc96134f4283a7e2d9866274afbdbad",
+  "freezeRef": "14e514d72d378b9b843b652feb22756325501fd9",
+  "candidates": [
+    {
+      "kind": "growth",
+      "scope": "temporal-risk",
+      "reason": "fixed 48-family GRU vs 24-family GRU gives largest prespecified regret gain",
+      "old": {
+        "id": "gru-0b34281c7ea81988",
+        "revision": "1",
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "candidate": {
+        "id": "gru-0b57bd9567a12410",
+        "revision": "1",
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      }
+    },
+    {
+      "kind": "repair",
+      "scope": "tabular-risk",
+      "reason": "fixed 48-family Linear candidate reduces observed old-model expected decision regret; repair of model-induced decision error, not new corrective training",
+      "old": {
+        "id": "linear-235406769686cc9f",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "tabular-risk-01",
+        "artifactSha256": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "candidate": {
+        "id": "linear-85c65632aedfc80b",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "tabular-risk-01",
+        "artifactSha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      }
+    }
+  ],
+  "futureRule": "All 40 frozen future cases per selected scope, require strictly reduced mean regret, at least one old suboptimal->candidate optimal, zero illegal actions; report any lost optimum and all regressions. Strong DM0 remains reported. Exercise only isolated research selection, no authority or production adoption. Bad asset and unauthorized selection must reject, actual new-run feedback bound, authorized rollback and reconsume old model. If future gate fails preserve negative, no claim positive."
+}

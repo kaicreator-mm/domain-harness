@@ -1,0 +1,231 @@
+{
+  "status": "PUBLIC_SIMULATOR_FOUR_SCOPE_ACTUAL_NATIVE_EVAL",
+  "freezeSha256": "2f43eeed04ae2a1450dc4637ca5209a5d707416dd743a3c08eda6cb93943dc53",
+  "evaluated": 320,
+  "nativeModelCalls": 640,
+  "futureEvaluated": 0,
+  "qualification": false,
+  "results": [
+    {
+      "scope": "tabular-risk",
+      "old": {
+        "id": "linear-235406769686cc9f",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "tabular-risk-01",
+        "artifactSha256": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "candidate": {
+        "id": "linear-85c65632aedfc80b",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "tabular-risk-01",
+        "artifactSha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "controlWeights": [
+        -2.399999864754306,
+        1.8000000090033295,
+        1.2999997233478273,
+        2.999999783418113,
+        -1.399999717963064
+      ],
+      "metrics": {
+        "old": {
+          "rows": 80,
+          "meanRegret": 0.0650337950446042,
+          "optimal": 66,
+          "illegal": 0
+        },
+        "candidate": {
+          "rows": 80,
+          "meanRegret": 0.020041419105061138,
+          "optimal": 72,
+          "illegal": 0
+        },
+        "dm0": {
+          "rows": 80,
+          "meanRegret": 0,
+          "optimal": 80,
+          "illegal": 0
+        }
+      },
+      "gain": 0.04499237593954306
+    },
+    {
+      "scope": "set-ranking",
+      "old": {
+        "id": "deep_sets-6161d1162235e7e0",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "candidate": {
+        "id": "deep_sets-65778a85f455bb8a",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "controlWeights": [
+        -0.7999999994141773,
+        -1.4999999861177236,
+        2.5999999608047966,
+        -0.9999999910593502
+      ],
+      "metrics": {
+        "old": {
+          "rows": 80,
+          "meanRegret": 0.13686109173413555,
+          "optimal": 49,
+          "illegal": 0
+        },
+        "candidate": {
+          "rows": 80,
+          "meanRegret": 0.12970624114873242,
+          "optimal": 48,
+          "illegal": 0
+        },
+        "dm0": {
+          "rows": 80,
+          "meanRegret": 0,
+          "optimal": 80,
+          "illegal": 0
+        }
+      },
+      "gain": 0.007154850585403133
+    },
+    {
+      "scope": "temporal-risk",
+      "old": {
+        "id": "gru-0b34281c7ea81988",
+        "revision": "1",
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "candidate": {
+        "id": "gru-0b57bd9567a12410",
+        "revision": "1",
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "controlWeights": [
+        -1.9999997249869508,
+        2.0000003653973173,
+        2.799998745298436,
+        2.20000055732315,
+        1.299999860543611
+      ],
+      "metrics": {
+        "old": {
+          "rows": 80,
+          "meanRegret": 0.8008021154999273,
+          "optimal": 53,
+          "illegal": 0
+        },
+        "candidate": {
+          "rows": 80,
+          "meanRegret": 0.23918103835643514,
+          "optimal": 63,
+          "illegal": 0
+        },
+        "dm0": {
+          "rows": 80,
+          "meanRegret": 0,
+          "optimal": 80,
+          "illegal": 0
+        }
+      },
+      "gain": 0.5616210771434922
+    },
+    {
+      "scope": "topology-dependency",
+      "old": {
+        "id": "gnn-1f359ad97e33ae4d",
+        "revision": "1",
+        "architecture": "gnn",
+        "schema": "dm1-topology-dependency/v1",
+        "scope": "r5.1.dm1.topology-dependency/v1",
+        "recipe": "topology-dependency-01",
+        "artifactSha256": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "candidate": {
+        "id": "gnn-d6985858e427f4bb",
+        "revision": "1",
+        "architecture": "gnn",
+        "schema": "dm1-topology-dependency/v1",
+        "scope": "r5.1.dm1.topology-dependency/v1",
+        "recipe": "topology-dependency-01",
+        "artifactSha256": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "controlWeights": [
+        -1.6941175749936577,
+        3.3999998599696575,
+        -0.42352940281419016
+      ],
+      "metrics": {
+        "old": {
+          "rows": 80,
+          "meanRegret": 0.3985103136131727,
+          "optimal": 38,
+          "illegal": 0
+        },
+        "candidate": {
+          "rows": 80,
+          "meanRegret": 0.40875391541889317,
+          "optimal": 37,
+          "illegal": 0
+        },
+        "dm0": {
+          "rows": 80,
+          "meanRegret": 0,
+          "optimal": 80,
+          "illegal": 0
+        }
+      },
+      "gain": -0.010243601805720481
+    }
+  ],
+  "fullResultSha256": "ce527d6660bc8bf2c267243dc6ad3a906fc96134f4283a7e2d9866274afbdbad",
+  "sourceSha256": "be32b93bba681e77ed64975761615ca129041167a19ea9c3f2495c01b6ae7f34",
+  "attempts": [
+    {
+      "id": "ME04-01",
+      "job": "job_01M9XAW75E00JD0Z9HATXX47PN",
+      "result": "PASS source-pinned reuse of public R5.1 simulator; 48/16/8 fresh fit/eval/future families per scope, exact frozen digest and commit before model inference; no original protected reference."
+    },
+    {
+      "id": "ME04-02",
+      "job": "job_01M9XAXTWS00KMH7KD64P3VGDB",
+      "result": "PASS 640 actual model role/Workflow calls on 320 exposed eval cases, 4 structured train-only controls, zero illegal actions. Graph candidate negative; set small regret gain but 1 lost optimal count; all candidate models weaker than mechanism-informed DM0."
+    }
+  ],
+  "experience": "Group isolation and preserve same-author nonblind boundary. Strong feature-aware controls may dominate neural models where public simulator law known. Do not infer model adoption from data growth or raw parity; keep graph negative and set mixed. Fixed 24/48 pairs used, no winner search.",
+  "limitations": [
+    "New families from existing public simulator, not original protected independent data or real-world outcomes.",
+    "Control is deliberately mechanism-informed and fit only on public fit labels; expected-loss oracle remains evaluator only. This is a synthetic upper comparator, not evidence of business generalization.",
+    "No new weight training or queue replacement executed yet. Future scenarios generated but not consumed; same-author nonblind."
+  ]
+}
