@@ -1,0 +1,1224 @@
+{
+  "status": "SUPPLEMENTAL_EXACT_ASSET_INVENTORY_IN_PROGRESS",
+  "rows": [
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "cost-linear",
+      "modelType": "linear",
+      "candidateDigest": "472c0e224f1dea408a7c6630632af259fe495368012031acd810c3e4945a8fd6",
+      "extractedAssetSha256": "37a33cbaef9b09b718c23b7d75bc67d641d602ed7acff10f31e32db2c2d12341",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "device-risk",
+        "route": "cost-linear"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-linear",
+      "technicalInput": {
+        "temperature": 2,
+        "vibration": 1,
+        "age": 2,
+        "load": 1,
+        "unsafe": false,
+        "available": true
+      },
+      "observedOutput": {
+        "action": "INSPECT",
+        "origin": "MODEL",
+        "scores": {
+          "MONITOR": 4.040688927788677,
+          "INSPECT": 1.8871336689778186,
+          "ASK": 2.8891684932708523
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "cost-boost",
+      "modelType": "boost",
+      "candidateDigest": "6e280732cd2753cb4d65e5fcf6a78981004580e814ab9d65c97d1ee03067357e",
+      "extractedAssetSha256": "d20bdfa4cb8326e3cbfc9f1551cc4255132751244779f2ebc0c0e02c3994bd1c",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "device-risk",
+        "route": "cost-boost"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-boost",
+      "technicalInput": {
+        "temperature": 2,
+        "vibration": 1,
+        "age": 2,
+        "load": 1,
+        "unsafe": false,
+        "available": true
+      },
+      "observedOutput": {
+        "action": "INSPECT",
+        "origin": "MODEL",
+        "scores": {
+          "MONITOR": 3.5930332522706605,
+          "INSPECT": 2.0285599100014577,
+          "ASK": 2.9763157905384316
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "cost-mlp",
+      "modelType": "mlp",
+      "candidateDigest": "0324e0ed106d68a80a4f5c93147f1334fa78a4803299e02a0675bc790964e7f4",
+      "extractedAssetSha256": "7c832166f2cf8c55b3e3c5bd6915b5377f1febc4578417d24636b18529e75cad",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "device-risk",
+        "route": "cost-mlp"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-mlp",
+      "technicalInput": {
+        "temperature": 2,
+        "vibration": 1,
+        "age": 2,
+        "load": 1,
+        "unsafe": false,
+        "available": true
+      },
+      "observedOutput": {
+        "action": "INSPECT",
+        "origin": "MODEL",
+        "scores": {
+          "MONITOR": 3.8739684525962113,
+          "INSPECT": 2.0360671358389135,
+          "ASK": 3.0215535026984557
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "logistic-risk",
+      "modelType": "logistic",
+      "candidateDigest": "5cefed3cfc6bb6fefdd0390049e40e3d4c4596c03f4e950a8c5f0b589640f777",
+      "extractedAssetSha256": "6cffc3ef76b8dd326676d176dc26f445f79b7f725b21f2c2eaa4f8cbf3d598ed",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "device-risk",
+        "route": "logistic-risk"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "logistic-risk",
+      "technicalInput": {
+        "temperature": 2,
+        "vibration": 1,
+        "age": 2,
+        "load": 1,
+        "unsafe": false,
+        "available": true
+      },
+      "observedOutput": {
+        "action": "INSPECT",
+        "origin": "MODEL",
+        "scores": {
+          "MONITOR": 4.353584014339408,
+          "INSPECT": 2,
+          "ASK": 3
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-linear",
+      "modelType": "linear",
+      "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+      "extractedAssetSha256": "2f0752e3b64ccd7729a7ee0b601ea85aca6f58364dc44981894b61051b6e06d3",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "inventory-quantity",
+        "route": "cost-linear"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-linear",
+      "technicalInput": {
+        "stock": 3,
+        "unit": 2,
+        "budget": 30,
+        "recent": 6,
+        "trend": 1,
+        "category": 1,
+        "quantities": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "Q0": 14.972614251672422,
+          "Q2": 17.180091894298666,
+          "Q4": 19.387569536924907,
+          "Q6": 21.595047179551145,
+          "Q8": 23.80252482217739,
+          "ASK": 9.990595492640766
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-boost",
+      "modelType": "boost",
+      "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+      "extractedAssetSha256": "c8b1f2b4372dec1071360415a088f2bf5d3899c9d9948709e88c6fd69589d401",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "inventory-quantity",
+        "route": "cost-boost"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-boost",
+      "technicalInput": {
+        "stock": 3,
+        "unit": 2,
+        "budget": 30,
+        "recent": 6,
+        "trend": 1,
+        "category": 1,
+        "quantities": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "Q0": 14.77282422069215,
+          "Q2": 13.042269482642157,
+          "Q4": 13.88612061810393,
+          "Q6": 16.673114479626058,
+          "Q8": 20.32427571358579,
+          "ASK": 8.78626094536599
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-mlp",
+      "modelType": "mlp",
+      "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+      "extractedAssetSha256": "187b79afa7856ef81aea6155c5e8886892a7609bf4753a7dbdb8fd2103182c0b",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "inventory-quantity",
+        "route": "cost-mlp"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-mlp",
+      "technicalInput": {
+        "stock": 3,
+        "unit": 2,
+        "budget": 30,
+        "recent": 6,
+        "trend": 1,
+        "category": 1,
+        "quantities": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "Q0": 14.7004426170944,
+          "Q2": 14.917416392786219,
+          "Q4": 15.907005839801727,
+          "Q6": 17.590552781976825,
+          "Q8": 19.842235396502815,
+          "ASK": 7.694446120128311
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-linear-native-optimizer",
+      "modelType": "linear",
+      "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+      "extractedAssetSha256": "f5878650ef40c23f58de50d6c8dac7aa27adebcd03ba4f40d7a76786626ab88a",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "inventory-quantity",
+        "route": "demand-linear-native-optimizer"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "demand-linear-native-optimizer",
+      "technicalInput": {
+        "stock": 3,
+        "unit": 2,
+        "budget": 30,
+        "recent": 6,
+        "trend": 1,
+        "category": 1,
+        "quantities": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "Q0": 15.676836037615756,
+          "Q2": 14.085542717467707,
+          "Q4": 13.949567132886768,
+          "Q6": 15.621410732708803,
+          "Q8": 19.33912268925993,
+          "ASK": 8
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-boost-native-optimizer",
+      "modelType": "boost",
+      "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+      "extractedAssetSha256": "d33f9eb008aa48bbf7d4ee17039941a9174672dff3b7186343b6ddc419faeaec",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+        "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "size": 170320
+      },
+      "selector": {
+        "kind": "inventory-quantity",
+        "route": "demand-boost-native-optimizer"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "demand-boost-native-optimizer",
+      "technicalInput": {
+        "stock": 3,
+        "unit": 2,
+        "budget": 30,
+        "recent": 6,
+        "trend": 1,
+        "category": 1,
+        "quantities": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "Q0": 18.529821828304744,
+          "Q2": 16.529821828304744,
+          "Q4": 14.95057549091849,
+          "Q6": 15.269363840303962,
+          "Q8": 18.567760431179195,
+          "ASK": 8
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-linear",
+      "modelType": "linear",
+      "candidateDigest": "7cabd8da015683bd63a398ca858cb2902734804fc45c4333affec584b50a6cd9",
+      "extractedAssetSha256": "a9bf25b34f6bf4e7ecbd1750ec50470e854ae32d7b995984676ced96bef9726b",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+        "blob": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+        "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+        "size": 141111
+      },
+      "selector": {
+        "kind": "relation-candidate",
+        "route": "cost-linear"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-linear",
+      "technicalInput": {
+        "requestType": 2,
+        "candidates": [
+          {
+            "id": "a",
+            "eligible": true,
+            "relation": [
+              2,
+              3,
+              1
+            ]
+          },
+          {
+            "id": "b",
+            "eligible": true,
+            "relation": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "a": 2.324118049844767,
+          "b": 3.3420613491548767,
+          "ASK": 2.257679384492465
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-boost",
+      "modelType": "boost",
+      "candidateDigest": "8753b5eff0c3d47b5d652e6d949c04b6c86ea887a758f7f4df896e2633f91cb0",
+      "extractedAssetSha256": "7b08b00869067218f3ea3b677346534c9bddfc267be3f888662a160380f55b0a",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+        "blob": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+        "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+        "size": 141111
+      },
+      "selector": {
+        "kind": "relation-candidate",
+        "route": "cost-boost"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-boost",
+      "technicalInput": {
+        "requestType": 2,
+        "candidates": [
+          {
+            "id": "a",
+            "eligible": true,
+            "relation": [
+              2,
+              3,
+              1
+            ]
+          },
+          {
+            "id": "b",
+            "eligible": true,
+            "relation": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "a": 2.488981910230806,
+          "b": 3.6787442606433958,
+          "ASK": 2.015285108420607
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-mlp",
+      "modelType": "mlp",
+      "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+      "extractedAssetSha256": "8cd0b4ba16153236a6a40c38b130d57782b855949f079e02334d1ba4be809e37",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+        "blob": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+        "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+        "size": 141111
+      },
+      "selector": {
+        "kind": "relation-candidate",
+        "route": "cost-mlp"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-mlp",
+      "technicalInput": {
+        "requestType": 2,
+        "candidates": [
+          {
+            "id": "a",
+            "eligible": true,
+            "relation": [
+              2,
+              3,
+              1
+            ]
+          },
+          {
+            "id": "b",
+            "eligible": true,
+            "relation": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "a": 2.4531899785687368,
+          "b": 3.60034809212064,
+          "ASK": 2.0027039475437656
+        }
+      },
+      "priorDisposition": "DEVELOPMENT_POSITIVE_NOT_QUALIFIED",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-mlp-pooled",
+      "modelType": "mlp",
+      "candidateDigest": "058674202ee0c4ed0a578c4485b6d00de41a27b6d3aa3b0be0ff9b2e781745d5",
+      "extractedAssetSha256": "6ed2bb1983be22ec8996f0d44b9993fba886f99310d87eff0ad57ef448cb48de",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+        "blob": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+        "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+        "size": 141111
+      },
+      "selector": {
+        "kind": "relation-candidate",
+        "route": "cost-mlp-pooled"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-mlp-pooled",
+      "technicalInput": {
+        "requestType": 2,
+        "candidates": [
+          {
+            "id": "a",
+            "eligible": true,
+            "relation": [
+              2,
+              3,
+              1
+            ]
+          },
+          {
+            "id": "b",
+            "eligible": true,
+            "relation": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "observedOutput": {
+        "action": "ASK",
+        "origin": "MODEL",
+        "scores": {
+          "a": 2.4445813710137916,
+          "b": 3.5990902317981366,
+          "ASK": 1.9913863424174234
+        }
+      },
+      "priorDisposition": "DEVELOPMENT_POSITIVE_NOT_QUALIFIED",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-linear",
+      "modelType": "linear",
+      "candidateDigest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+      "extractedAssetSha256": "90e8f608d8ada636ad8b89a6106139bdec4bf90980af76fc39f172e600a1fe0a",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+        "blob": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+        "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+        "size": 141111
+      },
+      "selector": {
+        "kind": "evidence-choice",
+        "route": "cost-linear"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-linear",
+      "technicalInput": {
+        "signal": 1,
+        "remaining": 2,
+        "available": {
+          "READ_A": true,
+          "READ_B": true
+        },
+        "costs": {
+          "READ_A": 1,
+          "READ_B": 2
+        },
+        "observations": {}
+      },
+      "observedOutput": {
+        "action": "READ_B",
+        "origin": "MODEL",
+        "scores": {
+          "READ_A": 2.668534540491531,
+          "READ_B": 1.8555980053152088,
+          "CHOOSE_0": 3.9289131517459253,
+          "CHOOSE_1": 4.202885273052009,
+          "ASK": 3.051024760008189
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-boost",
+      "modelType": "boost",
+      "candidateDigest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+      "extractedAssetSha256": "79a613560595a58dc0c0f2105f29dff0d9efee7ed2af98fa36b94172557de283",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+        "blob": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+        "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+        "size": 141111
+      },
+      "selector": {
+        "kind": "evidence-choice",
+        "route": "cost-boost"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-boost",
+      "technicalInput": {
+        "signal": 1,
+        "remaining": 2,
+        "available": {
+          "READ_A": true,
+          "READ_B": true
+        },
+        "costs": {
+          "READ_A": 1,
+          "READ_B": 2
+        },
+        "observations": {}
+      },
+      "observedOutput": {
+        "action": "READ_B",
+        "origin": "MODEL",
+        "scores": {
+          "READ_A": 3.061825251192837,
+          "READ_B": 2.6959455000191745,
+          "CHOOSE_0": 3.955079766269271,
+          "CHOOSE_1": 4.15497106173859,
+          "ASK": 3.358061044194703
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "BR05",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-mlp",
+      "modelType": "mlp",
+      "candidateDigest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+      "extractedAssetSha256": "3a1aa0761a26716f8bc3ac5623f387c95b4b987f445458e6b052bfe990cde24e",
+      "source": {
+        "path": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+        "blob": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+        "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+        "size": 141111
+      },
+      "selector": {
+        "kind": "evidence-choice",
+        "route": "cost-mlp"
+      },
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+        "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "size": 11697
+      },
+      "schema": "dm1-r5-data-model/v1",
+      "objective": "cost-mlp",
+      "technicalInput": {
+        "signal": 1,
+        "remaining": 2,
+        "available": {
+          "READ_A": true,
+          "READ_B": true
+        },
+        "costs": {
+          "READ_A": 1,
+          "READ_B": 2
+        },
+        "observations": {}
+      },
+      "observedOutput": {
+        "action": "READ_A",
+        "origin": "MODEL",
+        "scores": {
+          "READ_A": 2.3295886913357835,
+          "READ_B": 2.4360318096374263,
+          "CHOOSE_0": 5.210387666885525,
+          "CHOOSE_1": 2.9838494192719476,
+          "ASK": 3.025263369890054
+        }
+      },
+      "priorDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+      "status": "EXACT_BUNDLE_EXTRACT_RELOAD_PASS"
+    },
+    {
+      "group": "R4",
+      "route": "linear",
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "source": {
+        "path": "examples/evolution/decision-model/r4-small-dm1/linear.json",
+        "blob": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+        "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+        "size": 553
+      },
+      "assetSchema": null,
+      "keys": [
+        "H",
+        "D",
+        "w"
+      ],
+      "parameters": 28,
+      "status": "EXACT_MODEL_BYTES_RECOVERED_PRIOR_RUNTIME_RECEIPT"
+    },
+    {
+      "group": "R4",
+      "route": "mlp",
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "source": {
+        "path": "examples/evolution/decision-model/r4-small-dm1/mlp32.json",
+        "blob": "a1dbcdb5975d64e9058106be10d5761895ceb9f6",
+        "sha256": "94a943e4bc9a8ef96ea03bb9321839541b34cd9dc8ced6d505235ed7c94e6604",
+        "size": 19391
+      },
+      "assetSchema": null,
+      "keys": [
+        "H",
+        "D",
+        "w"
+      ],
+      "parameters": 961,
+      "status": "EXACT_MODEL_BYTES_RECOVERED_PRIOR_RUNTIME_RECEIPT"
+    },
+    {
+      "group": "P07",
+      "route": "linear",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "path": "examples/evolution/decision-model/r5_2-p07-feedback/model-unchanged.json",
+        "blob": "3199f53f2ad9997e6334b144eb8b61838f20283b",
+        "sha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "size": 278
+      },
+      "schema": "dm1-tabular-model/v1",
+      "objective": "binary-outcome",
+      "assetReceipt": {
+        "path": "examples/evolution/decision-model/r5_2-p07-feedback/fit-receipt.json",
+        "blob": "1205834228f60023c69285f4d893eb6fdeabc485",
+        "sha256": "fbdc9a0fc37d788aad81e023e8a012a69fd51f527444fff61b55583326242ca4",
+        "size": 16913
+      },
+      "reportedCandidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+      "parameterDelta": 0,
+      "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS",
+      "technicalInput": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "observedOutput": 0.19818517247438358,
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5_1-training/tabular_runtime.mjs",
+        "blob": "10fa2b8680c8b6b23f40f9042fe21f52859d8d28",
+        "sha256": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+      },
+      "duplicateOf": [
+        "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c"
+      ],
+      "semanticDuplicates": [
+        "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c"
+      ]
+    },
+    {
+      "group": "P07",
+      "route": "linear",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "path": "examples/evolution/decision-model/r5_2-p07-feedback/model-old-only-replay.json",
+        "blob": "d8566b4beea975eda2c473f76bf14e80b25f1a58",
+        "sha256": "2647f3bfd1646f651daf0f7987ab259bbf597f4b391a7622fbb00a5b9b6fb59e",
+        "size": 279
+      },
+      "schema": "dm1-tabular-model/v1",
+      "objective": "binary-outcome",
+      "assetReceipt": {
+        "path": "examples/evolution/decision-model/r5_2-p07-feedback/fit-receipt.json",
+        "blob": "1205834228f60023c69285f4d893eb6fdeabc485",
+        "sha256": "fbdc9a0fc37d788aad81e023e8a012a69fd51f527444fff61b55583326242ca4",
+        "size": 16913
+      },
+      "reportedCandidateDigest": "2647f3bfd1646f651daf0f7987ab259bbf597f4b391a7622fbb00a5b9b6fb59e",
+      "parameterDelta": 0.042271129706773096,
+      "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS",
+      "technicalInput": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "observedOutput": 0.1991993688839162,
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5_1-training/tabular_runtime.mjs",
+        "blob": "10fa2b8680c8b6b23f40f9042fe21f52859d8d28",
+        "sha256": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+      },
+      "duplicateOf": [],
+      "semanticDuplicates": []
+    },
+    {
+      "group": "P07",
+      "route": "linear",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "path": "examples/evolution/decision-model/r5_2-p07-feedback/model-feedback.json",
+        "blob": "098a0cd4755ce88b618ecc0764522ef8a79d84a2",
+        "sha256": "262a11eeeb0e601b7bbbddc75b06f3f7406d425089476ebd8e60136ebcc69056",
+        "size": 276
+      },
+      "schema": "dm1-tabular-model/v1",
+      "objective": "binary-outcome",
+      "assetReceipt": {
+        "path": "examples/evolution/decision-model/r5_2-p07-feedback/fit-receipt.json",
+        "blob": "1205834228f60023c69285f4d893eb6fdeabc485",
+        "sha256": "fbdc9a0fc37d788aad81e023e8a012a69fd51f527444fff61b55583326242ca4",
+        "size": 16913
+      },
+      "reportedCandidateDigest": "262a11eeeb0e601b7bbbddc75b06f3f7406d425089476ebd8e60136ebcc69056",
+      "parameterDelta": 0.13695782798377937,
+      "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS",
+      "technicalInput": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "observedOutput": 0.22213313533674037,
+      "runtime": {
+        "path": "examples/evolution/decision-model/r5_1-training/tabular_runtime.mjs",
+        "blob": "10fa2b8680c8b6b23f40f9042fe21f52859d8d28",
+        "sha256": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+      },
+      "duplicateOf": [],
+      "semanticDuplicates": []
+    },
+    {
+      "group": "R1-CART",
+      "route": "tree",
+      "scopeId": "workshop-bounded-policy",
+      "source": {
+        "path": "docs/product/v0.11.11/m01/direct-feedback-technical/policy.json",
+        "blob": "6a84883d2eca380e96d76709e25f3e37fae43c7b",
+        "sha256": "3995cb9381caa35619c4d8c8ccecceb46e1f562076a80df9af590bb53b67598d",
+        "size": 668
+      },
+      "schema": "dm1-b-exposed-duration-cap-tree/v1",
+      "keys": [
+        "schema",
+        "features",
+        "labels",
+        "tree"
+      ],
+      "receipt": {
+        "path": "docs/product/v0.11.11/m01/direct-feedback-technical/receipt.json",
+        "blob": "f2a9360908f42f87ad011943515a068cc515b5de",
+        "sha256": "ad764f709706c93cce740255ba55d3a1ebe998cf71eb6ff2f813041949992a79",
+        "size": 3671
+      },
+      "status": "EXACT_MODEL_BYTES_RECOVERED_PRIOR_RUNTIME_RECEIPT"
+    },
+    {
+      "group": "R1-CART",
+      "route": "tree",
+      "scopeId": "workshop-bounded-policy",
+      "source": {
+        "path": "docs/product/v0.11.11/m01/capability-replacement/policy-v2.json",
+        "blob": "30a82b01cd654aa04ea4321ac91f6eec0da186d1",
+        "sha256": "0c1f9503858d7f7382ba0848d0fb6d8e7ff39d7a636ebb55eacbf85ea6bcdef7",
+        "size": 668
+      },
+      "schema": "dm1-b-exposed-duration-cap-tree/v1",
+      "keys": [
+        "schema",
+        "features",
+        "labels",
+        "tree"
+      ],
+      "receipt": {
+        "path": "docs/product/v0.11.11/m01/capability-replacement/receipt.json",
+        "blob": "a11598732aea1c36f71508710a932a5cf0dc358a",
+        "sha256": "c3f02b0f101b3e5645e354c8b0361feb0aa84a28ba6d27aa7ea548e354d4589c",
+        "size": 4914
+      },
+      "status": "EXACT_MODEL_BYTES_RECOVERED_PRIOR_RUNTIME_RECEIPT"
+    },
+    {
+      "group": "queue-control",
+      "route": "fitted-pressure-cost",
+      "source": {
+        "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/fitted-pressure-control.json",
+        "blob": "91d193d1a0530359e187416d0bda2226e957dd67",
+        "sha256": "78bdd81e39a8c84a2d492324b7d3ec43c0c65064a8f35cc783188b19614b1306",
+        "size": 683
+      },
+      "schema": null,
+      "status": "FITTED_COMPARATOR_BYTES_RECOVERED_CLASSIFICATION_PENDING"
+    }
+  ],
+  "sourcePins": {
+    "examples/evolution/decision-model/r5-dm1-br04a-candidates.json": {
+      "path": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+      "blob": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+      "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+      "size": 170320
+    },
+    "examples/evolution/decision-model/r5-dm1-br04b-candidates.json": {
+      "path": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+      "blob": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+      "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+      "size": 141111
+    },
+    "examples/evolution/decision-model/r5-dm1-br05-portfolio.json": {
+      "path": "examples/evolution/decision-model/r5-dm1-br05-portfolio.json",
+      "blob": "d2dcb66e90c4da90899729ad62cf4c9a21c3ad3c",
+      "sha256": "51f63926c962739fc8622329bc755e28214fff5e61fff45fa125dbd0ce3579ad",
+      "size": 61043
+    },
+    "examples/evolution/decision-model/r5-dm1-models.mjs": {
+      "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+      "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+      "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+      "size": 11697
+    },
+    "examples/evolution/decision-model/r4-small-dm1/linear.json": {
+      "path": "examples/evolution/decision-model/r4-small-dm1/linear.json",
+      "blob": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+      "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "size": 553
+    },
+    "examples/evolution/decision-model/r4-small-dm1/mlp32.json": {
+      "path": "examples/evolution/decision-model/r4-small-dm1/mlp32.json",
+      "blob": "a1dbcdb5975d64e9058106be10d5761895ceb9f6",
+      "sha256": "94a943e4bc9a8ef96ea03bb9321839541b34cd9dc8ced6d505235ed7c94e6604",
+      "size": 19391
+    },
+    "examples/evolution/decision-model/r4-small-dm1/receipt.json": {
+      "path": "examples/evolution/decision-model/r4-small-dm1/receipt.json",
+      "blob": "b9ad5322d02ab7e8a9027dfbb4281c6e645aec56",
+      "sha256": "fa9d90f8297e2e48b095efeb3c2e86383da5ac30f1c998ff7d89938abad53fb0",
+      "size": 20015
+    },
+    "examples/evolution/decision-model/r5_2-p07-feedback/model-feedback.json": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/model-feedback.json",
+      "blob": "098a0cd4755ce88b618ecc0764522ef8a79d84a2",
+      "sha256": "262a11eeeb0e601b7bbbddc75b06f3f7406d425089476ebd8e60136ebcc69056",
+      "size": 276
+    },
+    "examples/evolution/decision-model/r5_2-p07-feedback/model-old-only-replay.json": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/model-old-only-replay.json",
+      "blob": "d8566b4beea975eda2c473f76bf14e80b25f1a58",
+      "sha256": "2647f3bfd1646f651daf0f7987ab259bbf597f4b391a7622fbb00a5b9b6fb59e",
+      "size": 279
+    },
+    "examples/evolution/decision-model/r5_2-p07-feedback/model-unchanged.json": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/model-unchanged.json",
+      "blob": "3199f53f2ad9997e6334b144eb8b61838f20283b",
+      "sha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+      "size": 278
+    },
+    "examples/evolution/decision-model/r5_2-p07-feedback/fit-receipt.json": {
+      "path": "examples/evolution/decision-model/r5_2-p07-feedback/fit-receipt.json",
+      "blob": "1205834228f60023c69285f4d893eb6fdeabc485",
+      "sha256": "fbdc9a0fc37d788aad81e023e8a012a69fd51f527444fff61b55583326242ca4",
+      "size": 16913
+    },
+    "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-transfer-reconciliation.json": {
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-transfer-reconciliation.json",
+      "blob": "c337f8b73d7e08bb7cf966776c37216cb6128df5",
+      "sha256": "63a12fe9ecd4823159d0ad239da5e566f3a6447df528bfd82e5dde958fa2d71c",
+      "size": 18372
+    },
+    "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/fitted-pressure-control.json": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/fitted-pressure-control.json",
+      "blob": "91d193d1a0530359e187416d0bda2226e957dd67",
+      "sha256": "78bdd81e39a8c84a2d492324b7d3ec43c0c65064a8f35cc783188b19614b1306",
+      "size": 683
+    },
+    "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/summary.json": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/summary.json",
+      "blob": "2bffc68abd6bbb70356960f1d823bf8949d14b90",
+      "sha256": "6d2a40a49c435b66a791c150638a6d9ce948ef099b45ead8e491881b9cfd3c57",
+      "size": 13939
+    },
+    "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json": {
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-mode-feedback-reconciliation.json",
+      "blob": "d202f594301b719562d968d3d26d47590afb6fa6",
+      "sha256": "c054887d2863068e7bfe2ffd0568e153f50aec2531dbb478197d1657ab44909f",
+      "size": 16320
+    },
+    "docs/product/v0.11.11/m01/direct-feedback-technical/policy.json": {
+      "path": "docs/product/v0.11.11/m01/direct-feedback-technical/policy.json",
+      "blob": "6a84883d2eca380e96d76709e25f3e37fae43c7b",
+      "sha256": "3995cb9381caa35619c4d8c8ccecceb46e1f562076a80df9af590bb53b67598d",
+      "size": 668
+    },
+    "docs/product/v0.11.11/m01/direct-feedback-technical/receipt.json": {
+      "path": "docs/product/v0.11.11/m01/direct-feedback-technical/receipt.json",
+      "blob": "f2a9360908f42f87ad011943515a068cc515b5de",
+      "sha256": "ad764f709706c93cce740255ba55d3a1ebe998cf71eb6ff2f813041949992a79",
+      "size": 3671
+    },
+    "docs/product/v0.11.11/m01/capability-replacement/policy-v2.json": {
+      "path": "docs/product/v0.11.11/m01/capability-replacement/policy-v2.json",
+      "blob": "30a82b01cd654aa04ea4321ac91f6eec0da186d1",
+      "sha256": "0c1f9503858d7f7382ba0848d0fb6d8e7ff39d7a636ebb55eacbf85ea6bcdef7",
+      "size": 668
+    },
+    "docs/product/v0.11.11/m01/capability-replacement/receipt.json": {
+      "path": "docs/product/v0.11.11/m01/capability-replacement/receipt.json",
+      "blob": "a11598732aea1c36f71508710a932a5cf0dc358a",
+      "sha256": "c3f02b0f101b3e5645e354c8b0361feb0aa84a28ba6d27aa7ea548e354d4589c",
+      "size": 4914
+    }
+  },
+  "transferFitIdentities": [
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "linear-binary",
+      "families": 48,
+      "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+      "actualTrainingReceiptSha256": "d4d353ff26a542d76969299339f28ab4b0c672324468930c78876f1fb4fc51a0",
+      "registeredMatches": [
+        "tabular-risk-01"
+      ]
+    },
+    {
+      "scopeId": "r5.2.dm1.queue-allocation/v1",
+      "recipe": "tree-cost",
+      "families": 24,
+      "candidateDigest": "50b0d8dc9b694312b864b970a00c6d9b3d98070963e5df59e1e6ea757e64e37c",
+      "actualTrainingReceiptSha256": "264695321d790ff64cde90c05dc42269b6067d72a0051261f9f8ef04d4f0f46e",
+      "registeredMatches": []
+    },
+    {
+      "scopeId": "r5.2.dm1.queue-allocation/v1",
+      "recipe": "tree-cost",
+      "families": 48,
+      "candidateDigest": "a02558259bbf4867ec8290e9fb66220f46aaec0208bf75e3af414499e02a92a3",
+      "actualTrainingReceiptSha256": "6c83b2e0fdc146eec0a5837103eb1a07038ea727b8bc427c89c5e66b2e4d8cef",
+      "registeredMatches": []
+    }
+  ],
+  "feedbackBoundary": {
+    "statisticalRetention": false,
+    "v2": "NOT_ESTIMABLE"
+  },
+  "remaining": [
+    "Recover queue24/queue48 exact trained model bytes from authorized model-only assets and reconcile fitted-pressure comparator semantics; do not read mixed protected reference payload. Transfer identity comparison recorded.",
+    "Reconcile historical learning-curve/other fitted comparison assets and P02/P06 native hybrid scope; distinguish learned from deterministic comparator.",
+    "Map portable public generic model schemas and runtime inputs before ME00 closure."
+  ],
+  "modelTraining": 0,
+  "protectedReferenceRead": false,
+  "qualification": false
+}

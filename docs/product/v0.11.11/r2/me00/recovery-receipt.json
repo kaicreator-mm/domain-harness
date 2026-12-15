@@ -1,0 +1,68 @@
+{
+  "status": "ME00_PARTIAL_ACTUAL_RECOVERY_AND_RUNTIME_MAPPING",
+  "base": "f5f499ae39766869d4a81d4875d6a8418cdf2314",
+  "originalInventoryCommit": "ced4180f0508c464ca7169dc17370363c374cbce",
+  "sourceTree": "8f57f38e7719b2dd2753c0438793b476a22328f5",
+  "counts": {
+    "registeredAssetsRecovered": 32,
+    "registeredActualOriginalRuntimeReload": 32,
+    "registeredArchitectureRoutes": 9,
+    "historicalRuntimeModules": 5,
+    "BR05AdditionalModelsActualReload": 16,
+    "P07FeedbackVariantsActualReload": 3,
+    "P07DuplicatesOfRegistered": 1,
+    "R4ActualPriorModelBytesRecovered": 2,
+    "R1CARTActualPriorModelBytesRecovered": 2,
+    "distinctModelAssetsRecoveredMinimum": 54,
+    "distinctActualReloadThisTurn": 50,
+    "fittedPressureComparatorRecoveredSeparate": 1,
+    "knownQueueModelIdentitiesUnrecovered": 2,
+    "elementImplementationsNew": 0
+  },
+  "runtimeContracts": {
+    "tabular": "dm1-tabular-model/v1 Linear/Tree/RF; ordered finite vectors, binary outcome probability vs cost regression; legacy fround tree thresholds",
+    "extended": "dm1-tabular-extended/v1 GBDT/MLP; exact original feature identity, layer orientation, objective sigmoid only for binary outcome",
+    "set": "dm1-set-ranking/v1 MLP/Deep Sets; distinct bounded eligible candidate IDs, normalized quality/load/capacity, raw score map, learned mean pool vs pointwise",
+    "temporal": "dm1-temporal-risk/v1 GRU/TCN; bounded history/length mask, normalized signal/load, scalar binary risk, original recurrent gate/dilated causal convolution",
+    "graph": "dm1-topology-dependency/v1 GNN; bounded graph nodes/edges, undirected adjacency, two message passing layers, finite eligible candidate cost map",
+    "BR05": "dm1-r5-data-model/v1; native visible state/action features, separate logistic risk/demand predictor and deterministic optimizer; raw nested linear/logistic, boost, tanh MLP variants; do not collapse into R5.2 ReLU or fixed pooling variants"
+  },
+  "evidence": {
+    "supplemental-result.json": "46c9010d043ba933428ddfe6fbc291122f34e395dfbe91de70a1342d5531157e",
+    "registered-reload.mjs": "cd785fd18dc6df1209f4e8b775c0083b4702c25bb41f69acaf119b88959887ba",
+    "r52-registered-model-inventory.json": "84bd8b73fc7399f8e431b865d0912fa3485c05f4e3496f0a7f451bfe73982135",
+    "registered-reload-result.json": "cfde50797fa34c996ecff59a03e90179eb56ec82bdcebe85604aeaefc8a344b3",
+    "supplemental-reload.mjs": "b5b5189de9f08462802e4114026becac4feff513d276176e4ae84c1faea29663"
+  },
+  "attempts": [
+    {
+      "id": "ME00-02",
+      "job": "job_01M9X42GCB007SDV12N350SYAA",
+      "result": "FAIL tree filter jq invalid escape after metadata fetched; no repo or data mutation; corrected Python path selection."
+    },
+    {
+      "id": "ME00-03",
+      "result": "PASS historical tree metadata and actual public original five runtime source inspection; identify earlier BR05 assets from candidate bundle and matched portfolio, no raw holdout access."
+    },
+    {
+      "id": "ME00-04",
+      "job": "job_01M9X46BTC00E773HR27RDYCXB",
+      "result": "PASS original 32 exact artifacts and five runtime blob+SHA256; actual finite repeatable predictions for all nine routes on new simple technical inputs."
+    },
+    {
+      "id": "ME00-05",
+      "job": "job_01M9X49C7800GPD368QQYHJ2FA",
+      "result": "PASS 16 BR05 actual extracted model inference, matched portfolio candidate digests, 2 R4 and 2 R1 CART exact model byte recovery with previous actual runtime receipts; P07 and queue comparator metadata recovery."
+    },
+    {
+      "id": "ME00-06",
+      "result": "PASS actual 3 P07 original-runtime reloads, unchanged duplicate matches exact registered asset; two unique updated variants. Transfer old model exact duplicate, queue24/48 identities distinct; fitted comparator separately recorded."
+    }
+  ],
+  "remaining": [
+    "Recover queue24/queue48 exact trained model bytes from authorized model-only assets and reconcile fitted-pressure comparator semantics; do not read mixed protected reference payload. Transfer identity comparison recorded.",
+    "Reconcile historical learning-curve/other fitted comparison assets and P02/P06 native hybrid scope; distinguish learned from deterministic comparator.",
+    "Map portable public generic model schemas and runtime inputs before ME00 closure."
+  ],
+  "experience": "Separate architecture from actual export representation and objective. Five historic CPU runtime modules cover nine routes; BR05 earlier custom tanh/boost and feature variants are not interchangeable with newer sklearn/PyTorch exports. Distinguish pure prediction and host-native optimization/authority. Deduplicate identical model bytes+schema, not a route name. Maintain exact source + aggregate prior evidence; simple technical fixture reload does not establish Element implementation, independent performance, business benefit or new training. No protected payload or GPU, no new model fit. ME00 remains open; no premature ME01 dispatch."
+}
