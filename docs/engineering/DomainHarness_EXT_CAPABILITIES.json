@@ -388,6 +388,10 @@
       "skill": "packages/ext-model/SKILL.md",
       "exports": [
         {
+          "name": "CartPolicyInput",
+          "kind": "interface"
+        },
+        {
           "name": "CliDecisionAdapter",
           "kind": "class",
           "constructors": [
@@ -570,6 +574,14 @@
           "kind": "type"
         },
         {
+          "name": "TabularArchitecture",
+          "kind": "type"
+        },
+        {
+          "name": "TabularModelConfig",
+          "kind": "type"
+        },
+        {
           "name": "TextCandidate",
           "kind": "interface"
         },
@@ -589,10 +601,44 @@
           ]
         },
         {
+          "name": "createCartPolicyModelElement",
+          "kind": "function",
+          "signatures": [
+            "(config: TabularModelConfig): SpecializedModelElement<CartPolicyInput, string>"
+          ]
+        },
+        {
+          "name": "createDecisionTreeModelElement",
+          "kind": "value"
+        },
+        {
+          "name": "createGBDTModelElement",
+          "kind": "value"
+        },
+        {
+          "name": "createLinearModelElement",
+          "kind": "value"
+        },
+        {
+          "name": "createMLPModelElement",
+          "kind": "value"
+        },
+        {
+          "name": "createRandomForestModelElement",
+          "kind": "value"
+        },
+        {
           "name": "rankVectors",
           "kind": "function",
           "signatures": [
             "(query: readonly number[], candidates: readonly VectorCandidate[], limit: number): SimilarityRank[]"
+          ]
+        },
+        {
+          "name": "tabularRuntimeSha256",
+          "kind": "function",
+          "signatures": [
+            "(): string"
           ]
         }
       ]

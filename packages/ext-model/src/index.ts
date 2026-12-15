@@ -40,3 +40,6 @@ export type {VectorCandidate,SimilarityRank,TextCandidate,TextRankingResult} fro
 
 export {SpecializedModelElement} from './specialized/inference.js';
 export type {SpecializedModelIdentity,SpecializedModelLimits,SpecializedPrediction,SpecializedInferenceRequest,SpecializedModelBackend,SpecializedModelConfiguration} from './specialized/inference.js';
+
+export {createLinearModelElement,createDecisionTreeModelElement,createRandomForestModelElement,createGBDTModelElement,createMLPModelElement,createCartPolicyModelElement,tabularRuntimeSha256} from './specialized/tabular/index.js';
+export type {TabularArchitecture,TabularModelConfig,CartPolicyInput} from './specialized/tabular/index.js';
