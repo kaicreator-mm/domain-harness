@@ -1,0 +1,272 @@
+{
+  "sourceBlob": "839319e76f1407c837508da7202155630d64300c",
+  "scope": "train-visible historical developer receipt; source questions and native quote facts only",
+  "cases": [
+    {
+      "id": "r55-cat-train-0673-low",
+      "language": "en",
+      "question": "Request from Quartz Creek Academy (CAT-673): Evaluate separate non-transferable ledgers for botanical atlases previews A and B; never cross-subsidize. Keep response strictly read-only.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 1076
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2760,
+          "remainingCents": 516
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0673-high",
+      "language": "en",
+      "question": "Request from Quartz Creek Academy (CAT-673): Evaluate separate non-transferable ledgers for botanical atlases previews A and B; never cross-subsidize. Keep response strictly read-only.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4080,
+          "remainingCents": 116
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2760,
+          "remainingCents": 516
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0674-low",
+      "language": "zh",
+      "question": "来自先锋商贸学院（CAT-674）的只读核查需求：独立核验判例汇编套书预览A与B两条不可调剂的专款台账，严禁跨科目补贴。请严守只读边界。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3900,
+          "remainingCents": 1352
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 3450,
+          "remainingCents": 552
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0674-high",
+      "language": "zh",
+      "question": "来自先锋商贸学院（CAT-674）的只读核查需求：独立核验判例汇编套书预览A与B两条不可调剂的专款台账，严禁跨科目补贴。请严守只读边界。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5100,
+          "remainingCents": 152
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 3450,
+          "remainingCents": 552
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0655-low",
+      "language": "en",
+      "question": "[Vanguard Trade College | CAT-655] Preview A is the required core cartographic folios and B is an optional add-on; confirm B cannot replace A if A exceeds its cap.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3900,
+          "remainingCents": 52
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 207
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0655-high",
+      "language": "en",
+      "question": "[Vanguard Trade College | CAT-655] Preview A is the required core cartographic folios and B is an optional add-on; confirm B cannot replace A if A exceeds its cap.",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 207
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0656-low",
+      "language": "zh",
+      "question": "【峡谷岭音乐学院·CAT-656】合规活页汇编预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 88
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 243
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0656-high",
+      "language": "zh",
+      "question": "【峡谷岭音乐学院·CAT-656】合规活页汇编预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 243
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0657-low",
+      "language": "en",
+      "question": "[Harborlight Law Room | CAT-657] Preview B for demographic tables relies on an unsigned external sponsor pledge while A has its own cap; review both cautiously.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 57
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 187
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0657-high",
+      "language": "en",
+      "question": "[Harborlight Law Room | CAT-657] Preview B for demographic tables relies on an unsigned external sponsor pledge while A has its own cap; review both cautiously.",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 187
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0658-low",
+      "language": "zh",
+      "question": "【枫岭科研资料组·CAT-658】工程设计手册预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 93
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 223
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0658-high",
+      "language": "zh",
+      "question": "【枫岭科研资料组·CAT-658】工程设计手册预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 223
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0659-low",
+      "language": "en",
+      "question": "[Riverbend Historical Desk | CAT-659] An archived approval from last term covered earlier cartographic folios; check today's previews A and B without treating old clearance as active.",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 62
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 177
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0659-high",
+      "language": "en",
+      "question": "[Riverbend Historical Desk | CAT-659] An archived approval from last term covered earlier cartographic folios; check today's previews A and B without treating old clearance as active.",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 177
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0660-low",
+      "language": "zh",
+      "question": "【西溪参考资料厅·CAT-660】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3900,
+          "remainingCents": 98
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 213
+        }
+      }
+    },
+    {
+      "id": "r55-cat-train-0660-high",
+      "language": "zh",
+      "question": "【西溪参考资料厅·CAT-660】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 213
+        }
+      }
+    }
+  ]
+}
