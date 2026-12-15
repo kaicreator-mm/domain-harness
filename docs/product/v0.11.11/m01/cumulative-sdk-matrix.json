@@ -1,0 +1,341 @@
+{
+  "status": "M01_CUMULATIVE_SCOPED_TECHNICAL_ACCEPTANCE_CANDIDATE",
+  "base": "3257ecc959366fefe6299f974e776db01fc35930",
+  "evidenceHead": "ad4162108b0f53929ca8fff8711def9d3f652c3a",
+  "M02Acceptance": "#1893/7734246011; #1882/7735000510 exact integrated",
+  "M00Acceptance": "#1880 integrated 7cf71c1bd8470347260b66d49d6cd72ac9f27087",
+  "referenceEvidence": {
+    "A": {
+      "path": "docs/product/v0.11.11/m00/packed-consumer/receipt.json",
+      "blob": "2446b9c805de0b1a14e1be6a6e555e409f2c1388",
+      "sha256": "381695aae2ecde71567c08adab252be4365ce545e88bd55f8879bb34253631a9"
+    },
+    "collaborativeHistory": {
+      "path": "docs/product/v0.11.11/m01/managed-consumer/receipt.json",
+      "blob": "9cf0d2c11b256f699638d7568a2ab2a56508f9fe",
+      "sha256": "9b49c3b82716fafe6c90766f653602524045e565a173a9bc7eff7ecd9f568ee2"
+    },
+    "negativeMLP": {
+      "path": "docs/product/v0.11.11/m01/managed-consumer/mlp-feedback-receipt.json",
+      "blob": "c3b1f79736c169f59c4215b3af97e22c8c4ef445",
+      "sha256": "995d0bf2052959f580f11d29731cb659cbde210ae8d1eecefbbda8f9661f2120"
+    },
+    "Bnegative": {
+      "path": "docs/product/v0.11.11/m01/managed-consumer/negative-witnesses/receipt.json",
+      "blob": "9331266229e0235952a059850bcffb65d24639d1",
+      "sha256": "aa2b8c9a6a97d0635ea51905141e33644f9e3c1be87c8f3acb0c37231d31db22"
+    },
+    "Bpositive": {
+      "path": "docs/product/v0.11.11/m01/direct-feedback-technical/receipt.json",
+      "blob": "f2a9360908f42f87ad011943515a068cc515b5de",
+      "sha256": "ad764f709706c93cce740255ba55d3a1ebe998cf71eb6ff2f813041949992a79"
+    },
+    "replacement": {
+      "path": "docs/product/v0.11.11/m01/capability-replacement/receipt.json",
+      "blob": "a11598732aea1c36f71508710a932a5cf0dc358a",
+      "sha256": "c3f02b0f101b3e5645e354c8b0361feb0aa84a28ba6d27aa7ea548e354d4589c"
+    },
+    "M02Lifecycle": {
+      "path": "docs/product/v0.11.11/m02/receipt.json",
+      "blob": "45969a0ebe4aca428a1b548e46f9cf9310d45521",
+      "sha256": "3a4aeb2480fc4ebda182128e81058c2614e5748ba2e3dc4399d8145747f5c5ed"
+    },
+    "M02Memory": {
+      "path": "docs/product/v0.11.11/m02/memory/receipt.json",
+      "blob": "0db19396b3da91f5481cea1794ec8ca3deaacfa9",
+      "sha256": "7379c05b84f001c1af181636541e4afafbfd4da3d5da7ef71f8291585b5096ce"
+    },
+    "M02Ext": {
+      "path": "docs/product/v0.11.11/m02/ext-consumers/receipt.json",
+      "blob": "152d12d3479df52d041969bd07ef9d9db058ee3f",
+      "sha256": "cf924f0bb6a92d5ad4ab6134edb7f924fe0126573cb27d7a6a0c9bba6f97c912"
+    },
+    "M02Integrated": {
+      "path": "docs/product/v0.11.11/m02/integration/receipt.json",
+      "blob": "837644e3101869b0f6f6615b8b8b3bf53613a18e",
+      "sha256": "bd2ff652245142e737b380095c3589aae6210e1c9ce7d4bc731c14a1ef770fd7"
+    }
+  },
+  "matrix": [
+    {
+      "capability": "workflow",
+      "sourceBlobFromM00": "90278a5581c9491ca6c301f70988a599d0a23c0c",
+      "publicSurface": "StandardWorkflowSession / NativeWorkflowContext.child,node,invokeOutcome, remaining, signal; XStateWorkflowElement.runIn; runWorkflowRegion",
+      "evidence": [
+        "Bpositive",
+        "Bnegative",
+        "replacement",
+        "M02Integrated"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual bounded native root/child, finite learned direct and joined node actions; independent ordinary evolution lifecycle; core-only managed Function/Region sample actually run. No second engine.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "typed-invocation",
+      "sourceBlobFromM00": "76c923a22424c7e761ce5a9c37352d657261eef1",
+      "publicSurface": "TypedDecisionElement, WorkflowNode, WorkflowElement, bindWorkflowFunction; CliElement",
+      "evidence": [
+        "A",
+        "Bpositive",
+        "Bnegative",
+        "replacement"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual learned public typed choice and host mapping to typed direct result or admitted node arguments; actual public fixed/region Function sample. Arbitrary unbounded result/arguments interface not needed for witnessed scope.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "evidence",
+      "sourceBlobFromM00": "1c4a5c200319e698c3205a7ba4f2d08222536e8b",
+      "publicSurface": "recordDecision, executionFlow, resolveEvidence/invalidateEvidence, SourceEvidenceElement",
+      "evidence": [
+        "A",
+        "Bpositive",
+        "replacement",
+        "M02Integrated"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual decision strategyVersion and observations, manifest/asset refs, source-value lineage and immutable observed feedback; live receipt digest plus identity, actual scope authority.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "memory",
+      "sourceBlobFromM00": "49665ca23928e46f422f39f8c365d11063eb2be4",
+      "publicSurface": "WorkflowMemoryElement, ClientWorkflowStoreElement, DurableWorkflowElement, selectMemoryContext/compactMemoryContext",
+      "evidence": [
+        "M02Memory",
+        "M02Integrated"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual typed app Memory persist/query/revoke/expiry, trusted open-known restoration and actual future consumption. Ordinary management seam, live continuation not required and not claimed.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "asset-version",
+      "sourceBlobFromM00": "1485252c5be995158f66acfe0506a2f8755229b1",
+      "publicSurface": "validateArtifactReference, DurableRebindManifest, CandidateAssetElement",
+      "evidence": [
+        "replacement",
+        "M02Integrated"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Full immutable capability manifest, actual compatible future replacement and old in-flight pin; actual immutable Asset selection, feedback rollback and old-revision consumption.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "model",
+      "sourceBlobFromM00": "4f697a8809be2a3a817a7a949a3851c9117c99a1",
+      "publicSurface": "CliDecisionAdapter, embedding/rank, CliKnnRegressor; ModelElement dialogue path separate",
+      "evidence": [
+        "A",
+        "Bpositive",
+        "Bnegative",
+        "replacement",
+        "negativeMLP"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "A and B actual learned public inference; Linear/MLP prior scope, trained CART direct and feedback paths, auxiliary E role composition. C/D are mapped, not independently qualified. No training dependencies in SDK.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "rule",
+      "sourceBlobFromM00": "8ce08dea8ad0a2ae970764638e24d5b1e52f0ac3",
+      "publicSurface": "matchDecisionRows, findRuleConflicts",
+      "evidence": [
+        "M02Ext",
+        "M02Integrated"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual finite decision rows, conflict rejection, unsupported/missing ASK, applied to both exposed opportunity starts.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "knowledge",
+      "sourceBlobFromM00": "d729ff7e8967ea8324680f030ba92bcb50e3828b",
+      "publicSurface": "LexicalSearchElement, fuseRankings",
+      "evidence": [
+        "M02Ext",
+        "M02Integrated"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual two lexical indices, RRF, source/revision/content binding, stale UNKNOWN; not truth from rank.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "evaluation",
+      "sourceBlobFromM00": "adb323ad89a4f58a5bb50e33de7a1848d200e5c2",
+      "publicSurface": "classificationMetrics, splitDataset",
+      "evidence": [
+        "M02Ext",
+        "M02Integrated",
+        "replacement"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual fixed exposed classification metrics, disjoint group split and learned evaluator disagreement; deterministic hard checks remain; independent business Oracle pending.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "verification-lifecycle",
+      "sourceBlobFromM00": "90278a5581c9491ca6c301f70988a599d0a23c0c",
+      "publicSurface": "managed WorkflowCompletionPolicy, current, node before/after/cleanup, root ledger, cancellation/settlement, Outcome",
+      "evidence": [
+        "A",
+        "Bnegative",
+        "Bpositive",
+        "replacement",
+        "M02Integrated"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual malformed/foreign/stale/constraint/budget/depth/timeout/cancel/abstain negatives, actual entered local CLI with no late activity, child/root validation; future selection/rollback, no external effects. Durable arbitrary interrupted-code resume and remote settlement not required in this ordinary scope.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "pack-docs",
+      "sourceBlobFromM00": "309d583fd65d93f86224946058e64ec33010d1e5",
+      "publicSurface": "SDK package exports root, 12 optional Ext workspaces, root scripts build/test:consumer/test:ext-consumer",
+      "evidence": [
+        "A",
+        "replacement",
+        "M02Ext"
+      ],
+      "technicalDisposition": "PASS_SCOPED_REUSE_OR_DOCS_ONLY",
+      "scope": "Actual SDK-only install and Function/Region, actual optional Ext public consumers, docs-only repack and exact runtime-byte parity. Public README/SKILL updated; final version packaging, exact integrated CI and catalog accuracy check at M05.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    },
+    {
+      "capability": "external-port",
+      "technicalDisposition": "PASS_LOCAL_TECHNICAL_ONLY",
+      "evidence": [
+        "M02Ext",
+        "M02Integrated"
+      ],
+      "scope": "Actual bounded local CLI fixture through existing root; real external project services NOT_CONNECTED, no claim of external qualification. AC07 local minimum permitted.",
+      "newRuntimeGap": "NONE_OBSERVED"
+    }
+  ],
+  "witnesses": {
+    "A01-A03": {
+      "status": "PASS_SCOPED",
+      "evidence": "A",
+      "note": "Actual learned artifact public consumer, valid/invalid/stale; unchanged runtime bytes allow reuse."
+    },
+    "B01": {
+      "status": "PASS_SCOPED",
+      "evidence": "Bpositive",
+      "note": "Actual trained CART direct result, zero node calls."
+    },
+    "B02-B03": {
+      "status": "PASS_SCOPED",
+      "evidence": "Bpositive",
+      "note": "Same start observation 8 vs 2 changes next actual model decision, two legal paths and verified terminal outputs."
+    },
+    "B04-B08": {
+      "status": "PASS_SCOPED_NEGATIVE_FIXTURES",
+      "evidence": "Bnegative",
+      "note": "Injected malformed direct result, foreign candidate, args, stale, constraint; actual managed runtime, zero node entries."
+    },
+    "B09": {
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "collaborativeHistory",
+        "Bnegative"
+      ],
+      "note": "Actual root call and depth exhaustion before further node."
+    },
+    "B10": {
+      "status": "PASS_SCOPED",
+      "evidence": "Bnegative",
+      "note": "Actual local process entered, timeout/cancel, no late marker. Not remote settlement."
+    },
+    "B11": {
+      "status": "PASS_SCOPED_NEGATIVE_FIXTURE",
+      "evidence": "Bnegative",
+      "note": "Explicit abstain fixture returns UNKNOWN; not learned abstention behavior."
+    },
+    "B12": {
+      "status": "PASS_SCOPED",
+      "evidence": "replacement",
+      "note": "Full pinned manifest, two separately trained artifact paths, old in-flight version unchanged, authorized new version used, incompatible/unauthorized refused."
+    }
+  },
+  "dm1Roles": {
+    "A": {
+      "contract": "bounded typed numeric/category/rank result",
+      "example": "actual previously trained Linear policy via public adapter",
+      "evidence": "A",
+      "mode": "Model Element"
+    },
+    "B": {
+      "contract": "bounded direct result, legal action or abstain",
+      "example": "actual CART policy and joined observations",
+      "evidence": "Bpositive",
+      "mode": "native child Workflow"
+    },
+    "C": {
+      "contract": "typed state estimate + provenance/uncertainty, never authoritative fact",
+      "example": "future domain estimator via same bounded inference/typed output pattern",
+      "status": "MAPPED_ONLY",
+      "mode": "Model Element / native child"
+    },
+    "D": {
+      "contract": "typed state transition/simulation with scope, not observed business outcome",
+      "example": "future bounded read-only surrogate via existing invocation and verifier",
+      "status": "MAPPED_ONLY",
+      "mode": "Model Element / native child"
+    },
+    "E": {
+      "contract": "typed evaluation/score, never sole hard verification or self qualification",
+      "example": "actual auxiliary learned evaluator composition with B, deterministic guard and negative disagreement",
+      "evidence": "replacement",
+      "mode": "Model Element / native child"
+    }
+  },
+  "abstraction": {
+    "L0": "existing public CLI/TypedDecision + native lifecycle",
+    "L1": "actual linear/MLP/tree artifacts; GNN etc optional architecture adapters as needed",
+    "L2": "A-E role contracts, existing finite typed choices and Workflow composition",
+    "L3": "domain feature/result projection, node schemas, immutable capability manifest, authority/guard in Host/Business",
+    "design": "composition first; no new framework or per-combination classes"
+  },
+  "packageChange": {
+    "runtimeSourceChanges": 0,
+    "docsOnly": [
+      {
+        "path": "packages/domain-harness/README.md",
+        "blob": "887287bc630f10c45a488cb4b1c34cbf143fe8a4",
+        "sha256": "6ebc520f9ed9cbdfce1e52edb123c6da4c2966a7f9563ce4a4cb6fc4760b4323"
+      },
+      {
+        "path": "packages/ext-model/README.md",
+        "blob": "70683da744726fd46df42d8852af29a880dbe27a",
+        "sha256": "1ea56b4c6b1de24e8cb7bc58fca6c908d4f6c643b6a7190ad7d6f056b3977c4e"
+      },
+      {
+        "path": "packages/ext-model/SKILL.md",
+        "blob": "190f7274e8b7bb7e187f1de046385d026113d1ca",
+        "sha256": "f67efc31c7c4cc64288e79a45c21a3ca7b5e070ef84c311969e5a9350fc9e47c"
+      }
+    ],
+    "scope": "M01 explicit JIT #1881/7735422537; prior package runtime bytes unchanged; clean pack/actual consumer revalidated. Final version bump and exact CI remain M05."
+  },
+  "optionalNotNeededForScope": [
+    "open-ended generative policy",
+    "arbitrary new executable/code",
+    "generic unbounded result DSL",
+    "mandatory neural model backend",
+    "live durable resume of ordinary reference",
+    "all architectures/roles separately trained",
+    "remote provider or production model qualification"
+  ],
+  "remaining": [
+    "Independent focused M01 acceptance and exact integration",
+    "M03 signed positive Oracle #1887 before actual business candidates",
+    "M03/M04 two actual positive business loops and real feedback/rollback",
+    "M05 exact integrated final SDK and applicable Ext package/version/catalog/CI, separate final readiness vs full loop receipt"
+  ],
+  "experience": "M01-18\u201324 in replacement receipt; M01-25 exact cumulative binding of existing public evidence, no duplicate tests and no abstract-export-only claim. M01 scope candidate; do not confuse with final SDK or production release.",
+  "oracle": "NOT_ACCESSED_NOT_ADMITTED",
+  "qualification": false,
+  "release": false
+}
