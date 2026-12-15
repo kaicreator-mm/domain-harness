@@ -102,8 +102,20 @@
     {
       "id": "M05-11",
       "result": "Bounded transport compatibility trial: step-local Git http.version=HTTP/1.1 for clone and later exact selected lazy reads in verify. Preserve TLS certificate verification, depth, partial/sparse scope, all build/test commands, exact SHA checks. Hypothesis only, pending actual remote outcome; no broad clone or host config change."
+    },
+    {
+      "id": "M05-12",
+      "head": "157e5bda2cb2b95c24d806ba5cc06a7a982d1f0b",
+      "pipeline": 3490,
+      "result": "Clone PASS, core build/typecheck/lint/test/demo PASS, core 496 pass/1 skip and Ext 21 pass/4 skip. Actual SDK-only clean install PASS version0.11.11 SHA256 fb10b8dfababc7c194d8a6c41eeab2342eb562b0e388daec40e80863a6813827. Final Ext consumer fails V01111_EXACT_TREE_READ_FAILED ci-inputs.json exit128. Exact tested head/tree corroborated in log, not a full CI pass."
+    },
+    {
+      "id": "M05-13",
+      "job": "job_01M9X1XXNA008QDKES06WA1665",
+      "result": "PASS generate exact narrow mirror of 45 existing regression inputs, 293346 raw bytes, 403085 JSON bytes, no broad historical checkout or protected references. Each source blob verified against exact Git tree, SHA256 retained. Consumer now reads mirror locally, checks original exact tested tree blob metadata plus original pins and asserts all inputs used; no change to five real regression assertions. Targeted lint and diff check PASS.",
+      "bundleSha256": "9928f2e883f8420dbab62b77473adbbd94c1f05155cff26b2481cea87a673fb4"
     }
   ],
-  "ci": "Original verify preserved; add exact implementation branch, active v01111 sparse source lint and changed-file triggers, exact Git-tree selected public fixture extraction in actual clean Ext consumer for DM1 direct/feedback/replacement/guards, integrated shared lifecycle, actual future Catalog selection/feedback/rollback. No broad historical research checkout, no protected inputs, no weakening existing gates. Retain old M04 pins; explicit lint-only correction verified in new effective exact-tree pins.",
+  "ci": "Original verify preserved; add exact implementation branch, active v01111 sparse source lint and changed-file triggers, exact Git-tree selected public fixture extraction in actual clean Ext consumer for DM1 direct/feedback/replacement/guards, integrated shared lifecycle, actual future Catalog selection/feedback/rollback. No broad historical research checkout, no protected inputs, no weakening existing gates. Retain old M04 pins; explicit lint-only correction verified in new effective exact-tree pins. CI #3490 demonstrated test-phase lazy fetch is unreliable outside sparse checkout. Use generated narrow input bundle under scripts, with exact original Git blob and SHA256 verification, no consumer-stage source-blob fetch. Original source remains authoritative; update generated mirror if exact selected source changes. Do not broaden sparse scope.",
   "limits": "Personal research simulated scope only. Existing independent #1887 HOLD and #1876 unchanged. No production/model qualification, no remote external provider qualification, no full historical corpus generalization, no release authorization. Final receipt must reference exact tested immutable head and actual CI, not an untested evidence-only successor."
 }
