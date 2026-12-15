@@ -1,0 +1,473 @@
+{
+  "status": "FROZEN_PUBLIC_SIMULATOR_NONBLIND_RESEARCH",
+  "generator": {
+    "source": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator.mjs",
+    "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+    "blob": "5d555fb0a8a7307705c15292e20dbfd3dd0fc24a",
+    "sha256": "ec0932f9e8cae0b495d4ade90b9c3636339e66f8ae82b5b89cefd89fa3a07741"
+  },
+  "splits": {
+    "fit": {
+      "split": "train",
+      "start": 100,
+      "count": 48
+    },
+    "eval": {
+      "split": "dev",
+      "start": 200,
+      "count": 16
+    },
+    "future": {
+      "split": "dev",
+      "start": 300,
+      "count": 8
+    }
+  },
+  "variantsPerFamily": 5,
+  "scopePlan": [
+    {
+      "scope": "tabular-risk",
+      "recipe": "tabular-risk-01",
+      "old": {
+        "route": "linear",
+        "recipeRow": "tabular-risk-01",
+        "scopeId": "r5.1.dm1.tabular-risk/v1",
+        "artifact": {
+          "blob": "b48b33d357011d78872ebf40256991f4353fd3a6",
+          "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+          "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-01-24.json",
+          "sha256": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175"
+        },
+        "candidateDigest": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+        "runtime": {
+          "path": "examples/evolution/decision-model/r5_1-training/tabular_runtime.mjs",
+          "blob": "10fa2b8680c8b6b23f40f9042fe21f52859d8d28",
+          "sha256": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+        },
+        "schema": "dm1-tabular-model/v1",
+        "objective": "binary-outcome",
+        "features": [
+          "temperature",
+          "vibration",
+          "load",
+          "age"
+        ],
+        "technicalInput": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "observedOutput": 0.20833486170417723,
+        "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS"
+      },
+      "candidate": {
+        "route": "linear",
+        "recipeRow": "tabular-risk-01",
+        "scopeId": "r5.1.dm1.tabular-risk/v1",
+        "artifact": {
+          "blob": "3199f53f2ad9997e6334b144eb8b61838f20283b",
+          "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+          "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-01-48.json",
+          "sha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c"
+        },
+        "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "runtime": {
+          "path": "examples/evolution/decision-model/r5_1-training/tabular_runtime.mjs",
+          "blob": "10fa2b8680c8b6b23f40f9042fe21f52859d8d28",
+          "sha256": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070"
+        },
+        "schema": "dm1-tabular-model/v1",
+        "objective": "binary-outcome",
+        "features": [
+          "temperature",
+          "vibration",
+          "load",
+          "age"
+        ],
+        "technicalInput": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "observedOutput": 0.19818517247438358,
+        "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS"
+      },
+      "data": {
+        "fit": {
+          "rows": 240,
+          "families": 48,
+          "digest": "992208f1d8eaff58a61c191d28f412e19a8163e68383f884bcdeb7ef6d41795c"
+        },
+        "eval": {
+          "rows": 80,
+          "families": 16,
+          "digest": "166d0fabf32b4b17fe55f1ff99a7d08020bcf1f518f8701a8c4c88e72376d9af"
+        },
+        "future": {
+          "rows": 40,
+          "families": 8,
+          "digest": "25c54221e763f58cfe19843d1ed5c9f399a443fd13c5e501cb66e256e04f203b"
+        }
+      }
+    },
+    {
+      "scope": "set-ranking",
+      "recipe": "set-ranking-02",
+      "old": {
+        "route": "deep_sets",
+        "recipeRow": "set-ranking-02",
+        "scopeId": "r5.1.dm1.set-ranking/v1",
+        "artifact": {
+          "blob": "fa45c793cafcc0513cf0641025f49328270007a7",
+          "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+          "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-02-24.json",
+          "sha256": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270"
+        },
+        "candidateDigest": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270",
+        "runtime": {
+          "path": "examples/evolution/decision-model/r5_1-training/set-ranking/set_runtime.mjs",
+          "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df",
+          "sha256": "83defdce85ade2c303d22520b4fb31d31cb6bcafbf2024d0191fbf12af9f75a7"
+        },
+        "schema": "dm1-set-ranking/v1",
+        "objective": "pointwise-expected-cost",
+        "features": null,
+        "technicalInput": {
+          "candidates": [
+            {
+              "id": "a",
+              "eligible": true,
+              "quality": 0.3,
+              "load": 0.5,
+              "capacity": 0.6
+            },
+            {
+              "id": "b",
+              "eligible": true,
+              "quality": 0.7,
+              "load": 0.1,
+              "capacity": 0.9
+            },
+            {
+              "id": "blocked",
+              "eligible": false,
+              "quality": 0.2,
+              "load": 0.2,
+              "capacity": 0.2
+            }
+          ]
+        },
+        "observedOutput": {
+          "a": 0.5351247367703881,
+          "b": 0.20063883341855782
+        },
+        "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS"
+      },
+      "candidate": {
+        "route": "deep_sets",
+        "recipeRow": "set-ranking-02",
+        "scopeId": "r5.1.dm1.set-ranking/v1",
+        "artifact": {
+          "blob": "ba8b6b1592d8bda0ee74bc37a626c827834de67c",
+          "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+          "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-02-48.json",
+          "sha256": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3"
+        },
+        "candidateDigest": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3",
+        "runtime": {
+          "path": "examples/evolution/decision-model/r5_1-training/set-ranking/set_runtime.mjs",
+          "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df",
+          "sha256": "83defdce85ade2c303d22520b4fb31d31cb6bcafbf2024d0191fbf12af9f75a7"
+        },
+        "schema": "dm1-set-ranking/v1",
+        "objective": "pointwise-expected-cost",
+        "features": null,
+        "technicalInput": {
+          "candidates": [
+            {
+              "id": "a",
+              "eligible": true,
+              "quality": 0.3,
+              "load": 0.5,
+              "capacity": 0.6
+            },
+            {
+              "id": "b",
+              "eligible": true,
+              "quality": 0.7,
+              "load": 0.1,
+              "capacity": 0.9
+            },
+            {
+              "id": "blocked",
+              "eligible": false,
+              "quality": 0.2,
+              "load": 0.2,
+              "capacity": 0.2
+            }
+          ]
+        },
+        "observedOutput": {
+          "a": 0.6375845912157823,
+          "b": 0.0781248605380821
+        },
+        "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS"
+      },
+      "data": {
+        "fit": {
+          "rows": 240,
+          "families": 48,
+          "digest": "644b14c45c73460d341faf6339d15b3bfa959cc8da1587024cc537d313b1c497"
+        },
+        "eval": {
+          "rows": 80,
+          "families": 16,
+          "digest": "6eb771ec7790a7d1eaf5ef9b06f317aac1cab9db708fc36e8fe750af8fd9210d"
+        },
+        "future": {
+          "rows": 40,
+          "families": 8,
+          "digest": "4c2006f91a0b25f43deb43100aa4c252a630efa87f0ed3677f851d661d8b20ed"
+        }
+      }
+    },
+    {
+      "scope": "temporal-risk",
+      "recipe": "temporal-risk-01",
+      "old": {
+        "route": "gru",
+        "recipeRow": "temporal-risk-01",
+        "scopeId": "r5.1.dm1.temporal-risk/v1",
+        "artifact": {
+          "blob": "31053997eb947aacb91a50ea3fe6dd17a19f8091",
+          "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+          "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-01-24.json",
+          "sha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f"
+        },
+        "candidateDigest": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+        "runtime": {
+          "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/temporal_runtime.mjs",
+          "blob": "5472bef06d97d51a76d7cbed940413fcd0aa3dd9",
+          "sha256": "b78906d90ef25eeb5c8dd4f2c66238fb5c25d78834286ebce3ceb02d29978b2a"
+        },
+        "schema": "dm1-temporal-risk/v1",
+        "objective": "binary-outcome",
+        "features": null,
+        "technicalInput": {
+          "history": [
+            {
+              "signal": 0.2,
+              "load": 0.4
+            },
+            {
+              "signal": 0.8,
+              "load": 0.6
+            },
+            {
+              "signal": 0.1,
+              "load": 0.9
+            }
+          ],
+          "length": 2
+        },
+        "observedOutput": 0.2960201778163075,
+        "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS"
+      },
+      "candidate": {
+        "route": "gru",
+        "recipeRow": "temporal-risk-01",
+        "scopeId": "r5.1.dm1.temporal-risk/v1",
+        "artifact": {
+          "blob": "4f13828445aa43e1389fba4fac9e0810ba048639",
+          "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+          "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-01-48.json",
+          "sha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133"
+        },
+        "candidateDigest": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+        "runtime": {
+          "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/temporal_runtime.mjs",
+          "blob": "5472bef06d97d51a76d7cbed940413fcd0aa3dd9",
+          "sha256": "b78906d90ef25eeb5c8dd4f2c66238fb5c25d78834286ebce3ceb02d29978b2a"
+        },
+        "schema": "dm1-temporal-risk/v1",
+        "objective": "binary-outcome",
+        "features": null,
+        "technicalInput": {
+          "history": [
+            {
+              "signal": 0.2,
+              "load": 0.4
+            },
+            {
+              "signal": 0.8,
+              "load": 0.6
+            },
+            {
+              "signal": 0.1,
+              "load": 0.9
+            }
+          ],
+          "length": 2
+        },
+        "observedOutput": 0.4321395457552906,
+        "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS"
+      },
+      "data": {
+        "fit": {
+          "rows": 240,
+          "families": 48,
+          "digest": "6f2701f1281a6edadc54864dbca1148bfe978358ccf18371aa8976e795550c2d"
+        },
+        "eval": {
+          "rows": 80,
+          "families": 16,
+          "digest": "840949da5e00746a631f7db9b09cdc8457e53f2f8341034d6f82bc926444f140"
+        },
+        "future": {
+          "rows": 40,
+          "families": 8,
+          "digest": "8ae18bab0d412869fb69d0aacb4e6dc9c3a7748e8af020846283bcfe269d6627"
+        }
+      }
+    },
+    {
+      "scope": "topology-dependency",
+      "recipe": "topology-dependency-01",
+      "old": {
+        "route": "gnn",
+        "recipeRow": "topology-dependency-01",
+        "scopeId": "r5.1.dm1.topology-dependency/v1",
+        "artifact": {
+          "blob": "4772832756ec678b51d9c037a6237b9b94d58951",
+          "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+          "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/models/topology-dependency-01-24.json",
+          "sha256": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f"
+        },
+        "candidateDigest": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+        "runtime": {
+          "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/graph_runtime.mjs",
+          "blob": "c62bc0bb7472c2bd09288ed4585b1a02f7107164",
+          "sha256": "d17b455d0dbe6612a0763bb34d169ae6f80596079e930706d5376692c8ff722b"
+        },
+        "schema": "dm1-topology-dependency/v1",
+        "objective": "expected-candidate-cost",
+        "features": null,
+        "technicalInput": {
+          "nodes": [
+            {
+              "id": "a",
+              "signal": 0.2,
+              "candidate": true,
+              "eligible": true
+            },
+            {
+              "id": "b",
+              "signal": 0.9,
+              "candidate": true,
+              "eligible": true
+            },
+            {
+              "id": "c",
+              "signal": 0.5,
+              "candidate": false,
+              "eligible": false
+            }
+          ],
+          "edges": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "c",
+              "b"
+            ]
+          ]
+        },
+        "observedOutput": {
+          "a": 3.4346514364301854,
+          "b": 3.540765851130324
+        },
+        "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS"
+      },
+      "candidate": {
+        "route": "gnn",
+        "recipeRow": "topology-dependency-01",
+        "scopeId": "r5.1.dm1.topology-dependency/v1",
+        "artifact": {
+          "blob": "b660d1cbc7dc2ddfe18da12b7eec606d743b1d8f",
+          "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+          "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/models/topology-dependency-01-48.json",
+          "sha256": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe"
+        },
+        "candidateDigest": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+        "runtime": {
+          "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/graph_runtime.mjs",
+          "blob": "c62bc0bb7472c2bd09288ed4585b1a02f7107164",
+          "sha256": "d17b455d0dbe6612a0763bb34d169ae6f80596079e930706d5376692c8ff722b"
+        },
+        "schema": "dm1-topology-dependency/v1",
+        "objective": "expected-candidate-cost",
+        "features": null,
+        "technicalInput": {
+          "nodes": [
+            {
+              "id": "a",
+              "signal": 0.2,
+              "candidate": true,
+              "eligible": true
+            },
+            {
+              "id": "b",
+              "signal": 0.9,
+              "candidate": true,
+              "eligible": true
+            },
+            {
+              "id": "c",
+              "signal": 0.5,
+              "candidate": false,
+              "eligible": false
+            }
+          ],
+          "edges": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "c",
+              "b"
+            ]
+          ]
+        },
+        "observedOutput": {
+          "a": 3.497064355341672,
+          "b": 3.607279690683759
+        },
+        "status": "EXACT_ORIGINAL_RUNTIME_RELOAD_PASS"
+      },
+      "data": {
+        "fit": {
+          "rows": 240,
+          "families": 48,
+          "digest": "b5eb8bc2df7fcba5636fe183d294d828481c0bc3f334b96183e84a3edaebcf22"
+        },
+        "eval": {
+          "rows": 80,
+          "families": 16,
+          "digest": "3f899d604e650ff46425a59fe1d0a4b52f0fb1bc07222bc71aefcb97e552277b"
+        },
+        "future": {
+          "rows": 40,
+          "families": 8,
+          "digest": "2b16bc1de54be86455a2386220c59e786d09717601e849a6070aeda802318332"
+        }
+      }
+    }
+  ],
+  "metric": "mean expected regret vs authored simulator legal optimum; count legal optimum, hard violations, model calls; report old/candidate and strong structured train-only DM0. No claim independent or real-world. Compare fixed 24/48 artifacts, no selection over eval. Future not evaluated in this round; separate actual lifecycle only if positive and no hard regression. Positive growth/repair must be scoped and verified, not inferred from raw parity.",
+  "control": "fit least squares logit on public fit split with structure-aware tabular interaction, set context, temporal persistence, graph two-hop mean; no eval labels in inference. Native legal mask and ASK cost."
+}
