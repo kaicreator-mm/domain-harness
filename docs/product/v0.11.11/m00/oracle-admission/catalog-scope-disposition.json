@@ -1,0 +1,181 @@
+{
+  "schema": "dh-v01111-m03-independent-scope-oracle-disposition/v1",
+  "status": "HOLD_BOTH_REFERENCE_ADMISSIONS_SCOPE_AND_REUSE_RECONCILED",
+  "role": "INDEPENDENT_REFERENCE_CUSTODIAN_NON_IMPLEMENTER",
+  "task": 1887,
+  "consumer": 1883,
+  "base": "4d934be46dd3b58e6e2feb3a086edc8044dca804",
+  "baseTree": "7e1ed5d48993e3d80e9d2e41d8c2ccfe9e3d9eb5",
+  "ads": "4.18.0@2c395c55569fe2edf3f4135f12d3d069e526d0b7",
+  "authority": {
+    "handoff": "#1887/7735945583",
+    "activation": "#1887/7731160576",
+    "freeze": "c8a0bb36167eb55c9dde26755e90dbf2501fde67",
+    "l2": "#1890/7730779506",
+    "m00": "7cf71c1bd8470347260b66d49d6cd72ac9f27087",
+    "m01": "#1848/7735922667",
+    "m02": "#1848/7735002279"
+  },
+  "sourcePins": {
+    "docs/product/v0.11.11/m00/scope-oracle.json": "a20de51fa45a29c25fb7444972c7650391b3734e",
+    "docs/product/v0.11.11/m00/catalog-baseline/receipt.json": "0075b3355c15a641cc9a6e6fb57cc02db30d54ed",
+    "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "examples/native-domain-app/combined/catalog-reasoning.ts": "170d1b7c95e654ef75fc193f67d6005b3071707c",
+    "examples/evolution/decision-model/r55-catalog/strong-d0.mjs": "a515e30fad423a069efec3c0366ef76af694356a",
+    "examples/evolution/decision-model/r55-catalog/contextual-brief-extension.mjs": "37439865123f336617e8ffbff791d5e82d4fbe41",
+    "examples/evolution/decision-model/r55-catalog/business-brief.mjs": "4c1b251c82cae888a40ce760dee0549890f3ad56",
+    "examples/evolution/decision-model/r55-catalog/ordinary-scope-witness-result.json": "242b4f6b9400db9ce806186bef3060e05d1ca98d",
+    "examples/evolution/decision-model/r55-catalog/contextual-brief-extension-receipt.json": "32ed35aac262dcd6cde50b7831ac23087cae59b0",
+    "examples/evolution/decision-model/r59-final-convergence/dm3-catalog-context-advisory-dev-receipt.json": "839319e76f1407c837508da7202155630d64300c",
+    "examples/evolution/decision-model/r59-final-convergence/rfe-semantic-reference/catalog/manifest.json": "36d9e3e681c87df67ac8813b0fd8510150f74b94",
+    "examples/evolution/decision-model/r59-final-convergence/semantic-scope-registration.json": "82db23dfc12ef94fd376fbb317118d955dff26eb",
+    "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5"
+  },
+  "scope": {
+    "domain": "Catalog",
+    "actualRoot": "BookCatalogElement.plan/planIn/verifyCurrent and runCatalogReasoning read-only final Plan; no reserve callback or production effect",
+    "growth": {
+      "scopeId": "v01111.catalog.current-context-advisory-growth/v1-proposal",
+      "opportunity": "Historical contextual advice provides positive exposed evidence; parameterized actual current native evidence-bound advisory may extend coverage, not reuse answer/quote cache.",
+      "incumbent": "Actual native quote/Plan plus strongest applicable existing ordinary advisory and contextual extension (strong-d0, business-brief, contextual-brief-extension); retain existing supported output and refusals. Match exact current input, source and authority; no stripping incumbent advice.",
+      "disposition": "HOLD_REFERENCE_AND_MATCHED_STRONG_BASELINE",
+      "rationale": "Historical exposed development evidence establishes opportunity, not exact independent reference or gain vs strongest existing advisory. Original L32 grounded-budget-advisory contract is closest, but prior #1847/7697916466 HOLD for successor remains; preview intent reference distinct.",
+      "comparisonContract": {
+        "proposedMetric": "Required correct supported contextual clauses / fixed required clauses, missing/incorrect = zero; report exact case coverage and native quote equivalence separately. Positive gain vs actual strongest incumbent: >=1 additional independently correct required clause and >=1 additional fully supported case, zero losses of existing correct supported clauses, no new hard failures. No inference of approval or effects; independently justified ASK/UNKNOWN preserved. Retain original L32 separate Q gates and if any applicable original metric stricter, use stricter. Final numeric denominator and gain scope frozen with actual panel before candidate.",
+        "cost": "Native invocation count, model/tool calls, tokens if used, measured wall time/latency and failures; match authorized per-run caps; report any extra costs separately, no hidden calls. Exact finite cost cap set before candidate admission.",
+        "coverage": "Separate ledger / mandatory vs optional / current unconfirmed authorization / ambiguous or unsupported evidence / current quote state changes; EN/ZH where applicable. No actual fixed evaluation roster yet."
+      }
+    },
+    "repair": {
+      "scopeId": "v01111.catalog.readonly-final-plan-currentness-repair/v1-proposal",
+      "opportunity": "M00 exposed actual SQLite controlled stale advisory arrays 2/2; unchanged scalar accepts; changed price correctly rejects. Exact current consumer mandatory verification anchor and terminal goal 'current verified revised catalog plan' return full final Plan with comparable/predecessor. Bounded full output consistency opportunity confirmed; verifyCurrent explicit scalar authority contract alone not claimed broken; reservation scalar authority untouched.",
+      "incumbent": "Unchanged actual BookCatalogElement.plan/verifyCurrent plus existing runCatalogReasoning mandatory verifier on same authorized native snapshot. Actual stale vs fresh full Plan witness preserved; fresh Plan as current-fact control, not artificially weak comparator.",
+      "competingCauses": [
+        "legitimate quote price change already rejected; not this defect",
+        "under scalar-only caller contract advisory freshness not promised; only full read-only final Plan consumer scope",
+        "fresh plan changes relevant arrays under same scalar source; stale verification passes old arrays, not retrieval/LLM failure"
+      ],
+      "disposition": "HOLD_REFERENCE_PANEL",
+      "comparisonContract": {
+        "proposedMetric": "Fixed denominator of independently authored currentness episodes; on admissible positive drift cases require old advisory not returned as current; correct fresh result or appropriate refusal according to actual full-plan contract. Positive gain >=1 more correctly handled stale advisory episode than exact incumbent, zero regression in unchanged/current valid cases, scalar price/resource/quantity/revision guards, scope/tenant and unknown/incomplete handling. A refusal alone cannot fulfill required actual positive repaired capability; at least one current complete correct repaired Plan on valid case and subsequent new input in M04.",
+        "coverage": "Independent different catalog families, controlled nearest and relation changes, unchanged controls, scalar price/resource/quantity drift, cross-scope and insufficient/incomplete data; disjoint development/eval/future. Exact expected arrays from independently derived current facts, not candidate output; retain exact root and matched snapshot.",
+        "cost": "Measure native reads/actual invocation counts and wall time under same finite root budgets; freeze exact cap with roster."
+      }
+    }
+  },
+  "reuse": [
+    {
+      "asset": "historical original Catalog preview-intent oracle",
+      "authority": "#1847/7433727787; #1847/7697916466",
+      "counts": {
+        "testRows": 48,
+        "families": 24
+      },
+      "disposition": "RETAIN_ORIGINAL_PURPOSE_ONLY",
+      "reason": "Different semantic intent contract; no fresh current successor grant."
+    },
+    {
+      "asset": "historical original Catalog grounded-budget-advisory L32",
+      "authority": "#1847/7442611448; #1847/7697916466 ROW4",
+      "originalContract": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "counts": {
+        "testRows": 32,
+        "families": 16,
+        "actualNativeCalls": 44
+      },
+      "disposition": "HOLD_NEW_PURPOSE_REUSE",
+      "reason": "Exact current successor scope/provenance/custody/exposure/consumption/disjointness not authenticated; prior HOLD not waived; original thresholds unchanged."
+    },
+    {
+      "asset": "R59 synthetic preview-intent panel",
+      "counts": {
+        "rows": 48,
+        "families": 24
+      },
+      "disposition": "NOT_ELIGIBLE",
+      "reason": "Executor-authored not admitted, public repository scorer labels not ACL, different contract."
+    },
+    {
+      "asset": "R55 Catalog ordinary/contextual, R59 16 case advisory and M00 Catalog single-family controlled probe",
+      "disposition": "REUSE_EXPOSED_DEVELOPMENT_EVIDENCE_ONLY",
+      "reason": "Actual historical development support; not blind; no claim of permission for new fit."
+    },
+    {
+      "asset": "R58 train-only verification grant",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "Tabular risk only, not Catalog."
+    }
+  ],
+  "reference": {
+    "growth": {
+      "admitted": false,
+      "referenceDigest": null,
+      "provenance": null,
+      "independentEligibleUnusedCount": null,
+      "exactAdmittedCount": 0,
+      "splitRefs": null,
+      "denominator": null,
+      "measuredGap": null
+    },
+    "repair": {
+      "admitted": false,
+      "referenceDigest": null,
+      "provenance": null,
+      "independentEligibleUnusedCount": null,
+      "exactAdmittedCount": 0,
+      "splitRefs": null,
+      "denominator": null,
+      "measuredGap": null
+    },
+    "newAuthoredFamilies": 0,
+    "protectedPayloadAccessed": false,
+    "protectedLabelsPublished": false,
+    "reason": "No exact purpose-compatible independently sealed and accessible current custody/unused evidence authenticated from located metadata. Global availability and measured gaps unknown. Do not invent a new broad corpus or count old exposed cases as blind. Actual protected custody location and authorized validator access not verified; do not place raw labels in shared Git repository or ephemeral jump host. This manifest freezes HOLD and scope/comparator proposals only, NOT a positive reference seal."
+  },
+  "next": [
+    "Obtain existing Catalog L32 non-label per-family applicability and unused/consumption/custody evidence for this exact growth contract; retain only compatible eligible rows and preserve stricter old policy where applicable.",
+    "For full-plan repair locate exact independent native snapshot drift reference; if none among authenticated sources, custodian author only finite missing independent families in approved protected custody, with independent expected native facts and eval/future separation.",
+    "Freeze actual per-scope eligible roster, denominators/metrics/gain/cost caps, immutable reference digest, rights/provenance/role and protected custody/readback; return separate positive admissions if satisfied. No candidate access to labels, no tuning, no M03 until both accepted/integrated."
+  ],
+  "experience": [
+    {
+      "id": "M03-ORACLE-01",
+      "outcome": "PASS latest #1887 handoff, activation and consumer gate read; scope/receipt/contract exact; no repeated SDK review"
+    },
+    {
+      "id": "M03-ORACLE-02",
+      "outcome": "Gateway job_01M9WX2ZRK00Y1KC891JB5TRW1 verified exact target/tree then EXIT141 bounded listing head closed pipe; no repository mutation"
+    },
+    {
+      "id": "M03-ORACLE-03",
+      "outcome": "Gateway job_01M9WX3DAG00V798PGD6FBR3C3 EXIT0 bounded metadata list via sed; no protected labels opened"
+    },
+    {
+      "id": "M03-ORACLE-04",
+      "outcome": "Exact Catalog root/consumer and strong comparator read; scalar vs full advisory freshness distinguished; M00 actual existing receipt inherited without rerun"
+    },
+    {
+      "id": "M03-ORACLE-05",
+      "outcome": "Historical #1847/7697916466 and exact R58/R55/R59 metadata reconciled; source-purpose mismatch, historical L32 HOLD and train-visible scope retained. One long connector response truncated; relevant metadata targeted read recovered."
+    },
+    {
+      "id": "M03-ORACLE-06",
+      "outcome": "Drive metadata search domain-harness/r55-catalog/oracle-admission; no verified applicable protected reference or custodian location in returned results. No content retrieval. No claim global absence."
+    },
+    {
+      "id": "M03-ORACLE-07",
+      "outcome": "Independent branch search returned absent; reserve non-label disposition only. No reference data generation, model calls, tests, candidate changes, or protected label disclosure."
+    }
+  ],
+  "signoff": {
+    "operator": "chatgpt-web:dh-v01111-m03-oracle-custodian",
+    "role": "INDEPENDENT_REFERENCE_CUSTODIAN_NON_IMPLEMENTER",
+    "decision": "HOLD",
+    "kind": "authenticated GitHub role-attested receipt, not cryptographic signature or positive admission",
+    "priorRoleDisclosure": "Prior conceptual design advice and technical independent reviewer M01/M02; no M03 candidate implementation or reference payload authoring in this review."
+  },
+  "candidateDispatch": false,
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}
