@@ -1,6 +1,6 @@
 {
   "schema": "dh-v01111-r1-task-dag-candidate/v1",
-  "status": "CANDIDATE_NOT_FROZEN_NOT_NATIVE",
+  "status": "PRODUCT_L1_FROZEN_L2_DELTA_CANDIDATE_NOT_NATIVE",
   "issue": 1848,
   "ads": {
     "version": "4.18.0",
@@ -13,7 +13,7 @@
       "dependsOn": [],
       "concern": "reuse, ownership and actual SDK gaps",
       "role": "Planner+Web/CPU inspection",
-      "deliverable": "Exact asset/contract inventory, component ownership/migration matrix, actual consumer baseline and gap receipts; select one vertical scope and independent reference",
+      "deliverable": "Exact inventory, ownership, actual baseline and SDK gap receipts, independently admitted and frozen scope/oracle contract before candidate construction; map existing DM1 inference artifacts and public Ext consumer.",
       "acceptance": [
         "AC01",
         "AC06",
@@ -21,10 +21,20 @@
         "AC08"
       ],
       "writeSet": [
-        "docs/product/v0.11.11 planning",
-        "reference evidence only"
+        "docs/product/v0.11.11/m00/"
       ],
-      "stop": "No new SDK code without actual gap; no exposed panel as independent truth"
+      "stop": "No new SDK code without actual gap; no exposed panel as independent truth",
+      "referenceAdmission": {
+        "owner": "independent reference custodian, not candidate author",
+        "path": "docs/product/v0.11.11/m00/oracle-admission/",
+        "required": [
+          "reference identity and provenance",
+          "family/split isolation and state coverage",
+          "fixed metric and positive gain threshold",
+          "cost/negative and no-hard-regression criteria",
+          "independent admission receipt"
+        ]
+      }
     },
     {
       "id": "M01",
@@ -33,18 +43,19 @@
       ],
       "concern": "minimal formal SDK/Ext delivery",
       "role": "Builder+Validator; CI",
-      "deliverable": "Reuse existing API if sufficient; only proven gaps implemented with focused regressions, clean packed consumers and dependency checks",
+      "deliverable": "Reuse or minimally complete SDK/Ext public contracts; DM1 reusable typed inference Element/adapter in ext-model, actual clean-packed representative inference consumer or explicit unavailable evidence; no training, no forced model family, SDK independently installed; focused regression for changed code.",
       "acceptance": [
         "AC01",
         "AC02",
         "AC08"
       ],
       "writeSet": [
-        "packages/domain-harness (gap only)",
-        "affected packages/ext-* (gap only)",
-        "affected tests"
+        "packages/domain-harness/",
+        "packages/ext-model/",
+        "docs/product/v0.11.11/m01/"
       ],
-      "stop": "NO_CHANGE valid with actual consumer evidence; no second runtime or external import"
+      "stop": "NO_CHANGE valid with real consumer evidence; no training/weights in SDK, no mandatory model promotion or new runtime.",
+      "conditionalWrites": "Only actual gap, exact additional Ext/test/script/catalog/manifest paths JIT resolved and shared writes serialized."
     },
     {
       "id": "M02",
@@ -60,10 +71,11 @@
         "AC07"
       ],
       "writeSet": [
-        "examples/evolution reference implementation",
-        "isolated simulator/forge adapters as needed"
+        "examples/evolution/v01111/shared/",
+        "examples/evolution/v01111/adapters/",
+        "docs/product/v0.11.11/m02/"
       ],
-      "stop": "Only use existing public APIs during parallel development; actual missing semantics go to M01"
+      "stop": "Exclusive shared lifecycle owner; use existing public APIs during parallel scaffold; changed M01 API only after acceptance."
     },
     {
       "id": "M03",
@@ -73,7 +85,7 @@
       ],
       "concern": "two actual evolution starting points",
       "role": "Builder+Validator; existing Simulator/Forge/tools as eligible",
-      "deliverable": "Actual new capability from successful evidence and bounded existing-asset repair from diagnosed defect; same candidate lifecycle; independent matched native comparison and negative candidate",
+      "deliverable": "Two actual bounded candidates and independent native matched comparison, frozen M00 reference prerequisite; exact baseline/candidate payload and revision, intervention, actual evidence and costs, denominators, gain and hard regression, independent disposition before adoption.",
       "acceptance": [
         "AC03",
         "AC04",
@@ -81,9 +93,13 @@
         "AC07"
       ],
       "writeSet": [
-        "reference growth and repair scope files; separate write sets"
+        "examples/evolution/v01111/growth/",
+        "examples/evolution/v01111/repair/",
+        "docs/product/v0.11.11/m03/growth/",
+        "docs/product/v0.11.11/m03/repair/"
       ],
-      "stop": "Evidence insufficient = no adoption; required positive witnesses remain open"
+      "stop": "Evidence insufficient = no adoption; required positive witnesses remain open",
+      "subowners": "Distinct growth and repair claims; independent validation receipts in each validation/ subpath; no shared edits."
     },
     {
       "id": "M04",
@@ -92,7 +108,7 @@
       ],
       "concern": "actual new-input consumption and feedback",
       "role": "Validator/actual public SDK consumer; CPU/CI",
-      "deliverable": "Both adopted scope candidates consumed in subsequent actual tasks, measured gain, future-run feedback and observed rollback to old version; reject incompatible candidate, retain authority boundaries",
+      "deliverable": "App/Host authorized selected and old version; actual subsequent new-input consumer and positive gain for each start; feedback, reject bad candidate and actual isolated future-run rollback with old revision re-consumed.",
       "acceptance": [
         "AC03",
         "AC04",
@@ -100,7 +116,8 @@
         "AC06"
       ],
       "writeSet": [
-        "reference integration and observed receipts"
+        "examples/evolution/v01111/integration/",
+        "docs/product/v0.11.11/m04/"
       ],
       "stop": "No replay-only pass, no external-effect undo or production claims"
     },
@@ -111,7 +128,7 @@
       ],
       "concern": "final SDK engineering and reference loop closure",
       "role": "CI+independent non-implementer",
-      "deliverable": "Exact candidate regression/pack/install/actual consumer, all AC evidence, ownership handoff and experiences; remaining external research to owner repos, separate release authorization",
+      "deliverable": "Exact integrated lineage, AC01–08 actual evidence, SDK/Ext pack/install and regression, migration inventory and per-attempt experience; separate release authorization.",
       "acceptance": [
         "AC01",
         "AC02",
@@ -123,9 +140,10 @@
         "AC08"
       ],
       "writeSet": [
-        "release evidence, migration registry, documentation"
+        "docs/product/v0.11.11/m05/"
       ],
-      "stop": "No main/tag/npm/release without separate authorization"
+      "stop": "No main/tag/npm/release without separate authorization",
+      "conditionalWrites": "Only explicit named JIT final version/catalog/CI corrections, serialized and validated."
     }
   ],
   "edges": [
@@ -154,8 +172,31 @@
       "to": "M05"
     }
   ],
-  "parallelism": "M01 and M02 on disjoint write sets after M00; M03 growth/repair subwork in parallel if independent; no artificial mandatory DM chain",
+  "parallelism": "M01/M02 distinct prefix claims; M03 growth/repair distinct subclaims; check ancestor/descendant overlap and serialize shared files; re-read exact target after integration; six edges unchanged.",
   "activation": false,
   "dispatch": false,
-  "release": false
+  "release": false,
+  "productFreeze": {
+    "acceptedHead": "c6fd402d602fbb93c4519833cb64c53c078b5063",
+    "acceptedBlob": "cfda5a64465dd5f8dd64d4c17d24fa2c198f2387",
+    "review": "https://github.com/kaicreator-mm/domain-harness/issues/1878#issuecomment-7726421652",
+    "verdict": "ACCEPT_SCOPED",
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  },
+  "focusedDelta": "docs/product/DomainHarness_v0.11.11_R1_L1_FREEZE_L2_FOCUSED_DELTA.md",
+  "integration": {
+    "target": "implementation/v0.11.11-evolution-ready-sdk",
+    "targetCreated": false,
+    "predecessor": "2c183f5c41436f9d66708796cab246e54585647c",
+    "requires": [
+      "accepted exact L2/DAG freeze head",
+      "predecessor ancestry and unchanged inherited source tree readback",
+      "actual target head/tree",
+      "native dependency admission",
+      "exclusive JIT file/prefix claims"
+    ],
+    "holdOnDrift": true
+  }
 }
