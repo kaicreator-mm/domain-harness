@@ -1,0 +1,20 @@
+{
+  "status": "ACTUAL_EXTERNAL_TINY_TREE_TRAINING_EXPOSED_TECHNICAL_ONLY",
+  "families": {
+    "train": 460,
+    "dev": 116
+  },
+  "train": {
+    "count": 1840,
+    "correct": 1840
+  },
+  "dev": {
+    "count": 464,
+    "correct": 464
+  },
+  "training": "CART Gini greedy supervised fit, no hand-coded inference rules",
+  "source": "M01 exposed six-task Workshop fixture: four known 1-slot tasks; two unresolved repair durations 1..12; supplemental bounded technical duration-cap classification target, not schedule/business quality. Whole family split by (a,b,cap) formula; projected identical states can overlap due hidden values, not independent evaluation.",
+  "abstain": "untrained class; explicit contract fixture only, no learned abstain claim",
+  "oracle": "NOT_ACCESSED",
+  "qualification": false
+}
