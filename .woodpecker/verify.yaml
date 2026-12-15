@@ -1,13 +1,24 @@
 # 仅检出本版原生 SDK 与真实消费者；一个 Clone、一次 npm ci。
 when:
   - event: pull_request
-    branch: ['version/v0.11.*', 'planning/v0.11.9-sdk-final', 'implementation/v0.11.10-decision-model']
+    branch: ['version/v0.11.*', 'planning/v0.11.9-sdk-final', 'implementation/v0.11.10-decision-model', 'implementation/v0.11.11-evolution-ready-sdk']
     path:
       include:
         - '.woodpecker/**'
         - 'packages/**'
         - 'scripts/**'
         - 'examples/native-domain-app/**'
+        - 'examples/evolution/v01111/**'
+        - 'docs/product/v0.11.11/**'
+        - 'examples/evolution/decision-model/r4-small-dm1/linear.json'
+        - 'examples/evolution/decision-model/r4-small-dm1/mlp32.json'
+        - 'examples/evolution/decision-model/r55-catalog/strong-d0.mjs'
+        - 'examples/evolution/decision-model/r55-catalog/business-brief.mjs'
+        - 'examples/evolution/decision-model/r55-catalog/contextual-brief-extension.mjs'
+        - 'examples/evolution/decision-model/r55-catalog/matched-continuation-v2.mjs'
+        - 'examples/evolution/decision-model/r53-modern-dm2/tm01_bridge.mjs'
+        - 'examples/evolution/decision-model/r52-dm2-compact/compact.mjs'
+        - 'docs/engineering/DomainHarness_EXT_CAPABILITIES.json'
         - 'examples/qualification/procurement-witness/**'
         - 'examples/qualification/workshop/**'
         - 'examples/qualification/source-evidence/**'
@@ -25,7 +36,7 @@ when:
         - 'eslint.config.mjs'
       on_empty: true
   - event: manual
-    branch: ['version/v0.11.*', 'planning/v0.11.9-sdk-final', 'implementation/v0.11.10-decision-model']
+    branch: ['version/v0.11.*', 'planning/v0.11.9-sdk-final', 'implementation/v0.11.10-decision-model', 'implementation/v0.11.11-evolution-ready-sdk']
 labels:
   backend: local
 clone:
@@ -41,6 +52,7 @@ clone:
         - packages
         - scripts
         - examples/native-domain-app
+        - examples/evolution/v01111
         - examples/qualification/procurement-witness
         - examples/qualification/workshop
         - examples/qualification/source-evidence

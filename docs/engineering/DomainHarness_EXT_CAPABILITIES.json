@@ -3,11 +3,11 @@
   "packages": [
     {
       "package": "@kaicreator/dh-ext-asset",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {
-        "@kaicreator/domain-harness": "0.11.10",
-        "@kaicreator/dh-ext-data": "0.11.10"
+        "@kaicreator/domain-harness": "0.11.11",
+        "@kaicreator/dh-ext-data": "0.11.11"
       },
       "skill": "packages/ext-asset/SKILL.md",
       "exports": [
@@ -56,7 +56,7 @@
     },
     {
       "package": "@kaicreator/dh-ext-data",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {},
       "skill": "packages/ext-data/SKILL.md",
@@ -153,10 +153,10 @@
     },
     {
       "package": "@kaicreator/dh-ext-document",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {
-        "@kaicreator/domain-harness": "0.11.10"
+        "@kaicreator/domain-harness": "0.11.11"
       },
       "skill": "packages/ext-document/SKILL.md",
       "exports": [
@@ -195,7 +195,7 @@
     },
     {
       "package": "@kaicreator/dh-ext-evaluation",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {},
       "skill": "packages/ext-evaluation/SKILL.md",
@@ -230,11 +230,11 @@
     },
     {
       "package": "@kaicreator/dh-ext-evidence",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {
-        "@kaicreator/domain-harness": "0.11.10",
-        "@kaicreator/dh-ext-data": "0.11.10"
+        "@kaicreator/domain-harness": "0.11.11",
+        "@kaicreator/dh-ext-data": "0.11.11"
       },
       "skill": "packages/ext-evidence/SKILL.md",
       "exports": [
@@ -267,7 +267,7 @@
     },
     {
       "package": "@kaicreator/dh-ext-knowledge",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {},
       "skill": "packages/ext-knowledge/SKILL.md",
@@ -318,10 +318,10 @@
     },
     {
       "package": "@kaicreator/dh-ext-media",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {
-        "@kaicreator/domain-harness": "0.11.10"
+        "@kaicreator/domain-harness": "0.11.11"
       },
       "skill": "packages/ext-media/SKILL.md",
       "exports": [
@@ -380,10 +380,10 @@
     },
     {
       "package": "@kaicreator/dh-ext-model",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {
-        "@kaicreator/domain-harness": "0.11.10"
+        "@kaicreator/domain-harness": "0.11.11"
       },
       "skill": "packages/ext-model/SKILL.md",
       "exports": [
@@ -552,7 +552,7 @@
     },
     {
       "package": "@kaicreator/dh-ext-network",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {},
       "skill": "packages/ext-network/SKILL.md",
@@ -698,7 +698,7 @@
     },
     {
       "package": "@kaicreator/dh-ext-rule",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {},
       "skill": "packages/ext-rule/SKILL.md",
@@ -737,10 +737,10 @@
     },
     {
       "package": "@kaicreator/dh-ext-solver",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {
-        "@kaicreator/domain-harness": "0.11.10"
+        "@kaicreator/domain-harness": "0.11.11"
       },
       "skill": "packages/ext-solver/SKILL.md",
       "exports": [
@@ -809,7 +809,7 @@
     },
     {
       "package": "@kaicreator/dh-ext-text",
-      "version": "0.11.10",
+      "version": "0.11.11",
       "node": ">=22.12.0",
       "dependencies": {},
       "skill": "packages/ext-text/SKILL.md",

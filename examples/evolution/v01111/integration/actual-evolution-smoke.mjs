@@ -9,7 +9,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex'),digest=x=>contentFing
 const checkPins=()=>Object.entries(pins.files).every(([p,h])=>sha(p)===h);assert(checkPins());
 const ok=value=>({status:'COMPLETE',value}),reject=code=>({status:'REJECT',reason:{code,message:code}}),accepted=value=>({kind:'accepted',value}),denied=code=>({kind:'rejected',code});
 const unwrap=x=>{assert.equal(x.status,'COMPLETE',JSON.stringify(x).slice(0,2000));return x.value;};const take=x=>{assert.equal(x.kind,'accepted',JSON.stringify(x));return x.value;};
-const inputOf=r=>{const{family,group,sourceId,expected,change,...input}=r;return input;};
+const inputOf=r=>r.task?{tenant:r.tenant,task:r.task,books:r.books}:{tenant:r.tenant,books:r.books,editions:r.editions,input:r.input,verifyInput:r.verifyInput,changes:r.changes};
 function correct(scope,value,expected){const o=value.domain.output;if(scope==='repair')return isDeepStrictEqual(o,expected);return o.status===expected.status&&o.authority==='NONE'&&o.publication==='DRAFT_ONLY'&&o.evidenceBound&&isDeepStrictEqual(o.quotes,expected.quotes)&&isDeepStrictEqual(o.tags,expected.tags);}
 const semantic=o=>{const x=structuredClone(o);if(x.brief)delete x.brief.artifactDigest;return x;};
 async function feedbackMemory(dir,scope,observation,feedbackRef,feedbackStore){let store,known;const appScope={kind:'app',id:'catalog-'+scope};const domain=feedbackMemoryDomain({confirmObservation:(v,s)=>s.id===appScope.id&&v.runRef===observation.runRef&&v.activeRef===observation.activeRef&&v.feedbackRef===feedbackRef});

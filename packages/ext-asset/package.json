@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/dh-ext-asset",
-  "version": "0.11.10",
+  "version": "0.11.11",
   "description": "Small immutable JSON candidate assets and governed selection",
   "type": "module",
   "engines": {
@@ -22,7 +22,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@kaicreator/domain-harness": "0.11.10",
-    "@kaicreator/dh-ext-data": "0.11.10"
+    "@kaicreator/domain-harness": "0.11.11",
+    "@kaicreator/dh-ext-data": "0.11.11"
   }
 }

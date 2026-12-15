@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {verifySdkComposition} from './verify-sdk-composition.mjs';
+import {verifyV01111InstalledEvolution} from './verify-v01111-installed-evolution.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const work=mkdtempSync(join(tmpdir(),'dh-ext-installed-'));
@@ -21,7 +22,7 @@ if(process.env.DH_NATIVE_NPM_REGISTRY)env.npm_config_registry=process.env.DH_NAT
 const run=(step,exe,args,cwd)=>{
   const r=spawnSync(exe,args,{cwd,env,encoding:'utf8',timeout:150000,maxBuffer:16*1024*1024,windowsHide:true});
   if(r.status!==0||r.error){
-    if(['TYPECHECK','BUSINESS','SOLVER','PROFESSIONAL','EVOLUTION','MAINTENANCE','PROFESSIONAL_ML','EXPANSION','WORKFLOW_INTERACTION'].includes(step))console.error(((r.stdout??'')+'\n'+(r.stderr??'')).replaceAll(cwd,'<consumer>').replaceAll(root,'<workspace>').split(/\r?\n/u).filter(x=>/error TS\d{4}:|Error:|AssertionError|ERR_MODULE_NOT_FOUND/u.test(x)).slice(0,15).join('\n'));
+    if(step.startsWith('V01111_')||['TYPECHECK','BUSINESS','SOLVER','PROFESSIONAL','EVOLUTION','MAINTENANCE','PROFESSIONAL_ML','EXPANSION','WORKFLOW_INTERACTION'].includes(step))console.error(((r.stdout??'')+'\n'+(r.stderr??'')).replaceAll(cwd,'<consumer>').replaceAll(root,'<workspace>').split(/\r?\n/u).filter(x=>/error TS\d{4}:|Error:|AssertionError|ERR_MODULE_NOT_FOUND/u.test(x)).slice(0,15).join('\n'));
     throw Error('EXT_CONSUMER_'+step+'_FAILED exit='+r.status+' spawnCode='+(r.error?.code??'NONE'));
   }
   return r.stdout;
@@ -149,8 +150,9 @@ try{
     assert.match(run('PROFESSIONAL_ML',node,[join(target,'qualification/workshop/verify-ml.js')],combined),/WORKSHOP_PROFESSIONAL_ML_PASS_SCOPED/u);
     professionalML='PASS_SCOPED';
   }
+  const evolutionV01111=verifyV01111InstalledEvolution({root,combined,node,run,packages:manifest});
   const result={status:'NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED',runtime,packages:Object.fromEntries(names.map(n=>[n,{version:manifest[n].version,sha256:manifest[n].sha256}])),
-    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,independentWorkflow:true,workflowInteraction:true,sdkComposition:sdkComposition.profiles.map(p=>({name:p.name,sha256:p.sha256,tarballBytes:p.tarballBytes,distFiles:p.composition.retainedDistFiles,dependencies:p.composition.dependencies,extPackages:p.composition.extPackages})),expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
+    evolutionV01111,independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,independentWorkflow:true,workflowInteraction:true,sdkComposition:sdkComposition.profiles.map(p=>({name:p.name,sha256:p.sha256,tarballBytes:p.tarballBytes,distFiles:p.composition.retainedDistFiles,dependencies:p.composition.dependencies,extPackages:p.composition.extPackages})),expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
   if(process.env.DH_EXT_INSTALL_EVIDENCE_OUT)writeFileSync(process.env.DH_EXT_INSTALL_EVIDENCE_OUT,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(result));
 }finally{

@@ -1,5 +1,4 @@
 import {StandardWorkflowSession} from '@kaicreator/domain-harness';
-const ok=value=>({status:'COMPLETE',value});
 const rejected=(status,code)=>({status,reason:{code,message:code}});
 const isDigest=value=>typeof value==='string'&&/^[a-f0-9]{64}$/u.test(value);
 export function isFeedbackPointer(v){return v!==null&&typeof v==='object'&&Object.keys(v).length===3&&isDigest(v.feedbackRef)&&isDigest(v.activeRef)&&typeof v.runRef==='string'&&v.runRef.length>0&&v.runRef.length<=128;}

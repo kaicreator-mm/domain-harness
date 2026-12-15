@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/dh-ext-evaluation",
-  "version": "0.11.10",
+  "version": "0.11.11",
   "description": "Deterministic classification metrics and group dataset splitting",
   "type": "module",
   "engines": {

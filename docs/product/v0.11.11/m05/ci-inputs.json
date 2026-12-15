@@ -1,0 +1,18 @@
+{
+  "schema": "dh-v01111-ci-inputs/v1",
+  "base": "0910382c0abc0eea02085473e0aaa886f57819da",
+  "version": "0.11.11",
+  "historicalM04PinsSha256": "16b8e9f0b3e9eb5c38684abeb96df956368e595de766672763eb364126563d8b",
+  "pinCorrections": {
+    "examples/evolution/v01111/adapters/feedback-memory.mjs": {
+      "before": "31ace6447ac80e93fe6c88d76e017b687beaf99f69ab47af420743d4c87903e5",
+      "after": "67c6c271bb67a04a546cfe9ba34ac9b29b68cc531defc923c1837c28a788db23",
+      "reason": "remove unused ok binding; no runtime behavior change"
+    }
+  },
+  "activeSourceCorrections": [
+    "examples/evolution/v01111/adapters/feedback-memory.mjs",
+    "examples/evolution/v01111/integration/actual-evolution-smoke.mjs"
+  ],
+  "scope": "exact public technical fixtures only, no protected references; retain original M04 evidence; final CI regenerates effective pins from exact tested tree"
+}
