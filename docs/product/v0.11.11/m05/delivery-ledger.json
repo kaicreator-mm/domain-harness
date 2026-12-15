@@ -1,12 +1,99 @@
 {
- "status":"SCOPED_ENGINEERING_CANDIDATE_PENDING_EXACT_FINAL_CI",
- "version":"0.11.11",
- "base":"0910382c0abc0eea02085473e0aaa886f57819da",
- "ownerExecution":"RESEARCH_FIRST_EXECUTION + EXISTING_DATA_FIRST #1848/7737005916",
- "nodes":{"M00":{"state":"closed","exact":"7cf71c1bd8470347260b66d49d6cd72ac9f27087"},"M01":{"state":"closed","exact":"4d934be46dd3b58e6e2feb3a086edc8044dca804"},"M02":{"state":"closed","exact":"3257ecc959366fefe6299f974e776db01fc35930"},"M03":{"state":"closed","exact":"73ca30f8e7a266bd9f2157e6e3091b4e330b86f1"},"M04":{"state":"closed","exact":"0910382c0abc0eea02085473e0aaa886f57819da"},"M05":{"state":"pending exact final package/CI receipt","scope":"version, clean consumers, catalog, retained regression, final lineage"}},
- "acceptance":{"AC01":"M00/M01 actual inventory and independent SDK-only + optional Ext consumers; no new runtime API; final .11 pack recheck required","AC02":"M02 shared ordinary lifecycle + actual M04 two starts","AC03":"M03 growth matched 14/42->42/42 and 4/12->12/12; M04 actual future 0/4->4/4","AC04":"M03 full Plan defect matched 9/12->12/12 and M04 actual future 2/4->4/4","AC05":"M04 actual compatible authorized immutable selection, bad/unauthorized rejection, observed feedback, Memory restore, verified old revision consumption after rollback","AC06":"Both actual scope gains, fixed disjoint new episode identities and groups, bounded costs, 8 future cases; same-author non-blind and shared exposed source seed lineage explicitly limited; not independent generalization","AC07":"Existing public SDK/Ext and local actual bounded CLI fixture; external provider integration optional/not qualified, no new model or framework needed for Catalog policies","AC08":"Historical component ownership and all receipts retained, no bulk migration; final .11 exact CI and package readback pending"},
- "ownership":{"SDK":"packages/domain-harness; generic runtime only; no mandatory Ext or Business dependencies","Ext":"12 optional packages; explicit acyclic dependencies; existing public APIs","DM1":"external training/evidence under m01; no weights/training in SDK archives","Evolution":"examples/evolution/v01111 shared/adapters/growth/repair/integration are Business reference, not SDK runtime or second engine","Simulator":"offline external research; no forced migration or mandatory service","Forge":"optional asset builder; local minimal policy asset stage","Backend":"optional service; no new product dependency","formal-tools":"independent professional tools as needed; local CLI fixture does not qualify external services","data":"historical exposed .10 synthetic Catalog sources reused; new finite episode panels and actual native evidence; protected #1887 HOLD and #1876 original obligations retained"},
- "attempts":[{"id":"M05-01","result":"Read-only exact .11 version matrix: all 13 still .10; prior actual lint shows 10 new reference source errors (structuredClone missing Node global and unused bindings). No original lint weakening."},{"id":"M05-02","job":"job_01M9X0KY9B006J7PTXAAH6CP19","result":"FAIL sparse workspace initially missing .woodpecker; version/lock/lint correction files already staged in worktree, no CI run."},{"id":"M05-03","job":"job_01M9X0MFHQ00KMPDJDF5X3KQM2","result":"PASS sparse add actual CI config; version consistency 13, active v01111 lint pass. New path/branch triggers, original engineering scope retained."},{"id":"M05-04","job":"job_01M9X0P2MV00H3YCZ3T08NDH88","result":"PASS offline npm ci, actual SDK+12 Ext sequential temporary build, regenerated Ext catalog 12/36 and SDK catalog49 values/157 types checks, targeted new script/reference lint; final new installed consumers and exact remote CI pending."}],
- "ci":"Original verify preserved; add exact implementation branch, active v01111 sparse source lint and changed-file triggers, exact Git-tree selected public fixture extraction in actual clean Ext consumer for DM1 direct/feedback/replacement/guards, integrated shared lifecycle, actual future Catalog selection/feedback/rollback. No broad historical research checkout, no protected inputs, no weakening existing gates. Retain old M04 pins; explicit lint-only correction verified in new effective exact-tree pins.",
- "limits":"Personal research simulated scope only. Existing independent #1887 HOLD and #1876 unchanged. No production/model qualification, no remote external provider qualification, no full historical corpus generalization, no release authorization. Final receipt must reference exact tested immutable head and actual CI, not an untested evidence-only successor."
+  "status": "SCOPED_ENGINEERING_CANDIDATE_PENDING_EXACT_FINAL_CI",
+  "version": "0.11.11",
+  "base": "0910382c0abc0eea02085473e0aaa886f57819da",
+  "ownerExecution": "RESEARCH_FIRST_EXECUTION + EXISTING_DATA_FIRST #1848/7737005916",
+  "nodes": {
+    "M00": {
+      "state": "closed",
+      "exact": "7cf71c1bd8470347260b66d49d6cd72ac9f27087"
+    },
+    "M01": {
+      "state": "closed",
+      "exact": "4d934be46dd3b58e6e2feb3a086edc8044dca804"
+    },
+    "M02": {
+      "state": "closed",
+      "exact": "3257ecc959366fefe6299f974e776db01fc35930"
+    },
+    "M03": {
+      "state": "closed",
+      "exact": "73ca30f8e7a266bd9f2157e6e3091b4e330b86f1"
+    },
+    "M04": {
+      "state": "closed",
+      "exact": "0910382c0abc0eea02085473e0aaa886f57819da"
+    },
+    "M05": {
+      "state": "pending exact final package/CI receipt",
+      "scope": "version, clean consumers, catalog, retained regression, final lineage"
+    }
+  },
+  "acceptance": {
+    "AC01": "M00/M01 actual inventory and independent SDK-only + optional Ext consumers; no new runtime API; final .11 pack recheck required",
+    "AC02": "M02 shared ordinary lifecycle + actual M04 two starts",
+    "AC03": "M03 growth matched 14/42->42/42 and 4/12->12/12; M04 actual future 0/4->4/4",
+    "AC04": "M03 full Plan defect matched 9/12->12/12 and M04 actual future 2/4->4/4",
+    "AC05": "M04 actual compatible authorized immutable selection, bad/unauthorized rejection, observed feedback, Memory restore, verified old revision consumption after rollback",
+    "AC06": "Both actual scope gains, fixed disjoint new episode identities and groups, bounded costs, 8 future cases; same-author non-blind and shared exposed source seed lineage explicitly limited; not independent generalization",
+    "AC07": "Existing public SDK/Ext and local actual bounded CLI fixture; external provider integration optional/not qualified, no new model or framework needed for Catalog policies",
+    "AC08": "Historical component ownership and all receipts retained, no bulk migration; final .11 exact CI and package readback pending"
+  },
+  "ownership": {
+    "SDK": "packages/domain-harness; generic runtime only; no mandatory Ext or Business dependencies",
+    "Ext": "12 optional packages; explicit acyclic dependencies; existing public APIs",
+    "DM1": "external training/evidence under m01; no weights/training in SDK archives",
+    "Evolution": "examples/evolution/v01111 shared/adapters/growth/repair/integration are Business reference, not SDK runtime or second engine",
+    "Simulator": "offline external research; no forced migration or mandatory service",
+    "Forge": "optional asset builder; local minimal policy asset stage",
+    "Backend": "optional service; no new product dependency",
+    "formal-tools": "independent professional tools as needed; local CLI fixture does not qualify external services",
+    "data": "historical exposed .10 synthetic Catalog sources reused; new finite episode panels and actual native evidence; protected #1887 HOLD and #1876 original obligations retained"
+  },
+  "attempts": [
+    {
+      "id": "M05-01",
+      "result": "Read-only exact .11 version matrix: all 13 still .10; prior actual lint shows 10 new reference source errors (structuredClone missing Node global and unused bindings). No original lint weakening."
+    },
+    {
+      "id": "M05-02",
+      "job": "job_01M9X0KY9B006J7PTXAAH6CP19",
+      "result": "FAIL sparse workspace initially missing .woodpecker; version/lock/lint correction files already staged in worktree, no CI run."
+    },
+    {
+      "id": "M05-03",
+      "job": "job_01M9X0MFHQ00KMPDJDF5X3KQM2",
+      "result": "PASS sparse add actual CI config; version consistency 13, active v01111 lint pass. New path/branch triggers, original engineering scope retained."
+    },
+    {
+      "id": "M05-04",
+      "job": "job_01M9X0P2MV00H3YCZ3T08NDH88",
+      "result": "PASS offline npm ci, actual SDK+12 Ext sequential temporary build, regenerated Ext catalog 12/36 and SDK catalog49 values/157 types checks, targeted new script/reference lint; final new installed consumers and exact remote CI pending."
+    },
+    {
+      "id": "M05-05",
+      "job": "job_01M9X0TRWW00HJYV7GACSA61GB",
+      "result": "PASS actual 13 version 0.11.11 packed archives, offline clean combined external consumer and five new installed regressions at exact 7687d0051f71dcb53d4da6bf8327e43e0ffcfe0d; SDK archive SHA256 48dccca4281ac0f71364d44e85e882de04c08a8193bf296847c5ca93c49a586d; full CI not yet passed."
+    },
+    {
+      "id": "M05-06",
+      "job": "job_01M9X0WHPD00Z79CTGYGH0AC9C",
+      "result": "PASS exact candidate pushed and PR1898 created."
+    },
+    {
+      "id": "M05-07",
+      "job": "job_01M9X14AC900R1X37PAGR5DCSZ",
+      "result": "FAIL Woodpecker #3488 clone TLS unexpected EOF / promisor object fetch failed exit128; verify skipped. Raw log corroborated; not a code/test failure."
+    },
+    {
+      "id": "M05-08",
+      "result": "Official restart POST HTTP401, no retry created. Recorded #1885/7738041504."
+    },
+    {
+      "id": "M05-09",
+      "result": "Rechecked unchanged PR1898 head and failure context; persist actual attempt evidence and submit normal PR update for a new exact-head run. No business source, package, test or gate changes; new head must receive its own CI."
+    }
+  ],
+  "ci": "Original verify preserved; add exact implementation branch, active v01111 sparse source lint and changed-file triggers, exact Git-tree selected public fixture extraction in actual clean Ext consumer for DM1 direct/feedback/replacement/guards, integrated shared lifecycle, actual future Catalog selection/feedback/rollback. No broad historical research checkout, no protected inputs, no weakening existing gates. Retain old M04 pins; explicit lint-only correction verified in new effective exact-tree pins.",
+  "limits": "Personal research simulated scope only. Existing independent #1887 HOLD and #1876 unchanged. No production/model qualification, no remote external provider qualification, no full historical corpus generalization, no release authorization. Final receipt must reference exact tested immutable head and actual CI, not an untested evidence-only successor."
 }
