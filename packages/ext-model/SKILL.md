@@ -24,3 +24,5 @@
 - Relational DM1: createSetMLPModelElement, createDeepSetsModelElement, createGNNModelElement, relationalRuntimeSha256. Bounded eligible candidate scores, learned mean aggregation or graph message passing. Host validates selection, graph meaning and objective-specific score direction.
 
 - Temporal DM1: createGRUModelElement, createTCNModelElement, temporalRuntimeSha256. At most 64 normalized signal/load observations and optional valid prefix length; raw binary-risk prediction, not authoritative fact. Native shared work and artifact/runtime identity bounds.
+
+- SpecializedModelRole and createOperatorRole, createPolicyRole, createStateEstimationRole, createSimulationRole, createEvaluationRole compose the pinned model with bounded trusted interpretation and independent host admissibility checks; reuse native work budget, currentness and evidence. Policy proposes only, state estimate is not fact, simulation is not observation, evaluator is not hard guard. Host binds legal nodes and consumes actual feedback; abstain becomes UNKNOWN.

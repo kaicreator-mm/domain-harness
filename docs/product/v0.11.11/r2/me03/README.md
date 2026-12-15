@@ -1,0 +1,3 @@
+# ME03 role derivation
+
+Five public typed role compositions consume actual recovered models. Rebuild Ext and use ME00 model-only workspace: `node examples/evolution/v01111/dm1/roles/roles-smoke.mjs <model-only-root> <compiled-ext-index.js> <output.json>`. Eight positive Workflow witnesses (A1/B3/C1/D2/E1) and six refusal cases. Policy executes real native read nodes; D learned demand and explicit conservation law, C uncalibrated estimate, E separate host hard guard. Installed local package witness passed; no new fit or qualification. The full output includes per-run occurrence IDs, so separate run hashes may differ. Role and model budgets share the existing root. All model source references and exact hashes inherit ME00/ME02 receipts.

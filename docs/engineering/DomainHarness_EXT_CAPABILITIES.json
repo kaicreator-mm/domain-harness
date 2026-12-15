@@ -527,12 +527,28 @@
           "kind": "interface"
         },
         {
+          "name": "ModelRoleContract",
+          "kind": "interface"
+        },
+        {
+          "name": "ModelRoleKind",
+          "kind": "type"
+        },
+        {
+          "name": "ModelRoleResult",
+          "kind": "interface"
+        },
+        {
           "name": "NativeDecisionCommand",
           "kind": "interface"
         },
         {
           "name": "RelationalModelConfig",
           "kind": "interface"
+        },
+        {
+          "name": "RoleAuthority",
+          "kind": "type"
         },
         {
           "name": "SetRankingInput",
@@ -584,6 +600,29 @@
         {
           "name": "SpecializedModelLimits",
           "kind": "interface"
+        },
+        {
+          "name": "SpecializedModelRole",
+          "kind": "class",
+          "constructors": [
+            "<K extends ModelRoleKind, I, M, O>(role: K, model: SpecializedModelElement<I, M>, contract: ModelRoleContract<M, O>): SpecializedModelRole<K, I, M, O>"
+          ],
+          "members": [
+            {
+              "name": "model",
+              "type": "SpecializedModelElement<I, M>"
+            },
+            {
+              "name": "role",
+              "type": "K"
+            },
+            {
+              "name": "run",
+              "signatures": [
+                "(root: NativeWorkflowContext, request: SpecializedInferenceRequest<I>, current: () => boolean): Promise<StandardWorkflowOutcome<ModelRoleResult<K, O>>>"
+              ]
+            }
+          ]
         },
         {
           "name": "SpecializedPrediction",
@@ -640,6 +679,10 @@
           "kind": "value"
         },
         {
+          "name": "createEvaluationRole",
+          "kind": "value"
+        },
+        {
           "name": "createGBDTModelElement",
           "kind": "value"
         },
@@ -663,11 +706,27 @@
           "kind": "value"
         },
         {
+          "name": "createOperatorRole",
+          "kind": "value"
+        },
+        {
+          "name": "createPolicyRole",
+          "kind": "value"
+        },
+        {
           "name": "createRandomForestModelElement",
           "kind": "value"
         },
         {
           "name": "createSetMLPModelElement",
+          "kind": "value"
+        },
+        {
+          "name": "createSimulationRole",
+          "kind": "value"
+        },
+        {
+          "name": "createStateEstimationRole",
           "kind": "value"
         },
         {

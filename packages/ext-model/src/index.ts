@@ -49,3 +49,6 @@ export type {RelationalModelConfig,SetRankingInput,GraphRankingInput,CandidateSc
 
 export {createGRUModelElement,createTCNModelElement,temporalRuntimeSha256} from './specialized/temporal/index.js';
 export type {TemporalModelConfig,TemporalRiskInput} from './specialized/temporal/index.js';
+
+export {SpecializedModelRole,createOperatorRole,createPolicyRole,createStateEstimationRole,createSimulationRole,createEvaluationRole} from './specialized/roles/index.js';
+export type {ModelRoleKind,RoleAuthority,ModelRoleResult,ModelRoleContract} from './specialized/roles/index.js';

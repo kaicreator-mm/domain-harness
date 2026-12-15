@@ -1,0 +1,358 @@
+{
+  "status": "ACCEPT_SCOPED_ME03_FIVE_ROLE_COMPOSITION",
+  "base": "79409c04f96e1230b578cd6d94f660efb4cc660e",
+  "roles": 5,
+  "positiveWorkflowWitnesses": 8,
+  "negativeChecks": 6,
+  "actualModels": 5,
+  "scope": "native managed Workflow composition, not domain accuracy qualification",
+  "evidence": {
+    "roles": {
+      "A": {
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "role": "operator",
+            "authority": "advisory-result",
+            "value": {
+              "risk": 0.32841915833597984
+            }
+          }
+        },
+        "decisionRecords": 3,
+        "nodeRecords": 0
+      },
+      "B": {
+        "direct": {
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "classification": "within"
+            }
+          },
+          "decisionRecords": 3,
+          "nodeRecords": 0,
+          "trace": [
+            {
+              "revision": 0,
+              "features": [
+                -2,
+                1,
+                1
+              ],
+              "action": "direct-within"
+            }
+          ],
+          "reads": 0
+        },
+        "high": {
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "classification": "exceeds"
+            }
+          },
+          "decisionRecords": 6,
+          "nodeRecords": 4,
+          "trace": [
+            {
+              "revision": 0,
+              "features": [
+                -6,
+                0,
+                0
+              ],
+              "action": "read-a",
+              "observation": 8
+            },
+            {
+              "revision": 1,
+              "features": [
+                2,
+                1,
+                0
+              ],
+              "action": "direct-exceeds"
+            }
+          ],
+          "reads": 1
+        },
+        "low": {
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "classification": "within"
+            }
+          },
+          "decisionRecords": 9,
+          "nodeRecords": 8,
+          "trace": [
+            {
+              "revision": 0,
+              "features": [
+                -6,
+                0,
+                0
+              ],
+              "action": "read-a",
+              "observation": 2
+            },
+            {
+              "revision": 1,
+              "features": [
+                -4,
+                1,
+                0
+              ],
+              "action": "read-b",
+              "observation": 2
+            },
+            {
+              "revision": 2,
+              "features": [
+                -2,
+                1,
+                1
+              ],
+              "action": "direct-within"
+            }
+          ],
+          "reads": 2
+        }
+      },
+      "C": {
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "role": "state-estimation",
+            "authority": "estimate-not-fact",
+            "value": {
+              "estimatedRisk": 0.2960201778163075,
+              "uncertainty": "uncalibrated"
+            }
+          }
+        },
+        "decisionRecords": 3,
+        "nodeRecords": 0
+      },
+      "D": {
+        "d0": {
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "role": "simulation",
+              "authority": "hypothesis-not-observation",
+              "value": {
+                "scenario": "one-period",
+                "order": 0,
+                "estimatedDemand": 8.217173045880855,
+                "nextStock": 0,
+                "unmetDemand": 5.217173045880855
+              }
+            }
+          },
+          "decisionRecords": 3,
+          "nodeRecords": 0
+        },
+        "d8": {
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "role": "simulation",
+              "authority": "hypothesis-not-observation",
+              "value": {
+                "scenario": "one-period",
+                "order": 8,
+                "estimatedDemand": 8.217173045880855,
+                "nextStock": 2.7828269541191446,
+                "unmetDemand": 0
+              }
+            }
+          },
+          "decisionRecords": 3,
+          "nodeRecords": 0
+        }
+      },
+      "E": {
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "role": "evaluation",
+            "authority": "assessment-not-hard-guard",
+            "value": {
+              "criterion": "expected-cost",
+              "scores": {
+                "a": 0.5351247367703881,
+                "b": 0.20063883341855782
+              },
+              "rank": [
+                "b",
+                "a"
+              ]
+            }
+          }
+        },
+        "decisionRecords": 3,
+        "nodeRecords": 0
+      }
+    },
+    "negative": {
+      "eReject": {
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "HOST_HARD_GUARD",
+            "message": "HOST_HARD_GUARD"
+          }
+        },
+        "decisionRecords": 3,
+        "nodeRecords": 0
+      },
+      "denied": {
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "MODEL_ROLE_GUARD",
+            "message": "MODEL_ROLE_GUARD"
+          }
+        },
+        "decisionRecords": 2,
+        "nodeRecords": 0
+      },
+      "abstain": {
+        "result": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "MODEL_ROLE_ABSTAIN",
+            "message": "MODEL_ROLE_ABSTAIN"
+          }
+        },
+        "decisionRecords": 2,
+        "nodeRecords": 0
+      },
+      "bad": {
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "MODEL_ROLE_GUARD",
+            "message": "MODEL_ROLE_GUARD"
+          }
+        },
+        "decisionRecords": 2,
+        "nodeRecords": 0
+      },
+      "stale": {
+        "result": {
+          "status": "UNKNOWN",
+          "reason": {
+            "code": "MODEL_ROLE_STALE",
+            "message": "MODEL_ROLE_STALE"
+          }
+        },
+        "decisionRecords": 0,
+        "nodeRecords": 0
+      },
+      "budget": {
+        "result": {
+          "status": "FAILED",
+          "reason": {
+            "code": "WORKFLOW_CALL_BUDGET",
+            "message": "Managed workflow did not complete"
+          }
+        },
+        "decisionRecords": 0,
+        "nodeRecords": 0
+      }
+    },
+    "models": {
+      "A": {
+        "id": "linear-235406769686cc9f",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "tabular-risk-01",
+        "artifactSha256": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "B": {
+        "id": "tree-3995cb9381caa356",
+        "revision": "1",
+        "architecture": "tree",
+        "schema": "dm1-b-exposed-duration-cap-tree/v1",
+        "scope": "workshop-bounded-policy",
+        "recipe": "R1-CART",
+        "artifactSha256": "3995cb9381caa35619c4d8c8ccecceb46e1f562076a80df9af590bb53b67598d",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "C": {
+        "id": "gru-0b34281c7ea81988",
+        "revision": "1",
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "D": {
+        "id": "linear-f5878650ef40c23f",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-r5-data-model/v1",
+        "scope": "r5.dm1.inventory-quantity/v1",
+        "recipe": "demand-linear-native-optimizer",
+        "artifactSha256": "f5878650ef40c23f58de50d6c8dac7aa27adebcd03ba4f40d7a76786626ab88a",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "E": {
+        "id": "deep_sets-6161d1162235e7e0",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      }
+    },
+    "priorDDisposition": "RESEARCH_ONLY_NO_POSITIVE_UTILITY",
+    "notes": "D uses actual learned demand forecast plus explicit deterministic inventory conservation under hypothetical action; not independently learned state transition or business quality. C uncertainty uncalibrated. E not hard guard. No training."
+  },
+  "sourceSha256": "a7b43824aca793d9c696a7a106032b4023d80acc072e32efa3b26ce07b47af60",
+  "runtimeSha256": "6a433b7b922a464d87d0e570b66fca79179920bc6beff88e5100ef5de8bdbabe",
+  "smokeSha256": "d3136e7fb3925f3dc29b34ab5b8d0659d17bcf94a8a01f5b260d3efc4cb492bf",
+  "publicResultSha256": "fe4e0e29c963863c899dbc94da0be52085c5e20af5e067f46f57ab8d8809f043",
+  "installedResultSha256": "ec5091d1989c3294cb75d460981e3fcf25a770513f9856889e7ba50c938e2da2",
+  "catalogSha256": "44034671f5a7fd9a2fb2f0a18f200a011f90e7489c20031ca602e8aa9074883f",
+  "localExtPackSha256": "78e5965268d1167a3994c7b73e540d9b5c02ef5ceb4e74d387a2f9ab8bd73244",
+  "attempts": [
+    {
+      "id": "ME03-01",
+      "job": "job_01M9XAC95V006PWZNPYF7ANSK8",
+      "result": "FAIL generic conditional type cast TS2352; replaced with indexed authority map preserving literal types."
+    },
+    {
+      "id": "ME03-02",
+      "job": "job_01M9XACQHN00DKJTXQS1F9NHDY",
+      "result": "PASS strict TypeScript compile."
+    },
+    {
+      "id": "ME03-03",
+      "job": "job_01M9XAE1ZA00RJY2KQMPX6H1NH",
+      "result": "PASS five actual learned model roles, B feedback interventions, D hypothetical actions, six refusal cases."
+    },
+    {
+      "id": "ME03-04",
+      "job": "job_01M9XAEQZF003XPJB2GDVACM7F",
+      "result": "PASS public export, strict build/lint, capability catalog 12 packages/57 values, ext regression3/3, offline local installed pack replay."
+    }
+  ],
+  "experience": "Separate architecture/role and authority; model output is advisory. Reserve both work units in native ledger, map abstain to UNKNOWN, guard after actual inference. Policy observes actual native nodes before the next step. Learned demand forecast plus conservation law is a legitimate model-driven simulation, not an independently learned transition. Retain prior negative utility; use new training only for uncovered real needs. Do not confuse raw technical acceptance and domain qualification.",
+  "limitations": [
+    "No new training; D is hybrid transition, prior BR05 negative utility retained; C uncertainty uncalibrated; E host terminal guard can reject.",
+    "Trusted interpretation/verifier not sandbox; host owns bounds and business authority. Final full CI remains ME05. No protected data or release."
+  ],
+  "newFit": 0,
+  "qualification": false
+}

@@ -37,3 +37,7 @@ createSetMLPModelElement and createDeepSetsModelElement accept at most 64 unique
 ## Temporal specialized Elements
 
 createGRUModelElement and createTCNModelElement preserve the historical GRU reset/update/new gates and three-layer dilated causal convolution respectively, with at most 64 normalized signal/load observations and optional valid prefix length. Masked suffix observations do not influence the result. The sigmoid risk output is a model estimate, not an authoritative fact. temporalRuntimeSha256 binds compiled runtime bytes; exact artifact, bounded compute and native Workflow scope remain pinned. No retraining or domain quality claim.
+
+## DM1 role composition
+
+SpecializedModelRole and the five named role factories compose any compatible SpecializedModelElement with a bounded trusted interpretation and independent host admissibility callback. Both role and model work use the same native managed Workflow ledger. Each result carries a role-specific authority tag: advisory result, proposal only, estimate not fact, hypothesis not observation, or assessment not hard guard. No autonomous node or arbitrary executable dispatch; the host binds legal actions, executes real native nodes, updates facts with accepted observations, and performs terminal verification. An abstention yields UNKNOWN, not successful business completion. Simulation may combine a learned forecast with an explicit deterministic state-transition law; it is not an observed future or a quality qualification. Role interpretation must be finite and trusted, not an untrusted sandbox.
