@@ -1,0 +1,205 @@
+{
+  "schema": "dh-v01111-r5-a01-acceptance/v1",
+  "status": "ACCEPT_SCOPED_IMMUTABLE_TARBALL_DISTRIBUTION",
+  "base": "12eae4118c1787e1bb796871a53e531fe7f3004e",
+  "actual": {
+    "packages": 13,
+    "packBytes": 1521510,
+    "archiveBytes": 1521910,
+    "leafSkills": 115,
+    "freshInstallProfiles": 3,
+    "relocatedReinstall": 1,
+    "negativeCases": 3,
+    "runtimeApiDelta": 0,
+    "newPackageBuilds": 0,
+    "registryWrites": 0,
+    "newFits": 0
+  },
+  "distribution": {
+    "driveId": "1cRYplNZLoGG1qUwHkY1Nf36LoEtEdvpY",
+    "path": "DomainHarness/0.11.11/distribution/dh-sdk-0.11.11-r4-exact.tar.gz",
+    "sha256": "c3607b166123ffd32afa25377b418a3af0c77978e98b5f936760ec72a6bf0e81",
+    "readback": "PASS actual rclone cat SHA256; existing sharing unchanged",
+    "registry": "NOT_CONFIGURED_FOR_SCOPE; PUBLIC REPO; no publish"
+  },
+  "installs": {
+    "sdk-only": {
+      "status": "SDK_DISTRIBUTION_INSTALL_PASS",
+      "sourceHead": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+      "requested": [],
+      "installed": [
+        {
+          "name": "@kaicreator/domain-harness",
+          "version": "0.11.11",
+          "leafSkills": 49
+        }
+      ],
+      "offline": true,
+      "lockSha256": "aec24a4120dc8bb1ffc41b9f7cef0948a9a323ab363b17795ab6543fe0529461"
+    },
+    "selective": {
+      "status": "SDK_DISTRIBUTION_INSTALL_PASS",
+      "sourceHead": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+      "requested": [
+        "asset",
+        "solver"
+      ],
+      "installed": [
+        {
+          "name": "@kaicreator/dh-ext-asset",
+          "version": "0.11.11",
+          "leafSkills": 1
+        },
+        {
+          "name": "@kaicreator/dh-ext-data",
+          "version": "0.11.11",
+          "leafSkills": 8
+        },
+        {
+          "name": "@kaicreator/dh-ext-solver",
+          "version": "0.11.11",
+          "leafSkills": 3
+        },
+        {
+          "name": "@kaicreator/domain-harness",
+          "version": "0.11.11",
+          "leafSkills": 49
+        }
+      ],
+      "offline": true,
+      "lockSha256": "a4bcca31f2996691d55ba9f0c1f6f1aae290963705af31e9b2df12ecd3b42ad8"
+    },
+    "all": {
+      "status": "SDK_DISTRIBUTION_INSTALL_PASS",
+      "sourceHead": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+      "requested": [],
+      "installed": [
+        {
+          "name": "@kaicreator/dh-ext-asset",
+          "version": "0.11.11",
+          "leafSkills": 1
+        },
+        {
+          "name": "@kaicreator/dh-ext-data",
+          "version": "0.11.11",
+          "leafSkills": 8
+        },
+        {
+          "name": "@kaicreator/dh-ext-document",
+          "version": "0.11.11",
+          "leafSkills": 1
+        },
+        {
+          "name": "@kaicreator/dh-ext-evaluation",
+          "version": "0.11.11",
+          "leafSkills": 2
+        },
+        {
+          "name": "@kaicreator/dh-ext-evidence",
+          "version": "0.11.11",
+          "leafSkills": 1
+        },
+        {
+          "name": "@kaicreator/dh-ext-knowledge",
+          "version": "0.11.11",
+          "leafSkills": 2
+        },
+        {
+          "name": "@kaicreator/dh-ext-media",
+          "version": "0.11.11",
+          "leafSkills": 1
+        },
+        {
+          "name": "@kaicreator/dh-ext-model",
+          "version": "0.11.11",
+          "leafSkills": 37
+        },
+        {
+          "name": "@kaicreator/dh-ext-network",
+          "version": "0.11.11",
+          "leafSkills": 5
+        },
+        {
+          "name": "@kaicreator/dh-ext-rule",
+          "version": "0.11.11",
+          "leafSkills": 2
+        },
+        {
+          "name": "@kaicreator/dh-ext-solver",
+          "version": "0.11.11",
+          "leafSkills": 3
+        },
+        {
+          "name": "@kaicreator/dh-ext-text",
+          "version": "0.11.11",
+          "leafSkills": 3
+        },
+        {
+          "name": "@kaicreator/domain-harness",
+          "version": "0.11.11",
+          "leafSkills": 49
+        }
+      ],
+      "offline": true,
+      "lockSha256": "8ba16d5b07a736073fe23251be5b0f507a20c1a2168c2e9bac5283b20238cc1a"
+    }
+  },
+  "verification": {
+    "actualNativeQuote": "PASS 3750 minor units, invalid input rejected, no Ext",
+    "actualSolver": "PASS makespan5, exhausted UNKNOWN",
+    "installedSkills": "PASS all13/115/126; bundled actual role and IPC examples",
+    "relocation": "PASS same lock SHA and native solver after clean npm ci",
+    "negative": "PASS unknown package, preexisting destination, corrupt tarball",
+    "lint": "PASS targeted ESLint",
+    "fullR5CI": "PENDING A08",
+    "files": {
+      "consumer-kit/distribution/README.md": "782f3eddba11e1b293b3c8e2946232f4d8dbd8281835fe313a8aa54f1da2056f",
+      "consumer-kit/distribution/lock-baseline.json": "862ec8fb9b43ef4d24c47316cd2dce1d7a38a00fc03d32657f7752459ef41574",
+      "consumer-kit/distribution/manifest.json": "e613af6a6c71cf333f7da7c687851b2d44ec0b652096140cbb8a289b30670b4a",
+      "consumer-kit/distribution/install.mjs": "57f7ba06ac933765896b6d20ec1a49a70965b9796a2f54fc9f7e1b43326fe80e"
+    }
+  },
+  "attempts": [
+    {
+      "id": "A01-01",
+      "result": "PASS original 13 pack identities and manifest; registry scope undefined; public repository so no package upload to repo or npm."
+    },
+    {
+      "id": "A01-02",
+      "job": "job_01M9YMBECF00PGHH0PJKYF0VY9",
+      "result": "PASS exact bundle and temporary transfer; temporary link not durable."
+    },
+    {
+      "id": "A01-03",
+      "job": "job_01M9YMH61K00TZ0PAXJ9DM8GV8",
+      "result": "PASS immutable Drive persistence and streamed SHA256 readback."
+    },
+    {
+      "id": "A01-04",
+      "job": "job_01M9YMJ33S0093T46DGK38CCD8",
+      "result": "PASS locked clean SDK-only, selective closure and all13 installs."
+    },
+    {
+      "id": "A01-05",
+      "job": "job_01M9YMJPAP00PMMTYMYBMVE4JJ",
+      "result": "Targeted lint PASS; initial consumer copy missing due sparse checkout. No install failure; recover exact example Git blobs."
+    },
+    {
+      "id": "A01-06",
+      "job": "job_01M9YMK7SH000BCHW2M8V745Z5",
+      "result": "PASS actual native quote/solver, 115 installed Skills and bundled examples, relocated clean reinstall, three fail-closed negative cases."
+    }
+  ],
+  "experience": [
+    "Reuse exact accepted tarballs and verify their hashes rather than rebuilding the same immutable version.",
+    "Temporary artifact transfer is not durable distribution; retain owner-controlled archive and verify remote readback.",
+    "Use relative vendor dependencies and pinned full transitive lock, not absolute workspace paths; validate selected dependency closure.",
+    "Separate scope registry configuration, permission and publication; CI test registry is not automatic publish authority.",
+    "Sparse checkout may omit example files; retrieve exact known Git blobs rather than broaden checkout or alter source."
+  ],
+  "limitations": [
+    "Private registry not verified/configured, no npm publication. Drive access depends on existing owner permissions; no sharing changes.",
+    "External registry dependencies require cache or network; no complete offline mirror. Linux actual verification only; Windows/macOS not verified.",
+    "Existing app migration and rollback of domain state belong to A04/A08; this installer refuses existing destinations. R5 final exact CI pending A08."
+  ]
+}

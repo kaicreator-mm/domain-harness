@@ -1,0 +1,198 @@
+{
+  "schema": "dh-r5-sdk-distribution/v1",
+  "version": "0.11.11",
+  "sdkSourceHead": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+  "r4AcceptedHead": "be3cd443de36e57ad4586a35bc8c7200674e478b",
+  "ciPipeline": 3509,
+  "packSource": "R4 Z02 exact accepted tarballs; unchanged R4 final package tree",
+  "registryStatus": "PRIVATE_REGISTRY_NOT_CONFIGURED; no publication attempted",
+  "packages": [
+    {
+      "name": "@kaicreator/domain-harness",
+      "version": "0.11.11",
+      "filename": "kaicreator-domain-harness-0.11.11.tgz",
+      "sha256": "5ea2a438f891cd7302b5e0764afa6bb35f341444166907e63ca48a233334e4d3",
+      "integrity": "sha512-mr+zV53uoW/1//2s9bC000YUph9nHrrsZ1wQsHK+0OJ6LRtISC3IFbb13LZOdPQ0Y7Sw9GS5k8lkCT/+ThOX9w==",
+      "leafSkills": 49,
+      "dependencies": {
+        "@photostructure/sqlite": "2.5.0",
+        "xstate": "5.33.2-dh.1",
+        "yaml": "2.9.1"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 1412226
+    },
+    {
+      "name": "@kaicreator/dh-ext-asset",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-asset-0.11.11.tgz",
+      "sha256": "b696c411c984ad09c8c83fde590d7945a6e1fabb77fc56678b9815a93d70a39b",
+      "integrity": "sha512-yVFlhL+XGbwwkFgbRV9p+tBHvlbk1hCTnBy34fJIJuKLKPgExlWy7HDpcL6nIrjHTIHShTfDKbCA4jsxhcUuKQ==",
+      "leafSkills": 1,
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11",
+        "@kaicreator/dh-ext-data": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 4895
+    },
+    {
+      "name": "@kaicreator/dh-ext-data",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-data-0.11.11.tgz",
+      "sha256": "68c074b76570e2d3b982ba92d7b2f1fd4de732e9943a56815d04ad05881746cd",
+      "integrity": "sha512-vPGuqalQyQXNwB5DGOb0IIG1TEcE4Md1vyzbv2JU87vcVLK/oAyQWo9DWRK6kFHN1Mj+EseXJFi8MoNnUn8R6A==",
+      "leafSkills": 8,
+      "dependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 9126
+    },
+    {
+      "name": "@kaicreator/dh-ext-document",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-document-0.11.11.tgz",
+      "sha256": "5a1fd911495d6f11c384748d5a7768d223011db33c9c28b032cf28e8c66f5786",
+      "integrity": "sha512-85APFqge4rHumFKEFYWf6brA4v7RS/YdF2+9onNKO0lzqRPX0gdTYrmY4bD3u2Yht32eajBjm7M5dfkshpqUpA==",
+      "leafSkills": 1,
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 5649
+    },
+    {
+      "name": "@kaicreator/dh-ext-evaluation",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-evaluation-0.11.11.tgz",
+      "sha256": "582ba4d218de97cabf8f45e9abb09774f594995e5b5d92816bf316818ecd94d5",
+      "integrity": "sha512-KEIUZEv/JhliT9X6n9XASA9Pj05yG7ayz8mN0jGWXM68DDGtlbikcUqkgJH4thO6P5fj0HAE3VKby92Xj+lzlg==",
+      "leafSkills": 2,
+      "dependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 4038
+    },
+    {
+      "name": "@kaicreator/dh-ext-evidence",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-evidence-0.11.11.tgz",
+      "sha256": "734b6d3526cd39cacc6a0a8d5aa28a12c210a5372fe8d8d4965cda297bfb0ce7",
+      "integrity": "sha512-QaRWAEdKh2t1moICpNdJdBigJg1wgwjWcrnNuSzomwlL0IKzIvPB17yoGS7/e2veI8KHNjgKAd0LYTM90SK6kw==",
+      "leafSkills": 1,
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11",
+        "@kaicreator/dh-ext-data": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 4505
+    },
+    {
+      "name": "@kaicreator/dh-ext-knowledge",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-knowledge-0.11.11.tgz",
+      "sha256": "0574e8679695dfe227887b3b474e35dbe5ee06fe0f0915b857b8922f0cd1c518",
+      "integrity": "sha512-jM8MHhwZVKaSDUQXLOYs+XhpAyRjZf1ntGkSqm0PuOLae1GI5g1zjDGvkjCniECSaGlPlvkAlc4Pp3b6+pbTnw==",
+      "leafSkills": 2,
+      "dependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 4614
+    },
+    {
+      "name": "@kaicreator/dh-ext-media",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-media-0.11.11.tgz",
+      "sha256": "c0a7fa87446c69b4b4a95f3bf5d1b78eda1ea1e4614b7f1135f07c55c5fc2470",
+      "integrity": "sha512-TlSUcKo0X5fd7VlOSapQm7AFmtUXMglol5Ww3lBpGy/90dDgEUjyX0GF6Du3xucR6Dyty/ZaXtnUziS9kBPlCA==",
+      "leafSkills": 1,
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 5086
+    },
+    {
+      "name": "@kaicreator/dh-ext-model",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-model-0.11.11.tgz",
+      "sha256": "4506f611da242c1ab71604d6c5b15e2a5ead38e1a11093fa8a72363677692049",
+      "integrity": "sha512-sDx7mIGGFeSetrg+s+4MelUGxW7EEmeI3GeVJjcb+FfU3DVhAj7W2z8qcEBlLVmG2sTJ79KXL6KhLnBCF/9knw==",
+      "leafSkills": 37,
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 46112
+    },
+    {
+      "name": "@kaicreator/dh-ext-network",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-network-0.11.11.tgz",
+      "sha256": "5e8f556b61931b48266e9cc46d7f5639902beb240ff93a4c59af0d773aa495f5",
+      "integrity": "sha512-jHQlfxPFBgmHWZRwJJPX8o2AGu2poM9W8q3Z0BKhk9p+XivfxfGo0qN1uhMAXd3YUxMP8CqtdTqOka02H2cqGw==",
+      "leafSkills": 5,
+      "dependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 9598
+    },
+    {
+      "name": "@kaicreator/dh-ext-rule",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-rule-0.11.11.tgz",
+      "sha256": "e5572eb529eb894909082823de04fe984733a2ab7c11b05a6366916aadee3599",
+      "integrity": "sha512-0WqcGW7ULYDFQMMmRPY5Mqa+Q61ReiGw8Cl0AtJ1wfaZwE+1D+qz5mE7syKE+BDUkfgpJ0pdRKqXhCJrBj6sAg==",
+      "leafSkills": 2,
+      "dependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 3654
+    },
+    {
+      "name": "@kaicreator/dh-ext-solver",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-solver-0.11.11.tgz",
+      "sha256": "2b9f8eadb290aa4293f53e5b92baeb5ea809aac3adcf33378148ef46b96a1bbc",
+      "integrity": "sha512-2vSVFSxMzjMRhcH3LW3K2nvP92hPUqVWcqL+yIqS1k7UxFtcb9gnE+v9JGnoQMhejPzd8n5g5jqW9Uloil1fsw==",
+      "leafSkills": 3,
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 7602
+    },
+    {
+      "name": "@kaicreator/dh-ext-text",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-text-0.11.11.tgz",
+      "sha256": "d32ff11e594387c06ce9632a0d22483b9b7c029468036bbc46176c352bf240cc",
+      "integrity": "sha512-0iT+djgMjEzTi84QowpKEVK3WAe9195zw72T/SJH9q9nFFx9pnBKLqbTysJsZIqPBKirjyQxdyDGsRFvbdjtjg==",
+      "leafSkills": 3,
+      "dependencies": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "bytes": 4405
+    }
+  ]
+}

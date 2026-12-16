@@ -1,0 +1,226 @@
+{
+  "name": "domain-harness-consumer",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "domain-harness-consumer",
+      "version": "1.0.0",
+      "dependencies": {
+        "@kaicreator/domain-harness": "file:vendor/kaicreator-domain-harness-0.11.11.tgz",
+        "@kaicreator/dh-ext-asset": "file:vendor/kaicreator-dh-ext-asset-0.11.11.tgz",
+        "@kaicreator/dh-ext-data": "file:vendor/kaicreator-dh-ext-data-0.11.11.tgz",
+        "@kaicreator/dh-ext-document": "file:vendor/kaicreator-dh-ext-document-0.11.11.tgz",
+        "@kaicreator/dh-ext-evaluation": "file:vendor/kaicreator-dh-ext-evaluation-0.11.11.tgz",
+        "@kaicreator/dh-ext-evidence": "file:vendor/kaicreator-dh-ext-evidence-0.11.11.tgz",
+        "@kaicreator/dh-ext-knowledge": "file:vendor/kaicreator-dh-ext-knowledge-0.11.11.tgz",
+        "@kaicreator/dh-ext-media": "file:vendor/kaicreator-dh-ext-media-0.11.11.tgz",
+        "@kaicreator/dh-ext-model": "file:vendor/kaicreator-dh-ext-model-0.11.11.tgz",
+        "@kaicreator/dh-ext-network": "file:vendor/kaicreator-dh-ext-network-0.11.11.tgz",
+        "@kaicreator/dh-ext-rule": "file:vendor/kaicreator-dh-ext-rule-0.11.11.tgz",
+        "@kaicreator/dh-ext-solver": "file:vendor/kaicreator-dh-ext-solver-0.11.11.tgz",
+        "@kaicreator/dh-ext-text": "file:vendor/kaicreator-dh-ext-text-0.11.11.tgz"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-asset": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-asset-0.11.11.tgz",
+      "integrity": "sha512-yVFlhL+XGbwwkFgbRV9p+tBHvlbk1hCTnBy34fJIJuKLKPgExlWy7HDpcL6nIrjHTIHShTfDKbCA4jsxhcUuKQ==",
+      "dependencies": {
+        "@kaicreator/dh-ext-data": "0.11.11",
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-data": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-data-0.11.11.tgz",
+      "integrity": "sha512-vPGuqalQyQXNwB5DGOb0IIG1TEcE4Md1vyzbv2JU87vcVLK/oAyQWo9DWRK6kFHN1Mj+EseXJFi8MoNnUn8R6A==",
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-document": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-document-0.11.11.tgz",
+      "integrity": "sha512-85APFqge4rHumFKEFYWf6brA4v7RS/YdF2+9onNKO0lzqRPX0gdTYrmY4bD3u2Yht32eajBjm7M5dfkshpqUpA==",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-evaluation": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-evaluation-0.11.11.tgz",
+      "integrity": "sha512-KEIUZEv/JhliT9X6n9XASA9Pj05yG7ayz8mN0jGWXM68DDGtlbikcUqkgJH4thO6P5fj0HAE3VKby92Xj+lzlg==",
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-evidence": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-evidence-0.11.11.tgz",
+      "integrity": "sha512-QaRWAEdKh2t1moICpNdJdBigJg1wgwjWcrnNuSzomwlL0IKzIvPB17yoGS7/e2veI8KHNjgKAd0LYTM90SK6kw==",
+      "dependencies": {
+        "@kaicreator/dh-ext-data": "0.11.11",
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-knowledge": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-knowledge-0.11.11.tgz",
+      "integrity": "sha512-jM8MHhwZVKaSDUQXLOYs+XhpAyRjZf1ntGkSqm0PuOLae1GI5g1zjDGvkjCniECSaGlPlvkAlc4Pp3b6+pbTnw==",
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-media": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-media-0.11.11.tgz",
+      "integrity": "sha512-TlSUcKo0X5fd7VlOSapQm7AFmtUXMglol5Ww3lBpGy/90dDgEUjyX0GF6Du3xucR6Dyty/ZaXtnUziS9kBPlCA==",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-model": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-model-0.11.11.tgz",
+      "integrity": "sha512-sDx7mIGGFeSetrg+s+4MelUGxW7EEmeI3GeVJjcb+FfU3DVhAj7W2z8qcEBlLVmG2sTJ79KXL6KhLnBCF/9knw==",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-network": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-network-0.11.11.tgz",
+      "integrity": "sha512-jHQlfxPFBgmHWZRwJJPX8o2AGu2poM9W8q3Z0BKhk9p+XivfxfGo0qN1uhMAXd3YUxMP8CqtdTqOka02H2cqGw==",
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-rule": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-rule-0.11.11.tgz",
+      "integrity": "sha512-0WqcGW7ULYDFQMMmRPY5Mqa+Q61ReiGw8Cl0AtJ1wfaZwE+1D+qz5mE7syKE+BDUkfgpJ0pdRKqXhCJrBj6sAg==",
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-solver": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-solver-0.11.11.tgz",
+      "integrity": "sha512-2vSVFSxMzjMRhcH3LW3K2nvP92hPUqVWcqL+yIqS1k7UxFtcb9gnE+v9JGnoQMhejPzd8n5g5jqW9Uloil1fsw==",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/dh-ext-text": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-dh-ext-text-0.11.11.tgz",
+      "integrity": "sha512-0iT+djgMjEzTi84QowpKEVK3WAe9195zw72T/SJH9q9nFFx9pnBKLqbTysJsZIqPBKirjyQxdyDGsRFvbdjtjg==",
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/domain-harness": {
+      "version": "0.11.11",
+      "resolved": "file:vendor/kaicreator-domain-harness-0.11.11.tgz",
+      "integrity": "sha512-mr+zV53uoW/1//2s9bC000YUph9nHrrsZ1wQsHK+0OJ6LRtISC3IFbb13LZOdPQ0Y7Sw9GS5k8lkCT/+ThOX9w==",
+      "bundleDependencies": [
+        "xstate"
+      ],
+      "dependencies": {
+        "@photostructure/sqlite": "2.5.0",
+        "xstate": "5.33.2-dh.1",
+        "yaml": "2.9.1"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "node_modules/@kaicreator/domain-harness/node_modules/xstate": {
+      "version": "5.33.2-dh.1",
+      "inBundle": true,
+      "license": "MIT",
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/xstate"
+      }
+    },
+    "node_modules/@photostructure/sqlite": {
+      "version": "2.5.0",
+      "resolved": "https://registry.npmjs.org/@photostructure/sqlite/-/sqlite-2.5.0.tgz",
+      "integrity": "sha512-ptFPi+81nkacAOi/IDn1K2KNnIgBABkG4qdbQIT1yeIjtCm96ofct+79iyqZm/Uc8Dz7q+kH7JZY5zu2C/ggcA==",
+      "cpu": [
+        "x64",
+        "arm64"
+      ],
+      "hasInstallScript": true,
+      "license": "MIT",
+      "os": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "dependencies": {
+        "node-addon-api": "8.9.2",
+        "node-gyp-build": "^4.8.4"
+      },
+      "engines": {
+        "node": ">=22"
+      }
+    },
+    "node_modules/node-addon-api": {
+      "version": "8.9.2",
+      "resolved": "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz",
+      "integrity": "sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==",
+      "license": "MIT",
+      "engines": {
+        "node": "^18 || ^20 || >= 21"
+      }
+    },
+    "node_modules/node-gyp-build": {
+      "version": "4.8.4",
+      "resolved": "https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.4.tgz",
+      "integrity": "sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==",
+      "license": "MIT",
+      "bin": {
+        "node-gyp-build": "bin.js",
+        "node-gyp-build-optional": "optional.js",
+        "node-gyp-build-test": "build-test.js"
+      }
+    },
+    "node_modules/yaml": {
+      "version": "2.9.1",
+      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
+      "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+      "license": "ISC",
+      "bin": {
+        "yaml": "bin.mjs"
+      },
+      "engines": {
+        "node": ">= 14.6"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/eemeli"
+      }
+    }
+  }
+}
