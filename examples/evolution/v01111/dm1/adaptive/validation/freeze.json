@@ -1,0 +1,183 @@
+{
+  "schema": "dh-r3-ac04-frozen-matched-eval/v1",
+  "source": "d56e2157cbba512de64b1f374956e8244f917230079688186cac06a56628c57d",
+  "pins": [
+    {
+      "file": "generator.mjs",
+      "sha256": "ec0932f9e8cae0b495d4ade90b9c3636339e66f8ae82b5b89cefd89fa3a07741"
+    },
+    {
+      "file": "make_fixtures.py",
+      "sha256": "21b3a302f014a4b333720928a13b3cac3c5ec94fe62585658a6218cca7aa1d54"
+    },
+    {
+      "file": "manifest.json",
+      "sha256": "e675eb8bd0dbda480bb6828b530402f83757a36f9bfd1824e7a115e08013c72a"
+    },
+    {
+      "file": "registry.json",
+      "sha256": "08cd2f45d9177d772a72ab97c867eded499ee92f014f47fd819676708427936b"
+    },
+    {
+      "file": "acceptance.json",
+      "sha256": "1fc6a2ce7fdedc881bb1f3ce59fb7dceccc35eed57309026a2f389418ff4d69d"
+    },
+    {
+      "file": "acceptance.json",
+      "sha256": "a42dceb0c10878e4af06d05bdb7ef19edce05baed50c799dfacdaac6a860b06b"
+    },
+    {
+      "file": "acceptance.json",
+      "sha256": "71d71dc64ce62481010600b0eaa78c4b302bc3ae853c5a6149ae17d5aa617991"
+    }
+  ],
+  "scopes": [
+    {
+      "scope": "tabular-risk",
+      "old": {
+        "id": "linear-85c65632aedfc80b",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "tabular-risk-01",
+        "artifactSha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "next": {
+        "id": "r3-tabular-risk-linear-3f69953f7412040a",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "6bbd0e83889e6cfaeaa64c06fb3cd4efa646eb877572c376328712677d663948",
+        "artifactSha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      }
+    },
+    {
+      "scope": "set-ranking",
+      "old": {
+        "id": "deep_sets-6161d1162235e7e0",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "next": {
+        "id": "deep_sets-65778a85f455bb8a",
+        "revision": "1",
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "scope": "r5.1.dm1.set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      }
+    },
+    {
+      "scope": "temporal-risk",
+      "old": {
+        "id": "gru-0b57bd9567a12410",
+        "revision": "1",
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+      },
+      "next": {
+        "id": "r3-temporal-risk-tree-f360ef300f598666",
+        "revision": "1",
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "812445c230b2d8a307190f11da61556f311e7ac6610874a4365f9ce99ba4e2a1",
+        "artifactSha256": "f360ef300f598666b095b19bcd90650d1b7e76ce4a815a58b118f50cf6db5749",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      }
+    },
+    {
+      "scope": "topology-dependency",
+      "old": {
+        "id": "gnn-1f359ad97e33ae4d",
+        "revision": "1",
+        "architecture": "gnn",
+        "schema": "dm1-topology-dependency/v1",
+        "scope": "r5.1.dm1.topology-dependency/v1",
+        "recipe": "topology-dependency-01",
+        "artifactSha256": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      },
+      "next": {
+        "id": "gnn-d6985858e427f4bb",
+        "revision": "1",
+        "architecture": "gnn",
+        "schema": "dm1-topology-dependency/v1",
+        "scope": "r5.1.dm1.topology-dependency/v1",
+        "recipe": "topology-dependency-01",
+        "artifactSha256": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83"
+      }
+    },
+    {
+      "scope": "queue-allocation",
+      "old": {
+        "id": "r2-queue-cart-24",
+        "revision": "1",
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.2.dm1.queue-allocation/v1",
+        "recipe": "r2-compatible-tree-cost-24",
+        "artifactSha256": "f9327779373965580b060dd43f7ac7d310b67e35bc5c7b3046843527bf7ccbea",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "next": {
+        "id": "r2-queue-cart-48",
+        "revision": "1",
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.2.dm1.queue-allocation/v1",
+        "recipe": "r2-compatible-tree-cost-48",
+        "artifactSha256": "040cc474b38a17de9135364865cc3e970d30b9a08bc478e513600d376e83e5fd",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      }
+    }
+  ],
+  "splits": {
+    "calibration": {
+      "split": "cal",
+      "start": 610,
+      "count": 8,
+      "queueSeed": 456
+    },
+    "development": {
+      "split": "dev",
+      "start": 710,
+      "count": 8,
+      "queueSeed": 457
+    },
+    "future": {
+      "split": "dev",
+      "start": 810,
+      "count": 8,
+      "queueSeed": 458
+    }
+  },
+  "variantsPerFamily": 5,
+  "gate": {
+    "metric": "mean expected regret on all legal cases",
+    "coverage": 1,
+    "hardViolations": 0,
+    "maxCalibrationRegret": 8,
+    "selection": "AC01 whole-route calibrated regret then declared work then measured wall; include DM0; learned-only sensitivity when DM0 unavailable",
+    "future": "no tuning or fit after freeze; repair and growth must show positive scoped regret gain or same-quality lower declared work; DM0 retained if stronger",
+    "composition": "AC01 already negative; no additional combination without positive comparative evidence",
+    "queue": "same public Python generator prefix, new fixed seeds and disjoint family names, deterministic forced/unavailable masks"
+  },
+  "training": "none; frozen existing artifacts only"
+}
