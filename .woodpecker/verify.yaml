@@ -69,6 +69,7 @@ clone:
         - .agents
         - docs/specs/domain-harness
         - docs/engineering
+        - docs/product/v0.11.11/r3
 steps:
   - name: verify
     image: bash

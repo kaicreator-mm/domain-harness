@@ -1,0 +1,1700 @@
+{
+  "status": "AC04_REPAIR_CONFIRMATION_PASS",
+  "freezeRef": "480a69b1d5a2e74e41c9ec14db5e7848383bbf37d4f8b85a09897c007975303a",
+  "initialFutureGain": 0,
+  "gain": 0.045191111658394886,
+  "metrics": {
+    "old": {
+      "cases": 80,
+      "coverage": 1,
+      "optimal": 71,
+      "meanRegret": 0.045191111658394886,
+      "actualModelCalls": 80,
+      "meanDeclaredWork": 1090,
+      "meanWallMs": 1.8457238250000014,
+      "illegal": 0
+    },
+    "next": {
+      "cases": 80,
+      "coverage": 1,
+      "optimal": 80,
+      "meanRegret": 0,
+      "actualModelCalls": 80,
+      "meanDeclaredWork": 1090,
+      "meanWallMs": 1.8096544749999819,
+      "illegal": 0
+    },
+    "dm0": {
+      "cases": 80,
+      "coverage": 1,
+      "optimal": 80,
+      "meanRegret": 0,
+      "actualModelCalls": 0,
+      "meanDeclaredWork": 193,
+      "meanWallMs": 1.6587210874999923,
+      "illegal": 0
+    },
+    "selected": {
+      "cases": 80,
+      "coverage": 1,
+      "optimal": 80,
+      "meanRegret": 0,
+      "actualModelCalls": 0,
+      "meanDeclaredWork": 193,
+      "meanWallMs": 1.626200949999997,
+      "illegal": 0
+    },
+    "learned": {
+      "cases": 80,
+      "coverage": 1,
+      "optimal": 80,
+      "meanRegret": 0,
+      "actualModelCalls": 80,
+      "meanDeclaredWork": 1090,
+      "meanWallMs": 1.744079162499998,
+      "illegal": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "tabular-risk/dev/910/0",
+      "family": "tabular-risk/dev/910",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.305441722369219,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/910/1",
+      "family": "tabular-risk/dev/910",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.4488936849195593,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/910/2",
+      "family": "tabular-risk/dev/910",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.368200029452229,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/910/3",
+      "family": "tabular-risk/dev/910",
+      "legal": [
+        "MONITOR",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.877851556222636,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "ASK",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/910/4",
+      "family": "tabular-risk/dev/910",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.4308434291011007,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/911/0",
+      "family": "tabular-risk/dev/911",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 6.405011942830455,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/911/1",
+      "family": "tabular-risk/dev/911",
+      "legal": [
+        "MONITOR",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 5.617811615245592,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "ASK",
+        "next": "ASK",
+        "dm0": "ASK",
+        "selected": "ASK",
+        "learned": "ASK"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/911/2",
+      "family": "tabular-risk/dev/911",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 6.757088012408647,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/911/3",
+      "family": "tabular-risk/dev/911",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 6.070692132402789,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/911/4",
+      "family": "tabular-risk/dev/911",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 7.241371120677895,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/912/0",
+      "family": "tabular-risk/dev/912",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.2822331910941838,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/912/1",
+      "family": "tabular-risk/dev/912",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 4.1483385941915465,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/912/2",
+      "family": "tabular-risk/dev/912",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.1842698237460043,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/912/3",
+      "family": "tabular-risk/dev/912",
+      "legal": [
+        "MONITOR",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.5483351474190323,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "ASK",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/912/4",
+      "family": "tabular-risk/dev/912",
+      "legal": [
+        "INSPECT"
+      ],
+      "expectedLoss": {
+        "INSPECT": 2
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/913/0",
+      "family": "tabular-risk/dev/913",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.5113917878468575,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/913/1",
+      "family": "tabular-risk/dev/913",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.1237849526469124,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/913/2",
+      "family": "tabular-risk/dev/913",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 0.9414616426412334,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/913/3",
+      "family": "tabular-risk/dev/913",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 0.9946425470059678,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/913/4",
+      "family": "tabular-risk/dev/913",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.2060947438071992,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/914/0",
+      "family": "tabular-risk/dev/914",
+      "legal": [
+        "MONITOR",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 0.7906202231040955,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/914/1",
+      "family": "tabular-risk/dev/914",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.1170599974237299,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/914/2",
+      "family": "tabular-risk/dev/914",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 0.9100271871615738,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/914/3",
+      "family": "tabular-risk/dev/914",
+      "legal": [
+        "INSPECT"
+      ],
+      "expectedLoss": {
+        "INSPECT": 2
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/914/4",
+      "family": "tabular-risk/dev/914",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 0.9350739507554244,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/915/0",
+      "family": "tabular-risk/dev/915",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 4.549214557845422,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/915/1",
+      "family": "tabular-risk/dev/915",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.097764747511082,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/915/2",
+      "family": "tabular-risk/dev/915",
+      "legal": [
+        "MONITOR",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.487128504073088,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "ASK",
+        "next": "ASK",
+        "dm0": "ASK",
+        "selected": "ASK",
+        "learned": "ASK"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/915/3",
+      "family": "tabular-risk/dev/915",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.4397865022295386,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/915/4",
+      "family": "tabular-risk/dev/915",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 4.328851551206472,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/916/0",
+      "family": "tabular-risk/dev/916",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.271289616862324,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/916/1",
+      "family": "tabular-risk/dev/916",
+      "legal": [
+        "INSPECT"
+      ],
+      "expectedLoss": {
+        "INSPECT": 2
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/916/2",
+      "family": "tabular-risk/dev/916",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.6447934499274772,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/916/3",
+      "family": "tabular-risk/dev/916",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.0789759503624325,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/916/4",
+      "family": "tabular-risk/dev/916",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.8444837143066297,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/917/0",
+      "family": "tabular-risk/dev/917",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 5.020026222278301,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/917/1",
+      "family": "tabular-risk/dev/917",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 5.098343923135789,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/917/2",
+      "family": "tabular-risk/dev/917",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 4.680203394751584,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/917/3",
+      "family": "tabular-risk/dev/917",
+      "legal": [
+        "MONITOR",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 5.917962921538641,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "ASK",
+        "next": "ASK",
+        "dm0": "ASK",
+        "selected": "ASK",
+        "learned": "ASK"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/917/4",
+      "family": "tabular-risk/dev/917",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 5.530453224667962,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/918/0",
+      "family": "tabular-risk/dev/918",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.5480421432174993,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/918/1",
+      "family": "tabular-risk/dev/918",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.4605802012887683,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/918/2",
+      "family": "tabular-risk/dev/918",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.8003172287343563,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/918/3",
+      "family": "tabular-risk/dev/918",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.4646920275756288,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/918/4",
+      "family": "tabular-risk/dev/918",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.3093804120710573,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/919/0",
+      "family": "tabular-risk/dev/919",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.745240829350481,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/919/1",
+      "family": "tabular-risk/dev/919",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 5.0476178121303406,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/919/2",
+      "family": "tabular-risk/dev/919",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.1882115031865683,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/919/3",
+      "family": "tabular-risk/dev/919",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.1948821282943576,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/919/4",
+      "family": "tabular-risk/dev/919",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 4.518226911967563,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/920/0",
+      "family": "tabular-risk/dev/920",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.0413538669734985,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/920/1",
+      "family": "tabular-risk/dev/920",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.8157317104163435,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/920/2",
+      "family": "tabular-risk/dev/920",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.2286412533948592,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/920/3",
+      "family": "tabular-risk/dev/920",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.4970061690891703,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/920/4",
+      "family": "tabular-risk/dev/920",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.3230061230920174,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/921/0",
+      "family": "tabular-risk/dev/921",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.0406968364354445,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/921/1",
+      "family": "tabular-risk/dev/921",
+      "legal": [
+        "MONITOR",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 5.109200156231674,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "ASK",
+        "next": "ASK",
+        "dm0": "ASK",
+        "selected": "ASK",
+        "learned": "ASK"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/921/2",
+      "family": "tabular-risk/dev/921",
+      "legal": [
+        "ASK"
+      ],
+      "expectedLoss": {
+        "ASK": 3
+      },
+      "actions": {
+        "old": "ASK",
+        "next": "ASK",
+        "dm0": "ASK",
+        "selected": "ASK",
+        "learned": "ASK"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/921/3",
+      "family": "tabular-risk/dev/921",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.9058108496348667,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/921/4",
+      "family": "tabular-risk/dev/921",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.5012118229143465,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/922/0",
+      "family": "tabular-risk/dev/922",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 6.753845662418103,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/922/1",
+      "family": "tabular-risk/dev/922",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 6.8676920441860965,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/922/2",
+      "family": "tabular-risk/dev/922",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 5.871856895836561,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/922/3",
+      "family": "tabular-risk/dev/922",
+      "legal": [
+        "INSPECT"
+      ],
+      "expectedLoss": {
+        "INSPECT": 2
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/922/4",
+      "family": "tabular-risk/dev/922",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 6.619110948379468,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/923/0",
+      "family": "tabular-risk/dev/923",
+      "legal": [
+        "MONITOR",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.1134560120754076,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/923/1",
+      "family": "tabular-risk/dev/923",
+      "legal": [
+        "INSPECT"
+      ],
+      "expectedLoss": {
+        "INSPECT": 2
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/923/2",
+      "family": "tabular-risk/dev/923",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 0.9561744964766499,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/923/3",
+      "family": "tabular-risk/dev/923",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.1187661329441103,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/923/4",
+      "family": "tabular-risk/dev/923",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.2029272916551363,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "MONITOR",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/924/0",
+      "family": "tabular-risk/dev/924",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 7.288752880645724,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/924/1",
+      "family": "tabular-risk/dev/924",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 6.669856546530026,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/924/2",
+      "family": "tabular-risk/dev/924",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 6.020387850199181,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/924/3",
+      "family": "tabular-risk/dev/924",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 7.043895772530093,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/924/4",
+      "family": "tabular-risk/dev/924",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 7.027239416381683,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/925/0",
+      "family": "tabular-risk/dev/925",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 2.2988752740291876,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/925/1",
+      "family": "tabular-risk/dev/925",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.5297124971201468,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/925/2",
+      "family": "tabular-risk/dev/925",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 1.8239867788995128,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "MONITOR",
+        "dm0": "MONITOR",
+        "selected": "MONITOR",
+        "learned": "MONITOR"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/925/3",
+      "family": "tabular-risk/dev/925",
+      "legal": [
+        "MONITOR",
+        "INSPECT",
+        "ASK"
+      ],
+      "expectedLoss": {
+        "MONITOR": 3.18353925701222,
+        "INSPECT": 2,
+        "ASK": 3
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    },
+    {
+      "id": "tabular-risk/dev/925/4",
+      "family": "tabular-risk/dev/925",
+      "legal": [
+        "INSPECT"
+      ],
+      "expectedLoss": {
+        "INSPECT": 2
+      },
+      "actions": {
+        "old": "INSPECT",
+        "next": "INSPECT",
+        "dm0": "INSPECT",
+        "selected": "INSPECT",
+        "learned": "INSPECT"
+      }
+    }
+  ],
+  "illegal": 0,
+  "actualModelCalls": 240,
+  "noFit": true,
+  "qualification": false
+}

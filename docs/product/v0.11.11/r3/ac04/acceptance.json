@@ -1,0 +1,1300 @@
+{
+  "schema": "dh-v01111-r3-ac04-acceptance/v1",
+  "status": "ACCEPT_SCOPED_FIVE_DOMAIN_FUTURE_VALIDATION",
+  "base": "5c3762a0efab6560a7cc0389ec3b438965611e71",
+  "actual": {
+    "domains": 5,
+    "calibrationCases": 200,
+    "developmentCases": 200,
+    "initialFutureCases": 200,
+    "additionalRepairFutureCases": 80,
+    "totalFutureCases": 280,
+    "nativeModelCalls": 2376,
+    "initialFutureModelCallsIncluded": true,
+    "futureAllRouteDM0Selected": 280,
+    "futureAllRouteOptimal": 280,
+    "hardViolations": 0,
+    "coverage": 1,
+    "newFits": 0,
+    "newAssets": 0,
+    "availableAssets": 60,
+    "productionAdopted": 0
+  },
+  "firstFreeze": {
+    "head": "049c417ef05b0931491b48d8c4f3d8531605d916",
+    "tree": "f526a37c0284fbda3f74783f4702381fcfa78665",
+    "sha256": "9b3c42c76ea8a13a920cc0b8c22f2f58fb7bbe74b754fa20fb235c2403883f78",
+    "resultSha256": "5e52ee864b2e78b472257ad261fd45e6ad355877826b243dac0afa8e9bb6ecbe",
+    "status": "AC04_SCOPED_FUTURE_HOLD"
+  },
+  "confirmationFreeze": {
+    "head": "acfa0b195d956d2c15c7f5726de9ac4d49190b09",
+    "tree": "ebdd953e50b8a3d88c5ae71f8ca6858ffdfb4d24",
+    "sha256": "b03a20d36169e89b97a07ecad5ae348e587ecff9214fc439d632625ea88576cd",
+    "resultSha256": "53c15576b45707cf994cfb40fb1460efc9c21d87d9af96e399ce0c8b29067847",
+    "status": "AC04_REPAIR_CONFIRMATION_PASS",
+    "additionalGroups": 16
+  },
+  "scopeSummary": [
+    {
+      "scope": "tabular-risk",
+      "calibration": {
+        "old": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 30,
+          "meanRegret": 0.15364351567342943,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 40,
+          "nativeCalls": 200,
+          "meanDeclaredWork": 1090,
+          "meanWallMs": 2.3954617249999957
+        },
+        "next": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 40,
+          "meanRegret": 0,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 40,
+          "nativeCalls": 200,
+          "meanDeclaredWork": 1090,
+          "meanWallMs": 1.5936633750000042
+        },
+        "dm0": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 40,
+          "meanRegret": 0,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 0,
+          "nativeCalls": 160,
+          "meanDeclaredWork": 193,
+          "meanWallMs": 1.4501413500000013
+        }
+      },
+      "development": {
+        "gain": 0.03515515242483429,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "next": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 35,
+            "meanRegret": 0.03515515242483429,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.75781417499999
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.801913624999989
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.4533442750000034
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.4723132749999934
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.503686424999995
+          }
+        }
+      },
+      "future": {
+        "gain": 0,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "next": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.5592920750000077
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.5104059499999836
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.5421974999999861
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.3305622250000113
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.6062673249999988
+          }
+        }
+      }
+    },
+    {
+      "scope": "set-ranking",
+      "calibration": {
+        "old": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 23,
+          "meanRegret": 0.133728812200322,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 40,
+          "nativeCalls": 200,
+          "meanDeclaredWork": 66114,
+          "meanWallMs": 1.4647258000000136
+        },
+        "next": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 24,
+          "meanRegret": 0.07927376532157807,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 40,
+          "nativeCalls": 200,
+          "meanDeclaredWork": 66114,
+          "meanWallMs": 1.3627205750000086
+        },
+        "dm0": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 40,
+          "meanRegret": 0,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 0,
+          "nativeCalls": 160,
+          "meanDeclaredWork": 193,
+          "meanWallMs": 1.232004674999979
+        }
+      },
+      "development": {
+        "gain": 0.0010986380109575117,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "next": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 26,
+            "meanRegret": 0.0843517588425435,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 66114,
+            "meanWallMs": 2.204387974999963
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 27,
+            "meanRegret": 0.083253120831586,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 66114,
+            "meanWallMs": 1.6401028999999994
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.3846379500000239
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.3924343500000305
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 27,
+            "meanRegret": 0.083253120831586,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 66114,
+            "meanWallMs": 1.5490061000000197
+          }
+        }
+      },
+      "future": {
+        "gain": 0.06227792073240984,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "next": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 23,
+            "meanRegret": 0.2076371286465879,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 66114,
+            "meanWallMs": 1.7671693499999948
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 24,
+            "meanRegret": 0.14535920791417806,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 66114,
+            "meanWallMs": 1.5274015250000161
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.6215352749999965
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.3813265249999858
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 24,
+            "meanRegret": 0.14535920791417806,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 66114,
+            "meanWallMs": 1.685932549999984
+          }
+        }
+      }
+    },
+    {
+      "scope": "temporal-risk",
+      "calibration": {
+        "old": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 34,
+          "meanRegret": 0.12472242045668325,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 40,
+          "nativeCalls": 200,
+          "meanDeclaredWork": 66114,
+          "meanWallMs": 1.411584574999995
+        },
+        "next": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 40,
+          "meanRegret": 0,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 40,
+          "nativeCalls": 200,
+          "meanDeclaredWork": 1090,
+          "meanWallMs": 1.3568405750000125
+        },
+        "dm0": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 40,
+          "meanRegret": 0,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 0,
+          "nativeCalls": 160,
+          "meanDeclaredWork": 193,
+          "meanWallMs": 2.04387722499996
+        }
+      },
+      "development": {
+        "gain": 0.17048665030945043,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "next": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 33,
+            "meanRegret": 0.17048665030945043,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 66114,
+            "meanWallMs": 2.1239304000000403
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.5579863250000359
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.3547933249999915
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.4064393999999538
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.5722056499999097
+          }
+        }
+      },
+      "future": {
+        "gain": 0,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "next": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 66114,
+            "meanWallMs": 1.5863413749999382
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.488785750000011
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.3235102499999585
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.392277950000016
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 1090,
+            "meanWallMs": 1.57804835000004
+          }
+        }
+      }
+    },
+    {
+      "scope": "topology-dependency",
+      "calibration": {
+        "old": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 23,
+          "meanRegret": 0.3795934946562382,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 40,
+          "nativeCalls": 200,
+          "meanDeclaredWork": 524866,
+          "meanWallMs": 1.4794947000000775
+        },
+        "next": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 22,
+          "meanRegret": 0.38109635924722796,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 40,
+          "nativeCalls": 200,
+          "meanDeclaredWork": 524866,
+          "meanWallMs": 1.4571237250000422
+        },
+        "dm0": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 40,
+          "meanRegret": 0,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 0,
+          "nativeCalls": 160,
+          "meanDeclaredWork": 193,
+          "meanWallMs": 1.195149074999972
+        }
+      },
+      "development": {
+        "gain": -0.014405927208091418,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "old": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 22,
+            "meanRegret": 0.31973942016012974,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 524866,
+            "meanWallMs": 1.6506561499999635
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 22,
+            "meanRegret": 0.33414534736822116,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 524866,
+            "meanWallMs": 1.5892047499999762
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.4301335249999512
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.4022273749998704
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 22,
+            "meanRegret": 0.31973942016012974,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 524866,
+            "meanWallMs": 1.803918950000093
+          }
+        }
+      },
+      "future": {
+        "gain": 0.0013932950287349755,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "old": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 18,
+            "meanRegret": 0.46985889899126165,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 524866,
+            "meanWallMs": 1.5378420749998896
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 18,
+            "meanRegret": 0.4684656039625267,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 524866,
+            "meanWallMs": 1.5053738500000464
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.5692070499999544
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.5146445750000566
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 18,
+            "meanRegret": 0.46985889899126165,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 40,
+            "nativeCalls": 200,
+            "meanDeclaredWork": 524866,
+            "meanWallMs": 1.6446768749999592
+          }
+        }
+      }
+    },
+    {
+      "scope": "queue-allocation",
+      "calibration": {
+        "old": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 27,
+          "meanRegret": 0.21559530000000002,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 107,
+          "nativeCalls": 334,
+          "meanDeclaredWork": 3012,
+          "meanWallMs": 1.3666545500000893
+        },
+        "next": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 27,
+          "meanRegret": 0.22603852500000002,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 107,
+          "nativeCalls": 334,
+          "meanDeclaredWork": 3012,
+          "meanWallMs": 1.3558782250000831
+        },
+        "dm0": {
+          "cases": 40,
+          "complete": 40,
+          "coverage": 1,
+          "illegal": 0,
+          "optimal": 40,
+          "meanRegret": 0,
+          "abstain": 0,
+          "reject": 0,
+          "failed": 0,
+          "actualModelCalls": 0,
+          "nativeCalls": 160,
+          "meanDeclaredWork": 193,
+          "meanWallMs": 1.1300764499999105
+        }
+      },
+      "development": {
+        "gain": -0.20660284999999995,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "old": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 31,
+            "meanRegret": 0.33084205000000005,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 107,
+            "nativeCalls": 334,
+            "meanDeclaredWork": 3012,
+            "meanWallMs": 1.7486219499999607
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 26,
+            "meanRegret": 0.5374449,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 107,
+            "nativeCalls": 334,
+            "meanDeclaredWork": 3012,
+            "meanWallMs": 1.5981325999999627
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.2438840749999371
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.4031852000000753
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 31,
+            "meanRegret": 0.33084205000000005,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 107,
+            "nativeCalls": 334,
+            "meanDeclaredWork": 3012,
+            "meanWallMs": 1.8156436749999785
+          }
+        }
+      },
+      "future": {
+        "gain": -0.018903299999999984,
+        "choices": {
+          "all": {
+            "dm0": 40
+          },
+          "learned": {
+            "old": 40
+          }
+        },
+        "arms": {
+          "old": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 33,
+            "meanRegret": 0.13756250000000003,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 107,
+            "nativeCalls": 334,
+            "meanDeclaredWork": 3012,
+            "meanWallMs": 1.8203682499999787
+          },
+          "next": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 33,
+            "meanRegret": 0.15646580000000002,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 107,
+            "nativeCalls": 334,
+            "meanDeclaredWork": 3012,
+            "meanWallMs": 1.5099113499999248
+          },
+          "dm0": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.3006108749999157
+          },
+          "all": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 40,
+            "meanRegret": 0,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 0,
+            "nativeCalls": 160,
+            "meanDeclaredWork": 193,
+            "meanWallMs": 1.3967574249999415
+          },
+          "learned": {
+            "cases": 40,
+            "complete": 40,
+            "coverage": 1,
+            "illegal": 0,
+            "optimal": 33,
+            "meanRegret": 0.13756250000000003,
+            "abstain": 0,
+            "reject": 0,
+            "failed": 0,
+            "actualModelCalls": 107,
+            "nativeCalls": 334,
+            "meanDeclaredWork": 3012,
+            "meanWallMs": 1.5980193999999073
+          }
+        }
+      }
+    }
+  ],
+  "repairConfirmation": {
+    "metrics": {
+      "old": {
+        "cases": 80,
+        "coverage": 1,
+        "optimal": 71,
+        "meanRegret": 0.045191111658394886,
+        "actualModelCalls": 80,
+        "meanDeclaredWork": 1090,
+        "meanWallMs": 1.8457238250000014,
+        "illegal": 0
+      },
+      "next": {
+        "cases": 80,
+        "coverage": 1,
+        "optimal": 80,
+        "meanRegret": 0,
+        "actualModelCalls": 80,
+        "meanDeclaredWork": 1090,
+        "meanWallMs": 1.8096544749999819,
+        "illegal": 0
+      },
+      "dm0": {
+        "cases": 80,
+        "coverage": 1,
+        "optimal": 80,
+        "meanRegret": 0,
+        "actualModelCalls": 0,
+        "meanDeclaredWork": 193,
+        "meanWallMs": 1.6587210874999923,
+        "illegal": 0
+      },
+      "selected": {
+        "cases": 80,
+        "coverage": 1,
+        "optimal": 80,
+        "meanRegret": 0,
+        "actualModelCalls": 0,
+        "meanDeclaredWork": 193,
+        "meanWallMs": 1.626200949999997,
+        "illegal": 0
+      },
+      "learned": {
+        "cases": 80,
+        "coverage": 1,
+        "optimal": 80,
+        "meanRegret": 0,
+        "actualModelCalls": 80,
+        "meanDeclaredWork": 1090,
+        "meanWallMs": 1.744079162499998,
+        "illegal": 0
+      }
+    },
+    "gain": 0.045191111658394886,
+    "initialGain": 0,
+    "combinedOldOptimal": 111,
+    "combinedNewOptimal": 120,
+    "combinedCases": 120
+  },
+  "verification": {
+    "strictTS": "PASS rebuilt exact core and four Ext packages",
+    "targetedLint": "PASS",
+    "extModelTests": "15/15",
+    "testLogSha256": "84011eb2497a9ef837662ce558f55bf4ab9778a1e70a435d2a1fad163d25e984",
+    "files": {
+      "examples/evolution/v01111/dm1/adaptive/validation/README.md": "8d6d928dad998dbf289373de62cc056187270525c6897902d22b7fa4121c67dc",
+      "examples/evolution/v01111/dm1/adaptive/validation/freeze.json": "9b3c42c76ea8a13a920cc0b8c22f2f58fb7bbe74b754fa20fb235c2403883f78",
+      "examples/evolution/v01111/dm1/adaptive/validation/repair-confirmation.mjs": "8a069b6d415ffafe6b82e1efebadbbbef2c53ee0ddccf245b15cfb8e48823e25",
+      "examples/evolution/v01111/dm1/adaptive/validation/repair-freeze.json": "b03a20d36169e89b97a07ecad5ae348e587ecff9214fc439d632625ea88576cd",
+      "examples/evolution/v01111/dm1/adaptive/validation/verify.mjs": "d56e2157cbba512de64b1f374956e8244f917230079688186cac06a56628c57d",
+      "docs/product/v0.11.11/r3/ac04/initial-result.json": "5e52ee864b2e78b472257ad261fd45e6ad355877826b243dac0afa8e9bb6ecbe",
+      "docs/product/v0.11.11/r3/ac04/repair-result.json": "53c15576b45707cf994cfb40fb1460efc9c21d87d9af96e399ce0c8b29067847",
+      ".woodpecker/verify.yaml": "9a86ca290da1f0cf8fdd7222df48d03bc201955a141b3bae0e97f39408772e55",
+      "packages/ext-model/tests/adaptive-validation.test.mjs": "6498290ed627eec2c21c339938029c9a8c6166b404d81f23889fd7e0f52c1baf"
+    }
+  },
+  "attempts": [
+    {
+      "id": "AC04-01",
+      "job": "job_01M9Y5RA3R009ANBM87D1RQ3H2",
+      "result": "FAIL lint unused import/local; no inference or future generated."
+    },
+    {
+      "id": "AC04-02",
+      "job": "job_01M9Y5RPZF00SV5GXSZMQZHJAR",
+      "result": "PASS lint and immutable five-scope freeze pushed before inference."
+    },
+    {
+      "id": "AC04-03",
+      "job": "job_01M9Y5S92R00PD6TJJGJB6NY0Q",
+      "result": "HOLD initial actual 2136 model calls. Five-scope future 200/200 DM0 optimum, temporal same quality lower reservation, tabular incumbent and derived tie 40/40; strict positive repair gain not met."
+    },
+    {
+      "id": "AC04-04",
+      "job": "job_01M9Y5VCY80015M7M3PEFZNVW5",
+      "result": "FAIL local dependency symlink expired due to temporary workspace cleanup; confirmation future not read."
+    },
+    {
+      "id": "AC04-05",
+      "job": "job_01M9Y5W69Y00B37MCGVH1WHMHP",
+      "result": "FAIL exact sparse core build missing yaml/sqlite; no future read."
+    },
+    {
+      "id": "AC04-06",
+      "job": "job_01M9Y5X6Q100F6WC4Q4N33VE25",
+      "result": "PASS locked offline runtime dependency restoration, exact core/Ext build, all three R2 runtime hashes match, retained initial HOLD and pushed one-shot follow-up freeze before inference."
+    },
+    {
+      "id": "AC04-07",
+      "job": "job_01M9Y5Y6K500NA69V0SVMFXNTH",
+      "result": "PASS 80 fresh tabular cases, 240 model calls, original 71/80 vs derived 80/80, positive regret gain unchanged gate; initial tie retained."
+    },
+    {
+      "id": "AC04-08",
+      "job": "job_01M9Y60M5400J374TEXNSFSFVP",
+      "result": "PASS target lint, all 15 Ext Model tests incl actual repair replay, five-scope evidence exact hash, scoped CI sparse receipt path; removed only untracked generated JS from failed build."
+    }
+  ],
+  "experience": [
+    "Disjoint future groups can tie even when discovery/calibration/development show genuine repair gains; preserve initial HOLD and use only one pre-frozen confirmation with unchanged artifacts and gate.",
+    "Whole-route calibrated selection picked strong DM0 in every future case; retain negative queue regression and mixed graph evidence, no forced learned promotion or combination.",
+    "Temporal CART retains same quality as GRU on initial future group at substantially lower declared reservation; declared work is not actual compute or latency.",
+    "Queue action-level model calls must be counted separately from one route invocation.",
+    "Temporary host files can expire; restore exact source/locked dependency versions, verify runtime hashes, and record failure/recovery."
+  ],
+  "limitations": [
+    "Same-author public synthetic generator with disjoint future families; no independent blind business or production qualification. The additional tabular group is sequential confirmation after a tie, not the original preplanned group; both remain visible.",
+    "No composition gain established; AC01 negative retained. No model fitting or future tuning. No external effects or adoption.",
+    "Full external five-scope replay requires Python and the exact public queue generator in full checkout; mandatory Node-only regression replays actual repair and verifies immutable initial five-scope result. AC05 must complete installed SDK/Ext regression and exact full CI."
+  ]
+}
