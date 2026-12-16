@@ -1,0 +1,105 @@
+{
+  "schema": "dh-v01111-r3-ac00-acceptance/v1",
+  "status": "ACCEPT_SCOPED_SHARED_ADAPTIVE_CONTRACTS",
+  "base": "4637afce198d196ac705ba4afee2457e395b0617",
+  "r2Base": "4127adcaab03fef5fd2233848ce4d7acd4876f1a",
+  "inventory": {
+    "manifestSha256": "e675eb8bd0dbda480bb6828b530402f83757a36f9bfd1824e7a115e08013c72a",
+    "available": 58,
+    "originalRecovered": 56,
+    "newCompatibleReplacements": 2,
+    "unrecoveredOriginalHold": 2,
+    "technicalGroups": 17,
+    "actualWeightAndCompiledRuntimeDigestsMatched": 58,
+    "newCalibrationClaims": 0
+  },
+  "verification": {
+    "strictTypeScript": "5.9.3",
+    "node": "24.21.0",
+    "tests": {
+      "new": 8,
+      "existing": 3,
+      "passed": 11,
+      "failed": 0
+    },
+    "targetedLint": "PASS",
+    "catalog": {
+      "packages": 12,
+      "newRuntimeValues": 5,
+      "newTypes": 13,
+      "totalRuntimeValues": 62,
+      "priorExtModelEntriesUnchanged": true,
+      "generatedExactExtModelRow": "PASS"
+    },
+    "finalTestsLogSha256": "c40d53f822d959e0f2d3fa059c43dcbb070eb8d900f076e68121e14f94b21b8c",
+    "files": {
+      "packages/ext-model/src/adaptive/contracts/index.ts": "118cbf434738b5227f7fdbf9fe3d37e34e16e2ea0655720010877f4cb766fc73",
+      "packages/ext-model/src/index.ts": "f1fdeeb3199028d03e42325042b2f23d2bfa40c51e88aec6403018872a204905",
+      "packages/ext-model/tests/adaptive-contracts.test.mjs": "8fdda164c2e5c3cf0c62f14d67c70a3ea34b2b0b3c2198956378a596756b372b",
+      "packages/ext-model/README.md": "822d92c1579922968d4bed3139d02dbdb6e42cba57a0ecd528cb9908e3f2778d",
+      "packages/ext-model/SKILL.md": "c94d0a00360200385ba130b11825eec52e8a716d05d1d6262d2a2dfe45f5bd48",
+      "docs/engineering/DomainHarness_EXT_CAPABILITIES.json": "618a018adb574b4e24afa522cb420c97040b11c78193fde624f86222a15326d5",
+      "packages/ext-model/dist/adaptive/contracts/index.js": "31254d84e5315abacf6dd2a81860c42ff8fc68ebb8c0e586187c83ea71317e3e",
+      "packages/ext-model/dist/adaptive/contracts/index.d.ts": "e879333d41eae01fdb1b398891230c1733808c65d43227cee8a455fd8b99b173"
+    }
+  },
+  "attempts": [
+    {
+      "id": "AC00-01",
+      "job": "job_01M9Y345TD00TNM8JGZCWK7GB7",
+      "result": "PASS native DAG activation, 20 nodes/23 edges; historical14 closed."
+    },
+    {
+      "id": "AC00-02",
+      "job": "job_01M9Y36RM100BBX8FJARTWCBMW",
+      "result": "PASS sparse exact base and offline strict compile."
+    },
+    {
+      "id": "AC00-03",
+      "job": "job_01M9Y3A4V9000SZ605JBAYPEKQ",
+      "result": "FAIL strict TS implicit any caused by Array.isArray narrowing; fix callback annotation."
+    },
+    {
+      "id": "AC00-04",
+      "job": "job_01M9Y3AP3Y00MWJ1M0GGH0EZ7R",
+      "result": "PASS exact keys, bounded snapshot before manifest map, full plan validation on feedback."
+    },
+    {
+      "id": "AC00-05",
+      "job": "job_01M9Y3CAN400RX373FYX8QYZSS",
+      "result": "PASS initial 11 tests; add full-population denominator contract."
+    },
+    {
+      "id": "AC00-06",
+      "job": "job_01M9Y3DPFN002Z7SKW60CY5SY1",
+      "result": "PASS 11 tests; exact candidate projection, actual executed prefixes and fallback reason, budget overrun flag, reject quality derivation from unverified observation."
+    },
+    {
+      "id": "AC00-07",
+      "job": "job_01M9Y3EX0V00BJA0EZ6CFKBBTY",
+      "result": "Catalog generated delta PASS; offline npm install fails ENOTCACHED @eslint/js index."
+    },
+    {
+      "id": "AC00-08",
+      "job": "job_01M9Y3FKP8008M0N9W8NFKW2TN",
+      "result": "PASS restore dev dependencies using exact lockfile with irrelevant workspaces omitted; offline lint and strict compilation."
+    },
+    {
+      "id": "AC00-09",
+      "job": "job_01M9Y3GQ7C00Q6QRNKD27FJK14",
+      "result": "PASS final 11 tests, 58 actual weights and compiled runtime pins in 17 technical scoped groups, 2 original HOLD, exact locked generated model catalog row, lint and diff check."
+    }
+  ],
+  "experience": [
+    "Full-population assessment identity and coverage floor prevent comparing incompatible or selectively covered calibration populations. Evidence authenticity still belongs to trusted host.",
+    "Candidate projection must be pinned separately from input schema; equal shape does not prove equivalent projection.",
+    "Aggregate primary/fallback/guard resources before execution; only explicitly admitted abstain/pre-effect unavailable may fall back. Store observed trace and overrun, not hidden success.",
+    "Separate canonical descriptor identity from authorization, actual quality, actual execution and training. Use native Workflow ledger and existing R1 lifecycle in later nodes.",
+    "Lockfile-based offline install can recover cached tarballs even when registry packuments are absent."
+  ],
+  "limitations": [
+    "Contract tests are structural/synthetic, not actual adaptive execution or calibration. Inventory groups are technical descriptors only; no invented domain role qualification. AC01 must bind trusted host projections/authority/evidence/currentness and enforce actual native limits.",
+    "AC02 implements actual external training and export; AC03 actual observation, evidence dedup/conflict handling and authorized lifecycle; AC04 new data validation; AC05 full exact CI and clean installation.",
+    "No new fit, V100 use, protected reference or production/release."
+  ]
+}

@@ -52,3 +52,6 @@ export type {TemporalModelConfig,TemporalRiskInput} from './specialized/temporal
 
 export {SpecializedModelRole,createOperatorRole,createPolicyRole,createStateEstimationRole,createSimulationRole,createEvaluationRole} from './specialized/roles/index.js';
 export type {ModelRoleKind,RoleAuthority,ModelRoleResult,ModelRoleContract} from './specialized/roles/index.js';
+
+export {pinAdaptiveProfile,pinAdaptiveManifest,pinAdaptivePlan,pinAdaptiveFeedback,pinAdaptiveDerivation} from './adaptive/contracts/index.js';
+export type {AdaptiveBudget,AdaptiveProjection,AdaptiveAssessment,AdaptiveDomainProfile,AdaptiveCalibration,AdaptiveCandidate,AdaptivePin,AdaptiveManifest,AdaptiveStep,AdaptivePlan,AdaptiveFeedback,AdaptiveFeedbackReceipt,AdaptiveDerivationRequest} from './adaptive/contracts/index.js';

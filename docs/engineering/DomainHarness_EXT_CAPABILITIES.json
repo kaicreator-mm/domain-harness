@@ -388,6 +388,58 @@
       "skill": "packages/ext-model/SKILL.md",
       "exports": [
         {
+          "name": "AdaptiveAssessment",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveBudget",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveCalibration",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveCandidate",
+          "kind": "type"
+        },
+        {
+          "name": "AdaptiveDerivationRequest",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveDomainProfile",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveFeedback",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveFeedbackReceipt",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveManifest",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptivePin",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptivePlan",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveProjection",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveStep",
+          "kind": "interface"
+        },
+        {
           "name": "CandidateScores",
           "kind": "type"
         },
@@ -732,6 +784,41 @@
         {
           "name": "createTCNModelElement",
           "kind": "value"
+        },
+        {
+          "name": "pinAdaptiveDerivation",
+          "kind": "function",
+          "signatures": [
+            "(profile: AdaptivePin<AdaptiveDomainProfile>, feedback: AdaptivePin<AdaptiveFeedbackReceipt>, raw: AdaptiveDerivationRequest): AdaptivePin<AdaptiveDerivationRequest>"
+          ]
+        },
+        {
+          "name": "pinAdaptiveFeedback",
+          "kind": "function",
+          "signatures": [
+            "(profile: AdaptivePin<AdaptiveDomainProfile>, manifest: AdaptivePin<AdaptiveManifest>, plan: AdaptivePin<AdaptivePlan>, raw: AdaptiveFeedback): AdaptivePin<AdaptiveFeedbackReceipt>"
+          ]
+        },
+        {
+          "name": "pinAdaptiveManifest",
+          "kind": "function",
+          "signatures": [
+            "(profile: AdaptivePin<AdaptiveDomainProfile>, raw: readonly AdaptiveCandidate[]): AdaptivePin<AdaptiveManifest>"
+          ]
+        },
+        {
+          "name": "pinAdaptivePlan",
+          "kind": "function",
+          "signatures": [
+            "(profile: AdaptivePin<AdaptiveDomainProfile>, manifest: AdaptivePin<AdaptiveManifest>, raw: AdaptivePlan): AdaptivePin<AdaptivePlan>"
+          ]
+        },
+        {
+          "name": "pinAdaptiveProfile",
+          "kind": "function",
+          "signatures": [
+            "(raw: AdaptiveDomainProfile): AdaptivePin<AdaptiveDomainProfile>"
+          ]
         },
         {
           "name": "rankVectors",
