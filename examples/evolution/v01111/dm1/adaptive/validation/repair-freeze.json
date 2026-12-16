@@ -1,0 +1,78 @@
+{
+  "schema": "dh-r3-ac04-one-shot-repair-confirmation/v1",
+  "source": "8a069b6d415ffafe6b82e1efebadbbbef2c53ee0ddccf245b15cfb8e48823e25",
+  "initialResultSha256": "5e52ee864b2e78b472257ad261fd45e6ad355877826b243dac0afa8e9bb6ecbe",
+  "initialFreeze": "20b271f281ff3de83d4dd73d6bf666e831f2d6ccc956051b658e6a6d26b77a16",
+  "reason": "original future group tied 40/40; one separately frozen confirmation, not replacement or tuning",
+  "scope": "tabular-risk",
+  "models": {
+    "old": {
+      "id": "linear-85c65632aedfc80b",
+      "revision": "1",
+      "architecture": "linear",
+      "schema": "dm1-tabular-model/v1",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-01",
+      "artifactSha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+      "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+    },
+    "next": {
+      "id": "r3-tabular-risk-linear-3f69953f7412040a",
+      "revision": "1",
+      "architecture": "linear",
+      "schema": "dm1-tabular-model/v1",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "6bbd0e83889e6cfaeaa64c06fb3cd4efa646eb877572c376328712677d663948",
+      "artifactSha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+      "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+    }
+  },
+  "split": {
+    "split": "dev",
+    "start": 910,
+    "count": 16,
+    "variants": 5
+  },
+  "calibration": {
+    "old": {
+      "evidenceRef": "a047d0e33e88818166c0dc9254a9d8d776a25a0abd7e2a6a27e3127de834d001",
+      "populationSha256": "ba97d26f3acbc7540b7745bc852b8fbe4e7d41654341ff9149dc9f4b06664adf",
+      "splitSha256": "17051946dcd27044cf8a5477fa3414064311a19aca74feca3575dab574867944",
+      "assessmentId": "policy",
+      "total": 40,
+      "covered": 40,
+      "value": 0.15364351567342943,
+      "measuredWallMs": 2.3954617249999957,
+      "measuredWorkUnits": 1090
+    },
+    "next": {
+      "evidenceRef": "4b2cff7460f4c9cb837e958abdce3e3edd181e71565f7e32ecd418a69173eb3b",
+      "populationSha256": "ba97d26f3acbc7540b7745bc852b8fbe4e7d41654341ff9149dc9f4b06664adf",
+      "splitSha256": "17051946dcd27044cf8a5477fa3414064311a19aca74feca3575dab574867944",
+      "assessmentId": "policy",
+      "total": 40,
+      "covered": 40,
+      "value": 0,
+      "measuredWallMs": 1.5936633750000042,
+      "measuredWorkUnits": 1090
+    },
+    "dm0": {
+      "evidenceRef": "4b2cff7460f4c9cb837e958abdce3e3edd181e71565f7e32ecd418a69173eb3b",
+      "populationSha256": "ba97d26f3acbc7540b7745bc852b8fbe4e7d41654341ff9149dc9f4b06664adf",
+      "splitSha256": "17051946dcd27044cf8a5477fa3414064311a19aca74feca3575dab574867944",
+      "assessmentId": "policy",
+      "total": 40,
+      "covered": 40,
+      "value": 0,
+      "measuredWallMs": 1.4501413500000013,
+      "measuredWorkUnits": 193
+    }
+  },
+  "gate": {
+    "positiveMeanRegretGain": true,
+    "coverage": 1,
+    "illegal": 0
+  },
+  "noFit": true,
+  "maximumAdditionalGroups": 1
+}
