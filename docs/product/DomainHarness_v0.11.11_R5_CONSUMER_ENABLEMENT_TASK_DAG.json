@@ -1,0 +1,215 @@
+{
+  "schema": "dh-v01111-r5-task-dag/v1",
+  "version": "0.11.11",
+  "revision": "R5",
+  "ads": "4.18.0",
+  "status": "DESIGN_CANDIDATE_NOT_ACTIVE",
+  "parent": 1938,
+  "versionMaster": 1848,
+  "seriesMaster": 1563,
+  "base": {
+    "head": "be3cd443de36e57ad4586a35bc8c7200674e478b",
+    "tree": "45e0518a037698596cd08b29c1687d9a8d1dfe73",
+    "priorTaskCount": 26,
+    "priorTaskClosed": 26,
+    "priorEdges": 31,
+    "ci": {
+      "issue": 1923,
+      "status": "SUCCESS",
+      "pipeline": 3509,
+      "tests": 571,
+      "passed": 566,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "nodes": [
+    {
+      "id": "A01",
+      "issue": 1939,
+      "priority": "P0",
+      "deps": [
+        1930
+      ],
+      "write": [
+        "docs/product/v0.11.11/r5/a01/",
+        "consumer-kit/distribution/"
+      ],
+      "gate": "Exact R4 pack provenance and immutable 13-package identity/manifest, actual clean SDK-only and selective Ext installs, pinned dependency and rollback path. Approved private registry only with verified permission and no collision; otherwise byte-verified tarball distribution and explicit registry status."
+    },
+    {
+      "id": "A02",
+      "issue": 1940,
+      "priority": "P0",
+      "deps": [
+        1939,
+        1941,
+        1943
+      ],
+      "write": [
+        "consumer-kit/templates/",
+        "docs/product/v0.11.11/r5/a02/"
+      ],
+      "gate": "3/3 actual runnable independently installed templates; Minimal SDK-only, Standard optional Ext, Evolution existing asset/feedback flow; tests, minimal configs and Woodpecker setup, no workspace fallback."
+    },
+    {
+      "id": "A03",
+      "issue": 1941,
+      "priority": "P0",
+      "deps": [
+        1930
+      ],
+      "write": [
+        "consumer-kit/skills/",
+        "docs/product/v0.11.11/r5/a03/"
+      ],
+      "gate": "10/10 standalone construction Skills + root routing, exact references to all relevant installed component Skills and real examples. Explicit build steps, output, stopping conditions, verification and negative guidance. No hypothetical API."
+    },
+    {
+      "id": "A04",
+      "issue": 1942,
+      "priority": "P0",
+      "deps": [
+        1930
+      ],
+      "write": [
+        "consumer-kit/guides/integration/",
+        "docs/product/v0.11.11/r5/a04/"
+      ],
+      "gate": "3 real source-level pilot boundary plans, baseline witness and rollback; no mandatory redesign or changes to default branch."
+    },
+    {
+      "id": "A05",
+      "issue": 1943,
+      "priority": "P0",
+      "deps": [
+        1930
+      ],
+      "write": [
+        "consumer-kit/assets/",
+        "docs/product/v0.11.11/r5/a05/"
+      ],
+      "gate": "Reusable schema and validator, example metadata for knowledge/model/data/recipe/tool/evidence/experience; exact provenance and purpose/scope/authority/split status, reject malformed or unjustified adoption, reuse current asset catalog."
+    },
+    {
+      "id": "A06",
+      "issue": 1944,
+      "priority": "P1",
+      "deps": [
+        1939,
+        1943
+      ],
+      "write": [
+        "consumer-kit/evolution/",
+        "docs/product/v0.11.11/r5/a06/"
+      ],
+      "gate": "Real installed reference using existing model and cache, route selection, evidence, feedback, finite external derivation handoff and next-run authorized rollback; no new fit or universal qualification."
+    },
+    {
+      "id": "A07",
+      "issue": 1945,
+      "priority": "P1",
+      "deps": [
+        1939,
+        1943
+      ],
+      "write": [
+        "consumer-kit/evaluation/",
+        "docs/product/v0.11.11/r5/a07/"
+      ],
+      "gate": "Executable domain baseline/contract check, fixed denominator, output/evidence/cost report, classify malformed/UNKNOWN/REJECT/authority/budget and rollback outcomes; strong native comparator."
+    },
+    {
+      "id": "A08",
+      "issue": 1946,
+      "priority": "P0",
+      "deps": [
+        1940,
+        1942,
+        1944,
+        1945
+      ],
+      "write": [
+        "consumer-kit/README.md",
+        "docs/product/v0.11.11/r5/a08/",
+        "docs/product/DomainHarness_v0.11.x_VERSION_ROADMAP.md",
+        "explicitly scoped consumer pilot branches if authorized"
+      ],
+      "gate": "Three representative existing project consumers, actual source+baseline+SDK/Ext installed invocation and independent result check, no default-path change. Consolidate evidence for 3 templates,10 Skills, all prep tasks; actual exact final CI and canonical version branch CAS. Report missing permissions/LLM evidence separately; no fabricated project or LLM benchmark, no public release."
+    }
+  ],
+  "edges": [
+    [
+      1930,
+      1939
+    ],
+    [
+      1939,
+      1940
+    ],
+    [
+      1941,
+      1940
+    ],
+    [
+      1943,
+      1940
+    ],
+    [
+      1930,
+      1941
+    ],
+    [
+      1930,
+      1942
+    ],
+    [
+      1930,
+      1943
+    ],
+    [
+      1939,
+      1944
+    ],
+    [
+      1943,
+      1944
+    ],
+    [
+      1939,
+      1945
+    ],
+    [
+      1943,
+      1945
+    ],
+    [
+      1940,
+      1946
+    ],
+    [
+      1942,
+      1946
+    ],
+    [
+      1944,
+      1946
+    ],
+    [
+      1945,
+      1946
+    ]
+  ],
+  "cumulative": {
+    "nodes": 34,
+    "edges": 46,
+    "closedAtCandidate": 26
+  },
+  "sharedWritePolicy": "A01/A03/A04/A05 disjoint parallel roots. A02/A06/A07 share read-only published contracts from their prerequisites. Only A08 writes final root kit guide and roadmap, updates canonical version train after verified exact final CI. Cross-repo changes isolated, explicit scope only.",
+  "remainingQualifications": [
+    1876,
+    1887,
+    1499
+  ],
+  "implementationAdmission": false
+}
