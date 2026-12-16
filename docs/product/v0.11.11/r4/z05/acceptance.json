@@ -1,0 +1,77 @@
+{
+  "schema": "dh-v01111-r4-z05-acceptance/v1",
+  "status": "ACCEPT_SCOPED_KNOWN_EXPERIENCE_CONSOLIDATION",
+  "base": "17327bd48708e7a0a48c44eed3d5a0242c1b07e8",
+  "actual": {
+    "namedExperienceLocators": 217,
+    "v01111ReceiptLocators": 46,
+    "otherEvidenceLocators": 574,
+    "uniqueSourceLocators": 781,
+    "v01111ExplicitAttemptReferences": 194,
+    "issueReceiptBackfillRecords": 8,
+    "methodCards": 12,
+    "historicalKnownContext": 1202,
+    "historicalDirectStatusOrContext": 110,
+    "historicalSourceReportedOnly": 1092,
+    "historicalReferenceOnly": 0,
+    "historicalRawRechecks": 0,
+    "newModelCalls": 0,
+    "newFits": 0,
+    "protectedPayloadReads": 0
+  },
+  "verification": {
+    "inventory": "PASS exact Git tree 781 unique source locators; 13 stage records; existing synthesis and 1202 historical contexts reconciled, no denominator inflation",
+    "receiptAttemptPointers": "PASS 194 source+pointer unique refs, exact canonical record digests; not distinct jobs",
+    "backfill": "PASS 8 records from 11 actual observed issue bodies, digest verification; supplements prior receipts",
+    "methodCards": "PASS 12 decision cards and immutable evidence paths",
+    "deterministicRebuild": "PASS",
+    "boundary": "PASS no new raw status or model quality claim; 1092 source-reported and unknown unreferenced/local gaps explicit",
+    "fullCI": "DEFERRED #1923",
+    "files": {
+      "docs/product/v0.11.11/r4/z05/build-experience-index.py": "98cf0c89479e6cc40862a6a2be312b3207d38d1dfd09ceed1728dd2531126b2b",
+      "docs/product/v0.11.11/r4/z05/experience-index.json": "defb52673d537c1e549a14e464bb68cf2ab68ebde16af55bf7bf7db51de79fda",
+      "docs/product/v0.11.11/r4/z05/issue-receipt-backfill.json": "69a37c70e13556b53fed2b0ebe910403b3693392e1be2e5d912e71ed4d674e1e",
+      "docs/product/v0.11.11/r4/z05/method-cards.json": "c2e505d9382351f3ab6c4d75713a75bdb06baed810ae9a8789d86efe6def2d51",
+      "docs/product/v0.11.11/r4/z05/README.md": "366f56a609fe46450b4c0804ed605fda489cf15123be42e7fdf2cd27af647a14"
+    },
+    "checkLogSha256": "14a9874881b4b5d05b51cafd18ad4a90fe94c87eda00b7bf0b4aaa55e5e8b2b3"
+  },
+  "attempts": [
+    {
+      "id": "Z05-01",
+      "result": "PASS exact head, initial experience/attempt/ledger locator discovery and task claim."
+    },
+    {
+      "id": "Z05-02",
+      "result": "PASS historical ledger/source-index and method registry counts verified, scope distinction preserved."
+    },
+    {
+      "id": "Z05-03",
+      "job": "job_01M9YE9G0700F6X9WD2QBPCDRT",
+      "result": "PASS bounded scoped receipt inspection, 1202 historical contexts, 110 direct or context and 1092 source-reported. Output required cursor continuation; no model execution."
+    },
+    {
+      "id": "Z05-04",
+      "result": "PASS actual 11 GitHub issue comments retrieved and hashed, 8 CI experience supplement records, previous exact CI positives and infra negatives."
+    },
+    {
+      "id": "Z05-05",
+      "job": "job_01M9YEDTEY00KMAY0V5J2R2DYH",
+      "result": "PASS deterministic index generation, 781 unique source refs and 194 explicit receipt pointers, 12 actionable method cards."
+    },
+    {
+      "id": "Z05-06",
+      "result": "PASS regenerated exact content, source-pointer uniqueness, issue comment hash comparison, evidence boundaries and handoff guide; no historical raw payload reread."
+    }
+  ],
+  "experience": [
+    "Separate evidence-locator coverage, attempt-reference coverage, known historical context, and directly verified raw status; never add overlapping denominators.",
+    "Record post-preflight CI attempts in a supplement rather than edit tested historical receipts. Source reports and observed direct checks retain distinct evidence tiers.",
+    "Methods must contain trigger, action, contraindication and verification with exact source; no generic success narratives. Unknown or unavailable history remains explicit."
+  ],
+  "limitations": [
+    "Locator coverage is filename plus explicit scoped receipt and stage/source-index enumeration, not universal discovery of every job ever run. Source groups and attempt references can overlap, counts are not additive or unique execution counts.",
+    "No historical training, inference, protected data or raw archived log opened; only exact metadata and explicit scoped receipt attempts. No new raw historical job status claim. Issue receipts are observed source reports of prior direct checks, not fresh CI logs.",
+    "No new raw verification of 1092 source-reported contexts. Unknown unreferenced/local/expired attempts outside known denominator, so no claim of universal complete history. Historical R1 CI supplements overlap prior receipts; no fresh runs. Z06 handles final version promotion and remaining obligations."
+  ]
+}

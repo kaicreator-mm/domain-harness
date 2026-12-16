@@ -1,0 +1,170 @@
+{
+  "schema": "dh-r4-z05-issue-receipt-backfill/v1",
+  "sourceComments": [
+    {
+      "issue": 1885,
+      "comment": 7738243631,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1885#issuecomment-7738243631",
+      "bodySha256": "3365f43edce93c06e48b18dc9dd10f80316961377f496540a53a37888347ce14"
+    },
+    {
+      "issue": 1885,
+      "comment": 7738419440,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1885#issuecomment-7738419440",
+      "bodySha256": "f71e74ab802a646fa121a131cdac1a686149c043396455d17bcd881f3b1faf17"
+    },
+    {
+      "issue": 1885,
+      "comment": 7738491213,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1885#issuecomment-7738491213",
+      "bodySha256": "89375255f5422e952de46b62599f3e863128f41293e2bdd4768ebcd32d3c1c0c"
+    },
+    {
+      "issue": 1885,
+      "comment": 7738649567,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1885#issuecomment-7738649567",
+      "bodySha256": "a9c4e294b88ac866cf790f4faeab15ca0241217d1649bd58a1eb295c2233f2e6"
+    },
+    {
+      "issue": 1907,
+      "comment": 7753655766,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1907#issuecomment-7753655766",
+      "bodySha256": "499bf79c4e9b2184367db88e8da14ad11fe729a0cee40a7e69f974bfcfece872"
+    },
+    {
+      "issue": 1907,
+      "comment": 7753663664,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1907#issuecomment-7753663664",
+      "bodySha256": "ae29317ed3b67ad688f29781336440b2d56b7a7093f7dfa0f42b094338063cdf"
+    },
+    {
+      "issue": 1907,
+      "comment": 7753923670,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1907#issuecomment-7753923670",
+      "bodySha256": "7adb3b9ffa8824cf92dfbee8f2cdc0ea74401b8353b891993d09278ccf4b89a8"
+    },
+    {
+      "issue": 1915,
+      "comment": 7755833461,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1915#issuecomment-7755833461",
+      "bodySha256": "49a4b9946801cf1557dac482ae25d6906681390b4f695839181bdae67f5ae163"
+    },
+    {
+      "issue": 1915,
+      "comment": 7756011844,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1915#issuecomment-7756011844",
+      "bodySha256": "8ad95fb3cede744999030038cdc2fdc1348834b321c52dc44e54c86191455162"
+    },
+    {
+      "issue": 1915,
+      "comment": 7756490455,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1915#issuecomment-7756490455",
+      "bodySha256": "6c8cb5247d5fdfb7091366f83adaa41bafda720229686aba5112dce35ac7c6f8"
+    },
+    {
+      "issue": 1915,
+      "comment": 7756494677,
+      "source": "https://github.com/kaicreator-mm/domain-harness/issues/1915#issuecomment-7756494677",
+      "bodySha256": "793cad5201bb00c98ce6c1c5be02e57e9ce3b0fca533c9751d5ca44687119934"
+    }
+  ],
+  "records": [
+    {
+      "id": "R1-M05-CI3489",
+      "status": "FAILED_TRANSPORT",
+      "sourceComments": [
+        7738243631
+      ],
+      "observation": "Clone git reset exit128 TLS unexpected EOF fetching unchanged promisor SKILL.md object; verify skipped.",
+      "lesson": "Separate clone/transport failure from test failure; preserve exact evidence and TLS checks.",
+      "evidenceTier": "OBSERVED_EXACT_ISSUE_RECEIPT_OF_HISTORICAL_EXECUTION",
+      "newExecution": false
+    },
+    {
+      "id": "R1-M05-CI3490",
+      "status": "FAILED_FINAL_CONSUMER",
+      "sourceComments": [
+        7738419440,
+        7738491213
+      ],
+      "observation": "Clone and normal build/tests/SDK-only passed; final Ext consumer exact-tree input read failed outside sparse checkout.",
+      "lesson": "Use minimal exact-byte input mirror, verify original tree blob and SHA256; avoid broad sparse checkout or test-phase remote fetch.",
+      "evidenceTier": "OBSERVED_EXACT_ISSUE_RECEIPT_OF_HISTORICAL_EXECUTION",
+      "newExecution": false
+    },
+    {
+      "id": "R1-M05-CI3491",
+      "status": "SUCCESS_EXACT_CI",
+      "sourceComments": [
+        7738491213,
+        7738649567
+      ],
+      "observation": "Exact 7e926806980ee39be9303fba6e95a52152de1319, clone and verify exit0; 45 inputs and all13 installed packages.",
+      "lesson": "Require actual HEAD/TREE and log evidence; preserve earlier negatives and optional skips.",
+      "evidenceTier": "OBSERVED_EXACT_ISSUE_RECEIPT_OF_HISTORICAL_EXECUTION",
+      "newExecution": false
+    },
+    {
+      "id": "R2-ME05-CI3492",
+      "status": "FAILED_TRANSPORT",
+      "sourceComments": [
+        7753655766,
+        7753663664
+      ],
+      "observation": "Clone sparse reset failed exit128 TLS EOF; exact candidate unchanged.",
+      "lesson": "Use exact-SHA retry, not source churn or weakened test gates. Drive Logs/domain-harness/3492/failure.log historical locator.",
+      "evidenceTier": "OBSERVED_EXACT_ISSUE_RECEIPT_OF_HISTORICAL_EXECUTION",
+      "newExecution": false
+    },
+    {
+      "id": "R2-ME05-CI3493",
+      "status": "SUCCESS_EXACT_CI",
+      "sourceComments": [
+        7753663664,
+        7753923670
+      ],
+      "observation": "Same SHA 4127adcaab03fef5fd2233848ce4d7acd4876f1a retry success, all13 install, 58 actual models. Log decode first hit null record then recovered.",
+      "lesson": "Distinguish raw log null entries and actual exit status; verify tested tree; exact retry preserves trace.",
+      "evidenceTier": "OBSERVED_EXACT_ISSUE_RECEIPT_OF_HISTORICAL_EXECUTION",
+      "newExecution": false
+    },
+    {
+      "id": "R3-AC05-04",
+      "status": "BLOCKED_CI_INFRASTRUCTURE",
+      "sourceComments": [
+        7755833461
+      ],
+      "observation": "#3500 pending started0, no Agent TCP connection; stale earlier pipelines, Server active; admin API401.",
+      "lesson": "Diagnose scheduling independently from code. Do not start high-load Agent on jump host or alter shared DB.",
+      "evidenceTier": "OBSERVED_EXACT_ISSUE_RECEIPT_OF_HISTORICAL_EXECUTION",
+      "newExecution": false
+    },
+    {
+      "id": "R3-AC05-05",
+      "status": "BLOCKED_CI_INFRASTRUCTURE",
+      "sourceComments": [
+        7756011844
+      ],
+      "observation": "Recheck zero Agent connection; local recovery handoff registered, not dispatched.",
+      "lesson": "Avoid duplicate CI retry while Agent absent; keep exact pending SHA and handoff scope.",
+      "evidenceTier": "OBSERVED_EXACT_ISSUE_RECEIPT_OF_HISTORICAL_EXECUTION",
+      "newExecution": false
+    },
+    {
+      "id": "R3-AC05-06",
+      "status": "SCOPED_CI_DEFERRED",
+      "sourceComments": [
+        7756490455,
+        7756494677
+      ],
+      "observation": "Owner temporarily deferred CI; local installed preflight passed, exact scoped integrated; #1923 remains open.",
+      "lesson": "Separate engineering closure from final verification and release; no fake CI success.",
+      "evidenceTier": "OBSERVED_EXACT_ISSUE_RECEIPT_OF_HISTORICAL_EXECUTION",
+      "newExecution": false
+    }
+  ],
+  "limits": [
+    "Supplement existing receipts; not distinct new jobs or fresh raw log checks. R1 may overlap prior ledger entries. R2/R3 post-preflight CI results are recorded separately without mutating old exact receipts.",
+    "Issue text captured and hashed, no credentials or underlying log/data payload included."
+  ]
+}

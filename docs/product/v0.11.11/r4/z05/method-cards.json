@@ -1,0 +1,142 @@
+{
+  "schema": "dh-v011x-final-method-cards/v1",
+  "scope": "Decision-oriented guidance; historical evidence scoped; not new approval",
+  "cards": [
+    {
+      "id": "M01-NATIVE-FIRST",
+      "trigger": "领域规则充分且可解释时",
+      "method": "先建立确定性 DM0 和强对照；学习模型仅处理确有剩余价值的任务。",
+      "avoid": "不要用弱规则基线制造模型收益，也不要以预测替代硬约束。",
+      "verification": "比较同一场景的合法性、效用、成本；保留全路由 DM0 优胜证据。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/r3/ac04/acceptance.json",
+        "docs/product/v0.11.11/r2/me04/acceptance.json"
+      ]
+    },
+    {
+      "id": "M02-SPLIT-AND-REUSE",
+      "trigger": "已有模拟数据或计划扩充训练时",
+      "method": "以场景族隔离 train/cal/dev/future；先索引真实已有数据、用途和准入，只有实际缺口才补。",
+      "avoid": "目标数量不等于交付；候选、训练槽、重放计数不得相加；已暴露数据不称盲测。",
+      "verification": "核对源、族、split、用途收据和固定分母；保留未准入状态。",
+      "evidencePaths": [
+        "examples/evolution/decision-model/r59-final-convergence/existing-data-first-reuse-batch.json",
+        "docs/product/v0.11.11/r4/z03/acceptance.json"
+      ]
+    },
+    {
+      "id": "M03-FEATURE-CONTRACT",
+      "trigger": "领域派生或加载已训练资产时",
+      "method": "固定完整投影及特征顺序、模型/schema/recipe/runtime SHA；使用简单且机制相关的特征优先验证。",
+      "avoid": "宽度相同不意味着语义相同；不能把兼容替代当原权重恢复。",
+      "verification": "核对实际 artifact 和 runtime digest、精确投影、cal/dev 及独立合法性守卫。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/r3/ac02/acceptance.json",
+        "docs/product/v0.11.11/r4/z03/acceptance.json"
+      ]
+    },
+    {
+      "id": "M04-BOUNDED-FIT",
+      "trigger": "确有新能力、质量或成本缺口时",
+      "method": "冻结数据、配方、资源限额和评价；外部有限训练；按内容键复用已成功 fit 并验证 reload。",
+      "avoid": "避免无证据的全模型重训、大规模笛卡尔搜索、先消费 future 再修模型。",
+      "verification": "验证实际更新、权重摘要、重载、真实原生消费和独立对照；失败与预算停止保留。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/r3/ac02/acceptance.json",
+        "examples/evolution/decision-model/r58-design/l01-recipe-and-production-handoff.json"
+      ]
+    },
+    {
+      "id": "M05-COMPARABLE-ROUTES",
+      "trigger": "直接模型、组合、确定性方案竞争时",
+      "method": "按完整路线身份、同人口同评价校准、覆盖、预算和成本比较；同质时优先低成本。",
+      "avoid": "不可将单组件分数授权给完整组合；不因更多模型推断提升。",
+      "verification": "真实模型调用计数、实际弃权、非法路线拒绝、强 DM0 与组合对照。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/r3/ac01/acceptance.json",
+        "docs/product/v0.11.11/r3/ac04/acceptance.json"
+      ]
+    },
+    {
+      "id": "M06-AUTHORITY-OUTCOMES",
+      "trigger": "工作流对外部效果或不完整信息作决策时",
+      "method": "授权/当前性/业务硬守卫由宿主独立验证；区分文件 kind SUCCEEDED、Workflow status COMPLETE、Durable kind accepted。",
+      "avoid": "拒绝或 UNKNOWN 不等于成功，不把模型输出或摘要当授权；不盲重试效果。",
+      "verification": "实际 denied/stale/unavailable/guard/预算负向；终态校验需要 managed control。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/r4/z02/acceptance.json",
+        "docs/product/v0.11.11/r4/z04/acceptance.json",
+        "docs/product/v0.11.11/m02/integration/receipt.json"
+      ]
+    },
+    {
+      "id": "M07-FEEDBACK-LIFECYCLE",
+      "trigger": "真实反馈提示修复或增长时",
+      "method": "观察真实 outcome，绑定 run/plan/facts/input/profile/manifest；验证去重后提出 KEEP/SWITCH/DERIVE 等，采用和回滚独立授权。",
+      "avoid": "不允许伪造反馈、全局 active 指针覆盖在途调用或结构 pin 代替事实。",
+      "verification": "旧任务保持旧资产，后续才切换；保留回滚及冲突/未观察负例。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/r3/ac03/acceptance.json",
+        "docs/product/v0.11.11/r4/z04/acceptance.json"
+      ]
+    },
+    {
+      "id": "M08-NEGATIVE-RESULT",
+      "trigger": "回归、持平、成本增长或首次 HOLD 时",
+      "method": "保留原冻结、结果及适用条件，明确失败原因证据等级；仅有限预冻结补充验证，不覆盖原负结果。",
+      "avoid": "不将 graph/set mixed 或 queue 负结果写成胜利；避免挑选样本或虚报训练收益。",
+      "verification": "检查初始 HOLD 与后续独立组结果并存，比较实际效用与声明工作量而非虚称速度。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/r3/ac04/acceptance.json",
+        "docs/product/v0.11.11/r2/me04/acceptance.json",
+        "examples/evolution/decision-model/r58-design/experience-recovery-negative-causal-refinement-01.json"
+      ]
+    },
+    {
+      "id": "M09-DM2-DM3-BOUNDARY",
+      "trigger": "语义理解、报告生成或教师协助时",
+      "method": "DM2 结构语义/分类，DM3 生成；逐用途绑定 exact model/scope/contract，优先复用既有 recipe 和证据。",
+      "avoid": "不把技术 fit 或生成格式正确等同真实质量；不外推到全领域或重启未准入训练。",
+      "verification": "使用对应原始负结果、scope 资格、实际模型比较和当前用途限制。",
+      "evidencePaths": [
+        "examples/evolution/decision-model/r58-design/l01-recipe-and-production-handoff.json",
+        "examples/evolution/decision-model/r59-final-convergence/delivery-ledger.json"
+      ]
+    },
+    {
+      "id": "M10-SKILL-PROGRESSIVE",
+      "trigger": "LLM 或 Coding Agent 要使用 SDK/Ext 时",
+      "method": "按安装包版本和任务读取具体 Skill；真实根导出、成员签名、构造/借用/factory 边界及运行例。",
+      "avoid": "不加载全部115叶、不猜深导入或构造器；确定性路由测试不是 LLM 评测。",
+      "verification": "仓外包安装、摘要、实际根、引用解析、缺失包/错误符号/歧义负例及最小消费者。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/r4/z02/acceptance.json",
+        "docs/product/v0.11.11/r4/z04/acceptance.json"
+      ]
+    },
+    {
+      "id": "M11-EXACT-CI-RECOVERY",
+      "trigger": "构建、网络、稀疏检出或 Agent 失败时",
+      "method": "分离基础设施、编译、测试、实际安装阶段；精确 SHA 重试，最小显式输入镜像，真实日志验证。",
+      "avoid": "不通过降门槛、盲重复、启动跳板机重负载或修改共享队列掩盖问题。",
+      "verification": "使用 M05/ME05 历史 exact CI 和 AC05 暂缓收据；未运行不得报 PASS。",
+      "evidencePaths": [
+        "docs/product/v0.11.11/m05/delivery-ledger.json",
+        "docs/product/v0.11.11/r2/me05/pool-preflight.json",
+        "docs/product/v0.11.11/r3/ac05/preflight.json"
+      ]
+    },
+    {
+      "id": "M12-EXPERIENCE-EVIDENCE",
+      "trigger": "每次尝试和历史补录时",
+      "method": "保存实际任务、身份、观测、结果、原因/不确定性、经验及证据；按直接证据与来源报告分级，去重并保留缺口。",
+      "avoid": "不能把历史报告写为新日志核验；不虚构未知尝试数或因果，不重复历史实验。",
+      "verification": "检查已知分母、直接与来源报告分区、明确源定位与原负结果。",
+      "evidencePaths": [
+        "examples/evolution/decision-model/r59-final-convergence/experience-overlay-reconciliation-01.json",
+        "examples/evolution/decision-model/r58-design/experience-recovery-batch-39-final-verification.json",
+        "docs/product/v0.11.11/r4/z03/acceptance.json"
+      ]
+    }
+  ]
+}
