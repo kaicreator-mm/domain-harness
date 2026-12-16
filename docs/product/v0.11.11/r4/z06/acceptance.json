@@ -339,6 +339,10 @@
     {
       "id": "Z06-04",
       "result": "Final documentation-only handoff and evidence archive; promotion/closure readback appended to issue after actual completion, no self-referential SHA in committed receipt."
+    },
+    {
+      "id": "Z06-05",
+      "result": "First documentation commit omitted five local verification .log files under repository ignore rules. Verified every referenced file digest, explicitly added only the five short PASS summaries and updated receipt; no runtime or test changes."
     }
   ],
   "limits": [

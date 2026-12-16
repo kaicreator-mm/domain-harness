@@ -1,0 +1,1 @@
+{"status": "EVOLUTION_ASSETS_CHECK_PASS", "models": 60, "scopeCount": 11, "architectures": 9, "historicalBatches": 8, "plans": 12, "sourceOnly": 6, "pinnedSources": 107, "roles": ["DM0", "DM1", "DM2", "DM3", "common"], "holds": 2, "protectedDataReads": 0, "newFits": 0}
