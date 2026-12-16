@@ -1,0 +1,81 @@
+{
+  "status": "CONSTRUCTION_SKILLS_EXTERNAL_PASS",
+  "skills": 10,
+  "componentLinks": 58,
+  "singleLeafSelections": 10,
+  "negativeCases": 5,
+  "rows": [
+    {
+      "id": "domain-analysis",
+      "links": 4,
+      "selected": "dh-core-read-json",
+      "sdkOnly": "FOUND",
+      "missingOptional": 0
+    },
+    {
+      "id": "domain-architecture",
+      "links": 5,
+      "selected": "dh-core-workflow-element",
+      "sdkOnly": "PARTIAL",
+      "missingOptional": 1
+    },
+    {
+      "id": "component-selection",
+      "links": 6,
+      "selected": "dh-core-bounded-expression-element",
+      "sdkOnly": "PARTIAL",
+      "missingOptional": 2
+    },
+    {
+      "id": "element-development",
+      "links": 5,
+      "selected": "dh-core-workflow-element",
+      "sdkOnly": "FOUND",
+      "missingOptional": 0
+    },
+    {
+      "id": "workflow-development",
+      "links": 6,
+      "selected": "dh-core-workflow-element",
+      "sdkOnly": "FOUND",
+      "missingOptional": 0
+    },
+    {
+      "id": "knowledge-construction",
+      "links": 7,
+      "selected": "dh-ext-data-validate-record",
+      "sdkOnly": "PARTIAL",
+      "missingOptional": 4
+    },
+    {
+      "id": "model-specialization",
+      "links": 7,
+      "selected": "dh-ext-model-create-linear-model-element",
+      "sdkOnly": "PARTIAL",
+      "missingOptional": 5
+    },
+    {
+      "id": "domain-evolution",
+      "links": 7,
+      "selected": "dh-ext-model-pin-adaptive-profile",
+      "sdkOnly": "PARTIAL",
+      "missingOptional": 7
+    },
+    {
+      "id": "domain-testing",
+      "links": 5,
+      "selected": "dh-ext-evaluation-classification-metrics",
+      "sdkOnly": "PARTIAL",
+      "missingOptional": 4
+    },
+    {
+      "id": "legacy-integration",
+      "links": 6,
+      "selected": "dh-core-workflow-element",
+      "sdkOnly": "PARTIAL",
+      "missingOptional": 2
+    }
+  ],
+  "workspaceFallback": false,
+  "llmBenchmark": false
+}

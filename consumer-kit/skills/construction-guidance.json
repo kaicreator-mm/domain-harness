@@ -1,0 +1,290 @@
+[
+  {
+    "id": "domain-analysis",
+    "title": "领域分析与最小闭环",
+    "trigger": "新领域、接入目标尚未明确；需要从需求提取可验证任务。",
+    "inputs": "真实业务目标、领域对象与状态、现有入口和样例、已知规则、事实来源与权限、可接受的失败。",
+    "output": "domain-brief.md：对象/状态、任务输入输出、合法性、事实来源、基线、UNKNOWN/ASK 边界、固定验收案例和不做事项。",
+    "steps": [
+      "选择一个高频且有实际入口的任务，列出真实输入、输出及外部效果；仅把业务语义留在领域侧。",
+      "区分观测事实、推断、待澄清和授权；找出现有确定性规则/算法，优先构建 DM0 基线。",
+      "写出至少一个合法案例、非法案例和信息不足案例；定义可独立判定的结果与成本，不以模型分数替代事实。",
+      "以最小报价示例为参照：领域持有价格和数量规则，文件解析与 Workflow 由 SDK 提供；在实际项目中用授权目录而非示例常量。"
+    ],
+    "avoid": "不要先选模型或设计全领域图谱；无真实业务来源时只能标为技术 fixture，不称实际领域验证。",
+    "verify": "明确输入来源、业务合法性、真实入口及固定验收；没有足够规则或事实则 ASK/UNKNOWN，缺少权限则停止。",
+    "refs": [
+      "readJson",
+      "resolveEvidence",
+      "InteractionElement",
+      "StandardWorkflowSession"
+    ],
+    "witness": "examples/domain-app/v01111-final/sdk-only.mjs",
+    "next": [
+      "domain-architecture",
+      "domain-testing"
+    ],
+    "intent": "分析领域对象和核心任务"
+  },
+  {
+    "id": "domain-architecture",
+    "title": "领域 Harness 架构",
+    "trigger": "领域 brief 已明确，需要选择工程结构、运行边界和依赖。",
+    "inputs": "domain-brief、现有项目入口、团队/部署约束、SDK 安装清单及可选 Ext。",
+    "output": "architecture.md 与最小项目结构：领域合同、Workflow、适配器、测试、资产引用、版本依赖和责任边界。",
+    "steps": [
+      "简单场景保留一个 package；多个独立模块才使用 Git monorepo，按领域合同、执行、外部适配与评价划分，避免空模块。",
+      "从 A01 精确 tarball 安装开始，只选择必要 Ext；使用公共根入口，不依赖 SDK 源码树。",
+      "领域负责业务状态、事实、权限、守卫、反馈；SDK 负责原生运行及结果合同。模型或外部工具通过显式边界，不直连业务效果。",
+      "持久任务才使用 store；复杂可调整区域才引入绑定和区域。先实现一条端到端路径，再依据真实需求扩展。"
+    ],
+    "avoid": "不创建第二套 Workflow 调度器、通用 Agent 或跨领域全局模型指针；不为简单需求预先引入 DM1–DM3。",
+    "verify": "外部消费者实际安装、调用、验证；职责归属清楚，缺失 Ext 明确报不可用，SDK-only 不加载可选包。",
+    "refs": [
+      "WorkflowElement",
+      "StandardWorkflowSession",
+      "ClientWorkflowStoreElement",
+      "ExternalWorkflowElement",
+      "SourceEvidenceElement"
+    ],
+    "witness": "examples/domain-app/v01111-final/README.md",
+    "next": [
+      "component-selection",
+      "workflow-development"
+    ],
+    "intent": "设计领域架构与工程结构"
+  },
+  {
+    "id": "component-selection",
+    "title": "组件选择与组合",
+    "trigger": "已确定任务，但不确定哪一个 SDK 或 Ext 组件可以完成。",
+    "inputs": "具体任务、已安装包版本、输入输出与资源约束、权威事实和效果边界。",
+    "output": "component-plan.json（任务、包名、公开 symbol、Skill ID、用途、失败处理、可选替代）。",
+    "steps": [
+      "读取已安装 SDK 根 Skill 或对应 Ext 包根 SKILL.md；在实际 index 中用 package+symbol 定位叶文件，不能凭名称猜测。",
+      "先判断是否可用 DM0 完成：有限表达式、规则、查询或求解器；需要模型时再读实际角色/模型声明。",
+      "用本目录 resolve.mjs 查询选中建设 Skill 的对应叶文件；按场景选择一两项阅读，不必将所有推荐载入上下文。",
+      "检查真实获取方式：abstract 继承、factory 获得、borrowed 来自 root，公开构造器按 d.ts。对比输入、输出与边界后才调用。"
+    ],
+    "avoid": "不猜构造器、深导入、未知 symbol 或将缺失包自动安装；不混淆相似度、业务事实和授权。",
+    "verify": "包实际版本0.11.11、叶摘要及路径正确，真实 public root 导入；未知/缺失结果显式处理，最小调用通过。",
+    "refs": [
+      "BoundedExpressionElement",
+      "BoundedQueryElement",
+      "solveResourceSchedule",
+      "TypedDecisionElement",
+      "ModelElement",
+      "createLinearModelElement"
+    ],
+    "witness": "examples/domain-app/v01111-final/lookup.mjs",
+    "next": [
+      "element-development",
+      "workflow-development"
+    ],
+    "intent": "选择组件并检查实际接口"
+  },
+  {
+    "id": "element-development",
+    "title": "封装领域专项 Element",
+    "trigger": "已有算法、规则、数据查询或外部工具，需要形成可复用领域能力。",
+    "inputs": "现有函数/工具真实签名、输入输出 schema、授权和资源约束、成功/失败基线。",
+    "output": "领域组件或函数、显式类型及守卫、对照测试、领域 Skill；保留原实现引用。",
+    "steps": [
+      "尽量复用现有纯函数；只有共享状态、生命周期或组合合同确实需要时才新增领域 Element。",
+      "明确纯计算与实际外部效果；先封装同步或异步可信函数，输入验证、错误分类和输出验证分开。",
+      "需要 Workflow 复用时继承真实 WorkflowElement 并实现 run；可调整区域仅通过可信 bindWorkflowFunction 和实际 root 运行；外部 CLI/HTTP 适配器使用可信 executable/URL、限额和 signal。",
+      "编写与旧算法相同输入的结果对照，再增加非法输入/异常；关闭资源、保存真实失败，不吞掉 UNKNOWN。"
+    ],
+    "avoid": "不要封装任意模型生成 shell 命令、任意代码或虚假成功；不要为每个 DTO 新建 Element。",
+    "verify": "真实 public API、领域合同与原算法等价，失败传播；工具参数由宿主验证，效果与授权单独核验。",
+    "refs": [
+      "WorkflowElement",
+      "bindWorkflowFunction",
+      "CliElement",
+      "HttpElement",
+      "TypedDecisionElement"
+    ],
+    "witness": "examples/domain-app/v01111-final/sdk-only.mjs",
+    "next": [
+      "workflow-development",
+      "domain-testing"
+    ],
+    "intent": "封装已有算法为领域 Element"
+  },
+  {
+    "id": "workflow-development",
+    "title": "领域 Workflow 实施",
+    "trigger": "有明确领域任务和组件，需要组合执行、结果验证、交互或持久化。",
+    "inputs": "领域任务、合法性规则、已选组件、可信上下文与预算、终态定义。",
+    "output": "可执行原生 Workflow、测试、作用域与资源设置、终态处理和恢复规则。",
+    "steps": [
+      "用已验证报价示例实现一条原生路径；WorkflowElement 是抽象合同，StandardWorkflowSession.run 提供真实 root。",
+      "有终态校验的 managed Workflow 传显式 current、knowledge、limits 和 executionFlow；按实际 call/step/depth/work 设额度。",
+      "通过 root.invokeOutcome 等实际接口组织调用；区分文件 kind SUCCEEDED、Workflow status COMPLETE、Durable kind accepted，穷尽 REJECT/ASK/WAIT/UNKNOWN/FAILED。",
+      "复杂交互读 InteractionElement；跨重启确有需求才用 store.bind 持久化及实际 resume，避免重复效果。"
+    ],
+    "avoid": "不伪造 root，不将外部效果执行或 WAIT 自动当成功，不放宽预算掩盖失败。",
+    "verify": "成功、非法、过期、预算不足均实际验证；独立 terminal guard，资源释放，真实终态记录。",
+    "refs": [
+      "WorkflowElement",
+      "StandardWorkflowSession",
+      "NativeWorkflowContext",
+      "routeWorkflowOutcome",
+      "InteractionElement",
+      "DurableWorkflowElement"
+    ],
+    "witness": "examples/domain-app/v01111-final/solver.mjs",
+    "next": [
+      "domain-testing",
+      "domain-evolution"
+    ],
+    "intent": "建设工作流与终态校验"
+  },
+  {
+    "id": "knowledge-construction",
+    "title": "领域知识与规则建设",
+    "trigger": "任务依赖领域事实、检索、实体关系或规则。",
+    "inputs": "授权来源、对象 schema、实体 ID、关系类型、规则版本、时间/来源、可见性。",
+    "output": "领域知识合同、来源映射、规则/查询数据、证据完整性检查及小规模验收样例。",
+    "steps": [
+      "先盘点现有知识及规则；区分真实事实、领域假设、模型推断与缺失项，记录 source/revision/scope。",
+      "用结构化解析和 validateRecord 校验输入，域侧建立唯一键、关系方向、时间及冲突规则；不将任意文本直接当事实。",
+      "按需用 GraphQueryElement、LexicalSearchElement 或决策表查找候选；由领域规则独立决定有效性，resolveEvidence 归纳缺失及冲突。",
+      "记录 source→observation→验证证据；依据明确依赖失效过期事实，保留来源，只有实际缺口才新增数据。"
+    ],
+    "avoid": "不默认使用向量或图数据库，不自动合并冲突，不把检索相似度当真实性；受限数据不因目录存在而可读。",
+    "verify": "真实来源、版本、作用域，明确冲突/缺失及截断；负例证明不错误采用过期/无权事实。",
+    "refs": [
+      "validateRecord",
+      "GraphQueryElement",
+      "LexicalSearchElement",
+      "matchDecisionRows",
+      "resolveEvidence",
+      "invalidateEvidence",
+      "SourceEvidenceElement"
+    ],
+    "witness": ".agents/skills/domain-harness-spec/references/examples/structured-data.mts",
+    "next": [
+      "workflow-development",
+      "domain-testing"
+    ],
+    "intent": "建立领域知识、事实与规则"
+  },
+  {
+    "id": "model-specialization",
+    "title": "领域模型特化",
+    "trigger": "DM0 对实际任务存在已测量质量、能力或成本缺口，需选择专项模型。",
+    "inputs": "确定性强对照、实际差距、用途与数据权限、固定场景族划分、资产目录和预算。",
+    "output": "模型候选/配方选择记录、精确身份与投影、外置训练请求（确有必要时）、评价与采用条件。",
+    "steps": [
+      "先固定同人口 DM0 对照、硬守卫、指标及 train/cal/dev/future 隔离；已有适用资产优先。",
+      "DM1 用专项预测、状态、策略、模拟或评价角色，选择现有9类架构资产；校验 artifact/runtime/schema/recipe 和特征语义。DM2 用结构化语义/分类适配，DM3 只做生成/辅助，不让 DM2 负责生成。",
+      "按现有已验证 adaptive 示例加载真实模型，在原生 root 中独立验证预测及合法性；比较直接与组合的收益、成本及弃权。",
+      "仅在实测缺口和数据许可满足时通过明确外部 trainer 配方训练；训练不在 SDK，先检查内容键缓存和实际重载，不读取保留评价集。"
+    ],
+    "avoid": "不按参数量猜质量，不为演示重训，不把权重可加载、格式合规或模型评分当生产资格。",
+    "verify": "精确资产身份、特征顺序、角色、actual calls、强对照、合法性、预算和 split；没有净收益则保留 DM0/弃权。",
+    "refs": [
+      "createLinearModelElement",
+      "SpecializedModelElement",
+      "createPolicyRole",
+      "TypedDecisionElement",
+      "ModelElement",
+      "splitDataset",
+      "classificationMetrics"
+    ],
+    "witness": "examples/domain-app/v01111-final/adaptive.mjs",
+    "next": [
+      "domain-testing",
+      "domain-evolution"
+    ],
+    "intent": "专项模型特化与配方选择"
+  },
+  {
+    "id": "domain-evolution",
+    "title": "反馈驱动领域进化",
+    "trigger": "已有实际运行及验证反馈，确实需要改进候选、修复或增长。",
+    "inputs": "真实 run/plan/profile/manifest/facts/input 与独立 observation、现有资产、合法性与预算、授权采用策略。",
+    "output": "已验证反馈、候选决策、外部派生请求或 KEEP/ABSTAIN、下一次运行的选择和可回退证据。",
+    "steps": [
+      "绑定真实运行身份并独立评价；去重反馈，拒绝冲突或未观察记录。用 pinAdaptiveFeedback 保存实际计数和结果。",
+      "按已验证的 profile/manifest/plan 选择路线；当现有 DM0 足够或同质量更低成本时 KEEP；候选缺失或证据不足时弃权。",
+      "只有真实缺口才 pinAdaptiveDerivation 并交外部训练/派生；保留数据 split、recipe、budget、原资产身份，不直接执行训练。",
+      "采用前验证精确候选与授权、当前性、守卫；未来运行才切换，保留已在途旧模型 pin，失败可回滚。"
+    ],
+    "avoid": "不将候选目录当全局 active pointer，不自动采用未验证模型，不伪造反馈或将训练成功当业务效果。",
+    "verify": "实际 run 与 feedback 精确关联，负向 stale/denied/错误反馈/guard 被拒；下一次运行及回滚证据独立。",
+    "refs": [
+      "pinAdaptiveProfile",
+      "pinAdaptiveManifest",
+      "selectAdaptivePlan",
+      "executeAdaptivePlan",
+      "pinAdaptiveFeedback",
+      "pinAdaptiveDerivation",
+      "CandidateAssetElement"
+    ],
+    "witness": "examples/evolution/v01111/dm1/adaptive/evolution/verify.mjs",
+    "next": [
+      "domain-testing",
+      "model-specialization"
+    ],
+    "intent": "根据反馈派生、采用和回滚"
+  },
+  {
+    "id": "domain-testing",
+    "title": "领域评价与诊断",
+    "trigger": "任何新组件、Workflow、模型或接入路径要验证。",
+    "inputs": "固定案例和场景族、强基线、独立业务 guard、实际输出和成本、明确环境。",
+    "output": "可执行测试、结果/证据清单、固定分母、失败分类、修复建议及尝试经验。",
+    "steps": [
+      "预先定义合法性、效用、覆盖和成本；技术 fixture 与实际业务案例分开，固定分母。",
+      "执行强确定性基线与候选，记录每项状态、实际调用/时延及声明 work，不能把声明 work 当实测速率。",
+      "测试 malformed、拒绝、过期、缺失包、UNKNOWN、预算和回滚（仅相关场景）；独立守卫核对真实结果。",
+      "保留失败、跳过及未验证原因，修复后精确重跑受影响范围；不降低门槛或覆盖原 HOLD。"
+    ],
+    "avoid": "不只测试成功路径，不漏掉失败/弃权分母；历史报告不算重新验证，确定性 Skill lookup 不是 LLM 效果。",
+    "verify": "可复现输入、实际输出、身份、对照、失败与证据；CI 精确 SHA 及退出状态，注明未运行。",
+    "refs": [
+      "classificationMetrics",
+      "splitDataset",
+      "routeWorkflowOutcome",
+      "SourceEvidenceElement",
+      "solveResourceSchedule"
+    ],
+    "witness": "examples/domain-app/v01111-final/verify.mjs",
+    "next": [
+      "domain-evolution",
+      "legacy-integration"
+    ],
+    "intent": "领域测试、评价和错误诊断"
+  },
+  {
+    "id": "legacy-integration",
+    "title": "已有项目渐进接入",
+    "trigger": "已有真实项目，要消费 SDK 而不大规模重构。",
+    "inputs": "现有仓库精确 SHA、实际入口、依赖及构建方式、现有对照、授权的变更范围。",
+    "output": "接入计划、独立 pilot 或 adapter、实际等价性证据、依赖锁、回退步骤。",
+    "steps": [
+      "读取实际代码入口和测试；选择一个高频、可验证、不改变默认行为的闭环，先跑原基线。",
+      "使用 A01 分发在独立消费者安装必要包；在 pilot 中复用实际算法/知识/工具，通过领域 adapter 接入真实 Workflow。",
+      "以相同输入对比原路径和新路径，检查输出、错误、成本、外部效果边界；原项目默认分支和配置不改。",
+      "验证并记录 exact source、依赖锁、实际测试和回退方式；如没有源码/权限或必要环境，明确 HOLD，不用虚构 fixture 冒充真实接入。"
+    ],
+    "avoid": "不强行迁移全仓、不覆盖已有 lockfile、不要改变其他项目默认行为或凭模板证明接入成功。",
+    "verify": "真实项目入口、原基线与 SDK 实际调用三者齐备；独立 pilot 可回退；无法验证的内容明确保留。",
+    "refs": [
+      "WorkflowElement",
+      "StandardWorkflowSession",
+      "ExternalWorkflowElement",
+      "CliElement",
+      "SourceEvidenceElement",
+      "CandidateAssetElement"
+    ],
+    "witness": "examples/domain-app/v01111-final/README.md",
+    "next": [
+      "domain-architecture",
+      "domain-testing"
+    ],
+    "intent": "已有项目接入和迁移"
+  }
+]

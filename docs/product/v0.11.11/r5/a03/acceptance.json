@@ -1,0 +1,149 @@
+{
+  "schema": "dh-v01111-r5-a03-acceptance/v1",
+  "status": "ACCEPT_SCOPED_CONSTRUCTION_SKILLS",
+  "base": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+  "actual": {
+    "constructionSkills": 10,
+    "rootRouter": 1,
+    "agentGuide": 1,
+    "componentUniverse": 115,
+    "componentLinks": 58,
+    "distinctComponents": 36,
+    "singleLeafSelections": 10,
+    "negativeCases": 5,
+    "actualExistingNativeConsumersRerun": 2,
+    "newRuntimeApi": 0,
+    "newModelFits": 0,
+    "actualLlmBenchmark": false
+  },
+  "witnesses": [
+    {
+      "id": "domain-analysis",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/domain-app/v01111-final/sdk-only.mjs",
+      "blob": "74ad9325d8333a80bdfd2d116b54476799b8d955",
+      "sha256": "28781e458af4136fa71a5e10d18d5a443685615a3a8fd332122b5572d1f67a35"
+    },
+    {
+      "id": "domain-architecture",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/domain-app/v01111-final/README.md",
+      "blob": "0ecbe4638ab00bce6bf94448f5c22090669d4975",
+      "sha256": "206c9d12d97340526fdfc40c091bc15011cd558af32408413bd824f27f4d0230"
+    },
+    {
+      "id": "component-selection",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/domain-app/v01111-final/lookup.mjs",
+      "blob": "a1ad66b8291552a18bf5e7c2dd3299286c610aae",
+      "sha256": "b332f8add8812e3eaafd15413acaf95e4ffc2484b0604df08f1cfb44fcad4382"
+    },
+    {
+      "id": "element-development",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/domain-app/v01111-final/sdk-only.mjs",
+      "blob": "74ad9325d8333a80bdfd2d116b54476799b8d955",
+      "sha256": "28781e458af4136fa71a5e10d18d5a443685615a3a8fd332122b5572d1f67a35"
+    },
+    {
+      "id": "workflow-development",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/domain-app/v01111-final/solver.mjs",
+      "blob": "a28bcc0ff4a811e216413ebcc424a5e3bf89ba4e",
+      "sha256": "33a299c2934ba6664a095487fff9b58f65881a4f7013f2928ac195b6699c380b"
+    },
+    {
+      "id": "knowledge-construction",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": ".agents/skills/domain-harness-spec/references/examples/structured-data.mts",
+      "blob": "99196f1fe220f1ac543728f655795875053cbc59",
+      "sha256": "59a3bc052c37dbf2e88662b2b38b0dfb20820b0da71d4d8a42eea83900fbff04"
+    },
+    {
+      "id": "model-specialization",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/domain-app/v01111-final/adaptive.mjs",
+      "blob": "14bad946893acab982d2e80dfc2d1ec6d57edc10",
+      "sha256": "91e4c30f20109678ff86d4c1465063e81e407a2c134c2d0c5bd587e6c99bdd46"
+    },
+    {
+      "id": "domain-evolution",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/evolution/v01111/dm1/adaptive/evolution/verify.mjs",
+      "blob": "701cb23937c36ac834342367c6904526e8673848",
+      "sha256": "3d87dc1516c295729d3287bead29b83e172de36d4a49be3171e227e9c026b56a"
+    },
+    {
+      "id": "domain-testing",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/domain-app/v01111-final/verify.mjs",
+      "blob": "845de30372b3517f1078722c0777f5dc5ce5b27f",
+      "sha256": "c81337d3b6e42dd93c1939cafda0206fd1842715217e2142399a8e0a13970700"
+    },
+    {
+      "id": "legacy-integration",
+      "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+      "path": "examples/domain-app/v01111-final/README.md",
+      "blob": "0ecbe4638ab00bce6bf94448f5c22090669d4975",
+      "sha256": "206c9d12d97340526fdfc40c091bc15011cd558af32408413bd824f27f4d0230"
+    }
+  ],
+  "verification": {
+    "deterministicBuildCheck": "PASS",
+    "targetedLint": "PASS",
+    "externalResolver": "PASS actual copied kit and A01 locked SDK-only/full installs, same result from committed verification script",
+    "actualConsumers": "PASS actual SDK-only quote 3750 and selective solver makespan5/UNKNOWN budget",
+    "exactWitnesses": "10 source pointers verified at base, not all examples rerun",
+    "files": {
+      "consumer-kit/skills/AGENTS.md": "c343fa0646f5e92212ea25b2b498f5a0d40ba1600f39bea65aa5f6deb4f8c3c9",
+      "consumer-kit/skills/README.md": "8eb78dc148899a7c8078b9d13afc01043e272b93b549289cf23628b6b1c64893",
+      "consumer-kit/skills/SKILL.md": "2c5294336e616cd2c3888edbf94563b429d1e13f785d14ee17f3a5f4b389d7a6",
+      "consumer-kit/skills/build.mjs": "23ee074b697a5eced6a0ed07cbf334147cdb713b26683a9452f84e00060a8899",
+      "consumer-kit/skills/component-selection/SKILL.md": "374d8adf753190c710ea6fe6f5fe4ff17680d26948dc28d1b7aacf38f0e06008",
+      "consumer-kit/skills/construction-guidance.json": "0abc3f145cc854512c7f48f75319d1088ffeab6230570c3976addf69664735dd",
+      "consumer-kit/skills/domain-analysis/SKILL.md": "0fdc25381b68c36362fa83a82593382d1a2c0a958a9030a28b67395e1172bbcf",
+      "consumer-kit/skills/domain-architecture/SKILL.md": "54fcd727c2f8916b7e9e27d0cc4f22006e24e6983423bf1fa9fd94d85df57c62",
+      "consumer-kit/skills/domain-evolution/SKILL.md": "a9f456f334cb90595d2dc5aceba2616f5c928b18b820a517133a14156acdd0cb",
+      "consumer-kit/skills/domain-testing/SKILL.md": "4ff3629af2aa1aee8176bca74658f94efa62157ffe7d4d9368ceb9f706c7d5bc",
+      "consumer-kit/skills/element-development/SKILL.md": "f7b7cc92ba9ef24a4367dd22cc5a8a42dea519615efd903d6247f6758bc7110b",
+      "consumer-kit/skills/index.json": "0a60d42a1eac5d02cb17f55b272def8bb2f7675e07906d8586dc2120f1951a42",
+      "consumer-kit/skills/knowledge-construction/SKILL.md": "c021a5c552fc0c0be9bdcceef00ca9f3319d80a9552cc8131e5146de2e536caa",
+      "consumer-kit/skills/legacy-integration/SKILL.md": "28e715a90162bc7cf64d665a531c81bcc2cd314eeadc73cc92942776104ff773",
+      "consumer-kit/skills/model-specialization/SKILL.md": "7bc18b8835c2207ac7c13a7bf274071c75d21c51341b5db33db69c0b350155c2",
+      "consumer-kit/skills/resolve.mjs": "4996a3fde19d5a8d70ab1843dcbc8db335c3775aab86861c59767748930c28eb",
+      "consumer-kit/skills/verify.mjs": "9e6052530b690c8b33fb0440a6feeba33a253efe6aa63ef171a1424787b6147c",
+      "consumer-kit/skills/workflow-development/SKILL.md": "df22565b6c8bcd69d5707dc4173ec2ce53069d39a4cb7c8066db13ffdebc4768"
+    },
+    "fullR5CI": "PENDING A08"
+  },
+  "attempts": [
+    {
+      "id": "A03-01",
+      "result": "PASS exact base, actual public leaf catalog and R4 consumer/asset/experience sources read; 10 task contracts authored."
+    },
+    {
+      "id": "A03-02",
+      "result": "PASS deterministic generated 10 leaves, root router, agent guide and 58 component links to 36 distinct leaves."
+    },
+    {
+      "id": "A03-03",
+      "job": "job_01M9YPAAZG003EE328MKH6Q0NJ",
+      "result": "PASS actual external kit resolution of all references and ten single selections, SDK-only partial/missing behavior, 5 negatives, 10 exact witness source paths, lint and CLI."
+    },
+    {
+      "id": "A03-04",
+      "job": "job_01M9YPB0EG00M6TBJWHM0NN7N0",
+      "result": "PASS reproducible verification script outside checkout, byte-identical outcome, targeted lint, generation check, actual A01 quote/solver rerun."
+    }
+  ],
+  "experience": [
+    "Separate construction-level guidance (task and delivery) from leaf-level API contract. Route progressively, do not put all 115 leaves in context.",
+    "Recommendations are not dependencies or authorization. Explicit missing optional package and unknown symbol; fail closed on version and digest mismatch.",
+    "Use immutable existing source examples and actual installed public APIs; distinguish historical source witness and new execution.",
+    "Deterministic resolver and native consumers prove discoverability and technical reuse, not actual LLM project-building effectiveness."
+  ],
+  "limitations": [
+    "10 curated construction Skills and actual 58 reference links; not a claim of every possible domain workflow or all115 leaves directly linked by construction Skills.",
+    "Existing examples only two rerun, all ten source refs verified. No actual LLM-led study; real project/agent pilots A08. No new runtime package or model fit. Final R5 CI pending."
+  ]
+}

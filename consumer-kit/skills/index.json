@@ -1,0 +1,594 @@
+{
+  "schema": "dh-v01111-construction-skills/v1",
+  "version": "0.11.11",
+  "componentBaseline": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+  "componentUniverse": 115,
+  "entries": [
+    {
+      "id": "domain-analysis",
+      "title": "领域分析与最小闭环",
+      "intent": "分析领域对象和核心任务",
+      "trigger": "新领域、接入目标尚未明确；需要从需求提取可验证任务。",
+      "path": "domain-analysis/SKILL.md",
+      "sha256": "0fdc25381b68c36362fa83a82593382d1a2c0a958a9030a28b67395e1172bbcf",
+      "components": [
+        {
+          "symbol": "readJson",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-read-json",
+          "installedPath": "skills/domain-harness-spec/references/components/read-json/SKILL.md",
+          "sha256": "ba5cf9e9a2b8c5c46cfbbe3c084c0de00c6b53d3124f82c9a6c5a90f30851457"
+        },
+        {
+          "symbol": "resolveEvidence",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-resolve-evidence",
+          "installedPath": "skills/domain-harness-spec/references/components/resolve-evidence/SKILL.md",
+          "sha256": "287b22e1407ee63f44a1a88aa015858ca3cc846e264c61b85e14a319b446b191"
+        },
+        {
+          "symbol": "InteractionElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-interaction-element",
+          "installedPath": "skills/domain-harness-spec/references/components/interaction-element/SKILL.md",
+          "sha256": "2753980da6d9413de2bfa68d104d78b4393eef7fe34fb75cb293917d371003eb"
+        },
+        {
+          "symbol": "StandardWorkflowSession",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-standard-workflow-session",
+          "installedPath": "skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md",
+          "sha256": "99f2aa6660cb5285fb2d637797d04f6aee8c4805909199386cd727700251fd83"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/domain-app/v01111-final/sdk-only.mjs"
+      },
+      "next": [
+        "domain-architecture",
+        "domain-testing"
+      ]
+    },
+    {
+      "id": "domain-architecture",
+      "title": "领域 Harness 架构",
+      "intent": "设计领域架构与工程结构",
+      "trigger": "领域 brief 已明确，需要选择工程结构、运行边界和依赖。",
+      "path": "domain-architecture/SKILL.md",
+      "sha256": "54fcd727c2f8916b7e9e27d0cc4f22006e24e6983423bf1fa9fd94d85df57c62",
+      "components": [
+        {
+          "symbol": "WorkflowElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-workflow-element",
+          "installedPath": "skills/domain-harness-spec/references/components/workflow-element/SKILL.md",
+          "sha256": "fb87d6f052689817e49370c62581b8733432a618fd77c433208dedebb73bcd46"
+        },
+        {
+          "symbol": "StandardWorkflowSession",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-standard-workflow-session",
+          "installedPath": "skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md",
+          "sha256": "99f2aa6660cb5285fb2d637797d04f6aee8c4805909199386cd727700251fd83"
+        },
+        {
+          "symbol": "ClientWorkflowStoreElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-client-workflow-store-element",
+          "installedPath": "skills/domain-harness-spec/references/components/client-workflow-store-element/SKILL.md",
+          "sha256": "8f4bc8ee742254d293b1d0bd318fe5d64ccf4648ffdb0302873ff8b70a8b1616"
+        },
+        {
+          "symbol": "ExternalWorkflowElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-external-workflow-element",
+          "installedPath": "skills/domain-harness-spec/references/components/external-workflow-element/SKILL.md",
+          "sha256": "9ba9947db2461e41d33cf0546e0257a73be07c2652426f5dec1bb04661c918c0"
+        },
+        {
+          "symbol": "SourceEvidenceElement",
+          "package": "@kaicreator/dh-ext-evidence",
+          "skillId": "dh-ext-evidence-source-evidence-element",
+          "installedPath": "skills/source-evidence-element/SKILL.md",
+          "sha256": "d9144338c334e74f9b6fd4e984d6ee095e092b7d64bcf11da776c77efc99c96e"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/domain-app/v01111-final/README.md"
+      },
+      "next": [
+        "component-selection",
+        "workflow-development"
+      ]
+    },
+    {
+      "id": "component-selection",
+      "title": "组件选择与组合",
+      "intent": "选择组件并检查实际接口",
+      "trigger": "已确定任务，但不确定哪一个 SDK 或 Ext 组件可以完成。",
+      "path": "component-selection/SKILL.md",
+      "sha256": "374d8adf753190c710ea6fe6f5fe4ff17680d26948dc28d1b7aacf38f0e06008",
+      "components": [
+        {
+          "symbol": "BoundedExpressionElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-bounded-expression-element",
+          "installedPath": "skills/domain-harness-spec/references/components/bounded-expression-element/SKILL.md",
+          "sha256": "b658e39ef8d9387cd38795692730a6cdefeadc8adda45888e95b040d06d8de78"
+        },
+        {
+          "symbol": "BoundedQueryElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-bounded-query-element",
+          "installedPath": "skills/domain-harness-spec/references/components/bounded-query-element/SKILL.md",
+          "sha256": "adbf99859046fa8b1e32b646845fd39e93e0909d12d3abba5e27e16bbbd1a801"
+        },
+        {
+          "symbol": "solveResourceSchedule",
+          "package": "@kaicreator/dh-ext-solver",
+          "skillId": "dh-ext-solver-solve-resource-schedule",
+          "installedPath": "skills/solve-resource-schedule/SKILL.md",
+          "sha256": "fd6a7985cc40211b2cd1ca4873ea87c02ab4a71ac3b1006050b48567b3bf37b8"
+        },
+        {
+          "symbol": "TypedDecisionElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-typed-decision-element",
+          "installedPath": "skills/domain-harness-spec/references/components/typed-decision-element/SKILL.md",
+          "sha256": "151af87a6b46cea0e514e05ec44ea54eac125e538dd3509de774d5b67b676a46"
+        },
+        {
+          "symbol": "ModelElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-model-element",
+          "installedPath": "skills/domain-harness-spec/references/components/model-element/SKILL.md",
+          "sha256": "ca374fcd4fabacc3e60d05b13822e681f4f3d0badcb7ea96af12a2592cfe5eaa"
+        },
+        {
+          "symbol": "createLinearModelElement",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-create-linear-model-element",
+          "installedPath": "skills/create-linear-model-element/SKILL.md",
+          "sha256": "134afe79b29b8e6b922a4cc7ec7ddec385acd6fd88872a4dde424ebc710adad7"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/domain-app/v01111-final/lookup.mjs"
+      },
+      "next": [
+        "element-development",
+        "workflow-development"
+      ]
+    },
+    {
+      "id": "element-development",
+      "title": "封装领域专项 Element",
+      "intent": "封装已有算法为领域 Element",
+      "trigger": "已有算法、规则、数据查询或外部工具，需要形成可复用领域能力。",
+      "path": "element-development/SKILL.md",
+      "sha256": "f7b7cc92ba9ef24a4367dd22cc5a8a42dea519615efd903d6247f6758bc7110b",
+      "components": [
+        {
+          "symbol": "WorkflowElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-workflow-element",
+          "installedPath": "skills/domain-harness-spec/references/components/workflow-element/SKILL.md",
+          "sha256": "fb87d6f052689817e49370c62581b8733432a618fd77c433208dedebb73bcd46"
+        },
+        {
+          "symbol": "bindWorkflowFunction",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-bind-workflow-function",
+          "installedPath": "skills/domain-harness-spec/references/components/bind-workflow-function/SKILL.md",
+          "sha256": "aa9e66a127904fb15b33485e4e95d80618e7af1171ec7368637606b701c4ea71"
+        },
+        {
+          "symbol": "CliElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-cli-element",
+          "installedPath": "skills/domain-harness-spec/references/components/cli-element/SKILL.md",
+          "sha256": "5bb4adfc283c7c74dae629d04ea8b76049c469fd6b7ad33b53b71e2bccac327d"
+        },
+        {
+          "symbol": "HttpElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-http-element",
+          "installedPath": "skills/domain-harness-spec/references/components/http-element/SKILL.md",
+          "sha256": "1cd06be6ac23789b80518e8825dcfb272ca77589df4717228aff8c9449a60cae"
+        },
+        {
+          "symbol": "TypedDecisionElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-typed-decision-element",
+          "installedPath": "skills/domain-harness-spec/references/components/typed-decision-element/SKILL.md",
+          "sha256": "151af87a6b46cea0e514e05ec44ea54eac125e538dd3509de774d5b67b676a46"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/domain-app/v01111-final/sdk-only.mjs"
+      },
+      "next": [
+        "workflow-development",
+        "domain-testing"
+      ]
+    },
+    {
+      "id": "workflow-development",
+      "title": "领域 Workflow 实施",
+      "intent": "建设工作流与终态校验",
+      "trigger": "有明确领域任务和组件，需要组合执行、结果验证、交互或持久化。",
+      "path": "workflow-development/SKILL.md",
+      "sha256": "df22565b6c8bcd69d5707dc4173ec2ce53069d39a4cb7c8066db13ffdebc4768",
+      "components": [
+        {
+          "symbol": "WorkflowElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-workflow-element",
+          "installedPath": "skills/domain-harness-spec/references/components/workflow-element/SKILL.md",
+          "sha256": "fb87d6f052689817e49370c62581b8733432a618fd77c433208dedebb73bcd46"
+        },
+        {
+          "symbol": "StandardWorkflowSession",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-standard-workflow-session",
+          "installedPath": "skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md",
+          "sha256": "99f2aa6660cb5285fb2d637797d04f6aee8c4805909199386cd727700251fd83"
+        },
+        {
+          "symbol": "NativeWorkflowContext",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-native-workflow-context",
+          "installedPath": "skills/domain-harness-spec/references/components/native-workflow-context/SKILL.md",
+          "sha256": "e28f42a695c741fbfc657bac4c269046d74d50ef8a33b58543f81394eb3d0cf7"
+        },
+        {
+          "symbol": "routeWorkflowOutcome",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-route-workflow-outcome",
+          "installedPath": "skills/domain-harness-spec/references/components/route-workflow-outcome/SKILL.md",
+          "sha256": "1c38ea6272d1d8ed0c29bf9347abfaec96cf7baa7c8fa6af414f30b31c1f6abd"
+        },
+        {
+          "symbol": "InteractionElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-interaction-element",
+          "installedPath": "skills/domain-harness-spec/references/components/interaction-element/SKILL.md",
+          "sha256": "2753980da6d9413de2bfa68d104d78b4393eef7fe34fb75cb293917d371003eb"
+        },
+        {
+          "symbol": "DurableWorkflowElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-durable-workflow-element",
+          "installedPath": "skills/domain-harness-spec/references/components/durable-workflow-element/SKILL.md",
+          "sha256": "5befe848cdfb6abc7c23c2448eaa3f0377000cdd0db754e3506bbdca09e7c205"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/domain-app/v01111-final/solver.mjs"
+      },
+      "next": [
+        "domain-testing",
+        "domain-evolution"
+      ]
+    },
+    {
+      "id": "knowledge-construction",
+      "title": "领域知识与规则建设",
+      "intent": "建立领域知识、事实与规则",
+      "trigger": "任务依赖领域事实、检索、实体关系或规则。",
+      "path": "knowledge-construction/SKILL.md",
+      "sha256": "c021a5c552fc0c0be9bdcceef00ca9f3319d80a9552cc8131e5146de2e536caa",
+      "components": [
+        {
+          "symbol": "validateRecord",
+          "package": "@kaicreator/dh-ext-data",
+          "skillId": "dh-ext-data-validate-record",
+          "installedPath": "skills/validate-record/SKILL.md",
+          "sha256": "a26b6c63337ff9db88171a4aa89a468775d666687ae232a6abbce043f46a9fd7"
+        },
+        {
+          "symbol": "GraphQueryElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-graph-query-element",
+          "installedPath": "skills/domain-harness-spec/references/components/graph-query-element/SKILL.md",
+          "sha256": "6cf26cca166c1787689777f77c63f77493b42a65efc3d5217d37d93e6eaf3059"
+        },
+        {
+          "symbol": "LexicalSearchElement",
+          "package": "@kaicreator/dh-ext-knowledge",
+          "skillId": "dh-ext-knowledge-lexical-search-element",
+          "installedPath": "skills/lexical-search-element/SKILL.md",
+          "sha256": "7cfed7d232ca1d0e7608357a08a31f572fa3c450a848ec846adc9b11ce6c699f"
+        },
+        {
+          "symbol": "matchDecisionRows",
+          "package": "@kaicreator/dh-ext-rule",
+          "skillId": "dh-ext-rule-match-decision-rows",
+          "installedPath": "skills/match-decision-rows/SKILL.md",
+          "sha256": "7f5dc611ef3ff50f4683346b2343ad0a3c5306c97e2eef1b8286fbfadd00ceb7"
+        },
+        {
+          "symbol": "resolveEvidence",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-resolve-evidence",
+          "installedPath": "skills/domain-harness-spec/references/components/resolve-evidence/SKILL.md",
+          "sha256": "287b22e1407ee63f44a1a88aa015858ca3cc846e264c61b85e14a319b446b191"
+        },
+        {
+          "symbol": "invalidateEvidence",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-invalidate-evidence",
+          "installedPath": "skills/domain-harness-spec/references/components/invalidate-evidence/SKILL.md",
+          "sha256": "e5385cbf102b3fc1698442f58f0233a9300d893f0c9299d57960ba6b8c35cbde"
+        },
+        {
+          "symbol": "SourceEvidenceElement",
+          "package": "@kaicreator/dh-ext-evidence",
+          "skillId": "dh-ext-evidence-source-evidence-element",
+          "installedPath": "skills/source-evidence-element/SKILL.md",
+          "sha256": "d9144338c334e74f9b6fd4e984d6ee095e092b7d64bcf11da776c77efc99c96e"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": ".agents/skills/domain-harness-spec/references/examples/structured-data.mts"
+      },
+      "next": [
+        "workflow-development",
+        "domain-testing"
+      ]
+    },
+    {
+      "id": "model-specialization",
+      "title": "领域模型特化",
+      "intent": "专项模型特化与配方选择",
+      "trigger": "DM0 对实际任务存在已测量质量、能力或成本缺口，需选择专项模型。",
+      "path": "model-specialization/SKILL.md",
+      "sha256": "7bc18b8835c2207ac7c13a7bf274071c75d21c51341b5db33db69c0b350155c2",
+      "components": [
+        {
+          "symbol": "createLinearModelElement",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-create-linear-model-element",
+          "installedPath": "skills/create-linear-model-element/SKILL.md",
+          "sha256": "134afe79b29b8e6b922a4cc7ec7ddec385acd6fd88872a4dde424ebc710adad7"
+        },
+        {
+          "symbol": "SpecializedModelElement",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-specialized-model-element",
+          "installedPath": "skills/specialized-model-element/SKILL.md",
+          "sha256": "b28be1e845d0013037ff5402bf6c73dabcb130fb9b74a433e24576f086846804"
+        },
+        {
+          "symbol": "createPolicyRole",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-create-policy-role",
+          "installedPath": "skills/create-policy-role/SKILL.md",
+          "sha256": "1b05a9c92e3f367af0f526c12436be497177e0a29e1f0e59d3334eb1b5705a31"
+        },
+        {
+          "symbol": "TypedDecisionElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-typed-decision-element",
+          "installedPath": "skills/domain-harness-spec/references/components/typed-decision-element/SKILL.md",
+          "sha256": "151af87a6b46cea0e514e05ec44ea54eac125e538dd3509de774d5b67b676a46"
+        },
+        {
+          "symbol": "ModelElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-model-element",
+          "installedPath": "skills/domain-harness-spec/references/components/model-element/SKILL.md",
+          "sha256": "ca374fcd4fabacc3e60d05b13822e681f4f3d0badcb7ea96af12a2592cfe5eaa"
+        },
+        {
+          "symbol": "splitDataset",
+          "package": "@kaicreator/dh-ext-evaluation",
+          "skillId": "dh-ext-evaluation-split-dataset",
+          "installedPath": "skills/split-dataset/SKILL.md",
+          "sha256": "051440f8bb709dbf03a8a9a9afb7b66954d0e4b98a006b54f793951181c02057"
+        },
+        {
+          "symbol": "classificationMetrics",
+          "package": "@kaicreator/dh-ext-evaluation",
+          "skillId": "dh-ext-evaluation-classification-metrics",
+          "installedPath": "skills/classification-metrics/SKILL.md",
+          "sha256": "f12e1d7c1968df0324805787c28f411d6aa1458da93f01c6cb218ec7e2320c32"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/domain-app/v01111-final/adaptive.mjs"
+      },
+      "next": [
+        "domain-testing",
+        "domain-evolution"
+      ]
+    },
+    {
+      "id": "domain-evolution",
+      "title": "反馈驱动领域进化",
+      "intent": "根据反馈派生、采用和回滚",
+      "trigger": "已有实际运行及验证反馈，确实需要改进候选、修复或增长。",
+      "path": "domain-evolution/SKILL.md",
+      "sha256": "a9f456f334cb90595d2dc5aceba2616f5c928b18b820a517133a14156acdd0cb",
+      "components": [
+        {
+          "symbol": "pinAdaptiveProfile",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-pin-adaptive-profile",
+          "installedPath": "skills/pin-adaptive-profile/SKILL.md",
+          "sha256": "bb9fba57830887b4b1e06d9794419b03b577acd72cef50b7476af1b99a7c41b9"
+        },
+        {
+          "symbol": "pinAdaptiveManifest",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-pin-adaptive-manifest",
+          "installedPath": "skills/pin-adaptive-manifest/SKILL.md",
+          "sha256": "db609cf3c7cbdfc9b9c54a05573b4cf54451c29b619285bd0de5fd5767255ebc"
+        },
+        {
+          "symbol": "selectAdaptivePlan",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-select-adaptive-plan",
+          "installedPath": "skills/select-adaptive-plan/SKILL.md",
+          "sha256": "69a49cb928cd9b8e33c7595ceb0bf1150472b54b25a3dd68997f7cd72299bb9c"
+        },
+        {
+          "symbol": "executeAdaptivePlan",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-execute-adaptive-plan",
+          "installedPath": "skills/execute-adaptive-plan/SKILL.md",
+          "sha256": "6a67e98b9aaf8003c95a3eba71d0c68d91973baf2a5f07243390277063833974"
+        },
+        {
+          "symbol": "pinAdaptiveFeedback",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-pin-adaptive-feedback",
+          "installedPath": "skills/pin-adaptive-feedback/SKILL.md",
+          "sha256": "f084bf9e9ed8198c344330e4934e995c9ddeb5c10d141a437fbfb9e86eee6d95"
+        },
+        {
+          "symbol": "pinAdaptiveDerivation",
+          "package": "@kaicreator/dh-ext-model",
+          "skillId": "dh-ext-model-pin-adaptive-derivation",
+          "installedPath": "skills/pin-adaptive-derivation/SKILL.md",
+          "sha256": "ddb67aee9bce27d75cf5dbb82ebaca7ba9d332528bf0b8c9f008a948b07e81e9"
+        },
+        {
+          "symbol": "CandidateAssetElement",
+          "package": "@kaicreator/dh-ext-asset",
+          "skillId": "dh-ext-asset-candidate-asset-element",
+          "installedPath": "skills/candidate-asset-element/SKILL.md",
+          "sha256": "8d53c1976751fc8e3372bee1e5d8f8905913d547fc474e3cdc5a2c2327409933"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/evolution/v01111/dm1/adaptive/evolution/verify.mjs"
+      },
+      "next": [
+        "domain-testing",
+        "model-specialization"
+      ]
+    },
+    {
+      "id": "domain-testing",
+      "title": "领域评价与诊断",
+      "intent": "领域测试、评价和错误诊断",
+      "trigger": "任何新组件、Workflow、模型或接入路径要验证。",
+      "path": "domain-testing/SKILL.md",
+      "sha256": "4ff3629af2aa1aee8176bca74658f94efa62157ffe7d4d9368ceb9f706c7d5bc",
+      "components": [
+        {
+          "symbol": "classificationMetrics",
+          "package": "@kaicreator/dh-ext-evaluation",
+          "skillId": "dh-ext-evaluation-classification-metrics",
+          "installedPath": "skills/classification-metrics/SKILL.md",
+          "sha256": "f12e1d7c1968df0324805787c28f411d6aa1458da93f01c6cb218ec7e2320c32"
+        },
+        {
+          "symbol": "splitDataset",
+          "package": "@kaicreator/dh-ext-evaluation",
+          "skillId": "dh-ext-evaluation-split-dataset",
+          "installedPath": "skills/split-dataset/SKILL.md",
+          "sha256": "051440f8bb709dbf03a8a9a9afb7b66954d0e4b98a006b54f793951181c02057"
+        },
+        {
+          "symbol": "routeWorkflowOutcome",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-route-workflow-outcome",
+          "installedPath": "skills/domain-harness-spec/references/components/route-workflow-outcome/SKILL.md",
+          "sha256": "1c38ea6272d1d8ed0c29bf9347abfaec96cf7baa7c8fa6af414f30b31c1f6abd"
+        },
+        {
+          "symbol": "SourceEvidenceElement",
+          "package": "@kaicreator/dh-ext-evidence",
+          "skillId": "dh-ext-evidence-source-evidence-element",
+          "installedPath": "skills/source-evidence-element/SKILL.md",
+          "sha256": "d9144338c334e74f9b6fd4e984d6ee095e092b7d64bcf11da776c77efc99c96e"
+        },
+        {
+          "symbol": "solveResourceSchedule",
+          "package": "@kaicreator/dh-ext-solver",
+          "skillId": "dh-ext-solver-solve-resource-schedule",
+          "installedPath": "skills/solve-resource-schedule/SKILL.md",
+          "sha256": "fd6a7985cc40211b2cd1ca4873ea87c02ab4a71ac3b1006050b48567b3bf37b8"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/domain-app/v01111-final/verify.mjs"
+      },
+      "next": [
+        "domain-evolution",
+        "legacy-integration"
+      ]
+    },
+    {
+      "id": "legacy-integration",
+      "title": "已有项目渐进接入",
+      "intent": "已有项目接入和迁移",
+      "trigger": "已有真实项目，要消费 SDK 而不大规模重构。",
+      "path": "legacy-integration/SKILL.md",
+      "sha256": "28e715a90162bc7cf64d665a531c81bcc2cd314eeadc73cc92942776104ff773",
+      "components": [
+        {
+          "symbol": "WorkflowElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-workflow-element",
+          "installedPath": "skills/domain-harness-spec/references/components/workflow-element/SKILL.md",
+          "sha256": "fb87d6f052689817e49370c62581b8733432a618fd77c433208dedebb73bcd46"
+        },
+        {
+          "symbol": "StandardWorkflowSession",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-standard-workflow-session",
+          "installedPath": "skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md",
+          "sha256": "99f2aa6660cb5285fb2d637797d04f6aee8c4805909199386cd727700251fd83"
+        },
+        {
+          "symbol": "ExternalWorkflowElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-external-workflow-element",
+          "installedPath": "skills/domain-harness-spec/references/components/external-workflow-element/SKILL.md",
+          "sha256": "9ba9947db2461e41d33cf0546e0257a73be07c2652426f5dec1bb04661c918c0"
+        },
+        {
+          "symbol": "CliElement",
+          "package": "@kaicreator/domain-harness",
+          "skillId": "dh-core-cli-element",
+          "installedPath": "skills/domain-harness-spec/references/components/cli-element/SKILL.md",
+          "sha256": "5bb4adfc283c7c74dae629d04ea8b76049c469fd6b7ad33b53b71e2bccac327d"
+        },
+        {
+          "symbol": "SourceEvidenceElement",
+          "package": "@kaicreator/dh-ext-evidence",
+          "skillId": "dh-ext-evidence-source-evidence-element",
+          "installedPath": "skills/source-evidence-element/SKILL.md",
+          "sha256": "d9144338c334e74f9b6fd4e984d6ee095e092b7d64bcf11da776c77efc99c96e"
+        },
+        {
+          "symbol": "CandidateAssetElement",
+          "package": "@kaicreator/dh-ext-asset",
+          "skillId": "dh-ext-asset-candidate-asset-element",
+          "installedPath": "skills/candidate-asset-element/SKILL.md",
+          "sha256": "8d53c1976751fc8e3372bee1e5d8f8905913d547fc474e3cdc5a2c2327409933"
+        }
+      ],
+      "witness": {
+        "head": "5406e32195e79971100d77eb7d1e1fdfdfe8c7d8",
+        "path": "examples/domain-app/v01111-final/README.md"
+      },
+      "next": [
+        "domain-architecture",
+        "domain-testing"
+      ]
+    }
+  ]
+}
