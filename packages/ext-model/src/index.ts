@@ -55,3 +55,6 @@ export type {ModelRoleKind,RoleAuthority,ModelRoleResult,ModelRoleContract} from
 
 export {pinAdaptiveProfile,pinAdaptiveManifest,pinAdaptivePlan,pinAdaptiveFeedback,pinAdaptiveDerivation} from './adaptive/contracts/index.js';
 export type {AdaptiveBudget,AdaptiveProjection,AdaptiveAssessment,AdaptiveDomainProfile,AdaptiveCalibration,AdaptiveCandidate,AdaptivePin,AdaptiveManifest,AdaptiveStep,AdaptivePlan,AdaptiveFeedback,AdaptiveFeedbackReceipt,AdaptiveDerivationRequest} from './adaptive/contracts/index.js';
+
+export {adaptiveInputDigest,adaptiveRouteRef,selectAdaptivePlan,executeAdaptivePlan} from './adaptive/composition/index.js';
+export type {AdaptiveRouteOffer,AdaptiveSelectionRequest,AdaptiveSelection,AdaptiveRuntimeRequest,AdaptiveRuntimeBinding,AdaptiveProjectionBinding,AdaptiveExecutionHost,AdaptiveExecutionTrace,AdaptiveExecutionResult} from './adaptive/composition/index.js';

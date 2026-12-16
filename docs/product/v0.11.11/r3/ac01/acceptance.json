@@ -1,0 +1,553 @@
+{
+  "schema": "dh-v01111-r3-ac01-acceptance/v1",
+  "status": "ACCEPT_SCOPED_ACTUAL_ADAPTIVE_COMPOSITION",
+  "base": "c031078acdce46e89245cc94809c799593f5d875",
+  "inventoryManifestSha256": "e675eb8bd0dbda480bb6828b530402f83757a36f9bfd1824e7a115e08013c72a",
+  "actual": {
+    "calibrationCases": 40,
+    "developmentCases": 40,
+    "matchedWorkflowRuns": 400,
+    "comparisonModelCalls": 360,
+    "fallbackWitnesses": 5,
+    "realCartAbstain": 1,
+    "distinctActualModelArtifacts": 5,
+    "negativeNativeWitnesses": 14,
+    "hardGuardIllegalOutputsAccepted": 0,
+    "selectedDM0": 40,
+    "modelSelectedWhenDM0Unavailable": 40,
+    "selectedCompositionWhenOnlyCompositionAvailable": 40
+  },
+  "result": {
+    "status": "AC01_ACTUAL_ADAPTIVE_COMPOSITION_PASS",
+    "scopes": [
+      {
+        "scope": "tabular-risk",
+        "modelIdentities": [
+          {
+            "id": "linear-85c65632aedfc80b",
+            "revision": "1",
+            "architecture": "linear",
+            "schema": "dm1-tabular-model/v1",
+            "scope": "r5.1.dm1.tabular-risk/v1",
+            "recipe": "tabular-risk-01",
+            "artifactSha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+            "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+          },
+          {
+            "id": "mlp-fee44836f654c4c7",
+            "revision": "1",
+            "architecture": "mlp",
+            "schema": "dm1-tabular-extended/v1",
+            "scope": "r5.1.dm1.tabular-risk/v1",
+            "recipe": "tabular-risk-09",
+            "artifactSha256": "fee44836f654c4c7094fb96f108215422ade2797ce0ef2ba048d225eb6a25549",
+            "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+          }
+        ],
+        "calibration": {
+          "direct0": {
+            "value": 0.07793858466945594,
+            "optimal": 17,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 3.774000400000003,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "direct1": {
+            "value": 0.06904408325146089,
+            "optimal": 18,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.365928250000002,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "dm0": {
+            "value": 0,
+            "optimal": 20,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.1530377499999958,
+            "measuredWorkUnits": 193,
+            "modelCalls": 0,
+            "nativeCalls": 80
+          },
+          "compose": {
+            "value": 0.06904408325146089,
+            "optimal": 18,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.7437480499999936,
+            "measuredWorkUnits": 1049923,
+            "modelCalls": 40,
+            "nativeCalls": 200
+          }
+        },
+        "development": {
+          "selected": {
+            "value": 0,
+            "optimal": 20,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.2033376000000144,
+            "measuredWorkUnits": 193,
+            "modelCalls": 0,
+            "nativeCalls": 80
+          },
+          "modelSelected": {
+            "value": 0.04058409941805807,
+            "optimal": 18,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.473539000000014,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "composition": {
+            "value": 0.04058409941805807,
+            "optimal": 18,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.746002799999991,
+            "measuredWorkUnits": 1049923,
+            "modelCalls": 40,
+            "nativeCalls": 200
+          },
+          "direct0": {
+            "value": 0.01581245914550783,
+            "optimal": 19,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.5384723999999834,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "direct1": {
+            "value": 0.04058409941805807,
+            "optimal": 18,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.666768400000012,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "dm0": {
+            "value": 0,
+            "optimal": 20,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.431641949999988,
+            "measuredWorkUnits": 193,
+            "modelCalls": 0,
+            "nativeCalls": 80
+          }
+        },
+        "choices": {
+          "direct:dm0": 20
+        },
+        "modelChoices": {
+          "direct:direct1": 20
+        },
+        "fallback": {
+          "action": "MONITOR",
+          "trace": {
+            "runRef": "3d3c3e65-954d-4754-8681-20569f038fb9",
+            "planRef": "5141e1d9d260e2ab8fb8080cd8b38765fc924bb2545d7d38b5f2750f01af4815",
+            "primarySteps": [],
+            "fallbackSteps": [
+              "fallback"
+            ],
+            "fallbackReason": "unavailable",
+            "modelCalls": 0,
+            "deterministicCalls": 1,
+            "nativeCalls": 4,
+            "nativeSteps": 4,
+            "declaredWorkUnits": 193,
+            "wallMs": 2.163197000000082
+          }
+        },
+        "secondFallback": {
+          "action": "MONITOR",
+          "trace": {
+            "runRef": "c667b699-411f-4117-a45d-be4e3ff9eb1d",
+            "planRef": "5141e1d9d260e2ab8fb8080cd8b38765fc924bb2545d7d38b5f2750f01af4815",
+            "primarySteps": [
+              "estimate0"
+            ],
+            "fallbackSteps": [
+              "fallback"
+            ],
+            "fallbackReason": "unavailable",
+            "modelCalls": 1,
+            "deterministicCalls": 1,
+            "nativeCalls": 7,
+            "nativeSteps": 7,
+            "declaredWorkUnits": 525058,
+            "wallMs": 2.4746460000001207
+          }
+        },
+        "negative": {
+          "denied": {
+            "status": "REJECT",
+            "code": "ADAPTIVE_AUTHORITY",
+            "modelCalls": 0
+          },
+          "stale": {
+            "status": "UNKNOWN",
+            "code": "ADAPTIVE_STALE",
+            "modelCalls": 0
+          },
+          "guard": {
+            "status": "REJECT",
+            "code": "ADAPTIVE_HARD_GUARD",
+            "modelCalls": 2
+          },
+          "projection": {
+            "status": "REJECT",
+            "code": "ADAPTIVE_HOST_BINDING",
+            "modelCalls": 0
+          },
+          "nativeBudget": "ADAPTIVE_NATIVE_BUDGET",
+          "nativeWork": "WORKFLOW_WORK_BUDGET",
+          "pin": "ADAPTIVE_PLAN_BINDING"
+        },
+        "qualification": false
+      },
+      {
+        "scope": "temporal-risk",
+        "modelIdentities": [
+          {
+            "id": "gru-0b57bd9567a12410",
+            "revision": "1",
+            "architecture": "gru",
+            "schema": "dm1-temporal-risk/v1",
+            "scope": "r5.1.dm1.temporal-risk/v1",
+            "recipe": "temporal-risk-01",
+            "artifactSha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+            "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+          },
+          {
+            "id": "tcn-e823964f06ddc3fb",
+            "revision": "1",
+            "architecture": "tcn",
+            "schema": "dm1-temporal-risk/v1",
+            "scope": "r5.1.dm1.temporal-risk/v1",
+            "recipe": "temporal-risk-02",
+            "artifactSha256": "e823964f06ddc3fb8c6fe156368995759ae686ff6964be12066f5e0d43a00d0f",
+            "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591"
+          }
+        ],
+        "calibration": {
+          "direct0": {
+            "value": 0.2747043265093021,
+            "optimal": 15,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.285012350000011,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "direct1": {
+            "value": 0.8247639517127636,
+            "optimal": 12,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.3017926499999932,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "dm0": {
+            "value": 0,
+            "optimal": 20,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.0191281499999834,
+            "measuredWorkUnits": 193,
+            "modelCalls": 0,
+            "nativeCalls": 80
+          },
+          "compose": {
+            "value": 0.2747043265093021,
+            "optimal": 15,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.522256249999998,
+            "measuredWorkUnits": 1049923,
+            "modelCalls": 40,
+            "nativeCalls": 200
+          }
+        },
+        "development": {
+          "selected": {
+            "value": 0,
+            "optimal": 20,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.2965137999999685,
+            "measuredWorkUnits": 193,
+            "modelCalls": 0,
+            "nativeCalls": 80
+          },
+          "modelSelected": {
+            "value": 0.7585507672332736,
+            "optimal": 6,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.6460115000000313,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "composition": {
+            "value": 0.7585507672332736,
+            "optimal": 6,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.9639249999999606,
+            "measuredWorkUnits": 1049923,
+            "modelCalls": 40,
+            "nativeCalls": 200
+          },
+          "direct0": {
+            "value": 0.7585507672332736,
+            "optimal": 6,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.6283022500000244,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "direct1": {
+            "value": 0.7585507672332736,
+            "optimal": 6,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.5037504000000355,
+            "measuredWorkUnits": 524930,
+            "modelCalls": 20,
+            "nativeCalls": 100
+          },
+          "dm0": {
+            "value": 0,
+            "optimal": 20,
+            "total": 20,
+            "covered": 20,
+            "measuredWallMs": 2.331155000000024,
+            "measuredWorkUnits": 193,
+            "modelCalls": 0,
+            "nativeCalls": 80
+          }
+        },
+        "choices": {
+          "direct:dm0": 20
+        },
+        "modelChoices": {
+          "direct:direct0": 20
+        },
+        "fallback": {
+          "action": "MONITOR",
+          "trace": {
+            "runRef": "fb8921d7-2383-4542-b75f-9313b2b3f358",
+            "planRef": "b05904e5c237bd010d2ad0ab6de2eceba101ee208b909b05bc07e117d2dd5fa7",
+            "primarySteps": [],
+            "fallbackSteps": [
+              "fallback"
+            ],
+            "fallbackReason": "unavailable",
+            "modelCalls": 0,
+            "deterministicCalls": 1,
+            "nativeCalls": 4,
+            "nativeSteps": 4,
+            "declaredWorkUnits": 193,
+            "wallMs": 2.110954999999649
+          }
+        },
+        "secondFallback": {
+          "action": "MONITOR",
+          "trace": {
+            "runRef": "c88af0b1-f742-4549-948d-d522d94d4382",
+            "planRef": "b05904e5c237bd010d2ad0ab6de2eceba101ee208b909b05bc07e117d2dd5fa7",
+            "primarySteps": [
+              "estimate0"
+            ],
+            "fallbackSteps": [
+              "fallback"
+            ],
+            "fallbackReason": "unavailable",
+            "modelCalls": 1,
+            "deterministicCalls": 1,
+            "nativeCalls": 7,
+            "nativeSteps": 7,
+            "declaredWorkUnits": 525058,
+            "wallMs": 2.734505999999783
+          }
+        },
+        "negative": {
+          "denied": {
+            "status": "REJECT",
+            "code": "ADAPTIVE_AUTHORITY",
+            "modelCalls": 0
+          },
+          "stale": {
+            "status": "UNKNOWN",
+            "code": "ADAPTIVE_STALE",
+            "modelCalls": 0
+          },
+          "guard": {
+            "status": "REJECT",
+            "code": "ADAPTIVE_HARD_GUARD",
+            "modelCalls": 2
+          },
+          "projection": {
+            "status": "REJECT",
+            "code": "ADAPTIVE_HOST_BINDING",
+            "modelCalls": 0
+          },
+          "nativeBudget": "ADAPTIVE_NATIVE_BUDGET",
+          "nativeWork": "WORKFLOW_WORK_BUDGET",
+          "pin": "ADAPTIVE_PLAN_BINDING"
+        },
+        "qualification": false
+      }
+    ],
+    "cartAbstain": {
+      "identity": {
+        "id": "tree-3995cb9381caa356",
+        "revision": "1",
+        "architecture": "tree",
+        "schema": "dm1-b-exposed-duration-cap-tree/v1",
+        "scope": "workshop-bounded-policy",
+        "recipe": "R1-CART",
+        "artifactSha256": "3995cb9381caa35619c4d8c8ccecceb46e1f562076a80df9af590bb53b67598d",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "input": {
+        "features": [
+          0,
+          0,
+          0
+        ],
+        "offered": [
+          "read-b"
+        ]
+      },
+      "action": "read-b",
+      "trace": {
+        "runRef": "ac31d0e8-72cd-4aa6-91ab-24b78db1d239",
+        "planRef": "e44f739f16757de2b31412d9ab2e10a5c41825f3cfbf86ecbab37231a00d8260",
+        "primarySteps": [
+          "cart"
+        ],
+        "fallbackSteps": [
+          "legal-only"
+        ],
+        "fallbackReason": "abstain",
+        "modelCalls": 1,
+        "deterministicCalls": 1,
+        "nativeCalls": 7,
+        "nativeSteps": 7,
+        "declaredWorkUnits": 525058,
+        "wallMs": 1.4803570000003674
+      },
+      "qualification": false
+    },
+    "limitations": [
+      "Same-author public synthetic calibration and technical development groups; no independent or future qualification.",
+      "DM0 uses published simulator mechanism, not reference labels at inference. No universal composition gain claim.",
+      "Timing diagnostic; declared work reservation not measured compute. Trusted host binding and native root guards remain mandatory."
+    ]
+  },
+  "verification": {
+    "strictTS": "PASS",
+    "targetedLint": "PASS",
+    "extModelTests": "12/12",
+    "catalogNewValues": 4,
+    "catalogNewTypes": 9,
+    "catalogTotalExtValues": 66,
+    "catalogPriorEntriesUnchanged": true,
+    "files": {
+      "packages/ext-model/src/adaptive/composition/index.ts": "e6c888480924bd859dfe9c3b442968a683c84c348402af5e288bbb6a51200359",
+      "packages/ext-model/src/adaptive/contracts/index.ts": "5c747354f90c568d0c327963f3d7f3327c79e31376a2289b8b55abc35bb73d89",
+      "packages/ext-model/src/index.ts": "8d096fc89b89ac74ce30439a485e18f911a1c8bafba8c3e36ff4b0d4f9e5f79c",
+      "packages/ext-model/tests/adaptive-contracts.test.mjs": "2df79ad23733f6e7aae9daeeb519a70df5216abdfa95a132b93ddb8a45bf88be",
+      "packages/ext-model/tests/adaptive-composition.test.mjs": "21f5277a1e47b6b9c17d147b542946d1f107db32a0d1ddcbe6fb018b8c1d7a6a",
+      "packages/ext-model/README.md": "05699410e0eaec18628d1de6b089e2a578c95ea5c9c6e7ce417c0e9b436959d5",
+      "packages/ext-model/SKILL.md": "b19bbb22042a3f16153679d16242ede818ef3cb46ee251c33b97db0b1f55130b",
+      "docs/engineering/DomainHarness_EXT_CAPABILITIES.json": "980f2ab86e1fc0ae8dfd2e0c445f8029961e643dac6d278c58522c3e1d8e7d8f",
+      "examples/evolution/v01111/dm1/adaptive/composition/generator.mjs": "ec0932f9e8cae0b495d4ade90b9c3636339e66f8ae82b5b89cefd89fa3a07741",
+      "examples/evolution/v01111/dm1/adaptive/composition/freeze.json": "78daf32bc75fec7f80ad9b68e21f983a833cfa2c2bb3b04a15cdf1d10e5db514",
+      "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+      "packages/ext-model/dist/adaptive/composition/index.js": "9aadc3b6306e36efecafc46ba7416f6e6834a1ad72275f340d87d59602b69b3d"
+    },
+    "actualResultSha256": "3232baece924b2353a692e11fbffd9359857a540672d3907e71ebdd3811b41d9",
+    "finalTestLogSha256": "c083e54ba3571a546190f46bb3194f88b31512b55264df8645b195f867667154"
+  },
+  "attempts": [
+    {
+      "id": "AC01-01",
+      "job": "job_01M9Y4294A000VQ46T2FE700AK",
+      "result": "PASS initial strict TypeScript executor/selector."
+    },
+    {
+      "id": "AC01-02",
+      "job": "job_01M9Y445BF006N8N0YED2VFT62",
+      "result": "PASS corrected native calls: admission + projection + two R2 role/model calls + terminal guard; existing 11 tests."
+    },
+    {
+      "id": "AC01-03",
+      "job": "job_01M9Y45Y9000FGXX9E44PYP8PD",
+      "result": "FAIL first actual witness; canonical null-prototype identities cannot compare by prototype-sensitive deepEqual. Use exact canonical digest instead."
+    },
+    {
+      "id": "AC01-04",
+      "job": "job_01M9Y46B3200R5JFJKNFSJSHBV",
+      "result": "FAIL test work cap too low before native root starts; prior actual calibration/development and other guard witnesses reached."
+    },
+    {
+      "id": "AC01-05",
+      "job": "job_01M9Y46YX6003NH0H9DA50PEG6",
+      "result": "FAIL second cap still refused root admission before callback; move cap to 1000000 to exercise real inner workflow exhaustion."
+    },
+    {
+      "id": "AC01-06",
+      "job": "job_01M9Y47AZP00ZGJ4V8VNYJ2SHH",
+      "result": "PASS actual two-scope comparison and inner native work rejection."
+    },
+    {
+      "id": "AC01-07",
+      "job": "job_01M9Y48JYK004RM41JVPCJWP3R",
+      "result": "PASS exact source-bound projection, explanation for omitted direct candidates, successful model path requires native role/model calls; selection of cheaper single model when strong DM0 unavailable, actual after-first-model fallback."
+    },
+    {
+      "id": "AC01-08",
+      "job": "job_01M9Y4A8YN00ETVGRW4VW1GG33",
+      "result": "PASS actual masked historical CART abstention and legal DM0 fallback."
+    },
+    {
+      "id": "AC01-09",
+      "job": "job_01M9Y4B0X200DQJYFN6Z37SGF8",
+      "result": "PASS strict TS, target lint, 12/12 tests including automatic replay, exact generated catalog delta."
+    }
+  ],
+  "experience": [
+    "Native root.work charges calls and steps as well as work; role and model are separate, include projection and admission; native overhead is separately enforced by root ledger.",
+    "Whole-route calibration on matched full populations, not sum of stage scores; strong mechanism DM0 best on both tested scopes. Composition tied or worse vs single model on calibration/development, costs extra work; no default promotion.",
+    "Canonical descriptor hashes compare data across frozen null-prototype vs ordinary objects.",
+    "Use actual native budget denial after root admission; too-small budget tests root admission rather than inner execution.",
+    "No fallback on guard reject, stale, bad pins, budget exhaustion or authority denial. Actual unavailable before/after pure model and masked CART abstain fall back safely."
+  ],
+  "limitations": [
+    "Same-author public simulation; new calibration/dev groups only, no future or independent quality claim. Route candidates are supplied trusted host offers; no arbitrary route synthesis or parallel executor. Calibration measuredWorkUnits is explicit reserved work on completed calls, excluding native frame overhead, not measured compute.",
+    "Host bindings and evidence/authority/currentness are trusted and must match the pins; descriptors alone do not grant permission. Runtime callbacks pure and bounded, not sandbox/preemptive. Native evidence must be enabled.",
+    "No new fit or production/release; AC02 owns actual external derivation, AC03 feedback lifecycle, AC04 multi-domain/future validation and AC05 complete exact CI."
+  ]
+}

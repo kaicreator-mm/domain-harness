@@ -412,6 +412,18 @@
           "kind": "interface"
         },
         {
+          "name": "AdaptiveExecutionHost",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveExecutionResult",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveExecutionTrace",
+          "kind": "interface"
+        },
+        {
           "name": "AdaptiveFeedback",
           "kind": "interface"
         },
@@ -433,6 +445,30 @@
         },
         {
           "name": "AdaptiveProjection",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveProjectionBinding",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveRouteOffer",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveRuntimeBinding",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveRuntimeRequest",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveSelection",
+          "kind": "interface"
+        },
+        {
+          "name": "AdaptiveSelectionRequest",
           "kind": "interface"
         },
         {
@@ -709,6 +745,20 @@
           "kind": "interface"
         },
         {
+          "name": "adaptiveInputDigest",
+          "kind": "function",
+          "signatures": [
+            "(value: unknown): string"
+          ]
+        },
+        {
+          "name": "adaptiveRouteRef",
+          "kind": "function",
+          "signatures": [
+            "(profileRef: string, manifestRef: string, steps: readonly AdaptiveStep[], fallback: AdaptivePlan[\"fallback\"]): string"
+          ]
+        },
+        {
           "name": "cosineSimilarity",
           "kind": "function",
           "signatures": [
@@ -786,6 +836,13 @@
           "kind": "value"
         },
         {
+          "name": "executeAdaptivePlan",
+          "kind": "function",
+          "signatures": [
+            "(root: NativeWorkflowContext, profile: AdaptivePin<AdaptiveDomainProfile>, manifest: AdaptivePin<AdaptiveManifest>, plan: AdaptivePin<AdaptivePlan>, task: unknown, host: AdaptiveExecutionHost): Promise<AdaptiveExecutionResult>"
+          ]
+        },
+        {
           "name": "pinAdaptiveDerivation",
           "kind": "function",
           "signatures": [
@@ -830,6 +887,13 @@
         {
           "name": "relationalRuntimeSha256",
           "kind": "value"
+        },
+        {
+          "name": "selectAdaptivePlan",
+          "kind": "function",
+          "signatures": [
+            "(profile: AdaptivePin<AdaptiveDomainProfile>, manifest: AdaptivePin<AdaptiveManifest>, request: AdaptiveSelectionRequest): AdaptiveSelection"
+          ]
         },
         {
           "name": "tabularRuntimeSha256",

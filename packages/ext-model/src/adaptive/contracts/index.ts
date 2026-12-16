@@ -143,7 +143,7 @@ function candidate(p:AdaptivePin<AdaptiveDomainProfile>,raw:AdaptiveCandidate):A
   requireOk([i.id,i.revision,i.architecture,i.schema,i.scope,i.recipe].every(text)&&digest(i.artifactSha256)&&digest(i.runtimeSha256)&&p.value.allowedModelScopes.includes(i.scope),'MODEL_IDENTITY');
   keys(l,['requestBytes','responseBytes','timeoutMs','artifactBytes','runtimeBytes','workUnits']);
   requireOk(integer(l.requestBytes,1,16*1024*1024)&&integer(l.responseBytes,1,16*1024*1024)&&integer(l.timeoutMs)&&integer(l.artifactBytes,1,1024*1024*1024)&&integer(l.runtimeBytes,1,64*1024*1024)&&integer(l.workUnits)&&integer(v.roleWorkUnits),'MODEL_LIMITS');
-  requireOk(v.reservation.workUnits>=l.workUnits+Math.ceil((l.requestBytes+l.responseBytes)/256)+1+v.roleWorkUnits&&v.reservation.wallMs>=l.timeoutMs,'MODEL_RESERVATION');
+  requireOk(v.reservation.calls>=2&&v.reservation.steps>=2&&v.reservation.workUnits>=l.workUnits+Math.ceil((l.requestBytes+l.responseBytes)/256)+1+v.roleWorkUnits&&v.reservation.wallMs>=l.timeoutMs,'MODEL_RESERVATION');
  }else requireOk(v.kind==='dm0'&&digest(v.implementationSha256),'DM0_IDENTITY');
  if(v.eligibility==='exploratory')requireOk(v.calibration===null,'EXPLORATORY');
  else{
@@ -168,7 +168,7 @@ export function pinAdaptivePlan(profile:AdaptivePin<AdaptiveDomainProfile>,manif
  keys(v,['profileRef','manifestRef','inputDigest','factsRef','authorityRef','guardRef','mode','budget','steps','fallback']);
  requireOk(v.profileRef===p.ref&&v.manifestRef===manifest.ref&&digest(v.inputDigest)&&digest(v.factsRef)&&v.authorityRef===p.value.authorityRef&&v.guardRef===p.value.guardRef&&(v.mode==='scoped'||v.mode==='exploratory'),'PLAN_BINDING');
  budget(v.budget);requireOk(fits(v.budget,p.value.budget),'PLAN_BUDGET');
- const total={calls:0,steps:0,workUnits:0,wallMs:0};
+ const total={calls:1,steps:1,workUnits:1,wallMs:1};
  const byRef=new Map(m.candidates.map(c=>[c.ref,c.value]));
  function route(steps:readonly AdaptiveStep[]){
   requireOk(Array.isArray(steps)&&steps.length>0&&steps.length<=32,'STEPS');
@@ -181,7 +181,7 @@ export function pinAdaptivePlan(profile:AdaptivePin<AdaptiveDomainProfile>,manif
    requireOk(c&&pr&&(v.mode==='exploratory'||c.eligibility==='calibrated'),'STEP_CANDIDATE');
    requireOk(pr.inputSchemas.length===s.sources.length&&pr.inputSchemas.every((x,i)=>x===schema.get(s.sources[i]??''))&&pr.outputSchema===c.inputSchema&&c.projectionId===pr.id,'STEP_SCHEMA');
    schema.set(s.id,c.outputSchema);parents.set(s.id,s.sources);last=c;
-   total.calls+=c.reservation.calls;total.steps+=c.reservation.steps+1;total.workUnits+=c.reservation.workUnits+pr.workUnits;total.wallMs+=c.reservation.wallMs+pr.wallMs;
+   total.calls+=c.reservation.calls+1;total.steps+=c.reservation.steps+1;total.workUnits+=c.reservation.workUnits+pr.workUnits;total.wallMs+=c.reservation.wallMs+pr.wallMs;
   }
   requireOk(last&&last.role===p.value.finalRole&&last.outputSchema===p.value.outputSchema&&last.assessmentId===p.value.finalAssessment,'PLAN_OUTPUT');
   const used=new Set<string>();function mark(id:string){if(used.has(id))return;used.add(id);for(const d of parents.get(id)??[])mark(d);}

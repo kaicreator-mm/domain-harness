@@ -20,13 +20,13 @@ const profile={
  ],recipeRefs:[H('recipe')],budget:{calls:20,steps:30,workUnits:2000000,wallMs:10000},guardWorkUnits:2,guardWallMs:1
 };
 const limits={requestBytes:256,responseBytes:256,timeoutMs:30,artifactBytes:1024,runtimeBytes:4096,workUnits:100};
-const res={calls:1,steps:1,workUnits:104,wallMs:30};
+const res={calls:2,steps:2,workUnits:104,wallMs:30};
 const cal=(p,id)=>{const a=p.value.assessments.find(x=>x.id===id);return {evidenceRef:H(id+' evidence'),populationSha256:a.populationSha256,splitSha256:a.calibrationSplitSha256,assessmentId:id,total:10,covered:10,value:a.direction==='min'?.2:.8,measuredWallMs:4,measuredWorkUnits:50};};
 const model=(p,id,role,assessmentId,inputSchema,outputSchema)=>({kind:'dm1',id,profileRef:p.ref,role,inputSchema,outputSchema,assessmentId,projectionId:inputSchema==='features'?'task':'compose',eligibility:'calibrated',calibration:cal(p,assessmentId),reservation:res,identity:{id,revision:'1',architecture:'open-new-architecture',schema:'test-artifact',scope:'scope',recipe:'test',artifactSha256:H(id),runtimeSha256:H('runtime')},limits,roleWorkUnits:1});
 function setup(){
  const p=pinAdaptiveProfile(profile),state=model(p,'state','state-estimation','state','features','estimate'),policy=model(p,'policy','policy','policy','policy-features','decision'),dm0={kind:'dm0',id:'dm0',profileRef:p.ref,role:'policy',inputSchema:'features',outputSchema:'decision',assessmentId:'policy',projectionId:'task',eligibility:'calibrated',calibration:cal(p,'policy'),reservation:{calls:1,steps:1,workUnits:5,wallMs:3},implementationSha256:H('deterministic')};
  const m=pinAdaptiveManifest(p,[state,policy,dm0]),ref=id=>m.value.candidates.find(x=>x.value.id===id).ref;
- const raw={profileRef:p.ref,manifestRef:m.ref,inputDigest:H('input'),factsRef:H('facts'),authorityRef:p.value.authorityRef,guardRef:p.value.guardRef,mode:'scoped',budget:{calls:8,steps:12,workUnits:500,wallMs:100},steps:[{id:'estimate',candidateRef:ref('state'),projectionId:'task',sources:['$task']},{id:'decide',candidateRef:ref('policy'),projectionId:'compose',sources:['$task','estimate']}],fallback:{when:['abstain','unavailable'],steps:[{id:'fallback',candidateRef:ref('dm0'),projectionId:'task',sources:['$task']}]}};
+ const raw={profileRef:p.ref,manifestRef:m.ref,inputDigest:H('input'),factsRef:H('facts'),authorityRef:p.value.authorityRef,guardRef:p.value.guardRef,mode:'scoped',budget:{calls:12,steps:12,workUnits:500,wallMs:100},steps:[{id:'estimate',candidateRef:ref('state'),projectionId:'task',sources:['$task']},{id:'decide',candidateRef:ref('policy'),projectionId:'compose',sources:['$task','estimate']}],fallback:{when:['abstain','unavailable'],steps:[{id:'fallback',candidateRef:ref('dm0'),projectionId:'task',sources:['$task']}]}};
  return {p,m,raw,state,policy,dm0};
 }
 test('R3 shared contract: canonical immutable profile and open architecture',()=>{
@@ -61,7 +61,7 @@ test('manifest rejects incompatible scope, identity, population, coverage and re
   {...state,calibration:{...state.calibration,covered:8}},
   {...state,calibration:{...state.calibration,value:.7}},
   {...state,calibration:{...state.calibration,value:NaN}},
-  {...state,reservation:{...res,workUnits:103}},
+  {...state,reservation:{...res,workUnits:103}},{...state,reservation:{...res,calls:1}},
   {...state,reservation:{...res,wallMs:29}},
   {...state,calibration:null}
  ]) assert.throws(()=>pinAdaptiveManifest(p,[bad,policy]));
@@ -139,7 +139,7 @@ test('R2 actual portable inventory: verify data-only weights, 56 originals + 2 c
   const p=pinAdaptiveProfile({...profile,domain:i.scope,inputSchema,outputSchema,finalRole:role,finalAssessment:'technical',
    allowedModelScopes:[i.scope],projections:[{...profile.projections[0],inputSchemas:[inputSchema],outputSchema:inputSchema}],
    assessments:[{...profile.assessments[1],id:'technical',role,outputSchema}]});
-  const cs=group.map(e=>({...model(p,e.identity.id,role,'technical',inputSchema,outputSchema),projectionId:'task',identity:e.identity,limits:nativeLimits,roleWorkUnits:1,reservation:{calls:1,steps:1,workUnits:524546,wallMs:1500},eligibility:'exploratory',calibration:null}));
+  const cs=group.map(e=>({...model(p,e.identity.id,role,'technical',inputSchema,outputSchema),projectionId:'task',identity:e.identity,limits:nativeLimits,roleWorkUnits:1,reservation:{calls:2,steps:2,workUnits:524546,wallMs:1500},eligibility:'exploratory',calibration:null}));
   const manifest=pinAdaptiveManifest(p,cs);assert.equal(manifest.ref,pinAdaptiveManifest(p,[...cs].reverse()).ref);
   assert.equal(manifest.value.candidates.length,group.length);pinned+=group.length;
  }

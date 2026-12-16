@@ -1,0 +1,43 @@
+{
+  "schema": "ac01-public-simulator-technical-freeze/v1",
+  "generator": {
+    "ref": "2c183f5c41436f9d66708796cab246e54585647c",
+    "blob": "5d555fb0a8a7307705c15292e20dbfd3dd0fc24a",
+    "sha256": "ec0932f9e8cae0b495d4ade90b9c3636339e66f8ae82b5b89cefd89fa3a07741"
+  },
+  "scopeRows": [
+    [
+      "tabular-risk",
+      "linear-85c65632aedfc80b",
+      "mlp-fee44836f654c4c7"
+    ],
+    [
+      "temporal-risk",
+      "gru-0b57bd9567a12410",
+      "tcn-e823964f06ddc3fb"
+    ]
+  ],
+  "splits": {
+    "cal": {
+      "start": 410,
+      "count": 4,
+      "variants": 5
+    },
+    "dev": {
+      "start": 510,
+      "count": 4,
+      "variants": 5
+    }
+  },
+  "data": {
+    "tabular-risk": {
+      "cal": "5f1830235b7e4c93a696c9b8282672e43f799b69a4ad4e56aa50f52013c46d70",
+      "dev": "ecedf91d4a2b1c41a8dff830b8b90ae9bef59ce1c5b282cca2eb89a2efd32806"
+    },
+    "temporal-risk": {
+      "cal": "9149ec0658046f6b58981d086c9fae3b4111a4df87a9985967d9f0fdcbe7782b",
+      "dev": "76d96b5a7d2e7bf213edde19aa2df38ff0a0c66b01451ea022978aa1bc0c4bb0"
+    }
+  },
+  "route": "two risk estimates -> fixed equal-weight mean -> legal risk policy; compare each individual and strong mechanism DM0; calibration regret then declared work then wall time; no future group evaluated"
+}
