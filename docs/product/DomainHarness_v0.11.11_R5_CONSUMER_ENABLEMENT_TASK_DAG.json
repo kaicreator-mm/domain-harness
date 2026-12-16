@@ -3,7 +3,7 @@
   "version": "0.11.11",
   "revision": "R5",
   "ads": "4.18.0",
-  "status": "DESIGN_CANDIDATE_NOT_ACTIVE",
+  "status": "ACTIVE_SCOPED_DELTA",
   "parent": 1938,
   "versionMaster": 1848,
   "seriesMaster": 1563,
@@ -76,7 +76,7 @@
         "consumer-kit/guides/integration/",
         "docs/product/v0.11.11/r5/a04/"
       ],
-      "gate": "3 real source-level pilot boundary plans, baseline witness and rollback; no mandatory redesign or changes to default branch."
+      "gate": "Reusable incremental integration method, actual standalone template/source-contract references and dependency/baseline/evidence/rollback checklist. No target project source inspection or actual pilot required; transferred to #1954."
     },
     {
       "id": "A05",
@@ -132,10 +132,9 @@
       "write": [
         "consumer-kit/README.md",
         "docs/product/v0.11.11/r5/a08/",
-        "docs/product/DomainHarness_v0.11.x_VERSION_ROADMAP.md",
-        "explicitly scoped consumer pilot branches if authorized"
+        "docs/product/DomainHarness_v0.11.x_VERSION_ROADMAP.md"
       ],
-      "gate": "Three representative existing project consumers, actual source+baseline+SDK/Ext installed invocation and independent result check, no default-path change. Consolidate evidence for 3 templates,10 Skills, all prep tasks; actual exact final CI and canonical version branch CAS. Report missing permissions/LLM evidence separately; no fabricated project or LLM benchmark, no public release."
+      "gate": "Consolidate A01–A07, three real independent technical templates, ten construction Skills, exact installed packages, kit delivery and limitations; verify actual standalone consumer tests and final exact configured Woodpecker CI, then canonical version branch CAS. Actual external project pilots and project-specific LLM effectiveness deferred to #1954, never claimed complete. No public release."
     }
   ],
   "edges": [
@@ -205,11 +204,24 @@
     "edges": 46,
     "closedAtCandidate": 26
   },
-  "sharedWritePolicy": "A01/A03/A04/A05 disjoint parallel roots. A02/A06/A07 share read-only published contracts from their prerequisites. Only A08 writes final root kit guide and roadmap, updates canonical version train after verified exact final CI. Cross-repo changes isolated, explicit scope only.",
+  "sharedWritePolicy": "Preserve native 8-node/15-edge R5 DAG, prior 26/31. A04 writes generic integration guide only; A08 owns root guide, cumulative standalone verification, final roadmap and exact CI/CAS. No changes in external consumer repos. #1954 is separate, deferred, not a predecessor.",
   "remainingQualifications": [
     1876,
     1887,
     1499
   ],
-  "implementationAdmission": false
+  "implementationAdmission": true,
+  "scopeDelta": {
+    "ownerDecision": "2026-12-16 defer actual project integration until later",
+    "base": "1562389d4bd733969807af0183c12db6693e0830",
+    "deferredIssue": 1954,
+    "unchangedNodes": 8,
+    "unchangedEdges": 15,
+    "completedAtDelta": 6,
+    "excluded": [
+      "project-specific source inspection and pilot plans",
+      "actual project modifications and consumer pilots",
+      "LLM-led real-project effectiveness study"
+    ]
+  }
 }
