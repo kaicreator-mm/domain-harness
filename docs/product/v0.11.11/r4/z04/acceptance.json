@@ -1,0 +1,84 @@
+{
+  "schema": "dh-v01111-r4-z04-acceptance/v1",
+  "status": "ACCEPT_SCOPED_INSTALLED_DOMAIN_APP_CONSUMER",
+  "base": "4e5f43d5dda3ecbc7103ddb84dc21b3156b28783",
+  "actual": {
+    "intentRoutes": 10,
+    "leafLoads": 26,
+    "negativeLookupCases": 5,
+    "missingOptionalPackageCases": 1,
+    "actualNativeConsumers": 3,
+    "quoteNegativeCases": 2,
+    "solverBudgetNegative": 1,
+    "adaptiveNegativeCases": 6,
+    "actualModelCalls": 2,
+    "newFits": 0,
+    "newProviderCalls": 0,
+    "newDependencies": 0,
+    "runtimeApiDelta": 0,
+    "externalEffects": 0,
+    "productionAdopted": 0
+  },
+  "verification": {
+    "installedSource": "Z02 actual 13-package and SDK-only external installs; package/Skill tree unchanged by Z03, 13 exact tarball SHA256 reverified; copied actual example bytes checked",
+    "targetedLint": "PASS",
+    "sdkOnly": "PASS real quote and missing optional package handling",
+    "fullConsumer": "PASS 10 routes / 26 leaf reads / 5 lookup negatives; actual quote, solver and adaptive feedback",
+    "discoveryCLI": "PASS actual task and qualified-symbol queries",
+    "fullCI": "DEFERRED #1923",
+    "files": {
+      "docs/product/v0.11.11/r4/z04/installed.json": "4fd2309b23fa557bf84936c95457b4e093d728bb6765c869f144fd4b1390ba2f",
+      "docs/product/v0.11.11/r4/z04/sdk-only.json": "ddc6605c0158cb20dc649c0afb92abba055f1c54c07da719762859365f1f7375",
+      "examples/domain-app/v01111-final/README.md": "206c9d12d97340526fdfc40c091bc15011cd558af32408413bd824f27f4d0230",
+      "examples/domain-app/v01111-final/adaptive.mjs": "91e4c30f20109678ff86d4c1465063e81e407a2c134c2d0c5bd587e6c99bdd46",
+      "examples/domain-app/v01111-final/discover.mjs": "e7797e06128abf23c680ae65ba42ddf6343c9398ba994d78309d654ca59c4d31",
+      "examples/domain-app/v01111-final/lookup.mjs": "b332f8add8812e3eaafd15413acaf95e4ffc2484b0604df08f1cfb44fcad4382",
+      "examples/domain-app/v01111-final/sdk-only.mjs": "28781e458af4136fa71a5e10d18d5a443685615a3a8fd332122b5572d1f67a35",
+      "examples/domain-app/v01111-final/solver.mjs": "33a299c2934ba6664a095487fff9b58f65881a4f7013f2928ac195b6699c380b",
+      "examples/domain-app/v01111-final/verify.mjs": "c81337d3b6e42dd93c1939cafda0206fd1842715217e2142399a8e0a13970700"
+    },
+    "existingLifecycleEvidence": {
+      "path": "docs/product/v0.11.11/r3/ac03/acceptance.json",
+      "sha256": "71d71dc64ce62481010600b0eaa78c4b302bc3ae853c5a6149ae17d5aa617991",
+      "use": "inherited actual next-run selection and rollback; not rerun"
+    }
+  },
+  "attempts": [
+    {
+      "id": "Z04-01",
+      "result": "PASS exact base, installed package roots, actual declarations and existing adaptive evidence inspected."
+    },
+    {
+      "id": "Z04-02",
+      "result": "First actual quote consumer FAILED WORKFLOW_CONTROL_REQUIRED because terminal validation requires managed control; no runtime change. Added explicit control settings to quote and solver."
+    },
+    {
+      "id": "Z04-03",
+      "result": "PASS actual quote total 3750 minor units; solver makespan 5, budget UNKNOWN; exact R3 model actual inference and feedback, denied/stale/unavailable/guard negative paths."
+    },
+    {
+      "id": "Z04-04",
+      "job": "job_01M9YD21G5000H0D9EBBQYWM62",
+      "result": "PASS targeted lint, actual external installed 10 intent routes, 26 leaves, five lookup negatives and missing Ext SDK-only; three native consumers, two model calls including guard-rejected result; actual CLI lookups."
+    },
+    {
+      "id": "Z04-05",
+      "result": "PASS actual example bytes vs external copies, exact 13 previous tarball hashes, unchanged package/Skill tree; no repeated pack or training needed. Guide and acceptance receipt created."
+    },
+    {
+      "id": "Z04-06",
+      "job": "job_01M9YD3JE900FZR3Z9E0F5FCN5",
+      "result": "First commit staging refused new examples outside sparse checkout. Verified already-tested files unchanged; explicitly stage only the new example and receipt paths using git add --sparse. No runtime change or rerun."
+    }
+  ],
+  "experience": [
+    "Progressive installed lookup is a simple bounded application-side adapter; exact qualified symbol and missing-package outcomes are preferable to guessing. Mixed intents require explicit choice.",
+    "Managed terminal validation requires native control policy even in a small example. Do not treat WORKFLOW_CONTROL_REQUIRED as success.",
+    "Keep public artifact identity, feature semantics, authority, independently verified output and feedback separate. A calibrated asset is not automatically adopted; an actual guard-rejected inference is counted, not success.",
+    "Reuse byte-verified installed packs when package tree is unchanged; run actual consumer outside checkout to catch discovery and contract errors."
+  ],
+  "limitations": [
+    "Curated deterministic bilingual task matching and actual technical consumers, not measured LLM behavior or arbitrary intent inference. Only the quote, solver and model routes actually invoked; other task families validated by installed Skill discovery.",
+    "One visible synthetic technical model input and guard-negative run, not independent generalization or real-world model quality. R3 actual lifecycle/rollback inherited without rerun; no new fit, effects, adoption, protected data or release. Full exact cumulative CI deferred."
+  ]
+}

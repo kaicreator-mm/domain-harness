@@ -1,0 +1,10 @@
+{
+  "status": "SDK_ONLY_CONSUMER_PASS",
+  "app": {
+    "status": "SDK_ONLY_APP_PASS",
+    "totalMinor": 3750,
+    "negativeCases": 2
+  },
+  "unavailableOptional": "PACKAGE_UNAVAILABLE",
+  "optionalImported": false
+}
