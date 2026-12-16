@@ -1,0 +1,34 @@
+{
+  "status": "DOMAIN_ASSET_CONTRACT_PASS",
+  "assets": 91,
+  "byKind": {
+    "knowledge": 1,
+    "model": 60,
+    "dataset": 18,
+    "recipe": 1,
+    "tool": 1,
+    "evidence": 9,
+    "experience": 1
+  },
+  "negativeCases": 15,
+  "negatives": [
+    "bad artifact hash",
+    "digest type coercion",
+    "path traversal",
+    "unknown license asserted",
+    "unjustified production claim",
+    "unjustified fit",
+    "redistribution escalation",
+    "receipt missing",
+    "hold promotion",
+    "train verification used for future",
+    "mixed data payload",
+    "unsealed plan as blind",
+    "unknown kind",
+    "unknown metadata field",
+    "duplicate exact identity"
+  ],
+  "useBoundaryChecks": 12,
+  "authorizationGranted": false,
+  "payloadReads": 0
+}

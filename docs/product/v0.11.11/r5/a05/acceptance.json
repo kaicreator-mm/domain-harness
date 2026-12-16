@@ -1,0 +1,97 @@
+{
+  "schema": "dh-v01111-r5-a05-acceptance/v1",
+  "status": "ACCEPT_SCOPED_DOMAIN_ASSET_METADATA_CONTRACT",
+  "base": "786b3d78bd591221c809c75d13521e595c5320d7",
+  "actual": {
+    "status": "DOMAIN_ASSET_CONTRACT_PASS",
+    "assets": 91,
+    "byKind": {
+      "knowledge": 1,
+      "model": 60,
+      "dataset": 18,
+      "recipe": 1,
+      "tool": 1,
+      "evidence": 9,
+      "experience": 1
+    },
+    "negativeCases": 15,
+    "negatives": [
+      "bad artifact hash",
+      "digest type coercion",
+      "path traversal",
+      "unknown license asserted",
+      "unjustified production claim",
+      "unjustified fit",
+      "redistribution escalation",
+      "receipt missing",
+      "hold promotion",
+      "train verification used for future",
+      "mixed data payload",
+      "unsealed plan as blind",
+      "unknown kind",
+      "unknown metadata field",
+      "duplicate exact identity"
+    ],
+    "useBoundaryChecks": 12,
+    "authorizationGranted": false,
+    "payloadReads": 0,
+    "historicalDomainPlans": 12,
+    "publicSimulatorProtocols": 5,
+    "historicalVerificationOnlyReceipts": 1,
+    "originalModelHolds": 2,
+    "sourceOnlyLineage": 6,
+    "newModelFits": 0,
+    "newDatasetPayloads": 0,
+    "newWeightCopies": 0,
+    "newRuntimeApi": 0
+  },
+  "verification": {
+    "referenceProjection": "PASS deterministic from exact R4 catalog sha256 d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c",
+    "schema": "PASS JSON Schema Draft 2020-12 engine schema and catalog",
+    "validator": "PASS external Node 91 rows/7 kinds, 15 negatives, 12 non-authorizing use decisions",
+    "targetedLint": "PASS",
+    "files": {
+      "consumer-kit/assets/README.md": "44e191d5a44c8f83e47e4640b13d65145a723d23b5aef43ed574ea86f71547f9",
+      "consumer-kit/assets/asset-catalog.schema.json": "cbb1f6723a3e9d8dfc1d72d472f1be098f666521ad1e88126029e92214462f53",
+      "consumer-kit/assets/build-reference.py": "f9ccc197b1c0a8a1bea6fd639fe9b2f4735dafffdddedd4a77e1fe37e72e8a68",
+      "consumer-kit/assets/reference-catalog.json": "b4c42c77c19f41c6ef4ec64942ea10d316e64137b03bc26556547def7c0ef3cf",
+      "consumer-kit/assets/validate.mjs": "ed6064cdc639c34042d8d5470dc1a34f73601810bdf80154dc650d700605bd97",
+      "consumer-kit/assets/verify.mjs": "970d3f5eb92a144a7475cea1d1c48069429e0f8d0b71e805234f1e29893b372d"
+    },
+    "fullR5CI": "PENDING A08"
+  },
+  "attempts": [
+    {
+      "id": "A05-01",
+      "result": "PASS exact current branch and actual R4 metadata inspected; 60 models, historic HOLDs, 12 plans, verification-only grant and simulator protocol scope."
+    },
+    {
+      "id": "A05-02",
+      "job": "job_01M9YQS2JV003PJBA4VQE3NR21",
+      "result": "Initial reference projection failed on two derived model projections without state key. Recovered exact catalog projection fields; explicit EXACT_CATALOG_PROJECTION_REQUIRED, no guessed feature semantics."
+    },
+    {
+      "id": "A05-03",
+      "result": "PASS 91 records generated and validated; original two HOLDs separate from models, six SOURCE_ONLY locators and historical train-only reference preserved."
+    },
+    {
+      "id": "A05-04",
+      "result": "Targeted ESLint rejected control character regex. Replaced with explicit charCodeAt check, added strict digest type and known-kind checks to prevent coercion/prototype lookup."
+    },
+    {
+      "id": "A05-05",
+      "job": "job_01M9YQTV1W00A3QYQ39BXP7SNJ",
+      "result": "PASS schema engine, deterministic generation, lint, copied external validator, 15 negatives and 12 use-boundary checks; authorizationGranted=false, payloadReads=0."
+    }
+  ],
+  "experience": [
+    "Metadata catalog projection preserves source identity and original scope; divergent projection schemas need explicit exact source contracts rather than guessed state.",
+    "Separate structural validity, metadata discoverability, technical reference, and independently authorized actual consumption. No positive grant returned by a schema validator.",
+    "Preserve original missing identities, historical negative results and verification-only purpose even when compatible replacements work.",
+    "Check strict types rather than regex coercion and fail closed for malformed/unknown metadata; avoid new payload copies."
+  ],
+  "limitations": [
+    "No new dataset admission, no independent source/licence truth or family disjointness proof, no training or model qualification. Structural schema alone is insufficient; cross-field validator required.",
+    "Reference records are metadata projections; original catalog supplies complete model projection and storage identity. Existing technical witness not new inference. No runtime API, package or registry change; R5 final CI pending."
+  ]
+}

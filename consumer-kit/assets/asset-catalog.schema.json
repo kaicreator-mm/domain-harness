@@ -1,0 +1,753 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:domain-harness:domain-assets:v1",
+  "title": "Domain-owned asset metadata (not authorization)",
+  "type": "object",
+  "required": [
+    "schema",
+    "sourceCatalog",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "dh-domain-assets/v1"
+    },
+    "sourceCatalog": {
+      "$ref": "#/$defs/pin"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "head",
+        "path",
+        "blob"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "head": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "blob": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "kind",
+        "scope",
+        "source",
+        "license",
+        "access",
+        "qualification",
+        "references",
+        "details"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9._:/@-]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9._:/@-]+$"
+        },
+        "kind": {
+          "enum": [
+            "knowledge",
+            "model",
+            "dataset",
+            "recipe",
+            "tool",
+            "evidence",
+            "experience"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9._:/@-]+$"
+        },
+        "source": {
+          "$ref": "#/$defs/pin"
+        },
+        "license": {
+          "type": "object",
+          "required": [
+            "status",
+            "identifier"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "KNOWN",
+                "UNVERIFIED",
+                "RESTRICTED"
+              ]
+            },
+            "identifier": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "access": {
+          "type": "object",
+          "required": [
+            "state",
+            "purposes",
+            "receipt"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "METADATA_ONLY",
+                "TECHNICAL_REPLAY_REFERENCE",
+                "HISTORICAL_VERIFICATION_ONLY",
+                "HOLD",
+                "DOMAIN_OWNED"
+              ]
+            },
+            "purposes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "metadata",
+                  "technical-replay",
+                  "train-only-reuse-verification"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "receipt": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/pin"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          }
+        },
+        "qualification": {
+          "type": "object",
+          "required": [
+            "state",
+            "evidence",
+            "limitations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "UNASSESSED",
+                "TECHNICAL_ONLY",
+                "HISTORICAL_HOLD",
+                "RESEARCH_ONLY"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pin"
+              },
+              "minItems": 0
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pin"
+          },
+          "minItems": 0
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "knowledge"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "type": "object",
+                "required": [
+                  "schema",
+                  "revision",
+                  "factAuthority"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "revision": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "factAuthority": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "model"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "type": "object",
+                "required": [
+                  "architecture",
+                  "schema",
+                  "recipe",
+                  "artifactSha256",
+                  "runtimeSha256",
+                  "projection",
+                  "role",
+                  "provenance"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "architecture": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "recipe": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "artifactSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "runtimeSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "projection": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "role": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "provenance": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "dataset"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "type": "object",
+                "required": [
+                  "split",
+                  "familyNamespace",
+                  "familyIsolation",
+                  "exposure",
+                  "contractDigest"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "split": {
+                    "enum": [
+                      "train",
+                      "cal",
+                      "dev",
+                      "future",
+                      "unknown",
+                      "mixed"
+                    ]
+                  },
+                  "familyNamespace": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "familyIsolation": {
+                    "enum": [
+                      "VERIFIED",
+                      "UNESTABLISHED"
+                    ]
+                  },
+                  "exposure": {
+                    "enum": [
+                      "EXPOSED",
+                      "NOT_ESTABLISHED",
+                      "SEALED"
+                    ]
+                  },
+                  "contractDigest": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "recipe"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "type": "object",
+                "required": [
+                  "recipeId",
+                  "schema",
+                  "externalTraining",
+                  "recipeRevision"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "recipeId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "externalTraining": {
+                    "type": "boolean"
+                  },
+                  "recipeRevision": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "tool"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "type": "object",
+                "required": [
+                  "package",
+                  "symbol",
+                  "contract",
+                  "effect"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "package": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "symbol": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "contract": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "effect": {
+                    "enum": [
+                      "PURE",
+                      "READ_ONLY",
+                      "HOST_EFFECT"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "evidence"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "type": "object",
+                "required": [
+                  "result",
+                  "tier",
+                  "denominator",
+                  "claim"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "PASS",
+                      "NEGATIVE",
+                      "HOLD",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "tier": {
+                    "enum": [
+                      "DIRECT_RECEIPT",
+                      "SOURCE_REPORTED",
+                      "METADATA_ONLY"
+                    ]
+                  },
+                  "denominator": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "claim": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "experience"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "type": "object",
+                "required": [
+                  "attempt",
+                  "result",
+                  "lesson",
+                  "tier"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "attempt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "result": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "lesson": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "tier": {
+                    "enum": [
+                      "DIRECT_RECEIPT",
+                      "SOURCE_REPORTED",
+                      "METADATA_ONLY"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "state": {
+                    "const": "METADATA_ONLY"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "purposes": {
+                    "items": {
+                      "enum": [
+                        "metadata"
+                      ]
+                    },
+                    "contains": {
+                      "const": "metadata"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "state": {
+                    "const": "TECHNICAL_REPLAY_REFERENCE"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "purposes": {
+                    "items": {
+                      "enum": [
+                        "metadata",
+                        "technical-replay"
+                      ]
+                    },
+                    "contains": {
+                      "const": "metadata"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "state": {
+                    "const": "HISTORICAL_VERIFICATION_ONLY"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "purposes": {
+                    "items": {
+                      "enum": [
+                        "metadata",
+                        "train-only-reuse-verification"
+                      ]
+                    },
+                    "contains": {
+                      "const": "metadata"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "state": {
+                    "const": "HOLD"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "purposes": {
+                    "items": {
+                      "enum": [
+                        "metadata"
+                      ]
+                    },
+                    "contains": {
+                      "const": "metadata"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "state": {
+                    "const": "DOMAIN_OWNED"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "access": {
+                "properties": {
+                  "purposes": {
+                    "items": {
+                      "enum": [
+                        "metadata"
+                      ]
+                    },
+                    "contains": {
+                      "const": "metadata"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$comment": "Structural schema plus mandatory validate.mjs cross-field constraints, exact identity uniqueness and non-authorizing assessUse."
+}

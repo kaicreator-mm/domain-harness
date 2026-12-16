@@ -1,0 +1,4667 @@
+{
+  "schema": "dh-domain-assets/v1",
+  "sourceCatalog": {
+    "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+    "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+    "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+    "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+  },
+  "assets": [
+    {
+      "id": "deep_sets-17f3ee4c3e1f4bed",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "recipe": "set-ranking-03",
+        "artifactSha256": "17f3ee4c3e1f4bed3db61a5cd5937739fdc93ced58dfbb1d9c16e65c2bad7737",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "deep_sets-6161d1162235e7e0",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "deep_sets-65778a85f455bb8a",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "recipe": "set-ranking-02",
+        "artifactSha256": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "deep_sets-a4a96a1a46e30b2d",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "deep_sets",
+        "schema": "dm1-set-ranking/v1",
+        "recipe": "set-ranking-03",
+        "artifactSha256": "a4a96a1a46e30b2d8c09db51ff4050fa1ce3037096eb0a95826238320a783ad7",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-2dc921c9a4cfecf7",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-set-ranking/v1",
+        "recipe": "set-ranking-01",
+        "artifactSha256": "2dc921c9a4cfecf7e26e0260bdae78134254c83fc4196c00e006786dfabb46f5",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-3d3c5b29a2428f4d",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-set-ranking/v1",
+        "recipe": "set-ranking-01",
+        "artifactSha256": "3d3c5b29a2428f4d9f5cd0524c6e4c32e4a40d50ac12d772f9cead8bf66eda46",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gbdt-2914e415db7e79ff",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-tabular-extended/v1",
+        "recipe": "tabular-risk-07",
+        "artifactSha256": "2914e415db7e79ff7581c973e7f1a2f56b8908ea01d1c16aac67dabe0f0daccb",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gbdt-54a9e89f769aca3f",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-tabular-extended/v1",
+        "recipe": "tabular-risk-07",
+        "artifactSha256": "54a9e89f769aca3f79a4776cdc7f5eb43e585ca9b092ae5c3df0f670fe0c4d11",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gbdt-a21cdf2d4a810d30",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-tabular-extended/v1",
+        "recipe": "tabular-risk-08",
+        "artifactSha256": "a21cdf2d4a810d30e0858dc701dee28e49bbc7f76c86c8eaf39410162240e451",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gbdt-ec46626197f4252a",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-tabular-extended/v1",
+        "recipe": "tabular-risk-08",
+        "artifactSha256": "ec46626197f4252a825937bf7ec2b29b164787afc31b464b6f0ab2340aa5aa8f",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-235406769686cc9f",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-01",
+        "artifactSha256": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-262a11eeeb0e601b",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "P07-feedback",
+        "artifactSha256": "262a11eeeb0e601b7bbbddc75b06f3f7406d425089476ebd8e60136ebcc69056",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-2647f3bfd1646f65",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "P07-feedback",
+        "artifactSha256": "2647f3bfd1646f651daf0f7987ab259bbf597f4b391a7622fbb00a5b9b6fb59e",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-388603f73bffb52c",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-02",
+        "artifactSha256": "388603f73bffb52c587489deb6dfb8e6a1adac9397e3e83c0e5ca5dcdb191b4a",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-85c65632aedfc80b",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-01",
+        "artifactSha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-a303d7d36d1d71f3",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-02",
+        "artifactSha256": "a303d7d36d1d71f35c5aca696a3090941a18e07360c5640adef940917a4a994b",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-0b77f1d057dd7f30",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-tabular-extended/v1",
+        "recipe": "tabular-risk-10",
+        "artifactSha256": "0b77f1d057dd7f303475b22815eaed5ca1054a88b7f63d3ebd85c9661c5876e3",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-298ecb5ab1094aaf",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-tabular-extended/v1",
+        "recipe": "tabular-risk-10",
+        "artifactSha256": "298ecb5ab1094aafb8644fa1f310c63d411c8bd1c0ae30d686eecb9daa2f6c6b",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-5ac22457401ecee0",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-tabular-extended/v1",
+        "recipe": "tabular-risk-09",
+        "artifactSha256": "5ac22457401ecee04a64c143ebf89a10be57a51c8a1a1e1bbfbbaa90e3773587",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-fee44836f654c4c7",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-tabular-extended/v1",
+        "recipe": "tabular-risk-09",
+        "artifactSha256": "fee44836f654c4c7094fb96f108215422ade2797ce0ef2ba048d225eb6a25549",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "r3-tabular-risk-linear-3f69953f7412040a",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs",
+          "blob": "4e8273e73c581b29619da11b83938479ebde41e0"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "6bbd0e83889e6cfaeaa64c06fb3cd4efa646eb877572c376328712677d663948",
+        "artifactSha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "EXACT_CATALOG_PROJECTION_REQUIRED",
+        "role": "SCOPED_SIMULATOR_CALIBRATED_CANDIDATE",
+        "provenance": "R3_ACTUAL_EXTERNAL_DERIVED"
+      }
+    },
+    {
+      "id": "rf-0eafb3b3886157f9",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "rf",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-06",
+        "artifactSha256": "0eafb3b3886157f99a051b932f71e37e2c23432287b3143e1db48fb15eae7a48",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "rf-21ec5b44f89f8e4e",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "rf",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-06",
+        "artifactSha256": "21ec5b44f89f8e4e4fa1d7ce95da4ddf25b06ee56da33b7d84b351e04dce7324",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "rf-33ba273f53d99f02",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "rf",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-05",
+        "artifactSha256": "33ba273f53d99f0296a651eeb7e6afddc24965b984544f2227a683660610da1f",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "rf-348cb9bcf0191171",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "rf",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-05",
+        "artifactSha256": "348cb9bcf01911718f0ecc88147b19fa80cd2b7841faad1d784da45a1eda2c27",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "tree-20997657ca652796",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-03",
+        "artifactSha256": "20997657ca652796b3964d51571b2d4e31458b6aaa3ec9e134616599c88f51e7",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "tree-564d0303fe5a1ddb",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-03",
+        "artifactSha256": "564d0303fe5a1ddb93c36a0d4b6b0c479fe83c3bc6abb9b48cab63ce243a7342",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "tree-57a2eb56aa8ca33d",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-04",
+        "artifactSha256": "57a2eb56aa8ca33d3012bf8cb4c13b0cfe20ac7f203312e8c8fd4a4935961c9b",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "tree-960ca5ca1d2291cb",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "tabular-risk-04",
+        "artifactSha256": "960ca5ca1d2291cb74e0a5d367e8fcc731c77ca8dc0e3e59d4be80c18c4f068e",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gru-0b34281c7ea81988",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gru-0b57bd9567a12410",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gru",
+        "schema": "dm1-temporal-risk/v1",
+        "recipe": "temporal-risk-01",
+        "artifactSha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "r3-temporal-risk-tree-f360ef300f598666",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs",
+          "blob": "4e8273e73c581b29619da11b83938479ebde41e0"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "812445c230b2d8a307190f11da61556f311e7ac6610874a4365f9ce99ba4e2a1",
+        "artifactSha256": "f360ef300f598666b095b19bcd90650d1b7e76ce4a815a58b118f50cf6db5749",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "EXACT_CATALOG_PROJECTION_REQUIRED",
+        "role": "SCOPED_SIMULATOR_CALIBRATED_CANDIDATE",
+        "provenance": "R3_ACTUAL_EXTERNAL_DERIVED"
+      }
+    },
+    {
+      "id": "tcn-05e38991a47dc590",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tcn",
+        "schema": "dm1-temporal-risk/v1",
+        "recipe": "temporal-risk-02",
+        "artifactSha256": "05e38991a47dc590868130ae979a5bf99241a2e9d49cefd7b34c523a90ff0704",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "tcn-e823964f06ddc3fb",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tcn",
+        "schema": "dm1-temporal-risk/v1",
+        "recipe": "temporal-risk-02",
+        "artifactSha256": "e823964f06ddc3fb8c6fe156368995759ae686ff6964be12066f5e0d43a00d0f",
+        "runtimeSha256": "ba118845b0955b4adc2c7563add1f784f7ee2e2838512c328167077373383591",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gnn-1f359ad97e33ae4d",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.topology-dependency/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gnn",
+        "schema": "dm1-topology-dependency/v1",
+        "recipe": "topology-dependency-01",
+        "artifactSha256": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gnn-d6985858e427f4bb",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.1.dm1.topology-dependency/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gnn",
+        "schema": "dm1-topology-dependency/v1",
+        "recipe": "topology-dependency-01",
+        "artifactSha256": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+        "runtimeSha256": "3f63768ac58529f77b485c8ab32095c2b00b2ceeba4c1be320945a7d6b63fd83",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "r2-queue-cart-24",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.2.dm1.queue-allocation/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "r2-compatible-tree-cost-24",
+        "artifactSha256": "f9327779373965580b060dd43f7ac7d310b67e35bc5c7b3046843527bf7ccbea",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "COMPATIBLE_QUEUE_REPLACEMENT_ONLY",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "NEW_COMPATIBLE_REPLACEMENT"
+      }
+    },
+    {
+      "id": "r2-queue-cart-48",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.2.dm1.queue-allocation/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "recipe": "r2-compatible-tree-cost-48",
+        "artifactSha256": "040cc474b38a17de9135364865cc3e970d30b9a08bc478e513600d376e83e5fd",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "COMPATIBLE_QUEUE_REPLACEMENT_ONLY",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "NEW_COMPATIBLE_REPLACEMENT"
+      }
+    },
+    {
+      "id": "gbdt-d20bdfa4cb8326e3",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.device-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-boost",
+        "artifactSha256": "d20bdfa4cb8326e3cbfc9f1551cc4255132751244779f2ebc0c0e02c3994bd1c",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-37a33cbaef9b09b7",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.device-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-linear",
+        "artifactSha256": "37a33cbaef9b09b718c23b7d75bc67d641d602ed7acff10f31e32db2c2d12341",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "logistic-6cffc3ef76b8dd32",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.device-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "logistic",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "logistic-risk",
+        "artifactSha256": "6cffc3ef76b8dd326676d176dc26f445f79b7f725b21f2c2eaa4f8cbf3d598ed",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-7c832166f2cf8c55",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.device-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-mlp",
+        "artifactSha256": "7c832166f2cf8c55b3e3c5bd6915b5377f1febc4578417d24636b18529e75cad",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-c9fbb3be0bea5e0a",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.device-risk/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-mlp",
+        "artifactSha256": "c9fbb3be0bea5e0a21f23f1cc2e855d6ba63e490d91bc0b9df1349ffb1bae60b",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gbdt-79a613560595a58d",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.evidence-choice/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-boost",
+        "artifactSha256": "79a613560595a58dc0c0f2105f29dff0d9efee7ed2af98fa36b94172557de283",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-90e8f608d8ada636",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.evidence-choice/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-linear",
+        "artifactSha256": "90e8f608d8ada636ad8b89a6106139bdec4bf90980af76fc39f172e600a1fe0a",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-3a1aa0761a26716f",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.evidence-choice/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-mlp",
+        "artifactSha256": "3a1aa0761a26716f8bc3ac5623f387c95b4b987f445458e6b052bfe990cde24e",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gbdt-c8b1f2b4372dec10",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.inventory-quantity/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-boost",
+        "artifactSha256": "c8b1f2b4372dec1071360415a088f2bf5d3899c9d9948709e88c6fd69589d401",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gbdt-d33f9eb008aa48bb",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.inventory-quantity/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "demand-boost-native-optimizer",
+        "artifactSha256": "d33f9eb008aa48bbf7d4ee17039941a9174672dff3b7186343b6ddc419faeaec",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-2f0752e3b64ccd77",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.inventory-quantity/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-linear",
+        "artifactSha256": "2f0752e3b64ccd7729a7ee0b601ea85aca6f58364dc44981894b61051b6e06d3",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-f5878650ef40c23f",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.inventory-quantity/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "demand-linear-native-optimizer",
+        "artifactSha256": "f5878650ef40c23f58de50d6c8dac7aa27adebcd03ba4f40d7a76786626ab88a",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-187b79afa7856ef8",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.inventory-quantity/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-mlp",
+        "artifactSha256": "187b79afa7856ef81aea6155c5e8886892a7609bf4753a7dbdb8fd2103182c0b",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-a9a310758abfb94c",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.inventory-quantity/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-mlp",
+        "artifactSha256": "a9a310758abfb94ccc0ba9304c7f4c84ded8205faad0081f4f3201b857bcf435",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "gbdt-7b08b00869067218",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.relation-candidate/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "gbdt",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-boost",
+        "artifactSha256": "7b08b00869067218f3ea3b677346534c9bddfc267be3f888662a160380f55b0a",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-a9bf25b34f6bf4e7",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.relation-candidate/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-linear",
+        "artifactSha256": "a9bf25b34f6bf4e7ecbd1750ec50470e854ae32d7b995984676ced96bef9726b",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-6ed2bb1983be22ec",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.relation-candidate/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-mlp-pooled",
+        "artifactSha256": "6ed2bb1983be22ec8996f0d44b9993fba886f99310d87eff0ad57ef448cb48de",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-8cd0b4ba16153236",
+      "revision": "1",
+      "kind": "model",
+      "scope": "r5.dm1.relation-candidate/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "dm1-r5-data-model/v1",
+        "recipe": "cost-mlp",
+        "artifactSha256": "8cd0b4ba16153236a6a40c38b130d57782b855949f079e02334d1ba4be809e37",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "tree-0c1f9503858d7f73",
+      "revision": "1",
+      "kind": "model",
+      "scope": "workshop-bounded-policy",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-b-exposed-duration-cap-tree/v1",
+        "recipe": "R1-CART",
+        "artifactSha256": "0c1f9503858d7f7382ba0848d0fb6d8e7ff39d7a636ebb55eacbf85ea6bcdef7",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "tree-3995cb9381caa356",
+      "revision": "1",
+      "kind": "model",
+      "scope": "workshop-bounded-policy",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "tree",
+        "schema": "dm1-b-exposed-duration-cap-tree/v1",
+        "recipe": "R1-CART",
+        "artifactSha256": "3995cb9381caa35619c4d8c8ccecceb46e1f562076a80df9af590bb53b67598d",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "linear-c467603ace28fe76",
+      "revision": "1",
+      "kind": "model",
+      "scope": "workshop.forecast-evidence-policy/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "linear",
+        "schema": "r4-hdw/v1",
+        "recipe": "R4",
+        "artifactSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "mlp-94a943e4bc9a8ef9",
+      "revision": "1",
+      "kind": "model",
+      "scope": "workshop.forecast-evidence-policy/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "TECHNICAL_REPLAY_REFERENCE",
+        "purposes": [
+          "metadata",
+          "technical-replay"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+          "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+        }
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [
+          {
+            "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+            "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+            "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+          }
+        ],
+        "limitations": [
+          "Exact existing R4 technical replay only; no automatic projection, fit, redistribution, or production adoption. Read the original catalog entry for complete storage/projection identity."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+          "blob": "0a8c7a27979cef4053da05eda46bfc331836ede6"
+        }
+      ],
+      "details": {
+        "architecture": "mlp",
+        "schema": "r4-hdw/v1",
+        "recipe": "R4",
+        "artifactSha256": "94a943e4bc9a8ef96ea03bb9321839541b34cd9dc8ced6d505235ed7c94e6604",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+        "projection": "REQUIRES_EXACT_RECIPE_PROJECTION",
+        "role": "TECHNICAL_EXPLORATORY_ONLY_UNLESS_EXACT_SCOPE_EVIDENCE",
+        "provenance": "RECOVERED_ORIGINAL"
+      }
+    },
+    {
+      "id": "original-model-hold-1",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "r5.2.dm1.queue-allocation/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "HOLD",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "HISTORICAL_HOLD",
+        "evidence": [],
+        "limitations": [
+          "Replacement is not recovery of original identity. No original consumption."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/manifest.json",
+          "blob": "dc5bf15b1b7a6b73e686a150fd85a109ad2dccbb"
+        }
+      ],
+      "details": {
+        "result": "HOLD",
+        "tier": "DIRECT_RECEIPT",
+        "denominator": null,
+        "claim": "Original unrecovered 50b0d8dc9b694312b864b970a00c6d9b3d98070963e5df59e1e6ea757e64e37c; distinct compatible replacement f9327779373965580b060dd43f7ac7d310b67e35bc5c7b3046843527bf7ccbea"
+      }
+    },
+    {
+      "id": "original-model-hold-2",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "r5.2.dm1.queue-allocation/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+        "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+        "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "HOLD",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "HISTORICAL_HOLD",
+        "evidence": [],
+        "limitations": [
+          "Replacement is not recovery of original identity. No original consumption."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/v01111/dm1/pool/manifest.json",
+          "blob": "dc5bf15b1b7a6b73e686a150fd85a109ad2dccbb"
+        }
+      ],
+      "details": {
+        "result": "HOLD",
+        "tier": "DIRECT_RECEIPT",
+        "denominator": null,
+        "claim": "Original unrecovered a02558259bbf4867ec8290e9fb66220f46aaec0208bf75e3af414499e02a92a3; distinct compatible replacement 040cc474b38a17de9135364865cc3e970d30b9a08bc478e513600d376e83e5fd"
+      }
+    },
+    {
+      "id": "r55-plan-air",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "air-quality.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-air/scope.json",
+        "blob": "ca89c2b5efa4874b088ebb140e1ade9d780788db"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "air-quality.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-catalog",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-catalog/scope.json",
+        "blob": "171e31a6c9df011004a6d2d55ddec81516a99087"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-compliance",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "document-compliance.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-compliance/scope.json",
+        "blob": "3416734ebf96d7055021adbf6ce381d247f811bd"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "document-compliance.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-education",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "education-learning.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-education/scope.json",
+        "blob": "07edcd8771841087e906f1edcc2734354d4cab5f"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "education-learning.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-energy",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "energy-monitoring.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-energy/scope.json",
+        "blob": "d79a255d5470abab73b9bd5c85998bd62bc96c3c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "energy-monitoring.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-inventory",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-inventory/scope.json",
+        "blob": "635d8195800c9a3673f056322ef3e30bd01d4bad"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-order",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "commercial-order.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-order/scope.json",
+        "blob": "b456e6c8dae0a78ffc1270d52f51fe20959459e6"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "commercial-order.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-repair",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "repair-quote.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-repair/scope.json",
+        "blob": "b1ec87cba0b852a36ba59da74b64c3dbcd9ac180"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "repair-quote.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-support",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "customer-support.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-support/scope.json",
+        "blob": "1412f7737bac0e455e6e4434aa2f160ecac16ddb"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "customer-support.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-transport",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "transport-logistics.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-transport/scope.json",
+        "blob": "83f48288353d153dc305e8b9451bd7d8929ee178"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "transport-logistics.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-water",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "water-hardness.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-water/scope.json",
+        "blob": "f4324372b3272011b75e58a6ed4527488c843a0b"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "water-hardness.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r55-plan-workshop",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "workshop-planning.context-handoff/v1:synthetic-r55",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-workshop/scope.json",
+        "blob": "0f2f6c9669b44b92e30496da716975fe5fed46ff"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null,
+        "reason": "SCOPE_PLAN_FROZEN_REGISTRATION_CROSSWALK_PENDING"
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Historical scope plan, not admitted dataset; counts do not establish payload or qualification."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "unknown",
+        "familyNamespace": "workshop-planning.context-handoff/v1:synthetic-r55",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "R2-FOUR-SCOPE-PLUS-QUEUE",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "public-simulator-research/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/v01111/dm1/domains/evaluate.mjs",
+        "blob": "66639d9873bf333d100ae10bf82b4b12ce1ce1a0"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "RESEARCH_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Historical simulator protocol/previously exposed evidence only; never new blind evaluation or a payload grant."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "mixed",
+        "familyNamespace": "R2-FOUR-SCOPE-PLUS-QUEUE",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "EXPOSED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "R3-COMPOSITION",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "public-simulator-research/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/freeze.json",
+        "blob": "fb6de704c034053ada8516522b7a5aadd8bb9118"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "RESEARCH_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Historical simulator protocol/previously exposed evidence only; never new blind evaluation or a payload grant."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "mixed",
+        "familyNamespace": "R3-COMPOSITION",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "EXPOSED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "R3-DERIVATION",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "public-simulator-research/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/v01111/dm1/adaptive/derivation/freeze.json",
+        "blob": "96935c7b57d64e1a2e7f651a924f5a8fbaddd326"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "RESEARCH_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Historical simulator protocol/previously exposed evidence only; never new blind evaluation or a payload grant."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "mixed",
+        "familyNamespace": "R3-DERIVATION",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "EXPOSED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "R3-FIVE-SCOPE-FUTURE",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "public-simulator-research/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/v01111/dm1/adaptive/validation/freeze.json",
+        "blob": "2ec220b0d47e6f6d231ed129bb58e11de9912366"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "RESEARCH_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Historical simulator protocol/previously exposed evidence only; never new blind evaluation or a payload grant."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "mixed",
+        "familyNamespace": "R3-FIVE-SCOPE-FUTURE",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "EXPOSED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "R2-QUEUE-REPLACEMENTS",
+      "revision": "1",
+      "kind": "dataset",
+      "scope": "public-simulator-research/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r5_1-generation-core/make_fixtures.py",
+        "blob": "10346a7a18b9fd88d20b9d970cf289a231dfa4c9"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "RESEARCH_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Historical simulator protocol/previously exposed evidence only; never new blind evaluation or a payload grant."
+        ]
+      },
+      "references": [],
+      "details": {
+        "split": "mixed",
+        "familyNamespace": "R2-QUEUE-REPLACEMENTS",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "EXPOSED",
+        "contractDigest": null
+      }
+    },
+    {
+      "id": "r5.1.dm1.tabular-risk/train-export",
+      "revision": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+      "kind": "dataset",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "source": {
+        "head": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-independent/tabular-risk/train-export.json",
+        "blob": "508656b7850c0bb8188bf1b235e67698a501e947",
+        "sha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "HISTORICAL_VERIFICATION_ONLY",
+        "purposes": [
+          "metadata",
+          "train-only-reuse-verification"
+        ],
+        "receipt": {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/decision-model/r58-design/a02-actual-admission-decision.json",
+          "blob": "207b0ca69b2432e50224d0a2fbf452aaf20ed3e5"
+        }
+      },
+      "qualification": {
+        "state": "RESEARCH_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Historical receipt is verification-only, not new authority, fit, payload access, redistribution or blind use. No data read."
+        ]
+      },
+      "references": [
+        {
+          "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+          "path": "examples/evolution/decision-model/r58-design/a02-registry.json",
+          "blob": "1524d9dbb73ac98af0a883fff2867e5ed27cae56"
+        }
+      ],
+      "details": {
+        "split": "train",
+        "familyNamespace": "r5.1.dm1.tabular-risk/v1@67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+        "familyIsolation": "UNESTABLISHED",
+        "exposure": "NOT_ESTABLISHED",
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c"
+      }
+    },
+    {
+      "id": "inventory-source-1",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "r55-inventory-source-lineage/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-inventory/scope.json",
+        "blob": "635d8195800c9a3673f056322ef3e30bd01d4bad"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Proposed, not authorized or executed. Metadata locator only."
+        ]
+      },
+      "references": [],
+      "details": {
+        "result": "UNKNOWN",
+        "tier": "METADATA_ONLY",
+        "denominator": null,
+        "claim": "SOURCE_ONLY; SOURCE_LINEAGE_METADATA_ONLY"
+      }
+    },
+    {
+      "id": "inventory-source-2",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "r55-inventory-source-lineage/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-inventory/family-plan.json",
+        "blob": "6cba92410a27c65d3704c7f43203ac4a4f47231d"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Proposed, not authorized or executed. Metadata locator only."
+        ]
+      },
+      "references": [],
+      "details": {
+        "result": "UNKNOWN",
+        "tier": "METADATA_ONLY",
+        "denominator": null,
+        "claim": "SOURCE_ONLY; SOURCE_LINEAGE_METADATA_ONLY"
+      }
+    },
+    {
+      "id": "inventory-source-3",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "r55-inventory-source-lineage/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-inventory/d0-fulfillment-protocol.json",
+        "blob": "03b91b6255c6a8a90b06f7cbb21d2c4a6967cbc5"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Proposed, not authorized or executed. Metadata locator only."
+        ]
+      },
+      "references": [],
+      "details": {
+        "result": "UNKNOWN",
+        "tier": "METADATA_ONLY",
+        "denominator": null,
+        "claim": "SOURCE_ONLY; SOURCE_LINEAGE_METADATA_ONLY"
+      }
+    },
+    {
+      "id": "inventory-source-4",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "r55-inventory-source-lineage/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-inventory/d0-fulfillment-result.json",
+        "blob": "61e32dfe17f45dc19c311761c8c9aafc039e66d6"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Proposed, not authorized or executed. Metadata locator only."
+        ]
+      },
+      "references": [],
+      "details": {
+        "result": "UNKNOWN",
+        "tier": "METADATA_ONLY",
+        "denominator": null,
+        "claim": "SOURCE_ONLY; SOURCE_LINEAGE_METADATA_ONLY"
+      }
+    },
+    {
+      "id": "inventory-source-5",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "r55-inventory-source-lineage/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/evolution/decision-model/r55-inventory/EXPERIENCE.md",
+        "blob": "2122bf2de7d6a10041975539f26d476cf7575649"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Proposed, not authorized or executed. Metadata locator only."
+        ]
+      },
+      "references": [],
+      "details": {
+        "result": "UNKNOWN",
+        "tier": "METADATA_ONLY",
+        "denominator": null,
+        "claim": "SOURCE_ONLY; SOURCE_LINEAGE_METADATA_ONLY"
+      }
+    },
+    {
+      "id": "inventory-source-6",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "r55-inventory-source-lineage/v1",
+      "source": {
+        "head": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+        "path": "examples/native-domain-app/packages/inventory.mjs",
+        "blob": "8258c4fe55ada4e0ba1ff706f844705394689a28"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Proposed, not authorized or executed. Metadata locator only."
+        ]
+      },
+      "references": [],
+      "details": {
+        "result": "UNKNOWN",
+        "tier": "METADATA_ONLY",
+        "denominator": null,
+        "claim": "SOURCE_ONLY; SOURCE_LINEAGE_METADATA_ONLY"
+      }
+    },
+    {
+      "id": "example-quote-knowledge",
+      "revision": "1",
+      "kind": "knowledge",
+      "scope": "example-quote/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "examples/domain-app/v01111-final/sdk-only.mjs",
+        "blob": "74ad9325d8333a80bdfd2d116b54476799b8d955",
+        "sha256": "28781e458af4136fa71a5e10d18d5a443685615a3a8fd332122b5572d1f67a35"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "UNASSESSED",
+        "evidence": [],
+        "limitations": [
+          "Metadata discovery only; separate host authorization and source/license verification required."
+        ]
+      },
+      "references": [],
+      "details": {
+        "schema": "quote-fixture/v1",
+        "revision": "1",
+        "factAuthority": "Visible synthetic example price; real domain must supply authoritative catalog."
+      }
+    },
+    {
+      "id": "example-derivation-recipe",
+      "revision": "1",
+      "kind": "recipe",
+      "scope": "r3-derivation/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "examples/evolution/v01111/dm1/adaptive/derivation/freeze.json",
+        "blob": "96935c7b57d64e1a2e7f651a924f5a8fbaddd326",
+        "sha256": "24330dca54ed835856310049bab0023b36eb39d5f4a63e4f0fe8f53435bd7a70"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "RESEARCH_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Metadata discovery only; separate host authorization and source/license verification required."
+        ]
+      },
+      "references": [],
+      "details": {
+        "recipeId": "R3-DERIVATION",
+        "schema": "frozen-public-simulator-protocol",
+        "externalTraining": true,
+        "recipeRevision": "1"
+      }
+    },
+    {
+      "id": "example-native-solver",
+      "revision": "1",
+      "kind": "tool",
+      "scope": "resource-schedule/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "examples/domain-app/v01111-final/solver.mjs",
+        "blob": "a28bcc0ff4a811e216413ebcc424a5e3bf89ba4e",
+        "sha256": "33a299c2934ba6664a095487fff9b58f65881a4f7013f2928ac195b6699c380b"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Metadata discovery only; separate host authorization and source/license verification required."
+        ]
+      },
+      "references": [],
+      "details": {
+        "package": "@kaicreator/dh-ext-solver",
+        "symbol": "solveResourceSchedule",
+        "contract": "Public root, domain-owned constraints and independent result verification",
+        "effect": "PURE"
+      }
+    },
+    {
+      "id": "example-a01-receipt",
+      "revision": "1",
+      "kind": "evidence",
+      "scope": "sdk-distribution/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/product/v0.11.11/r5/a01/acceptance.json",
+        "blob": "f244c89195bfdb87f789f633043c244da5c8bc69",
+        "sha256": "38c0c342ede554e5937426b85794cfab19920748da1f2825cee9a13651bf5b1c"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "TECHNICAL_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Metadata discovery only; separate host authorization and source/license verification required."
+        ]
+      },
+      "references": [],
+      "details": {
+        "result": "PASS",
+        "tier": "DIRECT_RECEIPT",
+        "denominator": 13,
+        "claim": "13 exact package identities and three clean consumer profiles; no registry publication."
+      }
+    },
+    {
+      "id": "example-experience",
+      "revision": "1",
+      "kind": "experience",
+      "scope": "v011x-methods/v1",
+      "source": {
+        "head": "786b3d78bd591221c809c75d13521e595c5320d7",
+        "path": "docs/product/v0.11.11/r4/z05/method-cards.json",
+        "blob": "33e009bc11b1c26c2197056c630d702af27e0736",
+        "sha256": "c2e505d9382351f3ab6c4d75713a75bdb06baed810ae9a8789d86efe6def2d51"
+      },
+      "license": {
+        "status": "UNVERIFIED",
+        "identifier": null
+      },
+      "access": {
+        "state": "METADATA_ONLY",
+        "purposes": [
+          "metadata"
+        ],
+        "receipt": null
+      },
+      "qualification": {
+        "state": "RESEARCH_ONLY",
+        "evidence": [],
+        "limitations": [
+          "Metadata discovery only; separate host authorization and source/license verification required."
+        ]
+      },
+      "references": [],
+      "details": {
+        "attempt": "M02-SPLIT-AND-REUSE",
+        "result": "Scoped method synthesis",
+        "lesson": "Reuse existing datasets with exact family/split and purpose, do not add counts or claim blind evaluation.",
+        "tier": "SOURCE_REPORTED"
+      }
+    }
+  ]
+}
