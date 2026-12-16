@@ -1,0 +1,47 @@
+{
+  "status": "CONSUMER_EVOLUTION_PASS",
+  "cached": [
+    {
+      "status": "RESUMED",
+      "fitKey": "34b3c71d89c40ef5d055924c9f17c27faa97d6dc5e5c4b334fe8ba6f29785301",
+      "artifactSha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+      "bytes": 309
+    },
+    {
+      "status": "RESUMED",
+      "fitKey": "545cd46daea137aa6ecf74e2c07f8acb723f864313417578e484a7b6105c1fef",
+      "artifactSha256": "f360ef300f598666b095b19bcd90650d1b7e76ce4a815a58b118f50cf6db5749",
+      "bytes": 1435
+    }
+  ],
+  "externalHandoff": {
+    "denied": "STOP",
+    "bound": "READY_FOR_EXTERNAL_HOST",
+    "trainerExecuted": false
+  },
+  "comparison": {
+    "dm0": "MONITOR",
+    "model": "MONITOR",
+    "regret": 0,
+    "recommendation": "DM0",
+    "reason": "Equal verified utility; no model needed for this fixture."
+  },
+  "feedback": {
+    "ref": "f34c90b0046b7b5b9e11df7209339df907ba01789b566b2223618ab5d8714e2e",
+    "journalEntries": 1,
+    "keep": "KEEP",
+    "noCandidate": "ABSTAIN"
+  },
+  "lifecycle": {
+    "baseline": "fff899c556a8b280151265d887922fa911fd41c8aa09d33be64355a852847813",
+    "selected": "21a298e3f6b0694f5ee58710a3084e0d783d6fccf127d4b874d9a4c929d1b37c",
+    "rollback": "fff899c556a8b280151265d887922fa911fd41c8aa09d33be64355a852847813",
+    "oldInFlightPreserved": true,
+    "nextActualModel": true,
+    "productionAdopted": false
+  },
+  "actualModelCalls": 4,
+  "newFits": 0,
+  "negativeChecks": 12,
+  "scope": "visible technical reference only"
+}

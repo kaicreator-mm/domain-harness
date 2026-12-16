@@ -1,0 +1,102 @@
+{
+  "schema": "dh-v01111-r5-a06-acceptance/v1",
+  "status": "ACCEPT_SCOPED_CONSUMER_EVOLUTION_TOOLCHAIN",
+  "base": "b9d99e4462f0c852dca2558e38e396c15f756d2e",
+  "actual": {
+    "status": "CONSUMER_EVOLUTION_PASS",
+    "cached": [
+      {
+        "status": "RESUMED",
+        "fitKey": "34b3c71d89c40ef5d055924c9f17c27faa97d6dc5e5c4b334fe8ba6f29785301",
+        "artifactSha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+        "bytes": 309
+      },
+      {
+        "status": "RESUMED",
+        "fitKey": "545cd46daea137aa6ecf74e2c07f8acb723f864313417578e484a7b6105c1fef",
+        "artifactSha256": "f360ef300f598666b095b19bcd90650d1b7e76ce4a815a58b118f50cf6db5749",
+        "bytes": 1435
+      }
+    ],
+    "externalHandoff": {
+      "denied": "STOP",
+      "bound": "READY_FOR_EXTERNAL_HOST",
+      "trainerExecuted": false
+    },
+    "comparison": {
+      "dm0": "MONITOR",
+      "model": "MONITOR",
+      "regret": 0,
+      "recommendation": "DM0",
+      "reason": "Equal verified utility; no model needed for this fixture."
+    },
+    "feedback": {
+      "ref": "f34c90b0046b7b5b9e11df7209339df907ba01789b566b2223618ab5d8714e2e",
+      "journalEntries": 1,
+      "keep": "KEEP",
+      "noCandidate": "ABSTAIN"
+    },
+    "lifecycle": {
+      "baseline": "fff899c556a8b280151265d887922fa911fd41c8aa09d33be64355a852847813",
+      "selected": "21a298e3f6b0694f5ee58710a3084e0d783d6fccf127d4b874d9a4c929d1b37c",
+      "rollback": "fff899c556a8b280151265d887922fa911fd41c8aa09d33be64355a852847813",
+      "oldInFlightPreserved": true,
+      "nextActualModel": true,
+      "productionAdopted": false
+    },
+    "actualModelCalls": 4,
+    "newFits": 0,
+    "negativeChecks": 12,
+    "scope": "visible technical reference only"
+  },
+  "verification": {
+    "sourcePins": "PASS exact historical receipt/registry/visible technical artifacts, lifecycle and lookup; narrow diagnose root-import and actual-observation callback adaptation",
+    "installedConsumer": "PASS actual external A01 installed package copy, no source fallback",
+    "cache": "PASS two historical completed receipts and artifact digests; missing/altered cache STOP",
+    "handoff": "PASS bound descriptor and denied host; trainer not dispatched",
+    "feedback": "PASS actual observed pinned feedback, deduplication, conflict/input/unobserved negatives, KEEP/ABSTAIN",
+    "selection": "PASS explicit technical scope, denied/stale, old in-flight pin and actual next model run, verified feedback and rollback",
+    "lint": "PASS targeted ESLint",
+    "files": {
+      "consumer-kit/evolution/README.md": "2894be0b7d7e13f31ad14990e0135af47ebc35e8e97996912a32835583dde5d8",
+      "consumer-kit/evolution/adaptive.mjs": "0a22dcded0ae61b480ce5630ee1a3e76b00a9fb303dccfe2518666b05dafee84",
+      "consumer-kit/evolution/diagnose.mjs": "f4f68956774c6100c61bc8d35d7f66fec9c99280270b88fe68e911b77dfb824d",
+      "consumer-kit/evolution/handoff.mjs": "50a0a89973495ce5cf3a586764bab8b658ea39c62997fc73dbcd12a7d4c409bf",
+      "consumer-kit/evolution/lifecycle.mjs": "485fbc32408108e53d7e840352f8207476e12de70f1ed76f76f6492c9be0bb00",
+      "consumer-kit/evolution/lookup.mjs": "b332f8add8812e3eaafd15413acaf95e4ffc2484b0604df08f1cfb44fcad4382",
+      "consumer-kit/evolution/source-pins.json": "8866ade7397eeb3d9e74b25ab9b08777f48386629ad6baaecb4b54b57ca3194c",
+      "consumer-kit/evolution/verify.mjs": "d1fbd3bcbd9b3c21eed06a77e0ed82b1b74866dc7ab8e5b1189301fc5b76918f"
+    },
+    "fullR5CI": "PENDING A08"
+  },
+  "attempts": [
+    {
+      "id": "A06-01",
+      "result": "PASS exact base; inspected original R3 lifecycle, diagnosis, cached fit request and actual installed public contracts."
+    },
+    {
+      "id": "A06-02",
+      "result": "PASS bounded non-executing handoff/cache helper and source pins; reuse exact lifecycle and lookup, adapt diagnosis import and actual observation callback."
+    },
+    {
+      "id": "A06-03",
+      "job": "job_01M9YT85H000MGM4CZAD77JE6X",
+      "result": "Initial targeted lint rejected unused import; no runtime executed."
+    },
+    {
+      "id": "A06-04",
+      "job": "job_01M9YT8N15002DGCY0GDQBSFXZ",
+      "result": "PASS lint and external actual consumer; two cache resumes, four actual model calls, scoped selection/rollback and DM0 tie. Zero new fits."
+    }
+  ],
+  "experience": [
+    "An exact verified cache can resume without rereading training rows or starting a trainer. Stop on missing or mismatched artifacts.",
+    "Bind actual observations to run and plan; retain a separate host authorization and independently verified effect boundary.",
+    "Prefer DM0 when utility is equal; exercise selection and rollback as technical capability, not adoption.",
+    "Reuse the prior lifecycle implementation and installed public roots rather than constructing another runtime."
+  ],
+  "limitations": [
+    "No external trainer dispatched or new data admission; external execution, resource enforcement and cancellation remain host responsibilities.",
+    "Visible synthetic technical fixture, not independent or production performance. Two cached identities verified, only tabular model newly invoked in A06. Full R5 CI and real pilots remain A08."
+  ]
+}
