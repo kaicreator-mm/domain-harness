@@ -1,0 +1,84 @@
+{
+  "schema": "dh-v01111-r4-z03-acceptance/v1",
+  "status": "ACCEPT_SCOPED_EXISTING_EVOLUTION_ASSET_CATALOG",
+  "base": "5d2cb7d4452f3478b8db54f1bf434184e7c795a8",
+  "actual": {
+    "availableModels": 60,
+    "recoveredOriginals": 56,
+    "compatibleReplacement": 2,
+    "actualDerived": 2,
+    "originalUnrecovered": 2,
+    "modelScopes": 11,
+    "architectureFamilies": 9,
+    "roleFamilies": 5,
+    "historicalDomainPlans": 12,
+    "historicalBatchMetadata": 8,
+    "sourceOnlyLocators": 6,
+    "newFits": 0,
+    "protectedDataPayloadsRead": 0,
+    "productionAdopted": 0,
+    "modelWeightHashesVerified": 60,
+    "modelSkillLinksVerified": 120,
+    "sourcePinsVerified": 107,
+    "roleToolchains": 4,
+    "newAdmissionGrants": 0,
+    "newNativeModelCalls": 0,
+    "newProviderCalls": 0,
+    "newDataPayloadsRead": 0,
+    "duplicateWeightFiles": 0
+  },
+  "verification": {
+    "catalogRebuild": "PASS deterministic exact-base write/check",
+    "weightIntegrity": "58 bounded portable bundle weights + 2 actual R3 artifact SHA256, all unique; original missing identities excluded",
+    "sourceMetadata": "107 exact current baseline pins; prior historical references retained with original scope",
+    "skillLinks": "120 model factory/runtime links matched exact Z02 leaf digest",
+    "boundaryChecks": "PASS six historical reuse dispositions with no new grants; verification-only train-export; six source-only locators; no qualification or adoption",
+    "fullCI": "DEFERRED #1923",
+    "files": {
+      "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c",
+      "docs/product/v0.11.11/r4/z03/README.md": "899e2f9868045bcfb5d74e511cc3344dd7235a992375d35e3e737d7c548802fe",
+      "docs/product/v0.11.11/r4/z03/build-asset-catalog.py": "9f7084f98c885bd1501c0f6db88e5d3ed61d0e6074a2648f199d36acca2f5c0b"
+    },
+    "checkLogSha256": "ba32204bf927b56761a6d439d3287ed26c2477177a1b5e33b62b4f9509d003bd"
+  },
+  "attempts": [
+    {
+      "id": "Z03-01",
+      "result": "PASS exact integration and historical source inventory discovery, scoped claim; do not inspect protected archive paths."
+    },
+    {
+      "id": "Z03-02",
+      "result": "PASS R2 pool and R3 registry identity/readback, 11 model scopes and 9 architecture families; distinguish fixture shape from actual domain projection."
+    },
+    {
+      "id": "Z03-03",
+      "result": "PASS historical data metadata and reuse boundary; 12 plans, 8 batch locators, 36000 filled train slots vs 60000 target, 6 reuse scopes and verification-only admission. One incorrect diagnostic job ID query returned not found; repeated bounded metadata lookup succeeded."
+    },
+    {
+      "id": "Z03-04",
+      "result": "PASS historical DM0–DM3 tool/recipe and negative evidence crosswalk; retain source-only boundaries and no new provider/model fit."
+    },
+    {
+      "id": "Z03-05",
+      "job": "job_01M9YCPSN7000HDC7VPSKCZ12Q",
+      "result": "PASS bounded public weight bundle integrity, actual 60 distinct identities, 107 pinned sources, 2 original HOLD; no protected payload."
+    },
+    {
+      "id": "Z03-06",
+      "result": "PASS deterministic regeneration/check and independent static boundary, model Skill link, Git pin readback."
+    }
+  ],
+  "experience": [
+    "An inventory is not an admission grant; keep technical loadability, historical scoped proof, calibration and adoption separate.",
+    "Store existing artifacts once and index exact identity; distinguish compatible replacement from recovery. A width or fixture is not a semantic projection.",
+    "Historical corpus targets, candidate counts, training slots and replay counts overlap; preserve denominators and avoid claiming completion by addition.",
+    "Prefer deterministic rules when sufficient; preserve negative model/combination evidence and exact purpose-limited receipts.",
+    "Use immutable source refs and leaf Skills to support discoverability; avoid opening underlying archives merely to establish lineage."
+  ],
+  "limitations": [
+    "R2 public weight bundle and R3 data-only model bytes reverified; no model inference rerun or new fit. Source references to historical data are metadata-only and do not grant access.",
+    "Legacy models without a current explicit projection are technical assets only; verify the exact recipe and consumer before use, never infer semantic features from width.",
+    "Historical receipts describe scope-bound claims; current exact Z03 does not establish real-world qualification or release. Model role/Skill links do not imply all models support all roles.",
+    "No historical archive, raw training or test labels opened; historical recorded counts are not additive, not a fresh independent audit. Z04 owns actual consumer task routing; Z05 owns comprehensive experience backfill."
+  ]
+}
