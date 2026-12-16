@@ -1,0 +1,56 @@
+{
+  "schema": "dh-r5-template-sources/v1",
+  "shared": [
+    {
+      "path": "examples/domain-app/v01111-final/lookup.mjs",
+      "head": "565b6905c474a3ced466cf296acab631df7d4e9a",
+      "sha256": "b332f8add8812e3eaafd15413acaf95e4ffc2484b0604df08f1cfb44fcad4382",
+      "blob": "a1ad66b8291552a18bf5e7c2dd3299286c610aae",
+      "file": "lookup.mjs"
+    },
+    {
+      "path": "examples/domain-app/v01111-final/sdk-only.mjs",
+      "head": "565b6905c474a3ced466cf296acab631df7d4e9a",
+      "sha256": "28781e458af4136fa71a5e10d18d5a443685615a3a8fd332122b5572d1f67a35",
+      "blob": "74ad9325d8333a80bdfd2d116b54476799b8d955",
+      "file": "sdk-only.mjs"
+    },
+    {
+      "path": "examples/domain-app/v01111-final/solver.mjs",
+      "head": "565b6905c474a3ced466cf296acab631df7d4e9a",
+      "sha256": "33a299c2934ba6664a095487fff9b58f65881a4f7013f2928ac195b6699c380b",
+      "blob": "a28bcc0ff4a811e216413ebcc424a5e3bf89ba4e",
+      "file": "solver.mjs"
+    },
+    {
+      "path": "examples/domain-app/v01111-final/adaptive.mjs",
+      "head": "565b6905c474a3ced466cf296acab631df7d4e9a",
+      "sha256": "91e4c30f20109678ff86d4c1465063e81e407a2c134c2d0c5bd587e6c99bdd46",
+      "blob": "14bad946893acab982d2e80dfc2d1ec6d57edc10",
+      "file": "adaptive.mjs"
+    }
+  ],
+  "evolutionAssets": [
+    {
+      "path": "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json",
+      "head": "565b6905c474a3ced466cf296acab631df7d4e9a",
+      "sha256": "d44f132f28727c5d4ef20aa90a1142b3c8061eb782a3162e19dd9ca72e90156c",
+      "blob": "97c60fd2b4bb30a207afc4b54cb9ea408231129e",
+      "file": "catalog.json"
+    },
+    {
+      "path": "examples/evolution/v01111/dm1/adaptive/derivation/registry.json",
+      "head": "565b6905c474a3ced466cf296acab631df7d4e9a",
+      "sha256": "08cd2f45d9177d772a72ab97c867eded499ee92f014f47fd819676708427936b",
+      "blob": "9c31f8f31faf16b83bb9ab65d69ec2e9734e55e7",
+      "file": "registry.json"
+    },
+    {
+      "path": "examples/evolution/v01111/dm1/adaptive/derivation/assets/r3-tabular-risk-linear-3f69953f7412040a.json",
+      "head": "565b6905c474a3ced466cf296acab631df7d4e9a",
+      "sha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+      "blob": "65b34dd19b2cdc90030ef8eb60062a592568e6a7",
+      "file": "model.json"
+    }
+  ]
+}

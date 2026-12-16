@@ -1,0 +1,23 @@
+{
+  "minimal": {
+    "ext": [],
+    "sources": ["lookup.mjs", "sdk-only.mjs"],
+    "assets": ["example-quote-knowledge"],
+    "skill": "workflow-development",
+    "component": "StandardWorkflowSession"
+  },
+  "standard": {
+    "ext": ["data", "knowledge", "rule", "solver"],
+    "sources": ["lookup.mjs", "sdk-only.mjs", "solver.mjs", "maintenance.mjs"],
+    "assets": ["example-quote-knowledge", "example-native-solver"],
+    "skill": "knowledge-construction",
+    "component": "LexicalSearchElement"
+  },
+  "evolution": {
+    "ext": ["data", "knowledge", "rule", "solver", "model"],
+    "sources": ["lookup.mjs", "sdk-only.mjs", "solver.mjs", "maintenance.mjs", "adaptive.mjs"],
+    "assets": ["example-quote-knowledge", "example-native-solver", "example-derivation-recipe", "r3-tabular-risk-linear-3f69953f7412040a"],
+    "skill": "domain-evolution",
+    "component": "pinAdaptiveFeedback"
+  }
+}

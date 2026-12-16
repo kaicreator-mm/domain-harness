@@ -1,0 +1,100 @@
+{
+  "schema": "dh-v01111-r5-a02-acceptance/v1",
+  "status": "ACCEPT_SCOPED_RUNNABLE_DOMAIN_TEMPLATES",
+  "base": "565b6905c474a3ced466cf296acab631df7d4e9a",
+  "actual": {
+    "templates": 3,
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "profiles": [
+      {
+        "profile": "minimal",
+        "packages": 1,
+        "tests": 4
+      },
+      {
+        "profile": "standard",
+        "packages": 5,
+        "tests": 5
+      },
+      {
+        "profile": "evolution",
+        "packages": 6,
+        "tests": 6
+      }
+    ],
+    "relocatedReinstall": 1,
+    "negativeCases": 4,
+    "actualModelCallsInEvolutionDemo": 2,
+    "newFits": 0,
+    "newRuntimeApi": 0,
+    "actualLlmStudy": false,
+    "actualTemplateWoodpeckerRuns": 0
+  },
+  "verification": {
+    "sourcePins": "PASS 4 R4 shared sources, 3 replay files checked before install",
+    "generation": "PASS 3 fresh external consumer projects with portable locks",
+    "tests": "PASS 4/5/6 tests: native quote, maintenance, rules, solver, model and feedback",
+    "demo": "PASS npm start per profile",
+    "relocation": "PASS Standard moved and reinstalled using identical lock",
+    "negative": "PASS unknown profile, existing destination, bad replay digest, missing vendor",
+    "woodpeckerConfig": "PASS YAML and command contract; not actual consumer CI",
+    "lint": "PASS targeted ESLint",
+    "fullR5CI": "PENDING A08",
+    "files": {
+      "consumer-kit/templates/README.md": "917e127df8956a052524357bf9e3531978f4a0c9dbcaa35aca67c1d936b3a5b4",
+      "consumer-kit/templates/init.mjs": "d7c729450ba1dae111c37d72ca2025380c96b2130026a2724eab0a89090cf994",
+      "consumer-kit/templates/profiles/manifest.json": "806252229a15d0a0a927bf26901d31b8feadddd0b98c0405024c2656af4a48aa",
+      "consumer-kit/templates/shared/adaptive.mjs": "91e4c30f20109678ff86d4c1465063e81e407a2c134c2d0c5bd587e6c99bdd46",
+      "consumer-kit/templates/shared/check-dependencies.mjs": "b395e39f2b8e4efe8c8af8f3573cadc3be39194d6ec286b78d0f0a194d4a581e",
+      "consumer-kit/templates/shared/lookup.mjs": "b332f8add8812e3eaafd15413acaf95e4ffc2484b0604df08f1cfb44fcad4382",
+      "consumer-kit/templates/shared/maintenance-config.json": "3ca9d1f29fe4edfc32e488a4cdcb6c115c2b156b70e6af07fb07cfe833f42951",
+      "consumer-kit/templates/shared/maintenance.mjs": "6ac686f51d2588dcff6a5417751146405851f8bf57c302899bbbd25ccc361f02",
+      "consumer-kit/templates/shared/sdk-only.mjs": "28781e458af4136fa71a5e10d18d5a443685615a3a8fd332122b5572d1f67a35",
+      "consumer-kit/templates/shared/solver.mjs": "33a299c2934ba6664a095487fff9b58f65881a4f7013f2928ac195b6699c380b",
+      "consumer-kit/templates/shared/woodpecker.yaml": "e56e43ba0ff6924bb125f326e8fcdfebb0e7703ea94ca494c27168832b873e3c",
+      "consumer-kit/templates/source-pins.json": "42ee528a4620419a3e8acaf73b4e25e7d334bf0ebbee4e2370592caee60c54ac",
+      "consumer-kit/templates/verify.mjs": "928fbe916624c978de5f6479d2d7b99030999b601cc6bf323ef3f9d39c2f1d83"
+    },
+    "verificationSha256": "9eb8156666d8d48b02aff82a9eaa38a6fca74b08079eeaed25542caadf07a9b0"
+  },
+  "attempts": [
+    {
+      "id": "A02-01",
+      "result": "PASS exact base and R4 public contracts inspected; choose 1/5/6 package profiles."
+    },
+    {
+      "id": "A02-02",
+      "result": "PASS four pinned shared sources and actual new domain-owned maintenance workflow."
+    },
+    {
+      "id": "A02-03",
+      "result": "Initial tool script failed quoting before execution; corrected invocation and removed nested quoting."
+    },
+    {
+      "id": "A02-04",
+      "job": "job_01M9YR41BN000XC2495TPMMJSV",
+      "result": "PASS three independent generated projects and 15 tests."
+    },
+    {
+      "id": "A02-05",
+      "job": "job_01M9YR54B6002X12FY07G7MAA9",
+      "result": "PASS repeatable generation, dependency checks, tests, npm start, relocated install, 4 negatives and YAML checks."
+    },
+    {
+      "id": "A02-06",
+      "result": "Combined documentation archival operation was blocked before execution; confirmed working tree state and archived non-sensitive template guide and evidence separately."
+    }
+  ],
+  "experience": [
+    "Generate from shared pinned sources; keep domain semantics and guards outside SDK.",
+    "Use the smallest actual dependency closure and portable lock.",
+    "Differentiate local installed execution from actual CI, real-world model performance or LLM effectiveness.",
+    "Keep artifact acquisition an explicit consumer environment responsibility."
+  ],
+  "limitations": [
+    "Sample Woodpecker YAML requires provisioned vendor files; no actual new consumer pipeline run. Linux tested only.",
+    "Existing model replay is technical and does not confer adoption or production qualification. No new training. A08 real project pilots and final CI pending."
+  ]
+}

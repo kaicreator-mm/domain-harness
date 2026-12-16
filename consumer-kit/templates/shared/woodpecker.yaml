@@ -1,0 +1,12 @@
+# Restore the exact authorized vendor/*.tgz before this pipeline, or retain in a private repo.
+# No credential fetch or package publication; missing tarballs fail closed.
+when:
+  - event: [push, pull_request, manual]
+steps:
+  verify:
+    image: node:24-bookworm
+    commands:
+      - npm run check:dependencies
+      - npm ci --ignore-scripts --no-audit --no-fund
+      - npm test
+      - npm start

@@ -1,0 +1,129 @@
+{
+  "status": "DOMAIN_TEMPLATES_PASS",
+  "profiles": [
+    {
+      "profile": "minimal",
+      "packageCount": 1,
+      "tests": 4,
+      "demo": {
+        "profile": "minimal",
+        "quote": {
+          "status": "SDK_ONLY_APP_PASS",
+          "totalMinor": 3750,
+          "negativeCases": 2
+        }
+      }
+    },
+    {
+      "profile": "standard",
+      "packageCount": 5,
+      "tests": 5,
+      "demo": {
+        "profile": "standard",
+        "quote": {
+          "status": "SDK_ONLY_APP_PASS",
+          "totalMinor": 3750,
+          "negativeCases": 2
+        },
+        "maintenance": {
+          "status": "MAINTENANCE_APP_PASS",
+          "advisory": {
+            "documentId": "repair",
+            "matchedTerms": [
+              "维修",
+              "时间"
+            ],
+            "ruleId": "local",
+            "action": "PREVIEW_SCHEDULE",
+            "source": "visible-fixture-1"
+          },
+          "negativeCases": [
+            "REJECT",
+            "UNKNOWN",
+            "UNKNOWN"
+          ]
+        },
+        "solver": {
+          "status": "NATIVE_SOLVER_PASS",
+          "makespan": 5,
+          "starts": {
+            "cut": 1,
+            "finish": 3,
+            "pack": 4
+          },
+          "exhausted": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "profile": "evolution",
+      "packageCount": 6,
+      "tests": 6,
+      "demo": {
+        "profile": "evolution",
+        "quote": {
+          "status": "SDK_ONLY_APP_PASS",
+          "totalMinor": 3750,
+          "negativeCases": 2
+        },
+        "maintenance": {
+          "status": "MAINTENANCE_APP_PASS",
+          "advisory": {
+            "documentId": "repair",
+            "matchedTerms": [
+              "维修",
+              "时间"
+            ],
+            "ruleId": "local",
+            "action": "PREVIEW_SCHEDULE",
+            "source": "visible-fixture-1"
+          },
+          "negativeCases": [
+            "REJECT",
+            "UNKNOWN",
+            "UNKNOWN"
+          ]
+        },
+        "solver": {
+          "status": "NATIVE_SOLVER_PASS",
+          "makespan": 5,
+          "starts": {
+            "cut": 1,
+            "finish": 3,
+            "pack": 4
+          },
+          "exhausted": "UNKNOWN"
+        },
+        "adaptive": {
+          "status": "ADAPTIVE_APP_PASS",
+          "model": "r3-tabular-risk-linear-3f69953f7412040a",
+          "action": "MONITOR",
+          "regret": 0,
+          "actualModelCalls": 2,
+          "feedbackRef": "5c034416c012cd38c0ec4731ae13deaaaf8cea79057c9a9b196b278874b446e7",
+          "negativeCases": {
+            "denied": "REJECT",
+            "stale": "UNKNOWN",
+            "unavailable": "UNKNOWN",
+            "hardGuard": "REJECT",
+            "wrongFeedback": "REJECTED",
+            "emptySelection": "ABSTAIN"
+          },
+          "scope": "synthetic technical only",
+          "newFits": 0,
+          "adopted": false
+        }
+      }
+    }
+  ],
+  "tests": 15,
+  "relocatedReinstall": true,
+  "negativeCases": [
+    "unknown profile",
+    "existing destination",
+    "replay digest mismatch",
+    "missing exact vendor rejected before CI install"
+  ],
+  "actualLlmStudy": false,
+  "woodpeckerExecuted": false
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "maintenance-demo/v1",
+  "revision": "visible-fixture-1",
+  "documents": [
+    {"id":"repair","tokens":["设备","维修","时间","安排"]},
+    {"id":"stock","tokens":["图书","库存"]}
+  ],
+  "rules": [
+    {"id":"local","when":[{"field":"region","values":["local"]}],"then":"PREVIEW_SCHEDULE"},
+    {"id":"external","when":[{"field":"region","values":["external"]}],"then":"REVIEW"}
+  ]
+}
