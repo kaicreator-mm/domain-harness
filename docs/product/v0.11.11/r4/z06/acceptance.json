@@ -1,0 +1,348 @@
+{
+  "schema": "dh-v011x-r4-z06-final-closeout/v1",
+  "status": "ACCEPT_SCOPED_ENGINEERING_READY_FOR_EXACT_REF_PROMOTION",
+  "baseHead": "7fc09c8e58917db0def75312ef3eb46b0d3dfad7",
+  "baseTree": "a859d4f833b3b261003bb696bd521a02a337b04c",
+  "nativeDag": {
+    "nodes": 26,
+    "edges": 31,
+    "closedBeforeFinalController": 25,
+    "openBeforeFinalController": 1,
+    "tasks": [
+      {
+        "issue": 1880,
+        "status": "CLOSED_INHERITED",
+        "dependencies": []
+      },
+      {
+        "issue": 1881,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1880
+        ]
+      },
+      {
+        "issue": 1882,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1880
+        ]
+      },
+      {
+        "issue": 1883,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1881,
+          1882
+        ]
+      },
+      {
+        "issue": 1884,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1883
+        ]
+      },
+      {
+        "issue": 1885,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1884
+        ]
+      },
+      {
+        "issue": 1900,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1885
+        ]
+      },
+      {
+        "issue": 1901,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1900
+        ]
+      },
+      {
+        "issue": 1902,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1901
+        ]
+      },
+      {
+        "issue": 1903,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1901
+        ]
+      },
+      {
+        "issue": 1904,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1901
+        ]
+      },
+      {
+        "issue": 1905,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1902,
+          1903,
+          1904
+        ]
+      },
+      {
+        "issue": 1906,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1905
+        ]
+      },
+      {
+        "issue": 1907,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1906
+        ]
+      },
+      {
+        "issue": 1910,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1907
+        ]
+      },
+      {
+        "issue": 1911,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1910
+        ]
+      },
+      {
+        "issue": 1912,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1910
+        ]
+      },
+      {
+        "issue": 1913,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1911,
+          1912
+        ]
+      },
+      {
+        "issue": 1914,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1913
+        ]
+      },
+      {
+        "issue": 1915,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1914
+        ]
+      },
+      {
+        "issue": 1925,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1915
+        ]
+      },
+      {
+        "issue": 1926,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1925
+        ]
+      },
+      {
+        "issue": 1927,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1925
+        ]
+      },
+      {
+        "issue": 1928,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1926,
+          1927
+        ]
+      },
+      {
+        "issue": 1929,
+        "status": "CLOSED_INHERITED",
+        "dependencies": [
+          1925
+        ]
+      },
+      {
+        "issue": 1930,
+        "status": "READY_FOR_EXACT_INTEGRATION_AND_CLOSE",
+        "dependencies": [
+          1928,
+          1929
+        ]
+      }
+    ],
+    "closureCondition": "Exact integrated final HEAD equals canonical version/v0.11.x and 26/26 native issue readback; see final controller issue receipt."
+  },
+  "actual": {
+    "packages": 13,
+    "sdkRuntime": 49,
+    "sdkTypes": 157,
+    "extRuntime": 66,
+    "componentSkills": 115,
+    "publicMembers": 126,
+    "localLinks": 256,
+    "modelAssets": 60,
+    "modelScopes": 11,
+    "architectureFamilies": 9,
+    "roleFamilies": 5,
+    "originalModelHolds": 2,
+    "taskRoutes": 10,
+    "leafLoads": 26,
+    "nativeConsumerExamples": 3,
+    "actualModelCallsThisVerification": 2,
+    "modelFitsThisVerification": 0,
+    "experienceSourceLocators": 781,
+    "receiptAttemptReferences": 194,
+    "methodCards": 12,
+    "historicalKnownContext": 1202,
+    "historicalDirectStatusOrContext": 110,
+    "historicalSourceReportedOnly": 1092,
+    "optionalExtSdkOnly": 0
+  },
+  "verification": {
+    "priorReceiptChain": {
+      "status": "FINAL_EVIDENCE_CHAIN_PASS",
+      "receipts": [
+        {
+          "task": 1,
+          "status": "ACCEPT_SCOPED_SERIES_INVENTORY",
+          "path": "docs/product/v0.11.11/r4/z01/acceptance.json",
+          "sha256": "fd5843053564dea58f402386acbd7ccb21612364f38bff4a8d902072364274cd",
+          "blob": "abf146f005a3a8ae39899bc354a9997f6954469c",
+          "checkedFiles": 0
+        },
+        {
+          "task": 2,
+          "status": "ACCEPT_SCOPED_COMPONENT_SKILLS_INSTALLED",
+          "path": "docs/product/v0.11.11/r4/z02/acceptance.json",
+          "sha256": "cd6e766ca2e4ea22e6c8f4c85ac6f28db4bf9f9bbb3ec9a29e5c29b979225fe4",
+          "blob": "7533dc419fac83c04fbe9d6deb894c9c2c576e76",
+          "checkedFiles": 7
+        },
+        {
+          "task": 3,
+          "status": "ACCEPT_SCOPED_EXISTING_EVOLUTION_ASSET_CATALOG",
+          "path": "docs/product/v0.11.11/r4/z03/acceptance.json",
+          "sha256": "142ea2304a73a52d1cc2a11dbdc13bd69d18849c231d7b1914f200dcd5ac8ac5",
+          "blob": "7caae55ebb3d71e1fc49ea5f061cb1b78f272b05",
+          "checkedFiles": 3
+        },
+        {
+          "task": 4,
+          "status": "ACCEPT_SCOPED_INSTALLED_DOMAIN_APP_CONSUMER",
+          "path": "docs/product/v0.11.11/r4/z04/acceptance.json",
+          "sha256": "993c0499a6a36434c92729889b48c2bdaca7ba45c4d25d355c992a93434778de",
+          "blob": "6bfda77bd56c864a2183ecaed1f73da80b392ad7",
+          "checkedFiles": 9
+        },
+        {
+          "task": 5,
+          "status": "ACCEPT_SCOPED_KNOWN_EXPERIENCE_CONSOLIDATION",
+          "path": "docs/product/v0.11.11/r4/z05/acceptance.json",
+          "sha256": "e78d7d227faaf8cd8dc9e66ebea1aed03fa9367c6bb03ba778ae2438dcf226e3",
+          "blob": "8c92686ed5d2c9670fe39fd485f40d990f09f4f3",
+          "checkedFiles": 5
+        }
+      ],
+      "packHashes": 13,
+      "leafHashes": 115,
+      "unchangedPackageAndSkillTree": true,
+      "actualConsumerFileHashesMatch": true,
+      "assetConsumerCopiesMatch": true
+    },
+    "installedSkills": "PASS actual previous exact tarballs reverified; package and Skill tree unchanged",
+    "sdkOnly": "PASS actual no Ext and native quote",
+    "installedApp": "PASS actual quote, solver and scoped model/feedback; negative controls",
+    "catalogs": "PASS SDK and Ext, component Skill, asset and experience deterministic checks",
+    "fullCI": "DEFERRED #1923; no full current exact SHA pass claim",
+    "evidenceFiles": {
+      "docs/product/v0.11.11/r4/z06/dag.json": "6eb699ecd0fd595cc0816377bff9f0305f97c1cb48a233c4db53f05c5a193df6",
+      "docs/product/v0.11.11/r4/z06/evidence-chain.json": "531a78ff164e3099dd3d86db774271d2627ef0f2a06d21a2f82950595d46807a",
+      "docs/product/v0.11.11/r4/z06/installed-skills.json": "88f8a9a902d9d994e22623f5522d653eae036d8a877c2abc79997b7aa919cc63",
+      "docs/product/v0.11.11/r4/z06/installed-app.json": "6576a1d6427e0f711c996c8f5d0a6841971399afabb710300a52ed4c9a936395",
+      "docs/product/v0.11.11/r4/z06/sdk-only.json": "ddc6605c0158cb20dc649c0afb92abba055f1c54c07da719762859365f1f7375",
+      "docs/product/v0.11.11/r4/z06/skill-check.log": "301961cd187aad7587bca8d2ed0b0359bcf86a1f23968463b9a5b954261ef079",
+      "docs/product/v0.11.11/r4/z06/sdk-catalog.log": "8fb3e6ead84420a25883bd502af1075b67d37bb97f7198855b2680621f0306b4",
+      "docs/product/v0.11.11/r4/z06/ext-catalog.log": "0f4141ee17c929089196a7de625fa4dff6f8941a8d35f89b6e606058cb64770c",
+      "docs/product/v0.11.11/r4/z06/asset-check.log": "ba32204bf927b56761a6d439d3287ed26c2477177a1b5e33b62b4f9509d003bd",
+      "docs/product/v0.11.11/r4/z06/experience-check.log": "14a9874881b4b5d05b51cafd18ad4a90fe94c87eda00b7bf0b4aaa55e5e8b2b3"
+    }
+  },
+  "promotion": {
+    "branch": "version/v0.11.x",
+    "expectedPriorHead": "b3549658983d9b8473a85043856532fd4a7c0233",
+    "source": "implementation/v0.11.11-evolution-ready-sdk",
+    "mode": "CAS fast-forward only; exact final controller receipt required; no main/tag/npm release"
+  },
+  "remaining": [
+    {
+      "issue": 1923,
+      "state": "OPEN_DEFERRED",
+      "scope": "Final exact cumulative Woodpecker CI after dedicated Agent recovery; append final R4 HEAD/TREE and retain R3 #3500 as historical. Preserve all existing original checks plus R4 local proof."
+    },
+    {
+      "issue": 1876,
+      "state": "OPEN",
+      "scope": "20 original model research/adoption obligations, unqualified models not adopted."
+    },
+    {
+      "issue": 1887,
+      "state": "OPEN",
+      "scope": "Independent scope oracle, not qualified."
+    },
+    {
+      "issue": 1499,
+      "state": "OPEN",
+      "scope": "Separate DIS conformance qualification."
+    }
+  ],
+  "attempts": [
+    {
+      "id": "Z06-01",
+      "result": "PASS actual parent, stage masters, open obligations, train ancestor 1199 ahead/0 behind before final docs; exact JIT claim."
+    },
+    {
+      "id": "Z06-02",
+      "job": "job_01M9YERVBP00CM1QKY5GYXX5SJ",
+      "result": "PASS actual native 26 nodes/31 edges, 25 closed, Z06 only open."
+    },
+    {
+      "id": "Z06-03",
+      "job": "job_01M9YESNN900VJWNZGBXA6WYS0",
+      "result": "PASS prior receipt hashes, 13 exact tarballs/115 leaves, unchanged package/Skill tree, source/emitted and catalog checks; actual external installed Skills and application and SDK-only."
+    },
+    {
+      "id": "Z06-04",
+      "result": "Final documentation-only handoff and evidence archive; promotion/closure readback appended to issue after actual completion, no self-referential SHA in committed receipt."
+    }
+  ],
+  "limits": [
+    "Scoped engineering closure only, final full CI and separate research qualification remain open. Actual installed checks use byte-verified previously packed artifacts from unchanged package tree; not a new full CI build.",
+    "R4 discovery uses curated deterministic task lookup, not LLM behavior benchmark. Technical synthetic model fixture not real-world quality. Two old model identities HOLD; 1092 historical source-reported contexts not raw reverified and unknown local/unreferenced history excluded. No new fit, protected data, provider calls, production adoption or release."
+  ]
+}

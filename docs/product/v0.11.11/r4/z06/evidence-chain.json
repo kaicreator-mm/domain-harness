@@ -1,0 +1,50 @@
+{
+  "status": "FINAL_EVIDENCE_CHAIN_PASS",
+  "receipts": [
+    {
+      "task": 1,
+      "status": "ACCEPT_SCOPED_SERIES_INVENTORY",
+      "path": "docs/product/v0.11.11/r4/z01/acceptance.json",
+      "sha256": "fd5843053564dea58f402386acbd7ccb21612364f38bff4a8d902072364274cd",
+      "blob": "abf146f005a3a8ae39899bc354a9997f6954469c",
+      "checkedFiles": 0
+    },
+    {
+      "task": 2,
+      "status": "ACCEPT_SCOPED_COMPONENT_SKILLS_INSTALLED",
+      "path": "docs/product/v0.11.11/r4/z02/acceptance.json",
+      "sha256": "cd6e766ca2e4ea22e6c8f4c85ac6f28db4bf9f9bbb3ec9a29e5c29b979225fe4",
+      "blob": "7533dc419fac83c04fbe9d6deb894c9c2c576e76",
+      "checkedFiles": 7
+    },
+    {
+      "task": 3,
+      "status": "ACCEPT_SCOPED_EXISTING_EVOLUTION_ASSET_CATALOG",
+      "path": "docs/product/v0.11.11/r4/z03/acceptance.json",
+      "sha256": "142ea2304a73a52d1cc2a11dbdc13bd69d18849c231d7b1914f200dcd5ac8ac5",
+      "blob": "7caae55ebb3d71e1fc49ea5f061cb1b78f272b05",
+      "checkedFiles": 3
+    },
+    {
+      "task": 4,
+      "status": "ACCEPT_SCOPED_INSTALLED_DOMAIN_APP_CONSUMER",
+      "path": "docs/product/v0.11.11/r4/z04/acceptance.json",
+      "sha256": "993c0499a6a36434c92729889b48c2bdaca7ba45c4d25d355c992a93434778de",
+      "blob": "6bfda77bd56c864a2183ecaed1f73da80b392ad7",
+      "checkedFiles": 9
+    },
+    {
+      "task": 5,
+      "status": "ACCEPT_SCOPED_KNOWN_EXPERIENCE_CONSOLIDATION",
+      "path": "docs/product/v0.11.11/r4/z05/acceptance.json",
+      "sha256": "e78d7d227faaf8cd8dc9e66ebea1aed03fa9367c6bb03ba778ae2438dcf226e3",
+      "blob": "8c92686ed5d2c9670fe39fd485f40d990f09f4f3",
+      "checkedFiles": 5
+    }
+  ],
+  "packHashes": 13,
+  "leafHashes": 115,
+  "unchangedPackageAndSkillTree": true,
+  "actualConsumerFileHashesMatch": true,
+  "assetConsumerCopiesMatch": true
+}

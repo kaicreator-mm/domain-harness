@@ -1,0 +1,118 @@
+{
+  "status": "INSTALLED_COMPONENT_SKILLS_PASS",
+  "packages": [
+    {
+      "package": "@kaicreator/domain-harness",
+      "version": "0.11.11",
+      "values": 49,
+      "skills": 49,
+      "rootResolved": "node_modules/@kaicreator/domain-harness/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-asset",
+      "version": "0.11.11",
+      "values": 1,
+      "skills": 1,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-asset/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "version": "0.11.11",
+      "values": 8,
+      "skills": 8,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-data/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-document",
+      "version": "0.11.11",
+      "values": 1,
+      "skills": 1,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-document/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-evaluation",
+      "version": "0.11.11",
+      "values": 2,
+      "skills": 2,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-evaluation/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-evidence",
+      "version": "0.11.11",
+      "values": 1,
+      "skills": 1,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-evidence/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-knowledge",
+      "version": "0.11.11",
+      "values": 2,
+      "skills": 2,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-knowledge/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-media",
+      "version": "0.11.11",
+      "values": 1,
+      "skills": 1,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-media/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "version": "0.11.11",
+      "values": 37,
+      "skills": 37,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-model/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "version": "0.11.11",
+      "values": 5,
+      "skills": 5,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-network/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-rule",
+      "version": "0.11.11",
+      "values": 2,
+      "skills": 2,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-rule/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "version": "0.11.11",
+      "values": 3,
+      "skills": 3,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-solver/dist/index.js",
+      "router": true
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "version": "0.11.11",
+      "values": 3,
+      "skills": 3,
+      "rootResolved": "node_modules/@kaicreator/dh-ext-text/dist/index.js",
+      "router": true
+    }
+  ],
+  "skills": 115,
+  "publicMembers": 126,
+  "localLinks": 256,
+  "actualExamples": [
+    "COMPONENT_ROLE_FIXTURE_PASS",
+    "COMPONENT_IPC_TRANSPORT_PASS"
+  ],
+  "sourceFallback": false,
+  "productionQualified": false
+}

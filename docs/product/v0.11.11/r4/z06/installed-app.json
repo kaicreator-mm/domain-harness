@@ -1,0 +1,279 @@
+{
+  "status": "Z04_INSTALLED_CONSUMER_PASS",
+  "routing": [
+    {
+      "query": "解析 JSON 或 YAML 的结构化文本",
+      "intent": "structured-data",
+      "components": [
+        {
+          "symbol": "readJson",
+          "skillId": "dh-core-read-json",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/read-json/SKILL.md"
+        },
+        {
+          "symbol": "readYaml",
+          "skillId": "dh-core-read-yaml",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/read-yaml/SKILL.md"
+        },
+        {
+          "symbol": "validateRecord",
+          "skillId": "dh-ext-data-validate-record",
+          "package": "@kaicreator/dh-ext-data",
+          "path": "node_modules/@kaicreator/dh-ext-data/skills/validate-record/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "SQLite 关系库的有界查询",
+      "intent": "bounded-query",
+      "components": [
+        {
+          "symbol": "SQLiteDatabaseElement",
+          "skillId": "dh-core-sq-lite-database-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/sq-lite-database-element/SKILL.md"
+        },
+        {
+          "symbol": "BoundedQueryElement",
+          "skillId": "dh-core-bounded-query-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/bounded-query-element/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "构造工作流与澄清",
+      "intent": "workflow-interaction",
+      "components": [
+        {
+          "symbol": "WorkflowElement",
+          "skillId": "dh-core-workflow-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/workflow-element/SKILL.md"
+        },
+        {
+          "symbol": "StandardWorkflowSession",
+          "skillId": "dh-core-standard-workflow-session",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md"
+        },
+        {
+          "symbol": "bindWorkflowFunction",
+          "skillId": "dh-core-bind-workflow-function",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/bind-workflow-function/SKILL.md"
+        },
+        {
+          "symbol": "InteractionElement",
+          "skillId": "dh-core-interaction-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/interaction-element/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "持久记忆与暂停恢复",
+      "intent": "durable-memory",
+      "components": [
+        {
+          "symbol": "ClientWorkflowStoreElement",
+          "skillId": "dh-core-client-workflow-store-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/client-workflow-store-element/SKILL.md"
+        },
+        {
+          "symbol": "DurableWorkflowElement",
+          "skillId": "dh-core-durable-workflow-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/durable-workflow-element/SKILL.md"
+        },
+        {
+          "symbol": "WorkflowMemoryElement",
+          "skillId": "dh-core-workflow-memory-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/workflow-memory-element/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "通过 CLI 或 HTTP 访问可信工具",
+      "intent": "cli-http",
+      "components": [
+        {
+          "symbol": "CliElement",
+          "skillId": "dh-core-cli-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/cli-element/SKILL.md"
+        },
+        {
+          "symbol": "HttpElement",
+          "skillId": "dh-core-http-element",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/http-element/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "为实际运行做证据溯源",
+      "intent": "evidence",
+      "components": [
+        {
+          "symbol": "resolveEvidence",
+          "skillId": "dh-core-resolve-evidence",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/resolve-evidence/SKILL.md"
+        },
+        {
+          "symbol": "SourceEvidenceElement",
+          "skillId": "dh-ext-evidence-source-evidence-element",
+          "package": "@kaicreator/dh-ext-evidence",
+          "path": "node_modules/@kaicreator/dh-ext-evidence/skills/source-evidence-element/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "资源调度的确定性求解",
+      "intent": "deterministic-solver",
+      "components": [
+        {
+          "symbol": "solveResourceSchedule",
+          "skillId": "dh-ext-solver-solve-resource-schedule",
+          "package": "@kaicreator/dh-ext-solver",
+          "path": "node_modules/@kaicreator/dh-ext-solver/skills/solve-resource-schedule/SKILL.md"
+        },
+        {
+          "symbol": "StandardWorkflowSession",
+          "skillId": "dh-core-standard-workflow-session",
+          "package": "@kaicreator/domain-harness",
+          "path": "node_modules/@kaicreator/domain-harness/skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "选择专项模型并执行自适应模型",
+      "intent": "adaptive-model",
+      "components": [
+        {
+          "symbol": "createLinearModelElement",
+          "skillId": "dh-ext-model-create-linear-model-element",
+          "package": "@kaicreator/dh-ext-model",
+          "path": "node_modules/@kaicreator/dh-ext-model/skills/create-linear-model-element/SKILL.md"
+        },
+        {
+          "symbol": "createPolicyRole",
+          "skillId": "dh-ext-model-create-policy-role",
+          "package": "@kaicreator/dh-ext-model",
+          "path": "node_modules/@kaicreator/dh-ext-model/skills/create-policy-role/SKILL.md"
+        },
+        {
+          "symbol": "selectAdaptivePlan",
+          "skillId": "dh-ext-model-select-adaptive-plan",
+          "package": "@kaicreator/dh-ext-model",
+          "path": "node_modules/@kaicreator/dh-ext-model/skills/select-adaptive-plan/SKILL.md"
+        },
+        {
+          "symbol": "executeAdaptivePlan",
+          "skillId": "dh-ext-model-execute-adaptive-plan",
+          "package": "@kaicreator/dh-ext-model",
+          "path": "node_modules/@kaicreator/dh-ext-model/skills/execute-adaptive-plan/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "领域派生与训练配方",
+      "intent": "derivation",
+      "components": [
+        {
+          "symbol": "pinAdaptiveFeedback",
+          "skillId": "dh-ext-model-pin-adaptive-feedback",
+          "package": "@kaicreator/dh-ext-model",
+          "path": "node_modules/@kaicreator/dh-ext-model/skills/pin-adaptive-feedback/SKILL.md"
+        },
+        {
+          "symbol": "pinAdaptiveDerivation",
+          "skillId": "dh-ext-model-pin-adaptive-derivation",
+          "package": "@kaicreator/dh-ext-model",
+          "path": "node_modules/@kaicreator/dh-ext-model/skills/pin-adaptive-derivation/SKILL.md"
+        }
+      ]
+    },
+    {
+      "query": "候选资产采用与回滚",
+      "intent": "lifecycle",
+      "components": [
+        {
+          "symbol": "CandidateAssetElement",
+          "skillId": "dh-ext-asset-candidate-asset-element",
+          "package": "@kaicreator/dh-ext-asset",
+          "path": "node_modules/@kaicreator/dh-ext-asset/skills/candidate-asset-element/SKILL.md"
+        },
+        {
+          "symbol": "pinAdaptiveFeedback",
+          "skillId": "dh-ext-model-pin-adaptive-feedback",
+          "package": "@kaicreator/dh-ext-model",
+          "path": "node_modules/@kaicreator/dh-ext-model/skills/pin-adaptive-feedback/SKILL.md"
+        }
+      ]
+    }
+  ],
+  "negativeLookup": [
+    {
+      "name": "wrong package",
+      "actual": "UNKNOWN_COMPONENT"
+    },
+    {
+      "name": "missing symbol",
+      "actual": "UNKNOWN_COMPONENT"
+    },
+    {
+      "name": "unsupported package",
+      "actual": "UNKNOWN_COMPONENT"
+    },
+    {
+      "name": "unknown task",
+      "actual": "UNKNOWN_INTENT"
+    },
+    {
+      "name": "mixed query",
+      "actual": "AMBIGUOUS_INTENT"
+    }
+  ],
+  "app": {
+    "status": "SDK_ONLY_APP_PASS",
+    "totalMinor": 3750,
+    "negativeCases": 2
+  },
+  "solver": {
+    "status": "NATIVE_SOLVER_PASS",
+    "makespan": 5,
+    "starts": {
+      "cut": 1,
+      "finish": 3,
+      "pack": 4
+    },
+    "exhausted": "UNKNOWN"
+  },
+  "adaptive": {
+    "status": "ADAPTIVE_APP_PASS",
+    "model": "r3-tabular-risk-linear-3f69953f7412040a",
+    "action": "MONITOR",
+    "regret": 0,
+    "actualModelCalls": 2,
+    "feedbackRef": "230a686e8bf904cb295f49f2140c93e895a11524174130462448140f552e215a",
+    "negativeCases": {
+      "denied": "REJECT",
+      "stale": "UNKNOWN",
+      "unavailable": "UNKNOWN",
+      "hardGuard": "REJECT",
+      "wrongFeedback": "REJECTED",
+      "emptySelection": "ABSTAIN"
+    },
+    "scope": "synthetic technical only",
+    "newFits": 0,
+    "adopted": false
+  },
+  "sourceFallback": false,
+  "llmBenchmark": false
+}
