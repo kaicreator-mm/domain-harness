@@ -1,0 +1,28 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-text",
+  "entries": [
+    {
+      "skillId": "dh-ext-text-chunk-text",
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "chunkText",
+      "description": "按 grapheme 分割文本并保留 UTF-16 偏移",
+      "path": "skills/chunk-text/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-text-normalize-text",
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "normalizeText",
+      "description": "NFC 及换行规范化",
+      "path": "skills/normalize-text/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-text-text-similarity",
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "textSimilarity",
+      "description": "有限 grapheme 编辑距离",
+      "path": "skills/text-similarity/SKILL.md"
+    }
+  ]
+}

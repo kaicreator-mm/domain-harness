@@ -1,0 +1,922 @@
+{
+  "KernelLifecycle": {
+    "path": "packages/domain-harness/tests/core/cross-version-foundation.test.ts",
+    "line": 39,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "6d776db00d04e76a876da3bd776e3938d0048f494ec770d836ae8cc540cbe1e9",
+    "sourceLine": "const wrongKernel = new KernelLifecycle<DomainAppContext>([ownedCore]);"
+  },
+  "WorkflowElement": {
+    "path": "packages/domain-harness/tests/core/language-native-workflow.test.ts",
+    "line": 37,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9d37f04c5f809ac1e23abfc35149ea442114916e088894e52e2199943705f4fd",
+    "sourceLine": "class ApprovalWorkflow extends WorkflowElement<string, string> {"
+  },
+  "XStateWorkflowElement": {
+    "path": "packages/domain-harness/tests/core/language-native-workflow.test.ts",
+    "line": 10,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9d37f04c5f809ac1e23abfc35149ea442114916e088894e52e2199943705f4fd",
+    "sourceLine": "const workflow = new XStateWorkflowElement<typeof logic, number>("
+  },
+  "JsonReader": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/structured-data.mts",
+    "line": 3,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "59a3bc052c37dbf2e88662b2b38b0dfb20820b0da71d4d8a42eea83900fbff04",
+    "sourceLine": "for(const [reader,source] of [[new JsonReader(),'{\"name\":\"sample\",\"n\":7}'],[new YamlReader(),'name: sample\\nn: 7\\n']] as const){"
+  },
+  "YamlReader": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/structured-data.mts",
+    "line": 3,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "59a3bc052c37dbf2e88662b2b38b0dfb20820b0da71d4d8a42eea83900fbff04",
+    "sourceLine": "for(const [reader,source] of [[new JsonReader(),'{\"name\":\"sample\",\"n\":7}'],[new YamlReader(),'name: sample\\nn: 7\\n']] as const){"
+  },
+  "readJson": {
+    "path": "packages/domain-harness/tests/core/language-native-standard-files.test.ts",
+    "line": 22,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "22b0865ec4f629df364b593f4f1a2826fd0f9956f7d26260505f50c311691846",
+    "sourceLine": "if (j.kind === 'SUCCEEDED') assert.deepEqual(readJson(j.value), {kind:'SUCCEEDED',value:data});"
+  },
+  "readYaml": {
+    "path": "packages/domain-harness/tests/core/language-native-standard-files.test.ts",
+    "line": 23,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "22b0865ec4f629df364b593f4f1a2826fd0f9956f7d26260505f50c311691846",
+    "sourceLine": "if (y.kind === 'SUCCEEDED') assert.deepEqual(readYaml(y.value), {kind:'SUCCEEDED',value:data});"
+  },
+  "writeJson": {
+    "path": "packages/domain-harness/tests/core/language-native-standard-files.test.ts",
+    "line": 19,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "22b0865ec4f629df364b593f4f1a2826fd0f9956f7d26260505f50c311691846",
+    "sourceLine": "const j = writeJson(data), y = writeYaml(data);"
+  },
+  "writeYaml": {
+    "path": "packages/domain-harness/tests/core/language-native-standard-files.test.ts",
+    "line": 19,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "22b0865ec4f629df364b593f4f1a2826fd0f9956f7d26260505f50c311691846",
+    "sourceLine": "const j = writeJson(data), y = writeYaml(data);"
+  },
+  "NativeWorkflowContext": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+    "line": 34,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+    "sourceLine": "const result=await session.run(async root=>{"
+  },
+  "StandardWorkflowSession": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+    "line": 31,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+    "sourceLine": "const session=new StandardWorkflowSession({maxCalls:40,maxSteps:80,maxDepth:2},{knowledge,current,"
+  },
+  "routeWorkflowOutcome": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/workflow.mts",
+    "line": 9,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "99959a330d7909886432bbfeba9a05c9c20d9cfe1d5c0515ea1012b7b7b5cae9",
+    "sourceLine": "const display=await routeWorkflowOutcome(result,{COMPLETE:r=>r.status,REJECT:r=>r.status,ASK:r=>r.status,WAIT:r=>r.status,UNKNOWN:r=>r.status,FAILED:r=>r.status});"
+  },
+  "runRecognitionHandling": {
+    "path": "packages/domain-harness/tests/core/language-native-recognition-handling.test.ts",
+    "line": 13,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "0ba06134b4991e0fb9ca397729ef724fb0d5b5d47272b11e7b424544527af660",
+    "sourceLine": "const result = await runRecognitionHandling(limits,"
+  },
+  "BoundedQueryElement": {
+    "path": "packages/domain-harness/tests/core/standard-query.test.ts",
+    "line": 6,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "f4c0fe663de39cc0de262e88f07b4edbc1b8ef6716b26182839219beaa5c3b1a",
+    "sourceLine": "const query = new BoundedQueryElement();"
+  },
+  "SQLiteDatabaseElement": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/database.mts",
+    "line": 3,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "1e3fa91cbc471b9c3a43ddb309b1c24b9487ef746df80e4d140256eef8be8d78",
+    "sourceLine": "const db=new SQLiteDatabaseElement(':memory:');"
+  },
+  "SQLiteDatabaseError": {
+    "path": "packages/domain-harness/tests/core/standard-sqlite.test.ts",
+    "line": 448,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "e289b6b628817c4d98752ef283b102f83f36ee296a74b6b01e3d71b59af48b95",
+    "sourceLine": "void new SQLiteDatabaseError('ROLLBACK_FAILED', 'transaction', details)"
+  },
+  "VectorQueryElement": {
+    "path": "packages/domain-harness/tests/core/standard-sql-vector-graph.test.ts",
+    "line": 34,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "f386aec8dfd9ea7fa073a882ff37d5310730591d5fe2ac4192fb433213b0398c",
+    "sourceLine": "const vector = new VectorQueryElement();"
+  },
+  "GraphQueryElement": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/query-evidence-boundaries.mts",
+    "line": 5,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "7348f26d1a12225f271ed27c1ac2ec4fc4c4e167b02d43de6a3f5de37cc13621",
+    "sourceLine": "const graph=new GraphQueryElement();"
+  },
+  "BoundedExpressionElement": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/expression.mts",
+    "line": 3,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "dc63e8edd6e86334ee9230f135648a5fbf8ac7773652fa4c6b7a010e3f177cee",
+    "sourceLine": "const e=new BoundedExpressionElement();"
+  },
+  "CliElement": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/cli.mts",
+    "line": 3,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "fa8581a57c38bf0733d8c1941e5db5ea0467145bad5aaf0015ffd5e1e3dcab57",
+    "sourceLine": "const cli=new CliElement(1000,64);"
+  },
+  "HttpElement": {
+    "path": "packages/domain-harness/tests/core/language-native-standard-http.test.ts",
+    "line": 27,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "629f352cdd0d9002509f3a837ceb70634e55013ea2bf53a2baf83d5ed19797ea",
+    "sourceLine": "const http=new HttpElement(limits);"
+  },
+  "InteractionElement": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+    "line": 8,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+    "sourceLine": "const e=new InteractionElement({onPrompt:(p,actual)=>{assert.equal(actual,e);assert.equal(actual.submit({intentId:p.intentId,revision:p.revision,decisionKey:p.decisionKey,action:'submit',values:{answer:'sample'}}).accepted,true);}});"
+  },
+  "resolveEvidence": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+    "line": 4,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+    "sourceLine": "const evidence=resolveEvidence<Key,string>([{key:'destination',accepts:['user']}],[],{scope:'sample',revisions:new Map()},{equal:(_k,a,b)=>a===b},4);"
+  },
+  "invalidateEvidence": {
+    "path": "packages/domain-harness/tests/core/language-native-clarification.test.ts",
+    "line": 266,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "f5ea7ef5b3c6879158fa4e16c2c9431cd2c836688c91d6bf044a3c71fa64351d",
+    "sourceLine": "const invalidated = invalidateEvidence<K>(['goal', 'calendar', 'scenario'], ['goal'], [{ key: 'goal', dependsOn: [] }, { key: 'calendar', dependsOn: [] }, { key: 'scenario', dependsOn: ['goal'] }], limits);"
+  },
+  "selectNextDecision": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+    "line": 5,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+    "sourceLine": "const decision=selectNextDecision([{key:'choose',applicable:'yes',required:'yes',satisfied:'no',priority:1,dependsOn:[]}],{maxItems:4,maxDependencies:4});"
+  },
+  "prepareCandidates": {
+    "path": "packages/domain-harness/tests/core/language-native-candidates.test.ts",
+    "line": 24,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "8de5889e0414a7a215febf5bcad0d0fc8fb7425e8376a56baa74173b7485046a",
+    "sourceLine": "const res = result(prepareCandidates(source(entries), current, { ...policy, project: item => { projected.push(item.id); return policy.project(item); } }, limits));"
+  },
+  "ClarificationElement": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+    "line": 6,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+    "sourceLine": "const prepared=ClarificationElement.prepare(evidence,decision,{decisionKey:'choose',title:'Choose destination',actions:['submit']},[{field:{id:'answer',label:'Destination',kind:'string',required:true},evidenceKey:'destination',applicable:'yes',confirmation:'user'}]);"
+  },
+  "runInteractiveRecognitionHandling": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+    "line": 9,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+    "sourceLine": "const result=await runInteractiveRecognitionHandling<number,string,string,Key>(e,{maxCalls:4,maxSteps:5,maxDepth:0},0,(_n,event)=>{"
+  },
+  "createWorkflowSlot": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+    "line": 14,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+    "sourceLine": "const amount=createWorkflowSlot('amount',(v):v is bigint=>typeof v==='bigint');"
+  },
+  "bindWorkflowFunction": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+    "line": 19,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+    "sourceLine": "const capability=bindWorkflowFunction<bigint,bigint>({id:'calculate',description:'exact native bigint calculation',inputs:{price:amount},outputs:{total:amount},"
+  },
+  "bindWorkflowRegion": {
+    "path": "packages/domain-harness/tests/core/model.test.ts",
+    "line": 290,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "a6285ab7d70448aa15a7bd4e3d0d15d91634c07e4cf09b260f64cafdff38f435",
+    "sourceLine": "const wrap=(name:'child'|'grandchild',caps:readonly WorkflowCapability[],depth:number)=>bindWorkflowRegion<number,number>({"
+  },
+  "runWorkflowRegion": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+    "line": 37,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+    "sourceLine": "const dynamic=await runWorkflowRegion(root,region,price);if(dynamic.status!=='COMPLETE')return dynamic;"
+  },
+  "ModelElement": {
+    "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+    "line": 258,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+    "sourceLine": "const model=new ModelElement({id:'context-model',model:'test',protocol:'openai-chat',endpoint:'http://127.0.0.1:1/chat/completions',"
+  },
+  "ClientWorkflowStoreElement": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/durable-context.mts",
+    "line": 67,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "59679301e0c19f0e9ea94f042b7c39f58a3cf9216ffae52716bc38da25ee89b7",
+    "sourceLine": "store=take(ClientWorkflowStoreElement.open(options,'create-new'));"
+  },
+  "DurableWorkflowElement": {
+    "path": "packages/domain-harness/tests/core/durable-foundation-integration.test.ts",
+    "line": 94,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "7a32f7b1f3636dbd33b53f19a5f95f343f578dd2b6c5f18d3bf69bf02a77a72b",
+    "sourceLine": "const a=take(store.bind(catalog)),b=take(store.bind(maintenance));"
+  },
+  "WorkflowMemoryElement": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/durable-context.mts",
+    "line": 71,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "59679301e0c19f0e9ea94f042b7c39f58a3cf9216ffae52716bc38da25ee89b7",
+    "sourceLine": "const memory=take(store.memory(domain));"
+  },
+  "DurableRebindManifest": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/durable-context.mts",
+    "line": 19,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "59679301e0c19f0e9ea94f042b7c39f58a3cf9216ffae52716bc38da25ee89b7",
+    "sourceLine": "const manifest=DurableRebindManifest.declare(r=>r.memory(domain));"
+  },
+  "defaultDurableStoreLimits": {
+    "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+    "line": 114,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+    "sourceLine": "const projected=take(projectMemoryFacts(memory,domain.fields,selection,2,8192,defaultDurableStoreLimits()));"
+  },
+  "executeDurableOperation": {
+    "path": "packages/domain-harness/tests/core/durable-run.test.ts",
+    "line": 2139,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c71a025fe1010e797224c2d25c7f1de3df54ad68dbd807a18edb4732155b3f63",
+    "sourceLine": "const d:typeof base={...base,limits:{...base.limits,maxCalls:40,maxSteps:60},control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:3000,maxWork:4000000}};},continuations:{finish:async(ctx,v)=>{try{steps++;assert.equal(v,steps===1?3n:17n);const result=await executeDurableOperation(ctx.root,'reservation',3n,adapter);if(cancel){assert.equal(result.status,'UNKNOWN');return {kind:'complete',outcome:{status:'FAILED',reason:{code:'STOPPED',message:'Operation no longer admitte"
+  },
+  "validateArtifactReference": {
+    "path": "packages/domain-harness/tests/fixtures/v0116-durable-domains/T03d/media-verify.mts",
+    "line": 56,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "f2a8124c8be9a3fae3af9cb159d15f79cee1d18ab6bd8aa3da236601c92b14d0",
+    "sourceLine": "const verified=await validateArtifactReference(ctx.root,{id:'asset:'+ctx.run.id,owner:{kind:'app',id:'media'},runId:ctx.run.id,occurrenceId:ctx.root.scopeId,resourceKind:'media-access',version:asset.revision,digest:asset.derivative},async ref=>{"
+  },
+  "selectMemoryContext": {
+    "path": ".agents/skills/domain-harness-spec/references/examples/durable-context.mts",
+    "line": 32,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": true,
+    "sha256": "59679301e0c19f0e9ea94f042b7c39f58a3cf9216ffae52716bc38da25ee89b7",
+    "sourceLine": "const projection=selectMemoryContext(ctx.root,ctx.memory,1,8192,{required:[selected],optional:[]});"
+  },
+  "compactMemoryContext": {
+    "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+    "line": 170,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+    "sourceLine": "const compacted=take(compactMemoryContext(ctx.root,ctx.memory,projection,Buffer.byteLength(requiredOnly.text)));"
+  },
+  "validateMemoryArtifact": {
+    "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+    "line": 267,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+    "sourceLine": "assert.equal(take(await validateMemoryArtifact(ctx.root,before,artifact,async()=>{verified++;return actualQuote();})),2400n);"
+  },
+  "assembleMemoryModelRequest": {
+    "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+    "line": 247,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+    "sourceLine": "const prepared:PreparedMemoryModelRequest=take(assembleMemoryModelRequest(ctx.root,ctx.memory,request,before));"
+  },
+  "generateMemoryModel": {
+    "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+    "line": 348,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+    "sourceLine": "const turn=await generateMemoryModel(ctx.root,model,prepared);"
+  },
+  "TypedDecisionElement": {
+    "path": "packages/domain-harness/tests/core/typed-decision.test.ts",
+    "line": 14,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "1ee7e8a9bd2c04314ac0881818f59cc7ab1ee4e4a1058a6985c198b80f609d51",
+    "sourceLine": "const m=new TypedDecisionElement(adapter(async p=>{"
+  },
+  "WorkflowEndpointElement": {
+    "path": "scripts/verify-sdk-composition.mjs",
+    "line": 48,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "3dff02c6b4289a62b9022ac153fca66febc897fce59f311bbc275174d57950b0",
+    "sourceLine": "const endpoint=new WorkflowEndpointElement({identity,limits,authorize:q=>q.input===3,handle:async(input,root)=>root.invoke(()=>Number(input)*1200)});"
+  },
+  "ExternalWorkflowElement": {
+    "path": "scripts/verify-sdk-composition.mjs",
+    "line": 56,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "3dff02c6b4289a62b9022ac153fca66febc897fce59f311bbc275174d57950b0",
+    "sourceLine": "const external=new ExternalWorkflowElement(identity,httpWorkflowTransport(http,'http://127.0.0.1:'+port));"
+  },
+  "httpWorkflowTransport": {
+    "path": "scripts/verify-sdk-composition.mjs",
+    "line": 56,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "3dff02c6b4289a62b9022ac153fca66febc897fce59f311bbc275174d57950b0",
+    "sourceLine": "const external=new ExternalWorkflowElement(identity,httpWorkflowTransport(http,'http://127.0.0.1:'+port));"
+  },
+  "CandidateAssetElement": {
+    "path": "examples/evolution/v01111/dm1/adaptive/evolution/verify.mjs",
+    "line": 140,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "3d87dc1516c295729d3287bead29b83e172de36d4a49be3171e227e9c026b56a",
+    "sourceLine": "const assetDirectory=join(dir,'assets'),feedbackDirectory=join(dir,'feedback'),assets=new CandidateAssetElement(assetDirectory,rootContract);"
+  },
+  "aggregateGroups": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 14,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "assert.deepEqual(aggregateGroups(rows.map(r=>({group:r.warehouse,value:r.quantity}))),["
+  },
+  "contentFingerprint": {
+    "path": "packages/ext-data/tests/fingerprint.test.mjs",
+    "line": 10,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "25e75eb9f3491789b2594254b8efe2c3f12befc702e09fc60af62725def73309",
+    "sourceLine": "assert.equal(contentFingerprint({b:true,a:[1,null,undefined]}),expected);"
+  },
+  "diffRecords": {
+    "path": "scripts/tests/ext-expansion.test.mjs",
+    "line": 54,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+    "sourceLine": "assert.deepEqual(diffRecords(keyed(before),keyed([before[0],['A','book, \"red\"','4'],['C','new','1']])),{added:['C'],removed:['B'],changed:['A'],unchanged:[]});"
+  },
+  "fileFingerprint": {
+    "path": "packages/ext-data/tests/fingerprint.test.mjs",
+    "line": 20,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "25e75eb9f3491789b2594254b8efe2c3f12befc702e09fc60af62725def73309",
+    "sourceLine": "assert.equal(await fileFingerprint(path,3),createHash('sha256').update('abc').digest('hex'));"
+  },
+  "formatCsv": {
+    "path": "scripts/tests/ext-expansion.test.mjs",
+    "line": 48,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+    "sourceLine": "assert.deepEqual(parseCsv(formatCsv(before,l),l),before);"
+  },
+  "parseCsv": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 10,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "const rows=parseCsv(csv,{maxBytes:1024,maxRows:10,maxColumns:3}).slice(1).map(([sku,warehouse,quantity])=>({sku,warehouse,quantity:Number(quantity)}));"
+  },
+  "summarizeNumbers": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 16,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "assert.deepEqual(summarizeNumbers(rows.map(r=>r.quantity)),{count:4,sum:12,min:1,max:5,mean:3});"
+  },
+  "validateRecord": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 12,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "for(const row of rows)assert.equal(validateRecord(row,schema).valid,true);"
+  },
+  "DocumentElement": {
+    "path": "scripts/tests/ext-professional.test.mjs",
+    "line": 98,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+    "sourceLine": "const reader=new DocumentElement(python,{timeoutMs:5000,maxInputBytes:1048576,maxOutputBytes:65536,maxRows:10});"
+  },
+  "classificationMetrics": {
+    "path": "scripts/tests/ext-professional.test.mjs",
+    "line": 27,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+    "sourceLine": "const m=classificationMetrics(pairs,['a','b']);"
+  },
+  "splitDataset": {
+    "path": "scripts/tests/ext-professional.test.mjs",
+    "line": 31,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+    "sourceLine": "const result=splitDataset(records,'dataset-v1',0.2,0.2);"
+  },
+  "SourceEvidenceElement": {
+    "path": "scripts/tests/ext-expansion.test.mjs",
+    "line": 89,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+    "sourceLine": "const e=new SourceEvidenceElement('inventory','r1');"
+  },
+  "LexicalSearchElement": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 22,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "const search=new LexicalSearchElement(docs,{maxDocuments:2,maxTokens:12});"
+  },
+  "fuseRankings": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 28,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "const result=fuseRankings([{ids:lexical.map(x=>x.id)},{ids:semantic.map(x=>x.id)}],2);"
+  },
+  "MediaElement": {
+    "path": "scripts/tests/ext-practical.test.mjs",
+    "line": 68,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "412cefdfce80390ecbb733abc12af6cfe9f175fbe0d89831ae7b79a1cc18854d",
+    "sourceLine": "const media=new MediaElement({ffmpeg,ffprobe,timeoutMs:10000,maxInputBytes:1048576});"
+  },
+  "CliDecisionAdapter": {
+    "path": "packages/ext-model/tests/adapter.test.mjs",
+    "line": 5,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "b58e53683284b0d07fb63c260209ac6ae6ac13311c95b4d87c91ae7c04c37713",
+    "sourceLine": "const make=(code)=>new CliDecisionAdapter({executable:process.execPath,args:['-e',code],id:'transport-fixture',revision:'1',limits:{requestBytes:4096,responseBytes:1024,timeoutMs:1000}});"
+  },
+  "CliKnnRegressor": {
+    "path": "packages/ext-model/tests/professional.test.mjs",
+    "line": 9,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "d14af5eef68bcec932d43ec2e02cc786dc720eed7dc05cebf7c77e427888c70e",
+    "sourceLine": "const k=new CliKnnRegressor('not-executed','1.7.2');"
+  },
+  "EmbeddingElement": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 43,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "const e=new EmbeddingRankElement(new EmbeddingElement({id:'contract',revision:'1',endpoint:'https://example.invalid/embedding',model:'contract',dimensions:2,limits:{requestBytes:4096,responseBytes:4096,timeoutMs:100},credential:()=>{throw Error('UNEXPECTED_CREDENTIAL');}}));"
+  },
+  "EmbeddingRankElement": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 43,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "const e=new EmbeddingRankElement(new EmbeddingElement({id:'contract',revision:'1',endpoint:'https://example.invalid/embedding',model:'contract',dimensions:2,limits:{requestBytes:4096,responseBytes:4096,timeoutMs:100},credential:()=>{throw Error('UNEXPECTED_CREDENTIAL');}}));"
+  },
+  "HttpEmbeddingDecisionAdapter": {
+    "path": "packages/ext-model/tests/professional.test.mjs",
+    "line": 15,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "d14af5eef68bcec932d43ec2e02cc786dc720eed7dc05cebf7c77e427888c70e",
+    "sourceLine": "assert.throws(()=>new HttpEmbeddingDecisionAdapter({...profile,endpoint:'http://example.invalid'}),/EMBEDDING_PROFILE/);"
+  },
+  "SpecializedModelElement": {
+    "path": "packages/ext-model/skills/examples/roles.mjs",
+    "line": 9,
+    "sourceHead": null,
+    "local": true,
+    "sha256": "32a8e6ed1936542a7ae78260c2a9a92963cc52f63dd510687b7830aba52923a7",
+    "sourceLine": "const model=new SpecializedModelElement({identity,artifact,runtime,limits:{requestBytes:2048,responseBytes:2048,timeoutMs:1000,artifactBytes:1024,runtimeBytes:1024,workUnits:8},load:bytes=>{"
+  },
+  "SpecializedModelRole": {
+    "path": "packages/ext-model/skills/examples/roles.mjs",
+    "line": 14,
+    "sourceHead": null,
+    "local": true,
+    "sha256": "32a8e6ed1936542a7ae78260c2a9a92963cc52f63dd510687b7830aba52923a7",
+    "sourceLine": "const roles=[new SpecializedModelRole('operator',model,contract),createSimulationRole(model,contract),createEvaluationRole(model,contract)];"
+  },
+  "adaptiveInputDigest": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 9,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const hash=b=>createHash('sha256').update(b).digest('hex'),H=M.adaptiveInputDigest;"
+  },
+  "adaptiveRouteRef": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 117,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const offer={id:'compose',steps:rr.compose,fallback:null,routeRef:M.adaptiveRouteRef(p.ref,m.ref,rr.compose,null),calibration:evidence('compose','policy')};"
+  },
+  "cosineSimilarity": {
+    "path": "packages/ext-model/tests/professional.test.mjs",
+    "line": 5,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "d14af5eef68bcec932d43ec2e02cc786dc720eed7dc05cebf7c77e427888c70e",
+    "sourceLine": "assert.ok(Math.abs(cosineSimilarity([1,2],[1,2])-1)<1e-12);"
+  },
+  "createCartPolicyModelElement": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 153,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const cartRow=inventory.entries.find(x=>x.identity.id==='tree-3995cb9381caa356'),cart=M.createCartPolicyModelElement({identity:cartRow.identity,artifact:Buffer.from(weights[cartRow.identity.artifactSha256]),limits,featureWidth:3});"
+  },
+  "createDecisionTreeModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 30,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "return [{linear:M.createLinearModelElement,logistic:M.createLinearModelElement,tree:M.createDecisionTreeModelElement,rf:M.createRandomForestModelElement,gbdt:M.createGBDTModelElement,mlp:M.createMLPModelElement}[i.architecture],M.tabularRuntimeSha256];"
+  },
+  "createDeepSetsModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 27,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "if(i.schema==='dm1-set-ranking/v1')return [i.architecture==='mlp'?M.createSetMLPModelElement:M.createDeepSetsModelElement,M.relationalRuntimeSha256];"
+  },
+  "createEvaluationRole": {
+    "path": "packages/ext-model/skills/examples/roles.mjs",
+    "line": 14,
+    "sourceHead": null,
+    "local": true,
+    "sha256": "32a8e6ed1936542a7ae78260c2a9a92963cc52f63dd510687b7830aba52923a7",
+    "sourceLine": "const roles=[new SpecializedModelRole('operator',model,contract),createSimulationRole(model,contract),createEvaluationRole(model,contract)];"
+  },
+  "createGBDTModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 30,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "return [{linear:M.createLinearModelElement,logistic:M.createLinearModelElement,tree:M.createDecisionTreeModelElement,rf:M.createRandomForestModelElement,gbdt:M.createGBDTModelElement,mlp:M.createMLPModelElement}[i.architecture],M.tabularRuntimeSha256];"
+  },
+  "createGNNModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 28,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "if(i.schema==='dm1-topology-dependency/v1')return [M.createGNNModelElement,M.relationalRuntimeSha256];"
+  },
+  "createGRUModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 29,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "if(i.schema==='dm1-temporal-risk/v1')return [i.architecture==='gru'?M.createGRUModelElement:M.createTCNModelElement,M.temporalRuntimeSha256];"
+  },
+  "createLinearModelElement": {
+    "path": "examples/evolution/v01111/dm1/adaptive/validation/repair-confirmation.mjs",
+    "line": 25,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "8a069b6d415ffafe6b82e1efebadbbbef2c53ee0ddccf245b15cfb8e48823e25",
+    "sourceLine": "return [k,M.createLinearModelElement({identity:i,artifact:a,featureWidth:4,limits})];"
+  },
+  "createMLPModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 30,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "return [{linear:M.createLinearModelElement,logistic:M.createLinearModelElement,tree:M.createDecisionTreeModelElement,rf:M.createRandomForestModelElement,gbdt:M.createGBDTModelElement,mlp:M.createMLPModelElement}[i.architecture],M.tabularRuntimeSha256];"
+  },
+  "createOperatorRole": {
+    "path": "examples/evolution/v01111/dm1/adaptive/validation/verify.mjs",
+    "line": 109,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "d56e2157cbba512de64b1f374956e8244f917230079688186cac06a56628c57d",
+    "sourceLine": "if(q){const scores={},role=M.createOperatorRole(mod,{workUnits:256,interpret:x=>x,verify:x=>Number.isFinite(x)&&x>=0});for(const a of legal(v)){actualModelCalls++;const z=await role.run(root,{identity:mod.identity,factsRef:r.factsRef,planRef:r.planRef,input:[...qFields.map(k=>r.input.state[k]),...qActions.map(b=>+(a===b))]},r.current);if(z.status!=='COMPLETE')return z;scores[a]=z.value.value;}return ok(rank(scores,legal(v)));}"
+  },
+  "createPolicyRole": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 99,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const role=estimate?M.createStateEstimationRole(mod,{workUnits:roleWorkUnits,interpret:x=>x,verify:prob}):M.createPolicyRole(mod,{workUnits:roleWorkUnits,interpret:x=>action(x,legal(task)),verify:x=>legal(task).includes(x)});"
+  },
+  "createRandomForestModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 30,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "return [{linear:M.createLinearModelElement,logistic:M.createLinearModelElement,tree:M.createDecisionTreeModelElement,rf:M.createRandomForestModelElement,gbdt:M.createGBDTModelElement,mlp:M.createMLPModelElement}[i.architecture],M.tabularRuntimeSha256];"
+  },
+  "createSetMLPModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 27,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "if(i.schema==='dm1-set-ranking/v1')return [i.architecture==='mlp'?M.createSetMLPModelElement:M.createDeepSetsModelElement,M.relationalRuntimeSha256];"
+  },
+  "createSimulationRole": {
+    "path": "packages/ext-model/skills/examples/roles.mjs",
+    "line": 14,
+    "sourceHead": null,
+    "local": true,
+    "sha256": "32a8e6ed1936542a7ae78260c2a9a92963cc52f63dd510687b7830aba52923a7",
+    "sourceLine": "const roles=[new SpecializedModelRole('operator',model,contract),createSimulationRole(model,contract),createEvaluationRole(model,contract)];"
+  },
+  "createStateEstimationRole": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 99,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const role=estimate?M.createStateEstimationRole(mod,{workUnits:roleWorkUnits,interpret:x=>x,verify:prob}):M.createPolicyRole(mod,{workUnits:roleWorkUnits,interpret:x=>action(x,legal(task)),verify:x=>legal(task).includes(x)});"
+  },
+  "createTCNModelElement": {
+    "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+    "line": 29,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+    "sourceLine": "if(i.schema==='dm1-temporal-risk/v1')return [i.architecture==='gru'?M.createGRUModelElement:M.createTCNModelElement,M.temporalRuntimeSha256];"
+  },
+  "executeAdaptivePlan": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 56,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const result=await session.run(async root=>{report=await M.executeAdaptivePlan(root,p,m,plan,task,host);return report.outcome;},{goal:'adaptive actual native risk task',requiredKnowledge:[],terminalReads:0,validate:a=>(settings.verify?settings.verify(a):legal(task).includes(a))?ok(undefined):reject('ILLEGAL')});"
+  },
+  "pinAdaptiveDerivation": {
+    "path": "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs",
+    "line": 63,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "f56247de901f5b3dafbbeef7e6fa25e10176a8f88504a3b7762f4330dcb56d63",
+    "sourceLine": "const pinned=M.pinAdaptiveDerivation(p,fb,req);"
+  },
+  "pinAdaptiveFeedback": {
+    "path": "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs",
+    "line": 139,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "f56247de901f5b3dafbbeef7e6fa25e10176a8f88504a3b7762f4330dcb56d63",
+    "sourceLine": "feedback=M.pinAdaptiveFeedback(p,om,r.plan,{runRef:t.runRef,planRef:r.plan.ref,profileRef:p.ref,manifestRef:om.ref,inputDigest:r.plan.value.inputDigest,factsRef:r.plan.value.factsRef,observationRef:H(obs),status:'COMPLETE',verified:true,quality:q,assessmentId:'policy',actualCalls:t.nativeCalls,actualWorkUnits:t.declaredWorkUnits,actualWallMs:t.wallMs,primarySteps:t.primarySteps,fallbackSteps:t.fallbackSteps,fallbackReason:t.fallbackReason});"
+  },
+  "pinAdaptiveManifest": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 82,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const m0=M.pinAdaptiveManifest(p,descriptors);"
+  },
+  "pinAdaptivePlan": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 106,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "return M.pinAdaptivePlan(p,m,{profileRef:p.ref,manifestRef:m.ref,inputDigest:H(task),factsRef:H({id:task.id,state:task.state,legal:task.legal}),authorityRef:p.value.authorityRef,guardRef:p.value.guardRef,mode,budget:cap,steps,fallback});"
+  },
+  "pinAdaptiveProfile": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 72,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const p=M.pinAdaptiveProfile({domain,revision:'ac01-v1',inputSchema:'task',outputSchema:'action',finalRole:'policy',finalAssessment:'policy',authorityRef:H(scope+'authority'),guardRef:H(scope+'guard'),allowedModelScopes:[domain],projections:ps,assessments:[{...aBase,id:'risk',role:'state-estimation',outputSchema:'risk'},{...aBase,id:'policy',role:'policy',outputSchema:'action'}],recipeRefs:[],budget,guardWorkUnits:64,guardWallMs:5});"
+  },
+  "rankVectors": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 26,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "const semantic=rankVectors(archive.vectors[0],docs.map((doc,i)=>({id:doc.id,vector:archive.vectors[i+1]})),2);"
+  },
+  "relationalRuntimeSha256": {
+    "path": "packages/ext-model/tests/adaptive-contracts.test.mjs",
+    "line": 128,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "2df79ad23733f6e7aae9daeeb519a70df5216abdfa95a132b93ddb8a45bf88be",
+    "sourceLine": "const runtime=i.schema==='dm1-temporal-risk/v1'?temporalRuntimeSha256():['dm1-set-ranking/v1','dm1-topology-dependency/v1'].includes(i.schema)?relationalRuntimeSha256():tabularRuntimeSha256();"
+  },
+  "selectAdaptivePlan": {
+    "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+    "line": 123,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "sourceLine": "const selected=M.selectAdaptivePlan(p,m,request);assert.equal(selected.status,'selected');choices[selected.selectedRoute]=(choices[selected.selectedRoute]??0)+1;"
+  },
+  "tabularRuntimeSha256": {
+    "path": "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs",
+    "line": 152,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "f56247de901f5b3dafbbeef7e6fa25e10176a8f88504a3b7762f4330dcb56d63",
+    "sourceLine": "const art=Buffer.from(fitted.artifact),identity={id:'r3-'+s.scope+'-'+s.architecture+'-'+sha(art).slice(0,16),revision:'1',architecture:s.architecture,schema:'dm1-tabular-model/v1',scope:domain,recipe:s.recipeRef,artifactSha256:sha(art),runtimeSha256:M.tabularRuntimeSha256()};"
+  },
+  "temporalRuntimeSha256": {
+    "path": "examples/evolution/v01111/dm1/adaptive/evolution/verify.mjs",
+    "line": 63,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "3d87dc1516c295729d3287bead29b83e172de36d4a49be3171e227e9c026b56a",
+    "sourceLine": "assert.equal(identity.runtimeSha256,identity.architecture==='gru'?M.temporalRuntimeSha256():M.tabularRuntimeSha256());"
+  },
+  "IpcElement": {
+    "path": "scripts/tests/ext-practical.test.mjs",
+    "line": 41,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "412cefdfce80390ecbb733abc12af6cfe9f175fbe0d89831ae7b79a1cc18854d",
+    "sourceLine": "const ipc=new IpcElement({maxBytes:32,timeoutMs:1500});"
+  },
+  "TcpElement": {
+    "path": "scripts/tests/ext-expansion.test.mjs",
+    "line": 20,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+    "sourceLine": "const client=new TcpElement({maxBytes:16,timeoutMs:1000});"
+  },
+  "UdpElement": {
+    "path": "scripts/tests/ext-expansion.test.mjs",
+    "line": 34,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+    "sourceLine": "const a=new UdpElement({maxBytes:64,timeoutMs:1000},2),b=new UdpElement({maxBytes:64,timeoutMs:1000},2);"
+  },
+  "WebSocketElement": {
+    "path": "scripts/tests/ext-network-completion.test.mjs",
+    "line": 28,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "817ce5428d9f76550bff97275b81a0b345b7ad2ddad3efa485862788874387c1",
+    "sourceLine": "const client=new WebSocketElement({maxBytes:64,timeoutMs:1500},4);"
+  },
+  "ipcWorkflowTransport": {
+    "path": "packages/ext-network/skills/examples/ipc-workflow.mjs",
+    "line": 23,
+    "sourceHead": null,
+    "local": true,
+    "sha256": "8dda6c6d92a80aceae7e4947d46ced34d6841c1c09c5692b4b04f17cb5ea2cfe",
+    "sourceLine": "const transport=ipcWorkflowTransport(new IpcElement({maxBytes:1024,timeoutMs:2000}),endpoint);"
+  },
+  "findRuleConflicts": {
+    "path": "scripts/tests/ext-professional.test.mjs",
+    "line": 22,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+    "sourceLine": "assert.deepEqual(findRuleConflicts(rows),[]);"
+  },
+  "matchDecisionRows": {
+    "path": "scripts/tests/ext-professional.test.mjs",
+    "line": 20,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+    "sourceLine": "assert.deepEqual(matchDecisionRows(rows,{region:'local',member:true}).map(x=>x.then),['discount']);"
+  },
+  "planDependencies": {
+    "path": "scripts/tests/ext-composition.test.mjs",
+    "line": 34,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+    "sourceLine": "const result=planDependencies(tasks);"
+  },
+  "solveAssignment": {
+    "path": "scripts/tests/ext-practical.test.mjs",
+    "line": 51,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "412cefdfce80390ecbb733abc12af6cfe9f175fbe0d89831ae7b79a1cc18854d",
+    "sourceLine": "const r=solveAssignment(tasks,limits);assert.equal(r.status,'COMPLETE');assert.deepEqual(r.value,{assignments:{a:'y',b:'x',c:'z'},cost:7});"
+  },
+  "solveResourceSchedule": {
+    "path": "packages/ext-solver/tests/schedule.test.mjs",
+    "line": 12,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "f6f5e00df7e84df949cbafabf0cc675c5f726f02b3789416a5102eca4f25f17f",
+    "sourceLine": "const first=solveResourceSchedule(input,limits);"
+  },
+  "chunkText": {
+    "path": "scripts/tests/ext-expansion.test.mjs",
+    "line": 58,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+    "sourceLine": "const text='中文👩‍💻မြန်မာစာe\\u0301',parts=chunkText(text,3,1);"
+  },
+  "normalizeText": {
+    "path": "scripts/tests/ext-expansion.test.mjs",
+    "line": 57,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+    "sourceLine": "assert.equal(normalizeText('e\\u0301\\r\\nမြန်မာ'),'é\\nမြန်မာ');"
+  },
+  "textSimilarity": {
+    "path": "scripts/tests/ext-practical.test.mjs",
+    "line": 56,
+    "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+    "local": false,
+    "sha256": "412cefdfce80390ecbb733abc12af6cfe9f175fbe0d89831ae7b79a1cc18854d",
+    "sourceLine": "assert.deepEqual(textSimilarity('Cafe\\u0301','Café'),{distance:0,similarity:1});"
+  }
+}

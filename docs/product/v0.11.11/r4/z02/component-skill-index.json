@@ -1,0 +1,3484 @@
+{
+  "schema": "dh-r4-component-skills/v1",
+  "version": "0.11.11",
+  "baselineHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+  "counts": {
+    "packages": 13,
+    "core": 49,
+    "ext": 66,
+    "total": 115,
+    "publicMembers": 126,
+    "sourceWitnesses": 115
+  },
+  "entries": [
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "KernelLifecycle",
+      "decl": "dist/kernel-lifecycle.d.ts",
+      "skillId": "dh-core-kernel-lifecycle",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/kernel-lifecycle/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/kernel-lifecycle/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "kdp-element",
+      "access": "public",
+      "description": "启动静态 Core Package，按既定 Order 进入，逆序退出",
+      "alternative": "dh-core-standard-workflow-session",
+      "declaration": "dist/kernel-lifecycle.d.ts",
+      "signatureCount": 1,
+      "memberCount": 4,
+      "members": [
+        {
+          "name": "[Symbol.asyncDispose]",
+          "scope": "instance"
+        },
+        {
+          "name": "execute",
+          "scope": "instance"
+        },
+        {
+          "name": "run",
+          "scope": "instance"
+        },
+        {
+          "name": "start",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/cross-version-foundation.test.ts",
+        "line": 39,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "6d776db00d04e76a876da3bd776e3938d0048f494ec770d836ae8cc540cbe1e9",
+        "sourceLine": "const wrongKernel = new KernelLifecycle<DomainAppContext>([ownedCore]);"
+      },
+      "sha256": "55d0889cc88b555b506ee0c789b5124a93b8900f3edc82d263e4e23874cb1f3d"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowElement",
+      "decl": "dist/standard-workflow.d.ts",
+      "skillId": "dh-core-workflow-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/workflow-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/workflow-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "abstract-contract",
+      "access": "abstract",
+      "description": "声明应用自有可复用 Workflow 合同",
+      "alternative": "dh-core-x-state-workflow-element",
+      "declaration": "dist/standard-workflow.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "run",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-workflow.test.ts",
+        "line": 37,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9d37f04c5f809ac1e23abfc35149ea442114916e088894e52e2199943705f4fd",
+        "sourceLine": "class ApprovalWorkflow extends WorkflowElement<string, string> {"
+      },
+      "sha256": "fb87d6f052689817e49370c62581b8733432a618fd77c433208dedebb73bcd46"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "XStateWorkflowElement",
+      "decl": "dist/standard-workflow.d.ts",
+      "skillId": "dh-core-x-state-workflow-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/x-state-workflow-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/x-state-workflow-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "把真实 XState v5 actor logic 接入标准 Workflow",
+      "alternative": "dh-core-standard-workflow-session",
+      "declaration": "dist/standard-workflow.d.ts",
+      "signatureCount": 1,
+      "memberCount": 2,
+      "members": [
+        {
+          "name": "run",
+          "scope": "instance"
+        },
+        {
+          "name": "runIn",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-workflow.test.ts",
+        "line": 10,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9d37f04c5f809ac1e23abfc35149ea442114916e088894e52e2199943705f4fd",
+        "sourceLine": "const workflow = new XStateWorkflowElement<typeof logic, number>("
+      },
+      "sha256": "afe3d7ac367413054b586f24d95f1532b91abce14e1f9357e23ab5d8c6a51d3f"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "JsonReader",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-json-reader",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/json-reader/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/json-reader/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "复用 JSON 读取/序列化组件",
+      "alternative": "dh-core-read-json",
+      "declaration": "dist/standard-files.d.ts",
+      "signatureCount": 1,
+      "memberCount": 2,
+      "members": [
+        {
+          "name": "read",
+          "scope": "instance"
+        },
+        {
+          "name": "write",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/structured-data.mts",
+        "line": 3,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "59a3bc052c37dbf2e88662b2b38b0dfb20820b0da71d4d8a42eea83900fbff04",
+        "sourceLine": "for(const [reader,source] of [[new JsonReader(),'{\"name\":\"sample\",\"n\":7}'],[new YamlReader(),'name: sample\\nn: 7\\n']] as const){"
+      },
+      "sha256": "4041e1782d3aa83c450c4a973a90c7978b0c4938b3ed1771bc1f349f58eebf96"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "YamlReader",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-yaml-reader",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/yaml-reader/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/yaml-reader/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "复用有界 YAML 文本转换",
+      "alternative": "dh-core-read-yaml",
+      "declaration": "dist/standard-files.d.ts",
+      "signatureCount": 1,
+      "memberCount": 2,
+      "members": [
+        {
+          "name": "read",
+          "scope": "instance"
+        },
+        {
+          "name": "write",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/structured-data.mts",
+        "line": 3,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "59a3bc052c37dbf2e88662b2b38b0dfb20820b0da71d4d8a42eea83900fbff04",
+        "sourceLine": "for(const [reader,source] of [[new JsonReader(),'{\"name\":\"sample\",\"n\":7}'],[new YamlReader(),'name: sample\\nn: 7\\n']] as const){"
+      },
+      "sha256": "ec43c9504d674cb6c28e44ed5893a9bc6132b2344503510a3c7d8875a7365456"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "readJson",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-read-json",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/read-json/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/read-json/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "一次性 JSON 文本解析",
+      "alternative": "dh-core-json-reader",
+      "declaration": "dist/standard-files.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-standard-files.test.ts",
+        "line": 22,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "22b0865ec4f629df364b593f4f1a2826fd0f9956f7d26260505f50c311691846",
+        "sourceLine": "if (j.kind === 'SUCCEEDED') assert.deepEqual(readJson(j.value), {kind:'SUCCEEDED',value:data});"
+      },
+      "sha256": "ba5cf9e9a2b8c5c46cfbbe3c084c0de00c6b53d3124f82c9a6c5a90f30851457"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "readYaml",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-read-yaml",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/read-yaml/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/read-yaml/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "一次性 YAML 文本解析",
+      "alternative": "dh-core-yaml-reader",
+      "declaration": "dist/standard-files.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-standard-files.test.ts",
+        "line": 23,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "22b0865ec4f629df364b593f4f1a2826fd0f9956f7d26260505f50c311691846",
+        "sourceLine": "if (y.kind === 'SUCCEEDED') assert.deepEqual(readYaml(y.value), {kind:'SUCCEEDED',value:data});"
+      },
+      "sha256": "3096b86db2424291fc635e19e6f9c5bc6bacbef318f27bac263d5e06efd765fa"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "writeJson",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-write-json",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/write-json/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/write-json/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "纯 JSON 文本序列化",
+      "alternative": "dh-core-json-reader",
+      "declaration": "dist/standard-files.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-standard-files.test.ts",
+        "line": 19,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "22b0865ec4f629df364b593f4f1a2826fd0f9956f7d26260505f50c311691846",
+        "sourceLine": "const j = writeJson(data), y = writeYaml(data);"
+      },
+      "sha256": "142d66f3829fb2c73a2e107bda0f7fba14d00ad21b22f95f36ac1f57dbfdcad3"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "writeYaml",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-write-yaml",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/write-yaml/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/write-yaml/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "纯 YAML 文本序列化",
+      "alternative": "dh-core-yaml-reader",
+      "declaration": "dist/standard-files.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-standard-files.test.ts",
+        "line": 19,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "22b0865ec4f629df364b593f4f1a2826fd0f9956f7d26260505f50c311691846",
+        "sourceLine": "const j = writeJson(data), y = writeYaml(data);"
+      },
+      "sha256": "89faef3a7e3d1c6089b72381f3a5292512b876de25106079951a3e03342aadca"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "NativeWorkflowContext",
+      "decl": "dist/native-workflow-composition.d.ts",
+      "skillId": "dh-core-native-workflow-context",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/native-workflow-context/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/native-workflow-context/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "execution-support",
+      "access": "borrowed",
+      "description": "在实际根中组合子调用并共享预算",
+      "alternative": "dh-core-standard-workflow-session",
+      "declaration": "dist/native-workflow-composition.d.ts",
+      "signatureCount": 1,
+      "memberCount": 13,
+      "members": [
+        {
+          "name": "child",
+          "scope": "instance"
+        },
+        {
+          "name": "depth",
+          "scope": "instance"
+        },
+        {
+          "name": "invoke",
+          "scope": "instance"
+        },
+        {
+          "name": "invokeOutcome",
+          "scope": "instance"
+        },
+        {
+          "name": "leaf",
+          "scope": "instance"
+        },
+        {
+          "name": "node",
+          "scope": "instance"
+        },
+        {
+          "name": "recordDecision",
+          "scope": "instance"
+        },
+        {
+          "name": "recordModelDecision",
+          "scope": "instance"
+        },
+        {
+          "name": "remaining",
+          "scope": "instance"
+        },
+        {
+          "name": "runId",
+          "scope": "instance"
+        },
+        {
+          "name": "scopeId",
+          "scope": "instance"
+        },
+        {
+          "name": "signal",
+          "scope": "instance"
+        },
+        {
+          "name": "work",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+        "line": 34,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+        "sourceLine": "const result=await session.run(async root=>{"
+      },
+      "sha256": "e28f42a695c741fbfc657bac4c269046d74d50ef8a33b58543f81394eb3d0cf7"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "StandardWorkflowSession",
+      "decl": "dist/native-workflow-composition.d.ts",
+      "skillId": "dh-core-standard-workflow-session",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "execution-support",
+      "access": "public",
+      "description": "创建一次原生根任务会话",
+      "alternative": "dh-core-durable-workflow-element",
+      "declaration": "dist/native-workflow-composition.d.ts",
+      "signatureCount": 1,
+      "memberCount": 3,
+      "members": [
+        {
+          "name": "dispositions",
+          "scope": "instance"
+        },
+        {
+          "name": "executionFlow",
+          "scope": "instance"
+        },
+        {
+          "name": "run",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+        "line": 31,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+        "sourceLine": "const session=new StandardWorkflowSession({maxCalls:40,maxSteps:80,maxDepth:2},{knowledge,current,"
+      },
+      "sha256": "99f2aa6660cb5285fb2d637797d04f6aee8c4805909199386cd727700251fd83"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "routeWorkflowOutcome",
+      "decl": "dist/native-workflow-composition.d.ts",
+      "skillId": "dh-core-route-workflow-outcome",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/route-workflow-outcome/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/route-workflow-outcome/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "穷尽路由六类 Workflow 结果",
+      "alternative": "dh-core-run-recognition-handling",
+      "declaration": "dist/native-workflow-composition.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/workflow.mts",
+        "line": 9,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "99959a330d7909886432bbfeba9a05c9c20d9cfe1d5c0515ea1012b7b7b5cae9",
+        "sourceLine": "const display=await routeWorkflowOutcome(result,{COMPLETE:r=>r.status,REJECT:r=>r.status,ASK:r=>r.status,WAIT:r=>r.status,UNKNOWN:r=>r.status,FAILED:r=>r.status});"
+      },
+      "sha256": "1c38ea6272d1d8ed0c29bf9347abfaec96cf7baa7c8fa6af414f30b31c1f6abd"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runRecognitionHandling",
+      "decl": "dist/native-workflow-composition.d.ts",
+      "skillId": "dh-core-run-recognition-handling",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/run-recognition-handling/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/run-recognition-handling/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "同根的识别→处理两阶段",
+      "alternative": "dh-core-run-interactive-recognition-handling",
+      "declaration": "dist/native-workflow-composition.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-recognition-handling.test.ts",
+        "line": 13,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "0ba06134b4991e0fb9ca397729ef724fb0d5b5d47272b11e7b424544527af660",
+        "sourceLine": "const result = await runRecognitionHandling(limits,"
+      },
+      "sha256": "87b597ea7dc65cf7433ce67a8107be3ac8c541088dac17b14cb3274610080bd8"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "BoundedQueryElement",
+      "decl": "dist/standard-query.d.ts",
+      "skillId": "dh-core-bounded-query-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/bounded-query-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/bounded-query-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "有限集合的可信同步过滤",
+      "alternative": "dh-core-sq-lite-database-element",
+      "declaration": "dist/standard-query.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "select",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/standard-query.test.ts",
+        "line": 6,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "f4c0fe663de39cc0de262e88f07b4edbc1b8ef6716b26182839219beaa5c3b1a",
+        "sourceLine": "const query = new BoundedQueryElement();"
+      },
+      "sha256": "adbf99859046fa8b1e32b646845fd39e93e0909d12d3abba5e27e16bbbd1a801"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "SQLiteDatabaseElement",
+      "decl": "dist/standard-sqlite.d.ts",
+      "skillId": "dh-core-sq-lite-database-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/sq-lite-database-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/sq-lite-database-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "本地真实关系库查询和事务",
+      "alternative": "dh-core-bounded-query-element",
+      "declaration": "dist/standard-sqlite.d.ts",
+      "signatureCount": 1,
+      "memberCount": 3,
+      "members": [
+        {
+          "name": "close",
+          "scope": "instance"
+        },
+        {
+          "name": "select",
+          "scope": "instance"
+        },
+        {
+          "name": "transaction",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/database.mts",
+        "line": 3,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "1e3fa91cbc471b9c3a43ddb309b1c24b9487ef746df80e4d140256eef8be8d78",
+        "sourceLine": "const db=new SQLiteDatabaseElement(':memory:');"
+      },
+      "sha256": "845deda6d7d483d15fc018af1435f5fd2c8b57ace07e18052eb4a080cae8f90c"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "SQLiteDatabaseError",
+      "decl": "dist/standard-sqlite.d.ts",
+      "skillId": "dh-core-sq-lite-database-error",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/sq-lite-database-error/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/sq-lite-database-error/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "error",
+      "access": "public",
+      "description": "诊断脱敏 SQLite 错误",
+      "alternative": "dh-core-sq-lite-database-element",
+      "declaration": "dist/standard-sqlite.d.ts",
+      "signatureCount": 1,
+      "memberCount": 4,
+      "members": [
+        {
+          "name": "code",
+          "scope": "instance"
+        },
+        {
+          "name": "primaryCode",
+          "scope": "instance"
+        },
+        {
+          "name": "rollbackCode",
+          "scope": "instance"
+        },
+        {
+          "name": "stage",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/standard-sqlite.test.ts",
+        "line": 448,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "e289b6b628817c4d98752ef283b102f83f36ee296a74b6b01e3d71b59af48b95",
+        "sourceLine": "void new SQLiteDatabaseError('ROLLBACK_FAILED', 'transaction', details)"
+      },
+      "sha256": "5d6c6c63a8e14a755d7443942679e56045c39c9bbe4592daa0e0a62835236e0c"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "VectorQueryElement",
+      "decl": "dist/standard-vector-graph.d.ts",
+      "skillId": "dh-core-vector-query-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/vector-query-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/vector-query-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "内存有界向量 Top-K",
+      "alternative": "dh-core-graph-query-element",
+      "declaration": "dist/standard-vector-graph.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "search",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/standard-sql-vector-graph.test.ts",
+        "line": 34,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "f386aec8dfd9ea7fa073a882ff37d5310730591d5fe2ac4192fb433213b0398c",
+        "sourceLine": "const vector = new VectorQueryElement();"
+      },
+      "sha256": "153c92d3db9cd65a1d1261d87c5fd7968f5787832a6588a52cfd1f697fbe50a5"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "GraphQueryElement",
+      "decl": "dist/standard-vector-graph.d.ts",
+      "skillId": "dh-core-graph-query-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/graph-query-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/graph-query-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "有向类型图有限 BFS",
+      "alternative": "dh-core-bounded-query-element",
+      "declaration": "dist/standard-vector-graph.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "search",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/query-evidence-boundaries.mts",
+        "line": 5,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "7348f26d1a12225f271ed27c1ac2ec4fc4c4e167b02d43de6a3f5de37cc13621",
+        "sourceLine": "const graph=new GraphQueryElement();"
+      },
+      "sha256": "6cf26cca166c1787689777f77c63f77493b42a65efc3d5217d37d93e6eaf3059"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "BoundedExpressionElement",
+      "decl": "dist/standard-expression.d.ts",
+      "skillId": "dh-core-bounded-expression-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/bounded-expression-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/bounded-expression-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "有限纯 JSON 表达式计算",
+      "alternative": "dh-core-select-next-decision",
+      "declaration": "dist/standard-expression.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "evaluate",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/expression.mts",
+        "line": 3,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "dc63e8edd6e86334ee9230f135648a5fbf8ac7773652fa4c6b7a010e3f177cee",
+        "sourceLine": "const e=new BoundedExpressionElement();"
+      },
+      "sha256": "b658e39ef8d9387cd38795692730a6cdefeadc8adda45888e95b040d06d8de78"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "CliElement",
+      "decl": "dist/standard-cli.d.ts",
+      "skillId": "dh-core-cli-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/cli-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/cli-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "执行受信前台命令",
+      "alternative": "dh-core-http-element",
+      "declaration": "dist/standard-cli.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "run",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/cli.mts",
+        "line": 3,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "fa8581a57c38bf0733d8c1941e5db5ea0467145bad5aaf0015ffd5e1e3dcab57",
+        "sourceLine": "const cli=new CliElement(1000,64);"
+      },
+      "sha256": "5bb4adfc283c7c74dae629d04ea8b76049c469fd6b7ad33b53b71e2bccac327d"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "HttpElement",
+      "decl": "dist/standard-http.d.ts",
+      "skillId": "dh-core-http-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/http-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/http-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "有界可信 HTTP 请求",
+      "alternative": "dh-core-http-workflow-transport",
+      "declaration": "dist/standard-http.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "request",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-standard-http.test.ts",
+        "line": 27,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "629f352cdd0d9002509f3a837ceb70634e55013ea2bf53a2baf83d5ed19797ea",
+        "sourceLine": "const http=new HttpElement(limits);"
+      },
+      "sha256": "1cd06be6ac23789b80518e8825dcfb272ca77589df4717228aff8c9449a60cae"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "InteractionElement",
+      "decl": "dist/standard-interaction.d.ts",
+      "skillId": "dh-core-interaction-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/interaction-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/interaction-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "单个逻辑意图的交互状态",
+      "alternative": "dh-core-clarification-element",
+      "declaration": "dist/standard-interaction.d.ts",
+      "signatureCount": 1,
+      "memberCount": 5,
+      "members": [
+        {
+          "name": "cancel",
+          "scope": "instance"
+        },
+        {
+          "name": "current",
+          "scope": "instance"
+        },
+        {
+          "name": "run",
+          "scope": "instance"
+        },
+        {
+          "name": "runIn",
+          "scope": "instance"
+        },
+        {
+          "name": "submit",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+        "line": 8,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+        "sourceLine": "const e=new InteractionElement({onPrompt:(p,actual)=>{assert.equal(actual,e);assert.equal(actual.submit({intentId:p.intentId,revision:p.revision,decisionKey:p.decisionKey,action:'submit',values:{answer:'sample'}}).accepted,true);}});"
+      },
+      "sha256": "2753980da6d9413de2bfa68d104d78b4393eef7fe34fb75cb293917d371003eb"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "resolveEvidence",
+      "decl": "dist/standard-evidence.d.ts",
+      "skillId": "dh-core-resolve-evidence",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/resolve-evidence/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/resolve-evidence/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "组织当前证据的已确定/冲突/缺失",
+      "alternative": "dh-core-invalidate-evidence",
+      "declaration": "dist/standard-evidence.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+        "line": 4,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+        "sourceLine": "const evidence=resolveEvidence<Key,string>([{key:'destination',accepts:['user']}],[],{scope:'sample',revisions:new Map()},{equal:(_k,a,b)=>a===b},4);"
+      },
+      "sha256": "287b22e1407ee63f44a1a88aa015858ca3cc846e264c61b85e14a319b446b191"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "invalidateEvidence",
+      "decl": "dist/standard-evidence.d.ts",
+      "skillId": "dh-core-invalidate-evidence",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/invalidate-evidence/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/invalidate-evidence/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "按变化及显式依赖失效证据",
+      "alternative": "dh-core-resolve-evidence",
+      "declaration": "dist/standard-evidence.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-clarification.test.ts",
+        "line": 266,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "f5ea7ef5b3c6879158fa4e16c2c9431cd2c836688c91d6bf044a3c71fa64351d",
+        "sourceLine": "const invalidated = invalidateEvidence<K>(['goal', 'calendar', 'scenario'], ['goal'], [{ key: 'goal', dependsOn: [] }, { key: 'calendar', dependsOn: [] }, { key: 'scenario', dependsOn: ['goal'] }], limits);"
+      },
+      "sha256": "e5385cbf102b3fc1698442f58f0233a9300d893f0c9299d57960ba6b8c35cbde"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "selectNextDecision",
+      "decl": "dist/standard-decision.d.ts",
+      "skillId": "dh-core-select-next-decision",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/select-next-decision/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/select-next-decision/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "依据当前证据选择必要决策",
+      "alternative": "dh-core-prepare-candidates",
+      "declaration": "dist/standard-decision.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+        "line": 5,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+        "sourceLine": "const decision=selectNextDecision([{key:'choose',applicable:'yes',required:'yes',satisfied:'no',priority:1,dependsOn:[]}],{maxItems:4,maxDependencies:4});"
+      },
+      "sha256": "9d1f7e54a8e28ea124d3bc73c3901099989392a136dbdc6f86cf769fa3b5b307"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "prepareCandidates",
+      "decl": "dist/standard-candidates.d.ts",
+      "skillId": "dh-core-prepare-candidates",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/prepare-candidates/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/prepare-candidates/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "准备可比较的有限领域候选",
+      "alternative": "dh-core-interaction-element",
+      "declaration": "dist/standard-candidates.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/language-native-candidates.test.ts",
+        "line": 24,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "8de5889e0414a7a215febf5bcad0d0fc8fb7425e8376a56baa74173b7485046a",
+        "sourceLine": "const res = result(prepareCandidates(source(entries), current, { ...policy, project: item => { projected.push(item.id); return policy.project(item); } }, limits));"
+      },
+      "sha256": "f7bdc7510e35f5c7863cb9ae6c89180ba6de97442c591e562ee58e41da3ae6c4"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ClarificationElement",
+      "decl": "dist/standard-clarification.d.ts",
+      "skillId": "dh-core-clarification-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/clarification-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/clarification-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "factory",
+      "description": "准备一次不可变澄清",
+      "alternative": "dh-core-interaction-element",
+      "declaration": "dist/standard-clarification.d.ts",
+      "signatureCount": 0,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "prepare",
+          "scope": "static"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+        "line": 6,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+        "sourceLine": "const prepared=ClarificationElement.prepare(evidence,decision,{decisionKey:'choose',title:'Choose destination',actions:['submit']},[{field:{id:'answer',label:'Destination',kind:'string',required:true},evidenceKey:'destination',applicable:'yes',confirmation:'user'}]);"
+      },
+      "sha256": "ed9b65bff4490ef9bed8f6ff25b25dd3aa76aef5f5f61dc258546ca96e48ea34"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runInteractiveRecognitionHandling",
+      "decl": "dist/standard-interactive-recognition.d.ts",
+      "skillId": "dh-core-run-interactive-recognition-handling",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/run-interactive-recognition-handling/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/run-interactive-recognition-handling/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "同根识别分析、澄清及处理",
+      "alternative": "dh-core-run-recognition-handling",
+      "declaration": "dist/standard-interactive-recognition.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/bound-clarification.mts",
+        "line": 9,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c90669743d80706916d28e5a9a9552a7d23e76e5d90c2a9b26828808cab049a1",
+        "sourceLine": "const result=await runInteractiveRecognitionHandling<number,string,string,Key>(e,{maxCalls:4,maxSteps:5,maxDepth:0},0,(_n,event)=>{"
+      },
+      "sha256": "26aab55b07d86972dfc93be581e05733d3c45e61fbb1949c47fa25203f11d14a"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "createWorkflowSlot",
+      "decl": "dist/workflow-slots.d.ts",
+      "skillId": "dh-core-create-workflow-slot",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/create-workflow-slot/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/create-workflow-slot/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "创建不可伪造的类型化槽位能力",
+      "alternative": "dh-core-bind-workflow-function",
+      "declaration": "dist/workflow-slots.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+        "line": 14,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+        "sourceLine": "const amount=createWorkflowSlot('amount',(v):v is bigint=>typeof v==='bigint');"
+      },
+      "sha256": "6b236d90d14e11b3238d44f94558d28fda02a4b5cdaab2d1f76d544633d552ef"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "bindWorkflowFunction",
+      "decl": "dist/workflow-capabilities.d.ts",
+      "skillId": "dh-core-bind-workflow-function",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/bind-workflow-function/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/bind-workflow-function/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "绑定真实原生函数与类型化槽",
+      "alternative": "dh-core-run-workflow-region",
+      "declaration": "dist/workflow-capabilities.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+        "line": 19,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+        "sourceLine": "const capability=bindWorkflowFunction<bigint,bigint>({id:'calculate',description:'exact native bigint calculation',inputs:{price:amount},outputs:{total:amount},"
+      },
+      "sha256": "aa9e66a127904fb15b33485e4e95d80618e7af1171ec7368637606b701c4ea71"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "bindWorkflowRegion",
+      "decl": "dist/workflow-capabilities.d.ts",
+      "skillId": "dh-core-bind-workflow-region",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/bind-workflow-region/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/bind-workflow-region/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "绑定可信子区域工厂",
+      "alternative": "dh-core-run-workflow-region",
+      "declaration": "dist/workflow-capabilities.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/model.test.ts",
+        "line": 290,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "a6285ab7d70448aa15a7bd4e3d0d15d91634c07e4cf09b260f64cafdff38f435",
+        "sourceLine": "const wrap=(name:'child'|'grandchild',caps:readonly WorkflowCapability[],depth:number)=>bindWorkflowRegion<number,number>({"
+      },
+      "sha256": "e0730ce203b63e251c8d0351607e365585315659ea24c0f8d90a14064a8a30ff"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runWorkflowRegion",
+      "decl": "dist/workflow-region.d.ts",
+      "skillId": "dh-core-run-workflow-region",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/run-workflow-region/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/run-workflow-region/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "执行有界原生可调整区域",
+      "alternative": "dh-core-bind-workflow-function",
+      "declaration": "dist/workflow-region.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/managed-region.mts",
+        "line": 37,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "c94d4484d8bffc8f3eb248247d3f8dab4038bcd27f4c315099f199f9ed7eb210",
+        "sourceLine": "const dynamic=await runWorkflowRegion(root,region,price);if(dynamic.status!=='COMPLETE')return dynamic;"
+      },
+      "sha256": "6be1bdadbfbc3e836b5b599b3ec4c99419d65d95e1f7595b39cefcd37457418c"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ModelElement",
+      "decl": "dist/model.d.ts",
+      "skillId": "dh-core-model-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/model-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "受控单轮模型生成",
+      "alternative": "dh-core-typed-decision-element",
+      "declaration": "dist/model.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "generate",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+        "line": 258,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+        "sourceLine": "const model=new ModelElement({id:'context-model',model:'test',protocol:'openai-chat',endpoint:'http://127.0.0.1:1/chat/completions',"
+      },
+      "sha256": "ca374fcd4fabacc3e60d05b13822e681f4f3d0badcb7ea96af12a2592cfe5eaa"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ClientWorkflowStoreElement",
+      "decl": "dist/durable-workflow.d.ts",
+      "skillId": "dh-core-client-workflow-store-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/client-workflow-store-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/client-workflow-store-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "factory",
+      "description": "打开本地受信持久 Workflow store",
+      "alternative": "dh-core-durable-workflow-element",
+      "declaration": "dist/durable-workflow.d.ts",
+      "signatureCount": 0,
+      "memberCount": 12,
+      "members": [
+        {
+          "name": "bind",
+          "scope": "instance"
+        },
+        {
+          "name": "close",
+          "scope": "instance"
+        },
+        {
+          "name": "configureLimits",
+          "scope": "instance"
+        },
+        {
+          "name": "control",
+          "scope": "instance"
+        },
+        {
+          "name": "inspect",
+          "scope": "instance"
+        },
+        {
+          "name": "inspectIdentity",
+          "scope": "instance"
+        },
+        {
+          "name": "inspectLimits",
+          "scope": "instance"
+        },
+        {
+          "name": "list",
+          "scope": "instance"
+        },
+        {
+          "name": "listDue",
+          "scope": "instance"
+        },
+        {
+          "name": "memory",
+          "scope": "instance"
+        },
+        {
+          "name": "observeOperation",
+          "scope": "instance"
+        },
+        {
+          "name": "open",
+          "scope": "static"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/durable-context.mts",
+        "line": 67,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "59679301e0c19f0e9ea94f042b7c39f58a3cf9216ffae52716bc38da25ee89b7",
+        "sourceLine": "store=take(ClientWorkflowStoreElement.open(options,'create-new'));"
+      },
+      "sha256": "8f4bc8ee742254d293b1d0bd318fe5d64ccf4648ffdb0302873ff8b70a8b1616"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "DurableWorkflowElement",
+      "decl": "dist/durable-workflow.d.ts",
+      "skillId": "dh-core-durable-workflow-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/durable-workflow-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/durable-workflow-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "factory",
+      "description": "持久 Run 启动、恢复、等待与结果",
+      "alternative": "dh-core-client-workflow-store-element",
+      "declaration": "dist/durable-workflow.d.ts",
+      "signatureCount": 0,
+      "memberCount": 8,
+      "members": [
+        {
+          "name": "acknowledgeResult",
+          "scope": "instance"
+        },
+        {
+          "name": "acknowledgeWaitPublication",
+          "scope": "instance"
+        },
+        {
+          "name": "listPendingWaits",
+          "scope": "instance"
+        },
+        {
+          "name": "pendingWait",
+          "scope": "instance"
+        },
+        {
+          "name": "readResult",
+          "scope": "instance"
+        },
+        {
+          "name": "resolveWait",
+          "scope": "instance"
+        },
+        {
+          "name": "resume",
+          "scope": "instance"
+        },
+        {
+          "name": "start",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/durable-foundation-integration.test.ts",
+        "line": 94,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "7a32f7b1f3636dbd33b53f19a5f95f343f578dd2b6c5f18d3bf69bf02a77a72b",
+        "sourceLine": "const a=take(store.bind(catalog)),b=take(store.bind(maintenance));"
+      },
+      "sha256": "5befe848cdfb6abc7c23c2448eaa3f0377000cdd0db754e3506bbdca09e7c205"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowMemoryElement",
+      "decl": "dist/durable-workflow.d.ts",
+      "skillId": "dh-core-workflow-memory-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/workflow-memory-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/workflow-memory-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "factory",
+      "description": "作用域内类型化记忆",
+      "alternative": "dh-core-select-memory-context",
+      "declaration": "dist/durable-workflow.d.ts",
+      "signatureCount": 0,
+      "memberCount": 9,
+      "members": [
+        {
+          "name": "capture",
+          "scope": "instance"
+        },
+        {
+          "name": "correct",
+          "scope": "instance"
+        },
+        {
+          "name": "handoff",
+          "scope": "instance"
+        },
+        {
+          "name": "metadata",
+          "scope": "instance"
+        },
+        {
+          "name": "query",
+          "scope": "instance"
+        },
+        {
+          "name": "queryMetadata",
+          "scope": "instance"
+        },
+        {
+          "name": "read",
+          "scope": "instance"
+        },
+        {
+          "name": "remove",
+          "scope": "instance"
+        },
+        {
+          "name": "revoke",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/durable-context.mts",
+        "line": 71,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "59679301e0c19f0e9ea94f042b7c39f58a3cf9216ffae52716bc38da25ee89b7",
+        "sourceLine": "const memory=take(store.memory(domain));"
+      },
+      "sha256": "06f54276e2f65ca145893dee53cadf43d06a9e034a840a4a4cbc1f0bcf2f7681"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "DurableRebindManifest",
+      "decl": "dist/durable-codec.d.ts",
+      "skillId": "dh-core-durable-rebind-manifest",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/durable-rebind-manifest/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/durable-rebind-manifest/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "execution-support",
+      "access": "factory",
+      "description": "受信持久定义重新绑定清单",
+      "alternative": "dh-core-client-workflow-store-element",
+      "declaration": "dist/durable-codec.d.ts",
+      "signatureCount": 0,
+      "memberCount": 2,
+      "members": [
+        {
+          "name": "declare",
+          "scope": "static"
+        },
+        {
+          "name": "definitionDigest",
+          "scope": "static"
+        }
+      ],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/durable-context.mts",
+        "line": 19,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "59679301e0c19f0e9ea94f042b7c39f58a3cf9216ffae52716bc38da25ee89b7",
+        "sourceLine": "const manifest=DurableRebindManifest.declare(r=>r.memory(domain));"
+      },
+      "sha256": "3e2a28e3c29a0e0e9cca8bb600196bc4142eba91de88328d410516d78323f5dd"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "defaultDurableStoreLimits",
+      "decl": "dist/durable-contract.d.ts",
+      "skillId": "dh-core-default-durable-store-limits",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/default-durable-store-limits/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/default-durable-store-limits/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "获取持久存储初始限制",
+      "alternative": "dh-core-client-workflow-store-element",
+      "declaration": "dist/durable-contract.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+        "line": 114,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+        "sourceLine": "const projected=take(projectMemoryFacts(memory,domain.fields,selection,2,8192,defaultDurableStoreLimits()));"
+      },
+      "sha256": "9f39d5dcc3f10290b7efe520c23100eb86db00ff40f71f58b917cd47d0dfc1e3"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "executeDurableOperation",
+      "decl": "dist/durable-operation.d.ts",
+      "skillId": "dh-core-execute-durable-operation",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/execute-durable-operation/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/execute-durable-operation/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "持久任务中的实际外部效果",
+      "alternative": "dh-core-durable-workflow-element",
+      "declaration": "dist/durable-operation.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/durable-run.test.ts",
+        "line": 2139,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c71a025fe1010e797224c2d25c7f1de3df54ad68dbd807a18edb4732155b3f63",
+        "sourceLine": "const d:typeof base={...base,limits:{...base.limits,maxCalls:40,maxSteps:60},control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:3000,maxWork:4000000}};},continuations:{finish:async(ctx,v)=>{try{steps++;assert.equal(v,steps===1?3n:17n);const result=await executeDurableOperation(ctx.root,'reservation',3n,adapter);if(cancel){assert.equal(result.status,'UNKNOWN');return {kind:'complete',outcome:{status:'FAILED',reason:{code:'STOPPED',message:'Operation no longer admitte"
+      },
+      "sha256": "5b115dea67779f35cf658e01fe8d98202841715757b41040595c98f328ad9d42"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "validateArtifactReference",
+      "decl": "dist/durable-artifact.d.ts",
+      "skillId": "dh-core-validate-artifact-reference",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/validate-artifact-reference/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/validate-artifact-reference/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "使用前核验真实外部工件",
+      "alternative": "dh-core-validate-memory-artifact",
+      "declaration": "dist/durable-artifact.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/fixtures/v0116-durable-domains/T03d/media-verify.mts",
+        "line": 56,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "f2a8124c8be9a3fae3af9cb159d15f79cee1d18ab6bd8aa3da236601c92b14d0",
+        "sourceLine": "const verified=await validateArtifactReference(ctx.root,{id:'asset:'+ctx.run.id,owner:{kind:'app',id:'media'},runId:ctx.run.id,occurrenceId:ctx.root.scopeId,resourceKind:'media-access',version:asset.revision,digest:asset.derivative},async ref=>{"
+      },
+      "sha256": "c5c98d60f16acd286ee49d740955c6cf7c0aa73953ae1e25ec3eb358578562e4"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "selectMemoryContext",
+      "decl": "dist/workflow-memory-context.d.ts",
+      "skillId": "dh-core-select-memory-context",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/select-memory-context/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/select-memory-context/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "按显式选择获取有限记忆上下文",
+      "alternative": "dh-core-compact-memory-context",
+      "declaration": "dist/workflow-memory-context.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": ".agents/skills/domain-harness-spec/references/examples/durable-context.mts",
+        "line": 32,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": true,
+        "sha256": "59679301e0c19f0e9ea94f042b7c39f58a3cf9216ffae52716bc38da25ee89b7",
+        "sourceLine": "const projection=selectMemoryContext(ctx.root,ctx.memory,1,8192,{required:[selected],optional:[]});"
+      },
+      "sha256": "2ca62d69f115c9c772c055d68e9c196c87b45759e763c78c3eb216c675124fbe"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "compactMemoryContext",
+      "decl": "dist/workflow-memory-context.d.ts",
+      "skillId": "dh-core-compact-memory-context",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/compact-memory-context/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/compact-memory-context/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "重新读取已签发引用压缩上下文",
+      "alternative": "dh-core-select-memory-context",
+      "declaration": "dist/workflow-memory-context.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+        "line": 170,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+        "sourceLine": "const compacted=take(compactMemoryContext(ctx.root,ctx.memory,projection,Buffer.byteLength(requiredOnly.text)));"
+      },
+      "sha256": "4637178b999e23b7a02df92d1334da78d4775522a4b56f0abbd5dc3e993f8d6d"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "validateMemoryArtifact",
+      "decl": "dist/workflow-memory-context.d.ts",
+      "skillId": "dh-core-validate-memory-artifact",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/validate-memory-artifact/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/validate-memory-artifact/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "核验记忆投影引用的外部工件",
+      "alternative": "dh-core-validate-artifact-reference",
+      "declaration": "dist/workflow-memory-context.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+        "line": 267,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+        "sourceLine": "assert.equal(take(await validateMemoryArtifact(ctx.root,before,artifact,async()=>{verified++;return actualQuote();})),2400n);"
+      },
+      "sha256": "170c5e1965c49e9ad4a79c99350c7032b733d753143177a3f912c88289e4f3d3"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "assembleMemoryModelRequest",
+      "decl": "dist/workflow-memory-context.d.ts",
+      "skillId": "dh-core-assemble-memory-model-request",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/assemble-memory-model-request/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/assemble-memory-model-request/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "由已验证当前记忆组装模型请求",
+      "alternative": "dh-core-generate-memory-model",
+      "declaration": "dist/workflow-memory-context.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+        "line": 247,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+        "sourceLine": "const prepared:PreparedMemoryModelRequest=take(assembleMemoryModelRequest(ctx.root,ctx.memory,request,before));"
+      },
+      "sha256": "f70acb63455e5da599abfd8ff73bbc7f1fbe793c6cc2c32451b6e197ad2d2c06"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "generateMemoryModel",
+      "decl": "dist/model.d.ts",
+      "skillId": "dh-core-generate-memory-model",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/generate-memory-model/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/generate-memory-model/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "执行由真实记忆准备的单轮模型",
+      "alternative": "dh-core-assemble-memory-model-request",
+      "declaration": "dist/model.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/durable-context-recall.test.ts",
+        "line": 348,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9a9418718f436cd0032bdc0316f7b136d9461e03797ac8ada6d2382f027a6fdb",
+        "sourceLine": "const turn=await generateMemoryModel(ctx.root,model,prepared);"
+      },
+      "sha256": "adbdf57b29e4b55900c8e068d0e4f3d7ca36c00949d56f64499d22b157174aec"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "TypedDecisionElement",
+      "decl": "dist/standard-typed-decision.d.ts",
+      "skillId": "dh-core-typed-decision-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/typed-decision-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/typed-decision-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "有界非对话类型化决策",
+      "alternative": "dh-core-model-element",
+      "declaration": "dist/standard-typed-decision.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "decide",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/domain-harness/tests/core/typed-decision.test.ts",
+        "line": 14,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "1ee7e8a9bd2c04314ac0881818f59cc7ab1ee4e4a1058a6985c198b80f609d51",
+        "sourceLine": "const m=new TypedDecisionElement(adapter(async p=>{"
+      },
+      "sha256": "151af87a6b46cea0e514e05ec44ea54eac125e538dd3509de774d5b67b676a46"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowEndpointElement",
+      "decl": "dist/standard-external-workflow.d.ts",
+      "skillId": "dh-core-workflow-endpoint-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/workflow-endpoint-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/workflow-endpoint-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "可信宿主中的独立外部 Workflow 入口",
+      "alternative": "dh-core-external-workflow-element",
+      "declaration": "dist/standard-external-workflow.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "handle",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/verify-sdk-composition.mjs",
+        "line": 48,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "3dff02c6b4289a62b9022ac153fca66febc897fce59f311bbc275174d57950b0",
+        "sourceLine": "const endpoint=new WorkflowEndpointElement({identity,limits,authorize:q=>q.input===3,handle:async(input,root)=>root.invoke(()=>Number(input)*1200)});"
+      },
+      "sha256": "a869223af2137380d1de35265f9bf5e497be087bc2884f933c58cfa5451ebddf"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ExternalWorkflowElement",
+      "decl": "dist/standard-external-workflow.d.ts",
+      "skillId": "dh-core-external-workflow-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/external-workflow-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/external-workflow-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "standard-element",
+      "access": "public",
+      "description": "父任务调用独立外部 Workflow",
+      "alternative": "dh-core-workflow-endpoint-element",
+      "declaration": "dist/standard-external-workflow.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "invoke",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/verify-sdk-composition.mjs",
+        "line": 56,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "3dff02c6b4289a62b9022ac153fca66febc897fce59f311bbc275174d57950b0",
+        "sourceLine": "const external=new ExternalWorkflowElement(identity,httpWorkflowTransport(http,'http://127.0.0.1:'+port));"
+      },
+      "sha256": "9ba9947db2461e41d33cf0546e0257a73be07c2652426f5dec1bb04661c918c0"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "httpWorkflowTransport",
+      "decl": "dist/standard-workflow-http.d.ts",
+      "skillId": "dh-core-http-workflow-transport",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/http-workflow-transport/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/http-workflow-transport/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "kind": "function",
+      "access": "function",
+      "description": "使用 HttpElement 承载 WorkflowTransport",
+      "alternative": "dh-ext-network-ipc-workflow-transport",
+      "declaration": "dist/standard-workflow-http.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/verify-sdk-composition.mjs",
+        "line": 56,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "3dff02c6b4289a62b9022ac153fca66febc897fce59f311bbc275174d57950b0",
+        "sourceLine": "const external=new ExternalWorkflowElement(identity,httpWorkflowTransport(http,'http://127.0.0.1:'+port));"
+      },
+      "sha256": "a04cf8cdafd955948af746e97787eca37a193de6fd9e0b29e941efc5ff9584fe"
+    },
+    {
+      "package": "@kaicreator/dh-ext-asset",
+      "symbol": "CandidateAssetElement",
+      "kind": "class",
+      "skillId": "dh-ext-asset-candidate-asset-element",
+      "sourcePath": "packages/ext-asset/skills/candidate-asset-element/SKILL.md",
+      "installedPath": "skills/candidate-asset-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "不可变候选资产与未来选择",
+      "alternative": "dh-ext-evidence-source-evidence-element",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 4,
+      "members": [
+        {
+          "name": "adopt",
+          "scope": "instance"
+        },
+        {
+          "name": "read",
+          "scope": "instance"
+        },
+        {
+          "name": "rollback",
+          "scope": "instance"
+        },
+        {
+          "name": "store",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/evolution/verify.mjs",
+        "line": 140,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "3d87dc1516c295729d3287bead29b83e172de36d4a49be3171e227e9c026b56a",
+        "sourceLine": "const assetDirectory=join(dir,'assets'),feedbackDirectory=join(dir,'feedback'),assets=new CandidateAssetElement(assetDirectory,rootContract);"
+      },
+      "sha256": "8d53c1976751fc8e3372bee1e5d8f8905913d547fc474e3cdc5a2c2327409933"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "aggregateGroups",
+      "kind": "function",
+      "skillId": "dh-ext-data-aggregate-groups",
+      "sourcePath": "packages/ext-data/skills/aggregate-groups/SKILL.md",
+      "installedPath": "skills/aggregate-groups/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "按明确组键汇总有限数值",
+      "alternative": "dh-ext-data-summarize-numbers",
+      "declaration": "dist/aggregate.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 14,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "assert.deepEqual(aggregateGroups(rows.map(r=>({group:r.warehouse,value:r.quantity}))),["
+      },
+      "sha256": "0e42f9e3c7a7fc3bffbf58f6a8b0b987d0070822b8647e3be9de8508d85995bd"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "contentFingerprint",
+      "kind": "function",
+      "skillId": "dh-ext-data-content-fingerprint",
+      "sourcePath": "packages/ext-data/skills/content-fingerprint/SKILL.md",
+      "installedPath": "skills/content-fingerprint/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "对受信普通值生成稳定内容摘要",
+      "alternative": "dh-ext-data-file-fingerprint",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/ext-data/tests/fingerprint.test.mjs",
+        "line": 10,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "25e75eb9f3491789b2594254b8efe2c3f12befc702e09fc60af62725def73309",
+        "sourceLine": "assert.equal(contentFingerprint({b:true,a:[1,null,undefined]}),expected);"
+      },
+      "sha256": "108e4cfcfe929b6c744629fc53714ea7a54fca2c263b76db8f73d6eee3bf3077"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "diffRecords",
+      "kind": "function",
+      "skillId": "dh-ext-data-diff-records",
+      "sourcePath": "packages/ext-data/skills/diff-records/SKILL.md",
+      "installedPath": "skills/diff-records/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "对唯一键记录比较新增删除改变",
+      "alternative": "dh-ext-data-content-fingerprint",
+      "declaration": "dist/records.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-expansion.test.mjs",
+        "line": 54,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+        "sourceLine": "assert.deepEqual(diffRecords(keyed(before),keyed([before[0],['A','book, \"red\"','4'],['C','new','1']])),{added:['C'],removed:['B'],changed:['A'],unchanged:[]});"
+      },
+      "sha256": "f3905faaef892cbd98cf9ba00f59c0d1a40d466c6ad453828fa0f59019a55d97"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "fileFingerprint",
+      "kind": "function",
+      "skillId": "dh-ext-data-file-fingerprint",
+      "sourcePath": "packages/ext-data/skills/file-fingerprint/SKILL.md",
+      "installedPath": "skills/file-fingerprint/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "读取真实普通文件的有限摘要",
+      "alternative": "dh-ext-data-content-fingerprint",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/ext-data/tests/fingerprint.test.mjs",
+        "line": 20,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "25e75eb9f3491789b2594254b8efe2c3f12befc702e09fc60af62725def73309",
+        "sourceLine": "assert.equal(await fileFingerprint(path,3),createHash('sha256').update('abc').digest('hex'));"
+      },
+      "sha256": "1c0faeb78a09b68d5d04399f5c9ee3dba90c23f463414a8ae8750e88fab166ef"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "formatCsv",
+      "kind": "function",
+      "skillId": "dh-ext-data-format-csv",
+      "sourcePath": "packages/ext-data/skills/format-csv/SKILL.md",
+      "installedPath": "skills/format-csv/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "有限字符串二维数组转 CSV",
+      "alternative": "dh-ext-data-parse-csv",
+      "declaration": "dist/records.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-expansion.test.mjs",
+        "line": 48,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+        "sourceLine": "assert.deepEqual(parseCsv(formatCsv(before,l),l),before);"
+      },
+      "sha256": "501936e7f38093b4c23a173a759ef8b2446f31e78069861bc26e0708c0bcf475"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "parseCsv",
+      "kind": "function",
+      "skillId": "dh-ext-data-parse-csv",
+      "sourcePath": "packages/ext-data/skills/parse-csv/SKILL.md",
+      "installedPath": "skills/parse-csv/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "解析有限 CSV 文本",
+      "alternative": "dh-ext-data-format-csv",
+      "declaration": "dist/records.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 10,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "const rows=parseCsv(csv,{maxBytes:1024,maxRows:10,maxColumns:3}).slice(1).map(([sku,warehouse,quantity])=>({sku,warehouse,quantity:Number(quantity)}));"
+      },
+      "sha256": "68fc1addc3a871a66b01bc760a185168587564aa0d9ca370ea4856f97c2398dc"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "summarizeNumbers",
+      "kind": "function",
+      "skillId": "dh-ext-data-summarize-numbers",
+      "sourcePath": "packages/ext-data/skills/summarize-numbers/SKILL.md",
+      "installedPath": "skills/summarize-numbers/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "有限有限值数列描述统计",
+      "alternative": "dh-ext-data-aggregate-groups",
+      "declaration": "dist/aggregate.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 16,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "assert.deepEqual(summarizeNumbers(rows.map(r=>r.quantity)),{count:4,sum:12,min:1,max:5,mean:3});"
+      },
+      "sha256": "a26da72745f1051fef954a68053a419a9e920ed5bf0fd6a821f6e38c54ef3fc0"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "validateRecord",
+      "kind": "function",
+      "skillId": "dh-ext-data-validate-record",
+      "sourcePath": "packages/ext-data/skills/validate-record/SKILL.md",
+      "installedPath": "skills/validate-record/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "验证明确平坦标量字段",
+      "alternative": "dh-ext-data-parse-csv",
+      "declaration": "dist/aggregate.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 12,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "for(const row of rows)assert.equal(validateRecord(row,schema).valid,true);"
+      },
+      "sha256": "a26b6c63337ff9db88171a4aa89a468775d666687ae232a6abbce043f46a9fd7"
+    },
+    {
+      "package": "@kaicreator/dh-ext-document",
+      "symbol": "DocumentElement",
+      "kind": "class",
+      "skillId": "dh-ext-document-document-element",
+      "sourcePath": "packages/ext-document/skills/document-element/SKILL.md",
+      "installedPath": "skills/document-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "读取受信文档的有限结构化文本",
+      "alternative": "dh-ext-media-media-element",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "read",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-professional.test.mjs",
+        "line": 98,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+        "sourceLine": "const reader=new DocumentElement(python,{timeoutMs:5000,maxInputBytes:1048576,maxOutputBytes:65536,maxRows:10});"
+      },
+      "sha256": "af943c7f16ff16eb54af6cee26fbaeb1b8aac2b8f2c83c81483d4bdfff6619e2"
+    },
+    {
+      "package": "@kaicreator/dh-ext-evaluation",
+      "symbol": "classificationMetrics",
+      "kind": "function",
+      "skillId": "dh-ext-evaluation-classification-metrics",
+      "sourcePath": "packages/ext-evaluation/skills/classification-metrics/SKILL.md",
+      "installedPath": "skills/classification-metrics/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "评估已配对分类标签",
+      "alternative": "dh-ext-evaluation-split-dataset",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-professional.test.mjs",
+        "line": 27,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+        "sourceLine": "const m=classificationMetrics(pairs,['a','b']);"
+      },
+      "sha256": "f12e1d7c1968df0324805787c28f411d6aa1458da93f01c6cb218ec7e2320c32"
+    },
+    {
+      "package": "@kaicreator/dh-ext-evaluation",
+      "symbol": "splitDataset",
+      "kind": "function",
+      "skillId": "dh-ext-evaluation-split-dataset",
+      "sourcePath": "packages/ext-evaluation/skills/split-dataset/SKILL.md",
+      "installedPath": "skills/split-dataset/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "按场景族确定性分割",
+      "alternative": "dh-ext-evaluation-classification-metrics",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-professional.test.mjs",
+        "line": 31,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+        "sourceLine": "const result=splitDataset(records,'dataset-v1',0.2,0.2);"
+      },
+      "sha256": "051440f8bb709dbf03a8a9a9afb7b66954d0e4b98a006b54f793951181c02057"
+    },
+    {
+      "package": "@kaicreator/dh-ext-evidence",
+      "symbol": "SourceEvidenceElement",
+      "kind": "class",
+      "skillId": "dh-ext-evidence-source-evidence-element",
+      "sourcePath": "packages/ext-evidence/skills/source-evidence-element/SKILL.md",
+      "installedPath": "skills/source-evidence-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "记录真实 source→plan→verify 观察",
+      "alternative": "dh-ext-asset-candidate-asset-element",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 2,
+      "members": [
+        {
+          "name": "finish",
+          "scope": "instance"
+        },
+        {
+          "name": "observe",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-expansion.test.mjs",
+        "line": 89,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+        "sourceLine": "const e=new SourceEvidenceElement('inventory','r1');"
+      },
+      "sha256": "d9144338c334e74f9b6fd4e984d6ee095e092b7d64bcf11da776c77efc99c96e"
+    },
+    {
+      "package": "@kaicreator/dh-ext-knowledge",
+      "symbol": "LexicalSearchElement",
+      "kind": "class",
+      "skillId": "dh-ext-knowledge-lexical-search-element",
+      "sourcePath": "packages/ext-knowledge/skills/lexical-search-element/SKILL.md",
+      "installedPath": "skills/lexical-search-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "有限 token BM25 检索",
+      "alternative": "dh-ext-knowledge-fuse-rankings",
+      "declaration": "dist/lexical.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "search",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 22,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "const search=new LexicalSearchElement(docs,{maxDocuments:2,maxTokens:12});"
+      },
+      "sha256": "7cfed7d232ca1d0e7608357a08a31f572fa3c450a848ec846adc9b11ce6c699f"
+    },
+    {
+      "package": "@kaicreator/dh-ext-knowledge",
+      "symbol": "fuseRankings",
+      "kind": "function",
+      "skillId": "dh-ext-knowledge-fuse-rankings",
+      "sourcePath": "packages/ext-knowledge/skills/fuse-rankings/SKILL.md",
+      "installedPath": "skills/fuse-rankings/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "融合多个已有排序",
+      "alternative": "dh-ext-knowledge-lexical-search-element",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 28,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "const result=fuseRankings([{ids:lexical.map(x=>x.id)},{ids:semantic.map(x=>x.id)}],2);"
+      },
+      "sha256": "482cf9177b2c1e8d3db1b1eac421224293a8bb2f05dbc17958fe264a5bc4221b"
+    },
+    {
+      "package": "@kaicreator/dh-ext-media",
+      "symbol": "MediaElement",
+      "kind": "class",
+      "skillId": "dh-ext-media-media-element",
+      "sourcePath": "packages/ext-media/skills/media-element/SKILL.md",
+      "installedPath": "skills/media-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "实际有限本地音视频探测/提取",
+      "alternative": "dh-ext-document-document-element",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 5,
+      "members": [
+        {
+          "name": "audioClipWav",
+          "scope": "instance"
+        },
+        {
+          "name": "audioWav",
+          "scope": "instance"
+        },
+        {
+          "name": "frameAt",
+          "scope": "instance"
+        },
+        {
+          "name": "probe",
+          "scope": "instance"
+        },
+        {
+          "name": "thumbnail",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-practical.test.mjs",
+        "line": 68,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "412cefdfce80390ecbb733abc12af6cfe9f175fbe0d89831ae7b79a1cc18854d",
+        "sourceLine": "const media=new MediaElement({ffmpeg,ffprobe,timeoutMs:10000,maxInputBytes:1048576});"
+      },
+      "sha256": "e34b7ae4818e8f1a63b27e40edaf2babded2a4404c89d4412a5215483821d68e"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "CliDecisionAdapter",
+      "kind": "class",
+      "skillId": "dh-ext-model-cli-decision-adapter",
+      "sourcePath": "packages/ext-model/skills/cli-decision-adapter/SKILL.md",
+      "installedPath": "skills/cli-decision-adapter/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "可信本地命令的类型化模型适配",
+      "alternative": "dh-ext-model-http-embedding-decision-adapter",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 4,
+      "members": [
+        {
+          "name": "id",
+          "scope": "instance"
+        },
+        {
+          "name": "infer",
+          "scope": "instance"
+        },
+        {
+          "name": "limits",
+          "scope": "instance"
+        },
+        {
+          "name": "revision",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/ext-model/tests/adapter.test.mjs",
+        "line": 5,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "b58e53683284b0d07fb63c260209ac6ae6ac13311c95b4d87c91ae7c04c37713",
+        "sourceLine": "const make=(code)=>new CliDecisionAdapter({executable:process.execPath,args:['-e',code],id:'transport-fixture',revision:'1',limits:{requestBytes:4096,responseBytes:1024,timeoutMs:1000}});"
+      },
+      "sha256": "162c549b08fd996a377d7576c577868241918f341b7b2eea79e46aba0384e25e"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "CliKnnRegressor",
+      "kind": "class",
+      "skillId": "dh-ext-model-cli-knn-regressor",
+      "sourcePath": "packages/ext-model/skills/cli-knn-regressor/SKILL.md",
+      "installedPath": "skills/cli-knn-regressor/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "通过实际 sklearn 外部进程做回归",
+      "alternative": "dh-ext-model-cli-decision-adapter",
+      "declaration": "dist/regression.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "predict",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/ext-model/tests/professional.test.mjs",
+        "line": 9,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "d14af5eef68bcec932d43ec2e02cc786dc720eed7dc05cebf7c77e427888c70e",
+        "sourceLine": "const k=new CliKnnRegressor('not-executed','1.7.2');"
+      },
+      "sha256": "6cecdea03fb2078e1ea940867c7a78e8b9bd533fbb00f70cc63b9e80b00ee379"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "EmbeddingElement",
+      "kind": "class",
+      "skillId": "dh-ext-model-embedding-element",
+      "sourcePath": "packages/ext-model/skills/embedding-element/SKILL.md",
+      "installedPath": "skills/embedding-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "实际 HTTPS 文本向量",
+      "alternative": "dh-ext-model-embedding-rank-element",
+      "declaration": "dist/embedding-decision.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "embed",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 43,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "const e=new EmbeddingRankElement(new EmbeddingElement({id:'contract',revision:'1',endpoint:'https://example.invalid/embedding',model:'contract',dimensions:2,limits:{requestBytes:4096,responseBytes:4096,timeoutMs:100},credential:()=>{throw Error('UNEXPECTED_CREDENTIAL');}}));"
+      },
+      "sha256": "b0537b4046f68300fd67849cf2acb606c6afbc8bee98b8b1bf6f9cc5e5e61255"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "EmbeddingRankElement",
+      "kind": "class",
+      "skillId": "dh-ext-model-embedding-rank-element",
+      "sourcePath": "packages/ext-model/skills/embedding-rank-element/SKILL.md",
+      "installedPath": "skills/embedding-rank-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "用真实向量对文本候选排序",
+      "alternative": "dh-ext-model-rank-vectors",
+      "declaration": "dist/ranking.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "rank",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 43,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "const e=new EmbeddingRankElement(new EmbeddingElement({id:'contract',revision:'1',endpoint:'https://example.invalid/embedding',model:'contract',dimensions:2,limits:{requestBytes:4096,responseBytes:4096,timeoutMs:100},credential:()=>{throw Error('UNEXPECTED_CREDENTIAL');}}));"
+      },
+      "sha256": "5024e79aa98f93155bea5a39ce818ee424f1e39cad11d27c60247eb41b38ccc7"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "HttpEmbeddingDecisionAdapter",
+      "kind": "class",
+      "skillId": "dh-ext-model-http-embedding-decision-adapter",
+      "sourcePath": "packages/ext-model/skills/http-embedding-decision-adapter/SKILL.md",
+      "installedPath": "skills/http-embedding-decision-adapter/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "非对话 embedding 候选决策",
+      "alternative": "dh-ext-model-cli-decision-adapter",
+      "declaration": "dist/embedding-decision.d.ts",
+      "signatureCount": 1,
+      "memberCount": 5,
+      "members": [
+        {
+          "name": "id",
+          "scope": "instance"
+        },
+        {
+          "name": "infer",
+          "scope": "instance"
+        },
+        {
+          "name": "limits",
+          "scope": "instance"
+        },
+        {
+          "name": "revision",
+          "scope": "instance"
+        },
+        {
+          "name": "scoreSemantics",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/ext-model/tests/professional.test.mjs",
+        "line": 15,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "d14af5eef68bcec932d43ec2e02cc786dc720eed7dc05cebf7c77e427888c70e",
+        "sourceLine": "assert.throws(()=>new HttpEmbeddingDecisionAdapter({...profile,endpoint:'http://example.invalid'}),/EMBEDDING_PROFILE/);"
+      },
+      "sha256": "3b91f003634be383fe2bc92fe4bf8fcc5d7ee1882e6fdfb00dbc122220d3c7e0"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "SpecializedModelElement",
+      "kind": "class",
+      "skillId": "dh-ext-model-specialized-model-element",
+      "sourcePath": "packages/ext-model/skills/specialized-model-element/SKILL.md",
+      "installedPath": "skills/specialized-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "精确资产与受控 native DM1 推理",
+      "alternative": "dh-ext-model-specialized-model-role",
+      "declaration": "dist/specialized/inference.d.ts",
+      "signatureCount": 1,
+      "memberCount": 3,
+      "members": [
+        {
+          "name": "identity",
+          "scope": "instance"
+        },
+        {
+          "name": "infer",
+          "scope": "instance"
+        },
+        {
+          "name": "limits",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/ext-model/skills/examples/roles.mjs",
+        "line": 9,
+        "sourceHead": null,
+        "local": true,
+        "sha256": "32a8e6ed1936542a7ae78260c2a9a92963cc52f63dd510687b7830aba52923a7",
+        "sourceLine": "const model=new SpecializedModelElement({identity,artifact,runtime,limits:{requestBytes:2048,responseBytes:2048,timeoutMs:1000,artifactBytes:1024,runtimeBytes:1024,workUnits:8},load:bytes=>{"
+      },
+      "sha256": "b28be1e845d0013037ff5402bf6c73dabcb130fb9b74a433e24576f086846804"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "SpecializedModelRole",
+      "kind": "class",
+      "skillId": "dh-ext-model-specialized-model-role",
+      "sourcePath": "packages/ext-model/skills/specialized-model-role/SKILL.md",
+      "installedPath": "skills/specialized-model-role/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "将专项预测映射为类型化业务辅助角色",
+      "alternative": "dh-ext-model-create-policy-role",
+      "declaration": "dist/specialized/roles/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 3,
+      "members": [
+        {
+          "name": "model",
+          "scope": "instance"
+        },
+        {
+          "name": "role",
+          "scope": "instance"
+        },
+        {
+          "name": "run",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "packages/ext-model/skills/examples/roles.mjs",
+        "line": 14,
+        "sourceHead": null,
+        "local": true,
+        "sha256": "32a8e6ed1936542a7ae78260c2a9a92963cc52f63dd510687b7830aba52923a7",
+        "sourceLine": "const roles=[new SpecializedModelRole('operator',model,contract),createSimulationRole(model,contract),createEvaluationRole(model,contract)];"
+      },
+      "sha256": "511f3ac030656b340530c4ef4aad14c7cc5b558d56987ec9e4e1a6245b73f8f0"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "adaptiveInputDigest",
+      "kind": "function",
+      "skillId": "dh-ext-model-adaptive-input-digest",
+      "sourcePath": "packages/ext-model/skills/adaptive-input-digest/SKILL.md",
+      "installedPath": "skills/adaptive-input-digest/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "冻结自适应输入的规范化摘要",
+      "alternative": "dh-ext-model-pin-adaptive-plan",
+      "declaration": "dist/adaptive/composition/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 9,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const hash=b=>createHash('sha256').update(b).digest('hex'),H=M.adaptiveInputDigest;"
+      },
+      "sha256": "acfa8b56f9389e74747d649060185e0edae52b5052a62683a2d48e25ede7cd67"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "adaptiveRouteRef",
+      "kind": "function",
+      "skillId": "dh-ext-model-adaptive-route-ref",
+      "sourcePath": "packages/ext-model/skills/adaptive-route-ref/SKILL.md",
+      "installedPath": "skills/adaptive-route-ref/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "固定完整候选路线身份",
+      "alternative": "dh-ext-model-select-adaptive-plan",
+      "declaration": "dist/adaptive/composition/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 117,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const offer={id:'compose',steps:rr.compose,fallback:null,routeRef:M.adaptiveRouteRef(p.ref,m.ref,rr.compose,null),calibration:evidence('compose','policy')};"
+      },
+      "sha256": "2ba1638d5de3f8d1cb332857cbd55e54a36ab27ebffa72d334318759988d33de"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "cosineSimilarity",
+      "kind": "function",
+      "skillId": "dh-ext-model-cosine-similarity",
+      "sourcePath": "packages/ext-model/skills/cosine-similarity/SKILL.md",
+      "installedPath": "skills/cosine-similarity/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "有限数值向量余弦相似度",
+      "alternative": "dh-ext-model-rank-vectors",
+      "declaration": "dist/embedding-decision.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/ext-model/tests/professional.test.mjs",
+        "line": 5,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "d14af5eef68bcec932d43ec2e02cc786dc720eed7dc05cebf7c77e427888c70e",
+        "sourceLine": "assert.ok(Math.abs(cosineSimilarity([1,2],[1,2])-1)<1e-12);"
+      },
+      "sha256": "6d4f30120b2df622e3b361a1679dc5e5e504f20bbb0a7d7fdcb1dcc97de2d394"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createCartPolicyModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-cart-policy-model-element",
+      "sourcePath": "packages/ext-model/skills/create-cart-policy-model-element/SKILL.md",
+      "installedPath": "skills/create-cart-policy-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载返回候选或弃权的 CART 策略",
+      "alternative": "dh-ext-model-create-decision-tree-model-element",
+      "declaration": "dist/specialized/tabular/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 153,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const cartRow=inventory.entries.find(x=>x.identity.id==='tree-3995cb9381caa356'),cart=M.createCartPolicyModelElement({identity:cartRow.identity,artifact:Buffer.from(weights[cartRow.identity.artifactSha256]),limits,featureWidth:3});"
+      },
+      "sha256": "3f2bc6b2bc5022020c1daa66d521924d2d9f7cd5cf670b65208860f49524b886"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createDecisionTreeModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-decision-tree-model-element",
+      "sourcePath": "packages/ext-model/skills/create-decision-tree-model-element/SKILL.md",
+      "installedPath": "skills/create-decision-tree-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载数值树专项模型",
+      "alternative": "dh-ext-model-create-cart-policy-model-element",
+      "declaration": "dist/specialized/tabular/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 30,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "return [{linear:M.createLinearModelElement,logistic:M.createLinearModelElement,tree:M.createDecisionTreeModelElement,rf:M.createRandomForestModelElement,gbdt:M.createGBDTModelElement,mlp:M.createMLPModelElement}[i.architecture],M.tabularRuntimeSha256];"
+      },
+      "sha256": "75552e81ee340a8152c5493ac0ade8b832bdb5c38d6b588d971e8096d6113da0"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createDeepSetsModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-deep-sets-model-element",
+      "sourcePath": "packages/ext-model/skills/create-deep-sets-model-element/SKILL.md",
+      "installedPath": "skills/create-deep-sets-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载 DeepSets 集合模型",
+      "alternative": "dh-ext-model-create-set-mlp-model-element",
+      "declaration": "dist/specialized/relational/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 27,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "if(i.schema==='dm1-set-ranking/v1')return [i.architecture==='mlp'?M.createSetMLPModelElement:M.createDeepSetsModelElement,M.relationalRuntimeSha256];"
+      },
+      "sha256": "80e76e5ee640a676effce3f3852cc55c7b28aa974258c516de6de3615dd7c089"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createEvaluationRole",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-evaluation-role",
+      "sourcePath": "packages/ext-model/skills/create-evaluation-role/SKILL.md",
+      "installedPath": "skills/create-evaluation-role/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "将专项模型用于辅助评价",
+      "alternative": "dh-ext-model-create-policy-role",
+      "declaration": "dist/specialized/roles/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/ext-model/skills/examples/roles.mjs",
+        "line": 14,
+        "sourceHead": null,
+        "local": true,
+        "sha256": "32a8e6ed1936542a7ae78260c2a9a92963cc52f63dd510687b7830aba52923a7",
+        "sourceLine": "const roles=[new SpecializedModelRole('operator',model,contract),createSimulationRole(model,contract),createEvaluationRole(model,contract)];"
+      },
+      "sha256": "472b687c2afa9b2922c46e9c68b787768204df0e6a02273fb8c12fae33ac7cbb"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGBDTModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-gbdt-model-element",
+      "sourcePath": "packages/ext-model/skills/create-gbdt-model-element/SKILL.md",
+      "installedPath": "skills/create-gbdt-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载梯度提升树数值模型",
+      "alternative": "dh-ext-model-create-random-forest-model-element",
+      "declaration": "dist/specialized/tabular/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 30,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "return [{linear:M.createLinearModelElement,logistic:M.createLinearModelElement,tree:M.createDecisionTreeModelElement,rf:M.createRandomForestModelElement,gbdt:M.createGBDTModelElement,mlp:M.createMLPModelElement}[i.architecture],M.tabularRuntimeSha256];"
+      },
+      "sha256": "fd61aa26bc65de9308a840f2b9fa4c9f7a74eb915de40b25382914ed4cf5af8d"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGNNModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-gnn-model-element",
+      "sourcePath": "packages/ext-model/skills/create-gnn-model-element/SKILL.md",
+      "installedPath": "skills/create-gnn-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载图关系候选评分模型",
+      "alternative": "dh-ext-model-create-deep-sets-model-element",
+      "declaration": "dist/specialized/relational/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 28,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "if(i.schema==='dm1-topology-dependency/v1')return [M.createGNNModelElement,M.relationalRuntimeSha256];"
+      },
+      "sha256": "261a38c2cbd446e60ff85d8be980b3f49a4ecd6792307fd7be9c0954ef645eab"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGRUModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-gru-model-element",
+      "sourcePath": "packages/ext-model/skills/create-gru-model-element/SKILL.md",
+      "installedPath": "skills/create-gru-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载 GRU 时序专项模型",
+      "alternative": "dh-ext-model-create-tcn-model-element",
+      "declaration": "dist/specialized/temporal/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 29,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "if(i.schema==='dm1-temporal-risk/v1')return [i.architecture==='gru'?M.createGRUModelElement:M.createTCNModelElement,M.temporalRuntimeSha256];"
+      },
+      "sha256": "297594238a238a8bc534cb3ea824d75457a4a899fcd5e95c50297586459af343"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createLinearModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-linear-model-element",
+      "sourcePath": "packages/ext-model/skills/create-linear-model-element/SKILL.md",
+      "installedPath": "skills/create-linear-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载线性或 logistic 轻量专项模型",
+      "alternative": "dh-ext-model-create-mlp-model-element",
+      "declaration": "dist/specialized/tabular/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/validation/repair-confirmation.mjs",
+        "line": 25,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "8a069b6d415ffafe6b82e1efebadbbbef2c53ee0ddccf245b15cfb8e48823e25",
+        "sourceLine": "return [k,M.createLinearModelElement({identity:i,artifact:a,featureWidth:4,limits})];"
+      },
+      "sha256": "134afe79b29b8e6b922a4cc7ec7ddec385acd6fd88872a4dde424ebc710adad7"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createMLPModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-mlp-model-element",
+      "sourcePath": "packages/ext-model/skills/create-mlp-model-element/SKILL.md",
+      "installedPath": "skills/create-mlp-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载稠密 MLP 表格模型",
+      "alternative": "dh-ext-model-create-linear-model-element",
+      "declaration": "dist/specialized/tabular/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 30,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "return [{linear:M.createLinearModelElement,logistic:M.createLinearModelElement,tree:M.createDecisionTreeModelElement,rf:M.createRandomForestModelElement,gbdt:M.createGBDTModelElement,mlp:M.createMLPModelElement}[i.architecture],M.tabularRuntimeSha256];"
+      },
+      "sha256": "d2920ba01c6c5649912790b48bffd8622128a7279ccb49c034a419d518acf0b4"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createOperatorRole",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-operator-role",
+      "sourcePath": "packages/ext-model/skills/create-operator-role/SKILL.md",
+      "installedPath": "skills/create-operator-role/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "专项预测作为算子结果",
+      "alternative": "dh-ext-model-create-state-estimation-role",
+      "declaration": "dist/specialized/roles/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/validation/verify.mjs",
+        "line": 109,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "d56e2157cbba512de64b1f374956e8244f917230079688186cac06a56628c57d",
+        "sourceLine": "if(q){const scores={},role=M.createOperatorRole(mod,{workUnits:256,interpret:x=>x,verify:x=>Number.isFinite(x)&&x>=0});for(const a of legal(v)){actualModelCalls++;const z=await role.run(root,{identity:mod.identity,factsRef:r.factsRef,planRef:r.planRef,input:[...qFields.map(k=>r.input.state[k]),...qActions.map(b=>+(a===b))]},r.current);if(z.status!=='COMPLETE')return z;scores[a]=z.value.value;}return ok(rank(scores,legal(v)));}"
+      },
+      "sha256": "13edd2593d602c69265f94caf7cf95f3dd402cccc549a418d8077aa4bf08ad12"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createPolicyRole",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-policy-role",
+      "sourcePath": "packages/ext-model/skills/create-policy-role/SKILL.md",
+      "installedPath": "skills/create-policy-role/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "专项预测映射有限合法决策",
+      "alternative": "dh-ext-model-create-evaluation-role",
+      "declaration": "dist/specialized/roles/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 99,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const role=estimate?M.createStateEstimationRole(mod,{workUnits:roleWorkUnits,interpret:x=>x,verify:prob}):M.createPolicyRole(mod,{workUnits:roleWorkUnits,interpret:x=>action(x,legal(task)),verify:x=>legal(task).includes(x)});"
+      },
+      "sha256": "1b05a9c92e3f367af0f526c12436be497177e0a29e1f0e59d3334eb1b5705a31"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createRandomForestModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-random-forest-model-element",
+      "sourcePath": "packages/ext-model/skills/create-random-forest-model-element/SKILL.md",
+      "installedPath": "skills/create-random-forest-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载随机森林数值模型",
+      "alternative": "dh-ext-model-create-gbdt-model-element",
+      "declaration": "dist/specialized/tabular/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 30,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "return [{linear:M.createLinearModelElement,logistic:M.createLinearModelElement,tree:M.createDecisionTreeModelElement,rf:M.createRandomForestModelElement,gbdt:M.createGBDTModelElement,mlp:M.createMLPModelElement}[i.architecture],M.tabularRuntimeSha256];"
+      },
+      "sha256": "f9f9671462ec110831bc146c62b77b8ea275df329e109f4dd56d058851dc2b8d"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createSetMLPModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-set-mlp-model-element",
+      "sourcePath": "packages/ext-model/skills/create-set-mlp-model-element/SKILL.md",
+      "installedPath": "skills/create-set-mlp-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载集合逐候选 MLP 评分",
+      "alternative": "dh-ext-model-create-deep-sets-model-element",
+      "declaration": "dist/specialized/relational/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 27,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "if(i.schema==='dm1-set-ranking/v1')return [i.architecture==='mlp'?M.createSetMLPModelElement:M.createDeepSetsModelElement,M.relationalRuntimeSha256];"
+      },
+      "sha256": "09768f89051a193abe6f9252060c9919a886a427f77c912663273e0e66df6fc0"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createSimulationRole",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-simulation-role",
+      "sourcePath": "packages/ext-model/skills/create-simulation-role/SKILL.md",
+      "installedPath": "skills/create-simulation-role/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "专项模型作为辅助动态模拟",
+      "alternative": "dh-ext-model-create-state-estimation-role",
+      "declaration": "dist/specialized/roles/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/ext-model/skills/examples/roles.mjs",
+        "line": 14,
+        "sourceHead": null,
+        "local": true,
+        "sha256": "32a8e6ed1936542a7ae78260c2a9a92963cc52f63dd510687b7830aba52923a7",
+        "sourceLine": "const roles=[new SpecializedModelRole('operator',model,contract),createSimulationRole(model,contract),createEvaluationRole(model,contract)];"
+      },
+      "sha256": "2c41ae8400765fd72e2e541fa2bef20886eb42873f79430673d8a02cc60d0e7c"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createStateEstimationRole",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-state-estimation-role",
+      "sourcePath": "packages/ext-model/skills/create-state-estimation-role/SKILL.md",
+      "installedPath": "skills/create-state-estimation-role/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "专项模型作为状态估计",
+      "alternative": "dh-ext-model-create-simulation-role",
+      "declaration": "dist/specialized/roles/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 99,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const role=estimate?M.createStateEstimationRole(mod,{workUnits:roleWorkUnits,interpret:x=>x,verify:prob}):M.createPolicyRole(mod,{workUnits:roleWorkUnits,interpret:x=>action(x,legal(task)),verify:x=>legal(task).includes(x)});"
+      },
+      "sha256": "5363dac23ab6d6d7c549b0281f7de62408cd1130a81da429b6c6b5aa6f47cd6a"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createTCNModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-tcn-model-element",
+      "sourcePath": "packages/ext-model/skills/create-tcn-model-element/SKILL.md",
+      "installedPath": "skills/create-tcn-model-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "加载时序卷积专项模型",
+      "alternative": "dh-ext-model-create-gru-model-element",
+      "declaration": "dist/specialized/temporal/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/pool/verify-pool.mjs",
+        "line": 29,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "c855ff8bfb25d7832249b150c651be4c8836ed62989e8af82d2b001ae98f8db3",
+        "sourceLine": "if(i.schema==='dm1-temporal-risk/v1')return [i.architecture==='gru'?M.createGRUModelElement:M.createTCNModelElement,M.temporalRuntimeSha256];"
+      },
+      "sha256": "f9fd85e4b0f9e1534520ec5a80e1994431818e9aa6ec73dcb702372e198969d5"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "executeAdaptivePlan",
+      "kind": "function",
+      "skillId": "dh-ext-model-execute-adaptive-plan",
+      "sourcePath": "packages/ext-model/skills/execute-adaptive-plan/SKILL.md",
+      "installedPath": "skills/execute-adaptive-plan/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "实际执行已固定的自适应路线",
+      "alternative": "dh-ext-model-select-adaptive-plan",
+      "declaration": "dist/adaptive/composition/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 56,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const result=await session.run(async root=>{report=await M.executeAdaptivePlan(root,p,m,plan,task,host);return report.outcome;},{goal:'adaptive actual native risk task',requiredKnowledge:[],terminalReads:0,validate:a=>(settings.verify?settings.verify(a):legal(task).includes(a))?ok(undefined):reject('ILLEGAL')});"
+      },
+      "sha256": "6a67e98b9aaf8003c95a3eba71d0c68d91973baf2a5f07243390277063833974"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveDerivation",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-derivation",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-derivation/SKILL.md",
+      "installedPath": "skills/pin-adaptive-derivation/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "固定由实际反馈触发的外部派生请求",
+      "alternative": "dh-ext-model-pin-adaptive-feedback",
+      "declaration": "dist/adaptive/contracts/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs",
+        "line": 63,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "f56247de901f5b3dafbbeef7e6fa25e10176a8f88504a3b7762f4330dcb56d63",
+        "sourceLine": "const pinned=M.pinAdaptiveDerivation(p,fb,req);"
+      },
+      "sha256": "ddb67aee9bce27d75cf5dbb82ebaca7ba9d332528bf0b8c9f008a948b07e81e9"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveFeedback",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-feedback",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-feedback/SKILL.md",
+      "installedPath": "skills/pin-adaptive-feedback/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "固定真实运行的反馈回执",
+      "alternative": "dh-ext-model-pin-adaptive-derivation",
+      "declaration": "dist/adaptive/contracts/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs",
+        "line": 139,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "f56247de901f5b3dafbbeef7e6fa25e10176a8f88504a3b7762f4330dcb56d63",
+        "sourceLine": "feedback=M.pinAdaptiveFeedback(p,om,r.plan,{runRef:t.runRef,planRef:r.plan.ref,profileRef:p.ref,manifestRef:om.ref,inputDigest:r.plan.value.inputDigest,factsRef:r.plan.value.factsRef,observationRef:H(obs),status:'COMPLETE',verified:true,quality:q,assessmentId:'policy',actualCalls:t.nativeCalls,actualWorkUnits:t.declaredWorkUnits,actualWallMs:t.wallMs,primarySteps:t.primarySteps,fallbackSteps:t.fallbackSteps,fallbackReason:t.fallbackReason});"
+      },
+      "sha256": "f084bf9e9ed8198c344330e4934e995c9ddeb5c10d141a437fbfb9e86eee6d95"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveManifest",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-manifest",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-manifest/SKILL.md",
+      "installedPath": "skills/pin-adaptive-manifest/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "固定适用候选及校准证据",
+      "alternative": "dh-ext-model-pin-adaptive-profile",
+      "declaration": "dist/adaptive/contracts/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 82,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const m0=M.pinAdaptiveManifest(p,descriptors);"
+      },
+      "sha256": "db609cf3c7cbdfc9b9c54a05573b4cf54451c29b619285bd0de5fd5767255ebc"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptivePlan",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-plan",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-plan/SKILL.md",
+      "installedPath": "skills/pin-adaptive-plan/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "固定输入及有界路线",
+      "alternative": "dh-ext-model-execute-adaptive-plan",
+      "declaration": "dist/adaptive/contracts/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 106,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "return M.pinAdaptivePlan(p,m,{profileRef:p.ref,manifestRef:m.ref,inputDigest:H(task),factsRef:H({id:task.id,state:task.state,legal:task.legal}),authorityRef:p.value.authorityRef,guardRef:p.value.guardRef,mode,budget:cap,steps,fallback});"
+      },
+      "sha256": "3dcbffacafc5be75333e6c530487c2ad8ee28d0c0650392f1ffd546e5b0f4229"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveProfile",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-profile",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-profile/SKILL.md",
+      "installedPath": "skills/pin-adaptive-profile/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "固定领域自适应合同",
+      "alternative": "dh-ext-model-pin-adaptive-manifest",
+      "declaration": "dist/adaptive/contracts/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 72,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const p=M.pinAdaptiveProfile({domain,revision:'ac01-v1',inputSchema:'task',outputSchema:'action',finalRole:'policy',finalAssessment:'policy',authorityRef:H(scope+'authority'),guardRef:H(scope+'guard'),allowedModelScopes:[domain],projections:ps,assessments:[{...aBase,id:'risk',role:'state-estimation',outputSchema:'risk'},{...aBase,id:'policy',role:'policy',outputSchema:'action'}],recipeRefs:[],budget,guardWorkUnits:64,guardWallMs:5});"
+      },
+      "sha256": "bb9fba57830887b4b1e06d9794419b03b577acd72cef50b7476af1b99a7c41b9"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "rankVectors",
+      "kind": "function",
+      "skillId": "dh-ext-model-rank-vectors",
+      "sourcePath": "packages/ext-model/skills/rank-vectors/SKILL.md",
+      "installedPath": "skills/rank-vectors/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "有限精确余弦排序",
+      "alternative": "dh-ext-model-cosine-similarity",
+      "declaration": "dist/ranking.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 26,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "const semantic=rankVectors(archive.vectors[0],docs.map((doc,i)=>({id:doc.id,vector:archive.vectors[i+1]})),2);"
+      },
+      "sha256": "2061ca5a0e50d5187e432ad0e87f646b5152ac0b01df3768826114555c60990c"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "relationalRuntimeSha256",
+      "kind": "function",
+      "skillId": "dh-ext-model-relational-runtime-sha256",
+      "sourcePath": "packages/ext-model/skills/relational-runtime-sha256/SKILL.md",
+      "installedPath": "skills/relational-runtime-sha256/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "获得实际编译关系模型运行时身份",
+      "alternative": "dh-ext-model-create-gnn-model-element",
+      "declaration": "dist/specialized/relational/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/ext-model/tests/adaptive-contracts.test.mjs",
+        "line": 128,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "2df79ad23733f6e7aae9daeeb519a70df5216abdfa95a132b93ddb8a45bf88be",
+        "sourceLine": "const runtime=i.schema==='dm1-temporal-risk/v1'?temporalRuntimeSha256():['dm1-set-ranking/v1','dm1-topology-dependency/v1'].includes(i.schema)?relationalRuntimeSha256():tabularRuntimeSha256();"
+      },
+      "sha256": "5b83d41ab94a97c9f043ed033c133141a897f9f3f05157b343ac458cc1d37762"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "selectAdaptivePlan",
+      "kind": "function",
+      "skillId": "dh-ext-model-select-adaptive-plan",
+      "sourcePath": "packages/ext-model/skills/select-adaptive-plan/SKILL.md",
+      "installedPath": "skills/select-adaptive-plan/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "从完整校准路线选择有界方案",
+      "alternative": "dh-ext-model-execute-adaptive-plan",
+      "declaration": "dist/adaptive/composition/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs",
+        "line": 123,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+        "sourceLine": "const selected=M.selectAdaptivePlan(p,m,request);assert.equal(selected.status,'selected');choices[selected.selectedRoute]=(choices[selected.selectedRoute]??0)+1;"
+      },
+      "sha256": "69a49cb928cd9b8e33c7595ceb0bf1150472b54b25a3dd68997f7cd72299bb9c"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "tabularRuntimeSha256",
+      "kind": "function",
+      "skillId": "dh-ext-model-tabular-runtime-sha256",
+      "sourcePath": "packages/ext-model/skills/tabular-runtime-sha256/SKILL.md",
+      "installedPath": "skills/tabular-runtime-sha256/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "获得实际编译表格模型运行时身份",
+      "alternative": "dh-ext-model-create-linear-model-element",
+      "declaration": "dist/specialized/tabular/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs",
+        "line": 152,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "f56247de901f5b3dafbbeef7e6fa25e10176a8f88504a3b7762f4330dcb56d63",
+        "sourceLine": "const art=Buffer.from(fitted.artifact),identity={id:'r3-'+s.scope+'-'+s.architecture+'-'+sha(art).slice(0,16),revision:'1',architecture:s.architecture,schema:'dm1-tabular-model/v1',scope:domain,recipe:s.recipeRef,artifactSha256:sha(art),runtimeSha256:M.tabularRuntimeSha256()};"
+      },
+      "sha256": "ceb15df29420df065bf9a05bc24ba72fd37df6b7c859fe95c9b8067b05846d4d"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "temporalRuntimeSha256",
+      "kind": "function",
+      "skillId": "dh-ext-model-temporal-runtime-sha256",
+      "sourcePath": "packages/ext-model/skills/temporal-runtime-sha256/SKILL.md",
+      "installedPath": "skills/temporal-runtime-sha256/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "获得实际编译时序运行时身份",
+      "alternative": "dh-ext-model-create-gru-model-element",
+      "declaration": "dist/specialized/temporal/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "examples/evolution/v01111/dm1/adaptive/evolution/verify.mjs",
+        "line": 63,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "3d87dc1516c295729d3287bead29b83e172de36d4a49be3171e227e9c026b56a",
+        "sourceLine": "assert.equal(identity.runtimeSha256,identity.architecture==='gru'?M.temporalRuntimeSha256():M.tabularRuntimeSha256());"
+      },
+      "sha256": "3deeec8e9e0d250d2191de63f31286dcd99fdeeb29f9def5d3066bdbc3baf807"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "IpcElement",
+      "kind": "class",
+      "skillId": "dh-ext-network-ipc-element",
+      "sourcePath": "packages/ext-network/skills/ipc-element/SKILL.md",
+      "installedPath": "skills/ipc-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "本地 Unix socket/Windows named pipe 的有界请求",
+      "alternative": "dh-ext-network-ipc-workflow-transport",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 1,
+      "members": [
+        {
+          "name": "request",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-practical.test.mjs",
+        "line": 41,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "412cefdfce80390ecbb733abc12af6cfe9f175fbe0d89831ae7b79a1cc18854d",
+        "sourceLine": "const ipc=new IpcElement({maxBytes:32,timeoutMs:1500});"
+      },
+      "sha256": "ddc563566c0176fbe795e864cd4164fbb2f2ed52fcb86928928ddc22374866a9"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "TcpElement",
+      "kind": "class",
+      "skillId": "dh-ext-network-tcp-element",
+      "sourcePath": "packages/ext-network/skills/tcp-element/SKILL.md",
+      "installedPath": "skills/tcp-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "有界可信 TCP 字节流",
+      "alternative": "dh-ext-network-web-socket-element",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 4,
+      "members": [
+        {
+          "name": "close",
+          "scope": "instance"
+        },
+        {
+          "name": "connect",
+          "scope": "instance"
+        },
+        {
+          "name": "receive",
+          "scope": "instance"
+        },
+        {
+          "name": "send",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-expansion.test.mjs",
+        "line": 20,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+        "sourceLine": "const client=new TcpElement({maxBytes:16,timeoutMs:1000});"
+      },
+      "sha256": "de115b43e02fd6e112f7f51505760530afbde857ceee1ad95d7b5036c8de9b99"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "UdpElement",
+      "kind": "class",
+      "skillId": "dh-ext-network-udp-element",
+      "sourcePath": "packages/ext-network/skills/udp-element/SKILL.md",
+      "installedPath": "skills/udp-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "有界 IPv4 数据报",
+      "alternative": "dh-ext-network-tcp-element",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 5,
+      "members": [
+        {
+          "name": "bind",
+          "scope": "instance"
+        },
+        {
+          "name": "close",
+          "scope": "instance"
+        },
+        {
+          "name": "dropped",
+          "scope": "instance"
+        },
+        {
+          "name": "receive",
+          "scope": "instance"
+        },
+        {
+          "name": "send",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-expansion.test.mjs",
+        "line": 34,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+        "sourceLine": "const a=new UdpElement({maxBytes:64,timeoutMs:1000},2),b=new UdpElement({maxBytes:64,timeoutMs:1000},2);"
+      },
+      "sha256": "ed89955408770732654c3caae0e642d4e56fde7148862980d33fcc25c673f83c"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "WebSocketElement",
+      "kind": "class",
+      "skillId": "dh-ext-network-web-socket-element",
+      "sourcePath": "packages/ext-network/skills/web-socket-element/SKILL.md",
+      "installedPath": "skills/web-socket-element/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "public",
+      "description": "可信 WS/WSS 有界客户端",
+      "alternative": "dh-ext-network-tcp-element",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 4,
+      "members": [
+        {
+          "name": "close",
+          "scope": "instance"
+        },
+        {
+          "name": "connect",
+          "scope": "instance"
+        },
+        {
+          "name": "receive",
+          "scope": "instance"
+        },
+        {
+          "name": "send",
+          "scope": "instance"
+        }
+      ],
+      "witness": {
+        "path": "scripts/tests/ext-network-completion.test.mjs",
+        "line": 28,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "817ce5428d9f76550bff97275b81a0b345b7ad2ddad3efa485862788874387c1",
+        "sourceLine": "const client=new WebSocketElement({maxBytes:64,timeoutMs:1500},4);"
+      },
+      "sha256": "94dbc1851cf494d6c0924dc1154f1cb052a0e37d8e66383a5364b65d3b22bbc5"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "ipcWorkflowTransport",
+      "kind": "function",
+      "skillId": "dh-ext-network-ipc-workflow-transport",
+      "sourcePath": "packages/ext-network/skills/ipc-workflow-transport/SKILL.md",
+      "installedPath": "skills/ipc-workflow-transport/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "将 IPC 请求承载为结构化 WorkflowTransport",
+      "alternative": "dh-core-http-workflow-transport",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/ext-network/skills/examples/ipc-workflow.mjs",
+        "line": 23,
+        "sourceHead": null,
+        "local": true,
+        "sha256": "8dda6c6d92a80aceae7e4947d46ced34d6841c1c09c5692b4b04f17cb5ea2cfe",
+        "sourceLine": "const transport=ipcWorkflowTransport(new IpcElement({maxBytes:1024,timeoutMs:2000}),endpoint);"
+      },
+      "sha256": "840af85be0314d7e4512a1304c7f9dba3e111f1505ced76bc0b7ce37aa6e0a97"
+    },
+    {
+      "package": "@kaicreator/dh-ext-rule",
+      "symbol": "findRuleConflicts",
+      "kind": "function",
+      "skillId": "dh-ext-rule-find-rule-conflicts",
+      "sourcePath": "packages/ext-rule/skills/find-rule-conflicts/SKILL.md",
+      "installedPath": "skills/find-rule-conflicts/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "查找重叠且输出不同的有限决策行",
+      "alternative": "dh-ext-rule-match-decision-rows",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-professional.test.mjs",
+        "line": 22,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+        "sourceLine": "assert.deepEqual(findRuleConflicts(rows),[]);"
+      },
+      "sha256": "572bd904e2b7aa79d2a4c8f259866fb0132ca76de9a042eda6160802ee79928c"
+    },
+    {
+      "package": "@kaicreator/dh-ext-rule",
+      "symbol": "matchDecisionRows",
+      "kind": "function",
+      "skillId": "dh-ext-rule-match-decision-rows",
+      "sourcePath": "packages/ext-rule/skills/match-decision-rows/SKILL.md",
+      "installedPath": "skills/match-decision-rows/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "对真实标量 facts 匹配有限合取规则",
+      "alternative": "dh-ext-rule-find-rule-conflicts",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-professional.test.mjs",
+        "line": 20,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "850f5c871aac23194bc60ec403a53e94de9fb49660a2bce9dc651d36e1267545",
+        "sourceLine": "assert.deepEqual(matchDecisionRows(rows,{region:'local',member:true}).map(x=>x.then),['discount']);"
+      },
+      "sha256": "7f5dc611ef3ff50f4683346b2343ad0a3c5306c97e2eef1b8286fbfadd00ceb7"
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "planDependencies",
+      "kind": "function",
+      "skillId": "dh-ext-solver-plan-dependencies",
+      "sourcePath": "packages/ext-solver/skills/plan-dependencies/SKILL.md",
+      "installedPath": "skills/plan-dependencies/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "有限任务 DAG 拓扑和关键路径",
+      "alternative": "dh-ext-solver-solve-resource-schedule",
+      "declaration": "dist/dependencies.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-composition.test.mjs",
+        "line": 34,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "26d184410c344d415ec48b20c65e1c77b9f31bbe03a47f82ad243f5a8419a2df",
+        "sourceLine": "const result=planDependencies(tasks);"
+      },
+      "sha256": "5ea7194f9dbc6379ac8c6d42a29b49192116ec6f2e1c4aa606ebb0eaf04d4db8"
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "solveAssignment",
+      "kind": "function",
+      "skillId": "dh-ext-solver-solve-assignment",
+      "sourcePath": "packages/ext-solver/skills/solve-assignment/SKILL.md",
+      "installedPath": "skills/solve-assignment/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "小规模精确一对一最小成本分配",
+      "alternative": "dh-ext-solver-solve-resource-schedule",
+      "declaration": "dist/assignment.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-practical.test.mjs",
+        "line": 51,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "412cefdfce80390ecbb733abc12af6cfe9f175fbe0d89831ae7b79a1cc18854d",
+        "sourceLine": "const r=solveAssignment(tasks,limits);assert.equal(r.status,'COMPLETE');assert.deepEqual(r.value,{assignments:{a:'y',b:'x',c:'z'},cost:7});"
+      },
+      "sha256": "1ee499291c553346d76d68221ffca47ba8945bbdc94683b887e306648bb2749a"
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "solveResourceSchedule",
+      "kind": "function",
+      "skillId": "dh-ext-solver-solve-resource-schedule",
+      "sourcePath": "packages/ext-solver/skills/solve-resource-schedule/SKILL.md",
+      "installedPath": "skills/solve-resource-schedule/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "小规模独占资源、前序、时段的最短完成时间",
+      "alternative": "dh-ext-solver-plan-dependencies",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "packages/ext-solver/tests/schedule.test.mjs",
+        "line": 12,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "f6f5e00df7e84df949cbafabf0cc675c5f726f02b3789416a5102eca4f25f17f",
+        "sourceLine": "const first=solveResourceSchedule(input,limits);"
+      },
+      "sha256": "fd6a7985cc40211b2cd1ca4873ea87c02ab4a71ac3b1006050b48567b3bf37b8"
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "chunkText",
+      "kind": "function",
+      "skillId": "dh-ext-text-chunk-text",
+      "sourcePath": "packages/ext-text/skills/chunk-text/SKILL.md",
+      "installedPath": "skills/chunk-text/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "按 grapheme 分割文本并保留 UTF-16 偏移",
+      "alternative": "dh-ext-text-normalize-text",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-expansion.test.mjs",
+        "line": 58,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+        "sourceLine": "const text='中文👩‍💻မြန်မာစာe\\u0301',parts=chunkText(text,3,1);"
+      },
+      "sha256": "fd9f67040e0a4722a711f8bded6c60fed2369941d07f249291715ad5d298af77"
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "normalizeText",
+      "kind": "function",
+      "skillId": "dh-ext-text-normalize-text",
+      "sourcePath": "packages/ext-text/skills/normalize-text/SKILL.md",
+      "installedPath": "skills/normalize-text/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "NFC 及换行规范化",
+      "alternative": "dh-ext-text-chunk-text",
+      "declaration": "dist/index.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-expansion.test.mjs",
+        "line": 57,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "9f86b0d0478189b584445ba3d9720a253654d90f5338d42fb52ceeca014a8779",
+        "sourceLine": "assert.equal(normalizeText('e\\u0301\\r\\nမြန်မာ'),'é\\nမြန်မာ');"
+      },
+      "sha256": "88a3fa78501d3f2938018c17a5b70daf34b3b6398c8c7d6dff0b9107679fba0c"
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "textSimilarity",
+      "kind": "function",
+      "skillId": "dh-ext-text-text-similarity",
+      "sourcePath": "packages/ext-text/skills/text-similarity/SKILL.md",
+      "installedPath": "skills/text-similarity/SKILL.md",
+      "status": "DELIVERED_SOURCE_SKILL",
+      "access": "function",
+      "description": "有限 grapheme 编辑距离",
+      "alternative": "dh-ext-model-cosine-similarity",
+      "declaration": "dist/matching.d.ts",
+      "signatureCount": 1,
+      "memberCount": 0,
+      "members": [],
+      "witness": {
+        "path": "scripts/tests/ext-practical.test.mjs",
+        "line": 56,
+        "sourceHead": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+        "local": false,
+        "sha256": "412cefdfce80390ecbb733abc12af6cfe9f175fbe0d89831ae7b79a1cc18854d",
+        "sourceLine": "assert.deepEqual(textSimilarity('Cafe\\u0301','Café'),{distance:0,similarity:1});"
+      },
+      "sha256": "ed49f398a3835026b7e55ed1a277b45beee680169634d78f4e67f1fe43bd662d"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "schema": "dh-v01111-r4-z02-acceptance/v1",
+  "status": "ACCEPT_SCOPED_COMPONENT_SKILLS_INSTALLED",
+  "base": "d3f4c152a33d0cc3f6a97a3466d2427e96b2683c",
+  "actual": {
+    "packages": 13,
+    "coreSkills": 49,
+    "extSkills": 66,
+    "totalSkills": 115,
+    "publicMembers": 126,
+    "sourceWitnessReferences": 115,
+    "localLinksVerified": 256,
+    "installedExamplesExecuted": 2,
+    "catalogTests": 7,
+    "optionalExtInSdkOnly": 0,
+    "runtimeAPIDelta": 0,
+    "newRuntimeDependencies": 0,
+    "newModelFits": 0
+  },
+  "verification": {
+    "sourceAndEmittedCore": "49 runtime values / 157 types exact",
+    "extDeclarations": "12 packages / 66 runtime values",
+    "componentSkillCheck": "PASS",
+    "targetedLint": "PASS",
+    "all13PackedAndCleanInstalled": "PASS",
+    "actualPublicRoots": "115/115",
+    "sdkOnly": "PASS",
+    "manifestChanges": "12 Ext pack allowlists only",
+    "fullCI": "DEFERRED #1923",
+    "files": {
+      "docs/product/v0.11.11/r4/z02/component-guidance.tsv": "bdeff454415edf46c817fb268a3d060ffe67ff4d324d6119b5b8fd580eaf003b",
+      "docs/product/v0.11.11/r4/z02/witness-index.json": "1019d828dd88a19678a6785b97ca067d01fbd7cdd921e13e947386347b13855a",
+      "docs/product/v0.11.11/r4/z02/component-skill-index.json": "d66577f7164b2f0aa54e15c8a5d811c83507a15364509951b2500dbe8ca67e8e",
+      "docs/product/v0.11.11/r4/z02/installed.json": "88f8a9a902d9d994e22623f5522d653eae036d8a877c2abc79997b7aa919cc63",
+      "docs/product/v0.11.11/r4/z02/sdk-only.json": "1ae4555a610430e2982603a3523e6c5fb4932d1f2678a3467812a020220d4b14",
+      "scripts/component-skills.mjs": "a95db0e0d3aa63106bf0a33d93fe6dec36b663567b0b639577fd6e1ac46cebfa",
+      "scripts/verify-installed-component-skills.mjs": "d43205ec5723dd08d121ff5a6717383225fc24bbd053ee5a73bfb9ee1919fa77"
+    }
+  },
+  "packages": [
+    {
+      "name": "@kaicreator/domain-harness",
+      "version": "0.11.11",
+      "filename": "kaicreator-domain-harness-0.11.11.tgz",
+      "sha256": "5ea2a438f891cd7302b5e0764afa6bb35f341444166907e63ca48a233334e4d3",
+      "integrity": "sha512-mr+zV53uoW/1//2s9bC000YUph9nHrrsZ1wQsHK+0OJ6LRtISC3IFbb13LZOdPQ0Y7Sw9GS5k8lkCT/+ThOX9w==",
+      "leafSkills": 49
+    },
+    {
+      "name": "@kaicreator/dh-ext-asset",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-asset-0.11.11.tgz",
+      "sha256": "b696c411c984ad09c8c83fde590d7945a6e1fabb77fc56678b9815a93d70a39b",
+      "integrity": "sha512-yVFlhL+XGbwwkFgbRV9p+tBHvlbk1hCTnBy34fJIJuKLKPgExlWy7HDpcL6nIrjHTIHShTfDKbCA4jsxhcUuKQ==",
+      "leafSkills": 1
+    },
+    {
+      "name": "@kaicreator/dh-ext-data",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-data-0.11.11.tgz",
+      "sha256": "68c074b76570e2d3b982ba92d7b2f1fd4de732e9943a56815d04ad05881746cd",
+      "integrity": "sha512-vPGuqalQyQXNwB5DGOb0IIG1TEcE4Md1vyzbv2JU87vcVLK/oAyQWo9DWRK6kFHN1Mj+EseXJFi8MoNnUn8R6A==",
+      "leafSkills": 8
+    },
+    {
+      "name": "@kaicreator/dh-ext-document",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-document-0.11.11.tgz",
+      "sha256": "5a1fd911495d6f11c384748d5a7768d223011db33c9c28b032cf28e8c66f5786",
+      "integrity": "sha512-85APFqge4rHumFKEFYWf6brA4v7RS/YdF2+9onNKO0lzqRPX0gdTYrmY4bD3u2Yht32eajBjm7M5dfkshpqUpA==",
+      "leafSkills": 1
+    },
+    {
+      "name": "@kaicreator/dh-ext-evaluation",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-evaluation-0.11.11.tgz",
+      "sha256": "582ba4d218de97cabf8f45e9abb09774f594995e5b5d92816bf316818ecd94d5",
+      "integrity": "sha512-KEIUZEv/JhliT9X6n9XASA9Pj05yG7ayz8mN0jGWXM68DDGtlbikcUqkgJH4thO6P5fj0HAE3VKby92Xj+lzlg==",
+      "leafSkills": 2
+    },
+    {
+      "name": "@kaicreator/dh-ext-evidence",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-evidence-0.11.11.tgz",
+      "sha256": "734b6d3526cd39cacc6a0a8d5aa28a12c210a5372fe8d8d4965cda297bfb0ce7",
+      "integrity": "sha512-QaRWAEdKh2t1moICpNdJdBigJg1wgwjWcrnNuSzomwlL0IKzIvPB17yoGS7/e2veI8KHNjgKAd0LYTM90SK6kw==",
+      "leafSkills": 1
+    },
+    {
+      "name": "@kaicreator/dh-ext-knowledge",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-knowledge-0.11.11.tgz",
+      "sha256": "0574e8679695dfe227887b3b474e35dbe5ee06fe0f0915b857b8922f0cd1c518",
+      "integrity": "sha512-jM8MHhwZVKaSDUQXLOYs+XhpAyRjZf1ntGkSqm0PuOLae1GI5g1zjDGvkjCniECSaGlPlvkAlc4Pp3b6+pbTnw==",
+      "leafSkills": 2
+    },
+    {
+      "name": "@kaicreator/dh-ext-media",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-media-0.11.11.tgz",
+      "sha256": "c0a7fa87446c69b4b4a95f3bf5d1b78eda1ea1e4614b7f1135f07c55c5fc2470",
+      "integrity": "sha512-TlSUcKo0X5fd7VlOSapQm7AFmtUXMglol5Ww3lBpGy/90dDgEUjyX0GF6Du3xucR6Dyty/ZaXtnUziS9kBPlCA==",
+      "leafSkills": 1
+    },
+    {
+      "name": "@kaicreator/dh-ext-model",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-model-0.11.11.tgz",
+      "sha256": "4506f611da242c1ab71604d6c5b15e2a5ead38e1a11093fa8a72363677692049",
+      "integrity": "sha512-sDx7mIGGFeSetrg+s+4MelUGxW7EEmeI3GeVJjcb+FfU3DVhAj7W2z8qcEBlLVmG2sTJ79KXL6KhLnBCF/9knw==",
+      "leafSkills": 37
+    },
+    {
+      "name": "@kaicreator/dh-ext-network",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-network-0.11.11.tgz",
+      "sha256": "5e8f556b61931b48266e9cc46d7f5639902beb240ff93a4c59af0d773aa495f5",
+      "integrity": "sha512-jHQlfxPFBgmHWZRwJJPX8o2AGu2poM9W8q3Z0BKhk9p+XivfxfGo0qN1uhMAXd3YUxMP8CqtdTqOka02H2cqGw==",
+      "leafSkills": 5
+    },
+    {
+      "name": "@kaicreator/dh-ext-rule",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-rule-0.11.11.tgz",
+      "sha256": "e5572eb529eb894909082823de04fe984733a2ab7c11b05a6366916aadee3599",
+      "integrity": "sha512-0WqcGW7ULYDFQMMmRPY5Mqa+Q61ReiGw8Cl0AtJ1wfaZwE+1D+qz5mE7syKE+BDUkfgpJ0pdRKqXhCJrBj6sAg==",
+      "leafSkills": 2
+    },
+    {
+      "name": "@kaicreator/dh-ext-solver",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-solver-0.11.11.tgz",
+      "sha256": "2b9f8eadb290aa4293f53e5b92baeb5ea809aac3adcf33378148ef46b96a1bbc",
+      "integrity": "sha512-2vSVFSxMzjMRhcH3LW3K2nvP92hPUqVWcqL+yIqS1k7UxFtcb9gnE+v9JGnoQMhejPzd8n5g5jqW9Uloil1fsw==",
+      "leafSkills": 3
+    },
+    {
+      "name": "@kaicreator/dh-ext-text",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-text-0.11.11.tgz",
+      "sha256": "d32ff11e594387c06ce9632a0d22483b9b7c029468036bbc46176c352bf240cc",
+      "integrity": "sha512-0iT+djgMjEzTi84QowpKEVK3WAe9195zw72T/SJH9q9nFFx9pnBKLqbTysJsZIqPBKirjyQxdyDGsRFvbdjtjg==",
+      "leafSkills": 3
+    }
+  ],
+  "attempts": [
+    {
+      "id": "Z02-01",
+      "job": "job_01M9YBNVGY003AK2W3XNZ0YB7D",
+      "result": "PASS exact source routers and pack mechanism intake."
+    },
+    {
+      "id": "Z02-02",
+      "job": "job_01M9YBP9D000PG4Q49B6G1PHGR",
+      "result": "PASS actual core declaration inventory, source 49/157."
+    },
+    {
+      "id": "Z02-03",
+      "job": "job_01M9YBPW1500CF2W9TQQ9YJRNB",
+      "result": "PASS required Ext build and exact declaration catalog 12/66."
+    },
+    {
+      "id": "Z02-04",
+      "result": "115 individually authored guidance rows; initial tool script syntax failure before write; corrected safe generator quoting."
+    },
+    {
+      "id": "Z02-05",
+      "job": "job_01M9YBX7KN00HDF15FP4PHCMBV",
+      "result": "PASS initial 115 skills,126 members; 95 automatic witness references, 20 missing; not accepted yet."
+    },
+    {
+      "id": "Z02-06",
+      "job": "job_01M9YBY09000D2YYXR7NSFF3HR",
+      "result": "PASS exact source witness inspection; distinguish aliases, owner-provided components, model factory selection and actual role usage."
+    },
+    {
+      "id": "Z02-07",
+      "job": "job_01M9YC030G00AHCADY8QQHJBGK",
+      "result": "PASS initial SDK projection and source/declaration check; inspected real durable, IPC and role contracts."
+    },
+    {
+      "id": "Z02-08",
+      "result": "New role witness first failed WORKFLOW_WORK_BUDGET; IPC actual local framed exchange PASS. Preserve failure and correct declared root budget, not runtime."
+    },
+    {
+      "id": "Z02-09",
+      "job": "job_01M9YC24KF00BFS09K38R7Z0RH",
+      "result": "PASS actual role fixture after budget fix; witness locator failed due wrong call substring, corrected against actual source."
+    },
+    {
+      "id": "Z02-10",
+      "job": "job_01M9YC33CN00JY14WVWY8V69Q8",
+      "result": "PASS 115/115 witness refs and source/pack checks; lint failed AbortController global reference; fixed globalThis usage and witness digest."
+    },
+    {
+      "id": "Z02-11",
+      "job": "job_01M9YC48T30013E6TSVHQ1P3F0",
+      "result": "PASS corrected generator, lint, actual 13 packs and external clean installation."
+    },
+    {
+      "id": "Z02-12",
+      "job": "job_01M9YC5Q8A00K6R1TRSHEFKJC7",
+      "result": "PASS installed public roots, 115 leaf hashes,126 members,256 links and two actual bundled examples."
+    },
+    {
+      "id": "Z02-13",
+      "job": "job_01M9YC6C0300J4SADK898S3069",
+      "result": "FAIL SDK-only JSON example incorrectly expected Workflow status COMPLETE; actual file contract kind SUCCEEDED. Corrected guide and all result handling text, no runtime change."
+    },
+    {
+      "id": "Z02-14",
+      "job": "job_01M9YC7J8T00SMVD470C62RNYK",
+      "result": "PASS final regeneration, lint, core/Ext catalogs, 12 pack-only manifest deltas, fresh 13 packages and SDK-only installation, actual valid/invalid JSON result distinction, two actual examples and SDK catalog 7/7 regression."
+    }
+  ],
+  "experience": [
+    "Source declarations and real public roots own callable signatures; do not infer APIs from names or legacy catalogs. Distinguish constructor/factory/borrowed/abstract; preserve type refs without DTO skill proliferation.",
+    "A Skill needs decision-oriented guidance and actual consumer references, not autogenerated signatures alone. Use immutable witness refs and local bundled examples, not brittle search at consumer runtime.",
+    "StandardFileOutcome kind SUCCEEDED differs from StandardWorkflowOutcome status COMPLETE and DurableReply kind accepted; test these before guiding LLM.",
+    "Managed root work includes more than declared model work; retain actual budget refusal and fix example budgets without relaxing runtime checks.",
+    "Package installation is the real discovery boundary. Verify every leaf hash, all local links, actual public root and declaration, and SDK-only independence."
+  ],
+  "limitations": [
+    "All 115 leaves include exact source witness references or bundled examples; historical witnesses not all rerun in this task. Two newly bundled examples executed; model role example is a fixed trusted numeric technical fixture, not learned quality.",
+    "LLM task-to-skill lookup and end-to-end application/template acceptance belong to Z04. No actual LLM behavior benchmark, new API, new training, production qualification or release. Full cumulative Woodpecker CI remains deferred #1923."
+  ]
+}

@@ -30,3 +30,8 @@
 - R3 adaptive contracts: pinAdaptiveProfile, pinAdaptiveManifest, pinAdaptivePlan, pinAdaptiveFeedback, pinAdaptiveDerivation. Pin immutable bounded data, exact model and projection identities, compatible assessment/population/coverage, aggregate primary+fallback budget, actual execution trace and separated training/calibration/evaluation/future families. Exploratory candidates cannot enter scoped plans; authority/evidence refs need trusted host verification. Only abstain or pre-effect unavailability can admit explicitly budgeted fallback. These functions validate descriptors, not actual execution, training, qualification or authorization.
 
 - R3 adaptive composition: adaptiveInputDigest, adaptiveRouteRef, selectAdaptivePlan, executeAdaptivePlan. Whole-route comparable calibration and deterministic budget-aware selection including DM0; bounded serial typed composition through existing NativeWorkflowContext with trusted host bindings, currentness, authority and terminal guard. Fallback only for admitted abstain/pre-effect unavailable; no failure masking. Separate outcome and actual execution trace; evidence enabled; no automatic adoption.
+
+<!-- DH_R4_COMPONENT_SKILL_INDEX -->
+## 组件级 Skill（0.11.11）
+
+[按组件选择使用指南](skills/README.md) · [机器可读索引](skills/index.json)。优先加载任务所需叶文件；不一次加载全部 Skill。每个叶包含真实获取、调用、边界、实际声明、成员和示例来源。

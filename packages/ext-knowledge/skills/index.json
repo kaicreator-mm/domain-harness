@@ -1,0 +1,21 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-knowledge",
+  "entries": [
+    {
+      "skillId": "dh-ext-knowledge-lexical-search-element",
+      "package": "@kaicreator/dh-ext-knowledge",
+      "symbol": "LexicalSearchElement",
+      "description": "有限 token BM25 检索",
+      "path": "skills/lexical-search-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-knowledge-fuse-rankings",
+      "package": "@kaicreator/dh-ext-knowledge",
+      "symbol": "fuseRankings",
+      "description": "融合多个已有排序",
+      "path": "skills/fuse-rankings/SKILL.md"
+    }
+  ]
+}

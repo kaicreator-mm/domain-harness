@@ -36,3 +36,8 @@ description: DomainHarness v0.11.x 唯一规范导航；TypeScript 原生 Packag
 - 使用包根 import、直接依赖、原生 Class/Function；类型可见不代表可直接构造。按 EL-09..15 分析完整能力与不变量，不按数量拆类。
 - 生成期负责类型、结构、依赖及功能正确性；SDK 不验证任意 Package。实际错误、版本、工件与业务 Oracle 绑定；未执行写 NOT_RUN。
 - [状态索引](../../../docs/specs/domain-harness/status-and-decisions.md) 是历史与当前资格的导航，不把候选或历史接受当成新工件 PASS。安装包使用本地规范快照，历史 GitHub 链接仅供溯源。
+
+<!-- DH_R4_COMPONENT_SKILL_INDEX -->
+## 组件级 Skill（0.11.11）
+
+[按组件选择使用指南](references/components/README.md) · [机器可读索引](references/components/index.json)。优先加载任务所需叶文件；不一次加载全部 Skill。每个叶包含真实获取、调用、边界、实际声明、成员和示例来源。

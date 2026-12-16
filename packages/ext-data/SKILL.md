@@ -9,3 +9,8 @@
 - diffRecords(before,after,maxRows?): unique keyed records, fingerprint equality, added/removed/changed/unchanged.
 
 - summarizeNumbers(values,maxRows?), aggregateGroups(rows,maxRows?,maxGroups?): finite numeric count/sum/min/max/mean; no coercion; empty summary has null min/max/mean. validateRecord(value,fields,allowUnknown?): explicit flat required/optional scalar fields, no getters, coercion or full JSON Schema.
+
+<!-- DH_R4_COMPONENT_SKILL_INDEX -->
+## 组件级 Skill（0.11.11）
+
+[按组件选择使用指南](skills/README.md) · [机器可读索引](skills/index.json)。优先加载任务所需叶文件；不一次加载全部 Skill。每个叶包含真实获取、调用、边界、实际声明、成员和示例来源。

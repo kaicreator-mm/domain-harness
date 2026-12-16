@@ -1,0 +1,14 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-media",
+  "entries": [
+    {
+      "skillId": "dh-ext-media-media-element",
+      "package": "@kaicreator/dh-ext-media",
+      "symbol": "MediaElement",
+      "description": "实际有限本地音视频探测/提取",
+      "path": "skills/media-element/SKILL.md"
+    }
+  ]
+}

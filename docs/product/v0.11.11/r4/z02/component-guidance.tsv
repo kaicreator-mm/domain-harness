@@ -1,0 +1,115 @@
+KernelLifecycle|启动静态 Core Package，按既定 Order 进入，逆序退出|准备真实静态 core 和 context；start 后 execute/run；finally 使用 asyncDispose，失败仍释放已进入资源|不要用于加载任意 Package 或替代 Workflow；退出等待在途初始化|StandardWorkflowSession
+WorkflowElement|声明应用自有可复用 Workflow 合同|继承抽象类并实现 run，输入输出用真实类型，所有终态明确|抽象类不能 new；不要再实现第二个调度器|XStateWorkflowElement
+XStateWorkflowElement|把真实 XState v5 actor logic 接入标准 Workflow|传 actor logic 和 mapOutput，独立 run 或在真实 root 上 runIn；传播 actor 错误/取消|不要手工构造 actor 输出或用旧 DSL|StandardWorkflowSession
+JsonReader|复用 JSON 读取/序列化组件|new JsonReader 后 read(text) 或 write(value)，检查 StandardFileOutcome；宿主单独读取/保存文件|不是文件系统或 JSON Schema 验证器|readJson
+YamlReader|复用有界 YAML 文本转换|new YamlReader，read/write；将外部文件 I/O 留给授权宿主，检查结果|不执行 YAML 标签/任意代码，不隐式读写磁盘|readYaml
+readJson|一次性 JSON 文本解析|readJson('{"count":2}')，仅 kind 为 SUCCEEDED 后使用 value；保留 UNKNOWN/FAILED|不要传文件路径或把解析当语义验证|JsonReader
+readYaml|一次性 YAML 文本解析|readYaml('count: 2')，验证解析后的业务类型；仅 kind 为 SUCCEEDED 时消费 value|不是磁盘加载器，不执行 YAML|YamlReader
+writeJson|纯 JSON 文本序列化|writeJson({count:2})，仅成功后交给宿主 sink|不写文件，不允许把未知结构直接当可信值|JsonReader
+writeYaml|纯 YAML 文本序列化|writeYaml({count:2})，检查输出再经授权保存|不是文件写入或代码执行|YamlReader
+NativeWorkflowContext|在实际根中组合子调用并共享预算|只使用 Session 回调借出的 root；remaining 检查额度，child/invoke/invokeOutcome/leaf/node/work 组合实际调用，recordDecision/recordModelDecision 留真实证据；使用 signal/runId/scopeId/depth|不能自行 new 或跨 root 重用；不要假造决策记录|StandardWorkflowSession
+StandardWorkflowSession|创建一次原生根任务会话|配置真实 WorkflowLimits/控制策略，run 内用 root 工作，校验终态并读取 dispositions/executionFlow|每次任务独立，不用同一个会话当持久库或 KDP|DurableWorkflowElement
+routeWorkflowOutcome|穷尽路由六类 Workflow 结果|提供 COMPLETE/REJECT/ASK/WAIT/UNKNOWN/FAILED 全部 exits，将实际 outcome 交给对应处理器|不能把 UNKNOWN/WAIT 自动映射成功|runRecognitionHandling
+runRecognitionHandling|同根的识别→处理两阶段|给出足够额度（成功路径2次调用5步骤1深度）及真实 recognize/handle；只在识别 COMPLETE 时处理|非通用动态图或持久等待协议；复杂任务用 Session|runInteractiveRecognitionHandling
+BoundedQueryElement|有限集合的可信同步过滤|调用 select，使用可信谓词和有限扫描/输出额度，处理截断并保持源顺序|不能将截断结果当全量证明；不是 SQL|SQLiteDatabaseElement
+SQLiteDatabaseElement|本地真实关系库查询和事务|使用受信路径和 options，select 参数绑定；transaction 内同步执行并检查结果；finally close|不接受模型编造 SQL 或未授权写操作；事务不能跨 await|BoundedQueryElement
+SQLiteDatabaseError|诊断脱敏 SQLite 错误|捕获实例，按 code/stage/primaryCode/rollbackCode 分类恢复；保留实际失败|不要记录原 SQL、路径、绑定值或伪造成功|SQLiteDatabaseElement
+VectorQueryElement|内存有界向量 Top-K|提供真实候选和向量、scope、limit；检查匹配与截断|相似度不是概率或事实；没有隐式 embeddings|GraphQueryElement
+GraphQueryElement|有向类型图有限 BFS|提供合法边、起点及类型过滤/深度额度，读取发现路径|不是全路径枚举或知识真实性判断|BoundedQueryElement
+BoundedExpressionElement|有限纯 JSON 表达式计算|evaluate 受支持表达式与可信变量/限制，校验结果和失败|不执行 JavaScript、任意领域代码或 eval|selectNextDecision
+CliElement|执行受信前台命令|使用受信 executable 和参数数组、超时输出限额、AbortSignal；验证退出和结果|无 shell，不拼接用户命令；非沙箱，不保证所有后代停止|HttpElement
+HttpElement|有界可信 HTTP 请求|构造 HttpLimits，request 明确 URL、method、headers/body；检查 status/body，独立验证业务|无自动重试/重定向；凭据由宿主保管|httpWorkflowTransport
+InteractionElement|单个逻辑意图的交互状态|run/runIn 绑定领域 decide；current/onPrompt 发布真实提示，submit 验证响应，cancel 取消|不将用户响应当授权执行；不自行伪造 InteractionEvent|ClarificationElement
+resolveEvidence|组织当前证据的已确定/冲突/缺失|提供 requirements、真实 observations、context 和 equality/rank；检查每个 requirement|遍历 complete 不等于事实全部确定；不会取数|invalidateEvidence
+invalidateEvidence|按变化及显式依赖失效证据|提供 keys/changed/declarations/limits；重新获取失效证据；未声明依赖保守失效|不自动推断依赖或修改数据源|resolveEvidence
+selectNextDecision|依据当前证据选择必要决策|提供有限领域 decision descriptions 与依赖限制，处理选择/不适用/未知|不执行规则、外部操作或代替授权|prepareCandidates
+prepareCandidates|准备可比较的有限领域候选|绑定当前 scope/revision，assess/project 与比较标签；只显示投影，业务值留在内部|截断/缺失不能假装完整；不让 UI 数据反向成为事实|InteractionElement
+ClarificationElement|准备一次不可变澄清|使用静态 prepare，根据可信字段和候选构造准备；交给真实 InteractionElement 绑定和响应|factory-only；不 new，不自行发布或维持生命周期|InteractionElement
+runInteractiveRecognitionHandling|同根识别分析、澄清及处理|传 interaction/limits/initial，可信 decide 处理实际 event；handle 只消费已确定意图|复杂业务直接使用 InteractionScope；不将 ASK 当已授权|runRecognitionHandling
+createWorkflowSlot|创建不可伪造的类型化槽位能力|传唯一业务 id 和可信同步类型守卫；保存返回对象用于区域绑定|不能以字符串或相似结构伪造槽身份|bindWorkflowFunction
+bindWorkflowFunction|绑定真实原生函数与类型化槽|提供已声明函数及输入输出绑定，使用返回 capability 供真实区域选择|绑定本身不执行、不授予权限|runWorkflowRegion
+bindWorkflowRegion|绑定可信子区域工厂|提供已声明 region binding，在已有 root 的受控节点 envelope 中执行|不是自由运行模型生成代码；不建立独立全局预算|runWorkflowRegion
+runWorkflowRegion|执行有界原生可调整区域|在真实 root 上传 definition/input/initial；通过预绑定 capability 验证节点与编辑，传播 outcome|不能运行任意模型生成函数或超出父预算|bindWorkflowFunction
+ModelElement|受控单轮模型生成|配置可信 ModelProfile，generate 使用真实请求、工具描述与当前性；独立验证 ModelTurn|不自动执行 tool call，不重试、不持久化；模型输出非授权|TypedDecisionElement
+ClientWorkflowStoreElement|打开本地受信持久 Workflow store|静态 open，inspectIdentity/inspectLimits/configureLimits；bind 已声明定义，memory 获取作用域句柄；inspect/list/listDue/control/observeOperation 按真实权威读回；finally close|factory-only，不 new；不是通用数据库或全局调度器|DurableWorkflowElement
+DurableWorkflowElement|持久 Run 启动、恢复、等待与结果|由 store.bind 获取；start/resume 按已绑定定义；readResult/acknowledgeResult；pendingWait/listPendingWaits 与 acknowledgeWaitPublication/resolveWait 依真实事件|factory-only；到期观察不是推进许可，不自动重复效果|ClientWorkflowStoreElement
+WorkflowMemoryElement|作用域内类型化记忆|从 store.memory 获取；read/query/metadata/queryMetadata；capture/correct/revoke/remove/handoff 按当前授权和来源|factory-only；不可把旧文本当当前事实或跨 scope 泄露|selectMemoryContext
+DurableRebindManifest|受信持久定义重新绑定清单|使用静态 declare 同步回调注册真实定义，再 definitionDigest 固定身份|factory-only；注册器回调退出即失效，不接受模型构造定义|ClientWorkflowStoreElement
+defaultDurableStoreLimits|获取持久存储初始限制|调用后按实际工作量配置保守覆盖，核对 inspectLimits|默认不是部署硬上限，不通过放宽限额掩盖错误|ClientWorkflowStoreElement
+executeDurableOperation|持久任务中的实际外部效果|在已接纳持久 root 内调用，adapter 持久意图、权威读回及真实结果校验；不确定状态保持 UNKNOWN|非持久根不可用；不声称 exactly-once 或自动重试|DurableWorkflowElement
+validateArtifactReference|使用前核验真实外部工件|传已接纳 root、ArtifactReference 和真实外部 verify；只消费当前的成功回执|哈希或旧路径不是当前性证明|validateMemoryArtifact
+selectMemoryContext|按显式选择获取有限记忆上下文|在真实 root 上传 memory、必需引用/候选顺序及 item/byte 限额；检查回执|不推断义务、不扩大 scope|compactMemoryContext
+compactMemoryContext|重新读取已签发引用压缩上下文|使用同一实际 scope 的 memory/projection，限额内重新读取，验证回执|不能把旧文本摘要当当前事实|selectMemoryContext
+validateMemoryArtifact|核验记忆投影引用的外部工件|传实际 root/projection/ref 与真实外部 verify；await 后检查当前性|不因记忆命中跳过外部验证|validateArtifactReference
+assembleMemoryModelRequest|由已验证当前记忆组装模型请求|在真实 root 传 memory、ModelRequest、ContextProjection；保留已签发 turn 关联；仅成功后 generateMemoryModel|不能伪造 assistant turn 或将未验证记忆注入|generateMemoryModel
+generateMemoryModel|执行由真实记忆准备的单轮模型|传当前 root、ModelElement 和 prepare handle，处理 ModelTurn 终态|不自动重放未封印结果，不执行工具|assembleMemoryModelRequest
+TypedDecisionElement|有界非对话类型化决策|使用实际 adapter，decide 在 root 中执行，宿主验证投影、输出及授权|预测/分数不等于业务决策许可；非 chat 循环|ModelElement
+WorkflowEndpointElement|可信宿主中的独立外部 Workflow 入口|配置实际 identity、授权/验证与限制，handle 有界请求，返回关联 reply|不是服务器框架/自动认证，不共享父预算|ExternalWorkflowElement
+ExternalWorkflowElement|父任务调用独立外部 Workflow|绑定精确 identity 和 transport；invoke 校验关联、当前性和响应，超时未知不得猜测|无自动重试或跨宿主 exactly-once|WorkflowEndpointElement
+httpWorkflowTransport|使用 HttpElement 承载 WorkflowTransport|传可信 http/url/headers，把 transport 交给 ExternalWorkflowElement；保护凭据|传输不是 Workflow 语义或授权|ipcWorkflowTransport
+CandidateAssetElement|不可变候选资产与未来选择|可信目录及 rootContract，store/read 精确 ref；adopt/rollback 独立 verify/authorize/current 后返回 Selection|没有全局 active pointer、CAS 或权重存储；宿主持久化|SourceEvidenceElement
+aggregateGroups|按明确组键汇总有限数值|传 NumericGroupRow 和 maxRows/maxGroups，验证 count/sum/min/max/mean|不自动解析文本、分类或统计因果|summarizeNumbers
+contentFingerprint|对受信普通值生成稳定内容摘要|contentFingerprint({count:2})；固定业务 schema 后比较摘要|哈希不证明来源真实性或权限|fileFingerprint
+diffRecords|对唯一键记录比较新增删除改变|传 before/after 与限额，按结果选择实际业务变更|不是自动同步/数据库迁移；重复键拒绝|contentFingerprint
+fileFingerprint|读取真实普通文件的有限摘要|使用授权路径和 maxBytes，await 结果；与预期 hash 比较|不是任意 URL 或文件读取许可，不证明真实性|contentFingerprint
+formatCsv|有限字符串二维数组转 CSV|给出 rows 与 CsvLimits，处理转义；按目标表格安全策略独立防公式注入|不写文件、不做类型转换|parseCsv
+parseCsv|解析有限 CSV 文本|给出 text 与显式字节行列限制；检查字段数并用 validateRecord 验证类型|不隐式识别 header/数字，不执行公式|formatCsv
+summarizeNumbers|有限有限值数列描述统计|summarizeNumbers([1,2,3])；空输入 min/max/mean 为 null|不做推断统计或隐式转换|aggregateGroups
+validateRecord|验证明确平坦标量字段|传字段定义和 allowUnknown；检查 valid/issues，拒绝无效输入|不是完整 JSON Schema，不读取 getter 或强制转换|parseCsv
+DocumentElement|读取受信文档的有限结构化文本|配置可信 Python 和 limits；read(path,format,signal)；验证段落/表格实际输出|无 OCR、宏/公式执行或布局保真；PDF 可选 pypdf，非沙箱|MediaElement
+classificationMetrics|评估已配对分类标签|传真实预测/标签 pairs 和固定 label 集，检查混淆矩阵/F1/accuracy|不从指标推断生产资格，缺失数据不能省略|splitDataset
+splitDataset|按场景族确定性分割|固定 seed、group、validation/test fraction；核验族不重叠后冻结|不保证精确比例或类别平衡；不调参于 test|classificationMetrics
+SourceEvidenceElement|记录真实 source→plan→verify 观察|每个 run 一个 recorder；observe 真实输入/输出与关联，finish 实际 outcome；验证 lineage|哈希非真实性/权限；不存储或自动诊断|CandidateAssetElement
+LexicalSearchElement|有限 token BM25 检索|构造真实 token docs/limits，search(queryTokens,limit)，保留 ID 和命中词|不是全文语义模型；分词由业务选择|fuseRankings
+fuseRankings|融合多个已有排序|传 RankedSource、limit/k/上限，核验每源无重复，保留稳定排名|不是置信度或事实，不能赋予候选权限|LexicalSearchElement
+MediaElement|实际有限本地音视频探测/提取|配置受信 FFmpeg/ffprobe；probe、audioWav/audioClipWav、thumbnail/frameAt 用明确输入/独立输出；检查独立 probe 和提交|无覆盖、非沙箱，不能保证精确帧时或解码器内存；失败保留源|DocumentElement
+CliDecisionAdapter|可信本地命令的类型化模型适配|配置 NativeDecisionCommand，交给 TypedDecisionElement；infer 传真实 projection/signal，检查 limits/id/revision|不 shell 执行用户字符串；不是业务授权|HttpEmbeddingDecisionAdapter
+CliKnnRegressor|通过实际 sklearn 外部进程做回归|提供可信 Python/version/timeout，predict 有限训练/查询输入；验证数值及版本|可选 sklearn 环境，不是 SDK 默认依赖或质量资格|CliDecisionAdapter
+EmbeddingElement|实际 HTTPS 文本向量|配置可信 EmbeddingProfile，embed 有限文本 batch，核对返回维度和身份|无隐式重试；不等于对话生成或校准置信度|EmbeddingRankElement
+EmbeddingRankElement|用真实向量对文本候选排序|传 EmbeddingElement，rank(query,candidates,limit,signal)，保留 actual provider identity|不是 cross encoder、概率或事实；批次有限|rankVectors
+HttpEmbeddingDecisionAdapter|非对话 embedding 候选决策|配置 profile/observe，交 TypedDecisionElement；infer 投影，按相似度/弃权合同验证|相似度不是概率；供应商配置版本非权重身份|CliDecisionAdapter
+SpecializedModelElement|精确资产与受控 native DM1 推理|配置可信 backend、identity、limits；在真实 root infer，校验当前性、实际预测及 abstain|不得直接信任预测，不在 SDK 训练；模型后端需遵守限额|SpecializedModelRole
+SpecializedModelRole|将专项预测映射为类型化业务辅助角色|构造 role/model/contract 或专用 factory，run 内独立 interpret/verify；仅消费真实 COMPLETE|角色不授予业务权限，不用 evaluator 代替硬规则|createPolicyRole
+adaptiveInputDigest|冻结自适应输入的规范化摘要|对实际有限 JSON 输入计算 digest；同输入/facts identity 传后续 plan|不是事实证明，不能用摘要代替输入合法性|pinAdaptivePlan
+adaptiveRouteRef|固定完整候选路线身份|传 profileRef/manifestRef/steps/fallback 计算身份，校准证据绑定完整路线|不要只以单模型分数给组合路线授权|selectAdaptivePlan
+cosineSimilarity|有限数值向量余弦相似度|cosineSimilarity([1,0],[1,0])；检查向量维度和有限值|不是概率/语义等价，不替代实际验证|rankVectors
+createCartPolicyModelElement|加载返回候选或弃权的 CART 策略|传精确 TabularModelConfig，使用合法候选输入及 root infer/role；检查 abstain|与数值回归 tree 不同，不强行选择非法动作|createDecisionTreeModelElement
+createDecisionTreeModelElement|加载数值树专项模型|精确 TabularModelConfig，提供训练时同宽/顺序特征；root infer 后按 recipe 解读|不是训练或 CART action policy；不推断输出单位|createCartPolicyModelElement
+createDeepSetsModelElement|加载 DeepSets 集合模型|精确 RelationalModelConfig；输入真实候选集合/eligibility，native infer 检查分数与稳定合法选择|不使用集合顺序或候选 ID 作为虚假语义，不替代硬过滤|createSetMLPModelElement
+createEvaluationRole|将专项模型用于辅助评价|传 model 和评价 contract，run 在原 root，核验输出指标及当前性|模型评价不能替代独立硬验证|createPolicyRole
+createGBDTModelElement|加载梯度提升树数值模型|固定 tabular artifact/runtime/recipe、特征宽度与限额；实际 infer 后校验|不是训练框架或分类概率保证|createRandomForestModelElement
+createGNNModelElement|加载图关系候选评分模型|固定 RelationalModelConfig，传真实节点边/候选掩码与有界图；校验分数和动作|不推断缺失边或图真值，不扩大权限|createDeepSetsModelElement
+createGRUModelElement|加载 GRU 时序专项模型|固定 TemporalModelConfig，真实 history/length，native infer 并独立验证|不是无限序列或自动生成，时间排序不能伪造|createTCNModelElement
+createLinearModelElement|加载线性或 logistic 轻量专项模型|固定 TabularModelConfig 与 featureWidth，按 recipe 计算特征；root infer 校验|不是自动拟合；分数语义由 recipe 决定|createMLPModelElement
+createMLPModelElement|加载稠密 MLP 表格模型|固定 tabular artifact/runtime，按训练 schema 提供特征，核验输出|不因网络更大假设更好，不在运行时训练|createLinearModelElement
+createOperatorRole|专项预测作为算子结果|传 model 与 operator contract，run 真实 root，解释并验证数值/结构|不把估计当精确规则或事实|createStateEstimationRole
+createPolicyRole|专项预测映射有限合法决策|传 model 与 policy contract，run 真实 root，先合法掩码再独立 verify，保留 abstain|模型不拥有行动授权|createEvaluationRole
+createRandomForestModelElement|加载随机森林数值模型|固定 TabularModelConfig、真实特征，限额内 infer 并解释结果|不是训练，树数不能自动推断收益|createGBDTModelElement
+createSetMLPModelElement|加载集合逐候选 MLP 评分|固定 RelationalModelConfig 和 eligibility；真实候选集合输入，独立合法排序|不把集合交互能力与 DeepSets/GNN 混同|createDeepSetsModelElement
+createSimulationRole|专项模型作为辅助动态模拟|传 model 与 dynamics/simulation contract；run 真实状态/动作投影，验证预测边界|模拟不是实际环境结果或外部效果|createStateEstimationRole
+createStateEstimationRole|专项模型作为状态估计|传 model 与 state contract，在 root run，校验实际 observation/输出及不确定性|估计不是观测真值|createSimulationRole
+createTCNModelElement|加载时序卷积专项模型|固定 TemporalModelConfig，使用有界真实历史与长度；native infer 验证|不推断未来真值或自动延长序列|createGRUModelElement
+executeAdaptivePlan|实际执行已固定的自适应路线|传真实 root/profile/manifest/plan/task/host；绑定 projection、模型、current/authorize/guard，核对 trace 与终态|不跳过权限、预算或 stale checks；非授权/实际失败不可任意 fallback|selectAdaptivePlan
+pinAdaptiveDerivation|固定由实际反馈触发的外部派生请求|传 profile/verified feedback/raw，绑定 recipe/dataset/split family/limits，训练由外部执行|pin 不是训练或采用；不得消费保留 future 数据|pinAdaptiveFeedback
+pinAdaptiveFeedback|固定真实运行的反馈回执|绑定 profile/manifest/plan/run/input/facts/observation，记录实际质量调用预算和状态|verified 由宿主证据负责，结构 pin 不认证真实性；处理重复冲突|pinAdaptiveDerivation
+pinAdaptiveManifest|固定适用候选及校准证据|传已 pin profile 和候选列表，验证 exact identity/role/schema/projection/reservation/calibration|不能把探索候选标作已合格生产模型|pinAdaptiveProfile
+pinAdaptivePlan|固定输入及有界路线|传 profile/manifest 与真实 raw，检查预算、有向先后/输出/guard/fallback|不表示已授权执行；不能以未知候选代替|executeAdaptivePlan
+pinAdaptiveProfile|固定领域自适应合同|传 domain/schema/role/assessment/projection/authority/guard/budget 的明确配置；保留返回 pin|不是业务规则推断或自动模型登记|pinAdaptiveManifest
+rankVectors|有限精确余弦排序|传 query、候选向量和 limit；核验稳定 tie/维度及业务 eligibility|不是 ANN 服务或概率；不获取 embeddings|cosineSimilarity
+relationalRuntimeSha256|获得实际编译关系模型运行时身份|调用并与候选 identity.runtimeSha256 精确比较后加载|摘要不授权或证明质量|createGNNModelElement
+selectAdaptivePlan|从完整校准路线选择有界方案|传 profile/manifest/request（真实输入/facts/budget/available/offer）；核对比较证据，处理无方案|不默认组合优于直接，DM0 更优/同质更低成本时保留；不授予采用|executeAdaptivePlan
+tabularRuntimeSha256|获得实际编译表格模型运行时身份|调用并比较已固定 runtimeSha256；不匹配拒绝加载|不以模型名称代替哈希或质量|createLinearModelElement
+temporalRuntimeSha256|获得实际编译时序运行时身份|调用并比较精确 artifact identity 的 runtimeSha256|不证明历史顺序或泛化质量|createGRUModelElement
+IpcElement|本地 Unix socket/Windows named pipe 的有界请求|配置 NetworkLimits，request 受信 endpoint/payload/signal；验证完整长度帧|无服务端框架、复用/重试或认证|ipcWorkflowTransport
+TcpElement|有界可信 TCP 字节流|connect 后 send/receive 按业务 framing 累积，null 表示 EOF，finally close|不是消息协议或远端收据；无自动重试|WebSocketElement
+UdpElement|有界 IPv4 数据报|bind（默认 loopback）、send/receive，检查 dropped 计数并 finally close|不保证送达、顺序或重传|TcpElement
+WebSocketElement|可信 WS/WSS 有界客户端|connect/send/receive；正常关闭先排空已收消息；finally close|无自动重连/远端收据，解码后才查输入界|TcpElement
+ipcWorkflowTransport|将 IPC 请求承载为结构化 WorkflowTransport|传 IpcElement/endpoint，给 ExternalWorkflowElement 使用；验证远端关联回复|无 SDK 依赖，不解释 Workflow 或赋权|httpWorkflowTransport
+findRuleConflicts|查找重叠且输出不同的有限决策行|传明确 rows/maxRows，检查冲突并由业务修订|不自动解决优先级或任意表达式|matchDecisionRows
+matchDecisionRows|对真实标量 facts 匹配有限合取规则|传 rows/facts/limit，返回所有匹配并由业务消解|不自动选第一条、不执行操作|findRuleConflicts
+planDependencies|有限任务 DAG 拓扑和关键路径|传任务及边额度，处理循环/外部依赖拒绝，读取层及 earliest start|不处理资源争用；需要时用 schedule|solveResourceSchedule
+solveAssignment|小规模精确一对一最小成本分配|传任务和 limits，遗漏边禁止；校验 COMPLETE 的合法分配，UNKNOWN 保留预算不足|不适用于通用容量、多资源或无界搜索|solveResourceSchedule
+solveResourceSchedule|小规模独占资源、前序、时段的最短完成时间|传 input/limits，独立验证任务与关闭时段，区分 UNKNOWN/REJECT|不是通用领域验证器，不执行实际调度效果|planDependencies
+chunkText|按 grapheme 分割文本并保留 UTF-16 偏移|配置 maxGraphemes/overlap/byte/chunk 限制，使用原文 offsets 关联证据|不是词/token 分词或语义段落|normalizeText
+normalizeText|NFC 及换行规范化|normalizeText('a\\r\\nb')；保留原始值用于审计|不做语言折叠、翻译、大小写推断|chunkText
+textSimilarity|有限 grapheme 编辑距离|textSimilarity('cat','cut')，限制 maxCells，使用 distance/similarity 做轻量比对|不是语义等价、翻译或概率|cosineSimilarity

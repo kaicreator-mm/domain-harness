@@ -1,0 +1,14 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-document",
+  "entries": [
+    {
+      "skillId": "dh-ext-document-document-element",
+      "package": "@kaicreator/dh-ext-document",
+      "symbol": "DocumentElement",
+      "description": "读取受信文档的有限结构化文本",
+      "path": "skills/document-element/SKILL.md"
+    }
+  ]
+}

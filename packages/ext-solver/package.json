@@ -15,7 +15,8 @@
   "files": [
     "dist",
     "README.md",
-    "SKILL.md"
+    "SKILL.md",
+    "skills"
   ],
   "dependencies": {
     "@kaicreator/domain-harness": "0.11.11"

@@ -1,0 +1,21 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-rule",
+  "entries": [
+    {
+      "skillId": "dh-ext-rule-find-rule-conflicts",
+      "package": "@kaicreator/dh-ext-rule",
+      "symbol": "findRuleConflicts",
+      "description": "查找重叠且输出不同的有限决策行",
+      "path": "skills/find-rule-conflicts/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-rule-match-decision-rows",
+      "package": "@kaicreator/dh-ext-rule",
+      "symbol": "matchDecisionRows",
+      "description": "对真实标量 facts 匹配有限合取规则",
+      "path": "skills/match-decision-rows/SKILL.md"
+    }
+  ]
+}

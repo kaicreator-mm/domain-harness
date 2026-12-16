@@ -1,0 +1,350 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/domain-harness",
+  "entries": [
+    {
+      "skillId": "dh-core-kernel-lifecycle",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "KernelLifecycle",
+      "description": "启动静态 Core Package，按既定 Order 进入，逆序退出",
+      "path": "references/components/kernel-lifecycle/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-workflow-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowElement",
+      "description": "声明应用自有可复用 Workflow 合同",
+      "path": "references/components/workflow-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-x-state-workflow-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "XStateWorkflowElement",
+      "description": "把真实 XState v5 actor logic 接入标准 Workflow",
+      "path": "references/components/x-state-workflow-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-json-reader",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "JsonReader",
+      "description": "复用 JSON 读取/序列化组件",
+      "path": "references/components/json-reader/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-yaml-reader",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "YamlReader",
+      "description": "复用有界 YAML 文本转换",
+      "path": "references/components/yaml-reader/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-read-json",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "readJson",
+      "description": "一次性 JSON 文本解析",
+      "path": "references/components/read-json/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-read-yaml",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "readYaml",
+      "description": "一次性 YAML 文本解析",
+      "path": "references/components/read-yaml/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-write-json",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "writeJson",
+      "description": "纯 JSON 文本序列化",
+      "path": "references/components/write-json/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-write-yaml",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "writeYaml",
+      "description": "纯 YAML 文本序列化",
+      "path": "references/components/write-yaml/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-native-workflow-context",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "NativeWorkflowContext",
+      "description": "在实际根中组合子调用并共享预算",
+      "path": "references/components/native-workflow-context/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-standard-workflow-session",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "StandardWorkflowSession",
+      "description": "创建一次原生根任务会话",
+      "path": "references/components/standard-workflow-session/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-route-workflow-outcome",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "routeWorkflowOutcome",
+      "description": "穷尽路由六类 Workflow 结果",
+      "path": "references/components/route-workflow-outcome/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-run-recognition-handling",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runRecognitionHandling",
+      "description": "同根的识别→处理两阶段",
+      "path": "references/components/run-recognition-handling/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-bounded-query-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "BoundedQueryElement",
+      "description": "有限集合的可信同步过滤",
+      "path": "references/components/bounded-query-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-sq-lite-database-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "SQLiteDatabaseElement",
+      "description": "本地真实关系库查询和事务",
+      "path": "references/components/sq-lite-database-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-sq-lite-database-error",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "SQLiteDatabaseError",
+      "description": "诊断脱敏 SQLite 错误",
+      "path": "references/components/sq-lite-database-error/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-vector-query-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "VectorQueryElement",
+      "description": "内存有界向量 Top-K",
+      "path": "references/components/vector-query-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-graph-query-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "GraphQueryElement",
+      "description": "有向类型图有限 BFS",
+      "path": "references/components/graph-query-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-bounded-expression-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "BoundedExpressionElement",
+      "description": "有限纯 JSON 表达式计算",
+      "path": "references/components/bounded-expression-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-cli-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "CliElement",
+      "description": "执行受信前台命令",
+      "path": "references/components/cli-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-http-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "HttpElement",
+      "description": "有界可信 HTTP 请求",
+      "path": "references/components/http-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-interaction-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "InteractionElement",
+      "description": "单个逻辑意图的交互状态",
+      "path": "references/components/interaction-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-resolve-evidence",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "resolveEvidence",
+      "description": "组织当前证据的已确定/冲突/缺失",
+      "path": "references/components/resolve-evidence/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-invalidate-evidence",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "invalidateEvidence",
+      "description": "按变化及显式依赖失效证据",
+      "path": "references/components/invalidate-evidence/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-select-next-decision",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "selectNextDecision",
+      "description": "依据当前证据选择必要决策",
+      "path": "references/components/select-next-decision/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-prepare-candidates",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "prepareCandidates",
+      "description": "准备可比较的有限领域候选",
+      "path": "references/components/prepare-candidates/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-clarification-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ClarificationElement",
+      "description": "准备一次不可变澄清",
+      "path": "references/components/clarification-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-run-interactive-recognition-handling",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runInteractiveRecognitionHandling",
+      "description": "同根识别分析、澄清及处理",
+      "path": "references/components/run-interactive-recognition-handling/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-create-workflow-slot",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "createWorkflowSlot",
+      "description": "创建不可伪造的类型化槽位能力",
+      "path": "references/components/create-workflow-slot/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-bind-workflow-function",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "bindWorkflowFunction",
+      "description": "绑定真实原生函数与类型化槽",
+      "path": "references/components/bind-workflow-function/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-bind-workflow-region",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "bindWorkflowRegion",
+      "description": "绑定可信子区域工厂",
+      "path": "references/components/bind-workflow-region/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-run-workflow-region",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runWorkflowRegion",
+      "description": "执行有界原生可调整区域",
+      "path": "references/components/run-workflow-region/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-model-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ModelElement",
+      "description": "受控单轮模型生成",
+      "path": "references/components/model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-client-workflow-store-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ClientWorkflowStoreElement",
+      "description": "打开本地受信持久 Workflow store",
+      "path": "references/components/client-workflow-store-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-durable-workflow-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "DurableWorkflowElement",
+      "description": "持久 Run 启动、恢复、等待与结果",
+      "path": "references/components/durable-workflow-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-workflow-memory-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowMemoryElement",
+      "description": "作用域内类型化记忆",
+      "path": "references/components/workflow-memory-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-durable-rebind-manifest",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "DurableRebindManifest",
+      "description": "受信持久定义重新绑定清单",
+      "path": "references/components/durable-rebind-manifest/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-default-durable-store-limits",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "defaultDurableStoreLimits",
+      "description": "获取持久存储初始限制",
+      "path": "references/components/default-durable-store-limits/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-execute-durable-operation",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "executeDurableOperation",
+      "description": "持久任务中的实际外部效果",
+      "path": "references/components/execute-durable-operation/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-validate-artifact-reference",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "validateArtifactReference",
+      "description": "使用前核验真实外部工件",
+      "path": "references/components/validate-artifact-reference/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-select-memory-context",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "selectMemoryContext",
+      "description": "按显式选择获取有限记忆上下文",
+      "path": "references/components/select-memory-context/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-compact-memory-context",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "compactMemoryContext",
+      "description": "重新读取已签发引用压缩上下文",
+      "path": "references/components/compact-memory-context/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-validate-memory-artifact",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "validateMemoryArtifact",
+      "description": "核验记忆投影引用的外部工件",
+      "path": "references/components/validate-memory-artifact/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-assemble-memory-model-request",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "assembleMemoryModelRequest",
+      "description": "由已验证当前记忆组装模型请求",
+      "path": "references/components/assemble-memory-model-request/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-generate-memory-model",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "generateMemoryModel",
+      "description": "执行由真实记忆准备的单轮模型",
+      "path": "references/components/generate-memory-model/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-typed-decision-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "TypedDecisionElement",
+      "description": "有界非对话类型化决策",
+      "path": "references/components/typed-decision-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-workflow-endpoint-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowEndpointElement",
+      "description": "可信宿主中的独立外部 Workflow 入口",
+      "path": "references/components/workflow-endpoint-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-external-workflow-element",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ExternalWorkflowElement",
+      "description": "父任务调用独立外部 Workflow",
+      "path": "references/components/external-workflow-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-core-http-workflow-transport",
+      "package": "@kaicreator/domain-harness",
+      "symbol": "httpWorkflowTransport",
+      "description": "使用 HttpElement 承载 WorkflowTransport",
+      "path": "references/components/http-workflow-transport/SKILL.md"
+    }
+  ]
+}

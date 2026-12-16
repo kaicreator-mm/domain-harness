@@ -15,7 +15,8 @@
   "files": [
     "dist",
     "README.md",
-    "SKILL.md"
+    "SKILL.md",
+    "skills"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",

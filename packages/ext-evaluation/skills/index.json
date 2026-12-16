@@ -1,0 +1,21 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-evaluation",
+  "entries": [
+    {
+      "skillId": "dh-ext-evaluation-classification-metrics",
+      "package": "@kaicreator/dh-ext-evaluation",
+      "symbol": "classificationMetrics",
+      "description": "评估已配对分类标签",
+      "path": "skills/classification-metrics/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-evaluation-split-dataset",
+      "package": "@kaicreator/dh-ext-evaluation",
+      "symbol": "splitDataset",
+      "description": "按场景族确定性分割",
+      "path": "skills/split-dataset/SKILL.md"
+    }
+  ]
+}

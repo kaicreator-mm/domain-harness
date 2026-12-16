@@ -1,0 +1,42 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-network",
+  "entries": [
+    {
+      "skillId": "dh-ext-network-ipc-element",
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "IpcElement",
+      "description": "本地 Unix socket/Windows named pipe 的有界请求",
+      "path": "skills/ipc-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-network-tcp-element",
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "TcpElement",
+      "description": "有界可信 TCP 字节流",
+      "path": "skills/tcp-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-network-udp-element",
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "UdpElement",
+      "description": "有界 IPv4 数据报",
+      "path": "skills/udp-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-network-web-socket-element",
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "WebSocketElement",
+      "description": "可信 WS/WSS 有界客户端",
+      "path": "skills/web-socket-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-network-ipc-workflow-transport",
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "ipcWorkflowTransport",
+      "description": "将 IPC 请求承载为结构化 WorkflowTransport",
+      "path": "skills/ipc-workflow-transport/SKILL.md"
+    }
+  ]
+}

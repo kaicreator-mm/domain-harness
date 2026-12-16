@@ -1,0 +1,28 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-solver",
+  "entries": [
+    {
+      "skillId": "dh-ext-solver-plan-dependencies",
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "planDependencies",
+      "description": "有限任务 DAG 拓扑和关键路径",
+      "path": "skills/plan-dependencies/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-solver-solve-assignment",
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "solveAssignment",
+      "description": "小规模精确一对一最小成本分配",
+      "path": "skills/solve-assignment/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-solver-solve-resource-schedule",
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "solveResourceSchedule",
+      "description": "小规模独占资源、前序、时段的最短完成时间",
+      "path": "skills/solve-resource-schedule/SKILL.md"
+    }
+  ]
+}

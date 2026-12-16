@@ -1,0 +1,14 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-asset",
+  "entries": [
+    {
+      "skillId": "dh-ext-asset-candidate-asset-element",
+      "package": "@kaicreator/dh-ext-asset",
+      "symbol": "CandidateAssetElement",
+      "description": "不可变候选资产与未来选择",
+      "path": "skills/candidate-asset-element/SKILL.md"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-model",
+  "entries": [
+    {
+      "skillId": "dh-ext-model-cli-decision-adapter",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "CliDecisionAdapter",
+      "description": "可信本地命令的类型化模型适配",
+      "path": "skills/cli-decision-adapter/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-cli-knn-regressor",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "CliKnnRegressor",
+      "description": "通过实际 sklearn 外部进程做回归",
+      "path": "skills/cli-knn-regressor/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-embedding-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "EmbeddingElement",
+      "description": "实际 HTTPS 文本向量",
+      "path": "skills/embedding-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-embedding-rank-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "EmbeddingRankElement",
+      "description": "用真实向量对文本候选排序",
+      "path": "skills/embedding-rank-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-http-embedding-decision-adapter",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "HttpEmbeddingDecisionAdapter",
+      "description": "非对话 embedding 候选决策",
+      "path": "skills/http-embedding-decision-adapter/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-specialized-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "SpecializedModelElement",
+      "description": "精确资产与受控 native DM1 推理",
+      "path": "skills/specialized-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-specialized-model-role",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "SpecializedModelRole",
+      "description": "将专项预测映射为类型化业务辅助角色",
+      "path": "skills/specialized-model-role/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-adaptive-input-digest",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "adaptiveInputDigest",
+      "description": "冻结自适应输入的规范化摘要",
+      "path": "skills/adaptive-input-digest/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-adaptive-route-ref",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "adaptiveRouteRef",
+      "description": "固定完整候选路线身份",
+      "path": "skills/adaptive-route-ref/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-cosine-similarity",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "cosineSimilarity",
+      "description": "有限数值向量余弦相似度",
+      "path": "skills/cosine-similarity/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-cart-policy-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createCartPolicyModelElement",
+      "description": "加载返回候选或弃权的 CART 策略",
+      "path": "skills/create-cart-policy-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-decision-tree-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createDecisionTreeModelElement",
+      "description": "加载数值树专项模型",
+      "path": "skills/create-decision-tree-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-deep-sets-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createDeepSetsModelElement",
+      "description": "加载 DeepSets 集合模型",
+      "path": "skills/create-deep-sets-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-evaluation-role",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createEvaluationRole",
+      "description": "将专项模型用于辅助评价",
+      "path": "skills/create-evaluation-role/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-gbdt-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGBDTModelElement",
+      "description": "加载梯度提升树数值模型",
+      "path": "skills/create-gbdt-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-gnn-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGNNModelElement",
+      "description": "加载图关系候选评分模型",
+      "path": "skills/create-gnn-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-gru-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGRUModelElement",
+      "description": "加载 GRU 时序专项模型",
+      "path": "skills/create-gru-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-linear-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createLinearModelElement",
+      "description": "加载线性或 logistic 轻量专项模型",
+      "path": "skills/create-linear-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-mlp-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createMLPModelElement",
+      "description": "加载稠密 MLP 表格模型",
+      "path": "skills/create-mlp-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-operator-role",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createOperatorRole",
+      "description": "专项预测作为算子结果",
+      "path": "skills/create-operator-role/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-policy-role",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createPolicyRole",
+      "description": "专项预测映射有限合法决策",
+      "path": "skills/create-policy-role/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-random-forest-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createRandomForestModelElement",
+      "description": "加载随机森林数值模型",
+      "path": "skills/create-random-forest-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-set-mlp-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createSetMLPModelElement",
+      "description": "加载集合逐候选 MLP 评分",
+      "path": "skills/create-set-mlp-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-simulation-role",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createSimulationRole",
+      "description": "专项模型作为辅助动态模拟",
+      "path": "skills/create-simulation-role/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-state-estimation-role",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createStateEstimationRole",
+      "description": "专项模型作为状态估计",
+      "path": "skills/create-state-estimation-role/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-create-tcn-model-element",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createTCNModelElement",
+      "description": "加载时序卷积专项模型",
+      "path": "skills/create-tcn-model-element/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-execute-adaptive-plan",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "executeAdaptivePlan",
+      "description": "实际执行已固定的自适应路线",
+      "path": "skills/execute-adaptive-plan/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-pin-adaptive-derivation",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveDerivation",
+      "description": "固定由实际反馈触发的外部派生请求",
+      "path": "skills/pin-adaptive-derivation/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-pin-adaptive-feedback",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveFeedback",
+      "description": "固定真实运行的反馈回执",
+      "path": "skills/pin-adaptive-feedback/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-pin-adaptive-manifest",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveManifest",
+      "description": "固定适用候选及校准证据",
+      "path": "skills/pin-adaptive-manifest/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-pin-adaptive-plan",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptivePlan",
+      "description": "固定输入及有界路线",
+      "path": "skills/pin-adaptive-plan/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-pin-adaptive-profile",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveProfile",
+      "description": "固定领域自适应合同",
+      "path": "skills/pin-adaptive-profile/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-rank-vectors",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "rankVectors",
+      "description": "有限精确余弦排序",
+      "path": "skills/rank-vectors/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-relational-runtime-sha256",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "relationalRuntimeSha256",
+      "description": "获得实际编译关系模型运行时身份",
+      "path": "skills/relational-runtime-sha256/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-select-adaptive-plan",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "selectAdaptivePlan",
+      "description": "从完整校准路线选择有界方案",
+      "path": "skills/select-adaptive-plan/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-tabular-runtime-sha256",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "tabularRuntimeSha256",
+      "description": "获得实际编译表格模型运行时身份",
+      "path": "skills/tabular-runtime-sha256/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-model-temporal-runtime-sha256",
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "temporalRuntimeSha256",
+      "description": "获得实际编译时序运行时身份",
+      "path": "skills/temporal-runtime-sha256/SKILL.md"
+    }
+  ]
+}

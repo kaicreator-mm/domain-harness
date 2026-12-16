@@ -16,7 +16,8 @@
     "dist",
     "README.md",
     "SKILL.md",
-    "python"
+    "python",
+    "skills"
   ],
   "dependencies": {
     "@kaicreator/domain-harness": "0.11.11"

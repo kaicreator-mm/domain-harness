@@ -1,0 +1,63 @@
+{
+  "schema": "dh-component-skills/v1",
+  "version": "0.11.11",
+  "package": "@kaicreator/dh-ext-data",
+  "entries": [
+    {
+      "skillId": "dh-ext-data-aggregate-groups",
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "aggregateGroups",
+      "description": "按明确组键汇总有限数值",
+      "path": "skills/aggregate-groups/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-data-content-fingerprint",
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "contentFingerprint",
+      "description": "对受信普通值生成稳定内容摘要",
+      "path": "skills/content-fingerprint/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-data-diff-records",
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "diffRecords",
+      "description": "对唯一键记录比较新增删除改变",
+      "path": "skills/diff-records/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-data-file-fingerprint",
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "fileFingerprint",
+      "description": "读取真实普通文件的有限摘要",
+      "path": "skills/file-fingerprint/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-data-format-csv",
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "formatCsv",
+      "description": "有限字符串二维数组转 CSV",
+      "path": "skills/format-csv/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-data-parse-csv",
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "parseCsv",
+      "description": "解析有限 CSV 文本",
+      "path": "skills/parse-csv/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-data-summarize-numbers",
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "summarizeNumbers",
+      "description": "有限有限值数列描述统计",
+      "path": "skills/summarize-numbers/SKILL.md"
+    },
+    {
+      "skillId": "dh-ext-data-validate-record",
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "validateRecord",
+      "description": "验证明确平坦标量字段",
+      "path": "skills/validate-record/SKILL.md"
+    }
+  ]
+}
