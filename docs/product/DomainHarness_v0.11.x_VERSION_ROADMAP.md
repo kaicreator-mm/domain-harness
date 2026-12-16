@@ -1,3 +1,11 @@
+<!-- DH_V011X_R4_CANONICAL_CURRENT_INDEX -->
+# CURRENT · 0.11.x R4 最终收官（2026-12-16）
+STATUS=R4_ACTIVE_SCOPED_ENGINEERING; R1_R2_R3=20/20; R4=Z01_SCOPED_INVENTORY
+MASTER=#1563; VERSION=#1848; R4=#1924; ADS=4.18.0
+[当前唯一系列交付索引](./v0.11.11/r4/z01/README.md) · [实际清单](./v0.11.11/r4/z01/series-inventory.json) · [R4 设计](./DomainHarness_v0.11.11_R4_FINAL_CONSOLIDATION.md) · [DAG](./DomainHarness_v0.11.11_R4_FINAL_CONSOLIDATION_TASK_DAG.json)
+0.11.0–0.11.10 限定成果及 .11/.12 合并义务均继承；R3 已按 Owner 暂缓最终 CI 工程收尾。R4 统一交付、115 组件 Skills、60 模型资产、实用消费和经验化，不新增版本/引擎或模型训练。#1923 暂缓且保留发布要求，#1876/#1887/#1499 保留各自义务。仅 Z06 最终接受后同步 version/v0.11.x。不发布。以下历史 CURRENT/候选状态保留追溯，由本索引及主 Issue 最新收据解释，不重开旧范围。
+<!-- /DH_V011X_R4_CANONICAL_CURRENT_INDEX -->
+
 <!-- DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
 # CURRENT · 0.11.x 唯一剩余版本索引（2026-12-15）
 PROJECT_MASTER=#1563

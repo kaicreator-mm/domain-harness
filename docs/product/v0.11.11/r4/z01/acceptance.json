@@ -1,0 +1,50 @@
+{
+  "schema": "dh-v01111-r4-z01-acceptance/v1",
+  "status": "ACCEPT_SCOPED_SERIES_INVENTORY",
+  "base": "89ce371effd4bbff5d85c764004ed32507c18239",
+  "verification": {
+    "nativeDAG": "26 nodes/31 edges; prior20 closed; job_01M9YA16C900C7MD90VNA8BHWH PASS",
+    "actualManifestFiles": 13,
+    "runtimeValues": 115,
+    "baselineMatching": 115,
+    "modelAssets": 60,
+    "originalUnrecovered": 2,
+    "stageEntries": 13,
+    "ancestryChecks": 4,
+    "codeChanged": false,
+    "fullCI": "DEFERRED #1923"
+  },
+  "attempts": [
+    {
+      "id": "R4-ACT-01",
+      "result": "PASS scoped controller design readiness; 115 unique coverage entries"
+    },
+    {
+      "id": "R4-ACT-02",
+      "result": "Transient UNKNOWN ref update; readback unchanged and same expected-SHA retry succeeded"
+    },
+    {
+      "id": "R4-ACT-03",
+      "job": "job_01M9YA16C900C7MD90VNA8BHWH",
+      "result": "PASS native DAG 26/31"
+    },
+    {
+      "id": "Z01-01",
+      "result": "PASS historical receipts and actual open/closed issue distinction, branch ancestry checks"
+    },
+    {
+      "id": "Z01-02",
+      "result": "PASS connector exact 13 manifests, current root symbols, 58+2 model inventory; large batch tool call exceeded limit, no write; recovered exact worktree and repeated metadata-only inventory"
+    },
+    {
+      "id": "Z01-03",
+      "job": "job_01M9YA660N00BPVSGP7W96M17E",
+      "result": "PASS exact frozen worktree recovery; local git blob readback and deterministic inventory"
+    }
+  ],
+  "limitations": [
+    "Inventory evidence, not new install/CI/model quality; R3 prior engineering evidence only.",
+    "Historical CI applies to original tested head, not current head. No new Skill leaves, training, code change or release. Full CI #1923 deferred."
+  ],
+  "remaining": "Z02/Z03/Z05 ready after closure; final branch sync and stage/master closeout Z06"
+}

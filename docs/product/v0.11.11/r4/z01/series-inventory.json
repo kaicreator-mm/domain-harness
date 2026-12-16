@@ -1,0 +1,698 @@
+{
+  "schema": "dh-v011x-r4-z01-series-inventory/v1",
+  "status": "ACCEPT_SCOPED_CANONICAL_INVENTORY",
+  "base": {
+    "head": "89ce371effd4bbff5d85c764004ed32507c18239",
+    "tree": "d34f599ceca7d9a8d95b23ca5af0c5b85c447968",
+    "r3": "82885b6f39619fc9303d01febec701bbdf3e653a"
+  },
+  "sourcePins": [
+    {
+      "path": "packages/domain-harness/src/index.ts",
+      "blob": "8f7e8fb435feec6ff2aab8393d2a293a53389a53"
+    },
+    {
+      "path": "docs/engineering/DomainHarness_EXT_CAPABILITIES.json",
+      "blob": "48658fb0cf4912f766fada412fc0f744dbde52d9"
+    },
+    {
+      "path": "docs/product/v0.11.11/r4/component-skill-baseline.json",
+      "blob": "44dac4d554c82e527a94ea5f967f964a5df82cf7"
+    },
+    {
+      "path": "docs/product/DomainHarness_v0.11.x_VERSION_ROADMAP.md",
+      "blob": "939748c91d2faa5bd879b10d11bbf15b587fd65c"
+    },
+    {
+      "path": "docs/specs/domain-harness/README.md",
+      "blob": "01b386c4a9e8416c26e55765620bdda17c211950"
+    },
+    {
+      "path": "docs/architecture/DomainHarness_v0.11.x_STANDARD_ELEMENT_CATALOG.md",
+      "blob": "edc701196dc9da3b6340a425106b35715a12f497"
+    },
+    {
+      "path": "scripts/sdk-capability-expectations.mjs",
+      "blob": "b2a1df7bddafc0e11e902e3f7786b596dd6e9e4b"
+    },
+    {
+      "path": "docs/product/DomainHarness_v0.11.9_DELIVERY.md",
+      "blob": "d0cfdc9dbb31244ab5961f1fc26c86046318059b"
+    },
+    {
+      "path": "examples/evolution/v01111/dm1/pool/manifest.json",
+      "blob": "dc5bf15b1b7a6b73e686a150fd85a109ad2dccbb"
+    },
+    {
+      "path": "examples/evolution/v01111/dm1/adaptive/derivation/registry.json",
+      "blob": "9c31f8f31faf16b83bb9ab65d69ec2e9734e55e7"
+    },
+    {
+      "path": "docs/product/v0.11.11/r3/ac05/preflight.json",
+      "blob": "3a2b5fe9a13243190714441f6b67de73185bc3cf"
+    }
+  ],
+  "branches": {
+    "active": "implementation/v0.11.11-evolution-ready-sdk",
+    "finalTrain": "version/v0.11.x",
+    "trainObserved": "b3549658983d9b8473a85043856532fd4a7c0233",
+    "mainObserved": "b1b2c182c1cb49c1b63b1efaf57ff9132d9cf4b0",
+    "ancestorChecks": [
+      {
+        "ref": "version/v0.11.x",
+        "ahead": 1194,
+        "behind": 0
+      },
+      {
+        "ref": "main",
+        "ahead": 1993,
+        "behind": 0
+      },
+      {
+        "ref": "0.11.9 accepted head",
+        "ahead": 1127,
+        "behind": 0
+      },
+      {
+        "ref": "0.11.10 accepted head",
+        "ahead": 69,
+        "behind": 0
+      }
+    ],
+    "promotion": "Z06 only, recheck actual ancestry and CAS; no main/tag/npm"
+  },
+  "stages": [
+    {
+      "version": "0.11.0",
+      "issue": 1564,
+      "issueStateObserved": "open",
+      "engineeringStatus": "COMPLETED_SCOPED_FOUNDATION",
+      "historicalSource": "3bbeb0edaba3cbac762371e4b2632defa4255308",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1564",
+      "historicalCI": 2857,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.1",
+      "issue": 1605,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "COMPLETED_SCOPED",
+      "historicalSource": "9f53c6e17d7a854fb57b2e1232702af15e6defe8",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/pull/1663",
+      "historicalCI": 2979,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.2",
+      "issue": 1612,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "COMPLETED_SCOPED",
+      "historicalSource": "18384259e36ba56d937416ed5262bac1de6689ae",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1718#issuecomment-7141467905",
+      "historicalCI": 3184,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.3",
+      "issue": 1613,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "COMPLETED_SCOPED",
+      "historicalSource": "997164e342e6b3743b77e572bcf0e562b9014ceb",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1757#issuecomment-7187812722",
+      "historicalCI": 3213,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.4",
+      "issue": 1614,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "TRANSFERRED_TO_0.11.2",
+      "historicalSource": null,
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1614",
+      "historicalCI": null,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.5",
+      "issue": 1615,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "COMPLETED_SCOPED",
+      "historicalSource": "fed5cae3a88551f498c451bc21e9c60e4402fda3",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1615#issuecomment-7240604721",
+      "historicalCI": 3296,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.6",
+      "issue": 1616,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "COMPLETED_SCOPED",
+      "historicalSource": "b5b04c138fada124df53ac696ca39d8248f47254",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1839#issuecomment-7335884733",
+      "historicalCI": 3332,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.7",
+      "issue": 1617,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "COMPLETED_SCOPED",
+      "historicalSource": "95694b7dc1cd74541bfa893df336dc527e6ab2bc",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1617#issuecomment-7380989531",
+      "historicalCI": null,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.8",
+      "issue": 1618,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "COMPLETED_SCOPED",
+      "historicalSource": "b3549658983d9b8473a85043856532fd4a7c0233",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1618#issuecomment-7392873918",
+      "historicalCI": 3431,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.9",
+      "issue": 1619,
+      "issueStateObserved": "open",
+      "engineeringStatus": "COMPLETED_SCOPED_DEVELOPMENT",
+      "historicalSource": "4caf08ac99cb22d79f4063510aa250bca7fe356b",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1854#issuecomment-7432639615",
+      "historicalCI": 3481,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.10",
+      "issue": 1847,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "COMPLETED_SCOPED_RESEARCH_ENGINEERING",
+      "historicalSource": "2c183f5c41436f9d66708796cab246e54585647c",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7709026089",
+      "historicalCI": 3487,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "0.11.11",
+      "issue": 1848,
+      "issueStateObserved": "open",
+      "engineeringStatus": "R1_R2_R3_20_OF_20_SCOPED_R4_ACTIVE",
+      "historicalSource": "82885b6f39619fc9303d01febec701bbdf3e653a",
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1848#issuecomment-7756503801",
+      "historicalCI": null,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    },
+    {
+      "version": "original 0.11.12",
+      "issue": 1849,
+      "issueStateObserved": "closed",
+      "engineeringStatus": "SCOPE_TRANSFERRED_TO_0.11.11",
+      "historicalSource": null,
+      "receipt": "https://github.com/kaicreator-mm/domain-harness/issues/1849",
+      "historicalCI": null,
+      "ciAppliesOnlyToOriginalTestedHead": true
+    }
+  ],
+  "packages": [
+    {
+      "package": "@kaicreator/domain-harness",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/domain-harness/package.json",
+        "blob": "d191e6db63b618a7fe1c813ce77e3d358e9e8bd0"
+      },
+      "root": ".",
+      "runtimeValues": 49,
+      "symbols": [
+        "BoundedExpressionElement",
+        "BoundedQueryElement",
+        "ClarificationElement",
+        "CliElement",
+        "ClientWorkflowStoreElement",
+        "DurableRebindManifest",
+        "DurableWorkflowElement",
+        "ExternalWorkflowElement",
+        "GraphQueryElement",
+        "HttpElement",
+        "InteractionElement",
+        "JsonReader",
+        "KernelLifecycle",
+        "ModelElement",
+        "NativeWorkflowContext",
+        "SQLiteDatabaseElement",
+        "SQLiteDatabaseError",
+        "StandardWorkflowSession",
+        "TypedDecisionElement",
+        "VectorQueryElement",
+        "WorkflowElement",
+        "WorkflowEndpointElement",
+        "WorkflowMemoryElement",
+        "XStateWorkflowElement",
+        "YamlReader",
+        "assembleMemoryModelRequest",
+        "bindWorkflowFunction",
+        "bindWorkflowRegion",
+        "compactMemoryContext",
+        "createWorkflowSlot",
+        "defaultDurableStoreLimits",
+        "executeDurableOperation",
+        "generateMemoryModel",
+        "httpWorkflowTransport",
+        "invalidateEvidence",
+        "prepareCandidates",
+        "readJson",
+        "readYaml",
+        "resolveEvidence",
+        "routeWorkflowOutcome",
+        "runInteractiveRecognitionHandling",
+        "runRecognitionHandling",
+        "runWorkflowRegion",
+        "selectMemoryContext",
+        "selectNextDecision",
+        "validateArtifactReference",
+        "validateMemoryArtifact",
+        "writeJson",
+        "writeYaml"
+      ],
+      "dependencies": {
+        "@photostructure/sqlite": "2.5.0",
+        "xstate": "5.33.2-dh.1",
+        "yaml": "2.9.1"
+      },
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "skills/domain-harness-spec",
+        "vendor"
+      ],
+      "componentSkillsRequired": 49,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-asset",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-asset/package.json",
+        "blob": "5582c2f9d6cab931cfa72281ca6df8cf71fd7ce0"
+      },
+      "root": ".",
+      "runtimeValues": 1,
+      "symbols": [
+        "CandidateAssetElement"
+      ],
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11",
+        "@kaicreator/dh-ext-data": "0.11.11"
+      },
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 1,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-data/package.json",
+        "blob": "42147a6aa492518f8c3a952faa8983350ca65779"
+      },
+      "root": ".",
+      "runtimeValues": 8,
+      "symbols": [
+        "aggregateGroups",
+        "contentFingerprint",
+        "diffRecords",
+        "fileFingerprint",
+        "formatCsv",
+        "parseCsv",
+        "summarizeNumbers",
+        "validateRecord"
+      ],
+      "dependencies": {},
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 8,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-document",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-document/package.json",
+        "blob": "b9ce937251779b4ec656539dac74b38fdf29f495"
+      },
+      "root": ".",
+      "runtimeValues": 1,
+      "symbols": [
+        "DocumentElement"
+      ],
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md",
+        "python"
+      ],
+      "componentSkillsRequired": 1,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-evaluation",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-evaluation/package.json",
+        "blob": "76994b85cd797e3fd2238c16ea612aabbacd17a5"
+      },
+      "root": ".",
+      "runtimeValues": 2,
+      "symbols": [
+        "classificationMetrics",
+        "splitDataset"
+      ],
+      "dependencies": {},
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 2,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-evidence",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-evidence/package.json",
+        "blob": "eb5ae5eb430b679634cab15faf0052129ecc43df"
+      },
+      "root": ".",
+      "runtimeValues": 1,
+      "symbols": [
+        "SourceEvidenceElement"
+      ],
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11",
+        "@kaicreator/dh-ext-data": "0.11.11"
+      },
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 1,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-knowledge",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-knowledge/package.json",
+        "blob": "7adcc470a14955135cb802c67dcfa4ea4d0aaf22"
+      },
+      "root": ".",
+      "runtimeValues": 2,
+      "symbols": [
+        "LexicalSearchElement",
+        "fuseRankings"
+      ],
+      "dependencies": {},
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 2,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-media",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-media/package.json",
+        "blob": "680938c68c82b9fc5d3dfa2c4b2c1a2341aee474"
+      },
+      "root": ".",
+      "runtimeValues": 1,
+      "symbols": [
+        "MediaElement"
+      ],
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 1,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-model/package.json",
+        "blob": "9510f5114cbb9a5d532964898b12e7579fd828b7"
+      },
+      "root": ".",
+      "runtimeValues": 37,
+      "symbols": [
+        "CliDecisionAdapter",
+        "CliKnnRegressor",
+        "EmbeddingElement",
+        "EmbeddingRankElement",
+        "HttpEmbeddingDecisionAdapter",
+        "SpecializedModelElement",
+        "SpecializedModelRole",
+        "adaptiveInputDigest",
+        "adaptiveRouteRef",
+        "cosineSimilarity",
+        "createCartPolicyModelElement",
+        "createDecisionTreeModelElement",
+        "createDeepSetsModelElement",
+        "createEvaluationRole",
+        "createGBDTModelElement",
+        "createGNNModelElement",
+        "createGRUModelElement",
+        "createLinearModelElement",
+        "createMLPModelElement",
+        "createOperatorRole",
+        "createPolicyRole",
+        "createRandomForestModelElement",
+        "createSetMLPModelElement",
+        "createSimulationRole",
+        "createStateEstimationRole",
+        "createTCNModelElement",
+        "executeAdaptivePlan",
+        "pinAdaptiveDerivation",
+        "pinAdaptiveFeedback",
+        "pinAdaptiveManifest",
+        "pinAdaptivePlan",
+        "pinAdaptiveProfile",
+        "rankVectors",
+        "relationalRuntimeSha256",
+        "selectAdaptivePlan",
+        "tabularRuntimeSha256",
+        "temporalRuntimeSha256"
+      ],
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md",
+        "python"
+      ],
+      "componentSkillsRequired": 37,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-network/package.json",
+        "blob": "9d14f86253234aacc3ac434d3d1f1430f66e0e75"
+      },
+      "root": ".",
+      "runtimeValues": 5,
+      "symbols": [
+        "IpcElement",
+        "TcpElement",
+        "UdpElement",
+        "WebSocketElement",
+        "ipcWorkflowTransport"
+      ],
+      "dependencies": {},
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 5,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-rule",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-rule/package.json",
+        "blob": "d265a620c7ab073f0f2f8da08fc4e87731177f8d"
+      },
+      "root": ".",
+      "runtimeValues": 2,
+      "symbols": [
+        "findRuleConflicts",
+        "matchDecisionRows"
+      ],
+      "dependencies": {},
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 2,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-solver/package.json",
+        "blob": "d048b451729903a64486d93ef1d9c764f466b78e"
+      },
+      "root": ".",
+      "runtimeValues": 3,
+      "symbols": [
+        "planDependencies",
+        "solveAssignment",
+        "solveResourceSchedule"
+      ],
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.11"
+      },
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 3,
+      "leafStatus": "PENDING_Z02"
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "version": "0.11.11",
+      "manifest": {
+        "path": "packages/ext-text/package.json",
+        "blob": "b13d21e3a1c354c6162a9fbf9bdda002722efc1b"
+      },
+      "root": ".",
+      "runtimeValues": 3,
+      "symbols": [
+        "chunkText",
+        "normalizeText",
+        "textSimilarity"
+      ],
+      "dependencies": {},
+      "packedFiles": [
+        "dist",
+        "README.md",
+        "SKILL.md"
+      ],
+      "componentSkillsRequired": 3,
+      "leafStatus": "PENDING_Z02"
+    }
+  ],
+  "totals": {
+    "packages": 13,
+    "sdkRuntime": 49,
+    "extRuntime": 66,
+    "skillsRequired": 115,
+    "leafImplementation": "PENDING_Z02",
+    "modelAssets": 60,
+    "originalMissing": 2
+  },
+  "assets": {
+    "basePool": {
+      "path": "examples/evolution/v01111/dm1/pool/manifest.json",
+      "blob": "dc5bf15b1b7a6b73e686a150fd85a109ad2dccbb"
+    },
+    "derivedRegistry": {
+      "path": "examples/evolution/v01111/dm1/adaptive/derivation/registry.json",
+      "blob": "9c31f8f31faf16b83bb9ab65d69ec2e9734e55e7"
+    },
+    "available": 60,
+    "historicalPool": 58,
+    "derived": 2,
+    "scope": "actual portable assets, not universal qualification or adoption",
+    "data": "historical simulation inventories and split/admission status; Z03 indexes exact sources; 60000 target not verified",
+    "recipes": "reuse existing; no training"
+  },
+  "authority": {
+    "normative": "docs/specs/domain-harness/README.md",
+    "sdkRoot": "packages/domain-harness/src/index.ts",
+    "extCatalog": "docs/engineering/DomainHarness_EXT_CAPABILITIES.json",
+    "historicalSuperseded": "docs/architecture/DomainHarness_v0.11.x_STANDARD_ELEMENT_CATALOG.md",
+    "coreSkillSource": ".agents/skills/domain-harness-spec/",
+    "componentSkillBaseline": "docs/product/v0.11.11/r4/component-skill-baseline.json"
+  },
+  "remaining": [
+    {
+      "issue": 1923,
+      "state": "open",
+      "disposition": "Final exact CI deferred; release gate; Z06 append latest exact SHA, retain #3500"
+    },
+    {
+      "issue": 1876,
+      "state": "open",
+      "disposition": "20 original research/adoption obligations retained"
+    },
+    {
+      "issue": 1887,
+      "state": "open",
+      "disposition": "Independent quality scope/oracle retained"
+    },
+    {
+      "issue": 1499,
+      "state": "open",
+      "disposition": "Separate DIS qualification"
+    },
+    {
+      "issue": 1564,
+      "state": "open",
+      "disposition": "Foundation accepted scope; stage master reconciliation Z06"
+    },
+    {
+      "issue": 1619,
+      "state": "open",
+      "disposition": ".9 development accepted scope; stage master reconciliation Z06"
+    },
+    {
+      "issue": 1848,
+      "state": "open",
+      "disposition": "R4 remaining tasks"
+    },
+    {
+      "issue": 1563,
+      "state": "open",
+      "disposition": "Series master final Z06"
+    },
+    {
+      "issue": 1849,
+      "state": "closed",
+      "disposition": "Scope transferred; no duplicate implementation"
+    }
+  ],
+  "limitations": [
+    "Inventory evidence, not new install/CI/model quality; R3 prior engineering evidence only.",
+    "Historical CI applies to original tested head, not current head. No new Skill leaves, training, code change or release. Full CI #1923 deferred."
+  ]
+}
