@@ -1,0 +1,297 @@
+{
+  "schema": "dh-r3-derived-candidate-registry/v1",
+  "basePoolManifestSha256": "e675eb8bd0dbda480bb6828b530402f83757a36f9bfd1824e7a115e08013c72a",
+  "historicalPoolAvailable": 58,
+  "newDerivedCandidates": 2,
+  "totalAvailableAssets": 60,
+  "originalUnrecoveredHold": 2,
+  "sourceFreezeSha256": "24330dca54ed835856310049bab0023b36eb39d5f4a63e4f0fe8f53435bd7a70",
+  "entries": [
+    {
+      "identity": {
+        "id": "r3-tabular-risk-linear-3f69953f7412040a",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "6bbd0e83889e6cfaeaa64c06fb3cd4efa646eb877572c376328712677d663948",
+        "artifactSha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "artifact": "assets/r3-tabular-risk-linear-3f69953f7412040a.json",
+      "featureWidth": 4,
+      "profile": {
+        "ref": "2b1d458c432a2d11235d558e607e4fe0b90428c2490bc257a49bff1e42c150e5",
+        "value": {
+          "allowedModelScopes": [
+            "r5.1.dm1.tabular-risk/v1"
+          ],
+          "assessments": [
+            {
+              "aggregation": "full-population",
+              "calibrationSplitSha256": "17051946dcd27044cf8a5477fa3414064311a19aca74feca3575dab574867944",
+              "direction": "min",
+              "id": "policy",
+              "metric": "mean expected legal decision regret",
+              "minCoverage": 1,
+              "outputSchema": "action",
+              "populationCount": 40,
+              "populationSha256": "ba97d26f3acbc7540b7745bc852b8fbe4e7d41654341ff9149dc9f4b06664adf",
+              "role": "policy",
+              "threshold": 1
+            }
+          ],
+          "authorityRef": "89b2104a63ca21ec0f077d0a4687e53e1c1fbcb5da1d5a37fe05047fa741ede2",
+          "budget": {
+            "calls": 8,
+            "steps": 10,
+            "wallMs": 5000,
+            "workUnits": 1000000
+          },
+          "domain": "r5.1.dm1.tabular-risk/v1",
+          "finalAssessment": "policy",
+          "finalRole": "policy",
+          "guardRef": "7f6df9b728ae011e8b469606eb36aca537434f0162b50f33ea40147a76feeb23",
+          "guardWallMs": 5,
+          "guardWorkUnits": 64,
+          "inputSchema": "task",
+          "outputSchema": "action",
+          "projections": [
+            {
+              "id": "historical",
+              "inputSchemas": [
+                "task"
+              ],
+              "outputSchema": "historical-features",
+              "revisionSha256": "4720a17dd0b8e1cfb19aa8785e228b3cdeeb546bc6cbc3a42fffa01de222b1ed",
+              "wallMs": 5,
+              "workUnits": 64
+            },
+            {
+              "id": "derived",
+              "inputSchemas": [
+                "task"
+              ],
+              "outputSchema": "derived-features",
+              "revisionSha256": "3b38404ac34fa321959bbaa3bc63924b73d3e7e85b37f17706a76f35dc074692",
+              "wallMs": 5,
+              "workUnits": 64
+            }
+          ],
+          "recipeRefs": [
+            "6bbd0e83889e6cfaeaa64c06fb3cd4efa646eb877572c376328712677d663948"
+          ],
+          "revision": "ac02-v1"
+        }
+      },
+      "registration": {
+        "ref": "b5860969d8d66815c9e40f2cba45046d5c68167f9fbf5e1b36fdc5a90f0cf287",
+        "value": {
+          "candidates": [
+            {
+              "ref": "88370cd70571d8ac0a0931cbfec18d050b1bc7c1cf70a439e5ce4f84455e38b9",
+              "value": {
+                "assessmentId": "policy",
+                "calibration": {
+                  "assessmentId": "policy",
+                  "covered": 40,
+                  "evidenceRef": "594723ecec5388f0c80a3bb5530c88b8f5ade383cfc0a088e481e8961480e64e",
+                  "measuredWallMs": 1.41942202500001,
+                  "measuredWorkUnits": 524866,
+                  "populationSha256": "ba97d26f3acbc7540b7745bc852b8fbe4e7d41654341ff9149dc9f4b06664adf",
+                  "splitSha256": "17051946dcd27044cf8a5477fa3414064311a19aca74feca3575dab574867944",
+                  "total": 40,
+                  "value": 0
+                },
+                "eligibility": "calibrated",
+                "id": "derived",
+                "identity": {
+                  "architecture": "linear",
+                  "artifactSha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+                  "id": "r3-tabular-risk-linear-3f69953f7412040a",
+                  "recipe": "6bbd0e83889e6cfaeaa64c06fb3cd4efa646eb877572c376328712677d663948",
+                  "revision": "1",
+                  "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+                  "schema": "dm1-tabular-model/v1",
+                  "scope": "r5.1.dm1.tabular-risk/v1"
+                },
+                "inputSchema": "derived-features",
+                "kind": "dm1",
+                "limits": {
+                  "artifactBytes": 1048576,
+                  "requestBytes": 32768,
+                  "responseBytes": 16384,
+                  "runtimeBytes": 1048576,
+                  "timeoutMs": 1000,
+                  "workUnits": 524288
+                },
+                "outputSchema": "action",
+                "profileRef": "2b1d458c432a2d11235d558e607e4fe0b90428c2490bc257a49bff1e42c150e5",
+                "projectionId": "derived",
+                "reservation": {
+                  "calls": 2,
+                  "steps": 2,
+                  "wallMs": 1000,
+                  "workUnits": 524737
+                },
+                "role": "policy",
+                "roleWorkUnits": 256
+              }
+            }
+          ],
+          "profileRef": "2b1d458c432a2d11235d558e607e4fe0b90428c2490bc257a49bff1e42c150e5"
+        }
+      },
+      "fitKey": "34b3c71d89c40ef5d055924c9f17c27faa97d6dc5e5c4b334fe8ba6f29785301",
+      "datasetSha256": "2952979dcad69fe1e89c2c71e276e79db3770211d2f4fa2b9afc3bf1d809cf27",
+      "recipeRef": "6bbd0e83889e6cfaeaa64c06fb3cd4efa646eb877572c376328712677d663948",
+      "calibrationEvidenceRef": "594723ecec5388f0c80a3bb5530c88b8f5ade383cfc0a088e481e8961480e64e",
+      "eligibility": "SCOPED_SIMULATOR_CALIBRATED_CANDIDATE",
+      "adopted": false
+    },
+    {
+      "identity": {
+        "id": "r3-temporal-risk-tree-f360ef300f598666",
+        "revision": "1",
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "812445c230b2d8a307190f11da61556f311e7ac6610874a4365f9ce99ba4e2a1",
+        "artifactSha256": "f360ef300f598666b095b19bcd90650d1b7e76ce4a815a58b118f50cf6db5749",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "artifact": "assets/r3-temporal-risk-tree-f360ef300f598666.json",
+      "featureWidth": 4,
+      "profile": {
+        "ref": "11c725318ff645dc9c21326235e6cfece5c1006fbbf27f6cda3361a107a580c3",
+        "value": {
+          "allowedModelScopes": [
+            "r5.1.dm1.temporal-risk/v1"
+          ],
+          "assessments": [
+            {
+              "aggregation": "full-population",
+              "calibrationSplitSha256": "fcc2b9b1490e59677abcfe3872da491f8f5e58b33a4cd26220f18fce31983131",
+              "direction": "min",
+              "id": "policy",
+              "metric": "mean expected legal decision regret",
+              "minCoverage": 1,
+              "outputSchema": "action",
+              "populationCount": 40,
+              "populationSha256": "1ab30a2eb8e4c529e8aa74be205fd84ef68c253b849723aef1b987bb96951b9f",
+              "role": "policy",
+              "threshold": 1
+            }
+          ],
+          "authorityRef": "3226bd6863f0b574aea174e6b24f7d5af6bb0c2616f7b49b26a332d0f011d1e6",
+          "budget": {
+            "calls": 8,
+            "steps": 10,
+            "wallMs": 5000,
+            "workUnits": 1000000
+          },
+          "domain": "r5.1.dm1.temporal-risk/v1",
+          "finalAssessment": "policy",
+          "finalRole": "policy",
+          "guardRef": "64ee2741d9e88e9c442936bea1c87d9991426ac725fa31fa9db0e4aa69c6ca3e",
+          "guardWallMs": 5,
+          "guardWorkUnits": 64,
+          "inputSchema": "task",
+          "outputSchema": "action",
+          "projections": [
+            {
+              "id": "historical",
+              "inputSchemas": [
+                "task"
+              ],
+              "outputSchema": "historical-features",
+              "revisionSha256": "f3ef793c2b83845bd43518b1172a098a1b01b679c124e67363fe5e15a9a0bc31",
+              "wallMs": 5,
+              "workUnits": 64
+            },
+            {
+              "id": "derived",
+              "inputSchemas": [
+                "task"
+              ],
+              "outputSchema": "derived-features",
+              "revisionSha256": "76b3ec0f7b5c1be465be74299fa93f7354dd8fedc0edbe61b8265e8f3c719d45",
+              "wallMs": 5,
+              "workUnits": 64
+            }
+          ],
+          "recipeRefs": [
+            "812445c230b2d8a307190f11da61556f311e7ac6610874a4365f9ce99ba4e2a1"
+          ],
+          "revision": "ac02-v1"
+        }
+      },
+      "registration": {
+        "ref": "f2ed3041c05163ad891d6fae990f2aec2afb148534f82f18fb18968252dee173",
+        "value": {
+          "candidates": [
+            {
+              "ref": "f78f856013811d0ffdf558a0d4c1a110a7a761756c70dc1dd01a3f160985fa71",
+              "value": {
+                "assessmentId": "policy",
+                "calibration": {
+                  "assessmentId": "policy",
+                  "covered": 40,
+                  "evidenceRef": "08fe3e6e365deb5c42050810e459b5067e602512cb75ad416b161c08cd38c7bf",
+                  "measuredWallMs": 1.3669304000000095,
+                  "measuredWorkUnits": 524866,
+                  "populationSha256": "1ab30a2eb8e4c529e8aa74be205fd84ef68c253b849723aef1b987bb96951b9f",
+                  "splitSha256": "fcc2b9b1490e59677abcfe3872da491f8f5e58b33a4cd26220f18fce31983131",
+                  "total": 40,
+                  "value": 0
+                },
+                "eligibility": "calibrated",
+                "id": "derived",
+                "identity": {
+                  "architecture": "tree",
+                  "artifactSha256": "f360ef300f598666b095b19bcd90650d1b7e76ce4a815a58b118f50cf6db5749",
+                  "id": "r3-temporal-risk-tree-f360ef300f598666",
+                  "recipe": "812445c230b2d8a307190f11da61556f311e7ac6610874a4365f9ce99ba4e2a1",
+                  "revision": "1",
+                  "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a",
+                  "schema": "dm1-tabular-model/v1",
+                  "scope": "r5.1.dm1.temporal-risk/v1"
+                },
+                "inputSchema": "derived-features",
+                "kind": "dm1",
+                "limits": {
+                  "artifactBytes": 1048576,
+                  "requestBytes": 32768,
+                  "responseBytes": 16384,
+                  "runtimeBytes": 1048576,
+                  "timeoutMs": 1000,
+                  "workUnits": 524288
+                },
+                "outputSchema": "action",
+                "profileRef": "11c725318ff645dc9c21326235e6cfece5c1006fbbf27f6cda3361a107a580c3",
+                "projectionId": "derived",
+                "reservation": {
+                  "calls": 2,
+                  "steps": 2,
+                  "wallMs": 1000,
+                  "workUnits": 524737
+                },
+                "role": "policy",
+                "roleWorkUnits": 256
+              }
+            }
+          ],
+          "profileRef": "11c725318ff645dc9c21326235e6cfece5c1006fbbf27f6cda3361a107a580c3"
+        }
+      },
+      "fitKey": "545cd46daea137aa6ecf74e2c07f8acb723f864313417578e484a7b6105c1fef",
+      "datasetSha256": "2566f37bb75b370c3f113211e02933b50c7a31f148e7ab4fcddbbc7bb1a6821c",
+      "recipeRef": "812445c230b2d8a307190f11da61556f311e7ac6610874a4365f9ce99ba4e2a1",
+      "calibrationEvidenceRef": "08fe3e6e365deb5c42050810e459b5067e602512cb75ad416b161c08cd38c7bf",
+      "eligibility": "SCOPED_SIMULATOR_CALIBRATED_CANDIDATE",
+      "adopted": false
+    }
+  ],
+  "productionQualified": false,
+  "activeSelectionChanged": false
+}

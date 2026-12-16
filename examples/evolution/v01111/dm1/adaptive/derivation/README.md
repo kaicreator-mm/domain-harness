@@ -1,0 +1,11 @@
+# AC02 — External domain derivation
+
+Reuse the pinned public R5.1 simulator in ../composition/generator.mjs and the R2 portable inventory; no sealed data, no SDK training dependency. Run from a checkout with the Ext Model package built:
+
+    node examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs /absolute/path/to/private-output
+
+The checked-in freeze binds source, exact original fit groups (100–147), separate already-exposed discovery groups, newly generated calibration and evaluation families, and reserved future IDs. Future cases are not generated or read by this consumer. The recipe uses a host-observed native incumbent decision error and a pinned AdaptiveFeedback/AdaptiveDerivationRequest. Labels are simulator expected MONITOR loss/8 for legal MONITOR rows, not actual real-world observations. Fit rows only go to the external process. Tabular logit ridge with interaction features, temporal depth-four CART with summary features; both fit actual new data-only weights using the unchanged native tabular Element loader.
+
+The exported fitCandidate helper validates the pinned request, training data, exact recipe/source binding and family membership. The local cache is keyed by train digest, recipe, trainer and limits. A complete atomic directory contains a verified fit receipt and exact weights; retries reuse only a matching complete artifact. A failed fit never changes the incumbent or publishes a candidate. The small external Node process has bounded inputs/algorithm, heap and hard wall timeout; measured CPU/peak RSS are checked on completion, not a hard whole-process RSS sandbox. Use a trusted cache and an isolated host for untrusted trainers.
+
+registry.json and assets/ contain the two actual scoped candidate registrations. The registry is additive to R2, not a rewrite of its historical pool. Calibration gate: 100% legal completion and mean expected regret <=1 on the frozen calibration group. Separate development evaluation compares both candidates with the old models and strong mechanism DM0. This is same-author simulation evidence, not independent quality or production adoption. The old assets remain selected until a separately authorized lifecycle operation. AC03 consumes the candidate registry, actual evidence and immutable identities; AC04 owns future evaluation.
