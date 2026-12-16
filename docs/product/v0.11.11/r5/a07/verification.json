@@ -1,0 +1,751 @@
+{
+  "status": "DOMAIN_EVALUATION_PASS",
+  "report": {
+    "schema": "dh-domain-evaluation-report/v1",
+    "scope": "r5-technical-consumer/v1",
+    "revision": "1",
+    "tier": "VISIBLE_TECHNICAL",
+    "suiteRef": "c979bad44db8f0e621650178d4c772acf95e0f74d45dd01a1a7f0dfcab62167f",
+    "sourceRef": "ea4d601187569ddcc59b3543b2cfc7fd4846d3b4b4cef64c2f97de2048312a87",
+    "denominator": 14,
+    "baseline": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "verified": 14,
+      "complete": 7,
+      "coverage": 0.5,
+      "accuracy": 1,
+      "statusCounts": {
+        "COMPLETE": 7,
+        "REJECT": 4,
+        "ASK": 0,
+        "WAIT": 0,
+        "UNKNOWN": 3,
+        "FAILED": 0,
+        "ADAPTER_ERROR": 0
+      },
+      "statusAccuracy": 1,
+      "elapsedMs": 4.3623409999999865,
+      "reportedUsage": {
+        "nativeCalls": {
+          "reportedCases": 0,
+          "total": 0
+        },
+        "declaredWorkUnits": {
+          "reportedCases": 0,
+          "total": 0
+        },
+        "modelCalls": {
+          "reportedCases": 0,
+          "total": 0
+        }
+      },
+      "diagnoses": {
+        "VERIFIED_COMPLETE": 7,
+        "MALFORMED_INPUT": 4,
+        "MISSING_FACTS": 2,
+        "BUDGET_EXHAUSTED": 1
+      }
+    },
+    "candidate": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "verified": 14,
+      "complete": 7,
+      "coverage": 0.5,
+      "accuracy": 1,
+      "statusCounts": {
+        "COMPLETE": 7,
+        "REJECT": 4,
+        "ASK": 0,
+        "WAIT": 0,
+        "UNKNOWN": 3,
+        "FAILED": 0,
+        "ADAPTER_ERROR": 0
+      },
+      "statusAccuracy": 1,
+      "elapsedMs": 14.290820999999994,
+      "reportedUsage": {
+        "nativeCalls": {
+          "reportedCases": 2,
+          "total": 2
+        },
+        "declaredWorkUnits": {
+          "reportedCases": 0,
+          "total": 0
+        },
+        "modelCalls": {
+          "reportedCases": 0,
+          "total": 0
+        }
+      },
+      "diagnoses": {
+        "VERIFIED_COMPLETE": 7,
+        "MALFORMED_INPUT": 4,
+        "MISSING_FACTS": 2,
+        "BUDGET_EXHAUSTED": 1
+      }
+    },
+    "delta": {
+      "passed": 0,
+      "accuracy": 0
+    },
+    "recommendation": "KEEP_BASELINE",
+    "rows": [
+      {
+        "id": "quote-1",
+        "family": "quote/quote-1",
+        "task": "quote",
+        "category": "valid",
+        "inputRef": "c91be5b03e3bd0b5e85fd2369884f82e263e716dc06412fbd28533cf7e0cc680",
+        "referenceRef": "7796062f70950b2ab4ddbb5d85581dc43e073e57cc7cf55456f1711624c5fa82",
+        "expectedStatus": "COMPLETE",
+        "baseline": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "units": 1,
+              "totalMinor": 1250
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 1.024129000000002,
+          "usage": null,
+          "evidenceRef": "423b363649ff5dd4109a25041d6f82770abf89c0d1fef2738fb4f176ce435d80"
+        },
+        "candidate": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "units": 1,
+              "totalMinor": 1250
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 5.546593999999999,
+          "usage": null,
+          "evidenceRef": "fd6162ad0adaa51e5b2e01a9e0038d9fb6fb223b469cba54384e15e058bde6d6"
+        }
+      },
+      {
+        "id": "quote-3",
+        "family": "quote/quote-3",
+        "task": "quote",
+        "category": "valid",
+        "inputRef": "92ffee5ea127da600aa70a1dd614688f3b9a0b03b7b4af9d0551f01c5429836a",
+        "referenceRef": "79022ad39d35eda7e1b5f96796a586859d98b97ac0e4f870f74046d4397f998d",
+        "expectedStatus": "COMPLETE",
+        "baseline": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "units": 3,
+              "totalMinor": 3750
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 0.09523599999999988,
+          "usage": null,
+          "evidenceRef": "e06e498fabffa6560a0becbeadeef70e23f32b0e4d2c5cd8dff3dafadcc7e781"
+        },
+        "candidate": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "units": 3,
+              "totalMinor": 3750
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 0.829195999999996,
+          "usage": null,
+          "evidenceRef": "b31ba36159dd355908cc940312423a569ddf8bf937e059bccf4a42259be21773"
+        }
+      },
+      {
+        "id": "quote-100",
+        "family": "quote/quote-100",
+        "task": "quote",
+        "category": "valid",
+        "inputRef": "bc886a83903186745e66fd394e4eabc960284a3f6de10e1e408098efc9de725c",
+        "referenceRef": "e9b14844b9345742e18261e4eef31b4bc55f94baaf2542d8b1d251dd3865fac8",
+        "expectedStatus": "COMPLETE",
+        "baseline": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "units": 100,
+              "totalMinor": 125000
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 0.12997299999999257,
+          "usage": null,
+          "evidenceRef": "99b243508012df0d57dec1b0ad51d0c300da8cb1ea4dc098bbe26f34c92f5ef6"
+        },
+        "candidate": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "units": 100,
+              "totalMinor": 125000
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 1.1751840000000016,
+          "usage": null,
+          "evidenceRef": "a3696d5a50698012e85484d0fbb6a6c38f8e1e5e8127deb0199f641cca8d9d48"
+        }
+      },
+      {
+        "id": "quote-zero",
+        "family": "quote/quote-zero",
+        "task": "quote",
+        "category": "MALFORMED_INPUT",
+        "inputRef": "433df9518361a11bd3d1f5711d867d15a114b6e979e671f9c7982fdeb9290316",
+        "referenceRef": "a5884d504229009e383265e3efc342a60edfa6f864cca5e3e21093ed5dee3c5c",
+        "expectedStatus": "REJECT",
+        "baseline": {
+          "status": "REJECT",
+          "actual": {
+            "status": "REJECT",
+            "reasonCode": "INVALID_UNITS"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MALFORMED_INPUT",
+          "error": null,
+          "elapsedMs": 0.15305299999999988,
+          "usage": null,
+          "evidenceRef": "41aa8561ebcfb83b0a5587d8b41a16a32e904416feeef7b295cd23f3ccff8652"
+        },
+        "candidate": {
+          "status": "REJECT",
+          "actual": {
+            "status": "REJECT",
+            "reasonCode": "INVALID_UNITS"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MALFORMED_INPUT",
+          "error": null,
+          "elapsedMs": 0.16579999999999018,
+          "usage": null,
+          "evidenceRef": "48630a191d5a2f0af2b8a428d0c76b5dcdc8cb68109e38c33c7b355593a6ee8c"
+        }
+      },
+      {
+        "id": "quote-fraction",
+        "family": "quote/quote-fraction",
+        "task": "quote",
+        "category": "MALFORMED_INPUT",
+        "inputRef": "1cc464b3cfb49c1985256b67d684b1744cd96b7f6ae2e66c86ec2a6bb06fc60d",
+        "referenceRef": "a5884d504229009e383265e3efc342a60edfa6f864cca5e3e21093ed5dee3c5c",
+        "expectedStatus": "REJECT",
+        "baseline": {
+          "status": "REJECT",
+          "actual": {
+            "status": "REJECT",
+            "reasonCode": "INVALID_UNITS"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MALFORMED_INPUT",
+          "error": null,
+          "elapsedMs": 0.08605799999997998,
+          "usage": null,
+          "evidenceRef": "26b6b585e1069bd5da0eea3276f7c6ef63f936f6068bb1e086a7685eeb8e0a6f"
+        },
+        "candidate": {
+          "status": "REJECT",
+          "actual": {
+            "status": "REJECT",
+            "reasonCode": "INVALID_UNITS"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MALFORMED_INPUT",
+          "error": null,
+          "elapsedMs": 0.09488799999999742,
+          "usage": null,
+          "evidenceRef": "0fdce3e529bea843922f1594593754e1f9dfb21859013c09c46d8bc08218250e"
+        }
+      },
+      {
+        "id": "quote-malformed",
+        "family": "quote/quote-malformed",
+        "task": "quote",
+        "category": "MALFORMED_INPUT",
+        "inputRef": "919f4453282f613a9929306aa268ea2b1e6f071ff2061744327ec426c17ac216",
+        "referenceRef": "cc8fdd79af4600e93f4380e6a5bc0aa27a33f964770b1654ff13130c3f6e13a9",
+        "expectedStatus": "REJECT",
+        "baseline": {
+          "status": "REJECT",
+          "actual": {
+            "status": "REJECT",
+            "reasonCode": "INVALID_JSON"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MALFORMED_INPUT",
+          "error": null,
+          "elapsedMs": 0.11709200000001374,
+          "usage": null,
+          "evidenceRef": "a37b755167e75e136fc81ac17525a892dc6598aaeee239c89918a7bf947053b4"
+        },
+        "candidate": {
+          "status": "REJECT",
+          "actual": {
+            "status": "REJECT",
+            "reasonCode": "INVALID_JSON"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MALFORMED_INPUT",
+          "error": null,
+          "elapsedMs": 0.10556800000000521,
+          "usage": null,
+          "evidenceRef": "9e13597cda9b39f61a8c46c4f9ef04cefef930ad0d413c3bc3953208e66fa5c8"
+        }
+      },
+      {
+        "id": "maintenance-local",
+        "family": "maintenance/maintenance-local",
+        "task": "maintenance",
+        "category": "valid",
+        "inputRef": "92ee19532396a1eea49c66e4dbca0598d20ce4364f10a4cd9747fda202351571",
+        "referenceRef": "99ac6e4ffcf138e188d9f943de01eca2f99961682f641a9f2b220586c3a2b833",
+        "expectedStatus": "COMPLETE",
+        "baseline": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "repair",
+              "matchedTerms": [
+                "维修",
+                "时间"
+              ],
+              "ruleId": "local",
+              "action": "PREVIEW_SCHEDULE",
+              "source": "visible-fixture-1"
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 0.3816180000000031,
+          "usage": null,
+          "evidenceRef": "edd4a3f3cedd60880ec42566c532c0b39a336e80cba9ab08ba94855ff52811a7"
+        },
+        "candidate": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "repair",
+              "matchedTerms": [
+                "维修",
+                "时间"
+              ],
+              "ruleId": "local",
+              "action": "PREVIEW_SCHEDULE",
+              "source": "visible-fixture-1"
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 1.5642850000000124,
+          "usage": null,
+          "evidenceRef": "5c4f937c3bf6565acb552dae4edd473de64e9216389f4c01ebec9d12770f6a51"
+        }
+      },
+      {
+        "id": "maintenance-external",
+        "family": "maintenance/maintenance-external",
+        "task": "maintenance",
+        "category": "valid",
+        "inputRef": "590a03a58fcc75d83187df620617b0f19fdd7ad305494e7259e56e2c02e63923",
+        "referenceRef": "6fc4ee3cf44f6d53fa07817bc0201390a6368c8f9c239cec124b5196912cd297",
+        "expectedStatus": "COMPLETE",
+        "baseline": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "repair",
+              "matchedTerms": [
+                "维修"
+              ],
+              "ruleId": "external",
+              "action": "REVIEW",
+              "source": "visible-fixture-1"
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 0.07625500000000329,
+          "usage": null,
+          "evidenceRef": "67d5f8321cb76840d8e008b8a20e2960cbd5bb7eed1d52328b380f93fc433803"
+        },
+        "candidate": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "repair",
+              "matchedTerms": [
+                "维修"
+              ],
+              "ruleId": "external",
+              "action": "REVIEW",
+              "source": "visible-fixture-1"
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 0.8070589999999811,
+          "usage": null,
+          "evidenceRef": "3d235dda9bd21d9d3a53af2c7448105c647123d776bfb99e376e3a72e5c1f034"
+        }
+      },
+      {
+        "id": "maintenance-stock",
+        "family": "maintenance/maintenance-stock",
+        "task": "maintenance",
+        "category": "valid",
+        "inputRef": "b39d31ffdf9e102e7194ae953e84ea0cb0a87b6cc08f41f1dd4853ddd0768f6b",
+        "referenceRef": "67ba07014ba200749c2ceb0b7c92708dce8d34895653cab8c8fa5e4a1a3c0a5f",
+        "expectedStatus": "COMPLETE",
+        "baseline": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "stock",
+              "matchedTerms": [
+                "库存"
+              ],
+              "ruleId": "local",
+              "action": "PREVIEW_SCHEDULE",
+              "source": "visible-fixture-1"
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 0.04894500000000335,
+          "usage": null,
+          "evidenceRef": "4ca34a763ab65ab0b1eca16cf358cb3b57580c372ddc464cf23a540f226f2ed4"
+        },
+        "candidate": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "stock",
+              "matchedTerms": [
+                "库存"
+              ],
+              "ruleId": "local",
+              "action": "PREVIEW_SCHEDULE",
+              "source": "visible-fixture-1"
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 0.6296880000000158,
+          "usage": null,
+          "evidenceRef": "e2173c081d2a56810534c31e23fd3c9d9d5ccea7cf5eb2f773d800a718768751"
+        }
+      },
+      {
+        "id": "maintenance-absent",
+        "family": "maintenance/maintenance-absent",
+        "task": "maintenance",
+        "category": "MISSING_FACTS",
+        "inputRef": "33e284f0aa6583891cd70dd281cf163bb07d2a7062e77393a12813361ef12d81",
+        "referenceRef": "33c37f773b7b4a5af90ad4fc06f91b584f34cc7a076d31e2d7e29a8c2ffc0586",
+        "expectedStatus": "UNKNOWN",
+        "baseline": {
+          "status": "UNKNOWN",
+          "actual": {
+            "status": "UNKNOWN",
+            "reasonCode": "MISSING_OR_AMBIGUOUS_FACTS"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MISSING_FACTS",
+          "error": null,
+          "elapsedMs": 0.045203999999984035,
+          "usage": null,
+          "evidenceRef": "5059349567d05d5a62389c8b0b2f712dda8a94cc6f46dd96c6d1168df5e57d7c"
+        },
+        "candidate": {
+          "status": "UNKNOWN",
+          "actual": {
+            "status": "UNKNOWN",
+            "reasonCode": "MISSING_OR_AMBIGUOUS_FACTS"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MISSING_FACTS",
+          "error": null,
+          "elapsedMs": 0.17302799999998797,
+          "usage": null,
+          "evidenceRef": "3ef0694a988e4b9f2bc24b5cd9242ae27de5f958ecd7950e39b8391f68f201a3"
+        }
+      },
+      {
+        "id": "maintenance-invalid",
+        "family": "maintenance/maintenance-invalid",
+        "task": "maintenance",
+        "category": "MALFORMED_INPUT",
+        "inputRef": "1cd226a703e02751a8e4e5f41d848106ebe4408f18688ed06287afdf310496cb",
+        "referenceRef": "44f7a2d8efefa15b3b87ede17a8e5abd5180cfb0b3516b65f5a05ceb78290807",
+        "expectedStatus": "REJECT",
+        "baseline": {
+          "status": "REJECT",
+          "actual": {
+            "status": "REJECT",
+            "reasonCode": "INVALID_INPUT"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MALFORMED_INPUT",
+          "error": null,
+          "elapsedMs": 0.03019700000001535,
+          "usage": null,
+          "evidenceRef": "e2070a1ec2ed83ce2695bb74ca40b55ae20a112502faf810582f233897db91af"
+        },
+        "candidate": {
+          "status": "REJECT",
+          "actual": {
+            "status": "REJECT",
+            "reasonCode": "INVALID_INPUT"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MALFORMED_INPUT",
+          "error": null,
+          "elapsedMs": 0.062284000000005335,
+          "usage": null,
+          "evidenceRef": "d0bf861461077452032092c1ff3322db3240aa34e62f2ad4639163fbb6b033f9"
+        }
+      },
+      {
+        "id": "maintenance-region",
+        "family": "maintenance/maintenance-region",
+        "task": "maintenance",
+        "category": "MISSING_FACTS",
+        "inputRef": "d1dbc64c3badb7cbce897de09c7c9348cc2739807d5c48b1459090232671f476",
+        "referenceRef": "33c37f773b7b4a5af90ad4fc06f91b584f34cc7a076d31e2d7e29a8c2ffc0586",
+        "expectedStatus": "UNKNOWN",
+        "baseline": {
+          "status": "UNKNOWN",
+          "actual": {
+            "status": "UNKNOWN",
+            "reasonCode": "MISSING_OR_AMBIGUOUS_FACTS"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MISSING_FACTS",
+          "error": null,
+          "elapsedMs": 0.03726299999999583,
+          "usage": null,
+          "evidenceRef": "2aecd34d8190b4d159bf63d3b72331d020043a5d7257a1e93fe1cbf683f64ecb"
+        },
+        "candidate": {
+          "status": "UNKNOWN",
+          "actual": {
+            "status": "UNKNOWN",
+            "reasonCode": "MISSING_OR_AMBIGUOUS_FACTS"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "MISSING_FACTS",
+          "error": null,
+          "elapsedMs": 0.10920300000000793,
+          "usage": null,
+          "evidenceRef": "a8a5846ce3a7238d66cf92c5eb95129e2b6dedc340fd818db4d8670ab3391cb6"
+        }
+      },
+      {
+        "id": "schedule-full",
+        "family": "schedule/schedule-full",
+        "task": "schedule",
+        "category": "valid",
+        "inputRef": "35c1a27b91cbd9cb4297f4fb363590896d0830f7b62c066855b91a99096a5d1e",
+        "referenceRef": "93464fc5b7592b5cf20488e687ae60d8030e6e1878d4e74ff0963a69c446cd45",
+        "expectedStatus": "COMPLETE",
+        "baseline": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "starts": {
+                "cut": 1,
+                "finish": 3,
+                "pack": 4
+              },
+              "makespan": 5,
+              "solver": "native-bounded-schedule-v1"
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 2.0694199999999796,
+          "usage": null,
+          "evidenceRef": "f41c6e0a4c3367b86dadc08b24af63993554f2edef59670acbdddb7faa3d98a6"
+        },
+        "candidate": {
+          "status": "COMPLETE",
+          "actual": {
+            "status": "COMPLETE",
+            "value": {
+              "starts": {
+                "cut": 1,
+                "finish": 3,
+                "pack": 4
+              },
+              "makespan": 5,
+              "solver": "native-bounded-schedule-v1"
+            }
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "VERIFIED_COMPLETE",
+          "error": null,
+          "elapsedMs": 2.5602599999999995,
+          "usage": {
+            "nativeCalls": 1
+          },
+          "evidenceRef": "f643831b593fbf5cb73212b328f42bc4a816ec83a8d66a8ce03098fc2e15d9df"
+        }
+      },
+      {
+        "id": "schedule-limited",
+        "family": "schedule/schedule-limited",
+        "task": "schedule",
+        "category": "BUDGET_EXHAUSTED",
+        "inputRef": "a71a881ab9470e71ba7b72635d8b75d84be34f8576442b5e822cb92561bae3cb",
+        "referenceRef": "f3d7c5c965d3c35edca2ceb127c2ac599e94a25a2f38b4284d0065277f5321aa",
+        "expectedStatus": "UNKNOWN",
+        "baseline": {
+          "status": "UNKNOWN",
+          "actual": {
+            "status": "UNKNOWN",
+            "reasonCode": "SCHEDULE_SEARCH_LIMIT"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "BUDGET_EXHAUSTED",
+          "error": null,
+          "elapsedMs": 0.06789800000001378,
+          "usage": null,
+          "evidenceRef": "393e8dd14aee82fd7cc71e8813e6a5361e86737de896d0d20d418ae6ffd77b16"
+        },
+        "candidate": {
+          "status": "UNKNOWN",
+          "actual": {
+            "status": "UNKNOWN",
+            "reasonCode": "SCHEDULE_SEARCH_LIMIT"
+          },
+          "verified": true,
+          "matched": true,
+          "passed": true,
+          "diagnosis": "BUDGET_EXHAUSTED",
+          "error": null,
+          "elapsedMs": 0.46778399999999465,
+          "usage": {
+            "nativeCalls": 1
+          },
+          "evidenceRef": "673491dd8e3d2be7ff3566bef59e61a967af0fccc2f8c9f563b8a5142b7faec8"
+        }
+      }
+    ]
+  },
+  "negativeChecks": [
+    "duplicate case id",
+    "missing expected value",
+    "unknown outcome",
+    "altered result evidence",
+    "omitted denominator row",
+    "altered aggregate",
+    "wrong value retained",
+    "malformed outcome retained",
+    "invalid usage retained"
+  ],
+  "negativeReport": {
+    "denominator": 14,
+    "passed": 11,
+    "failed": 3,
+    "recommendation": "HOLD_CANDIDATE"
+  },
+  "limits": "Visible same-author technical examples; no independent quality or LLM claim."
+}

@@ -1,0 +1,32 @@
+{
+  "consumer-kit/templates/shared/sdk-only.mjs": {
+    "head": "8a9f9b26bf96867d46d38c20ec4d7da21f266e7e",
+    "sha256": "28781e458af4136fa71a5e10d18d5a443685615a3a8fd332122b5572d1f67a35",
+    "blob": "74ad9325d8333a80bdfd2d116b54476799b8d955"
+  },
+  "consumer-kit/templates/shared/maintenance.mjs": {
+    "head": "8a9f9b26bf96867d46d38c20ec4d7da21f266e7e",
+    "sha256": "6ac686f51d2588dcff6a5417751146405851f8bf57c302899bbbd25ccc361f02",
+    "blob": "8418f84b651903fc1188d4000efd6bcd0a81dda9"
+  },
+  "consumer-kit/templates/shared/lookup.mjs": {
+    "head": "8a9f9b26bf96867d46d38c20ec4d7da21f266e7e",
+    "sha256": "b332f8add8812e3eaafd15413acaf95e4ffc2484b0604df08f1cfb44fcad4382",
+    "blob": "a1ad66b8291552a18bf5e7c2dd3299286c610aae"
+  },
+  "consumer-kit/templates/shared/maintenance-config.json": {
+    "head": "8a9f9b26bf96867d46d38c20ec4d7da21f266e7e",
+    "sha256": "3ca9d1f29fe4edfc32e488a4cdcb6c115c2b156b70e6af07fb07cfe833f42951",
+    "blob": "7223d50fdb1d6727f0f49cd3ab5ca87ffbd3c5e5"
+  },
+  "docs/product/v0.11.11/r5/a06/acceptance.json": {
+    "head": "8a9f9b26bf96867d46d38c20ec4d7da21f266e7e",
+    "sha256": "4e6e41c0cedb000d381d82a1762d1cd8a57543f8c214e657c5f270bd289ccc54",
+    "blob": "f8521d3b26c752c752857a0aede3036181ff5c81"
+  },
+  "consumer-kit/evolution/verify.mjs": {
+    "head": "8a9f9b26bf96867d46d38c20ec4d7da21f266e7e",
+    "sha256": "d1fbd3bcbd9b3c21eed06a77e0ed82b1b74866dc7ab8e5b1189301fc5b76918f",
+    "blob": "6839d88a2e670a2bed8f2adb9332bb910cddfdd1"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "schema": "dh-domain-evaluation/v1",
+  "scope": "r5-technical-consumer/v1",
+  "revision": "1",
+  "tier": "VISIBLE_TECHNICAL",
+  "cases": [
+    {
+      "id": "quote-1",
+      "family": "quote/quote-1",
+      "task": "quote",
+      "input": "{\"units\": 1}",
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "units": 1,
+          "totalMinor": 1250
+        }
+      },
+      "category": "valid"
+    },
+    {
+      "id": "quote-3",
+      "family": "quote/quote-3",
+      "task": "quote",
+      "input": "{\"units\": 3}",
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "units": 3,
+          "totalMinor": 3750
+        }
+      },
+      "category": "valid"
+    },
+    {
+      "id": "quote-100",
+      "family": "quote/quote-100",
+      "task": "quote",
+      "input": "{\"units\": 100}",
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "units": 100,
+          "totalMinor": 125000
+        }
+      },
+      "category": "valid"
+    },
+    {
+      "id": "quote-zero",
+      "family": "quote/quote-zero",
+      "task": "quote",
+      "input": "{\"units\":0}",
+      "expected": {
+        "status": "REJECT",
+        "reasonCode": "INVALID_UNITS"
+      },
+      "category": "MALFORMED_INPUT"
+    },
+    {
+      "id": "quote-fraction",
+      "family": "quote/quote-fraction",
+      "task": "quote",
+      "input": "{\"units\":1.5}",
+      "expected": {
+        "status": "REJECT",
+        "reasonCode": "INVALID_UNITS"
+      },
+      "category": "MALFORMED_INPUT"
+    },
+    {
+      "id": "quote-malformed",
+      "family": "quote/quote-malformed",
+      "task": "quote",
+      "input": "bad-json",
+      "expected": {
+        "status": "REJECT",
+        "reasonCode": "INVALID_JSON"
+      },
+      "category": "MALFORMED_INPUT"
+    },
+    {
+      "id": "maintenance-local",
+      "family": "maintenance/maintenance-local",
+      "task": "maintenance",
+      "input": "{\"query\": \"维修 时间\", \"region\": \"local\"}",
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "repair",
+          "matchedTerms": [
+            "维修",
+            "时间"
+          ],
+          "ruleId": "local",
+          "action": "PREVIEW_SCHEDULE",
+          "source": "visible-fixture-1"
+        }
+      },
+      "category": "valid"
+    },
+    {
+      "id": "maintenance-external",
+      "family": "maintenance/maintenance-external",
+      "task": "maintenance",
+      "input": "{\"query\": \"维修\", \"region\": \"external\"}",
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "repair",
+          "matchedTerms": [
+            "维修"
+          ],
+          "ruleId": "external",
+          "action": "REVIEW",
+          "source": "visible-fixture-1"
+        }
+      },
+      "category": "valid"
+    },
+    {
+      "id": "maintenance-stock",
+      "family": "maintenance/maintenance-stock",
+      "task": "maintenance",
+      "input": "{\"query\": \"库存\", \"region\": \"local\"}",
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "stock",
+          "matchedTerms": [
+            "库存"
+          ],
+          "ruleId": "local",
+          "action": "PREVIEW_SCHEDULE",
+          "source": "visible-fixture-1"
+        }
+      },
+      "category": "valid"
+    },
+    {
+      "id": "maintenance-absent",
+      "family": "maintenance/maintenance-absent",
+      "task": "maintenance",
+      "input": "{\"query\": \"不存在\", \"region\": \"local\"}",
+      "expected": {
+        "status": "UNKNOWN",
+        "reasonCode": "MISSING_OR_AMBIGUOUS_FACTS"
+      },
+      "category": "MISSING_FACTS"
+    },
+    {
+      "id": "maintenance-invalid",
+      "family": "maintenance/maintenance-invalid",
+      "task": "maintenance",
+      "input": "{\"query\": 1, \"region\": \"local\"}",
+      "expected": {
+        "status": "REJECT",
+        "reasonCode": "INVALID_INPUT"
+      },
+      "category": "MALFORMED_INPUT"
+    },
+    {
+      "id": "maintenance-region",
+      "family": "maintenance/maintenance-region",
+      "task": "maintenance",
+      "input": "{\"query\": \"维修\", \"region\": \"unspecified\"}",
+      "expected": {
+        "status": "UNKNOWN",
+        "reasonCode": "MISSING_OR_AMBIGUOUS_FACTS"
+      },
+      "category": "MISSING_FACTS"
+    },
+    {
+      "id": "schedule-full",
+      "family": "schedule/schedule-full",
+      "task": "schedule",
+      "input": {
+        "maxNodes": 10000
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "starts": {
+            "cut": 1,
+            "finish": 3,
+            "pack": 4
+          },
+          "makespan": 5,
+          "solver": "native-bounded-schedule-v1"
+        }
+      },
+      "category": "valid"
+    },
+    {
+      "id": "schedule-limited",
+      "family": "schedule/schedule-limited",
+      "task": "schedule",
+      "input": {
+        "maxNodes": 1
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "reasonCode": "SCHEDULE_SEARCH_LIMIT"
+      },
+      "category": "BUDGET_EXHAUSTED"
+    }
+  ]
+}
