@@ -1,0 +1,156 @@
+{
+  "schema": "dh-v01111-r4-task-dag/v1",
+  "version": "0.11.11",
+  "revision": "R4",
+  "ads": "4.18.0",
+  "status": "DESIGN_CANDIDATE_NOT_ACTIVE",
+  "parent": 1924,
+  "versionMaster": 1848,
+  "seriesMaster": 1563,
+  "base": {
+    "head": "82885b6f39619fc9303d01febec701bbdf3e653a",
+    "tree": "ff8c6a49179e57905aba7626e5150f3e54b14b9e",
+    "priorTaskCount": 20,
+    "priorTaskClosed": 20,
+    "priorEdges": 23
+  },
+  "nodes": [
+    {
+      "id": "Z01",
+      "issue": 1925,
+      "title": "Canonical series and inventory",
+      "dependsOn": [
+        1915
+      ],
+      "write": [
+        "docs/product/v0.11.11/r4/z01/",
+        "docs/product/DomainHarness_v0.11.x_VERSION_ROADMAP.md"
+      ],
+      "gate": "Exact lineage, source-based 13-package inventory, inherited/deferred obligations and single final branch target; no early promotion."
+    },
+    {
+      "id": "Z02",
+      "issue": 1926,
+      "title": "Component Skills and usability",
+      "dependsOn": [
+        1925
+      ],
+      "write": [
+        ".agents/skills/domain-harness-spec/",
+        "packages/ext-*/skills/",
+        "packages/ext-*/SKILL.md",
+        "package pack allowlists and skill coverage scripts/tests"
+      ],
+      "gate": "115/115 baseline leaf Skills, all DH-owned public callable members represented; source/emitted/packed cross-check, context-aware usage, exact signatures and examples, no invented API."
+    },
+    {
+      "id": "Z03",
+      "issue": 1927,
+      "title": "Evolution asset catalog",
+      "dependsOn": [
+        1925
+      ],
+      "write": [
+        "docs/product/v0.11.11/r4/z03/",
+        "docs/engineering/DomainHarness_EVOLUTION_ASSETS.json"
+      ],
+      "gate": "60 actual model assets and original two HOLD identities, open DM0–DM3 recipe/tool/data/evidence references; provenance and eligibility; no duplicate artifacts or protected reads."
+    },
+    {
+      "id": "Z04",
+      "issue": 1928,
+      "title": "Developer/LLM consumer",
+      "dependsOn": [
+        1926,
+        1927
+      ],
+      "write": [
+        "examples/",
+        "developer guides and templates",
+        "installed consumer checks"
+      ],
+      "gate": "SDK-only/optional Ext packed discovery; 10 representative lookup cases, native reference consumer and negative authority/UNKNOWN/wrong component. No paid LLM requirement; no claim of actual model benchmark unless run."
+    },
+    {
+      "id": "Z05",
+      "issue": 1929,
+      "title": "Experience synthesis",
+      "dependsOn": [
+        1925
+      ],
+      "write": [
+        "docs/product/v0.11.11/r4/z05/"
+      ],
+      "gate": "All available attempt-ledger references, real missing attempts backfilled only from evidence; explicit unresolved gaps; actionable reusable method cards and negatives."
+    },
+    {
+      "id": "Z06",
+      "issue": 1930,
+      "title": "Final closeout",
+      "dependsOn": [
+        1928,
+        1929
+      ],
+      "write": [
+        "docs/product/v0.11.11/r4/z06/",
+        "final roadmap and master receipts"
+      ],
+      "gate": "All six gates, exact local feasible consumer evidence, verified final branch CAS, 26/26 engineering nodes. Final exact CI deferred #1923 remains release prerequisite; no main/tag/npm release."
+    }
+  ],
+  "edges": [
+    [
+      1915,
+      1925
+    ],
+    [
+      1925,
+      1926
+    ],
+    [
+      1925,
+      1927
+    ],
+    [
+      1926,
+      1928
+    ],
+    [
+      1927,
+      1928
+    ],
+    [
+      1925,
+      1929
+    ],
+    [
+      1928,
+      1930
+    ],
+    [
+      1929,
+      1930
+    ]
+  ],
+  "cumulative": {
+    "nodes": 26,
+    "edges": 31,
+    "closedAtCandidate": 20
+  },
+  "sharedWritePolicy": "Z02/Z03/Z05 disjoint, Z04 only after both Z02/Z03. Shared root docs/catalog changes serialized JIT. Z06 alone advances canonical version branch after exact acceptance.",
+  "deferred": [
+    {
+      "issue": 1923,
+      "scope": "full Woodpecker exact CI; update pending latest R4 exact SHA without erasing R3 #3500"
+    },
+    {
+      "issue": 1876,
+      "scope": "historical model obligations"
+    },
+    {
+      "issue": 1887,
+      "scope": "independent research qualification"
+    }
+  ],
+  "implementationAdmission": false
+}

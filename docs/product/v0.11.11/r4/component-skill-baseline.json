@@ -1,0 +1,1069 @@
+{
+  "schema": "dh-r4-component-skill-baseline/v1",
+  "status": "DESIGN_CANDIDATE_REQUIRED_COVERAGE_NOT_DELIVERED",
+  "baseHead": "82885b6f39619fc9303d01febec701bbdf3e653a",
+  "baseTree": "ff8c6a49179e57905aba7626e5150f3e54b14b9e",
+  "sourcePins": [
+    {
+      "path": "packages/domain-harness/src/index.ts",
+      "blob": "8f7e8fb435feec6ff2aab8393d2a293a53389a53"
+    },
+    {
+      "path": "docs/engineering/DomainHarness_EXT_CAPABILITIES.json",
+      "blob": "48658fb0cf4912f766fada412fc0f744dbde52d9"
+    },
+    {
+      "path": "scripts/sdk-capability-expectations.mjs",
+      "blob": "b2a1df7bddafc0e11e902e3f7786b596dd6e9e4b"
+    }
+  ],
+  "counts": {
+    "sdkRuntime": 49,
+    "extRuntime": 66,
+    "packages": 13,
+    "total": 115
+  },
+  "rules": [
+    "Every runtime export exactly one canonical qualified leaf Skill; include support and error symbols, no fabricated constructors.",
+    "Public callable members and acquisition guidance in the component leaf, types via exact declaration/catalog and relevant examples. No independent skill per DTO/internal implementation.",
+    "Existing core package Skill and 12 Ext package Skill routers remain discovery entry; progressive loading; installed file inclusion is mandatory. Baseline is a target, not an assertion any leaf is already complete.",
+    "Reconcile source/emitted/installed inventories; changes only for approved compatible real consumer defect. Record covered baseline and any actual delta."
+  ],
+  "entries": [
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "KernelLifecycle",
+      "decl": "dist/kernel-lifecycle.d.ts",
+      "skillId": "dh-core-kernel-lifecycle",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/kernel-lifecycle/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/kernel-lifecycle/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowElement",
+      "decl": "dist/standard-workflow.d.ts",
+      "skillId": "dh-core-workflow-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/workflow-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/workflow-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "XStateWorkflowElement",
+      "decl": "dist/standard-workflow.d.ts",
+      "skillId": "dh-core-x-state-workflow-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/x-state-workflow-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/x-state-workflow-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "JsonReader",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-json-reader",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/json-reader/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/json-reader/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "YamlReader",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-yaml-reader",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/yaml-reader/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/yaml-reader/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "readJson",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-read-json",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/read-json/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/read-json/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "readYaml",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-read-yaml",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/read-yaml/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/read-yaml/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "writeJson",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-write-json",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/write-json/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/write-json/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "writeYaml",
+      "decl": "dist/standard-files.d.ts",
+      "skillId": "dh-core-write-yaml",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/write-yaml/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/write-yaml/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "NativeWorkflowContext",
+      "decl": "dist/native-workflow-composition.d.ts",
+      "skillId": "dh-core-native-workflow-context",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/native-workflow-context/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/native-workflow-context/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "StandardWorkflowSession",
+      "decl": "dist/native-workflow-composition.d.ts",
+      "skillId": "dh-core-standard-workflow-session",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/standard-workflow-session/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "routeWorkflowOutcome",
+      "decl": "dist/native-workflow-composition.d.ts",
+      "skillId": "dh-core-route-workflow-outcome",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/route-workflow-outcome/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/route-workflow-outcome/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runRecognitionHandling",
+      "decl": "dist/native-workflow-composition.d.ts",
+      "skillId": "dh-core-run-recognition-handling",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/run-recognition-handling/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/run-recognition-handling/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "BoundedQueryElement",
+      "decl": "dist/standard-query.d.ts",
+      "skillId": "dh-core-bounded-query-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/bounded-query-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/bounded-query-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "SQLiteDatabaseElement",
+      "decl": "dist/standard-sqlite.d.ts",
+      "skillId": "dh-core-sq-lite-database-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/sq-lite-database-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/sq-lite-database-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "SQLiteDatabaseError",
+      "decl": "dist/standard-sqlite.d.ts",
+      "skillId": "dh-core-sq-lite-database-error",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/sq-lite-database-error/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/sq-lite-database-error/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "VectorQueryElement",
+      "decl": "dist/standard-vector-graph.d.ts",
+      "skillId": "dh-core-vector-query-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/vector-query-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/vector-query-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "GraphQueryElement",
+      "decl": "dist/standard-vector-graph.d.ts",
+      "skillId": "dh-core-graph-query-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/graph-query-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/graph-query-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "BoundedExpressionElement",
+      "decl": "dist/standard-expression.d.ts",
+      "skillId": "dh-core-bounded-expression-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/bounded-expression-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/bounded-expression-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "CliElement",
+      "decl": "dist/standard-cli.d.ts",
+      "skillId": "dh-core-cli-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/cli-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/cli-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "HttpElement",
+      "decl": "dist/standard-http.d.ts",
+      "skillId": "dh-core-http-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/http-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/http-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "InteractionElement",
+      "decl": "dist/standard-interaction.d.ts",
+      "skillId": "dh-core-interaction-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/interaction-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/interaction-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "resolveEvidence",
+      "decl": "dist/standard-evidence.d.ts",
+      "skillId": "dh-core-resolve-evidence",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/resolve-evidence/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/resolve-evidence/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "invalidateEvidence",
+      "decl": "dist/standard-evidence.d.ts",
+      "skillId": "dh-core-invalidate-evidence",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/invalidate-evidence/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/invalidate-evidence/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "selectNextDecision",
+      "decl": "dist/standard-decision.d.ts",
+      "skillId": "dh-core-select-next-decision",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/select-next-decision/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/select-next-decision/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "prepareCandidates",
+      "decl": "dist/standard-candidates.d.ts",
+      "skillId": "dh-core-prepare-candidates",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/prepare-candidates/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/prepare-candidates/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ClarificationElement",
+      "decl": "dist/standard-clarification.d.ts",
+      "skillId": "dh-core-clarification-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/clarification-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/clarification-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runInteractiveRecognitionHandling",
+      "decl": "dist/standard-interactive-recognition.d.ts",
+      "skillId": "dh-core-run-interactive-recognition-handling",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/run-interactive-recognition-handling/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/run-interactive-recognition-handling/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "createWorkflowSlot",
+      "decl": "dist/workflow-slots.d.ts",
+      "skillId": "dh-core-create-workflow-slot",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/create-workflow-slot/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/create-workflow-slot/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "bindWorkflowFunction",
+      "decl": "dist/workflow-capabilities.d.ts",
+      "skillId": "dh-core-bind-workflow-function",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/bind-workflow-function/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/bind-workflow-function/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "bindWorkflowRegion",
+      "decl": "dist/workflow-capabilities.d.ts",
+      "skillId": "dh-core-bind-workflow-region",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/bind-workflow-region/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/bind-workflow-region/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "runWorkflowRegion",
+      "decl": "dist/workflow-region.d.ts",
+      "skillId": "dh-core-run-workflow-region",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/run-workflow-region/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/run-workflow-region/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ModelElement",
+      "decl": "dist/model.d.ts",
+      "skillId": "dh-core-model-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/model-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ClientWorkflowStoreElement",
+      "decl": "dist/durable-workflow.d.ts",
+      "skillId": "dh-core-client-workflow-store-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/client-workflow-store-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/client-workflow-store-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "DurableWorkflowElement",
+      "decl": "dist/durable-workflow.d.ts",
+      "skillId": "dh-core-durable-workflow-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/durable-workflow-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/durable-workflow-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowMemoryElement",
+      "decl": "dist/durable-workflow.d.ts",
+      "skillId": "dh-core-workflow-memory-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/workflow-memory-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/workflow-memory-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "DurableRebindManifest",
+      "decl": "dist/durable-codec.d.ts",
+      "skillId": "dh-core-durable-rebind-manifest",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/durable-rebind-manifest/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/durable-rebind-manifest/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "defaultDurableStoreLimits",
+      "decl": "dist/durable-contract.d.ts",
+      "skillId": "dh-core-default-durable-store-limits",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/default-durable-store-limits/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/default-durable-store-limits/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "executeDurableOperation",
+      "decl": "dist/durable-operation.d.ts",
+      "skillId": "dh-core-execute-durable-operation",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/execute-durable-operation/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/execute-durable-operation/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "validateArtifactReference",
+      "decl": "dist/durable-artifact.d.ts",
+      "skillId": "dh-core-validate-artifact-reference",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/validate-artifact-reference/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/validate-artifact-reference/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "selectMemoryContext",
+      "decl": "dist/workflow-memory-context.d.ts",
+      "skillId": "dh-core-select-memory-context",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/select-memory-context/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/select-memory-context/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "compactMemoryContext",
+      "decl": "dist/workflow-memory-context.d.ts",
+      "skillId": "dh-core-compact-memory-context",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/compact-memory-context/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/compact-memory-context/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "validateMemoryArtifact",
+      "decl": "dist/workflow-memory-context.d.ts",
+      "skillId": "dh-core-validate-memory-artifact",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/validate-memory-artifact/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/validate-memory-artifact/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "assembleMemoryModelRequest",
+      "decl": "dist/workflow-memory-context.d.ts",
+      "skillId": "dh-core-assemble-memory-model-request",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/assemble-memory-model-request/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/assemble-memory-model-request/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "generateMemoryModel",
+      "decl": "dist/model.d.ts",
+      "skillId": "dh-core-generate-memory-model",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/generate-memory-model/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/generate-memory-model/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "TypedDecisionElement",
+      "decl": "dist/standard-typed-decision.d.ts",
+      "skillId": "dh-core-typed-decision-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/typed-decision-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/typed-decision-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "WorkflowEndpointElement",
+      "decl": "dist/standard-external-workflow.d.ts",
+      "skillId": "dh-core-workflow-endpoint-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/workflow-endpoint-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/workflow-endpoint-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "ExternalWorkflowElement",
+      "decl": "dist/standard-external-workflow.d.ts",
+      "skillId": "dh-core-external-workflow-element",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/external-workflow-element/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/external-workflow-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/domain-harness",
+      "symbol": "httpWorkflowTransport",
+      "decl": "dist/standard-workflow-http.d.ts",
+      "skillId": "dh-core-http-workflow-transport",
+      "sourcePath": ".agents/skills/domain-harness-spec/references/components/http-workflow-transport/SKILL.md",
+      "installedPath": "skills/domain-harness-spec/references/components/http-workflow-transport/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-asset",
+      "symbol": "CandidateAssetElement",
+      "kind": "class",
+      "skillId": "dh-ext-asset-candidate-asset-element",
+      "sourcePath": "packages/ext-asset/skills/candidate-asset-element/SKILL.md",
+      "installedPath": "skills/candidate-asset-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "aggregateGroups",
+      "kind": "function",
+      "skillId": "dh-ext-data-aggregate-groups",
+      "sourcePath": "packages/ext-data/skills/aggregate-groups/SKILL.md",
+      "installedPath": "skills/aggregate-groups/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "contentFingerprint",
+      "kind": "function",
+      "skillId": "dh-ext-data-content-fingerprint",
+      "sourcePath": "packages/ext-data/skills/content-fingerprint/SKILL.md",
+      "installedPath": "skills/content-fingerprint/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "diffRecords",
+      "kind": "function",
+      "skillId": "dh-ext-data-diff-records",
+      "sourcePath": "packages/ext-data/skills/diff-records/SKILL.md",
+      "installedPath": "skills/diff-records/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "fileFingerprint",
+      "kind": "function",
+      "skillId": "dh-ext-data-file-fingerprint",
+      "sourcePath": "packages/ext-data/skills/file-fingerprint/SKILL.md",
+      "installedPath": "skills/file-fingerprint/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "formatCsv",
+      "kind": "function",
+      "skillId": "dh-ext-data-format-csv",
+      "sourcePath": "packages/ext-data/skills/format-csv/SKILL.md",
+      "installedPath": "skills/format-csv/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "parseCsv",
+      "kind": "function",
+      "skillId": "dh-ext-data-parse-csv",
+      "sourcePath": "packages/ext-data/skills/parse-csv/SKILL.md",
+      "installedPath": "skills/parse-csv/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "summarizeNumbers",
+      "kind": "function",
+      "skillId": "dh-ext-data-summarize-numbers",
+      "sourcePath": "packages/ext-data/skills/summarize-numbers/SKILL.md",
+      "installedPath": "skills/summarize-numbers/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "symbol": "validateRecord",
+      "kind": "function",
+      "skillId": "dh-ext-data-validate-record",
+      "sourcePath": "packages/ext-data/skills/validate-record/SKILL.md",
+      "installedPath": "skills/validate-record/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-document",
+      "symbol": "DocumentElement",
+      "kind": "class",
+      "skillId": "dh-ext-document-document-element",
+      "sourcePath": "packages/ext-document/skills/document-element/SKILL.md",
+      "installedPath": "skills/document-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-evaluation",
+      "symbol": "classificationMetrics",
+      "kind": "function",
+      "skillId": "dh-ext-evaluation-classification-metrics",
+      "sourcePath": "packages/ext-evaluation/skills/classification-metrics/SKILL.md",
+      "installedPath": "skills/classification-metrics/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-evaluation",
+      "symbol": "splitDataset",
+      "kind": "function",
+      "skillId": "dh-ext-evaluation-split-dataset",
+      "sourcePath": "packages/ext-evaluation/skills/split-dataset/SKILL.md",
+      "installedPath": "skills/split-dataset/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-evidence",
+      "symbol": "SourceEvidenceElement",
+      "kind": "class",
+      "skillId": "dh-ext-evidence-source-evidence-element",
+      "sourcePath": "packages/ext-evidence/skills/source-evidence-element/SKILL.md",
+      "installedPath": "skills/source-evidence-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-knowledge",
+      "symbol": "LexicalSearchElement",
+      "kind": "class",
+      "skillId": "dh-ext-knowledge-lexical-search-element",
+      "sourcePath": "packages/ext-knowledge/skills/lexical-search-element/SKILL.md",
+      "installedPath": "skills/lexical-search-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-knowledge",
+      "symbol": "fuseRankings",
+      "kind": "function",
+      "skillId": "dh-ext-knowledge-fuse-rankings",
+      "sourcePath": "packages/ext-knowledge/skills/fuse-rankings/SKILL.md",
+      "installedPath": "skills/fuse-rankings/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-media",
+      "symbol": "MediaElement",
+      "kind": "class",
+      "skillId": "dh-ext-media-media-element",
+      "sourcePath": "packages/ext-media/skills/media-element/SKILL.md",
+      "installedPath": "skills/media-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "CliDecisionAdapter",
+      "kind": "class",
+      "skillId": "dh-ext-model-cli-decision-adapter",
+      "sourcePath": "packages/ext-model/skills/cli-decision-adapter/SKILL.md",
+      "installedPath": "skills/cli-decision-adapter/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "CliKnnRegressor",
+      "kind": "class",
+      "skillId": "dh-ext-model-cli-knn-regressor",
+      "sourcePath": "packages/ext-model/skills/cli-knn-regressor/SKILL.md",
+      "installedPath": "skills/cli-knn-regressor/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "EmbeddingElement",
+      "kind": "class",
+      "skillId": "dh-ext-model-embedding-element",
+      "sourcePath": "packages/ext-model/skills/embedding-element/SKILL.md",
+      "installedPath": "skills/embedding-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "EmbeddingRankElement",
+      "kind": "class",
+      "skillId": "dh-ext-model-embedding-rank-element",
+      "sourcePath": "packages/ext-model/skills/embedding-rank-element/SKILL.md",
+      "installedPath": "skills/embedding-rank-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "HttpEmbeddingDecisionAdapter",
+      "kind": "class",
+      "skillId": "dh-ext-model-http-embedding-decision-adapter",
+      "sourcePath": "packages/ext-model/skills/http-embedding-decision-adapter/SKILL.md",
+      "installedPath": "skills/http-embedding-decision-adapter/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "SpecializedModelElement",
+      "kind": "class",
+      "skillId": "dh-ext-model-specialized-model-element",
+      "sourcePath": "packages/ext-model/skills/specialized-model-element/SKILL.md",
+      "installedPath": "skills/specialized-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "SpecializedModelRole",
+      "kind": "class",
+      "skillId": "dh-ext-model-specialized-model-role",
+      "sourcePath": "packages/ext-model/skills/specialized-model-role/SKILL.md",
+      "installedPath": "skills/specialized-model-role/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "adaptiveInputDigest",
+      "kind": "function",
+      "skillId": "dh-ext-model-adaptive-input-digest",
+      "sourcePath": "packages/ext-model/skills/adaptive-input-digest/SKILL.md",
+      "installedPath": "skills/adaptive-input-digest/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "adaptiveRouteRef",
+      "kind": "function",
+      "skillId": "dh-ext-model-adaptive-route-ref",
+      "sourcePath": "packages/ext-model/skills/adaptive-route-ref/SKILL.md",
+      "installedPath": "skills/adaptive-route-ref/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "cosineSimilarity",
+      "kind": "function",
+      "skillId": "dh-ext-model-cosine-similarity",
+      "sourcePath": "packages/ext-model/skills/cosine-similarity/SKILL.md",
+      "installedPath": "skills/cosine-similarity/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createCartPolicyModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-cart-policy-model-element",
+      "sourcePath": "packages/ext-model/skills/create-cart-policy-model-element/SKILL.md",
+      "installedPath": "skills/create-cart-policy-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createDecisionTreeModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-decision-tree-model-element",
+      "sourcePath": "packages/ext-model/skills/create-decision-tree-model-element/SKILL.md",
+      "installedPath": "skills/create-decision-tree-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createDeepSetsModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-deep-sets-model-element",
+      "sourcePath": "packages/ext-model/skills/create-deep-sets-model-element/SKILL.md",
+      "installedPath": "skills/create-deep-sets-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createEvaluationRole",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-evaluation-role",
+      "sourcePath": "packages/ext-model/skills/create-evaluation-role/SKILL.md",
+      "installedPath": "skills/create-evaluation-role/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGBDTModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-gbdt-model-element",
+      "sourcePath": "packages/ext-model/skills/create-gbdt-model-element/SKILL.md",
+      "installedPath": "skills/create-gbdt-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGNNModelElement",
+      "kind": "function",
+      "skillId": "dh-ext-model-create-gnn-model-element",
+      "sourcePath": "packages/ext-model/skills/create-gnn-model-element/SKILL.md",
+      "installedPath": "skills/create-gnn-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createGRUModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-gru-model-element",
+      "sourcePath": "packages/ext-model/skills/create-gru-model-element/SKILL.md",
+      "installedPath": "skills/create-gru-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createLinearModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-linear-model-element",
+      "sourcePath": "packages/ext-model/skills/create-linear-model-element/SKILL.md",
+      "installedPath": "skills/create-linear-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createMLPModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-mlp-model-element",
+      "sourcePath": "packages/ext-model/skills/create-mlp-model-element/SKILL.md",
+      "installedPath": "skills/create-mlp-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createOperatorRole",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-operator-role",
+      "sourcePath": "packages/ext-model/skills/create-operator-role/SKILL.md",
+      "installedPath": "skills/create-operator-role/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createPolicyRole",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-policy-role",
+      "sourcePath": "packages/ext-model/skills/create-policy-role/SKILL.md",
+      "installedPath": "skills/create-policy-role/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createRandomForestModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-random-forest-model-element",
+      "sourcePath": "packages/ext-model/skills/create-random-forest-model-element/SKILL.md",
+      "installedPath": "skills/create-random-forest-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createSetMLPModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-set-mlp-model-element",
+      "sourcePath": "packages/ext-model/skills/create-set-mlp-model-element/SKILL.md",
+      "installedPath": "skills/create-set-mlp-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createSimulationRole",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-simulation-role",
+      "sourcePath": "packages/ext-model/skills/create-simulation-role/SKILL.md",
+      "installedPath": "skills/create-simulation-role/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createStateEstimationRole",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-state-estimation-role",
+      "sourcePath": "packages/ext-model/skills/create-state-estimation-role/SKILL.md",
+      "installedPath": "skills/create-state-estimation-role/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "createTCNModelElement",
+      "kind": "value",
+      "skillId": "dh-ext-model-create-tcn-model-element",
+      "sourcePath": "packages/ext-model/skills/create-tcn-model-element/SKILL.md",
+      "installedPath": "skills/create-tcn-model-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "executeAdaptivePlan",
+      "kind": "function",
+      "skillId": "dh-ext-model-execute-adaptive-plan",
+      "sourcePath": "packages/ext-model/skills/execute-adaptive-plan/SKILL.md",
+      "installedPath": "skills/execute-adaptive-plan/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveDerivation",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-derivation",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-derivation/SKILL.md",
+      "installedPath": "skills/pin-adaptive-derivation/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveFeedback",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-feedback",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-feedback/SKILL.md",
+      "installedPath": "skills/pin-adaptive-feedback/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveManifest",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-manifest",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-manifest/SKILL.md",
+      "installedPath": "skills/pin-adaptive-manifest/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptivePlan",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-plan",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-plan/SKILL.md",
+      "installedPath": "skills/pin-adaptive-plan/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "pinAdaptiveProfile",
+      "kind": "function",
+      "skillId": "dh-ext-model-pin-adaptive-profile",
+      "sourcePath": "packages/ext-model/skills/pin-adaptive-profile/SKILL.md",
+      "installedPath": "skills/pin-adaptive-profile/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "rankVectors",
+      "kind": "function",
+      "skillId": "dh-ext-model-rank-vectors",
+      "sourcePath": "packages/ext-model/skills/rank-vectors/SKILL.md",
+      "installedPath": "skills/rank-vectors/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "relationalRuntimeSha256",
+      "kind": "value",
+      "skillId": "dh-ext-model-relational-runtime-sha256",
+      "sourcePath": "packages/ext-model/skills/relational-runtime-sha256/SKILL.md",
+      "installedPath": "skills/relational-runtime-sha256/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "selectAdaptivePlan",
+      "kind": "function",
+      "skillId": "dh-ext-model-select-adaptive-plan",
+      "sourcePath": "packages/ext-model/skills/select-adaptive-plan/SKILL.md",
+      "installedPath": "skills/select-adaptive-plan/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "tabularRuntimeSha256",
+      "kind": "function",
+      "skillId": "dh-ext-model-tabular-runtime-sha256",
+      "sourcePath": "packages/ext-model/skills/tabular-runtime-sha256/SKILL.md",
+      "installedPath": "skills/tabular-runtime-sha256/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "symbol": "temporalRuntimeSha256",
+      "kind": "value",
+      "skillId": "dh-ext-model-temporal-runtime-sha256",
+      "sourcePath": "packages/ext-model/skills/temporal-runtime-sha256/SKILL.md",
+      "installedPath": "skills/temporal-runtime-sha256/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "IpcElement",
+      "kind": "class",
+      "skillId": "dh-ext-network-ipc-element",
+      "sourcePath": "packages/ext-network/skills/ipc-element/SKILL.md",
+      "installedPath": "skills/ipc-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "TcpElement",
+      "kind": "class",
+      "skillId": "dh-ext-network-tcp-element",
+      "sourcePath": "packages/ext-network/skills/tcp-element/SKILL.md",
+      "installedPath": "skills/tcp-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "UdpElement",
+      "kind": "class",
+      "skillId": "dh-ext-network-udp-element",
+      "sourcePath": "packages/ext-network/skills/udp-element/SKILL.md",
+      "installedPath": "skills/udp-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "WebSocketElement",
+      "kind": "class",
+      "skillId": "dh-ext-network-web-socket-element",
+      "sourcePath": "packages/ext-network/skills/web-socket-element/SKILL.md",
+      "installedPath": "skills/web-socket-element/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "symbol": "ipcWorkflowTransport",
+      "kind": "function",
+      "skillId": "dh-ext-network-ipc-workflow-transport",
+      "sourcePath": "packages/ext-network/skills/ipc-workflow-transport/SKILL.md",
+      "installedPath": "skills/ipc-workflow-transport/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-rule",
+      "symbol": "findRuleConflicts",
+      "kind": "function",
+      "skillId": "dh-ext-rule-find-rule-conflicts",
+      "sourcePath": "packages/ext-rule/skills/find-rule-conflicts/SKILL.md",
+      "installedPath": "skills/find-rule-conflicts/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-rule",
+      "symbol": "matchDecisionRows",
+      "kind": "function",
+      "skillId": "dh-ext-rule-match-decision-rows",
+      "sourcePath": "packages/ext-rule/skills/match-decision-rows/SKILL.md",
+      "installedPath": "skills/match-decision-rows/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "planDependencies",
+      "kind": "function",
+      "skillId": "dh-ext-solver-plan-dependencies",
+      "sourcePath": "packages/ext-solver/skills/plan-dependencies/SKILL.md",
+      "installedPath": "skills/plan-dependencies/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "solveAssignment",
+      "kind": "function",
+      "skillId": "dh-ext-solver-solve-assignment",
+      "sourcePath": "packages/ext-solver/skills/solve-assignment/SKILL.md",
+      "installedPath": "skills/solve-assignment/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "symbol": "solveResourceSchedule",
+      "kind": "function",
+      "skillId": "dh-ext-solver-solve-resource-schedule",
+      "sourcePath": "packages/ext-solver/skills/solve-resource-schedule/SKILL.md",
+      "installedPath": "skills/solve-resource-schedule/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "chunkText",
+      "kind": "function",
+      "skillId": "dh-ext-text-chunk-text",
+      "sourcePath": "packages/ext-text/skills/chunk-text/SKILL.md",
+      "installedPath": "skills/chunk-text/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "normalizeText",
+      "kind": "function",
+      "skillId": "dh-ext-text-normalize-text",
+      "sourcePath": "packages/ext-text/skills/normalize-text/SKILL.md",
+      "installedPath": "skills/normalize-text/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "symbol": "textSimilarity",
+      "kind": "function",
+      "skillId": "dh-ext-text-text-similarity",
+      "sourcePath": "packages/ext-text/skills/text-similarity/SKILL.md",
+      "installedPath": "skills/text-similarity/SKILL.md",
+      "status": "REQUIRED_PENDING_IMPLEMENTATION"
+    }
+  ]
+}
