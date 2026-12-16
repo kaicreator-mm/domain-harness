@@ -1,0 +1,98 @@
+{
+  "schema": "dh-v01111-r3-ac05-local-preflight/v1",
+  "status": "LOCAL_INSTALLED_CONSUMER_PASS_PENDING_EXACT_FULL_CI",
+  "base": "67358be024bb2a6f15a800ec492f1a95757a4f95",
+  "actual": {
+    "installedPackages": 5,
+    "sdkOnlyOptionalExt": 0,
+    "exactR3Inputs": 28,
+    "availableAssets": 60,
+    "historicalNativeCalls": 58,
+    "originalUnrecoveredHold": 2,
+    "newDerivedAssetsConsumed": 2,
+    "compositionComparisonCalls": 360,
+    "evolutionModelCalls": 326,
+    "repairModelCalls": 240,
+    "successfulNewFits": 0,
+    "actualRollback": 2
+  },
+  "packages": [
+    {
+      "name": "@kaicreator/domain-harness",
+      "version": "0.11.11",
+      "filename": "kaicreator-domain-harness-0.11.11.tgz",
+      "sha256": "f2165a7884502ac9a891ad4e0d51570fdaff706d47d337fd5a54e81948796c3c",
+      "integrity": "sha512-aD1VDaKpiyvd3vEoTnKV9mg98vYMfhSeXNbTCl9Yfdiv8ls96PSPXS59i/JU83OGSghwKoRZiub2Gq8kDUxVlw=="
+    },
+    {
+      "name": "@kaicreator/dh-ext-model",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-model-0.11.11.tgz",
+      "sha256": "b77fec2fea6f92e385da2d510fddbefa6a75f8b9be9031f20b41bbb55255068e",
+      "integrity": "sha512-Qg0TKktQxZM8a/Ns4xDHoBs0zxRjlcUXoAUAG/s1zEdZgPVNi7e2J7YWsnNHC2ReHpl/QuRmXBoqQM+9rUub+g=="
+    },
+    {
+      "name": "@kaicreator/dh-ext-data",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-data-0.11.11.tgz",
+      "sha256": "573e8fd1de4ff6a57eb7cf0ec110774b3d1e1c83765eb170d2853d4ff9e83724",
+      "integrity": "sha512-ndgZLfTcDyUTDE9iZvMQZNgbKL3zxhArRmT+dpuCMx38nrbxZhObwEZ6A2LBQsPfPMJToiH/77BYGUZvkO24cQ=="
+    },
+    {
+      "name": "@kaicreator/dh-ext-asset",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-asset-0.11.11.tgz",
+      "sha256": "5486558032a3983cab3bda3c0220da90f008b8e5d4b5837966f546b018aad64a",
+      "integrity": "sha512-vn1wAtSApRdiwR8QAO9uRQas7aC+1T0Pjm/UkNsTCowvIhDZRWxvbUXEcSjUvV9dOFeVSBZLOxeKy1fHJofREA=="
+    },
+    {
+      "name": "@kaicreator/dh-ext-evidence",
+      "version": "0.11.11",
+      "filename": "kaicreator-dh-ext-evidence-0.11.11.tgz",
+      "sha256": "e1b778139acf41898fb55b751ea6a157fe4874849cd04c956ceecc43723841ad",
+      "integrity": "sha512-7gzR6mj6IU9RL9DPoBDxdjXSWklu8wH4XK+VemuOz8wNFnwqAn8ejqwjTVMuTZ/O7k5MNqrZ+TRkQS9S8T2gSQ=="
+    }
+  ],
+  "verification": {
+    "targetedLint": "PASS",
+    "sdkOnly": "PASS",
+    "externalFivePackageConsumer": "PASS",
+    "full13PackageCI": "PENDING",
+    "files": {
+      "scripts/verify-v01111-installed-adaptive.mjs": "01a05661c28c5dafafba8810d25c2344c20467c207bd131976e57c5380050654",
+      "scripts/verify-native-ext-clean-install.mjs": "78cf6ab7d2ac60cdbcf796410a7e346a4801c6bd9908b51f3d636a21084d883b",
+      "examples/evolution/v01111/dm1/adaptive/README.md": "dd7bc0b4e288bf5ce7e6e47c487b645950bf101c2380a505b33aff70a17faff8"
+    },
+    "receipts": {
+      "installed": "b23b5404d208dde0d824ef2e12e74d7850c61dfc9c0a9ba3740ee8fee1bc1c3d",
+      "pool": "5a5d4be4c2751ee588b1d0da859ad85d1d339fc304b4e1876113afaab930111d",
+      "sdk-only": "ca5beab2f22e9fae01853b2e1c06150e7328940774f5fa0ad0f8331bd73673d5"
+    }
+  },
+  "attempts": [
+    {
+      "id": "AC05-01",
+      "job": "job_01M9Y67TM900TQM483AQZNBCKD",
+      "result": "PASS exact installed five packages using existing source build and offline npm pack/install, bundle integrity, targeted lint."
+    },
+    {
+      "id": "AC05-02",
+      "job": "job_01M9Y68AZR00Z4TJQ94M1XVSDQ",
+      "result": "PASS actual installed 58 historical assets and 2 derived, 28 exact public inputs, composition, derivation cache reuse, evolution and repair; no new successful fit."
+    },
+    {
+      "id": "AC05-03",
+      "job": "job_01M9Y69HBJ003N0H43FCP93DAH",
+      "result": "PASS SDK-only native consumer, no optional Ext or new runtime dependency."
+    }
+  ],
+  "experience": [
+    "Preserve byte-exact self-pinned witness scripts; use an external installed-root forwarding module with no model implementation instead of rewriting source hashes.",
+    "Separate verification of artifact inventory and real consumer behavior from full release/CI qualification. Reuse verified fit receipts instead of unnecessary refits.",
+    "Exact narrow input allowlist and Git blob verification preserve lineage without loading protected historical archives."
+  ],
+  "limitations": [
+    "Local five-package and SDK-only installed preflight only; all thirteen package clean installation and complete original R1/R2/R3 regression require the final exact Woodpecker CI.",
+    "Same-author simulation, no independent business qualification, no global durable pointer or production adoption/release."
+  ]
+}

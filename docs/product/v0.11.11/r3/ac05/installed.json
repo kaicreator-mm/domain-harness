@@ -1,0 +1,86 @@
+{
+  "status": "V01111_R3_INSTALLED_ADAPTIVE_PASS",
+  "head": "67358be024bb2a6f15a800ec492f1a95757a4f95",
+  "exactInputs": 28,
+  "inputDigests": {
+    "examples/evolution/v01111/dm1/pool/manifest.json": "e675eb8bd0dbda480bb6828b530402f83757a36f9bfd1824e7a115e08013c72a",
+    "examples/evolution/v01111/dm1/pool/weights-01.b64": "92be2af2574e4c6eb65c44fdd56b1b2ecb487e9c2ef808364f374a8ec0c92ba6",
+    "examples/evolution/v01111/dm1/pool/weights-02.b64": "24f592220e1d1927a765138aaaff57482ac2a2bb1ff2364413d7a0760efbc5cb",
+    "examples/evolution/v01111/dm1/pool/weights-03.b64": "e148bff3bee088cf81ad0c78d5f0c7c51fec04250426248d10f4f1db0e9c0b1b",
+    "examples/evolution/v01111/dm1/pool/weights-04.b64": "dc32c33957a1d89a849cf91b00ce18d6614cbce77e3fa742a739b3cb1f062d18",
+    "examples/evolution/v01111/dm1/pool/weights-05.b64": "d0983f7a3dd1963ffc47eff6934059a90b747cb90e0832ce4e0df4b441b402b3",
+    "examples/evolution/v01111/dm1/pool/weights-06.b64": "26567a31099ee6caa8361ced94a6c26e3c1a786e0ef5cd0fc7a1d60a30ac6aa9",
+    "examples/evolution/v01111/dm1/pool/weights-07.b64": "df99fcead9501670f26bacd8ce28c1482527e8438fb08186a5d5f2121eb5a921",
+    "examples/evolution/v01111/dm1/pool/weights-08.b64": "5a0b53a9de382eec9572885445469e535b5b65191f77f319df47c23d696b62d0",
+    "examples/evolution/v01111/dm1/pool/weights-09.b64": "fcc450f12065953d9f60ac9a64ee5554ff60bc748aea56c0852137bae6131fa1",
+    "examples/evolution/v01111/dm1/pool/weights-10.b64": "cb56678e6de67397d906b2074892c214e7765016d393ea59444c7c973b215986",
+    "examples/evolution/v01111/dm1/pool/weights-11.b64": "68a6b4d5a8758717cd67ea0117205da541853933a9a04889a9be0049eaf72b2f",
+    "examples/evolution/v01111/dm1/adaptive/composition/generator.mjs": "ec0932f9e8cae0b495d4ade90b9c3636339e66f8ae82b5b89cefd89fa3a07741",
+    "examples/evolution/v01111/dm1/adaptive/composition/freeze.json": "78daf32bc75fec7f80ad9b68e21f983a833cfa2c2bb3b04a15cdf1d10e5db514",
+    "examples/evolution/v01111/dm1/adaptive/composition/verify.mjs": "826e41d26a3b6d857a94ccf212e4ebec86ba397553fed55582ab6da4f325ffff",
+    "examples/evolution/v01111/dm1/adaptive/derivation/derive.mjs": "f56247de901f5b3dafbbeef7e6fa25e10176a8f88504a3b7762f4330dcb56d63",
+    "examples/evolution/v01111/dm1/adaptive/derivation/trainer.mjs": "a70710bcbecbd77c09d1911b959017f65e6c338d51b7625d6e822bb1cd474053",
+    "examples/evolution/v01111/dm1/adaptive/derivation/freeze.json": "24330dca54ed835856310049bab0023b36eb39d5f4a63e4f0fe8f53435bd7a70",
+    "examples/evolution/v01111/dm1/adaptive/derivation/registry.json": "08cd2f45d9177d772a72ab97c867eded499ee92f014f47fd819676708427936b",
+    "examples/evolution/v01111/dm1/adaptive/derivation/assets/r3-tabular-risk-linear-3f69953f7412040a.json": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+    "examples/evolution/v01111/dm1/adaptive/derivation/assets/r3-temporal-risk-tree-f360ef300f598666.json": "f360ef300f598666b095b19bcd90650d1b7e76ce4a815a58b118f50cf6db5749",
+    "examples/evolution/v01111/dm1/adaptive/evolution/diagnose.mjs": "d66863113d3721d804430a5161b869d24b12875f6a9eeb3c532f1ba3a4d70ebc",
+    "examples/evolution/v01111/dm1/adaptive/evolution/verify.mjs": "3d87dc1516c295729d3287bead29b83e172de36d4a49be3171e227e9c026b56a",
+    "examples/evolution/v01111/dm1/adaptive/validation/repair-confirmation.mjs": "8a069b6d415ffafe6b82e1efebadbbbef2c53ee0ddccf245b15cfb8e48823e25",
+    "examples/evolution/v01111/dm1/adaptive/validation/repair-freeze.json": "b03a20d36169e89b97a07ecad5ae348e587ecff9214fc439d632625ea88576cd",
+    "examples/evolution/v01111/shared/lifecycle.mjs": "485fbc32408108e53d7e840352f8207476e12de70f1ed76f76f6492c9be0bb00",
+    "docs/product/v0.11.11/r3/ac02/acceptance.json": "a42dceb0c10878e4af06d05bdb7ef19edce05baed50c799dfacdaac6a860b06b",
+    "docs/product/v0.11.11/r3/ac04/initial-result.json": "5e52ee864b2e78b472257ad261fd45e6ad355877826b243dac0afa8e9bb6ecbe"
+  },
+  "derivedAssets": [
+    {
+      "identity": {
+        "id": "r3-tabular-risk-linear-3f69953f7412040a",
+        "revision": "1",
+        "architecture": "linear",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "recipe": "6bbd0e83889e6cfaeaa64c06fb3cd4efa646eb877572c376328712677d663948",
+        "artifactSha256": "3f69953f7412040a2bad8855e6764221c582d5ecda98ec2d2b751027c400aec2",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "cacheReused": true,
+      "actualDevelopmentOptimal": 40
+    },
+    {
+      "identity": {
+        "id": "r3-temporal-risk-tree-f360ef300f598666",
+        "revision": "1",
+        "architecture": "tree",
+        "schema": "dm1-tabular-model/v1",
+        "scope": "r5.1.dm1.temporal-risk/v1",
+        "recipe": "812445c230b2d8a307190f11da61556f311e7ac6610874a4365f9ce99ba4e2a1",
+        "artifactSha256": "f360ef300f598666b095b19bcd90650d1b7e76ce4a815a58b118f50cf6db5749",
+        "runtimeSha256": "96ecf5a518720ee2bb2c9e03a7b2db2443b9260784b13c1a14c4ad06d08e095a"
+      },
+      "cacheReused": true,
+      "actualDevelopmentOptimal": 40
+    }
+  ],
+  "composition": {
+    "scopes": 2,
+    "comparisonModelCalls": 360,
+    "actualCartAbstention": true
+  },
+  "evolution": {
+    "scopes": 2,
+    "actualModelCalls": 326,
+    "rollback": 2,
+    "oldInFlightPreserved": 2
+  },
+  "repair": {
+    "actualModelCalls": 240,
+    "old": 71,
+    "derived": 80,
+    "cases": 80
+  },
+  "initialFiveScopeHoldRetained": true,
+  "successfulNewFits": 0,
+  "qualification": false,
+  "release": false
+}

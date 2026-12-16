@@ -8,6 +8,7 @@ import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {verifySdkComposition} from './verify-sdk-composition.mjs';
 import {verifyV01111InstalledEvolution} from './verify-v01111-installed-evolution.mjs';
+import {verifyV01111InstalledAdaptive} from './verify-v01111-installed-adaptive.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const work=mkdtempSync(join(tmpdir(),'dh-ext-installed-'));
@@ -164,8 +165,11 @@ try{
   assert.equal(r2Pool.architectures.length,9);
   assert.equal(r2Pool.actualNativeCalls,58);
   assert.equal(r2Pool.qualification,false);
+  const adaptiveV01111=verifyV01111InstalledAdaptive({root,combined,node,run});
+  assert.equal(adaptiveV01111.status,'V01111_R3_INSTALLED_ADAPTIVE_PASS');
+  assert.equal(r2Pool.available+adaptiveV01111.derivedAssets.length,60);
   const result={status:'NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED',runtime,packages:Object.fromEntries(names.map(n=>[n,{version:manifest[n].version,sha256:manifest[n].sha256}])),
-    evolutionV01111,r2Pool,independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,independentWorkflow:true,workflowInteraction:true,sdkComposition:sdkComposition.profiles.map(p=>({name:p.name,sha256:p.sha256,tarballBytes:p.tarballBytes,distFiles:p.composition.retainedDistFiles,dependencies:p.composition.dependencies,extPackages:p.composition.extPackages})),expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
+    evolutionV01111,r2Pool,adaptiveV01111,independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,independentWorkflow:true,workflowInteraction:true,sdkComposition:sdkComposition.profiles.map(p=>({name:p.name,sha256:p.sha256,tarballBytes:p.tarballBytes,distFiles:p.composition.retainedDistFiles,dependencies:p.composition.dependencies,extPackages:p.composition.extPackages})),expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
   if(process.env.DH_EXT_INSTALL_EVIDENCE_OUT)writeFileSync(process.env.DH_EXT_INSTALL_EVIDENCE_OUT,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(result));
 }finally{
