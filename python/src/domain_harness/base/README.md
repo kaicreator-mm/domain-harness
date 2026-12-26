@@ -46,7 +46,7 @@ L2 §1 约定 YAML 候选为 PyYAML 的受限加载器，A02 在锁定兼容版�
 
 ## `value/js-probe` 覆盖与未覆盖探针归属
 
-计数已用实际收集结果逐类核对（`python -m pytest --collect-only -q python/tests/base/test_js_probes_reference.py` 中 `test_js_probe_reference` 参数化用例为 **425** 条，与下表合计一致；`test_model_json_reference.py` 中 `model-json` 参数化用例为 **171** 条；`python/tests/base/` 全部测试共 **672** 项，其中 27 项属 `test_number_to_string_thresholds.py` 的 `base-number-to-string` 参照与敏感性自检）：
+计数已用实际收集结果逐类核对（`python -m pytest --collect-only -q python/tests/base/test_js_probes_reference.py` 中 `test_js_probe_reference` 参数化用例为 **425** 条，与下表合计一致；`test_model_json_reference.py` 中 `model-json` 参数化用例为 **171** 条；`python/tests/base/` 全部测试共 **673** 项，其中 28 项属 `test_number_to_string_thresholds.py` 的 `base-number-to-string` 参照、敏感性自检与活文件手工期望交叉核对）：
 
 | 探针短名 | 驱动方式 | 驱动条数 | 其中 throw 条数 |
 |---|---|---:|---:|
@@ -74,7 +74,7 @@ L2 §1 约定 YAML 候选为 PyYAML 的受限加载器，A02 在锁定兼容版�
 
 其中 `utf8-bytes` 探针（19 条）在驱动 TV `bytes` 结果的同时，另有独立测试直接断言 `utf8_byte_length` 等于 TS `TextEncoder` 产出的字节数。
 
-此外有直接探针场景族 **`base-number-to-string`**（A02-fix，24 条，独立于 978 条 `value/js-probe`）：ECMA-262 `Number::toString` 定点记法阈值 `1e-6 <= |x| < 1e21` 的上下界两侧（`1e-6`/`1.5e-6`/`1e-5` 对 `9.999999e-7`/`1e-7`；`1e20`/`1.5e20`/`123456789012345680000` 对 `1e21`）、各自负值、`-0`、`0`、最小非正规数 `5e-324` 与 `MAX_VALUE`，由薄录制器 `python/tests/base/ts/record.mjs` 以 Node 22.23.3 独立双进程录制到 `python/tests/base/reference/`（a/b 逐字节相同），手工期望先于录制提交（PROTOCOL §7.3，`manual_total=24`、`manual_mismatch=[]`）；驱动测试为 `python/tests/base/test_number_to_string_thresholds.py`，并含参照敏感性自检（在内存中把定点范围收窄为 `1e-5..1e20` 的两支变异必须被参照抓住）。
+此外有直接探针场景族 **`base-number-to-string`**（A02-fix，24 条，独立于 978 条 `value/js-probe`）：ECMA-262 `Number::toString` 定点记法阈值 `1e-6 <= |x| < 1e21` 的上下界两侧（`1e-6`/`1.5e-6`/`1e-5` 对 `9.999999e-7`/`1e-7`；`1e20`/`1.5e20`/`123456789012345680000` 对 `1e21`）、各自负值、`-0`、`0`、最小非正规数 `5e-324` 与 `MAX_VALUE`，由薄录制器 `python/tests/base/ts/record.mjs` 以 Node 22.23.3 独立双进程录制到 `python/tests/base/reference/`（a/b 逐字节相同），手工期望先于录制提交（PROTOCOL §7.3，`manual_total=24`、`manual_mismatch=[]`）；驱动测试为 `python/tests/base/test_number_to_string_thresholds.py`，并含参照敏感性自检（在内存中把定点范围收窄为 `1e-5..1e20` 的两支变异必须被参照抓住）与活文件交叉核对（pytest 时读取 `manual/expectations.json`，断言其与参照内嵌 `manual` 逐字段相等、键集合恰为带 `manual` 的 case 集合、条数等于 `manual_total`、`diff_manual` 重算不符清单等于 `manual_mismatch`）。活期望文件与 `reference/` 一样经 `python/tests/base/.gitattributes` 的 `-text` 规则固定为 LF 精确字节，任何检出下保持逐字节不变。
 
 - **全量驱动（16 个探针类，285 条）**：`utf16-length`(19)、`utf8-bytes`(19)、`to-well-formed`(19)、`bytes-length`(9)、`bytes-to-base64`(9)、`bytes-to-hex`(9)、`text-decode-utf8`(9)、`text-decode-utf8-fatal`(9，含 **6** 条 `ERR_ENCODING_INVALID_ENCODED_DATA` 抛错记录)、`number-is-finite`(20)、`number-is-integer`(20)、`number-is-safe-integer`(20)、`typeof`(88)、`object-keys`(10)、`array-holes`(9)、`bigint-as-int-n-64`(8)、`bigint-as-uint-n-64`(8)。
 - **`string` / `json-stringify` 部分覆盖**（各 70 条，共 140 条；合计驱动 285 + 140 = **425/978** 条）：

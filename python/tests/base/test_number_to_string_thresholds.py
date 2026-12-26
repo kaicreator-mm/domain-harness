@@ -20,13 +20,14 @@ from typing import Callable
 import pytest
 
 from testkit import PYTHON_DIR, run_reference
-from dh_oracle import decode, diff_manual, load_records
+from dh_oracle import decode, diff_manual, load_records, loads_strict
 from dh_oracle.manifest import verify_manifest
 from domain_harness.base._numbers import js_number_to_string
 
 FAMILY = "base-number-to-string"
 REFERENCE_DIR = PYTHON_DIR / "tests" / "base" / "reference"
 REFERENCE_PATH = REFERENCE_DIR / "ts-record-a.jsonl"
+MANUAL_PATH = REFERENCE_DIR.parent / "manual" / "expectations.json"
 
 NUMBER_RECORDS = [r for r in load_records(REFERENCE_PATH) if r.scenario == FAMILY]
 
@@ -87,6 +88,38 @@ def test_manual_expectations_and_manifest_summary_agree() -> None:
     by_case = {r.case: r for r in with_manual}
     for entry in manifest["manual_mismatch"]:
         assert "CORRECTION:" in by_case[entry["case"]].manual["note"]
+
+
+def test_live_expectations_file_matches_reference_embedded_manual() -> None:
+    """活文件 ``manual/expectations.json`` ↔ 参照内嵌 ``manual`` 在 pytest 时的交叉核对。
+
+    套件其余比对都作用于录制时冻结进 ``reference/ts-record-a.jsonl`` 的内嵌 ``manual`` 副本，
+    活文件在提交后被改动无人察觉。本测试（A02FIX negative-tamper (e) 的控制点，写法同 A01
+    ``validation/oracle/tests/test_reference.py`` 的活文件核对）断言：活文件与内嵌副本逐字段
+    相等、键集合恰好为带 ``manual`` 的 case 集合、条数等于 ``manual_total``、``diff_manual``
+    逐条重算的不符清单等于 ``manual_mismatch``。改 ``value``、改 ``note``、删键、加多余键
+    四类篡改都会在此失败。
+    """
+    live = loads_strict(MANUAL_PATH.read_text(encoding="utf-8"))
+    embedded = {r.case: r.manual for r in NUMBER_RECORDS if r.manual is not None}
+    none_manual = {r.case for r in NUMBER_RECORDS if r.manual is None}
+    # 活文件键集合 == 参照里带 manual 的 case 集合：既无多余键，也无缺失键；
+    # manual 为 None 的记录在活文件里没有对应键。
+    assert set(live) == set(embedded)
+    assert not (set(live) & none_manual)
+    # 每条记录的内嵌 manual 与活文件同 case 条目结构完全相等（含 note/kind/value 全部键）。
+    for case, manual in embedded.items():
+        assert manual == live[case], case
+    # 活文件条数 == manifest.json 的 manual_total；diff_manual 对每条记录 manual 与 TS expected
+    # 重算的不符清单 == manifest.json 的 manual_mismatch（本参照当前应为空清单）。
+    manifest = verify_manifest(REFERENCE_DIR)
+    assert len(live) == manifest["manual_total"] == len(embedded)
+    recomputed = [
+        {"case": r.case, "diffs": [str(d) for d in diff_manual(r.manual, r.expected)]}
+        for r in NUMBER_RECORDS
+        if r.manual is not None
+    ]
+    assert manifest["manual_mismatch"] == [entry for entry in recomputed if entry["diffs"]] == []
 
 
 def _mutated_to_string(replacements: list[tuple[str, str, int]]) -> Callable[[float], str]:
