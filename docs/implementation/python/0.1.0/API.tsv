@@ -34,7 +34,7 @@ B04	BoundedExpressionElement	BoundedExpressionElement	class	standard-expression.
 B04	ExpressionLimits	ExpressionLimits	type	standard-expression.ts:12	-	expression
 B04	ExpressionScalar	ExpressionScalar	type	standard-expression.ts:7	-	expression
 B05	SQLiteDatabaseElement	SQLiteDatabaseElement	class	standard-sqlite.ts:176	select,transaction,close	database
-B05	SQLiteDatabaseError	SQLiteDatabaseError	class	standard-sqlite.ts:58	primaryCode,rollbackCode	database
+B05	SQLiteDatabaseError	SQLiteDatabaseError	class	standard-sqlite.ts:58	primaryCode,rollbackCode,code,stage	database
 B05	SQLiteDatabaseOptions	SQLiteDatabaseOptions	type	standard-sqlite.ts:28	-	database
 B05	SQLiteErrorCode	SQLiteErrorCode	type	standard-sqlite.ts:36	-	database
 B05	SQLiteFailureOrigin	SQLiteFailureOrigin	type	standard-sqlite.ts:44	-	database
@@ -124,6 +124,8 @@ I01	EvidenceObservation	EvidenceObservation	type	standard-evidence.ts:12	-	seman
 I01	EvidenceOrigin	EvidenceOrigin	type	standard-evidence.ts:7	-	semantic-interaction
 I01	EvidenceRequirement	EvidenceRequirement	type	standard-evidence.ts:21	-	semantic-interaction
 I01	EvidenceResolution	EvidenceResolution	type	standard-evidence.ts:39	-	semantic-interaction
+I01	InteractionCandidate	InteractionCandidate	type	interaction-protocol.ts:6	-	semantic-interaction
+I01	InteractionField	InteractionField	type	interaction-protocol.ts:26	-	semantic-interaction
 I01	invalidateEvidence	invalidate_evidence	function	standard-evidence.ts:151	-	semantic-interaction
 I01	prepareCandidates	prepare_candidates	function	standard-candidates.ts:72	-	semantic-interaction
 I01	resolveEvidence	resolve_evidence	function	standard-evidence.ts:87	-	semantic-interaction
@@ -132,11 +134,9 @@ I02	ClarificationElement	ClarificationElement	class	standard-clarification.ts:15
 I02	ClarificationField	ClarificationField	type	standard-clarification.ts:17	-	semantic-interaction
 I02	ClarificationPreparation	ClarificationPreparation	type	standard-clarification.ts:135	-	semantic-interaction
 I02	ClarificationResponse	ClarificationResponse	type	standard-clarification.ts:33	-	semantic-interaction
-I02	InteractionCandidate	InteractionCandidate	type	interaction-protocol.ts:6	-	semantic-interaction
 I02	InteractionDecision	InteractionDecision	type	standard-interaction.ts:18	-	semantic-interaction
 I02	InteractionElement	InteractionElement	class	standard-interaction.ts:56	current,cancel,submit,run,runIn	semantic-interaction
 I02	InteractionEvent	InteractionEvent	type	standard-interaction.ts:26	-	semantic-interaction
-I02	InteractionField	InteractionField	type	interaction-protocol.ts:26	-	semantic-interaction
 I02	InteractionPrompt	InteractionPrompt	type	interaction-protocol.ts:49	-	semantic-interaction
 I02	InteractionPromptSpec	InteractionPromptSpec	type	interaction-protocol.ts:38	-	semantic-interaction
 I02	InteractionRecord	InteractionRecord	type	interaction-protocol.ts:67	-	semantic-interaction
@@ -170,7 +170,7 @@ W01	XStateWorkflowElement	XStateWorkflowElement	class	standard-workflow.ts:35	ru
 W02	ExecutionFlowRecord	ExecutionFlowRecord	type	workflow-managed-contract.ts:143	-	workflow
 W02	ExecutionFlowSnapshot	ExecutionFlowSnapshot	type	workflow-managed-contract.ts:160	-	workflow
 W02	ModelUsage	ModelUsage	type	workflow-managed-contract.ts:104	-	workflow
-W02	NativeWorkflowContext	NativeWorkflowContext	class	native-workflow-composition.ts:528	signal,runId,scopeId,work,node,recordDecision,recordModelDecision,remaining,invoke,invokeOutcome,child,leaf	workflow
+W02	NativeWorkflowContext	NativeWorkflowContext	class	native-workflow-composition.ts:528	signal,runId,scopeId,work,node,recordDecision,recordModelDecision,remaining,invoke,invokeOutcome,child,leaf,depth	workflow
 W02	StandardWorkflowSession	StandardWorkflowSession	class	native-workflow-composition.ts:804	executionFlow,dispositions,run	workflow
 W02	WorkflowActorOptions	WorkflowActorOptions	type	workflow-managed-contract.ts:209	-	workflow
 W02	WorkflowAttempt	WorkflowAttempt	type	workflow-managed-contract.ts:179	-	workflow

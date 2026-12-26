@@ -15,7 +15,7 @@
         "python/validation/oracle/"
       ],
       "source": [],
-      "method": "从固定提交干净构建 npm 核心，取 inventory、入口类型与签名，分离运行值和纯类型。用 JSONL 为每个 case 记录输入、时钟、ID、授权、输出、费用、事件与副作用",
+      "method": "从固定提交干净构建 npm 核心，取 inventory、入口类型与签名，分离运行值和纯类型。按 L2 §5 的带标签协议构造替身和手工期望，用 JSONL 为每个 case 记录输入、时钟、ID、授权、输出、费用、事件与副作用",
       "verify": "同一稳定输入双录一致。篡改状态、少一个导出、重复副作用或丢失错误码都必须产生定位到字段的差异。TS 失败单列，禁止重录洗绿",
       "lane": "AGENT",
       "qa": "A",
@@ -38,8 +38,10 @@
         "python/src/domain_harness/__init__.py",
         "python/tests/conftest.py"
       ],
-      "source": [],
-      "method": "建立 pyproject、src 布局、py.typed、最小根入口。定义缺失哨兵、UTF16 长度、有限数与字节边界、内部时钟接口和测试驱动约定。此步不公布未实现能力",
+      "source": [
+        "model-json.ts"
+      ],
+      "method": "建立 pyproject、src 布局、py.typed、最小根入口。定义缺失哨兵、UTF16 长度、有限数与字节边界、私有 JSON 快照和模型 JSON 安全解析、内部时钟接口和测试驱动约定。此步不公布未实现能力",
       "verify": "仅安装 wheel 后在空目录导入，无文件创建、出网或子进程。缺失、null、false、0、空串、非 BMP 分开。重复规范化结果稳定",
       "lane": "AGENT",
       "qa": "A",
@@ -188,7 +190,7 @@
       "source": [
         "standard-sqlite.ts"
       ],
-      "method": "以 sqlite3 实现受限查询及同步事务回调。分开 SQL 错误、业务错误与回滚失败，关闭泄漏句柄",
+      "method": "以 sqlite3 实现受限查询及同步事务回调。提供持久连接内部守卫，按 application_id 阻止普通连接误开持久库。分开 SQL 错误、业务错误与回滚失败，关闭泄漏句柄",
       "verify": "临时库验证空值、字节、大整数、写后抛错、异步回调、锁冲突和关闭后访问。回滚未留写入，双失败保留两种原因",
       "lane": "AGENT",
       "qa": "B",
@@ -284,12 +286,62 @@
       ]
     },
     {
+      "id": "I01",
+      "title": "证据与决策",
+      "requires": [
+        "B03"
+      ],
+      "layer": 4,
+      "ac": "AC06",
+      "paths": [
+        "python/src/domain_harness/decision/",
+        "python/tests/decision/"
+      ],
+      "source": [
+        "standard-evidence.ts",
+        "standard-decision.ts",
+        "standard-candidates.ts",
+        "interaction-protocol.ts",
+        "semantic-data.ts"
+      ],
+      "method": "拥有基础候选字段协议，按依赖和来源解析证据，传播失效。四态判断适用性、必要性及满足程度，再按优先级产生候选与阻断原因",
+      "verify": "对相同键构造过期、相互矛盾、未知和明确否定，比较 blockedBy、候选顺序及失效集合，未知不能视为否",
+      "lane": "AGENT",
+      "qa": "A",
+      "review": "required",
+      "exports": [
+        "InteractionCandidate",
+        "InteractionField",
+        "resolveEvidence",
+        "invalidateEvidence",
+        "EvidenceOrigin",
+        "EvidenceObservation",
+        "EvidenceRequirement",
+        "EvidenceContext",
+        "EvidenceResolution",
+        "EvidenceDependency",
+        "EvidenceInvalidation",
+        "selectNextDecision",
+        "DecisionCondition",
+        "DecisionDescription",
+        "DecisionSelection",
+        "prepareCandidates",
+        "CandidateEntry",
+        "CandidateSource",
+        "CandidateAssessment",
+        "CandidateProjection",
+        "CandidatePreparation"
+      ]
+    },
+    {
       "id": "W02",
       "title": "会话和预算",
       "requires": [
+        "B02",
+        "I01",
         "W01"
       ],
-      "layer": 4,
+      "layer": 5,
       "ac": "AC05",
       "paths": [
         "python/src/domain_harness/session/",
@@ -302,7 +354,7 @@
         "workflow-managed-runtime.ts",
         "workflow-resource-control.ts"
       ],
-      "method": "会话持有根预算、轨迹和路由。子作用域先预约再结算，控制墙钟、活跃时间、无进展及在途工作。绑定 Actor 作用域并实现识别到处理",
+      "method": "会话持有根预算、轨迹和路由。子作用域先预约再结算，控制墙钟、活跃时间、无进展及在途工作。以窄协议承接区域证明并绑定 Actor 作用域并实现识别到处理",
       "verify": "假钟覆盖父子竞争最后一份预算、重试、Hook 失败、路由缺失和截止。核对调用次数、剩余额度及处置。禁止迟到写",
       "lane": "AGENT",
       "qa": "A",
@@ -333,101 +385,12 @@
       ]
     },
     {
-      "id": "W03",
-      "title": "槽位与动态区域",
-      "requires": [
-        "W02"
-      ],
-      "layer": 5,
-      "ac": "AC05",
-      "paths": [
-        "python/src/domain_harness/region/",
-        "python/tests/region/"
-      ],
-      "source": [
-        "workflow-slots.ts",
-        "workflow-capabilities.ts",
-        "workflow-region-contract.ts",
-        "workflow-region.ts",
-        "workflow-region-proposal.ts"
-      ],
-      "method": "把读写能力与具体会话绑定。完整校验提案、依赖和写集后应用，子区域继承预算，业务选择由调用方提供",
-      "verify": "固定节点与合法嵌套可运行。跨作用域句柄、冲突写、环和预算耗尽不得部分应用，核对回退点与轨迹",
-      "lane": "AGENT",
-      "qa": "B",
-      "review": "required",
-      "exports": [
-        "createWorkflowSlot",
-        "WorkflowSlot",
-        "WorkflowSlotReader",
-        "WorkflowSlotWriter",
-        "bindWorkflowFunction",
-        "bindWorkflowRegion",
-        "WorkflowSlotBinding",
-        "WorkflowNodeProposal",
-        "WorkflowEdit",
-        "WorkflowRegionProposal",
-        "WorkflowRegionLimits",
-        "WorkflowRegionView",
-        "WorkflowFunctionBinding",
-        "WorkflowCapability",
-        "WorkflowRegionDefinition",
-        "runWorkflowRegion"
-      ]
-    },
-    {
-      "id": "I01",
-      "title": "证据与决策",
-      "requires": [
-        "A02"
-      ],
-      "layer": 3,
-      "ac": "AC06",
-      "paths": [
-        "python/src/domain_harness/decision/",
-        "python/tests/decision/"
-      ],
-      "source": [
-        "standard-evidence.ts",
-        "standard-decision.ts",
-        "standard-candidates.ts",
-        "semantic-data.ts"
-      ],
-      "method": "按依赖和来源解析证据，传播失效。四态判断适用性、必要性及满足程度，再按优先级产生候选与阻断原因",
-      "verify": "对相同键构造过期、相互矛盾、未知和明确否定，比较 blockedBy、候选顺序及失效集合，未知不能视为否",
-      "lane": "AGENT",
-      "qa": "A",
-      "review": "required",
-      "exports": [
-        "resolveEvidence",
-        "invalidateEvidence",
-        "EvidenceOrigin",
-        "EvidenceObservation",
-        "EvidenceRequirement",
-        "EvidenceContext",
-        "EvidenceResolution",
-        "EvidenceDependency",
-        "EvidenceInvalidation",
-        "selectNextDecision",
-        "DecisionCondition",
-        "DecisionDescription",
-        "DecisionSelection",
-        "prepareCandidates",
-        "CandidateEntry",
-        "CandidateSource",
-        "CandidateAssessment",
-        "CandidateProjection",
-        "CandidatePreparation"
-      ]
-    },
-    {
       "id": "I02",
       "title": "澄清与交互",
       "requires": [
-        "I01",
         "W02"
       ],
-      "layer": 5,
+      "layer": 6,
       "ac": "AC06",
       "paths": [
         "python/src/domain_harness/interaction/",
@@ -446,8 +409,6 @@
       "review": "required",
       "exports": [
         "InteractionElement",
-        "InteractionCandidate",
-        "InteractionField",
         "InteractionEvent",
         "InteractionPrompt",
         "InteractionPromptSpec",
@@ -470,7 +431,7 @@
         "W02",
         "B07"
       ],
-      "layer": 5,
+      "layer": 6,
       "ac": "AC07",
       "paths": [
         "python/src/domain_harness/model/",
@@ -479,8 +440,7 @@
       "source": [
         "model-contract.ts",
         "model.ts",
-        "model-wire.ts",
-        "model-json.ts"
+        "model-wire.ts"
       ],
       "method": "实现 openai-chat 和 anthropic-messages 编解码、特性检查、工具描述、用量结算和请求生成。复用 HTTP 并按模型源码单独限额，凭据由宿主临时提供",
       "verify": "双协议本地替身验证工具、结构化输出、截断、缺失用量、超限、取消。禁用能力不得外发，工具建议无自动执行，日志无密钥",
@@ -503,7 +463,7 @@
       "requires": [
         "W02"
       ],
-      "layer": 5,
+      "layer": 6,
       "ac": "AC07",
       "paths": [
         "python/src/domain_harness/typed/",
@@ -513,7 +473,7 @@
         "standard-typed-decision.ts"
       ],
       "method": "以 Protocol 注入决定适配器，绑定候选、版本、上下文和 current 回调，校验选择或弃权，宿主持有动作映射",
-      "verify": "有效选择、弃权、适配器过期、未知候选、分数越界分开比对。拒绝结果不得触发动作",
+      "verify": "有效选择、弃权、适配器过期、未知候选、非有限分值、未声明语义却带分及声明语义的有限负分分别比较。弃权是 COMPLETE(abstain)，未知候选及无语义带分为 UNKNOWN。拒绝结果不得触发动作",
       "lane": "AGENT",
       "qa": "B",
       "review": "required",
@@ -532,7 +492,7 @@
         "B07",
         "W02"
       ],
-      "layer": 5,
+      "layer": 6,
       "ac": "AC04",
       "paths": [
         "python/src/domain_harness/external/",
@@ -559,12 +519,56 @@
       ]
     },
     {
+      "id": "W03",
+      "title": "槽位与动态区域",
+      "requires": [
+        "M01"
+      ],
+      "layer": 7,
+      "ac": "AC05",
+      "paths": [
+        "python/src/domain_harness/region/",
+        "python/tests/region/"
+      ],
+      "source": [
+        "workflow-slots.ts",
+        "workflow-capabilities.ts",
+        "workflow-region-contract.ts",
+        "workflow-region.ts",
+        "workflow-region-proposal.ts"
+      ],
+      "method": "把读写能力与具体会话绑定。校验 M01 模型输出的来源、作用域和单次消费。完整校验提案、依赖和写集后应用，子区域继承预算，业务选择由调用方提供",
+      "verify": "固定节点与合法嵌套可运行。跨作用域句柄、冲突写、环和预算耗尽不得部分应用，核对回退点与轨迹",
+      "lane": "AGENT",
+      "qa": "B",
+      "review": "required",
+      "exports": [
+        "createWorkflowSlot",
+        "WorkflowSlot",
+        "WorkflowSlotReader",
+        "WorkflowSlotWriter",
+        "bindWorkflowFunction",
+        "bindWorkflowRegion",
+        "WorkflowSlotBinding",
+        "WorkflowNodeProposal",
+        "WorkflowEdit",
+        "WorkflowRegionProposal",
+        "WorkflowRegionLimits",
+        "WorkflowRegionView",
+        "WorkflowFunctionBinding",
+        "WorkflowCapability",
+        "WorkflowRegionDefinition",
+        "runWorkflowRegion"
+      ]
+    },
+    {
       "id": "D01",
       "title": "持久合同与绑定",
       "requires": [
-        "W02"
+        "B05",
+        "W03"
       ],
-      "layer": 5,
+      "layer": 8,
       "ac": "AC08",
       "paths": [
         "python/src/domain_harness/codec/",
@@ -575,7 +579,7 @@
         "durable-codec.ts",
         "durable-artifact.ts"
       ],
-      "method": "固定 Definition、编解码版本、身份和限制。按 TS 规范化、摘要与回读检查工件引用。只建持久协议类型，不建业务注册平台",
+      "method": "固定 Definition、编解码版本、身份和限制。按 TS 规范化、摘要与回读检查工件引用。定义 WorkflowMemoryAccess 窄读取协议，只建持久协议类型，不建业务注册平台",
       "verify": "逐字节比较嵌套键、非 BMP、空值和定义摘要。错 pin、未知 codec、损坏引用和非法数值不得进入恢复",
       "lane": "AGENT",
       "qa": "B",
@@ -638,7 +642,7 @@
       "requires": [
         "D01"
       ],
-      "layer": 6,
+      "layer": 9,
       "ac": "AC08",
       "paths": [
         "python/src/domain_harness/operation/",
@@ -657,41 +661,12 @@
       ]
     },
     {
-      "id": "D03",
-      "title": "持久执行与等待",
-      "requires": [
-        "D02",
-        "B05"
-      ],
-      "layer": 7,
-      "ac": "AC08",
-      "paths": [
-        "python/src/domain_harness/durable/",
-        "python/tests/durable/"
-      ],
-      "source": [
-        "durable-workflow.ts",
-        "durable-store.ts"
-      ],
-      "method": "单一存储所有者实现打开、绑定、start、resume、控制、等待、结果和受限记忆存取。先登记再执行，静默后原子封存。等待来源事务外验证、事务内复核。私有 SQL 与业务库分离",
-      "verify": "创建只到 CREATED。两连接竞争同 revision 只推进一次。到期查询不派发，重复事件不重复推进。断电重开、撤权、结果重复确认及记忆更正、删除、交接均对照",
-      "lane": "LOCAL",
-      "qa": "B",
-      "review": "required",
-      "exports": [
-        "ClientWorkflowStoreElement",
-        "DurableWorkflowElement",
-        "WorkflowMemoryElement"
-      ]
-    },
-    {
       "id": "D04",
       "title": "记忆投影",
       "requires": [
-        "D01",
-        "M01"
+        "D01"
       ],
-      "layer": 6,
+      "layer": 9,
       "ac": "AC08",
       "paths": [
         "python/src/domain_harness/memory/",
@@ -718,31 +693,63 @@
       ]
     },
     {
+      "id": "D03",
+      "title": "持久执行与等待",
+      "requires": [
+        "D02",
+        "D04"
+      ],
+      "layer": 10,
+      "ac": "AC08",
+      "paths": [
+        "python/src/domain_harness/durable/",
+        "python/tests/durable/"
+      ],
+      "source": [
+        "durable-workflow.ts",
+        "durable-store.ts",
+        "durable-wait.ts",
+        "durable-run.ts",
+        "durable-checkpoint.ts",
+        "durable-storage-budget.ts",
+        "durable-admission.ts",
+        "durable-schema.ts",
+        "workflow-memory.ts"
+      ],
+      "method": "单一存储所有者实现打开、绑定、start、resume、控制、等待、结果和受限记忆存取。先登记再执行，静默后原子封存。等待来源事务外验证、事务内复核。私有 SQL 与业务库分离",
+      "verify": "创建只到 CREATED。两连接竞争同 revision 只推进一次。到期查询不派发，重复事件不重复推进。断电重开、撤权、结果重复确认及记忆更正、删除、交接均对照",
+      "lane": "LOCAL",
+      "qa": "B",
+      "review": "required",
+      "exports": [
+        "ClientWorkflowStoreElement",
+        "DurableWorkflowElement",
+        "WorkflowMemoryElement"
+      ]
+    },
+    {
       "id": "G01",
       "title": "唯一公共入口",
       "requires": [
         "B01",
-        "B02",
-        "B03",
         "B04",
         "B06",
-        "W03",
+        "D03",
         "I02",
         "M02",
-        "N01",
-        "D03",
-        "D04"
+        "N01"
       ],
-      "layer": 8,
+      "layer": 11,
       "ac": "AC01",
       "paths": [
         "python/src/domain_harness/__init__.py",
         "python/pyproject.toml",
         "python/tests/exports/",
+        "python/examples/",
         "python/README.md"
       ],
       "source": [],
-      "method": "汇合所有模块，按映射显式导出，复核 py.typed、包元数据和传递依赖。安装外部类型消费例，不借源码路径",
+      "method": "汇合所有模块，按映射显式导出，复核 py.typed、包元数据和传递依赖。交付外部消费示例和安装回退手册。由集成后固定 HEAD 一次构建 wheel 和 sdist，封存构建环境、锁定依赖、工件引用与 SHA256 清单。安装外部类型消费例，不借源码路径",
       "verify": "206 个根名一一对应，49 个运行值、157 个类型均有证据，类成员无遗漏，无内部符号泄漏。删除一个成员必须令检查失败",
       "lane": "AGENT",
       "qa": "A",
@@ -755,13 +762,13 @@
       "requires": [
         "G01"
       ],
-      "layer": 9,
+      "layer": 12,
       "ac": "AC09",
       "paths": [
         "python/validation/parity/"
       ],
       "source": [],
-      "method": "独立验证者用固定 TS 工件与已安装 wheel 执行同输入，拒绝使用 Python 输出作为预期。覆盖所有运行值的公开操作和类型负例",
+      "method": "核对 G01 wheel 摘要，独立验证者用固定 TS 工件与已安装 wheel 执行同输入，拒绝使用 Python 输出作为预期。覆盖所有运行值的公开操作和类型负例",
       "verify": "每项保留期望、实测、原因与环境。篡改终态、计费、顺序、作用域或副作用次数都必须检出。未解释差异为零",
       "lane": "CI",
       "qa": "A",
@@ -774,13 +781,13 @@
       "requires": [
         "G01"
       ],
-      "layer": 9,
+      "layer": 12,
       "ac": "AC10",
       "paths": [
         "python/validation/studio/"
       ],
       "source": [],
-      "method": "在仓库外临时应用仅导入 wheel。宿主提供内存项目表、假授权、模拟训练与回读，逐行执行 R6.md。比较相同宿主规则下的 TS 与 Python 轨迹",
+      "method": "核对 G01 wheel 摘要，在仓库外临时应用仅导入 wheel。宿主提供内存项目表、假授权、模拟训练与回读，逐行执行 R6.md。比较相同宿主规则下的 TS 与 Python 轨迹",
       "verify": "R01–R08 全部通过，出网、训练、远程写、R6 文件变化为零。明确区分领域规则和通用机制，不声称 R6 实际接入",
       "lane": "CI",
       "qa": "A",
@@ -794,15 +801,15 @@
         "V01",
         "V02"
       ],
-      "layer": 10,
+      "layer": 13,
       "ac": "AC11",
       "paths": [
         "python/validation/qualification/",
         "python/docs/qualification/"
       ],
       "source": [],
-      "method": "聚合同一源码及同一候选 wheel 摘要的双端及 R6 证据。分别在 Windows 和 Linux 使用 Python 3.12、3.13，离线安装、移动目录后重建环境并复验",
-      "verify": "四组合均能无 Node、无 Ext、无密钥运行确定性用例。错 wheel、缺报告或跳过平台均阻断结论，输出差异表及回退说明，不上传发行库",
+      "method": "聚合同一源码及同一候选 wheel 摘要的双端及 R6 证据。分别在 Windows 和 Linux 使用 Python 3.12、3.13，离线安装、移动目录后重建环境并复验，验证卸载后导入失败、手册回退及独立离线从 sdist 重建安装",
+      "verify": "四组合均须卸载干净、源码包重建通过，且能无 Node、无 Ext、无密钥运行确定性用例。错 wheel、缺报告或跳过平台均阻断结论，输出差异表及回退说明，不上传发行库",
       "lane": "LOCAL",
       "qa": "A",
       "review": "required",
