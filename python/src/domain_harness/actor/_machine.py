@@ -41,11 +41,19 @@ class _Raise:
 
 
 def assign(spec: Mapping[str, Any] | Callable[[ActionInfo], Mapping[str, Any]]) -> _Assign:
-    """声明立即生效的 context 赋值（等价 XState ``assign`` 的子集）。"""
+    """声明立即生效的 context 赋值（等价 XState ``assign`` 的子集）。
+
+    ``spec`` 可以是返回部分 context 字典的 ``ActionInfo -> Mapping`` 函数，也可以是
+    ``{key: value_or_callable}`` 字典（值为 ``callable(info)`` 时按当前 ``ActionInfo`` 求值）。
+    """
     if callable(spec):
         return _Assign(spec)
-    snapshot = dict(spec)
-    return _Assign(lambda _info: dict(snapshot))
+    entries = dict(spec)
+
+    def compute(info: ActionInfo) -> dict[str, Any]:
+        return {k: (v(info) if callable(v) else v) for k, v in entries.items()}
+
+    return _Assign(compute)
 
 
 def raise_event(event: Mapping[str, Any] | Callable[[ActionInfo], Mapping[str, Any]]) -> _Raise:

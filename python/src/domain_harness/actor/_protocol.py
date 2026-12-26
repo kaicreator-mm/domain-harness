@@ -23,6 +23,7 @@ class Snapshot(TypedDict, total=False):
     input: Any
 
 
+@runtime_checkable
 class Observer(Protocol):
     """actor ``subscribe`` 接收的观察者协议（回调原样接收通知）。"""
 
@@ -33,6 +34,7 @@ class Observer(Protocol):
     def complete(self) -> None: ...
 
 
+@runtime_checkable
 class Subscription(Protocol):
     """``subscribe`` 返回的可退订句柄；``unsubscribe`` 幂等。"""
 
@@ -60,6 +62,7 @@ class ActorScope(Protocol):
     def defer(self, action: Callable[[], None]) -> None: ...
 
 
+@runtime_checkable
 class ActorLogic(Protocol):
     """可交给 ``create_actor`` 包装的原生 ActorLogic 协议（可选 ``start(snapshot, actor_scope)``）。"""
 
@@ -108,6 +111,9 @@ class AbortSignal:
             return
         self._aborted = True
         for cb, once in list(self._listeners.get("abort", ())):
+            current = self._listeners.get("abort", [])
+            if not any(existing is cb for existing, _ in current):
+                continue  # DOM EventTarget: 在派发过程中已被移除的监听不再触发
             if once:
                 self.remove_event_listener("abort", cb)
             cb()
@@ -145,6 +151,7 @@ class AttachedActorScope(Protocol):
     def stop(self, cancel: bool) -> None: ...
 
 
+@runtime_checkable
 class RootWorkflowScope(Protocol):
     """``run_in`` 依赖的根作用域最小结构协议；W02 的 ``NativeWorkflowContext`` 以结构类型满足它。
 
