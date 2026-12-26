@@ -1,0 +1,41 @@
+{
+  "protocol": "dh-oracle/manifest/v1",
+  "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "records": {
+    "a": {
+      "file": "ts-record-a.jsonl",
+      "sha256": "7cf2c09b0459113baff51f0198f6e4de6470d02b2a98ae8953e1f0fedf802f17",
+      "cases": 364
+    },
+    "b": {
+      "file": "ts-record-b.jsonl",
+      "sha256": "7cf2c09b0459113baff51f0198f6e4de6470d02b2a98ae8953e1f0fedf802f17",
+      "cases": 364
+    }
+  },
+  "families": {
+    "expression": 364
+  },
+  "env": {
+    "a": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "b": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "equal": true,
+  "manual_total": 304,
+  "manual_mismatch": [
+    {
+      "case": "expression-b04/ast-nodes-exact-count",
+      "diffs": [
+        "unequal /expected/value/v: expected=\"'4014000000000000'\" actual=\"'4008000000000000'\""
+      ]
+    }
+  ]
+}
