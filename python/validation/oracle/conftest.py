@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import sys
+sys.dont_write_bytecode = True
+
 from pathlib import Path
 
 ORACLE_DIR = str(Path(__file__).resolve().parent)
