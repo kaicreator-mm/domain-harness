@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import gc
-import warnings
 from pathlib import Path
 from typing import Any
 
@@ -75,20 +74,18 @@ def test_reference_metadata_and_runner_coverage_complete() -> None:
 
 
 @pytest.mark.parametrize("record", RECORDS_A, ids=lambda r: r.case)
-def test_candidate_matches_ts_reference_record(record: Any) -> None:
+def test_candidate_matches_ts_reference_record(record: Any, recwarn: pytest.WarningsRecorder) -> None:
     kind = kind_for_case(record.case)
     runner = RUNNERS[kind]
     args = [dh_oracle.decode(tv, f"/input/{i}") for i, tv in enumerate(record.input)]
-    with warnings.catch_warnings(record=True) as caught_warnings:
-        warnings.simplefilter("always")
-        ctx = Context(record.doubles)
-        observation = dh_oracle.observe.observe(lambda run_ctx: runner(args, run_ctx), ctx)
-        gc.collect()  # surface any unclosed/unawaited coroutine or resource finalizer warnings
+    ctx = Context(record.doubles)
+    observation = dh_oracle.observe.observe(lambda run_ctx: runner(args, run_ctx), ctx)
+    gc.collect()  # surface any unclosed/unawaited coroutine or resource finalizer warnings
 
     diffs = dh_oracle.diff_observation(record.expected, observation, "/actual")
     assert diffs == [], f"{record.case}: observation diffs = {diffs!r}"
     assert observation.kind == "return"
-    unexpected = [w for w in caught_warnings if issubclass(w.category, RuntimeWarning)]
+    unexpected = [w for w in recwarn if issubclass(w.category, RuntimeWarning)]
     assert unexpected == [], f"{record.case}: RuntimeWarnings emitted: {unexpected!r}"
 
 
