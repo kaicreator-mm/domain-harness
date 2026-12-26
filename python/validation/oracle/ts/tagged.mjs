@@ -8,7 +8,7 @@ export const NAN_BITS = '7ff8000000000000';
 export const MAX_DEPTH = 256;
 const TAGS = new Set(['undef','null','bool','num','int','str','bytes','arr','obj','date','err']);
 const HEX16 = /^[0-9a-f]{16}$/u;
-const INT_TEXT = /^-?(0|[1-9][0-9]*)$/u;
+const INT_TEXT = /^-?(0|[1-9][0-9]*)$/u; // bigint and date payloads: decimal text, no leading zeros
 
 export class ProtocolError extends Error {
   constructor(code, path, detail = '') {
@@ -127,7 +127,9 @@ export function decode(tv, path = '/', depth = 0) {
     }
     case 'date':
       if (payload === null) return new Date(NaN);
-      return new Date(Number(needString(payload, `${path}/v`)));
+      const text = needString(payload, `${path}/v`);
+      if (!INT_TEXT.test(text) || text === '-0') throw new ProtocolError('BAD_PAYLOAD', `${path}/v`, text);
+      return new Date(Number(text));
     case 'arr': {
       if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) throw new ProtocolError('BAD_PAYLOAD', `${path}/v`);
       const keys = Object.keys(payload);

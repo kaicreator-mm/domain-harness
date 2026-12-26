@@ -129,17 +129,19 @@ class Record:
     case: str
     scenario: str
     doubles: dict[str, Any]
-    input: list[dict[str, Any]]
+    input: list[dict[str, Any]]      # normalized: positional arguments, one tagged value each
     env: dict[str, Any]
     ts_sha: str
     expected: Observation
     manual: dict[str, Any] | None
     digest: str
     line: int
+    raw_input: Any = None            # wire form of ``input`` (single tagged value or list); digest input
 
     def digest_payload(self) -> dict[str, Any]:
         return {"case": self.case, "scenario": self.scenario, "doubles": self.doubles,
-                "input": self.input, "expected": self.expected.to_wire(), "manual": self.manual}
+                "input": self.raw_input if self.raw_input is not None else self.input,
+                "expected": self.expected.to_wire(), "manual": self.manual}
 
 
 def load_doubles_whitelist(path: str | Path) -> dict[str, set[str]]:
@@ -224,7 +226,7 @@ def parse_record(text: str, line: int, *, whitelist: dict[str, set[str]] | None 
                               path + "/manual", partial=True)
         manual = manual_node
     digest = _need_str(node["digest"], path + "/digest")
-    record = Record(case, scenario, doubles, inputs, env, ts_sha, expected, manual, digest, line)
+    record = Record(case, scenario, doubles, inputs, env, ts_sha, expected, manual, digest, line, raw_input)
     actual_digest = tagged.digest_of(record.digest_payload())
     if actual_digest != digest:
         raise ProtocolError("DIGEST_MISMATCH", path + "/digest", f"recorded {digest} recomputed {actual_digest}")

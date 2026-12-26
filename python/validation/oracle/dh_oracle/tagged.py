@@ -11,11 +11,16 @@ import base64
 import hashlib
 import json
 import math
+import re
 import struct
 from datetime import datetime, timezone
 from typing import Any
 
 PROTOCOL = "dh-oracle/tagged/v1"
+#: bigint payload: decimal text, no leading zeros, no ``-0``; ASCII digits only (mirrors tagged.mjs).
+_INT_TEXT = re.compile(r"^-?(0|[1-9][0-9]*)$")
+#: date payload: epoch milliseconds as decimal text (may be negative for pre-1970 instants).
+_MS_TEXT = re.compile(r"^-?(0|[1-9][0-9]*)$")
 #: Canonical quiet NaN bit pattern. NaN sign/payload carry no API semantics and differ by
 #: CPU architecture, so both ends canonicalize NaN at encode time. ±0 and ±Infinity stay distinct.
 NAN_BITS = "7ff8000000000000"
@@ -122,7 +127,10 @@ def utf16_length(text: str) -> int:
 
 
 def _exact_double(value: int, path: str) -> float:
-    as_float = float(value)
+    try:
+        as_float = float(value)
+    except OverflowError:
+        as_float = math.inf if value > 0 else -math.inf
     if math.isinf(as_float) or as_float != value:
         raise ProtocolError("NOT_A_JS_NUMBER", path,
                             f"int {value} is not exactly representable as binary64")
@@ -243,8 +251,7 @@ def decode(tv: Any, path: str = "/", depth: int = 0) -> Any:
         return unpack_double(payload, path + "/v")
     if tag == "int":
         text = _str(payload, path + "/v")
-        if not (text and (text.lstrip("-").isdigit() and (len(text) == 1 or not text.startswith("0"))
-                          and not text.startswith("-0"))):
+        if not _INT_TEXT.match(text) or text == "-0":
             raise ProtocolError("BAD_PAYLOAD", path + "/v", repr(text))
         return JsBigInt(text)
     if tag == "str":
@@ -252,9 +259,13 @@ def decode(tv: Any, path: str = "/", depth: int = 0) -> Any:
     if tag == "bytes":
         text = _str(payload, path + "/v")
         try:
-            return base64.b64decode(text, validate=True)
+            raw = base64.b64decode(text, validate=True)
         except Exception as exc:  # noqa: BLE001 - narrowed to ProtocolError below
             raise ProtocolError("BAD_PAYLOAD", path + "/v", str(exc)) from None
+        # Canonical form only: the wire must be what the encoder would emit (same rule as tagged.mjs).
+        if base64.b64encode(raw).decode("ascii") != text:
+            raise ProtocolError("BAD_PAYLOAD", path + "/v", "non-canonical base64")
+        return raw
     if tag == "arr":
         return _decode_array(payload, path, depth)
     if tag == "obj":
@@ -262,7 +273,10 @@ def decode(tv: Any, path: str = "/", depth: int = 0) -> Any:
     if tag == "date":
         if payload is None:
             return INVALID_DATE
-        return datetime.fromtimestamp(int(_str(payload, path + "/v")) / 1000, tz=timezone.utc)
+        text = _str(payload, path + "/v")
+        if not _MS_TEXT.match(text) or text == "-0":
+            raise ProtocolError("BAD_PAYLOAD", path + "/v", repr(text))
+        return datetime.fromtimestamp(int(text) / 1000, tz=timezone.utc)
     # tag == "err"
     if not isinstance(payload, dict) or list(payload) != ["name", "message", "fields"]:
         raise ProtocolError("BAD_PAYLOAD", path + "/v", repr(payload))
@@ -317,8 +331,12 @@ def restore(value: Any, path: str = "/") -> Any:
 
 # ---------------------------------------------------------------- strict JSON text
 
+class _RejectedConstant(ValueError):
+    """Internal: a NaN/Infinity literal in JSON text. Kept distinct from duplicate-key errors."""
+
+
 def _reject_constant(name: str) -> Any:
-    raise ValueError(f"non-finite JSON literal {name}")
+    raise _RejectedConstant(f"non-finite JSON literal {name}")
 
 
 def _pairs_no_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -337,6 +355,8 @@ def loads_strict(text: str, path: str = "/") -> Any:
                           parse_constant=_reject_constant)
     except json.JSONDecodeError as exc:
         raise ProtocolError("BAD_JSON", path, str(exc)) from None
+    except _RejectedConstant as exc:
+        raise ProtocolError("NON_FINITE_LITERAL", path, str(exc)) from None
     except ValueError as exc:
         raise ProtocolError("DUPLICATE_KEY", path, str(exc)) from None
 

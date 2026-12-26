@@ -55,7 +55,8 @@ def diff_tagged(expected: dict[str, Any], actual: dict[str, Any], path: str) -> 
             elif index not in expected_items:
                 out.append(Diff(item_path, "extra", None, show(actual_items[index])))
             else:
-                out += diff_tagged(expected_items[index], actual_items[index], item_path + "/v")
+                # `/v/items/<i>` names the element's tagged value; leaf diffs extend it with `/v`.
+                out += diff_tagged(expected_items[index], actual_items[index], item_path)
         return out
     if tag_e == "obj":
         return diff_pairs(ve, va, path + "/v")
@@ -86,7 +87,8 @@ def diff_pairs(expected: list, actual: list, path: str) -> list[Diff]:
         elif key not in expected_map:
             out.append(Diff(key_path, "extra", None, show(actual_map[key])))
         else:
-            out += diff_tagged(expected_map[key], actual_map[key], key_path + "/v")
+            # `/v/<key>` names the property's tagged value; leaf diffs extend it with `/v`.
+            out += diff_tagged(expected_map[key], actual_map[key], key_path)
     return out
 
 

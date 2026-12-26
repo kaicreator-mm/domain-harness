@@ -25,24 +25,24 @@ def test_value_diff_kinds_and_paths():
     d = compare.diff_tagged(e, a, "/value")
     by_path = {x.path: x.kind for x in d}
     assert by_path == {
-        "/value/v/a~1b~0c/v/v": "unequal",
+        "/value/v/a~1b~0c/v": "unequal",
         "/value/v/gone": "missing",
         "/value/v/new": "extra",
     }
 
-    # array length n and item paths /value/v/items/<i>/v/v
+    # array length n and item paths /value/v/items/<i>/v
     e = encode([1, 2, 3])
     a = encode([1, 9, 3, 4])
     d = compare.diff_tagged(e, a, "/value")
     assert ("/value/v/n", "unequal") in [(x.path, x.kind) for x in d]
-    assert ("/value/v/items/1/v/v", "unequal") in [(x.path, x.kind) for x in d]
+    assert ("/value/v/items/1/v", "unequal") in [(x.path, x.kind) for x in d]
     assert ("/value/v/items/3", "extra") in [(x.path, x.kind) for x in d]
 
     # err name, message and fields/<key>/v/v
     e = {"t": "err", "v": {"name": "TypeError", "message": "A", "fields": [["code", encode("X")]]}}
     a = {"t": "err", "v": {"name": "Error", "message": "B", "fields": [["code", encode("Y")], ["k", encode(1)]]}}
     d = compare.diff_tagged(e, a, "/value")
-    assert set(paths(d)) == {"/value/v/name", "/value/v/message", "/value/v/fields/code/v/v", "/value/v/fields/k"}
+    assert set(paths(d)) == {"/value/v/name", "/value/v/message", "/value/v/fields/code/v", "/value/v/fields/k"}
 
 
 def test_obj_key_order_insensitive_and_duplicate_pairs():
@@ -112,7 +112,7 @@ def test_diff_manual_only_checks_present_keys():
     assert compare.diff_manual({"note": "only kind", "kind": "return"}, expected) == []
     # value pinned
     assert compare.diff_manual({"note": "v", "value": encode({"x": 1})}, expected) == []
-    assert compare.diff_manual({"note": "v", "value": encode({"x": 2})}, expected)[0].path == "/expected/value/v/x/v/v"
+    assert compare.diff_manual({"note": "v", "value": encode({"x": 2})}, expected)[0].path == "/expected/value/v/x/v"
     # specific sub-parts pinned
     assert compare.diff_manual({"note": "c", "cost": {"calls": 5}}, expected) == []
     d = compare.diff_manual({"note": "c", "cost": {"calls": 4}, "authz": [["s", True]]}, expected)

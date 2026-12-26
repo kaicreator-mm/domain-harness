@@ -117,7 +117,7 @@ def test_tamper_state_value_located_at_items_index(case_name):
 
     diffs = compare.diff_observation(r.expected, tampered)
     assert len(diffs) > 0
-    assert [(d.path, d.kind) for d in diffs] == [(f"/value/v/items/{idx}/v/v", "unequal")]
+    assert [(d.path, d.kind) for d in diffs] == [(f"/value/v/items/{idx}/v", "unequal")]
 
 
 @pytest.mark.parametrize("name", _EXPORT_NAMES)
