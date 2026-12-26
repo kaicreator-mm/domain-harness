@@ -30,6 +30,7 @@ def test_a01_expression_reference_count_and_shape() -> None:
     assert all(r.ts_sha == TS_SHA for r in A01_RECORDS)
     # 18 条非线码特殊对象用例（6 种特殊值 x 3 个参数位置）。
     assert sum(1 for r in A01_RECORDS if is_special_record(r)) == 18
+    assert sum(1 for r in A01_RECORDS if r.manual is not None) == 35
     kinds = {r.expected.kind for r in A01_RECORDS}
     assert kinds == {"return", "throw"}
     thrown_codes = {
