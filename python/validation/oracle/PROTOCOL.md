@@ -112,10 +112,13 @@ python/validation/oracle/
 ├── PROTOCOL.md            本文件
 ├── README.md              构建 / 录制 / 比较 / 测试的命令说明
 ├── conftest.py            使 dh_oracle 可被导入
+├── __init__.py            使本目录成为包，pytest 以唯一点分模块名收集
 ├── dh_oracle/             Python 库：tagged / records / compare / inventory / doubles / observe
 ├── scenarios/             doubles.json（替身白名单）与声明式用例清单
 ├── ts/                    tagged.mjs（JS 端编解码）、scenarios.mjs、record.mjs、build-ts-reference.sh
 ├── manual/                手工期望（先于参照提交）
 ├── reference/             ts-record-a.jsonl、ts-record-b.jsonl、inventory.json、manifest.json
 └── tests/                 pytest 入口：python -m pytest -q python/validation/oracle/
+    ├── __init__.py        使 tests 目录成为包，pytest 以唯一点分模块名收集
+    └── oracle_helpers.py  oracle 测试共用的常量与辅助函数，不放在 conftest 里以便整套一次收集
 ```
