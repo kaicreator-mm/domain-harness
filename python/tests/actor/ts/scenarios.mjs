@@ -19,7 +19,7 @@ const nonComplete = (status, code, message) => ({ status, reason: { code, messag
 const failExec = () => nonComplete('FAILED', 'WORKFLOW_EXECUTION_FAILED', 'Workflow execution failed');
 const mgFail = (code) => nonComplete('FAILED', code, 'Managed workflow did not complete');
 
-const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{12}$/u;
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 const isUuidV4 = (s) => typeof s === 'string' && UUID_V4.test(s);
 
 const normVal = (x) => (x === undefined || x === null ? null : x);
@@ -59,6 +59,7 @@ function evalVal(spec, env) {
         return cur;
       }
       case '$lit': return v;
+      case '$const': return v;
       case '$add': return evalVal(v[0], env) + evalVal(v[1], env);
       case '$sub': return evalVal(v[0], env) - evalVal(v[1], env);
       case '$mul': return evalVal(v[0], env) * evalVal(v[1], env);
@@ -651,18 +652,21 @@ function normPlan(raw) {
     borrowBehavior: 'mirror',
     ...(raw.scope || {}),
   };
-  const scripted = raw.scripted
-    ? { initialStatus: 'active', initialOutput: { $undef: true }, startActions: [], transitions: {}, ...raw.scripted }
-    : null;
+  const scripted = {
+    initialStatus: 'active', initialOutput: { $undef: true }, startActions: [], transitions: {},
+    ...(raw.scripted || {}),
+  };
+  const logicKind = raw.logicKind || (raw.machine ? 'machine' : 'scripted');
   return {
-    logicKind: 'machine',
-    machine: null,
+    logicKind,
+    machine: raw.machine ?? null,
     promise: null,
     exec: 'run',
     inputSpec: { $arg: 0 },
     drainTurns: 10,
     steps: [],
     ...raw,
+    logicKind,
     actor,
     mapper,
     runIn,
@@ -758,13 +762,17 @@ const raiseGo = { op: 'raise', event: { type: 'GO' } };
 const logStep = (name, detail) => (detail === undefined ? { op: 'log', name } : { op: 'log', name, detail });
 
 function syncDoneMachine(extra = {}) {
+  const goTransition = {
+    target: 'done',
+    actions: [{ op: 'assign', key: 'n', value: { $add: [{ $ctx: 'n' }, 10] } }],
+  };
   return {
     id: 'sync-done',
     initial: 's0',
     context: { n: { $add: [{ $input: true }, 1] } },
     output: { $mul: [{ $ctx: 'n' }, 2] },
     states: {
-      s0: { entry: [raiseGo], on: { GO: [{ target: 'done', actions: [{ op: 'assign', key: 'n', value: { $add: [{ $ctx: 'n' }, 10] }] }] } } },
+      s0: { entry: [raiseGo], on: { GO: [goTransition] } },
       done: { type: 'final' },
     },
     ...extra,
@@ -892,7 +900,7 @@ export const scenarios = [
         mapper: { kind: 'throw', throwMessage: 'mapper secret text' },
       }, 7),
       makeCase('run/late-callbacks-after-complete', {
-        logicKind: 'machine', machine: { id: 'm', initial: 'done', states: { done: { type: 'final', output: 'first' } } },
+        logicKind: 'machine', machine: { id: 'm', initial: 'done', output: { $event: 'output' }, states: { done: { type: 'final', output: 'first' } } },
         mapper: { kind: 'complete-raw' },
         steps: [
           { kind: 'rawNext', value: { $lit: { status: 'done', output: 'late-output' } } },
@@ -959,7 +967,7 @@ export const scenarios = [
       makeCase('attached/sync-done-complete-projects-once', {
         exec: 'attached',
         logicKind: 'machine',
-        machine: { id: 'm', initial: 'done', states: { done: { type: 'final', output: { $lit: 21 } } } },
+        machine: { id: 'm', initial: 'done', output: { $event: 'output' }, states: { done: { type: 'final', output: { $lit: 21 } } } },
         mapper: { kind: 'complete-output' },
         runIn: { projectMode: 'status-output' },
         scope: { remaining: 2 },
@@ -1077,7 +1085,7 @@ export const scenarios = [
       makeCase('attached/late-callbacks-after-attached-complete-no-reproject', {
         exec: 'attached',
         logicKind: 'machine',
-        machine: { id: 'm', initial: 'done', states: { done: { type: 'final', output: 'done-1' } } },
+        machine: { id: 'm', initial: 'done', output: { $event: 'output' }, states: { done: { type: 'final', output: 'done-1' } } },
         mapper: { kind: 'complete-output' },
         runIn: { projectMode: 'status-output' },
         scope: { remaining: 5 },
@@ -1213,7 +1221,7 @@ export const scenarios = [
       // ---------------- group C: run() stop() throws ----------------
       makeCase('run/stop-throws-does-not-overturn-complete', {
         logicKind: 'machine',
-        machine: { id: 'm', initial: 'done', states: { done: { type: 'final', output: 'keep-me' } } },
+        machine: { id: 'm', initial: 'done', output: { $event: 'output' }, states: { done: { type: 'final', output: 'keep-me' } } },
         actor: { stopThrows: true, stopMessage: 'stop boom ignored in run' },
         mapper: { kind: 'complete-output' },
         inputSpec: { $undef: true },
