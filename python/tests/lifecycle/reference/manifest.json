@@ -4,12 +4,12 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "3f274f3ca1137e51cfb533e3710bf0e7c962ea730c33880f6899d237e7658485",
+      "sha256": "86fda7cbed5c691bafffd64330ce3ef98b04a75b99190d6c5066e3ee8682977e",
       "cases": 36
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "3f274f3ca1137e51cfb533e3710bf0e7c962ea730c33880f6899d237e7658485",
+      "sha256": "86fda7cbed5c691bafffd64330ce3ef98b04a75b99190d6c5066e3ee8682977e",
       "cases": 36
     }
   },
@@ -18,17 +18,5 @@
   },
   "equal": true,
   "manual_total": 33,
-  "manual_mismatch": [
-    {
-      "case": "lifecycle/same-element-twice-disposed-once",
-      "diffs": [
-        "unequal /expected/events/2/payload/v: expected=\"'child:exit'\" actual=\"'child:init'\"",
-        "unequal /expected/events/3/name: expected='log' actual='trace'",
-        "tag /expected/events/3/payload/t: expected='obj' actual='str'",
-        "unequal /expected/events/4/name: expected='trace' actual='log'",
-        "tag /expected/events/4/payload/t: expected='str' actual='obj'",
-        "extra /expected/events/5: expected=None actual='trace'"
-      ]
-    }
-  ]
+  "manual_mismatch": []
 }

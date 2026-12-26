@@ -1546,7 +1546,7 @@
     ]
   },
   "lifecycle/same-element-twice-disposed-once": {
-    "note": "kernel-lifecycle.ts:253-257 disposed Set deduplicates by element object identity: same element entered at indices 1 and 2 is disposed once at first reverse visit (i=2, componentId='second-name'), second record skipped.",
+    "note": "kernel-lifecycle.ts:253-257 disposed Set deduplicates by element object identity: same element entered at indices 1 and 2 is disposed once at first reverse visit (i=2, componentId='second-name'), second record skipped. CORRECTION: initial draft omitted that each ctx.enter call still invokes element.start(context) at kernel-lifecycle.ts:172 even for the same element instance (disposed Set at lines 253-257 deduplicates only Exit, never start). Both enters therefore emit child:init traces (seq 1 and seq 2); reverse Exit then runs element Exit once at highest index 2 (child:exit seq 3, EXIT_FAILED log seq 4, parent:exit seq 5).",
     "kind": "return",
     "value": {
       "t": "str",
@@ -1574,11 +1574,19 @@
         "trace",
         {
           "t": "str",
-          "v": "child:exit"
+          "v": "child:init"
         }
       ],
       [
         3,
+        "trace",
+        {
+          "t": "str",
+          "v": "child:exit"
+        }
+      ],
+      [
+        4,
         "log",
         {
           "t": "obj",
@@ -1629,7 +1637,7 @@
         }
       ],
       [
-        4,
+        5,
         "trace",
         {
           "t": "str",
