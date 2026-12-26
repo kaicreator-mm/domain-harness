@@ -1,0 +1,47 @@
+{
+  "protocol": "dh-oracle/manifest/v1",
+  "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "records": {
+    "a": {
+      "file": "ts-record-a.jsonl",
+      "sha256": "587a2494958a2bebbbcac696bac141535aad7e871ebce9ec581224a2e1c52950",
+      "cases": 81
+    },
+    "b": {
+      "file": "ts-record-b.jsonl",
+      "sha256": "587a2494958a2bebbbcac696bac141535aad7e871ebce9ec581224a2e1c52950",
+      "cases": 81
+    }
+  },
+  "families": {
+    "cli": 81
+  },
+  "env": {
+    "a": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "b": {
+      "node": "v22.23.3",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "equal": true,
+  "manual_total": 81,
+  "manual_mismatch": [
+    {
+      "case": "cli/utf8-bom-preserved",
+      "diffs": [
+        "unequal /expected/value/v: expected=\"'\\\\ufeffa'\" actual=\"'\\\\ufeff'\""
+      ]
+    },
+    {
+      "case": "cli/utf8-split-multibyte",
+      "diffs": [
+        "unequal /expected/value/v: expected=\"'\ud83d\ude42'\" actual=\"'\ud83d\ude00'\""
+      ]
+    }
+  ]
+}
