@@ -140,11 +140,11 @@ TS 在 `fail(code)`（`standard-expression.ts:23`）抛出 `new TypeError(code)`
 
 1. **JS `number` ↔ Python `float`**：`JSON` 数字统一以 `float` 表示（与 A02 `base.parse_json` 相同），返回数值也带 `float` 类型（如整数结果 `5.0`）。在 TV 协议中 `float` 与整数值 `int` 都编码为 `num` 的 binary64 十六进制位串，与 TS 逐位相同。`options` 的限额值在运行时接受 `int` 或整值 `float`（因为线码 `num` 解码为 `float`，而 Python 调用方通常写整数 `int`），均要求 `is_safe_integer`，并排除 `bool` 与 `JsBigInt`（对应 JS `typeof value !== 'number'`）。
 2. **`undefined` ↔ `UNDEFINED` 哨兵**：`options` 省略或传 `base.UNDEFINED`（以及经 `dh_oracle.decode` 还原出的 oracle `UNDEFINED` 单例）时触发默认 `{}`（由 `base._sentinel.is_undefined` 只读识别单例，不触发实例属性钩子）。JS `null` 对应显式 `None`，不触发默认值。
-3. **普通 JS 对象与属性描述符 ↔ Python `dict` 及白名单替身**：
+3. **普通 JS 对象与属性描述符 ↔ Python `dict`**：
    - Python `dict`（含 `FrozenDict` 等普通映射副本）代表原型为 `Object.prototype` 或 `null` 的普通对象：JS 非枚举自有数据属性在 `Object.getOwnPropertyDescriptor` 下与普通字典项行为一致（`limitsOf` 从不调用 `Object.keys` 枚举 `options` 键），因此 Python 字典项完整保留了 `limitsOf` 所关心的全部信息。字典中非字符串的额外键不会匹配六个字符串限额键，等价于 JS 被忽略的非限额键/Symbol 键。
    - `limitsOf` 的六个键按源码字面量顺序 `maxAstNodes`、`maxAstDepth`、`maxInputBytes`、`maxOperations`、`maxPathSegments`、`maxStringBytes` 依次读取，先出错者先抛（对应第一个非数据描述符抛 `INPUT` 还是非法数值抛 `LIMIT` 的顺序）。
-   - A02 oracle 白名单中两个代表 JS getter 普通对象的类 `_GetterObject`、`_GetterLimits`（`dh_oracle.specials`）按 A02 文档约定支持：在 Python 中它们的 `property` 挂在类上而非实例自有描述符上，本实现通过类 MRO 静态命名空间与实例 `__dict__` 做纯静态描述符检查（遇到 `property` 等带 `__get__` 的描述符直接判 `EXPRESSION_INPUT`，从不调用 `__get__`）。识别方式仅比较 `type` 的 `__module__ == "dh_oracle.specials"` 与类名（与 A02 `base/_sentinel.py` 识别 oracle 单例的模式一致），生产代码不导入 `dh_oracle`。
-   - 其他非 `dict` 对象（数组 `list`、函数、协程、`ProxyObject`、`Map`/`JsMap`、`Set`、`Date`/`datetime`、类实例 `Widget`、boxed `Number` 等）均对应 TS 非普通原型或 `isProxy` 为真的对象，抛 `EXPRESSION_INPUT`。
+   - 产品代码零夹具知识：`limits_of` 只剩三条规则（哨兵默认、映射读键、其它一律拒绝），不含任何按测试夹具名字识别的接受路径。JS 普通对象上的访问器属性在"普通对象 = 映射"约定下没有原生对应物（映射的值只能是数据），因此 TS"限额键是访问器 → `EXPRESSION_INPUT`"在 Python 侧的对应是"传了非映射对象 → `EXPRESSION_INPUT`"，两者都在调用任何 getter 之前拒绝；而 `limitsOf` 只读六个限额键（`standard-expression.ts:36-38`），其余键上是数据还是访问器不可观察。测试参照中的两个 getter 替身只在测试边界（`python/tests/expression/helpers.py`）做一次性映射：访问器在非限额键上的替身映射为空映射 `{}`（对候选而言与不带限额键的普通对象逐条等价，走默认限额并成功），访问器在限额键上的替身原样作为非映射对象传入（抛 `EXPRESSION_INPUT`，且测试侧用记录型 property 证明其 getter 从未触发）。该映射不改变任何可观察结果。
+   - 其他非 `dict` 对象（数组 `list`、函数、协程、代理替身、`Map`/`Set`/`Date`、任意类实例、装箱数值等）均对应 TS 非普通原型或 `isProxy` 为真的对象，抛 `EXPRESSION_INPUT`。
 4. **字符串内部表示**：JS 字符串是 UTF-16 码元序列，Python `str` 是码点序列。本实现把合法代理对规范为单个码点、孤立代理项原样保留（映射在 UTF-16 码元序列上双射：JS `===` 等价于规范化后 Python `str` 相等）；长度与字节检查不直接用 Python `len`，而用 `base.utf16_length`（UTF-16 码元数）与 `base.utf8_byte_length`（孤立代理项替换为 U+FFFD 后的 UTF-8 字节数），因此长度上限、字符串字节上限、`eq`/`ne` 结果以及 TV `str` 负载全部与 TS 一致。
 5. **异常子类与栈安全实现**：Python 用 `ExpressionError(TypeError)` 子类承载错误（`name` 仍编码为 `"TypeError"`、`message` 与 `fields` 完全一致），便于 Python 调用方 `except ExpressionError`；Python 迭代式 JSON 解析器替代递归 `JSON.parse` 扫描，使 32,768 字节内的深嵌套输入在不改进程递归上限的前提下与 V8 原生 `JSON.parse` + 迭代 `validateInput` 行为一致。
 

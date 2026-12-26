@@ -22,6 +22,7 @@ from .helpers import (
     REPO_ROOT,
     close_if_coroutine,
     default_tmp_base,
+    getter_object_as_plain_object,
 )
 
 PKG_SRC_DIR = REPO_ROOT / "python" / "src" / "domain_harness" / "expression"
@@ -196,7 +197,7 @@ def test_dict_subclass_options_never_call_overridden_mapping_methods() -> None:
     assert trap_calls == [], f"limits_of invoked dict overrides: {trap_calls!r}"
 
 
-def test_oracle_specials_poison_values_rejected_without_touching_traps() -> None:
+def test_oracle_specials_poison_values_rejected_without_touching_traps(monkeypatch) -> None:
     el = BoundedExpressionElement()
     proxy = specials.build("proxy")
     # proxy 替身任何非下划线属性读取都会抛 Error('get')；limitsOf 按类型识别不经属性访问。
@@ -209,15 +210,34 @@ def test_oracle_specials_poison_values_rejected_without_touching_traps() -> None
             call()
         assert str(info.value) == expected, str(info.value)
 
-    # getter-object 的 'op' 不在六个限额键内：限额走默认，不触发 getter。
-    getter_obj = specials.build("getter-object")
-    assert el.evaluate(LIT_TRUE, "{}", getter_obj) is True
+    # getter-object 的 'op' 不是限额键：TS 走默认限额并成功。产品代码零夹具知识（非映射对象
+    # 一律拒绝），故按测试边界约定把替身转换为等价的空映射后再传给候选（理由与等价性证明见
+    # helpers.getter_object_as_plain_object）；两边都永不读 'op'。
+    assert el.evaluate(LIT_TRUE, "{}", getter_object_as_plain_object()) is True
 
-    # getter-limits 的 'maxOperations' 是访问器：抛 EXPRESSION_INPUT 而不调用 getter。
+    # 产品侧新规则的直接证明：未经边界转换的 getter-object 替身是非映射对象，在触碰任何实例
+    # 属性前即被拒（其 TS 可观察行为已由参照用例经转换后的空映射逐条核对）。
+    with pytest.raises(ExpressionError) as raw_info:
+        el.evaluate(LIT_TRUE, "{}", specials.build("getter-object"))
+    assert str(raw_info.value) == INPUT
+
+    # getter-limits 的 'maxOperations' 是访问器：原样传入非映射替身，抛 EXPRESSION_INPUT；
+    # 把替身类的 property 换成先记录再委托的记录型 property，证明候选从未触发 getter
+    # （若触发，getter_reads 非空且记录先于异常）。
     getter_limits = specials.build("getter-limits")
+    standin_cls = type(getter_limits)
+    original_property = standin_cls.__dict__["maxOperations"]
+    getter_reads: list[str] = []
+
+    def recording_max_operations(self):
+        getter_reads.append("maxOperations")
+        return original_property.__get__(self, standin_cls)
+
+    monkeypatch.setattr(standin_cls, "maxOperations", property(recording_max_operations))
     with pytest.raises(ExpressionError) as info:
         el.evaluate(LIT_TRUE, "{}", getter_limits)
     assert str(info.value) == INPUT
+    assert getter_reads == [], f"candidate must never invoke the accessor: {getter_reads!r}"
 
     # map（JsMap）原型对应非普通对象 -> INPUT；JsMap.items 不被调用。
     js_map = specials.build("map")

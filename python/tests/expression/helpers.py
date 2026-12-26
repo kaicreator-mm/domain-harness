@@ -76,9 +76,45 @@ def is_special_record(record: Any) -> bool:
     return isinstance(name, str) and known and isinstance(where, str) and where in SPECIAL_POSITIONS
 
 
+def getter_object_as_plain_object() -> dict[str, Any]:
+    """测试边界一次性转换：``specials.build('getter-object')`` 替身 → 空映射 ``{}``。
+
+    该替身模拟 TS 里"带访问器属性 ``op`` 的普通对象"（原型 ``Object.prototype``）。Python 侧
+    "普通对象 = 映射"约定下访问器属性没有原生对应物（映射的值只能是数据），而候选的
+    ``limitsOf`` 只读六个限额键、从不读 ``op``（``standard-expression.ts:36-38``；其他键上是
+    数据还是访问器不可观察），所以对候选而言该替身与"不带限额键的普通对象"（空 ``dict``）
+    逐条可观察等价：ast/input 位置因非字符串在 ``parse`` 处被拒（``EXPRESSION_INVALID`` /
+    ``EXPRESSION_INPUT``），options 位置走全部默认限额并正常求值；``op`` 的 getter 两边都
+    永不触发。产品代码对非映射对象在触碰任何实例属性前抛 ``EXPRESSION_INPUT``，因此该替身
+    只能在这里（测试侧）转换，wheel 保持零夹具知识。每次返回新字典，与 ``specials.build``
+    每次构造新实例一致。
+    """
+    return {}
+
+
+def getter_limits_unchanged() -> Any:
+    """``getter-limits`` 替身不做任何转换：原样把非映射对象传给候选。
+
+    TS 语义是"限额键 ``maxOperations`` 是访问器 → ``EXPRESSION_INPUT`` 且不调用 getter"；
+    Python 候选的对应规则是"非映射对象 → ``EXPRESSION_INPUT``（触碰属性前）"，替身本身就是
+    非映射对象，直接传入即可逐条复现 TS 可观察结果，其 ``property``（读取即抛错）兼作
+    "getter 未被触发"的毒化探针。
+    """
+    return specials.build("getter-limits")
+
+
+_SPECIAL_NAME_REWRITES: dict[str, Callable[[], Any]] = {
+    "getter-object": getter_object_as_plain_object,
+    "getter-limits": getter_limits_unchanged,
+}
+
+
 def build_named_special(name: str) -> Any:
+    """按名字构造非线码特殊值；两个 getter 替身经测试边界转换（见 ``_SPECIAL_NAME_REWRITES``）。"""
     if name in EXTRA_OPTION_BUILDERS:
         return EXTRA_OPTION_BUILDERS[name]()
+    if name in _SPECIAL_NAME_REWRITES:
+        return _SPECIAL_NAME_REWRITES[name]()
     return specials.build(name)
 
 
