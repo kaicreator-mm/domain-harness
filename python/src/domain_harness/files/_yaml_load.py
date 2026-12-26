@@ -248,6 +248,11 @@ def _unfold_lines(source: str) -> str:
     return res + sep + last
 
 
+# npm yaml lexer.js:85 tagChars（shorthand tag 合法字符；'%' 转义按 :671-684 仅在跟随两个十六进制位时入 tag）
+_TAG_CHARS = frozenset("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-#;/?:@&=+$_.!~*'()")
+_HEX_DIGITS = frozenset("0123456789ABCDEFabcdef")
+
+
 class _CoreScanner(yaml.scanner.Scanner):
     """PyYAML Scanner 子类：覆盖 plain 标量边界/展开、块标量、注释空白分隔与 core 1.2 指示符/制表符规则。"""
 
@@ -285,13 +290,15 @@ class _CoreScanner(yaml.scanner.Scanner):
                         self.column == 0
                         and self.indent == -1
                         and self.flow_level == 0
-                        and after in ("[", "{")
+                        and (after in ("[", "{") or self._doc_root_flow_after_ws(k))
                         and not self._line_has_block_mapping_colon(k)
                     ):
                         # 文档根（npm compose-doc.js:18-25 唯一 indicator='doc-start' 的 resolveProps，
-                        # next=文档值 token）：行首 tab 后接流集合时 resolve-props.js:37-38 豁免
-                        # doc-start+flow-collection，tab 不记录为 tab，TAB_AS_INDENT（:26-31、:129-133）
-                        # 全部不触发；按行首前导空白消费（与 npm pushSpaces(true) 合并语义一致）。
+                        # next=文档值 token）：行首 tab 后接流集合（可隔 anchor/tag props，token 顺序
+                        # 按 lexer.js:319-345 parseDocument + :635-663 pushIndicators 判定）时
+                        # resolve-props.js:37-39 豁免 doc-start+flow-collection，tab 不记录为 tab，
+                        # TAB_AS_INDENT（:26-31、:129-133）全部不触发；按行首前导空白消费
+                        # （与 npm pushSpaces(true) 合并语义一致，props 由后续 fetch_anchor/fetch_tag 正常扫描）。
                         for _i in range(k):
                             self.forward()
                         has_ws = True
@@ -359,6 +366,110 @@ class _CoreScanner(yaml.scanner.Scanner):
                 return True
             i += 1
         return False
+
+    def _doc_root_flow_after_ws(self, ws_len: int) -> bool:
+        """文档根第 0 列行首空白串之后是否为「props（anchor/tag）+ 流集合」形态。
+
+        对应 npm lexer.js parseDocument（:319-345）：pushSpaces(true) 把行首 ``[' \\t']*`` 合并为单个
+        space token 后，pushIndicators（:635-663）按 ``&`` -> pushUntil(isNotAnchorChar)（:87-88
+        invalidAnchorChars ``' ,[]{}\\n\\r\\t'``）+pushSpaces(true)、``!`` -> pushTag（:667-685，
+        tagChars :85、verbatim ``!<...>`` 读完 ``>``）交错消费 props，随后 ``[``/``{``（:332-345）
+        成为文档值 token，即 resolve-props.js:37-39 的 doc-start+flow-collection 豁免成立（tab 不
+        记录）。props 约束与 resolve-props.js 一致：anchor/tag 至多一个（:71-73 MULTIPLE_ANCHORS、
+        :82-84 MULTIPLE_TAGS，多 prop 形态 TS 亦报错故不消费）；prop 之后必须 whitespace（:19-25
+        reqSpace in-loop；prop 直接接 ``[`` 时 TS 由 :121-128 尾查报 MISSING_CHAR，故同样不消费）；
+        prop 后换行时跨行判定（newline token 仍满足 reqSpace，文档值 token 须为流集合）。
+        """
+        j = ws_len
+        anchor_seen = tag_seen = False
+        while True:
+            ch = self.peek(j)
+            if ch == "&" and not anchor_seen:
+                anchor_seen = True
+                j += 1
+                k = 0
+                while self.peek(j + k) not in (" ", "\t", ",", "[", "]", "{", "}", "\n", "\r", "\0"):
+                    k += 1
+                if k == 0:
+                    # 空锚名：TS BAD_ALIAS 'Anchor cannot be an empty string'（compose-node.js:53-54）、
+                    # PyYAML ScannerError，两端皆拒，tab 不消费。
+                    return False
+                j += k
+                nxt = self.peek(j)
+                if nxt in (" ", "\t"):
+                    while self.peek(j) in (" ", "\t"):
+                        j += 1
+                    continue
+                if nxt in ("\r", "\n"):
+                    return self._doc_root_flow_next_line(j)
+                return False
+            if ch == "!" and not tag_seen:
+                tag_seen = True
+                j += 1
+                if self.peek(j) == "<":
+                    j += 1
+                    while self.peek(j) not in (">", "\r", "\n", "\0"):
+                        j += 1
+                    if self.peek(j) != ">":
+                        # verbatim 未闭合：TS 'Verbatim tags must end with a >' -> FAILED，tab 不消费。
+                        return False
+                    j += 1
+                else:
+                    k = 0
+                    while True:
+                        c = self.peek(j + k)
+                        if c in _TAG_CHARS:
+                            k += 1
+                        elif (
+                            c == "%"
+                            and self.peek(j + k + 1) in _HEX_DIGITS
+                            and self.peek(j + k + 2) in _HEX_DIGITS
+                        ):
+                            k += 3
+                        else:
+                            break
+                    j += k  # k 允许为 0：裸 '!' 为非特定标签（directives.js:105-106 tagName '!' -> 纯流集合，两端一致成功）
+                nxt = self.peek(j)
+                if nxt in (" ", "\t"):
+                    while self.peek(j) in (" ", "\t"):
+                        j += 1
+                    continue
+                if nxt in ("\r", "\n"):
+                    return self._doc_root_flow_next_line(j)
+                return False
+            if ch in ("[", "{"):
+                return True
+            return False
+
+    def _doc_root_flow_next_line(self, j: int) -> bool:
+        """props 后换行：跳过后续空白/注释行，行首内容仍须为 ``[``/``{`` 流集合（跨行 props 形态）。"""
+        if self.peek(j) == "\r":
+            j += 2 if self.peek(j + 1) == "\n" else 1
+        elif self.peek(j) == "\n":
+            j += 1
+        else:
+            return False
+        while True:
+            while self.peek(j) in (" ", "\t"):
+                j += 1
+            ch = self.peek(j)
+            if ch == "#":
+                while self.peek(j) not in ("\0", "\r", "\n"):
+                    j += 1
+                if self.peek(j) == "\r":
+                    j += 2 if self.peek(j + 1) == "\n" else 1
+                elif self.peek(j) == "\n":
+                    j += 1
+                else:
+                    return False
+                continue
+            if ch in ("\r", "\n"):
+                if ch == "\r":
+                    j += 2 if self.peek(j + 1) == "\n" else 1
+                else:
+                    j += 1
+                continue
+            return ch in ("[", "{")
 
     def check_block_entry(self):
         nxt = self.peek(1)
@@ -1536,6 +1647,18 @@ def _node_indent_column(source: str, idx: int) -> int:
     return idx - ls
 
 
+def _prev_ws_has_tab(source: str, idx: int) -> bool:
+    """``idx`` 紧前的同行空白串是否含 tab（npm pushSpaces(true) 把 ``[' \\t']*`` 合并为单个 space token，
+    该 token 直接位于首个 props token 之前）。"""
+    k = idx - 1
+    has_tab = False
+    while k >= 0 and source[k] in " \t":
+        if source[k] == "\t":
+            has_tab = True
+        k -= 1
+    return has_tab
+
+
 def _validate_tab_indent(root: _Node, source: str) -> None:
     """``yaml/dist/compose/resolve-props.js`` 的行首 tab 缩进守卫（对应 ``TAB_AS_INDENT`` 进入 ``document.errors`` -> ``standard-files.ts:100`` INVALID）。
 
@@ -1543,7 +1666,9 @@ def _validate_tab_indent(root: _Node, source: str) -> None:
     - ``resolve-props.js:129-133`` 末段检查：块映射值/块序列项/文档根的 ``next`` 为 ``block-map``/``block-seq`` 时行首 tab 报错；
       否则在换行后 ``tab.indent <= parentIndent``（首个 tab 前空格数不大于所在块集合缩进列）时报错；
     - ``resolve-props.js:26-31,33-41``：行首 tab 后同行直接跟 anchor/tag props 时报错（文档根 ``next`` 为 flow collection 时按
-      ``resolve-props.js:37-38`` ``indicator !== 'doc-start' || next?.type !== 'flow-collection'`` 条件豁免）。
+      ``resolve-props.js:37-39`` ``indicator !== 'doc-start' || next?.type !== 'flow-collection'`` 条件豁免）；
+    - ``resolve-props.js:26-31`` in-loop 的块序列项形态：``-`` 同行后的 tab 空白串紧邻 anchor/tag props
+      （``seq-item-ind`` 使 ``atNewline`` 恒为真，props 即为 start tokens 内 tab 之后的首个 token）。
     """
     stack = [(root, "doc", 0)]
     while stack:
@@ -1553,7 +1678,7 @@ def _validate_tab_indent(root: _Node, source: str) -> None:
         tcol = _line_leading_tab_spaces(source, n.start_idx)
         if tcol is not None and n.kind != "alias":
             is_block_coll = n.kind in ("map", "seq") and not n.flow
-            # resolve-props.js:37-38：文档根（role=='doc'）且 next 为 flow-collection 时 tab 不记录，
+            # resolve-props.js:37-39：文档根（role=='doc'）且 next 为 flow-collection 时 tab 不记录，
             # :129-133 的 tab.indent<=parentIndent 检查对该 token 永不触发（仅块集合/标量 next 报错）。
             if (
                 role in ("doc", "map-value", "seq-item")
@@ -1563,6 +1688,20 @@ def _validate_tab_indent(root: _Node, source: str) -> None:
                 raise _Unsafe("TAB_AS_INDENT")
             if (n.anchor is not None or n.raw_tag is not None) and not (role == "doc" and n.flow):
                 raise _Unsafe("TAB_AS_INDENT")
+        # resolve-props.js:26-31 in-loop TAB_AS_INDENT 的块序列项形态：'-' 之后同行 tab 空白串
+        # 紧邻 anchor/tag props（如 '- \t&x [1]'、'- \t!!seq [1]'）。seq-item-ind 使 atNewline 恒为真
+        # （resolve-props.js:98 与 startOnNewline），故 tab 记录后 start tokens 内首个后随 token 为
+        # props 即报错；map-value 同行形态 atNewline 为假（'a: \t&x [1]' 两端一致 SUCCEEDED），
+        # 换行后 props 落行首的形态由上方 tcol 检查覆盖，均不入此分支。文档根流集合形态由
+        # :37-39 豁免（tab 不记录），被 `role == "seq-item"` 与流集合豁免双重限定排除。
+        # props 起点即节点 start_idx（PyYAML 事件 start_mark 取首个 anchor/tag token 位置）。
+        if (
+            role == "seq-item"
+            and n.kind != "alias"
+            and (n.anchor is not None or n.raw_tag is not None)
+            and _prev_ws_has_tab(source, n.start_idx)
+        ):
+            raise _Unsafe("TAB_AS_INDENT")
 
         if n.kind == "map" and not n.flow:
             fk_pos = next(
