@@ -554,6 +554,12 @@ add('response/utf8-bom-split', BASE_LIMITS, loop('/bom'), {
 add('response/cl-short-body-eof', BASE_LIMITS, loop(), {
   server: rawSrv([u8('HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\nhello')], { rawClose: 'end' }),
 });
+add('response/cl-short-body-eof-under-limit', BASE_LIMITS, loop(), {
+  server: rawSrv([u8('HTTP/1.1 200 OK\r\nContent-Length: 50\r\nConnection: close\r\n\r\nhello')], { rawClose: 'end' }),
+});
+add('response/reset-mid-body-under-limit', BASE_LIMITS, loop(), {
+  server: rawSrv([u8('HTTP/1.1 200 OK\r\nContent-Length: 50\r\nConnection: close\r\n\r\nhello')], { rawClose: 'destroy', closeDelayMs: 30 }),
+});
 add('response/reset-mid-body', BASE_LIMITS, loop(), {
   server: rawSrv([u8('HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\nhello')], { rawClose: 'destroy', closeDelayMs: 30 }),
 });

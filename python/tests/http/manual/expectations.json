@@ -1994,25 +1994,25 @@
     }
   },
   "http/response/cl-short-body-eof": {
-    "note": "packages/domain-harness/src/standard-http.ts:67 premature EOF at 5 bytes of Content-Length 100 causes body reader.read() to reject ('terminated') -> requestHttp finally cancels reader and propagates non-HTTP_ error -> HttpElement catch publicHttpError maps to HTTP_TRANSPORT_FAILED (probed fetch bodyErr).",
+    "note": "packages/domain-harness/src/standard-http.ts:67 premature EOF at 5 bytes of Content-Length 100 causes body reader.read() to reject ('terminated') -> requestHttp finally cancels reader and propagates non-HTTP_ error -> HttpElement catch publicHttpError maps to HTTP_TRANSPORT_FAILED (probed fetch bodyErr). CORRECTION: initial draft overlooked Content-Length: 100 > BASE_LIMITS.responseBytes 64, so precheck at packages/domain-harness/src/standard-http.ts:56 rejects with Error('HTTP_BYTE_LIMIT') before any body is read; TS expected observation (HTTP_BYTE_LIMIT) is unchanged.",
     "kind": "throw",
     "value": {
       "t": "err",
       "v": {
         "name": "Error",
-        "message": "HTTP_TRANSPORT_FAILED",
+        "message": "HTTP_BYTE_LIMIT",
         "fields": []
       }
     }
   },
   "http/response/reset-mid-body": {
-    "note": "packages/domain-harness/src/standard-http.ts:67,79-82 socket destroy mid-body rejects reader.read() with non-HTTP_ error -> HttpElement publicHttpError maps to HTTP_TRANSPORT_FAILED (probed).",
+    "note": "packages/domain-harness/src/standard-http.ts:67,79-82 socket destroy mid-body rejects reader.read() with non-HTTP_ error -> HttpElement publicHttpError maps to HTTP_TRANSPORT_FAILED (probed). CORRECTION: initial draft overlooked Content-Length: 100 > BASE_LIMITS.responseBytes 64, so precheck at packages/domain-harness/src/standard-http.ts:56 rejects with Error('HTTP_BYTE_LIMIT') before any body is read; TS expected observation (HTTP_BYTE_LIMIT) is unchanged.",
     "kind": "throw",
     "value": {
       "t": "err",
       "v": {
         "name": "Error",
-        "message": "HTTP_TRANSPORT_FAILED",
+        "message": "HTTP_BYTE_LIMIT",
         "fields": []
       }
     }
@@ -2250,6 +2250,30 @@
       "v": {
         "name": "Error",
         "message": "HTTP_BYTE_LIMIT",
+        "fields": []
+      }
+    }
+  },
+  "http/response/cl-short-body-eof-under-limit": {
+    "note": "packages/domain-harness/src/standard-http.ts:55-56 Content-Length '50' <= responseBytes=64 so precheck passes; server closes cleanly after only 5 body bytes, so reader.read() at line 67 rejects on incomplete body; non-HTTP_ error propagates through finally to HttpElement catch publicHttpError lines 79-82 -> HTTP_TRANSPORT_FAILED.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
+        "fields": []
+      }
+    }
+  },
+  "http/response/reset-mid-body-under-limit": {
+    "note": "packages/domain-harness/src/standard-http.ts:55-56 Content-Length '50' <= responseBytes=64 passes precheck; socket destroy after 5 of 50 body bytes rejects reader.read() at line 67 with non-HTTP_ error -> publicHttpError lines 79-82 -> HTTP_TRANSPORT_FAILED (probe7 pattern with responseBytes > CL).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "HTTP_TRANSPORT_FAILED",
         "fields": []
       }
     }
