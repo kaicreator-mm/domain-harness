@@ -1417,5 +1417,154 @@
       "t": "num",
       "v": "4000000000000000"
     }
+  },
+  "doubles/fake-clock": {
+    "note": "python/validation/oracle/ts/record.mjs DOUBLES (Controller-authored doubles; expectation written before recording): fake-clock.now() returns ticks[i] while i < ticks.length, then repeats the last tick; five calls over [0,5,100] give 0,5,100,100,100 and the consumed ticks are recorded in order.",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 5,
+        "items": [
+          [
+            0,
+            {
+              "t": "num",
+              "v": "0000000000000000"
+            }
+          ],
+          [
+            1,
+            {
+              "t": "num",
+              "v": "4014000000000000"
+            }
+          ],
+          [
+            2,
+            {
+              "t": "num",
+              "v": "4059000000000000"
+            }
+          ],
+          [
+            3,
+            {
+              "t": "num",
+              "v": "4059000000000000"
+            }
+          ],
+          [
+            4,
+            {
+              "t": "num",
+              "v": "4059000000000000"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "doubles/fake-ids": {
+    "note": "python/validation/oracle/ts/record.mjs DOUBLES (Controller-authored doubles; expectation written before recording): fake-ids.next() returns sequence[i] then repeats the last id; three calls over ['id-1','id-2'] give id-1,id-2,id-2.",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 3,
+        "items": [
+          [
+            0,
+            {
+              "t": "str",
+              "v": "id-1"
+            }
+          ],
+          [
+            1,
+            {
+              "t": "str",
+              "v": "id-2"
+            }
+          ],
+          [
+            2,
+            {
+              "t": "str",
+              "v": "id-2"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "doubles/cost-meter": {
+    "note": "python/validation/oracle/ts/record.mjs DOUBLES (Controller-authored doubles; expectation written before recording): cost-meter.charge(key, n=1) adds n per key; calls+2, units+1+4 -> {calls:2, units:5}; the run returns null.",
+    "kind": "return",
+    "value": {
+      "t": "null",
+      "v": null
+    }
+  },
+  "doubles/effect-counter": {
+    "note": "python/validation/oracle/ts/record.mjs DOUBLES (Controller-authored doubles; expectation written before recording): effect-counter.effect(name) increments per name; exit twice and init once -> effects sorted by name [['exit',2],['init',1]].",
+    "kind": "return",
+    "value": {
+      "t": "num",
+      "v": "0000000000000000"
+    }
+  },
+  "doubles/authz-table": {
+    "note": "python/validation/oracle/ts/record.mjs DOUBLES (Controller-authored doubles; expectation written before recording): authz-table.check(scope) returns the granted flag, or spec.default when the scope is ungranted; read=true, write=false, admin ungranted -> default false.",
+    "kind": "return",
+    "value": {
+      "t": "arr",
+      "v": {
+        "n": 3,
+        "items": [
+          [
+            0,
+            {
+              "t": "bool",
+              "v": true
+            }
+          ],
+          [
+            1,
+            {
+              "t": "bool",
+              "v": false
+            }
+          ],
+          [
+            2,
+            {
+              "t": "bool",
+              "v": false
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "doubles/fault-at": {
+    "note": "python/validation/oracle/ts/record.mjs DOUBLES (Controller-authored doubles; expectation written before recording): fault-at.fault(step) logs a 'fault' event carrying the step and throws Error(spec.message) only when step === spec.step (2); steps 1 and 3 pass through.",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "Error",
+        "message": "injected at 2",
+        "fields": []
+      }
+    }
+  },
+  "doubles/fault-not-hit": {
+    "note": "python/validation/oracle/ts/record.mjs DOUBLES (Controller-authored doubles; expectation written before recording): with step 9 never reached among 1..3 nothing is thrown or logged; the loop returns 'done'.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "done"
+    }
   }
 }

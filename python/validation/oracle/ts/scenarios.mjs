@@ -6,6 +6,7 @@
  * proxies, cycles …) must come from the closed `SPECIALS` whitelist so both ends build the same thing.
  * Inputs here only produce wire; Python never executes this file.
  */
+import { TextDecoder, TextEncoder } from 'node:util';
 import { encode as E } from './tagged.mjs';
 
 /** Dist modules (besides index.js) merged into `api`; they are TS-internal seams that later tasks port. */
@@ -14,6 +15,9 @@ export const extraModules = ['model-json'];
 // ---------------------------------------------------------------- named JS values (wire producers)
 
 const PROBE_TEXT = '"quote\\back\n\t\u0001\u001f\u007f';
+// Holes are built explicitly: a sparse literal is exactly what these fixtures must carry, and the
+// linter rightly forbids sparse literals everywhere else.
+const sparse = (entries, length) => { const a = new Array(length); for (const [i, v] of entries) a[i] = v; return a; };
 export const VALUES = {
   'undef': undefined, 'null': null, 'true': true, 'false': false,
   'zero': 0, 'neg-zero': -0, 'one': 1, 'neg-one': -1, 'half': 0.5, 'third': 1 / 3, 'one-and-half': 1.5,
@@ -29,7 +33,7 @@ export const VALUES = {
   'bytes-empty': new Uint8Array([]), 'bytes-zero': new Uint8Array([0]), 'bytes-ff': new Uint8Array([255]), 'bytes-cjk': new TextEncoder().encode('中文'),
   'bytes-invalid-utf8': new Uint8Array([0xff, 0xfe, 0x80]), 'bytes-truncated': new Uint8Array([0xe4, 0xb8]), 'bytes-overlong': new Uint8Array([0xc0, 0x80]),
   'bytes-surrogate-enc': new Uint8Array([0xed, 0xa0, 0x80]), 'bytes-all': Uint8Array.from({ length: 256 }, (_, i) => i),
-  'arr-empty': [], 'arr-one': [1], 'arr-nums': [1, 2, 3], 'arr-hole': [, 1, , 3], 'arr-undef': [undefined], 'arr-null': [null], 'arr-only-hole': [,],
+  'arr-empty': [], 'arr-one': [1], 'arr-nums': [1, 2, 3], 'arr-hole': sparse([[1, 1], [3, 3]], 4), 'arr-undef': [undefined], 'arr-null': [null], 'arr-only-hole': sparse([], 1),
   'arr-nested': [1, [2, [3]]], 'arr-mixed': [1, 'a', null, undefined, true, -0],
   'obj-empty': {}, 'obj-a': { a: 1 }, 'obj-insertion-ba': { b: 1, a: 2 }, 'obj-int-keys': JSON.parse('{"2":1,"1":1,"b":1,"a":1,"-1":1,"1.5":1,"01":1,"1e2":1,"0":1}'),
   'obj-undef-value': { a: undefined }, 'obj-null-proto': Object.assign(Object.create(null), { a: 1, b: undefined }),
@@ -274,8 +278,72 @@ const expressionSpecialCases = ['function', 'promise', 'proxy', 'cyclic-object',
   specialArg(`special-${n}-ast`, n, 'ast'), specialArg(`special-${n}-input`, n, 'input'), specialArg(`special-${n}-options`, n, 'options'),
 ]);
 
+// ---------------------------------------------------------------- registered doubles (self-test)
+// These cases exercise every A01 double through a deterministic script so clock, ids, authz, cost,
+// events and effects appear non-empty in the reference; dh_oracle/doubles.py must reproduce them.
+
+const doublesCases = [
+  {
+    case: 'doubles/fake-clock', doubles: { clock: { name: 'fake-clock', ticks: [0, 5, 100] } }, input: [E(5)],
+    run: (api, [count], ctx) => Array.from({ length: count }, () => ctx.doubles.clock.now()),
+  },
+  {
+    case: 'doubles/fake-ids', doubles: { ids: { name: 'fake-ids', sequence: ['id-1', 'id-2'] } }, input: [E(3)],
+    run: (api, [count], ctx) => Array.from({ length: count }, () => ctx.doubles.ids.next()),
+  },
+  {
+    case: 'doubles/recording-log', doubles: { log: { name: 'recording-log' } }, input: [],
+    run: (api, _args, ctx) => { ctx.doubles.log.log('enter', { index: 1, ok: true }); ctx.doubles.log.log('exit', null); return 'ok'; },
+  },
+  {
+    case: 'doubles/effect-counter', doubles: { fx: { name: 'effect-counter' } }, input: [],
+    run: (api, _args, ctx) => { ctx.doubles.fx.effect('exit'); ctx.doubles.fx.effect('exit'); ctx.doubles.fx.effect('init'); return 0; },
+  },
+  {
+    case: 'doubles/cost-meter', doubles: { cost: { name: 'cost-meter' } }, input: [],
+    run: (api, _args, ctx) => { ctx.doubles.cost.charge('calls', 2); ctx.doubles.cost.charge('units'); ctx.doubles.cost.charge('units', 4); return null; },
+  },
+  {
+    case: 'doubles/authz-table', doubles: { authz: { name: 'authz-table', grants: [['scope:read', true], ['scope:write', false]], default: false } }, input: [],
+    run: (api, _args, ctx) => [ctx.doubles.authz.check('scope:read'), ctx.doubles.authz.check('scope:write'), ctx.doubles.authz.check('scope:admin')],
+  },
+  {
+    case: 'doubles/authz-default-allow', doubles: { authz: { name: 'authz-table', grants: [['scope:write', false]], default: true } }, input: [],
+    run: (api, _args, ctx) => [ctx.doubles.authz.check('scope:admin'), ctx.doubles.authz.check('scope:write')],
+  },
+  {
+    case: 'doubles/fault-at', doubles: { fault: { name: 'fault-at', step: 2, message: 'injected at 2' } }, input: [],
+    run: (api, _args, ctx) => { for (let step = 1; step <= 3; step += 1) ctx.doubles.fault.fault(step); return 'done'; },
+  },
+  {
+    case: 'doubles/fault-not-hit', doubles: { fault: { name: 'fault-at', step: 9, message: 'never' } }, input: [],
+    run: (api, _args, ctx) => { for (let step = 1; step <= 3; step += 1) ctx.doubles.fault.fault(step); return 'done'; },
+  },
+  {
+    case: 'doubles/combined',
+    doubles: {
+      clock: { name: 'fake-clock', ticks: [10, 20] }, ids: { name: 'fake-ids', sequence: ['r-1'] }, log: { name: 'recording-log' },
+      fx: { name: 'effect-counter' }, cost: { name: 'cost-meter' }, authz: { name: 'authz-table', grants: [['run', true]] },
+    },
+    input: [],
+    run: (api, _args, ctx) => {
+      const id = ctx.doubles.ids.next();
+      const started = ctx.doubles.clock.now();
+      const allowed = ctx.doubles.authz.check('run');
+      ctx.doubles.log.log('start', { id, started, allowed });
+      ctx.doubles.cost.charge('calls');
+      ctx.doubles.fx.effect('dispatch');
+      ctx.doubles.fx.effect('dispatch');
+      const ended = ctx.doubles.clock.now();
+      ctx.doubles.log.log('end', { ended });
+      return { id, allowed, elapsed: ended - started };
+    },
+  },
+];
+
 export const scenarios = [
   { name: 'value/js-probe', cases: valueProbeCases },
   { name: 'model-json', cases: modelJsonCases },
   { name: 'expression', cases: [...expressionCases, ...expressionSpecialCases] },
+  { name: 'doubles', cases: doublesCases },
 ];

@@ -70,11 +70,6 @@ export const DOUBLES = {
   }),
 };
 
-function arg(name, fallback) {
-  const index = process.argv.indexOf(`--${name}`);
-  return index === -1 ? fallback : process.argv[index + 1];
-}
-
 /** The TS public surface, produced by the repository's own catalog at the fixed commit. */
 async function loadInventory(sdkRoot, tsSha) {
   const catalog = await import(pathToFileURL(join(sdkRoot, 'scripts', 'sdk-capability-catalog.mjs')).href);

@@ -125,11 +125,12 @@ export function decode(tv, path = '/', depth = 0) {
       if (bytes.toString('base64') !== text) throw new ProtocolError('BAD_PAYLOAD', `${path}/v`, text);
       return new Uint8Array(bytes);
     }
-    case 'date':
+    case 'date': {
       if (payload === null) return new Date(NaN);
       const text = needString(payload, `${path}/v`);
       if (!INT_TEXT.test(text) || text === '-0') throw new ProtocolError('BAD_PAYLOAD', `${path}/v`, text);
       return new Date(Number(text));
+    }
     case 'arr': {
       if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) throw new ProtocolError('BAD_PAYLOAD', `${path}/v`);
       const keys = Object.keys(payload);
@@ -188,7 +189,6 @@ export function parseStrictJson(text, path = '/') {
   let index = 0;
   const ws = () => { while (index < text.length && '\x20\x09\x0a\x0d'.includes(text[index])) index += 1; };
   const fail = why => { throw new ProtocolError('BAD_JSON', `${path}:${index}`, why); };
-  const literal = word => { if (!text.startsWith(word, index)) fail(`expected ${word}`); index += word.length; };
   function string() {
     if (text[index] !== '"') fail('expected string');
     index += 1;
