@@ -23,6 +23,3 @@ packages = ["src/domain_harness"]
 
 [tool.pytest.ini_options]
 addopts = ["-p", "no:cacheprovider"]
-filterwarnings = [
-    "ignore:coroutine .* was never awaited:RuntimeWarning",
-]

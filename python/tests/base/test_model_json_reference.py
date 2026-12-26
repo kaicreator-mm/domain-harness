@@ -1,6 +1,8 @@
 """全部 171 条 ``model-json`` TS 参照记录驱动 ``parse_json`` / ``snapshot_json``，断言零差异。"""
 from __future__ import annotations
 
+import inspect
+
 import pytest
 
 from conftest import DOUBLES_PATH, REFERENCE_PATH, run_reference
@@ -37,7 +39,14 @@ def test_model_json_reference(record) -> None:
 
         def run(_ctx, args):
             value = specials.build(args[0]) if special else args[0]
-            return snapshot_json(value, args[1])
+            try:
+                return snapshot_json(value, args[1])
+            finally:
+                # The A01 ``promise`` double is a coroutine that the candidate must reject without
+                # awaiting. Whoever built it closes it, so CPython does not report it as never awaited
+                # at some later, unrelated collection (and no warning filter is needed anywhere).
+                if inspect.iscoroutine(value):
+                    value.close()
 
     run_reference(record, run)
 
