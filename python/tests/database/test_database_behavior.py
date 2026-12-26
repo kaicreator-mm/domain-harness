@@ -571,7 +571,10 @@ def test_typing_assertions_and_runtime_types() -> None:
     assert isinstance(SQLiteScalar, object)
     assert isinstance(SQLiteNonThenable, typing.TypeAliasType)
     assert SQLiteNonThenable[int] is not None
-    assert typing.is_protocol(SQLiteTransaction)
+    # typing.is_protocol was added after the supported floor (3.12), so assert protocol-ness
+    # portably: a protocol class always derives from typing.Protocol, on every supported
+    # version, while typing.is_protocol exists only on newer interpreters.
+    assert issubclass(SQLiteTransaction, typing.Protocol)
 
     db2 = SQLiteDatabaseElement(":memory:")
     try:
