@@ -32,6 +32,8 @@ docstring（同名 TS 函数对应关系）：
 """
 from __future__ import annotations
 
+from typing import TypeAlias
+
 from ._errors import SQLiteDatabaseError
 from ._types import (
     SQLiteDatabaseOptions,
@@ -43,6 +45,14 @@ from ._types import (
     SQLiteTransaction,
 )
 from ._element import SQLiteDatabaseElement
+
+# Explicit module-level type-alias annotations so `__annotations__` on `domain_harness.database`
+# also records every exported type alias (TypeAliasType entries like SQLiteNonThenable are not added
+# by bare `import` alone).
+SQLiteScalar: TypeAlias
+SQLiteErrorCode: TypeAlias
+SQLiteFailureOrigin: TypeAlias
+SQLiteNonThenable: TypeAlias
 
 __all__ = [
     "SQLiteDatabaseElement",

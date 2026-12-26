@@ -48,10 +48,7 @@ def _register_trusted(error: "SQLiteDatabaseError", code: str, stage: str) -> No
 
 
 def _trusted_of(error: Any) -> tuple[str, str] | None:
-    try:
-        entry = _TRUSTED.get(id(error))
-    except Exception:
-        return None
+    entry = _TRUSTED.get(id(error))
     if entry is None or entry[0]() is not error:
         return None
     return entry[1]
@@ -135,7 +132,7 @@ def _sdk_error(code: SQLiteErrorCode, stage: str) -> SQLiteDatabaseError:
 
 def _terminal_error(
     code: SQLiteErrorCode,
-    details: SQLiteTerminalFailureDetails,
+    details: Mapping[str, Any] | SQLiteTerminalFailureDetails,
     cause: SQLiteDatabaseError,
 ) -> SQLiteDatabaseError:
     """Internal terminal error factory: ``cause`` is always a sanitized SDK-internal error."""

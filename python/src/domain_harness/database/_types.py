@@ -10,8 +10,6 @@ TS ``standard-sqlite.ts`` lines 9-52:
 - Interfaces ``SQLiteTransaction``, ``SQLiteDatabaseOptions``, ``SQLiteTerminalFailureDetails`` keep their
   TS field names verbatim (``active``/``run``/``get``, ``readOnly``/``busyTimeoutMs``, ``primaryCode``/``rollbackCode``).
 """
-from __future__ import annotations
-
 from typing import Any, Literal, NotRequired, Protocol, TypeAlias, TypedDict
 
 SQLiteScalar: TypeAlias = str | float | int | bytes | None
@@ -37,7 +35,25 @@ SQLiteErrorCode: TypeAlias = Literal[
     "ROLLBACK_FAILED",
 ]
 
-SQLiteFailureOrigin: TypeAlias = SQLiteErrorCode | Literal["BUSINESS"]
+SQLiteFailureOrigin: TypeAlias = Literal[
+    "INVALID_INPUT",
+    "CLOSED",
+    "BUSY",
+    "LOCKED",
+    "READONLY",
+    "CONSTRAINT",
+    "IO",
+    "OPEN",
+    "AUTH",
+    "SQL",
+    "REENTRANT",
+    "INACTIVE_TX",
+    "ASYNC_TX",
+    "LIMIT",
+    "COMMIT_UNKNOWN",
+    "ROLLBACK_FAILED",
+    "BUSINESS",
+]
 
 
 class SQLiteDatabaseOptions(TypedDict):

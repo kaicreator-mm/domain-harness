@@ -548,8 +548,9 @@ class SQLiteDatabaseElement:
             return result
         except Exception as error:
             state["active"] = False
-            primary: dict[str, Any] = {"primaryCode": _failure_origin(error)}
+            primary_details: dict[str, Any] = {"primaryCode": _failure_origin(error)}
             terminal: SQLiteDatabaseError | None = None
+            terminal_cause: SQLiteDatabaseError | None = None
             if self._conn.in_transaction:
                 rollback_code: str | None = None
                 try:
@@ -560,14 +561,15 @@ class SQLiteDatabaseElement:
                     rollback_code = trusted[0] if trusted is not None else "SQL"
                 if rollback_code is not None:
                     self._state = "poisoned"
-                    details = dict(primary)
-                    details["rollbackCode"] = rollback_code
-                    terminal = _terminal_error("ROLLBACK_FAILED", details, _sanitized_primary(error))  # type: ignore[arg-type]
+                    details = {**primary_details, "rollbackCode": rollback_code}
+                    terminal_cause = _sanitized_primary(error)
+                    terminal = _terminal_error("ROLLBACK_FAILED", details, terminal_cause)
             elif state["began"] and state["committing"]:
                 self._state = "poisoned"
-                terminal = _terminal_error("COMMIT_UNKNOWN", primary, _sanitized_primary(error))  # type: ignore[arg-type]
+                terminal_cause = _sanitized_primary(error)
+                terminal = _terminal_error("COMMIT_UNKNOWN", primary_details, terminal_cause)
             if terminal is not None:
-                raise terminal from terminal.__cause__
+                raise terminal from terminal_cause
             raise error
         finally:
             state["active"] = False
