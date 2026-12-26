@@ -234,4 +234,4 @@ TS `standard-files.ts:115` 使用 `stringify(safe, { schema: 'core', version: '1
 
 ### 9.4 测试包组织与相对导入
 
-按 Controller 规则已创建 `python/tests/files/__init__.py`（内容仅一行 docstring）；测试文件对辅助模块一律使用相对导入（`from . import helpers`、`from . import typing_assertions` 等），不使用裸名 `import helpers`。测试文件未设置任何警告过滤器或 `pytest.mark.skip`/`xfail`。
+按 Controller 规则已创建 `python/tests/files/__init__.py`（内容仅一行 docstring），测试目录是包；测试文件对辅助模块一律使用相对导入（`from . import helpers`、`from . import typing_assertions` 等），不使用裸名 `import helpers`。测试没有跳过或预期失败的用例，也未设置任何警告过滤器。
