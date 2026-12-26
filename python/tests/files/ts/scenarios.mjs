@@ -182,7 +182,7 @@ const readYamlTexts = [
   ['alias-self-cycle-block', '&x\n- *x\n'], ['alias-indirect-cycle', 'a: &a\n  b: &b\n    c: *a\n'], ['alias-with-anchor-prop', 'a: &x 1\nb: &y *x\n'],
   ['alias-with-tag-prop', 'a: &x 1\nb: !!str *x\n'], ['alias-ambiguous-colon', 'a: &x 1\nb: *x:\n'], ['anchor-in-value-not-alias', 'a: &x [*x]\n'],
   ['ts-test-self-alias', 'a: &self\n  b: *self\n'],
-  // multi-document behavior under logLevel: 'silent' (standard-files.ts:96-100; yaml public-api.js:72)
+  // multi-document behavior under logLevel: 'silent' (standard-files.ts:96-100; yaml dist/public-api.js parseDocument :40-59, multi-doc branch :46-52)
   ['multidoc-two-start', '---\na: 1\n---\nb: 2\n'], ['multidoc-docend-bare', 'a: 1\n...\nb: 2\n'],
   ['multidoc-second-malformed', '---\na: 1\n---\n[unclosed\n'], ['multidoc-docend-then-bad', 'a: 1\n...\n[unclosed\n'],
   ['leading-docend-then-doc', '...\n---\na: 1\n'], ['leading-two-docend', '...\n...\n'], ['leading-docend-then-scalar', '...\nfoo\n'],
@@ -683,6 +683,58 @@ const addFamily = (name, cases) => families.push({ name, cases });
   });
   cases[0].manual = M('standard-files.ts:149 JsonReader.read delegates to readJson.', { kind: 'SUCCEEDED', value: { k: 1 } });
   addFamily('files-readers', cases);
+}
+
+// round 3 追加：流序列/流映射空隐式键缩写与守卫负例、TAB_AS_INDENT 规则与 2 条随机 token 语料边界输入。
+// 手工期望先于参照录制提交；本块追加在 scenarios 末尾，既有 1,669 条记录的顺序与内容保持不变。
+{
+  const note = (detail) => `standard-files.ts:96-104 ${detail}`;
+  const flowPairRule = 'yaml lexer.js:649-659 pushIndicators 在 flow 中将后随空白或 ,[]{} 的 : 词法为 map-value-ind；resolve-flow-collection.js:90,101-108 有 sep 无 key 进入单对映射分支并以 composeEmptyNode（compose-node.js:76-83）补空键，addPairToJSMap.js:39-41 stringifyKey 将 null 键转为空串 ""';
+  const rows = [
+    ['empty-key-flow-close', '[:]', okVal([{ '': null }]), `${flowPairRule}；值 :144-148 因 valueProps.found 为真补空标量（null） -> SUCCEEDED [{"": null}]。`],
+    ['empty-key-flow-val', '[: 1]', okVal([{ '': 1 }]), `${flowPairRule}；值 :144-145 composeNode 解析标量 1 -> SUCCEEDED [{"": 1}]。`],
+    ['empty-key-flow-spaced-val', '[ : 1 ]', okVal([{ '': 1 }]), `${flowPairRule} -> SUCCEEDED [{"": 1}]。`],
+    ['empty-key-then-item', '[: 1, a]', okVal([{ '': 1 }, 'a']), `${flowPairRule}；后续 , a 为独立序列元素（parser.js / resolve-flow-collection.js:26-28 逐 collItem 处理） -> SUCCEEDED [{"": 1}, "a"]。`],
+    ['item-then-empty-key', '[a, : 1]', okVal(['a', { '': 1 }]), `${flowPairRule}；首个元素 a 为普通序列值（:90-96），逗号后第二个元素为单对映射 -> SUCCEEDED ["a", {"": 1}]。`],
+    ['empty-key-space-close', '[: ]', okVal([{ '': null }]), `${flowPairRule} -> SUCCEEDED [{"": null}]。`],
+    ['nested-empty-key-flow', '[[: 1]]', okVal([[{ '': 1 }]]), `${flowPairRule}；嵌套 flow-seq 各自递归 resolveFlowCollection（compose-collection.js） -> SUCCEEDED [[{"": 1}]]。`],
+    ['block-empty-key-ctrl', ': 1', okVal({ '': 1 }), `块内空隐式键对照：yaml lexer.js:649-659（inFlow=false 且 isEmpty(ch1) 为真）将 ':' 词法为 map-value-ind；键为 null 时 addPairToJSMap.js:39-41 stringifyKey 返回 "" -> SUCCEEDED {"": 1}。`],
+    ['flow-map-empty-key-ctrl', '{: 1}', okVal({ '': 1 }), `流映射空隐式键对照：resolve-flow-collection.js:15 isMap 为真，:101-108 缺 key 时补空键节点，addPairToJSMap.js:39-41 键字符串化为 "" -> SUCCEEDED {"": 1}。`],
+    ['empty-key-only-spaces-close', '[ : ]', okVal([{ '': null }]), `${flowPairRule} -> SUCCEEDED [{"": null}]。`],
+    ['flow-map-empty-key-close', '{:}', okVal({ '': null }), `yaml lexer.js:652（flowIndicatorChars 含 '}'）':' 后随 '}' 仍词法为 map-value-ind；resolve-flow-collection.js:101-108,144-148 空键空值 -> SUCCEEDED {"": null}。`],
+    ['flow-map-empty-key-space', '{: }', okVal({ '': null }), `yaml lexer.js:652 ':' 后随空白词法为 map-value-ind；resolve-flow-collection.js:101-108,144-148 空键空值 -> SUCCEEDED {"": null}。`],
+    ['empty-key-comma', '[:,]', okVal([{ '': null }]), `yaml lexer.js:652 flowIndicatorChars 含 ','，':' 后随 ',' 词法为 map-value-ind；resolve-flow-collection.js:101-108,144-148 -> SUCCEEDED [{"": null}]。`],
+    ['empty-key-comma-then-val', '[:, 1]', okVal([{ '': null }, 1]), `yaml lexer.js:652 ':' 后随 ',' 词法为 map-value-ind；resolve-flow-collection.js:101-108 空键空值，逗号后第二项 1 为独立序列值（:90-96） -> SUCCEEDED [{"": null}, 1]。`],
+    ['empty-key-flow-seq-val', '[:[1]]', okVal([{ '': [1] }]), `yaml lexer.js:652 flowIndicatorChars 含 '['，':' 后随 '[' 词法为 map-value-ind；resolve-flow-collection.js:101-108 空键、:144-145 值为 flow-seq -> SUCCEEDED [{"": [1]}]。`],
+    ['empty-key-flow-map-val', '[:{a: 1}]', okVal([{ '': { 'a': 1 } }]), `yaml lexer.js:652 flowIndicatorChars 含 '{'，':' 后随 '{' 词法为 map-value-ind；resolve-flow-collection.js:101-108 空键、:144-145 值为 flow-map -> SUCCEEDED [{"": {"a": 1}}]。`],
+    ['flow-map-empty-key-flow-seq', '{:[1]}', okVal({ '': [1] }), `yaml lexer.js:652 ':' 后随 '[' 为值指示符；resolve-flow-collection.js:15 isMap 为真、:101-108 空键 -> SUCCEEDED {"": [1]}。`],
+    ['two-empty-key-pairs-in-seq', '[: 1, : 2]', okVal([{ '': 1 }, { '': 2 }]), `${flowPairRule}；两个空键分属两个不同的单对映射元素（uniqueKeys 按各 map 内部检查，互不冲突） -> SUCCEEDED [{"": 1}, {"": 2}]。`],
+    ['map-val-with-flow-empty-key', 'a:\n  [:]', okVal({ 'a': [{ '': null }] }), `块映射值位置嵌套 flow-seq：yaml lexer.js:649-659 与 resolve-flow-collection.js:101-108 同规则作用于嵌套 '[...]' -> SUCCEEDED {"a": [{"": null}]}。`],
+    ['map-val-with-flow-empty-key-val', 'b: [: 1]', okVal({ 'b': [{ '': 1 }] }), `块映射值位置嵌套 flow-seq：resolve-flow-collection.js:101-108 -> SUCCEEDED {"b": [{"": 1}]}。`],
+    ['seq-item-flow-empty-key', '- [: 1]', okVal([[{ '': 1 }]]), `块序列项内嵌套 flow-seq：resolve-flow-collection.js:101-108 -> SUCCEEDED [[{"": 1}]]。`],
+    ['empty-key-anchor-alias', '[: &x 1, *x]', okVal([{ '': 1 }, 1]), `${flowPairRule}；首元素值带锚点 &x 标量 1，第二元素别名 *x 解析为 1（standard-files.ts:101 toJS maxAliasCount=32 预算内） -> SUCCEEDED [{"": 1}, 1]。`],
+    ['empty-key-comment-val', '[: # c\n  1]', okVal([{ '': 1 }]), `':' 后空白使 '#' 前空格分隔注释成立（yaml resolve-props.js:45-52 注释不报错），:144-145 值节点跨行后解析为标量 1 -> SUCCEEDED [{"": 1}]。`],
+    ['dup-empty-key-flow-map-fail', '{: 1, : 2}', FAIL_INVALID, `同一个 flow map 内两个空隐式键均字符串化为 ""：standard-files.ts:97 uniqueKeys: true -> DUPLICATE_KEY 进入 document.errors -> standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID。`],
+    ['dup-null-empty-key-flow-map-fail', '{ : , : }', FAIL_INVALID, `同一个 flow map 内两个空键均 stringifyKey 为 ""：standard-files.ts:97 uniqueKeys: true -> DUPLICATE_KEY，standard-files.ts:100 errors 非空抛 Unsafe YAML -> FAILED DH_STD_FILE_INVALID。`],
+    ['empty-key-missing-alias-fail', '[: *missing]', FAIL_INVALID, `未定义别名 *missing 在 standard-files.ts:101 document.toJS 的 Alias.resolve 抛出错误 -> standard-files.ts:104-105 catch 返回 invalid -> FAILED DH_STD_FILE_INVALID。`],
+    ['empty-key-js-tag-fail', '[: !!js/function x]', FAIL_INVALID, `非 core/未知标签 !!js/function 产生 TAG_RESOLVE_FAILED / warning -> standard-files.ts:100 document.errors 或 warnings 非空抛 Unsafe YAML -> FAILED DH_STD_FILE_INVALID。`],
+    ['empty-key-timestamp-tag-fail', '[: !!timestamp 2023-01-01]', FAIL_INVALID, `core schema（standard-files.ts:97 schema: 'core'）无 !!timestamp 默认 tag 解析支持产生 warning/error -> standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID。`],
+    ['empty-key-trailing-comment-unclosed-fail', '[: #c]', FAIL_INVALID, `':' 后空格使 '#c]' 整段成为注释直到 EOF，flow-seq 缺 ']' 产生 MISSING_CHAR error -> standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID。`],
+    ['soup1-tab-space-after-plain-scalar', 'null}\n\n  {-\t ', okVal('null}\n{-'), `随机 token 语料种子 777 索引 969：yaml lexer.js:572-613 parsePlainScalar 在块上下文允许 '}'/'{' 作为 plain 字符并在空白处截断、续行按 lexer.js:525-545 折叠为 "null}\\n{-"；尾随 '\\t ' 由 lexer.js:701-713 pushSpaces(true) 一并作为空白消费 -> errors/warnings 为空，standard-files.ts:103 SUCCEEDED "null}\\n{-"。`],
+    ['soup2-tab-indent-before-block-map', ':\n  \t\t-null[1, 2]"d"{*a\'s\'{k: v}%YAML 1.2', FAIL_INVALID, `随机 token 语料种子 777 索引 1948：':' 空键后值位置第 2 行前导 '  \\t\\t' 含 tab 的 space token（yaml resolve-props.js:33-41 记录 tab），其后节点为 block-map（-null...{k 作键、v... 作值）-> resolve-props.js:129-133 next?.type === 'block-map' 触发 TAB_AS_INDENT -> standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID。`],
+    ['tab-indent-before-block-seq-fail', '  \t- 1', FAIL_INVALID, `行前空格+tab 的 space token 之后为 block-seq（'- 1'）-> yaml resolve-props.js:129-132 next?.type === 'block-seq' 触发 TAB_AS_INDENT -> standard-files.ts:100 Unsafe YAML -> FAILED DH_STD_FILE_INVALID。`],
+    ['tab-under-parent-indent-value-fail', 'a:\n  b:\n  \t\tc', FAIL_INVALID, `内层块映射 b 的缩进 bm.indent=2，值行首个 tab 前空格数 tab.indent=2 且 atNewline 为真：yaml resolve-props.js:129-130 tab.indent <= parentIndent -> TAB_AS_INDENT -> standard-files.ts:100 FAILED DH_STD_FILE_INVALID。`],
+    ['tab-over-parent-indent-scalar-ok', 'a:\n  \t\tx', okVal({ 'a': 'x' }), `值节点为 scalar（非 block-map/block-seq）且 tab.indent=2 > parentIndent=0（yaml resolve-props.js:129-133 两分支均不满足）-> 无 TAB_AS_INDENT -> standard-files.ts:103 SUCCEEDED {"a": "x"}。`],
+    ['tab-same-line-after-colon-ok', 'a: \tx', okVal({ 'a': 'x' }), `tab 在 ':' 同行之后、value props 中无换行使 resolveProps atNewline 为假（yaml resolve-props.js:4 startOnNewline=false 且无 newline token）且 next 为 scalar（resolve-props.js:129-133）-> 无错误 -> standard-files.ts:103 SUCCEEDED {"a": "x"}。`],
+    ['tab-over-inner-map-indent-ok', 'a:\n  b:\n    \t\tc', okVal({ 'a': { 'b': 'c' } }), `值行 tab.indent=4 > 内层块映射 bm.indent=2（yaml resolve-props.js:130 不满足）且值节点为 scalar（:131-132 不满足）-> 无错误 -> standard-files.ts:103 SUCCEEDED {"a": {"b": "c"}}。`],
+  ];
+  const cases = rows.map(([slug, text, outcome, detail]) => ({
+    case: `files/read-yaml/${slug}`,
+    input: [E(text)],
+    manual: M(note(detail), outcome),
+    run: (api, [src]) => api.readYaml(src),
+  }));
+  addFamily('files-read-yaml', cases);
 }
 
 export const scenarios = families;

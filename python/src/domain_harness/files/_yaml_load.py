@@ -28,7 +28,7 @@ import yaml.composer
 import yaml.constructor
 import yaml.reader
 import yaml.resolver
-from yaml.events import MappingStartEvent, ScalarEvent, SequenceStartEvent
+from yaml.events import MappingStartEvent, ScalarEvent, SequenceEndEvent, SequenceStartEvent
 from yaml.parser import ParserError
 from yaml.scanner import ScannerError
 from yaml.tokens import (
@@ -38,8 +38,11 @@ from yaml.tokens import (
     BlockSequenceStartToken,
     DirectiveToken,
     DocumentEndToken,
+    FlowEntryToken,
     FlowMappingStartToken,
+    FlowSequenceEndToken,
     FlowSequenceStartToken,
+    KeyToken,
     ScalarToken,
     TagToken,
     ValueToken,
@@ -260,6 +263,8 @@ class _CoreScanner(yaml.scanner.Scanner):
                     while self.peek() == "\t":
                         self.forward()
                     has_ws = True
+                    # tab 后紧跟的空格也要继续消费（npm pushSpaces(true) 一并消费 [' \t']*），否则残留空格会被当成新 token 报错
+                    continue
                 else:
                     k = 0
                     while self.peek(k) in (" ", "\t"):
@@ -350,7 +355,9 @@ class _CoreScanner(yaml.scanner.Scanner):
     def check_value(self):
         if self.flow_level:
             nxt = self.peek(1)
-            return _is_scanner_empty(nxt) or nxt == "," or (self.flow_level in self.possible_simple_keys)
+            # flow 中 ':' 后随空白或流指示符 ,[]{} 即为值指示符（npm lexer.js:652 pushIndicators 与 :580 parsePlainScalar 一致），
+            # 与 scan_plain 在 flow 中的 ':' 截断条件对齐；后随普通字符时仅在已有待决简单键时才算值指示符
+            return _is_scanner_empty(nxt) or nxt in ",[]{}" or (self.flow_level in self.possible_simple_keys)
         return self.peek(1) in "\0 \t\r\n"
 
     def check_plain(self):
@@ -561,6 +568,47 @@ class _CoreParser(yaml.parser.Parser):
             self.state = self.parse_flow_mapping_value
             return self.process_empty_scalar(token.start_mark)
         return super().parse_flow_mapping_key(first)
+
+    def parse_flow_sequence_entry(self, first=False):
+        # 与 PyYAML parse_flow_sequence_entry 相同的状态与 marks 维护，额外支持流序列内的空隐式键单对映射缩写
+        # （``[:]`` / ``[: 1]`` / ``[a, : 1]``：token 流为 FlowSequenceStart/FlowEntry 后直接跟 ValueToken，无前置 KeyToken；
+        # 对应 npm resolve-flow-collection.js:90,101-108 有 sep 无 key 时走单对映射分支并以 composeEmptyNode 补空键）
+        if not self.check_token(FlowSequenceEndToken):
+            if not first:
+                if self.check_token(FlowEntryToken):
+                    self.get_token()
+                else:
+                    token = self.peek_token()
+                    raise ParserError(
+                        "while parsing a flow sequence", self.marks[-1],
+                        "expected ',' or ']', but got %r" % token.id, token.start_mark,
+                    )
+            if self.check_token(KeyToken):
+                token = self.peek_token()
+                event = MappingStartEvent(None, None, (True, True),
+                        token.start_mark, token.end_mark, flow_style=True)
+                self.state = self.parse_flow_sequence_entry_mapping_key
+                return event
+            elif self.check_token(ValueToken):
+                token = self.peek_token()
+                event = MappingStartEvent(None, None, (True, True),
+                        token.start_mark, token.end_mark, flow_style=True)
+                self.state = self.parse_flow_sequence_empty_key
+                return event
+            elif not self.check_token(FlowSequenceEndToken):
+                self.states.append(self.parse_flow_sequence_entry)
+                return self.parse_flow_node()
+        token = self.get_token()
+        event = SequenceEndEvent(token.start_mark, token.end_mark)
+        self.state = self.states.pop()
+        self.marks.pop()
+        return event
+
+    def parse_flow_sequence_empty_key(self):
+        # 不消费 ValueToken（由随后的 parse_flow_sequence_entry_mapping_value 消费），先补空隐式键标量
+        token = self.peek_token()
+        self.state = self.parse_flow_sequence_entry_mapping_value
+        return self.process_empty_scalar(token.start_mark)
 
 
 def _build_core_implicit_resolvers() -> dict:
@@ -1359,6 +1407,63 @@ def _add_pair_to_js_map(ctx: _JsCtx, out_map: dict, k_node: _Node, v_node) -> No
     out_map[string_key] = js_value
 
 
+def _is_implicit_empty_scalar(n: _Node) -> bool:
+    """``process_empty_scalar`` 产出的隐式空标量：不对应源码中的独立非空节点内容。"""
+    return n.kind == "scalar" and (n.value or "") == "" and n.start_idx == n.end_idx
+
+
+def _line_leading_tab_spaces(source: str, pos: int) -> int | None:
+    """``pos`` 紧前的行首空白全为 ``' '``/``'\\t'`` 且含 tab 时返回首个 tab 前的空格数（``tab.indent``），否则返回 ``None``。"""
+    ls = max(source.rfind("\n", 0, pos), source.rfind("\r", 0, pos)) + 1
+    seg = source[ls:pos]
+    if seg and "\t" in seg and all(c in " \t" for c in seg):
+        return len(seg) - len(seg.lstrip(" "))
+    return None
+
+
+def _node_indent_column(source: str, idx: int) -> int:
+    ls = max(source.rfind("\n", 0, idx), source.rfind("\r", 0, idx)) + 1
+    return idx - ls
+
+
+def _validate_tab_indent(root: _Node, source: str) -> None:
+    """``yaml/dist/compose/resolve-props.js`` 的行首 tab 缩进守卫（对应 ``TAB_AS_INDENT`` 进入 ``document.errors`` -> ``standard-files.ts:100`` INVALID）。
+
+    只作用于首个文档 AST 的非隐式空标量节点，且**只拒绝、不放宽**任何既有守卫：
+    - ``resolve-props.js:129-133`` 末段检查：块映射值/块序列项/文档根的 ``next`` 为 ``block-map``/``block-seq`` 时行首 tab 报错；
+      否则在换行后 ``tab.indent <= parentIndent``（首个 tab 前空格数不大于所在块集合缩进列）时报错；
+    - ``resolve-props.js:26-31,33-41``：行首 tab 后同行直接跟 anchor/tag props 时报错（文档根 ``next`` 为 flow collection 时按
+      ``resolve-props.js:37-38`` ``indicator !== 'doc-start' || next?.type !== 'flow-collection'`` 条件豁免）。
+    """
+    stack = [(root, "doc", 0)]
+    while stack:
+        n, role, pind = stack.pop()
+        if n is None or _is_implicit_empty_scalar(n):
+            continue
+        tcol = _line_leading_tab_spaces(source, n.start_idx)
+        if tcol is not None and n.kind != "alias":
+            is_block_coll = n.kind in ("map", "seq") and not n.flow
+            if role in ("doc", "map-value", "seq-item") and (is_block_coll or tcol <= pind):
+                raise _Unsafe("TAB_AS_INDENT")
+            if (n.anchor is not None or n.raw_tag is not None) and not (role == "doc" and n.flow):
+                raise _Unsafe("TAB_AS_INDENT")
+
+        if n.kind == "map" and not n.flow:
+            fk_pos = next(
+                (k.start_idx for k, _ in n.items if (k.value or "") != "" or k.start_idx != k.end_idx),
+                n.start_idx,
+            )
+            col = _node_indent_column(source, fk_pos)
+            for k_node, v_node in reversed(n.items):
+                stack.append((k_node, "map-key", col))
+                if v_node is not None:
+                    stack.append((v_node, "map-value", col))
+        elif n.kind == "seq" and not n.flow:
+            col = _node_indent_column(source, n.start_idx)
+            for ch in reversed(n.items):
+                stack.append((ch, "seq-item", col))
+
+
 def parse_yaml_value(source: str):
     """解析 + ``toJS`` + ``snapshot``（对应 ``standard-files.ts:95-103`` 的 ``try`` 内逻辑）。"""
     with _recursion_headroom(12000):
@@ -1367,6 +1472,7 @@ def parse_yaml_value(source: str):
             # 空流（如 '' 或无文档的空白流）：composer forceDoc 产出 contents=null 的空文档
             return snapshot(None)
         _validate_ast(root, source)
+        _validate_tab_indent(root, source)
         order = _preorder(root)
         alias_targets: dict[_Node, _Node | None] = {}
         last_anchor: dict[str, _Node] = {}
