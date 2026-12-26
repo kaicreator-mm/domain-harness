@@ -760,11 +760,11 @@
     }
   },
   "cli/utf8-bom-preserved": {
-    "note": "standard-cli.ts:74 Buffer.concat(chunks).toString('utf8') \u6309 WHATWG UTF-8 \u975e\u4e25\u683c\u66ff\u6362 U+FFFD \u4e14\u4e0d\u5265\u79bb BOM",
+    "note": "standard-cli.ts:74 Buffer.concat(chunks).toString('utf8') \u6309 WHATWG UTF-8 \u975e\u4e25\u683c\u66ff\u6362 U+FFFD \u4e14\u4e0d\u5265\u79bb BOM CORRECTION: \u573a\u666f input hex efbbbfa \u4e3a 7 \u4e2a\u5341\u516d\u8fdb\u5236\u5b57\u7b26\uff0cBuffer.from(hex) \u53ea\u53d6\u5b8c\u6574\u5b57\u8282\u5bf9 EF BB BF\uff08\u672b\u5c3e nibble \u4e22\u5f03\uff09\uff0c\u5b50\u8fdb\u7a0b\u5b9e\u9645\u8f93\u51fa 3 \u5b57\u8282 BOM\uff0c\u6545\u89e3\u7801\u7ed3\u679c\u4ec5\u4e3a U+FEFF\uff1b\u8f93\u5165\u4e0e TS expected \u4fdd\u6301\u4e0d\u53d8\uff0c\u4ec5\u4fee\u6b63\u4eba\u5de5\u63a8\u5bfc\u503c",
     "kind": "return",
     "value": {
       "t": "str",
-      "v": "\ufeffa"
+      "v": "\ufeff"
     }
   },
   "cli/utf8-mixed-valid-invalid": {
@@ -776,11 +776,11 @@
     }
   },
   "cli/utf8-split-multibyte": {
-    "note": "standard-cli.ts:59,74,108 \u8de8 data \u5206\u5757\u7684 4 \u5b57\u8282\u5e8f\u5217\u5148\u62fc\u63a5 Buffer \u518d\u7edf\u4e00 UTF-8 \u89e3\u7801\u4e3a '\ud83d\ude42'",
+    "note": "standard-cli.ts:59,74,108 \u8de8 data \u5206\u5757\u7684 4 \u5b57\u8282\u5e8f\u5217\u5148\u62fc\u63a5 Buffer \u518d\u7edf\u4e00 UTF-8 \u89e3\u7801\u4e3a '\ud83d\ude42' CORRECTION: F0 9F 98 80 \u89e3\u7801\u4e3a U+1F600\uff08\ud83d\ude00\uff09\u800c\u975e U+1F642\uff08\ud83d\ude42\uff0cUTF-8 \u5e94\u4e3a F0 9F 99 82\uff09\uff1b\u8f93\u5165\u4e0e TS expected \u4fdd\u6301\u4e0d\u53d8\uff0c\u4ec5\u4fee\u6b63\u4eba\u5de5\u63a8\u5bfc\u503c",
     "kind": "return",
     "value": {
       "t": "str",
-      "v": "\ud83d\ude42"
+      "v": "\ud83d\ude00"
     }
   },
   "cli/timeout-sleep": {

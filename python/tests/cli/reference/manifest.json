@@ -4,12 +4,12 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "587a2494958a2bebbbcac696bac141535aad7e871ebce9ec581224a2e1c52950",
+      "sha256": "d58de2a972890ff3bad852f415cc27bea2e229dda8c16d7f9ba56cfe23365173",
       "cases": 81
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "587a2494958a2bebbbcac696bac141535aad7e871ebce9ec581224a2e1c52950",
+      "sha256": "d58de2a972890ff3bad852f415cc27bea2e229dda8c16d7f9ba56cfe23365173",
       "cases": 81
     }
   },
@@ -30,18 +30,5 @@
   },
   "equal": true,
   "manual_total": 81,
-  "manual_mismatch": [
-    {
-      "case": "cli/utf8-bom-preserved",
-      "diffs": [
-        "unequal /expected/value/v: expected=\"'\\\\ufeffa'\" actual=\"'\\\\ufeff'\""
-      ]
-    },
-    {
-      "case": "cli/utf8-split-multibyte",
-      "diffs": [
-        "unequal /expected/value/v: expected=\"'\ud83d\ude42'\" actual=\"'\ud83d\ude00'\""
-      ]
-    }
-  ]
+  "manual_mismatch": []
 }
