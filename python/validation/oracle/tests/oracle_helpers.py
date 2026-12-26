@@ -12,6 +12,7 @@ pytest 默认的 prepend 导入模式下，每个不在包里的 ``conftest.py``
 """
 from __future__ import annotations
 
+import ast
 from pathlib import Path
 
 from dh_oracle import tagged
@@ -62,6 +63,30 @@ def redigest(node: dict) -> str:
         "case": node["case"], "scenario": node["scenario"], "doubles": node["doubles"],
         "input": node["input"], "expected": node["expected"], "manual": node["manual"],
     })
+
+
+def find_bare_conftest_imports(source: str, path_label: str) -> list[str]:
+    """Return ``path:line`` offenders for absolute ``conftest`` imports (AST-based).
+
+    Package-relative ``from .conftest import ...`` (``level > 0``) is allowed; files that
+    fail to parse are reported as offenders.
+    """
+    try:
+        tree = ast.parse(source, filename=path_label)
+    except (SyntaxError, ValueError) as exc:
+        return [f"{path_label}: unparseable Python source: {exc}"]
+    offenders = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "conftest" or alias.name.startswith("conftest."):
+                    offenders.append(f"{path_label}:{node.lineno}: import {alias.name}")
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            if node.level == 0 and (module == "conftest" or module.startswith("conftest.")):
+                names = ", ".join(alias.name for alias in node.names)
+                offenders.append(f"{path_label}:{node.lineno}: from {module} import {names}")
+    return offenders
 
 
 def compact_line(node: dict) -> str:

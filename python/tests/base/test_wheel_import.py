@@ -153,7 +153,7 @@ def test_wheel_offline_install_import_audit_and_uninstall(wheel_workspace: Path)
     dist_dir.mkdir()
     # 1. 在 python/ 目录用当前解释器已装的 build+hatchling 离线构建 wheel（--no-isolation），产物输出到临时目录。
     _run(
-        [sys.executable, "-m", "build", "--wheel", "--no-isolation", "--outdir", str(dist_dir), "."],
+        [sys.executable, "-B", "-m", "build", "--wheel", "--no-isolation", "--outdir", str(dist_dir), "."],
         cwd=PYTHON_DIR,
         env=_uv_env(),
     )

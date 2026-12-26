@@ -28,7 +28,7 @@ for _path in (SRC_DIR, VALIDATION_DIR, ORACLE_DIR, TESTS_DIR):
     if _s not in sys.path:
         sys.path.insert(0, _s)
 
-from dh_oracle import decode, diff_observation, load_records
+from dh_oracle import decode, diff_observation
 from dh_oracle.doubles import Context
 from dh_oracle.observe import observe
 

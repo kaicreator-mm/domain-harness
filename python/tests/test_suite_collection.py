@@ -1,6 +1,7 @@
 """Static and collection guards: packaged test dirs, helpers in ``testkit`` / ``oracle_helpers``, no bare ``conftest``."""
 from __future__ import annotations
 
+import ast
 import os
 import re
 import subprocess
@@ -13,11 +14,17 @@ import testkit
 TESTS_DIR = Path(__file__).resolve().parent
 VALIDATION_DIR = TESTS_DIR.parent / "validation"
 
-# 拼接构造模式，避免守卫自身源码被正则命中。
-BARE_CONFTEST_IMPORT = re.compile(rf"^\s*(?:from|import)\s+{'conftest'}\b")
-# ``testkit`` 只能以裸名导入一次：``from tests.testkit`` / ``from ..testkit`` 会得到第二个模块对象。
-DOTTED_TESTS_IMPORT = re.compile(rf"^\s*(?:from\s+{'tests'}(?:\.|\s|$)|import\s+{'tests'}(?:\.|\s|$))")
-PARENT_RELATIVE_IMPORT = re.compile(r"^\s*from\s+\.\.")
+_SHARED_HELPER_NAMES = ("testkit", "oracle_helpers")
+_PACKAGE_ROOTS = ("tests", "validation")
+_SUBPROCESS_CALLEES = frozenset({
+    "subprocess.run",
+    "subprocess.Popen",
+    "subprocess.check_output",
+    "subprocess.check_call",
+    "subprocess.call",
+    "asyncio.create_subprocess_exec",
+    "asyncio.create_subprocess_shell",
+})
 
 
 def _python_files(*roots):
@@ -28,24 +35,110 @@ def _python_files(*roots):
                 yield path
 
 
+def _parse_or_offender(path: Path):
+    try:
+        source = path.read_text(encoding="utf-8")
+        return source, ast.parse(source, filename=str(path)), None
+    except (SyntaxError, UnicodeDecodeError, ValueError) as exc:
+        return None, None, f"{path}: unparseable Python source: {exc}"
+
+
+def _bare_conftest_offenders(tree: ast.AST, path: Path) -> list[str]:
+    offenders = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "conftest" or alias.name.startswith("conftest."):
+                    offenders.append(f"{path}:{node.lineno}: import {alias.name}")
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            if node.level == 0 and (module == "conftest" or module.startswith("conftest.")):
+                names = ", ".join(alias.name for alias in node.names)
+                offenders.append(f"{path}:{node.lineno}: from {module} import {names}")
+    return offenders
+
+
+def _dotted_helper_offenders(tree: ast.AST, path: Path) -> list[str]:
+    offenders = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                parts = alias.name.split(".")
+                if parts[0] in _PACKAGE_ROOTS or (len(parts) > 1 and any(p in _SHARED_HELPER_NAMES for p in parts)):
+                    offenders.append(f"{path}:{node.lineno}: import {alias.name}")
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            parts = module.split(".") if module else []
+            names = ", ".join(alias.name for alias in node.names)
+            if node.level == 0:
+                if (parts and parts[0] in _PACKAGE_ROOTS) or (
+                    len(parts) > 1 and any(p in _SHARED_HELPER_NAMES for p in parts)
+                ):
+                    offenders.append(f"{path}:{node.lineno}: from {module} import {names}")
+            elif any(p in _SHARED_HELPER_NAMES for p in parts) or any(
+                alias.name in _SHARED_HELPER_NAMES for alias in node.names
+            ):
+                offenders.append(f"{path}:{node.lineno}: from {'.' * node.level}{module} import {names}")
+    return offenders
+
+
 def test_no_bare_conftest_import_anywhere():
+    """No absolute ``import conftest`` / ``from conftest import ...`` in ``python/tests`` or ``python/validation``.
+
+    Package-relative ``from .conftest import ...`` (``level > 0``) is allowed. AST-based so nested or
+    multi-import statements cannot evade line regexes; files that fail to parse are violations.
+    """
     offenders = []
     for path in _python_files(TESTS_DIR, VALIDATION_DIR):
-        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-            if BARE_CONFTEST_IMPORT.match(line):
-                offenders.append(f"{path}:{lineno}: {line.strip()}")
+        source, tree, error = _parse_or_offender(path)
+        if error is not None:
+            offenders.append(error)
+            continue
+        offenders.extend(_bare_conftest_offenders(tree, path))
     assert not offenders, "bare conftest imports found:\n" + "\n".join(offenders)
 
 
 def test_shared_helpers_imported_by_bare_name_only():
+    """``testkit`` / ``oracle_helpers`` must only be imported by bare name, never via ``tests.*`` / ``validation.*`` or relative paths."""
     offenders = []
-    for path in _python_files(TESTS_DIR):
-        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-            if DOTTED_TESTS_IMPORT.match(line) or PARENT_RELATIVE_IMPORT.match(line):
-                offenders.append(f"{path}:{lineno}: {line.strip()}")
+    for path in _python_files(TESTS_DIR, VALIDATION_DIR):
+        source, tree, error = _parse_or_offender(path)
+        if error is not None:
+            offenders.append(error)
+            continue
+        offenders.extend(_dotted_helper_offenders(tree, path))
     assert not offenders, (
-        "test modules must import shared helpers by bare name (``from testkit import ...``); "
-        "dotted ``tests.*`` / parent-relative imports create a second module object:\n" + "\n".join(offenders)
+        "test modules must import shared helpers by bare name (``from testkit import ...`` / "
+        "``from oracle_helpers import ...``); dotted ``tests.*`` / ``validation.*`` / relative imports "
+        "or imports of ``testkit`` / ``oracle_helpers`` create a second module object:\n" + "\n".join(offenders)
+    )
+
+
+def test_python_subprocesses_do_not_write_bytecode():
+    """Subprocess calls launching ``sys.executable`` must pass ``"-B"`` or ``PYTHONDONTWRITEBYTECODE`` in the call text.
+
+    Scans ``python/tests/**`` and ``python/validation/**`` (skipping this guard file via ``_python_files``).
+    Known limitation: argv assembled indirectly via variables (e.g. ``subprocess.run(cmd, ...)`` where ``cmd``
+    is built outside the call text) does not contain ``sys.executable`` in the call segment and is invisible
+    to this static check; runtime cache hygiene (``sys.dont_write_bytecode`` / env / ``-B``) covers those paths.
+    """
+    offenders = []
+    for path in _python_files(TESTS_DIR, VALIDATION_DIR):
+        source, tree, error = _parse_or_offender(path)
+        if error is not None:
+            offenders.append(error)
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                continue
+            if ast.unparse(node.func) not in _SUBPROCESS_CALLEES:
+                continue
+            segment = ast.get_source_segment(source, node) or ""
+            if "sys.executable" in segment and '"-B"' not in segment and "PYTHONDONTWRITEBYTECODE" not in segment:
+                offenders.append(f"{path}:{node.lineno}: {segment}")
+    assert not offenders, (
+        "subprocess calls using sys.executable must include \"-B\" or PYTHONDONTWRITEBYTECODE:\n"
+        + "\n".join(offenders)
     )
 
 
@@ -77,6 +170,13 @@ def test_testkit_exports():
     ids=["whole_tree", "oracle_first", "tests_first"],
 )
 def test_whole_python_suite_collects_in_one_run(paths):
+    """Whole suite collects in one pytest invocation (``returncode == 0`` and ``N tests collected in ...s``).
+
+    ``--collect-only`` cannot detect "module imports fine but receives a same-named attribute from a
+    different conftest" (a colliding ``conftest`` module object that happens to export that name);
+    that case is the responsibility of the static AST guards above, not this collection check.
+    Requiring ``collected in`` rejects partial summaries such as ``886 tests collected, 1 error in ...``.
+    """
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     result = subprocess.run(
         [
@@ -99,4 +199,4 @@ def test_whole_python_suite_collects_in_one_run(paths):
     assert result.returncode == 0, f"returncode={result.returncode}\n{result.stdout}\n{result.stderr}"
     non_empty_lines = [line for line in result.stdout.splitlines() if line.strip()]
     last_line = non_empty_lines[-1] if non_empty_lines else ""
-    assert re.search(r"^\d+ tests? collected\b", last_line), f"unexpected last line: {last_line!r}"
+    assert re.search(r"^\d+ tests? collected in\b", last_line), f"unexpected last line: {last_line!r}"

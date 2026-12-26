@@ -279,12 +279,12 @@ def tmp_reference(tmp_path):
 def test_verify_manifest_and_cli_entrypoints(tmp_reference):
     assert manifest.verify_manifest(tmp_reference)["equal"] is True
 
-    env = dict(os.environ, PYTHONPATH=str(ORACLE_DIR))
+    env = dict(os.environ, PYTHONPATH=str(ORACLE_DIR), PYTHONDONTWRITEBYTECODE="1")
     wl_path = ORACLE_DIR / "scenarios" / "doubles.json"
     for module_name in ("dh_oracle.manifest", "dh_oracle"):
         before = (tmp_reference / "manifest.json").read_bytes()
         proc = subprocess.run(
-            [sys.executable, "-m", module_name, "--reference", str(tmp_reference),
+            [sys.executable, "-B", "-m", module_name, "--reference", str(tmp_reference),
              "--whitelist", str(wl_path)],
             cwd=str(tmp_reference.parent), env=env, capture_output=True, text=True, timeout=60,
         )
