@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "domain-harness"
+version = "0.1.0"
+description = "DomainHarness Python core SDK (v0.1.0)"
+requires-python = ">=3.12"
+# A02 keeps runtime dependencies empty: A02 base value protocol uses stdlib only.
+# YAML candidate for B02 (registered, NOT a runtime dependency of A02):
+#   PyYAML == 6.0.5 (requires_python >=3.10), restricted SafeLoader to be configured by B02.
+#   Verified on PyPI JSON (https://pypi.org/pypi/PyYAML/json) on 2026-12-26:
+#   cp312 and cp313 wheels exist for Windows x86_64/ARM64 and Linux manylinux x86_64/aarch64.
+#   Full artifact names and sha256 digests are recorded in src/domain_harness/base/README.md.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/domain_harness"]
+
+[tool.pytest.ini_options]
+addopts = ["-p", "no:cacheprovider"]
+filterwarnings = [
+    "ignore:coroutine .* was never awaited:RuntimeWarning",
+]
