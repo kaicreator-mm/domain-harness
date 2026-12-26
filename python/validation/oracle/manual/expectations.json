@@ -1566,5 +1566,313 @@
       "t": "str",
       "v": "done"
     }
+  },
+  "model-json/parse/object-nested-32": {
+    "note": "packages/domain-harness/src/model-json.ts:31 read(depth): rejects only when depth > 32; with 32 nested objects the innermost literal is read at depth 32 (not > 32), so parsing succeeds and returns the 32-level null-prototype object.",
+    "kind": "return",
+    "value": {
+      "t": "obj",
+      "v": [
+        [
+          "a",
+          {
+            "t": "obj",
+            "v": [
+              [
+                "a",
+                {
+                  "t": "obj",
+                  "v": [
+                    [
+                      "a",
+                      {
+                        "t": "obj",
+                        "v": [
+                          [
+                            "a",
+                            {
+                              "t": "obj",
+                              "v": [
+                                [
+                                  "a",
+                                  {
+                                    "t": "obj",
+                                    "v": [
+                                      [
+                                        "a",
+                                        {
+                                          "t": "obj",
+                                          "v": [
+                                            [
+                                              "a",
+                                              {
+                                                "t": "obj",
+                                                "v": [
+                                                  [
+                                                    "a",
+                                                    {
+                                                      "t": "obj",
+                                                      "v": [
+                                                        [
+                                                          "a",
+                                                          {
+                                                            "t": "obj",
+                                                            "v": [
+                                                              [
+                                                                "a",
+                                                                {
+                                                                  "t": "obj",
+                                                                  "v": [
+                                                                    [
+                                                                      "a",
+                                                                      {
+                                                                        "t": "obj",
+                                                                        "v": [
+                                                                          [
+                                                                            "a",
+                                                                            {
+                                                                              "t": "obj",
+                                                                              "v": [
+                                                                                [
+                                                                                  "a",
+                                                                                  {
+                                                                                    "t": "obj",
+                                                                                    "v": [
+                                                                                      [
+                                                                                        "a",
+                                                                                        {
+                                                                                          "t": "obj",
+                                                                                          "v": [
+                                                                                            [
+                                                                                              "a",
+                                                                                              {
+                                                                                                "t": "obj",
+                                                                                                "v": [
+                                                                                                  [
+                                                                                                    "a",
+                                                                                                    {
+                                                                                                      "t": "obj",
+                                                                                                      "v": [
+                                                                                                        [
+                                                                                                          "a",
+                                                                                                          {
+                                                                                                            "t": "obj",
+                                                                                                            "v": [
+                                                                                                              [
+                                                                                                                "a",
+                                                                                                                {
+                                                                                                                  "t": "obj",
+                                                                                                                  "v": [
+                                                                                                                    [
+                                                                                                                      "a",
+                                                                                                                      {
+                                                                                                                        "t": "obj",
+                                                                                                                        "v": [
+                                                                                                                          [
+                                                                                                                            "a",
+                                                                                                                            {
+                                                                                                                              "t": "obj",
+                                                                                                                              "v": [
+                                                                                                                                [
+                                                                                                                                  "a",
+                                                                                                                                  {
+                                                                                                                                    "t": "obj",
+                                                                                                                                    "v": [
+                                                                                                                                      [
+                                                                                                                                        "a",
+                                                                                                                                        {
+                                                                                                                                          "t": "obj",
+                                                                                                                                          "v": [
+                                                                                                                                            [
+                                                                                                                                              "a",
+                                                                                                                                              {
+                                                                                                                                                "t": "obj",
+                                                                                                                                                "v": [
+                                                                                                                                                  [
+                                                                                                                                                    "a",
+                                                                                                                                                    {
+                                                                                                                                                      "t": "obj",
+                                                                                                                                                      "v": [
+                                                                                                                                                        [
+                                                                                                                                                          "a",
+                                                                                                                                                          {
+                                                                                                                                                            "t": "obj",
+                                                                                                                                                            "v": [
+                                                                                                                                                              [
+                                                                                                                                                                "a",
+                                                                                                                                                                {
+                                                                                                                                                                  "t": "obj",
+                                                                                                                                                                  "v": [
+                                                                                                                                                                    [
+                                                                                                                                                                      "a",
+                                                                                                                                                                      {
+                                                                                                                                                                        "t": "obj",
+                                                                                                                                                                        "v": [
+                                                                                                                                                                          [
+                                                                                                                                                                            "a",
+                                                                                                                                                                            {
+                                                                                                                                                                              "t": "obj",
+                                                                                                                                                                              "v": [
+                                                                                                                                                                                [
+                                                                                                                                                                                  "a",
+                                                                                                                                                                                  {
+                                                                                                                                                                                    "t": "obj",
+                                                                                                                                                                                    "v": [
+                                                                                                                                                                                      [
+                                                                                                                                                                                        "a",
+                                                                                                                                                                                        {
+                                                                                                                                                                                          "t": "obj",
+                                                                                                                                                                                          "v": [
+                                                                                                                                                                                            [
+                                                                                                                                                                                              "a",
+                                                                                                                                                                                              {
+                                                                                                                                                                                                "t": "obj",
+                                                                                                                                                                                                "v": [
+                                                                                                                                                                                                  [
+                                                                                                                                                                                                    "a",
+                                                                                                                                                                                                    {
+                                                                                                                                                                                                      "t": "num",
+                                                                                                                                                                                                      "v": "3ff0000000000000"
+                                                                                                                                                                                                    }
+                                                                                                                                                                                                  ]
+                                                                                                                                                                                                ]
+                                                                                                                                                                                              }
+                                                                                                                                                                                            ]
+                                                                                                                                                                                          ]
+                                                                                                                                                                                        }
+                                                                                                                                                                                      ]
+                                                                                                                                                                                    ]
+                                                                                                                                                                                  }
+                                                                                                                                                                                ]
+                                                                                                                                                                              ]
+                                                                                                                                                                            }
+                                                                                                                                                                          ]
+                                                                                                                                                                        ]
+                                                                                                                                                                      }
+                                                                                                                                                                    ]
+                                                                                                                                                                  ]
+                                                                                                                                                                }
+                                                                                                                                                              ]
+                                                                                                                                                            ]
+                                                                                                                                                          }
+                                                                                                                                                        ]
+                                                                                                                                                      ]
+                                                                                                                                                    }
+                                                                                                                                                  ]
+                                                                                                                                                ]
+                                                                                                                                              }
+                                                                                                                                            ]
+                                                                                                                                          ]
+                                                                                                                                        }
+                                                                                                                                      ]
+                                                                                                                                    ]
+                                                                                                                                  }
+                                                                                                                                ]
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        ]
+                                                                                                                      }
+                                                                                                                    ]
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            ]
+                                                                                                          }
+                                                                                                        ]
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                ]
+                                                                                              }
+                                                                                            ]
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    ]
+                                                                                  }
+                                                                                ]
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        ]
+                                                                      }
+                                                                    ]
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            ]
+                                                          }
+                                                        ]
+                                                      ]
+                                                    }
+                                                  ]
+                                                ]
+                                              }
+                                            ]
+                                          ]
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ]
+                              ]
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "expression/string-bytes-exact": {
+    "note": "packages/domain-harness/src/standard-expression.ts:55-57 scalar(): a string passes when its UTF-8 byte length is not greater than maxStringBytes; '\u6587' is exactly 3 bytes, so maxStringBytes=3 returns it unchanged.",
+    "kind": "return",
+    "value": {
+      "t": "str",
+      "v": "\u6587"
+    }
+  },
+  "expression/special-getter-limits-options": {
+    "note": "packages/domain-harness/src/standard-expression.ts:29-31 limitsOf(): read() finds an accessor descriptor for maxOperations without a value -> fail('EXPRESSION_INPUT') before any getter runs (traps stay 0).",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
+  },
+  "expression/special-getter-limits-ast": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 parse(): the ast argument is not a string -> fail('EXPRESSION_INVALID').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INVALID",
+        "fields": []
+      }
+    }
+  },
+  "expression/special-getter-limits-input": {
+    "note": "packages/domain-harness/src/standard-expression.ts:42 parse(): the input argument is not a string -> fail('EXPRESSION_INPUT').",
+    "kind": "throw",
+    "value": {
+      "t": "err",
+      "v": {
+        "name": "TypeError",
+        "message": "EXPRESSION_INPUT",
+        "fields": []
+      }
+    }
   }
 }

@@ -57,6 +57,7 @@ export const SPECIALS = {
   'regexp': () => /a/u,
   'cyclic-object': () => { const o = {}; o.self = o; return o; },
   'getter-object': () => ({ get op() { throw new Error('getter'); } }),
+  'getter-limits': () => ({ get maxOperations() { throw new Error('getter'); } }),
   'proxy': () => new Proxy({}, { get() { throw new Error('get'); }, ownKeys() { throw new Error('keys'); } }),
   'frozen-object': () => Object.freeze({ a: 1 }),
   'non-enumerable': () => { const o = { a: 1 }; Object.defineProperty(o, 'hidden', { value: 2, enumerable: false }); return o; },
@@ -188,6 +189,7 @@ const modelJsonCases = [
   parseJsonCase('string-escape-solidus', '"a\\/b"'), parseJsonCase('string-raw-non-ascii', '"中文"'), parseJsonCase('string-unterminated', '"abc'),
   parseJsonCase('string-raw-newline', '"a\nb"'), parseJsonCase('string-bad-escape', '"\\x41"'),
   parseJsonCase('array-empty', '[]'), parseJsonCase('array-ws', '[ ]'), parseJsonCase('array-nested-32', nest('[', ']', 32, '0')),
+  parseJsonCase('object-nested-32', nest('{"a":', '}', 32, '1')),
   parseJsonCase('array-nested-33', nest('[', ']', 33, '0')), parseJsonCase('array-items-8192', `[${'0,'.repeat(8191)}0]`),
   parseJsonCase('array-items-8193', `[${'0,'.repeat(8192)}0]`), parseJsonCase('array-trailing-comma', '[1,]'), parseJsonCase('array-hole', '[1,,2]'),
   parseJsonCase('object-empty', '{}'), parseJsonCase('object-dup-key', '{"a":1,"a":2}'), parseJsonCase('object-proto-key', '{"__proto__":1}'),
@@ -248,7 +250,7 @@ const expressionCases = [
     ['literal-missing-value', { op: 'literal' }], ['not-array-arg', { op: 'not', arg: [lit(true)] }]].map(([n, ast]) => expr(n, ast)),
   exprRaw('raw-bytes-over-limit', '!'.repeat(32769), '{}'), exprRaw('input-bytes-over-limit', JSON.stringify(lit(1)), '!'.repeat(32769)),
   exprRaw('input-cjk-bytes-over', JSON.stringify(lit(1)), '"文"', { maxInputBytes: 4 }), exprRaw('input-cjk-bytes-exact', JSON.stringify(lit(1)), '"文"', { maxInputBytes: 5 }),
-  expr('string-bytes-over', lit('文'), {}, { maxStringBytes: 2 }), expr('input-string-bytes-over', lit(1), { x: 'a'.repeat(4097) }),
+  expr('string-bytes-over', lit('文'), {}, { maxStringBytes: 2 }), expr('string-bytes-exact', lit('文'), {}, { maxStringBytes: 3 }), expr('input-string-bytes-over', lit(1), { x: 'a'.repeat(4097) }),
   expr('option-over-hard', lit(1), {}, { maxInputBytes: 32769 }), expr('option-over-hard-ops', lit(1), {}, { maxOperations: 257 }),
   expr('option-negative', lit(1), {}, { maxOperations: -1 }), expr('option-float', lit(1), {}, { maxOperations: 1.5 }), expr('option-string', lit(1), {}, { maxOperations: '2' }),
   exprRaw('ast-not-json', 'not JSON private payload', '{}'), exprRaw('input-not-json', JSON.stringify(lit(1)), 'bad private payload'),
@@ -274,7 +276,7 @@ const specialArg = (name, special, position) => ({
     return where === 'ast' ? element.evaluate(value, '{}') : where === 'input' ? element.evaluate(JSON.stringify(lit(true)), value) : element.evaluate(JSON.stringify(lit(true)), '{}', value);
   },
 });
-const expressionSpecialCases = ['function', 'promise', 'proxy', 'cyclic-object', 'getter-object'].flatMap(n => [
+const expressionSpecialCases = ['function', 'promise', 'proxy', 'cyclic-object', 'getter-object', 'getter-limits'].flatMap(n => [
   specialArg(`special-${n}-ast`, n, 'ast'), specialArg(`special-${n}-input`, n, 'input'), specialArg(`special-${n}-options`, n, 'options'),
 ]);
 

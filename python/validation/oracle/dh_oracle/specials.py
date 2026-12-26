@@ -57,6 +57,14 @@ class _GetterObject:
         raise _JsError("getter")
 
 
+class _GetterLimits:
+    """Options object whose ``maxOperations`` is an accessor that throws when read."""
+
+    @property
+    def maxOperations(self) -> Any:  # noqa: N802 - mirrors the TS option name
+        raise _JsError("getter")
+
+
 class ProxyObject:
     """Proxy stand-in: attribute reads raise ``Error('get')`` and directory/key listing raises ``Error('keys')``."""
 
@@ -171,6 +179,11 @@ def _arguments_object() -> Any:
     return {"0": 1, "1": 2}
 
 
+def _getter_limits() -> Any:
+    """等价：带 ``maxOperations`` 访问器（property，读取即抛 ``Error('getter')``）的限额对象，供受限表达式 ``limits_of`` 走访问器描述符拒绝分支；不等价：Python property 由类持有而非实例自有描述符。"""
+    return _GetterLimits()
+
+
 SPECIALS: dict[str, Callable[[], Any]] = {
     "function": _function,
     "promise": _promise,
@@ -182,6 +195,7 @@ SPECIALS: dict[str, Callable[[], Any]] = {
     "regexp": _regexp,
     "cyclic-object": _cyclic_object,
     "getter-object": _getter_object,
+    "getter-limits": _getter_limits,
     "proxy": _proxy,
     "frozen-object": _frozen_object,
     "non-enumerable": _non_enumerable,

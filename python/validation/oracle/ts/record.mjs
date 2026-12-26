@@ -112,13 +112,17 @@ export async function observe(scenarioCase, api, extraDoubles = {}) {
   const ctx = makeContext(scenarioCase.doubles ?? {}, extraDoubles);
   const args = (scenarioCase.input ?? []).map((tv, i) => decode(tv, `/input/${i}`));
   let kind = 'return';
-  let value;
+  let result;
   try {
-    value = encode(await scenarioCase.run(api, args, ctx), '/expected/value');
+    result = await scenarioCase.run(api, args, ctx);
   } catch (error) {
     kind = 'throw';
-    value = encode(error, '/expected/value');
+    result = error;
   }
+  // Encoding sits outside the try: a value or error the protocol cannot represent fails the whole
+  // run with its path. It is never recorded as a candidate throw (PROTOCOL §7.4), mirroring
+  // dh_oracle/observe.py.
+  const value = encode(result, '/expected/value');
   return { kind, value, ...ctx.snapshot() };
 }
 

@@ -21,6 +21,8 @@ PROTOCOL = "dh-oracle/tagged/v1"
 _INT_TEXT = re.compile(r"^-?(0|[1-9][0-9]*)$")
 #: date payload: epoch milliseconds as decimal text (may be negative for pre-1970 instants).
 _MS_TEXT = re.compile(r"^-?(0|[1-9][0-9]*)$")
+#: JS TimeClip limit: |ms| beyond this is an invalid Date (NaN) on the JS side.
+MAX_TIME_CLIP_MS = 8_640_000_000_000_000
 #: Canonical quiet NaN bit pattern. NaN sign/payload carry no API semantics and differ by
 #: CPU architecture, so both ends canonicalize NaN at encode time. ±0 and ±Infinity stay distinct.
 NAN_BITS = "7ff8000000000000"
@@ -276,7 +278,14 @@ def decode(tv: Any, path: str = "/", depth: int = 0) -> Any:
         text = _str(payload, path + "/v")
         if not _MS_TEXT.match(text) or text == "-0":
             raise ProtocolError("BAD_PAYLOAD", path + "/v", repr(text))
-        return datetime.fromtimestamp(int(text) / 1000, tz=timezone.utc)
+        ms = int(text)
+        if abs(ms) > MAX_TIME_CLIP_MS:
+            return INVALID_DATE          # same outcome as JS new Date(ms) beyond TimeClip
+        try:
+            return datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
+        except (OverflowError, OSError, ValueError) as exc:
+            # Inside the JS range but outside Python's datetime (year > 9999): fail closed, located.
+            raise ProtocolError("DATE_OUT_OF_RANGE", path + "/v", f"{ms} ms: {exc}") from None
     # tag == "err"
     if not isinstance(payload, dict) or list(payload) != ["name", "message", "fields"]:
         raise ProtocolError("BAD_PAYLOAD", path + "/v", repr(payload))

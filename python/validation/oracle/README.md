@@ -102,7 +102,7 @@ PYTHONPATH=$O $PY -m dh_oracle.manifest --reference $O/reference --whitelist $O/
 - `--label a` 与 `--label b` 必须在两个独立 Node 进程中录制；`manifest.json` 的 `equal` 字段表示两份 JSONL 是否**逐字节相同**（双录一致性）。
 - `dh_oracle.manifest`（也可 `PYTHONPATH=$O $PY -m dh_oracle ...`）核对 `manifest.json` 记录的 `records.<label>.sha256`、`inventory_sha256` 与实际文件一致（不一致抛 `ProtocolError`），重算并写入：
   - `equal: bool`：a/b 文件逐字节是否相同；
-  - `manual_total: int`：带人工期望的记录条数（当前为 87）；
+  - `manual_total: int`：带人工期望的记录条数（当前为 94；首录 87 条 + `doubles` 族 7 条）；
   - `manual_mismatch: [{"case": ..., "diffs": [...]}]`：用 `compare.diff_manual` 重算的不符项列表（当前为 0 条）。
   其余录制器写入字段（`protocol`、`ts_sha`、`inventory_sha256`、`records`、`families`、`env`）原样保留。
 - 供测试/审计调用的 API：`dh_oracle.manifest.verify_manifest(dir) -> dict` 校验文件 sha256 且校验存储的 `equal`/`manual_total`/`manual_mismatch` 与重算完全一致（若有人手工把 `manual_mismatch` 改成 `[]` 而不改记录，`verify_manifest` 抛 `ProtocolError("MANIFEST_SUMMARY_MISMATCH", ...)`）；`update_manifest(dir)` / `recompute_manifest(dir)` 用于显式重算。
@@ -116,7 +116,7 @@ PY=/d/xDev/_tmp/dh-py010-a01/venv313/Scripts/python.exe
 $PY -m pytest -q python/validation/oracle/
 ```
 
-测试覆盖：TV 各标签往返与严格拒绝、记录加载器正负例、比较器路径与语义、inventory 对 API.tsv（含 `static:` 作用域）核对、真实参照双录一致性与 `encode(decode(tv))` 零不符还原、参数化篡改定位（错误码 `/value/v/message`、错误降级 `/value/t`、重复副作用 `/effects/actual/1`、数组状态值 `/value/v/items/<i>/v/v`、删导出/删成员路径），以及替身/观察/特殊值/清单防洗绿负例。所有测试在 `tmp_path` 副本上做篡改，绝不改动已提交的 `reference/` 文件。
+测试覆盖：TV 各标签往返与严格拒绝、记录加载器正负例、比较器路径与语义、inventory 对 API.tsv（含 `static:` 作用域）核对、真实参照双录一致性与 `encode(decode(tv))` 零不符还原、参数化篡改定位（错误码 `/value/v/message`、错误降级 `/value/t`、重复副作用 `/effects/actual/1`、数组状态值 `/value/v/items/<i>/v`、删导出/删成员路径），以及替身/观察/特殊值/清单防洗绿负例。所有测试在 `tmp_path` 副本上做篡改，绝不改动已提交的 `reference/` 文件。
 
 ## 6. 驱动 Python 候选（后续任务用法）
 
