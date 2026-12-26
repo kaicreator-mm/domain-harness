@@ -1,6 +1,4 @@
 """移植 ``standard-vector-graph.ts`` 的图部分：有向带类型关系图的有限 BFS ``GraphQueryElement``。"""
-from __future__ import annotations
-
 from typing import Literal, NotRequired, TypedDict
 
 from ._js import (

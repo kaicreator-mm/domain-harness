@@ -5,12 +5,29 @@
 """
 from __future__ import annotations
 
-from typing import Any, Callable
+from contextlib import contextmanager
+from typing import Any, Callable, Iterator
 
+import pytest
 from dh_oracle.doubles import Context
 from dh_oracle.tagged import HOLE, UNDEFINED as ORACLE_UNDEFINED, JsBigInt
 from domain_harness.base import Undefined
 from domain_harness.base._sentinel import is_hole, is_undefined
+
+
+@contextmanager
+def expect_query_error(suffix: str) -> Iterator[Any]:
+    """断言抛出 ``QueryError``，且精确对应 TS ``new TypeError('DH_STD_QUERY_<suffix>')`` 的全部可观察属性。"""
+    import domain_harness.query as qmod
+
+    with pytest.raises(qmod.QueryError) as excinfo:
+        yield excinfo
+    exc = excinfo.value
+    assert isinstance(exc, TypeError)
+    assert exc.name == "TypeError"
+    assert str(exc) == "DH_STD_QUERY_" + suffix
+    assert exc.message == "DH_STD_QUERY_" + suffix
+    assert vars(exc) == {}
 
 
 def _to_oracle_wireable(value: Any) -> Any:

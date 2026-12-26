@@ -1,6 +1,4 @@
 """移植 ``standard-vector-graph.ts`` 的向量部分：有限内存 Top-K ``VectorQueryElement`` 及其类型。"""
-from __future__ import annotations
-
 import math
 from collections.abc import Callable
 from functools import cmp_to_key

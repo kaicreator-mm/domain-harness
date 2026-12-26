@@ -1,6 +1,4 @@
 """移植 ``standard-query.ts``：有界同步过滤 ``BoundedQueryElement`` 及其类型声明。"""
-from __future__ import annotations
-
 from collections.abc import Callable
 from typing import Any, Generic, Literal, NotRequired, TypeAlias, TypedDict, TypeVar
 
