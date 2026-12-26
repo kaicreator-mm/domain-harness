@@ -22,7 +22,9 @@ const sha256 = data => createHash('sha256').update(data).digest('hex');
 const env = { node: process.version, platform: process.platform, arch: process.arch };
 
 /** Registered test doubles. Each constructs the double from its declarative spec; the same spec is
- * recorded and rebuilt identically by dh_oracle/doubles.py. The wire never carries executable input. */
+ * recorded and rebuilt identically by dh_oracle/doubles.py. The wire never carries executable input.
+ * Later tasks add their own doubles on their scenario family (`family.doubles`), never by editing
+ * this registry; their whitelist file lives in their own test directory. */
 export const DOUBLES = {
   'fake-clock': (spec, ctx) => ({
     now: () => {
@@ -91,10 +93,10 @@ async function loadApi(dist) {
   return api;
 }
 
-function makeContext(doubleSpecs) {
+export function makeContext(doubleSpecs, extraDoubles = {}) {
   const ctx = { clock: [], ids: [], events: [], effects: new Map(), cost: {}, authz: new Map(), doubles: {} };
   for (const [role, spec] of Object.entries(doubleSpecs)) {
-    const build = DOUBLES[spec.name];
+    const build = DOUBLES[spec.name] ?? extraDoubles[spec.name];
     if (!build) throw new Error(`UNREGISTERED_DOUBLE ${role}:${spec.name}`);
     ctx.doubles[role] = build(spec, ctx);
   }
@@ -111,8 +113,8 @@ function makeContext(doubleSpecs) {
 
 /** Decode the wire input, run the case and capture everything observable. A returned Promise is
  * awaited, so synchronous throws and rejections both surface as `kind: "throw"`. */
-export async function observe(scenarioCase, api) {
-  const ctx = makeContext(scenarioCase.doubles ?? {});
+export async function observe(scenarioCase, api, extraDoubles = {}) {
+  const ctx = makeContext(scenarioCase.doubles ?? {}, extraDoubles);
   const args = (scenarioCase.input ?? []).map((tv, i) => decode(tv, `/input/${i}`));
   let kind = 'return';
   let value;
@@ -165,7 +167,7 @@ export async function main(argv = process.argv) {
     for (const scenarioCase of family.cases) {
       if (seen.has(scenarioCase.case)) throw new Error(`DUPLICATE_CASE ${scenarioCase.case}`);
       seen.add(scenarioCase.case);
-      const record = buildRecord(scenarioCase, family.name, await observe(scenarioCase, api), manual[scenarioCase.case] ?? null, tsSha);
+      const record = buildRecord(scenarioCase, family.name, await observe(scenarioCase, api, family.doubles), manual[scenarioCase.case] ?? null, tsSha);
       families[family.name] = (families[family.name] ?? 0) + 1;
       lines.push(toLine(record));
     }
