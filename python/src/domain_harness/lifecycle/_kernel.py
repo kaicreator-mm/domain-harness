@@ -73,10 +73,13 @@ def _to_exception(typ: Any, val: Any) -> BaseException:
 class _Flight(Coroutine):
     """围绕单个共享 Task/Future 的可重复 awaitable（行为对齐 JS Promise）。
 
-    - ``await fl`` 每次取底层 Task 的新 ``__await__`` 迭代器，因此同一 ``_Flight`` 可被并发/重复等待；
     - 同时实现 ``Coroutine`` ABC，故可直接传给 ``asyncio.run``、``asyncio.create_task``、``asyncio.gather``；
-    - 通过 ``send``/``throw`` 包装时按当前驱动 Task 隔离迭代器，多个外层 Task 共享同一 ``_Flight`` 互不串扰；
-    - 外层某个等待者被取消不会取消底层共享 Task（对齐 JS Promise 无取消语义）。
+    - 同一 ``_Flight`` 可被多个等待者并发/重复 ``await``，全部拿到同一结果/同一异常原对象；
+    - 共享 Task/Future 未收敛时，每个等待者（每次 ``await`` 迭代或每个 ``send``/``throw`` 驱动 Task）
+      挂在自己的私有代理 Future 上；共享对象收敛后由 ``_mirror`` 把结果/异常**单向**搬运给所有仍存活的
+      代理。因此某个等待者被取消（``Task.cancel()`` / ``asyncio.wait_for`` 超时）只取消自己的代理，
+      绝不取消或打断底层共享 Task（对齐 JS Promise 无取消语义）；
+    - 通过 ``send``/``throw`` 包装时按当前驱动 Task 隔离迭代器，多个外层 Task 共享同一 ``_Flight`` 互不串扰。
     """
 
     def __init__(self, target: asyncio.Future | Callable[[], Any]) -> None:
@@ -111,7 +114,33 @@ class _Flight(Coroutine):
         return fut
 
     def __await__(self) -> Any:
-        return self._ensure().__await__()
+        fut = self._ensure()
+        if fut.done():
+            # 已收敛：不经过挂起直接取值/抛错（已 settled 的 Promise 同步取值）。
+            return fut.result()
+        # 未收敛：本等待者挂在自己的私有代理 Future 上。等待者被取消只取消自己的代理，
+        # 不会触达共享 Task；共享 Task 收敛后由 _mirror 单向搬运结果/异常到所有仍存活的代理。
+        proxy: asyncio.Future = fut.get_loop().create_future()
+        proxy.add_done_callback(_consume_future)
+
+        def _mirror(src: asyncio.Future) -> None:
+            if proxy.done():
+                return
+            if src.cancelled():
+                proxy.cancel()
+            elif src.exception() is not None:
+                proxy.set_exception(src.exception())
+            else:
+                proxy.set_result(src.result())
+
+        fut.add_done_callback(_mirror)
+        try:
+            # 走 Future.__await__ 的 yield-from 协议挂起到代理（等待者取消只取消代理）。
+            result = yield from proxy.__await__()
+        except BaseException:
+            fut.remove_done_callback(_mirror)
+            raise
+        return result
 
     def _get_iter(self) -> tuple[Any, Any]:
         cur = asyncio.current_task()
