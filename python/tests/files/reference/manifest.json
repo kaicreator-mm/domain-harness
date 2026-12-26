@@ -1,0 +1,31 @@
+{
+  "protocol": "dh-oracle/manifest/v1",
+  "ts_sha": "7775242a0f7fd9ddcd3a7f6b0b88f94b22b7ccd5",
+  "families": {
+    "files-read-json": 138,
+    "files-read-yaml": 360,
+    "files-write-json": 72,
+    "files-write-yaml": 899,
+    "files-special-write-json": 20,
+    "files-special-write-yaml": 20,
+    "files-generated-read-json": 28,
+    "files-generated-read-yaml": 19,
+    "files-generated-write-json": 18,
+    "files-generated-write-yaml": 16,
+    "files-roundtrip": 56,
+    "files-readers": 23
+  },
+  "records": {
+    "a": {
+      "file": "ts-record-a.jsonl",
+      "sha256": "f01ddde2e825cf7f6b160ffee4b94cc489bc48a1a79eb0aaabb82aebd89f1c0f",
+      "cases": 1669
+    },
+    "b": {
+      "file": "ts-record-b.jsonl",
+      "sha256": "f01ddde2e825cf7f6b160ffee4b94cc489bc48a1a79eb0aaabb82aebd89f1c0f",
+      "cases": 1669
+    }
+  },
+  "equal": true
+}

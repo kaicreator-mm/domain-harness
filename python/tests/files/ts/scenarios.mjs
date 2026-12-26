@@ -1,0 +1,688 @@
+// TS reference scenarios for B02 structured files (standard-files.ts).
+//
+// Case families and their Python candidate dispatch (python/tests/files/helpers.py):
+// - files-read-json / files-read-yaml / files-write-json / files-write-yaml:
+//     input = [TV(arg)] -> api.readJson / readYaml / writeJson / writeYaml(arg)
+// - files-special-write-json / files-special-write-yaml:
+//     input = [E(specialName)] -> api.writeJson(SPECIALS[name]()) / api.writeYaml(SPECIALS[name]())
+// - files-generated-read-json / files-generated-read-yaml / files-generated-write-json / files-generated-write-yaml:
+//     input = [E(specDescriptor)] -> materialize(spec) builds string/value -> read/write
+// - files-roundtrip:
+//     input = [E('json'|'yaml'), E(value)] -> write with format fn, then read the produced text when SUCCEEDED
+// - files-readers:
+//     input = [E(op), TV(arg)] -> JsonReader/YamlReader instance method (op in helpers.py READER_OPS)
+//
+// All run() return values are plain StandardFileOutcome objects or arrays of them (protocol-representable).
+
+import { encode as E } from '../../../validation/oracle/ts/tagged.mjs';
+
+const sparse = (entries, length) => {
+  const a = new Array(length);
+  for (const [i, v] of entries) a[i] = v;
+  return a;
+};
+const nestText = (open, close, depth, leaf) => `${open.repeat(depth)}${leaf}${close.repeat(depth)}`;
+const nestObj = (depth, leaf) => {
+  let v = leaf;
+  for (let i = 0; i < depth; i += 1) v = { child: v };
+  return v;
+};
+const nestArr = (depth, leaf) => {
+  let v = leaf;
+  for (let i = 0; i < depth; i += 1) v = [v];
+  return v;
+};
+
+/** Closed whitelist of non-wire input constructions, mirrored in helpers.py FILE_SPECIALS. */
+export const SPECIALS = {
+  'function': () => () => true,
+  'promise': () => Promise.resolve(true),
+  'map': () => new Map([['a', 1]]),
+  'set': () => new Set([1, 2]),
+  'symbol': () => Symbol('s'),
+  'regexp': () => /a/u,
+  'cyclic-object': () => { const o = {}; o.self = o; return o; },
+  'cyclic-array': () => { const a = [1]; a.push(a); return a; },
+  'shared-dag-array': () => { const sh = { v: 1 }; return [sh, sh]; },
+  'shared-dag-obj': () => { const sh = { v: 1 }; return { x: sh, y: sh }; },
+  'getter-throws': () => {
+    const o = {};
+    Object.defineProperty(o, 'secret', { enumerable: true, get() { throw new Error('SECRET_GETTER_MARKER'); } });
+    return o;
+  },
+  'proxy-throws': () => new Proxy({}, {
+    ownKeys() { throw new Error('SECRET_PROXY_MARKER'); },
+    get() { throw new Error('SECRET_PROXY_MARKER'); },
+  }),
+  'frozen-object': () => Object.freeze({ a: 1 }),
+  'non-enumerable': () => { const o = { a: 1 }; Object.defineProperty(o, 'hidden', { value: 2, enumerable: false }); return o; },
+  'symbol-key': () => ({ [Symbol('s')]: 1, a: 2 }),
+  'inherited-prop': () => { const o = Object.create({ inherited: 'private' }); o.own = 'ok'; return o; },
+  'boxed-number': () => Object(1),
+  'class-instance': () => new (class Widget { constructor() { this.a = 1; } })(),
+  'noncanonical-array': () => { const a = [1, 2]; a.extra = 3; return a; },
+  'null-proto': () => Object.assign(Object.create(null), { a: 1 }),
+};
+
+/** Materialize non-wire / huge-but-compactly-described inputs from a plain descriptor. Mirrored in helpers.py. */
+export function materialize(spec) {
+  switch (spec.kind) {
+    case 'repeat-char': return spec.ch.repeat(spec.n);
+    case 'json-deep-array': return nestText('[', ']', spec.depth, spec.leaf ?? '0');
+    case 'json-deep-object': return nestText('{"a":', '}', spec.depth, '1');
+    case 'yaml-deep-flow': return nestText('[', ']', spec.depth, '0');
+    case 'yaml-deep-seq': return '- '.repeat(spec.depth) + 'x';
+    case 'json-spaces-number': return ' '.repeat(spec.spaces) + (spec.num ?? '1');
+    case 'json-single-key-null': return `{"${'k'.repeat(spec.keyLen)}":null}`;
+    case 'write-deep-arr': return nestArr(spec.depth, null);
+    case 'write-deep-obj': return nestObj(spec.depth, null);
+    case 'write-array-len': return Array.from({ length: spec.n }, (_, i) => (spec.fill === 'index' ? i : null));
+    case 'json-array-of-zero': return `[${Array.from({ length: spec.n }, () => '0').join(',')}]`;
+    case 'json-source-of-bytes': return `${' '.repeat(spec.nBytes - 1)}1`;
+    case 'yaml-source-of-bytes': return `#${'a'.repeat(spec.nBytes - 3)}\n1\n`;
+    case 'json-cjk-string-chars': return `"${'中'.repeat(spec.chars)}"`;
+    case 'yaml-cjk-comment-chars': return `# ${'中'.repeat(spec.chars)}\n1\n`;
+    default: throw new Error(`UNKNOWN_MATERIALIZE_KIND ${spec.kind}`);
+  }
+}
+
+const M = (note, value) => ({ note, kind: 'return', value: E(value) });
+const okVal = (v) => ({ kind: 'SUCCEEDED', value: v });
+const FAIL_INVALID = { kind: 'FAILED', failure: { code: 'DH_STD_FILE_INVALID', message: 'Invalid or unsafe file value' } };
+const FAIL_SIZE = { kind: 'FAILED', failure: { code: 'DH_STD_FILE_SIZE', message: 'File size or complexity limit reached' } };
+const UNKNOWN_INPUT = { kind: 'UNKNOWN', unknownReason: { code: 'DH_STD_FILE_INPUT', message: 'Invalid file input' } };
+
+// ---------------------------------------------------------------- read_json cases
+
+const readJsonTexts = [
+  ['empty', ''], ['ws-only', ' \t\r\n'], ['null', 'null'], ['true', 'true'], ['false', 'false'],
+  ['zero', '0'], ['neg-zero', '-0'], ['neg-zero-float', '-0.0'], ['one', '1'], ['float', '1.5'], ['exp', '1e2'], ['exp-plus', '1E+2'], ['exp-neg', '1E-2'],
+  ['cjk-string', '"中文"'], ['empty-string', '""'], ['arr-empty', '[]'], ['obj-empty', '{}'], ['ws-around', '\t{\r\n"a"\t:\r1}\n'],
+  ['nested-mixed', '{"a":[1,false,null,"中文",-0,1.25],"b":{"c":[]}}'], ['obj-int-keys', '{"2":1,"10":2,"1":3,"b":4,"01":5}'],
+  ['obj-dup-key', '{"a":1,"a":2}'], ['obj-dup-order', '{"b":1,"a":2,"b":3}'], ['obj-dup-reserved', '{"__proto__":1,"__proto__":2}'],
+  ['obj-proto', '{"__proto__":{"polluted":true}}'], ['obj-constructor', '{"constructor":1}'], ['obj-prototype', '{"prototype":1}'],
+  ['obj-tostring', '{"toString":1}'], ['obj-hasown', '{"hasOwnProperty":2}'], ['obj-value-of-key', '{"valueOf":3}'],
+  ['nested-proto', '{"a":{"__proto__":1}}'], ['nested-constructor', '{"a":[{"constructor":2}]}'],
+  ['obj-unicode-key', '{"中":1,"":2}'], ['obj-empty-key', '{"":1}'],
+  ['max-safe', '9007199254740991'], ['two53-plus1-round', '9007199254740993'], ['big-int-literal', '123456789012345678901234567890'],
+  ['1e21', '1e21'], ['1e20', '1e20'], ['1e-6', '1e-6'], ['1e-7', '1e-7'], ['1e-400', '1e-400'], ['neg-1e-400', '-1e-400'],
+  ['1e400', '1e400'], ['neg-1e400', '-1e400'], ['max-double', '1.7976931348623157e308'], ['over-max-double', '1.7976931348623159e308'],
+  ['min-subnormal', '5e-324'], ['float-precise', '0.100000000000000005'],
+  ['NaN', 'NaN'], ['Infinity', 'Infinity'], ['neg-Infinity', '-Infinity'], ['nan-lower', 'nan'], ['infinity-lower', 'infinity'],
+  ['num-leading-zero', '01'], ['num-neg-leading-zero', '-01'], ['num-plus', '+1'], ['num-dot5', '.5'], ['num-trailing-dot', '1.'],
+  ['num-hex', '0x10'], ['num-1e', '1e'], ['num-1eplus', '1e+'], ['num-minus', '-'], ['num-space-after-minus', '- 1'], ['num-underscore', '1_0'],
+  ['str-escaped-unicode', '"\\u00e9"'], ['str-surrogate-pair', '"\\ud835\\udc9c"'], ['str-lone-high', '"\\ud800"'], ['str-lone-low', '"\\udc00"'],
+  ['str-raw-surrogate-escape-pair', '"\\ud834\\udd1e"'], ['str-lone-high-then-char', '"\\ud800a"'],
+  ['str-line-sep-raw', '"a\u2028b"'], ['str-line-sep-esc', '"a\\u2028b"'], ['str-nul-esc', '"a\\u0000b"'], ['str-controls-esc', '"\\b\\f\\n\\r\\t\\u0001\\u001f"'],
+  ['str-solidus-esc', '"a\\/b"'], ['str-quote-backslash', '"a\\"\\\\b"'], ['str-emoji-raw', '"😀"'], ['str-non-bmp', '"\u{1D49C}"'],
+  ['str-raw-newline', '"a\nb"'], ['str-raw-tab', '"a\tb"'], ['str-raw-ctrl', '"a\u0001b"'], ['str-bad-escape-x', '"\\x41"'], ['str-bad-unicode', '"\\u12"'],
+  ['str-bad-unicode-hex', '"\\uZZZZ"'], ['str-unterminated', '"abc'], ['str-trailing-backslash', '"abc\\'], ['str-single-quotes', "'a'"],
+  ['unclosed-obj', '{"x":'], ['unclosed-arr', '['], ['lone-close-obj', '}'], ['lone-close-arr', ']'],
+  ['trailing-comma-obj', '{"a":1,}'], ['trailing-comma-arr', '[1,]'], ['hole-arr', '[1,,2]'], ['double-comma-obj', '{"a":1,,"b":2}'],
+  ['unquoted-key', '{a:1}'], ['missing-colon', '{"a" 1}'], ['double-colon', '{"a"::1}'], ['no-comma', '{"a":1 "b":2}'], ['trailing-garbage', '{"a":1} x'],
+  ['multi-root', 'true false'], ['literal-truex', 'truex'], ['literal-nullx', 'nullX'], ['block-comment', '{"a":1/*c*/}'], ['line-comment', '// x\n1'],
+  ['hash-comment', '# c\n1'], ['bom-prefix', '\ufeff1'], ['nbsp-prefix', '\u00a01'], ['nbsp-suffix', '1\u00a0'], ['vtab-ws', '\v1'], ['ff-ws', '\f1'],
+  ['u2028-outside', '\u20281'], ['colon-alone', ':'], ['comma-alone', ','], ['open-arr-close-obj', '[}'], ['open-obj-close-arr', '{]'],
+  ['proto-array-nested', '[{"__proto__":null}]'], ['deep-key-prototype', '{"a":{"b":{"prototype":null}}}'],
+  // scenarios from language-native-standard-files.test.ts
+  ['ts-test-bad-json', '{"x":'], ['ts-test-proto-pollute', '{"__proto__":{"polluted":true}}'],
+  ['business-two-a', '{"id":"a","amount":1}'], ['business-two-b', '{"id":"b","amount":2}'],
+];
+const readJsonNonStrCases = [
+  ...Object.entries({
+    'undef': undefined, 'null': null, 'true': true, 'zero': 0, 'neg-num': -2, 'nan': NaN, 'infinity': Infinity,
+  }).map(([n, v]) => [`nonstring-${n}`, E(v)]),
+  ['nonstring-arr-empty', E([])], ['nonstring-arr-one', E(['1'])], ['nonstring-obj-empty', E({})], ['nonstring-obj-a', E({ a: 1 })],
+  ['nonstring-bytes', E(new TextEncoder().encode('1'))], ['nonstring-bigint', E(1n)], ['nonstring-date', E(new Date(0))],
+  ['nonstring-date-invalid', E(new Date(NaN))], ['nonstring-err', E(new Error('x'))],
+];
+
+// ---------------------------------------------------------------- read_yaml cases
+
+const readYamlTexts = [
+  ['empty-stream', ''], ['ws-only', '   \n'], ['comment-only', '# only comment\n'], ['doc-start-empty', '---\n'], ['doc-end-only', '...\n'],
+  ['null', 'null'], ['Null', 'Null'], ['NULL', 'NULL'], ['tilde', '~'], ['null-wrong-case', 'nULL'], ['tilde-x', '~x'],
+  ['true', 'true'], ['True', 'True'], ['TRUE', 'TRUE'], ['false', 'false'], ['False', 'False'], ['FALSE', 'FALSE'],
+  ['yes', 'yes'], ['Yes', 'Yes'], ['no', 'no'], ['on', 'on'], ['off', 'off'], ['y', 'y'], ['n', 'n'],
+  ['zero', '0'], ['neg-zero', '-0'], ['pos-zero', '+0'], ['int-42', '42'], ['int-neg', '-42'], ['int-plus', '+42'],
+  ['leading-zero-012', '012'], ['leading-zero-neg', '-012'], ['oct-0o17', '0o17'], ['oct-upper-prefix', '0O17'], ['oct-bad-digit', '0o8'],
+  ['hex-0x1F', '0x1F'], ['hex-upper-prefix', '0X1F'], ['hex-neg', '-0x1F'], ['oct-pos', '+0o10'], ['oct-neg', '-0o10'],
+  ['underscore-int', '1_000'], ['sexagesimal', '1:20'], ['bin-0b101', '0b101'], ['not-safe-int', '9007199254740993'],
+  ['float-1.0', '1.0'], ['float-trailing-dot', '1.'], ['float-dot5', '.5'], ['float-neg-dot5', '-.5'], ['float-pos-dot5', '+.5'],
+  ['float-1.5e3', '1.5e3'], ['float-1e3', '1e3'], ['float-1E3', '1E3'], ['float-1e-plus', '1e+3'], ['float-1e-neg', '1e-3'],
+  ['float-.5e2', '.5e2'], ['float-0.9e-3', '0.9e-3'], ['timestamp-like', '2001-12-15'], ['timestamp-like-full', '2001-12-15T02:59:43.1Z'],
+  ['inf', '.inf'], ['neg-inf', '-.inf'], ['pos-inf', '+.inf'], ['inf-cap', '.Inf'], ['inf-upper', '.INF'],
+  ['nan', '.nan'], ['nan-cap', '.NaN'], ['nan-upper', '.NAN'], ['nan-neg-sign', '-.nan'], ['nan-pos-sign', '+.nan'],
+  ['float-bad-exp', '1e'], ['float-underscore', '1_000.5'], ['float-overflow', '1e400'],
+  ['plain-string', 'hello'], ['cjk-plain', '中文'], ['cjk-with-colon', '中文：测试'], ['url-like', 'http://example.com/a:b'],
+  ['map-basic', 'id: c\namount: 3\n'], ['map-basic-d', 'id: d\namount: 4\n'], ['map-two', 'a: 1\nb: 2\n'], ['map-cjk', '名字: 张三\n城市: 北京\n'],
+  ['seq-basic', '- 1\n- 2\n- 3\n'], ['seq-empty-nodes', '-\n-\n'], ['seq-inline-empty', '- []\n- {}\n'], ['map-null-values', 'a: null\nb:\n'],
+  ['map-nested', 'a:\n  b:\n    c: [1, true, null, 中文]\n  d: {}\ne: []\n'], ['flow-mixed', '{a: [1, 2,], b: {c: null,},}'],
+  ['flow-seq-pairs', '[a: 1, b: 2]'], ['flow-seq-inline-maps', '[{a: 1}, {b: 2}]'], ['compact-map-in-seq', '- a: 1\n  b: 2\n- c: 3\n'],
+  ['indentless-seq', 'a:\n- 1\n- 2\n'], ['seq-of-seq', '- - 1\n  - 2\n- - 3\n'],
+  ['key-null-str', 'null: x\n'], ['key-tilde-str', '~: y\n'], ['key-empty-colon', ': 1\n'], ['key-empty-second', 'a: 1\n: 2\n'],
+  ['key-num-int', '42: a\n'], ['key-num-negzero', '-0: a\n'], ['key-num-hex', '0x10: a\n'], ['key-bool-True', 'True: a\n'], ['key-inf', '.inf: a\n'],
+  ['key-seq-flow', '[1, 2]: a\n'], ['key-seq-explicit', '? [1, 2]\n: a\n'], ['key-map-empty', '{}: 1\n'], ['key-seq-empty', '[]: 1\n'],
+  ['key-map-flow', '{a: 1}: x\n'], ['key-map-explicit', '? {a: 1}\n: x\n'], ['key-toString', 'toString: 1\n'], ['key-hasOwnProperty', 'hasOwnProperty: 2\n'],
+  ['key-proto-plain', '__proto__: hacked\n'], ['key-constructor', 'constructor: x\n'], ['key-prototype', 'prototype: x\n'],
+  ['key-proto-quoted', '"__proto__": 1\n'], ['key-proto-single', "'__proto__': 1\n"], ['key-proto-flow', '{__proto__: 1}'], ['key-proto-nested', 'a:\n  __proto__: 1\n'],
+  ['key-proto-x-ok', '__proto__x: 1\n'], ['key-_proto_-ok', '_proto_: 1\n'],
+  ['dup-plain-key', 'a: 1\na: 2\n'], ['dup-flow-key', '{a: 1, a: 2}'], ['dup-num-1-1.0', '1: a\n1.0: b\n'], ['dup-negzero-zero', '-0: a\n0: b\n'],
+  ['dup-bool-True-true', 'true: a\nTrue: b\n'], ['dup-quoted-unquoted', '"a": 1\na: 2\n'], ['dup-null-tilde', 'null: x\n~: y\n'],
+  ['dup-nan-allowed', '.nan: 1\n.nan: 2\n'], ['dup-seq-key-not-scalar', '[1]: a\n[1]: b\n'],
+  ['distinct-str-num-key', '1: a\n"1": b\n'], ['distinct-key-stringified-collision', '[1]: a\n"[ 1 ]": b\n'],
+  ['merge-key-plain-literal', '<<: {b: 2}\na: 1\n'], ['merge-key-with-anchor', 'base: &base {x: 1}\nchild:\n  <<: *base\n  y: 2\n'],
+  ['merge-key-string', "'<<': 1\n"], ['non-str-merge-nested', 'a: {<<: 1}\n'],
+  ['anchor-basic', 'a: &shared [1]\nb: [*shared, *shared]\n'], ['anchor-scalar-cjk', 'x: &s 中文\ny: *s\n'],
+  ['anchor-block-map', 'base: &base\n  a: 1\n  b: [1, 2]\nuse1: *base\nuse2: *base\n'],
+  ['anchor-block-seq', 'k: &k\n  - 1\n  - 2\nl: [*k]\nm: [*k, *k]\nn: [*k, *k, *k]\n'],
+  ['alias-shared-dag', 'a: &a {v: 1}\nb: *a\nc: {p: *a, q: *a}\n'], ['anchor-same-name-later', 'a: &x 1\nb: &x 2\nc: *x\n'],
+  ['anchor-same-name-before', 'a: &x 1\nb: *x\nc: &x 2\n'], ['anchor-undefined-name', '*missing\n'], ['alias-missing-value', 'a: *missing\n'],
+  ['alias-before-anchor', 'a: *x\nb: &x 1\n'], ['alias-self-cycle-map', 'a: &self\n  b: *self\n'], ['alias-self-cycle-seq', '&x [*x]\n'],
+  ['alias-self-cycle-block', '&x\n- *x\n'], ['alias-indirect-cycle', 'a: &a\n  b: &b\n    c: *a\n'], ['alias-with-anchor-prop', 'a: &x 1\nb: &y *x\n'],
+  ['alias-with-tag-prop', 'a: &x 1\nb: !!str *x\n'], ['alias-ambiguous-colon', 'a: &x 1\nb: *x:\n'], ['anchor-in-value-not-alias', 'a: &x [*x]\n'],
+  ['ts-test-self-alias', 'a: &self\n  b: *self\n'],
+  // multi-document behavior under logLevel: 'silent' (standard-files.ts:96-100; yaml public-api.js:72)
+  ['multidoc-two-start', '---\na: 1\n---\nb: 2\n'], ['multidoc-docend-bare', 'a: 1\n...\nb: 2\n'],
+  ['multidoc-second-malformed', '---\na: 1\n---\n[unclosed\n'], ['multidoc-docend-then-bad', 'a: 1\n...\n[unclosed\n'],
+  ['leading-docend-then-doc', '...\n---\na: 1\n'], ['leading-two-docend', '...\n...\n'], ['leading-docend-then-scalar', '...\nfoo\n'],
+  ['explicit-doc-end', 'a: 1\n...\n'], ['explicit-doc-start-block', '---\na: 1\n'],
+  // directives
+  ['yaml11-directive', '%YAML 1.1\n---\nyes: 012\n'], ['yaml11-known-tag-disabled', '%YAML 1.1\n---\n!!timestamp 2023-01-01\n'],
+  ['yaml12-directive', '%YAML 1.2\n---\na: 1\n'], ['yaml13-directive', '%YAML 1.3\n---\na: 1\n'], ['yaml10-directive', '%YAML 1.0\n---\na: 1\n'],
+  ['yaml20-directive', '%YAML 2.0\n---\na: 1\n'], ['yaml-leading-zero-ver', '%YAML 01.2\n---\na: 1\n'],
+  ['dup-yaml-directive', '%YAML 1.2\n%YAML 1.2\n---\na: 1\n'], ['yaml-directive-no-docstart', '%YAML 1.2\na: 1\n'],
+  ['unknown-directive-with-start', '%FOO bar\n---\na: 1\n'], ['unknown-directive-no-start', '%FOO bar\na: 1\n'],
+  ['tag-handle-custom-unresolved', '%TAG ! !tag:\n---\n!x 1\n'], ['tag-handle-to-yaml-core', '%TAG !e! tag:yaml.org,2002:\n---\n!e!str 5\n'],
+  ['tag-handle-to-yaml-int', '%TAG !n! tag:yaml.org,2002:\n---\n!n!int 7\n'], ['tag-handle-dup', '%TAG !a! t:\n%TAG !a! t:\n---\na: 1\n'],
+  ['tag-handle-dup-used', '%TAG !a! tag:yaml.org,2002:\n%TAG !a! tag:yaml.org,2002:\n---\n!a!int 8\n'],
+  ['tag-handle-undefined', '!a!x 1\n'], ['tag-directive-bad-parts', '%TAG !a!\n---\na: 1\n'],
+  // tags core 1.2
+  ['tag-str-on-int', '!!str 123\n'], ['tag-str-on-null', '!!str null\n'], ['tag-str-empty', '!!str\n'], ['tag-str-single', "!!str 'abc'\n"],
+  ['tag-int-quoted', '!!int "12"\n'], ['tag-int-bad', '!!int "abc"\n'], ['tag-int-hex', '!!int 0x10\n'], ['tag-int-oct', '!!int 0o10\n'],
+  ['tag-int-dec-leading-zero', '!!int 010\n'], ['tag-float-quoted', '!!float "1.5"\n'], ['tag-float-int-like', '!!float 1\n'],
+  ['tag-float-dot', '!!float 1.0\n'], ['tag-float-inf', '!!float .inf\n'], ['tag-float-exp', '!!float 1e3\n'],
+  ['tag-bool-yes', '!!bool yes\n'], ['tag-bool-quoted-true', '!!bool "true"\n'], ['tag-bool-True', '!!bool True\n'],
+  ['tag-null-quoted', '!!null "null"\n'], ['tag-null-tilde', '!!null ~\n'], ['tag-null-empty', '!!null\n'],
+  ['tag-nonspecific-space', '! 123\n'], ['tag-local-nospace', '!123\n'], ['tag-local-str', '!foo bar\n'],
+  ['tag-verbatim-str', '!<tag:yaml.org,2002:str> 123\n'], ['tag-verbatim-int', '!<tag:yaml.org,2002:int> 12\n'],
+  ['tag-verbatim-unknown', '!<tag:example.com,2000:x> 1\n'], ['tag-verbatim-bang', '!<!>\n'], ['tag-verbatim-bangbang', '!<!!> x\n'],
+  ['tag-map-on-scalar', '!!map a\n'], ['tag-seq-on-scalar', '!!seq a\n'], ['tag-map-on-seq', '!!map [1]\n'], ['tag-seq-on-map', '!!seq {a: 1}\n'],
+  ['tag-map-on-map', '!!map {a: 1}\n'], ['tag-seq-on-seq', '!!seq [1]\n'], ['tag-nonspecific-on-seq', '! [1]\n'],
+  ['tag-nonspecific-on-map', '! {a: 1}\n'], ['tag-str-on-seq', '!!str [1]\n'], ['tag-local-on-map', '!foo {a: 1}\n'],
+  ['tag-timestamp-valid', '!!timestamp 2023-01-01\n'], ['tag-timestamp-invalid-date', '!!timestamp 2023-13-99\n'],
+  ['tag-timestamp-not-date', '!!timestamp not-a-date\n'], ['tag-binary-base64', '!!binary SGVsbG8=\n'], ['tag-binary-bad', '!!binary !!!bad\n'],
+  ['tag-merge-scalar', '!!merge <<\n'], ['tag-merge-key-num-val', '? !!merge <<\n: 1\n'], ['tag-merge-key-map-val', '? !!merge <<\n: {a: 1, b: 2}\n'],
+  ['tag-merge-key-existing', 'a: 1\n? !!merge <<\n: {a: 2, b: 3}\n'],
+  ['tag-set-valid', '!!set {a, b}\n'], ['tag-set-nonnull-val', '!!set {a: 1}\n'], ['tag-set-on-seq', '!!set [1]\n'],
+  ['tag-omap-on-seq', '!!omap [a: 1]\n'], ['tag-omap-on-map', '!!omap {a: 1}\n'],
+  ['tag-pairs-basic', '!!pairs [a: 1, b: 2]\n'], ['tag-pairs-scalars', '!!pairs [1, 2]\n'], ['tag-pairs-maps', '!!pairs [{a: 1}]\n'],
+  ['tag-pairs-empty-map', '!!pairs [{}]\n'], ['tag-pairs-two-key-map', '!!pairs [{a: 1, b: 2}]\n'], ['tag-pairs-on-map', '!!pairs {a: 1}\n'],
+  ['tag-pairs-nested-seqs', '!!pairs [[k, v]]\n'],
+  // unsafe / malicious tags (no constructor side effects)
+  ['tag-js-function', 'value: !!js/function hacked\n'], ['tag-js-function-space', '!!js/function >\n  function(){ return 1 }\n'],
+  ['tag-python-apply', '!!python/object/apply:os.system ["echo unsafe"]\n'], ['tag-python-new', '!!python/object/new:builtins.dict {}\n'],
+  ['tag-perl', '!!perl/hash {}\n'], ['tag-object-custom', '!<tag:yaml.org,2002:obj> 1\n'],
+  // syntax, tabs, comments, flow indent, block scalars, quotes
+  ['tab-after-colon', 'a:\t1\n'], ['tab-space-after-colon', 'a: \t1\n'], ['tab-after-dash', '-\t1\n'], ['tab-space-after-dash', '- \t1\n'],
+  ['tab-leading-key', '\ta: 1\n'], ['tab-indent-map-value', 'a:\n\tb: 1\n'], ['tab-indent-scalar-value', 'a:\n\t1\n'],
+  ['tab-in-flow', '[1,\t2]\n'], ['tab-before-comment', 'a: 1\t# c\n'], ['tab-on-blank-line', '\t\n  yes\n'], ['tab-before-comment-start', '\t# c\na: 1\n'],
+  ['flow-unindented-after-key', 'a:\n[1, 2]\n'], ['flow-underindented-seq', 'a: [1,\n2]\n'], ['flow-indent-1-after-key', 'a: [1,\n 2]\n'],
+  ['flow-closing-at-parent-indent', 'a: [1,\n  2\n]\n'], ['flow-closing-same-indent', 'a: [1,\n  2\n  ]\n'], ['flow-empty-closing-col0', 'a: [1,\n]\n'],
+  ['flow-seq-item-indent-2', '- [1,\n  2]\n'], ['flow-seq-item-indent-1', '- [1,\n 2]\n'], ['flow-seq-item-closing', '- [1,\n  2\n]\n'],
+  ['flow-root-unindented', '[1,\n2]\n'], ['flow-nested-block-bad', 'a:\n  b: [1,\n  2]\n'], ['flow-nested-block-ok', 'a:\n  b: [1,\n    2]\n'],
+  ['flow-doc-marker-inside', 'a: [1,\n---\n]\n'], ['flow-dots-line-ok', '---\n[1,\n...]\n'],
+  ['map-flow-value', 'a: [1, 2]\n'], ['map-colon-bare-flow', 'a:[1, 2]\n'], ['flow-plain-colon-nospace', '[a:b, a:1]\n'],
+  ['flow-colon-empty-key', '{: 1}'], ['flow-explicit-empty-key', '{? : 1}'], ['flow-q-no-space', '[?a]\n'], ['flow-q-space', '[? a]\n'],
+  ['block-q-empty-colon', '?: 1\n'], ['block-explicit-key', '? a\n: 1\n'], ['block-explicit-key-no-val', '? a\n'],
+  ['comment-no-space-quoted', '"x"#c\n'], ['comment-no-space-after-map-key', '"x":#c\n'], ['quoted-key-no-space-colon', '"x":1\n'],
+  ['quoted-key-ok', '"x": 1\n'], ['flow-quoted-colon-nospace', '["x":1]\n'], ['flow-quoted-colon-space', '["x": 1]\n'],
+  ['unclosed-single', "'abc"], ['unclosed-double', '"abc'], ['single-escaped-quote', "'it''s'\n"], ['double-escapes-all', '"\\0\\a\\b\\t\\n\\v\\f\\r\\e\\"\\/\\\\\\N\\_\\L\\P\\x41\\u00e9\\U0001F600"\n'],
+  ['double-escape-space-nl', '"\\ \\n"\n'], ['double-escaped-newline-cont', '"a\\\nb"\n'], ['double-lone-surrogate-esc', '"\\uD800"\n'],
+  ['double-lone-surrogate-raw', '"\ud800"'], ['plain-lone-surrogate', 'a\ud800b'], ['plain-c1-raw', 'a\u0085b'],
+  ['tab-inside-plain', 'a\tb'], ['tab-space-inside-plain', 'a\t b'], ['tab-in-flow-plain', '[a\tb]'], ['plain-continuations', 'plain\n  continuation\n\n  next para\n'],
+  ['plain-colon-followed-nl', 'a:\nb\n'], ['plain-doc-marker-line', 'a\n--- b\n'], ['plain-percent-midline', 'a\n%b\n'],
+  ['block-literal-basic', '|\n  a\n  b\n'], ['block-literal-root-col0', '|\na\n'], ['block-literal-clip', '|\n  a\n'], ['block-literal-strip', '|-\n  a\n'],
+  ['block-literal-keep', '|+\n  a\n\n'], ['block-folded-basic', '>\n  a\n  b\n'], ['block-folded-blank', '>\n  a\n\n  b\n'], ['block-folded-two-blank', '>\n  a\n\n\n  b\n'],
+  ['block-folded-strip', '>-\n  a\n  b\n'], ['block-folded-nested', 'a: >\n  folded\n  line\n\n  next\n'], ['block-indent-indicator', '|2\n   x\n'],
+  ['block-indent-9', '|9\n         a\n'], ['block-indent-0-bad', '|0\n a\n'], ['block-header-comment-nospace', 'a: |#c\n  x\n'],
+  ['block-header-comment-space', 'a: | #c\n  x\n'], ['block-more-indented-line', '|\n  a\n    b\n  c\n'], ['block-leading-space-line', '|2\n  a\n    b\n'],
+  ['at-plain-start', '@foo'], ['backtick-plain-start', '`foo'], ['at-in-flow', '[@a]'], ['at-inside-plain', 'a@b'],
+  ['reserved-comma-block-start', ',foo'], ['reserved-pct-mid-doc', '%foo'], ['unclosed-flow-seq', '[1, 2'], ['unclosed-flow-map', '{a: 1'],
+  ['flow-trailing-garbage', '{k: v}, a'], ['flow-trailing-duplicate-close', '{k: v}}'], ['bare-close-bracket-root', ']'], ['bare-comma-root', ','],
+  ['ts-test-yaml-valid', 'id: c\namount: 3\n'], ['ts-test-dup', 'a: 1\na: 2\n'], ['ts-test-malicious-tag', 'value: !!js/function hacked\n'],
+  ['ts-test-proto-hacked', '__proto__: hacked\n'],
+];
+
+// Numeric-looking and indicator strings for write_yaml (>=60 required; we generate 250+ below).
+const yamlWriteStrings = [
+  '', ' ', '  ', '\t', 'a', 'A', '1', '0', '-0', '+0', '-1', '012', '-012', '42', '+42', '3.14', '0.0', '.5', '1.', '1e3', '1E-3', '0x1F', '0x0',
+  '0o17', '0o0', '0o8', '0O17', '0X1F', 'true', 'True', 'TRUE', 'false', 'False', 'FALSE', 'yes', 'no', 'on', 'off', 'null', 'Null', 'NULL', '~',
+  '.inf', '.Inf', '.INF', '-.inf', '+.inf', '.nan', '.NaN', '.NAN', '-.nan', '1:20', '1:2:3', '1_000', '2001-12-15', '<<', '=', '?', ':', '-',
+  '中文', '中文测试', '你好，世界', '中文：带冒号', 'é', 'e\u0301', '😀', '𝒜', 'ñ', 'Привет',
+  '"', "'", "''", '""', 'a"b', "a'b", 'a"b\'c', 'it\'s "fine"', "'leading", '"leading', "'s'", '"d"',
+  ':a', ': a', '::', ':1', ': ', ' :a', '-a', '- a', '-  a', '--', '-1', '-.5', '?a', '? a', '?1', '? ',
+  '#', '#c', ' #c', 'a #b', 'a#b', 'a\t#b', 'a\n#b', 'a\n #b', '# comment', '##',
+  '*a', '*', '&a', '&', '!a', '!', '! 1', '!<tag>', '|a', '|', '>a', '>', '%a', '%', '@a', '@', '`a', '`',
+  ',a', ',', '[a', '[a]', '[', ']', '{a}', '{', '}', '[]', '{}', '[1, 2]', '{a: 1}',
+  'a: b', 'a:b', 'a:b:c', 'a:  b', 'a:\tb', 'a:\n b', 'http://x.y/z', 'key:value', 'a : b',
+  'a\nb', 'a\n\nb', 'a\nb\nc', 'a\n', 'a\n\n', 'a\n\n\n', '\n', '\n\n', '\n\n\n', '\na', '\n\na', ' a\nb', '  a\n  b',
+  'a\n ', 'a\n  ', 'a\n\t', 'a\n  \n', 'a\n\n ', 'a\n\n  ', 'a  \nb', 'a\t\nb', '\t\na', ' \n\n ',
+  '---', '---\n', '---\nabc', '---abc', '----', '...\n', '...\na', '...\n', 'x\n---\ny', 'x\n...\ny', '%YAML 1.2', 'a\n%b', 'a\n---b', 'a\n...b',
+  'x\n--- y', 'k\n---\n---\n', '---\n...\n',
+  'a\u0000b', '\u0000', '\u0000\u0000', '\u0001', '\u0007', '\u000b', '\u001b', '\u001f', '\x7f', '\u0080', '\u009f',
+  '\u0085', '\u00a0', '\u2028', '\u2029', 'a\u0085b', 'a\u00a0b', 'a\u2028b', 'a\u2029b',
+  'a\tb', 'a\t b', '\ta', 'a\t', 'a\r\nb', 'a\rb', '\r\n', 'a\\b', '\\', 'a"b\\c', '\\n',
+  '\ud800', '\udc00', 'a\ud800b', '\ud800\udc00x', '𝒜\nb',
+  'x'.repeat(80), 'x'.repeat(81), 'x'.repeat(200), '中文'.repeat(50), 'word '.repeat(30) + 'end',
+  'line one is fairly long here\n' + 'line two is also fairly long here\n' + 'line three',
+  'a'.repeat(39) + '\n' + 'b', 'a'.repeat(40) + '\n' + 'b', 'x'.repeat(60) + '\n' + 'y'.repeat(60) + '\n' + 'z'.repeat(60),
+];
+
+const writeYamlSpecialStrings = [];
+for (const prefix of ['', ' ', '  ', '\n', ' \n', '\n\n', '  \n', ' \n\n ', '\n ']) {
+  for (const body of ['a', 'a\nb', 'a\n\nb', 'a  \nb', 'a\n  b']) {
+    for (const suffix of ['', '\n', '\n\n', '\n\n\n', ' ', '\n ', '  ', '\t', '\n\t']) {
+      writeYamlSpecialStrings.push(prefix + body + suffix);
+    }
+  }
+}
+const yamlWriteQuoting = [];
+for (const L of [30, 37, 38, 39, 40, 41, 50]) {
+  yamlWriteQuoting.push('a"b\n' + 'y'.repeat(L), "a'b\n" + 'y'.repeat(L), 'a"b\'c\n' + 'y'.repeat(L), 'a\n' + 'y'.repeat(L));
+}
+const yamlWriteKeys = [
+  { '': 1, '~': 2, 'null': 3 }, { '2': 'two', '10': 'ten', '1': 'one', 'b': 1, '01': 2, '-1': 3, '1.5': 4, '4294967294': 5, '4294967295': 6 },
+  { '中文': '值', 'a: b': 1, '1': 2, 'true': 3 }, { 'k\nk': 'v\nw' }, { 'a"b': 1 }, { "a'b": 2 },
+  { ['k'.repeat(1023)]: 1 }, { ['k'.repeat(1024)]: 1 }, { ['k'.repeat(1025)]: 'x' }, { ['😀'.repeat(513)]: [1, 2] },
+  { '---\ny': 1 }, { '<<': 1, 'constructor2': 2, 'constructor': 3 },
+];
+
+const writeJsonValues = [
+  null, true, false, 0, -0.0, 1, -1, 1.5, -2.75, 0.1, 1e21, 1e20, 1e-6, 1e-7, Number.MAX_SAFE_INTEGER, Number.MIN_SAFE_INTEGER,
+  2 ** 53, 2 ** 53 + 1, 1.7976931348623157e308, 5e-324, 'a', '中文', '"\\/\b\f\n\r\t', '\u2028\u2029', '\u0000\u001f', '😀', '𝒜',
+  '', [], {}, [[]], { a: [] }, [null], { k: null }, { 空: [], 中文: '文本', 'null': null }, { id: 'hello', nested: [1, false, null] },
+  { items: [1, 2, 3], meta: { ok: true, note: null } },
+  JSON.parse('{"2":1,"10":2,"1":3,"b":4,"01":5}'),
+  { b: 1, a: 2, '0': 3, '100': 4 }, { '': 'empty-key', 'a\nb': 5, 'q"uote': 6 },
+];
+
+// Generated special wire inputs for write_* (wire TVs via E)
+const wireWriteValues = [
+  ['undef', undefined], ['null', null], ['nan', NaN], ['pos-inf', Infinity], ['neg-inf', -Infinity], ['neg-zero', -0],
+  ['arr-with-nan', [NaN]], ['obj-with-inf', { n: Infinity }], ['arr-with-undef', [undefined]], ['obj-with-undef', { a: undefined }],
+  ['nested-undef-deep', { a: [1, { b: undefined }] }],
+  ['sparse-only-hole', sparse([], 1)], ['sparse-middle-hole', sparse([[1, 1]], 3)], ['sparse-tail-hole', sparse([[0, 1]], 3)],
+  ['sparse-head-hole', sparse([[1, 2]], 2)], ['sparse-many-holes', sparse([[0, 0], [100, 100]], 101)],
+  ['proto-own-key', JSON.parse('{"__proto__":1,"n":null}')], ['constructor-own-key', JSON.parse('{"constructor":1}')],
+  ['prototype-own-key', JSON.parse('{"prototype":1}')], ['tostring-key', JSON.parse('{"toString":1}')],
+  ['nested-proto-key', JSON.parse('{"a":{"__proto__":1}}')], ['obj-null-proto', (() => { const o = Object.create(null); o.a = 1; return o; })()],
+  ['bytes-empty', new Uint8Array([])], ['bytes-some', new Uint8Array([1, 2, 255])], ['bigint-0', 0n], ['bigint-big', 9007199254740993n],
+  ['date-epoch', new Date(0)], ['date-invalid', new Date(NaN)], ['err-plain', new Error('m')], ['err-fields', Object.assign(new Error('x'), { code: 'E', stage: 2 })],
+  ['lone-surrogate', '\ud800'], ['lone-low-surrogate', '\udc00'],
+];
+
+// ---------------------------------------------------------------- build scenario families
+
+const families = [];
+const addFamily = (name, cases) => families.push({ name, cases });
+
+// read_json family
+{
+  const cases = [];
+  for (const [slug, text] of readJsonTexts) {
+    cases.push({ case: `files/read-json/${slug}`, input: [E(text)], run: (api, [s]) => api.readJson(s) });
+  }
+  for (const [slug, tv] of readJsonNonStrCases) {
+    cases.push({ case: `files/read-json/${slug}`, input: [tv], run: (api, [s]) => api.readJson(s) });
+  }
+  // manual expectations on key contract cases (from standard-files.ts)
+  const withManual = {
+    'files/read-json/null': M('standard-files.ts:42,94,103 JSON.parse("null") -> null; snapshot null branch returns null.', okVal(null)),
+    'files/read-json/arr-empty': M('standard-files.ts:34,73,103 JSON.parse("[]") -> []; snapshot returns array.', okVal([])),
+    'files/read-json/cjk-string': M('standard-files.ts:45,94 JSON.parse(\'"中文"\') string preserved.', okVal('中文')),
+    'files/read-json/obj-dup-key': M('standard-files.ts:94 JSON.parse uses native duplicate-key last-wins (no unique key check unlike model-json.ts).', okVal({ a: 2 })),
+    'files/read-json/obj-proto': M('standard-files.ts:24,56 DISALLOWED has __proto__ -> Error("Reserved property") -> catch non-LimitExceeded -> DH_STD_FILE_INVALID (lines 104-105).', FAIL_INVALID),
+    'files/read-json/empty': M('standard-files.ts:94,105 JSON.parse("") SyntaxError -> catch non-LimitExceeded -> invalid(false).', FAIL_INVALID),
+    'files/read-json/1e400': M('standard-files.ts:44,46 JSON.parse("1e400") = Infinity -> Number.isFinite false -> Not a JsonValue -> INVALID.', FAIL_INVALID),
+    'files/read-json/nonstring-undef': M('standard-files.ts:90 typeof source !== "string" (undefined) -> unknown() DH_STD_FILE_INPUT.', UNKNOWN_INPUT),
+    'files/read-json/nonstring-bytes': M('standard-files.ts:90 Uint8Array typeof is object, not string -> unknown().', UNKNOWN_INPUT),
+  };
+  for (const c of cases) if (withManual[c.case]) c.manual = withManual[c.case];
+  addFamily('files-read-json', cases);
+}
+
+// read_yaml family
+{
+  const cases = [];
+  for (const [slug, text] of readYamlTexts) {
+    cases.push({ case: `files/read-yaml/${slug}`, input: [E(text)], run: (api, [s]) => api.readYaml(s) });
+  }
+  // non-string read_yaml inputs (reuse same TV constructors)
+  for (const [slug, tv] of readJsonNonStrCases) {
+    cases.push({ case: `files/read-yaml/${slug}`, input: [tv], run: (api, [s]) => api.readYaml(s) });
+  }
+  // alias count boundaries (generated compactly, string input ~ small)
+  for (const k of [1, 2, 15, 30, 31, 32, 33]) {
+    const s = `x: &x [1]\nlist: [${Array.from({ length: k }, () => '*x').join(', ')}]\n`;
+    cases.push({ case: `files/read-yaml/alias-simple-${k}`, input: [E(s)], run: (api, [src]) => api.readYaml(src) });
+  }
+  for (const lv of [2, 3, 4, 5]) {
+    const lines = ['a0: &a0 [1, 2]'];
+    for (let i = 1; i < lv; i += 1) lines.push(`a${i}: &a${i} [*a${i - 1}, *a${i - 1}]`);
+    lines.push(`z: [*a${lv - 1}, *a${lv - 1}]`);
+    cases.push({ case: `files/read-yaml/alias-chain-lv${lv}-refs2`, input: [E(lines.join('\n') + '\n')], run: (api, [src]) => api.readYaml(src) });
+  }
+  for (const [slug, text, manual] of [
+    ['empty-stream', '', M('standard-files.ts:96-103 parseDocument("") has no errors/warnings, toJS gives null -> snapshot(null) SUCCEEDED null.', okVal(null))],
+    ['yes', 'yes', M('standard-files.ts:97 schema core (YAML 1.2): yes is a plain string, not boolean.', okVal('yes'))],
+    ['leading-zero-012', '012', M('standard-files.ts:97 schema core int regex ^[-+]?[0-9]+$ (no octal 012) -> parseInt 12 (npm yaml int.js).', okVal(12))],
+    ['inf', '.inf', M('standard-files.ts:44,97-103 .inf resolves to Infinity -> snapshot Number.isFinite fails -> INVALID.', FAIL_INVALID)],
+    ['dup-plain-key', 'a: 1\na: 2\n', M('standard-files.ts:97,100 uniqueKeys: true -> DUPLICATE_KEY in document.errors -> Unsafe YAML -> INVALID.', FAIL_INVALID)],
+    ['multidoc-two-start', '---\na: 1\n---\nb: 2\n', null],
+  ]) {
+    const found = cases.find(c => c.case === `files/read-yaml/${slug}`);
+    if (found && manual) found.manual = manual;
+  }
+  addFamily('files-read-yaml', cases);
+}
+
+// write_json and write_yaml direct wire cases
+{
+  const jCases = [];
+  for (const v of writeJsonValues) {
+    // Slug from deterministic counter + type to keep ASCII and unique
+    jCases.push({ case: `files/write-json/v${String(jCases.length).padStart(3, '0')}`, input: [E(v)], run: (api, [val]) => api.writeJson(val) });
+  }
+  for (const [slug, v] of wireWriteValues) {
+    jCases.push({ case: `files/write-json/${slug}`, input: [E(v)], run: (api, [val]) => api.writeJson(val) });
+  }
+  const ymNull = M('standard-files.ts:42,114 JSON.stringify(null, null, 2) + "\\n" === "null\\n" (null is valid StandardJsonValue, distinct from undefined).', okVal('null\n'));
+  jCases[0].manual = ymNull;
+  for (const c of jCases) {
+    if (c.case === 'files/write-json/undef') c.manual = M('standard-files.ts:110 value === undefined returns unknown() (DH_STD_FILE_INPUT), not FAILED.', UNKNOWN_INPUT);
+    if (c.case === 'files/write-json/nan') c.manual = M('standard-files.ts:44,46 NaN fails Number.isFinite -> Not a JsonValue -> DH_STD_FILE_INVALID.', FAIL_INVALID);
+    if (c.case === 'files/write-json/arr-with-undef') c.manual = M('standard-files.ts:46,69 nested undefined inside array fails snapshot Not a JsonValue -> INVALID (only top-level undefined is UNKNOWN).', FAIL_INVALID);
+  }
+  addFamily('files-write-json', jCases);
+
+  const yCases = [];
+  for (const s of yamlWriteStrings) {
+    yCases.push({ case: `files/write-yaml/str-${String(yCases.length).padStart(3, '0')}`, input: [E(s)], run: (api, [val]) => api.writeYaml(val) });
+  }
+  for (const s of writeYamlSpecialStrings) {
+    yCases.push({ case: `files/write-yaml/chomp-${String(yCases.length).padStart(4, '0')}`, input: [E(s)], run: (api, [val]) => api.writeYaml(val) });
+  }
+  for (const s of yamlWriteQuoting) {
+    yCases.push({ case: `files/write-yaml/quote-${String(yCases.length).padStart(4, '0')}`, input: [E(s)], run: (api, [val]) => api.writeYaml(val) });
+  }
+  // 200 long string / unicode combinations for broad emitter coverage
+  for (let i = 0; i < 120; i += 1) {
+    const a = yamlWriteStrings[(i * 7) % yamlWriteStrings.length];
+    const b = yamlWriteStrings[(i * 13 + 3) % yamlWriteStrings.length];
+    yCases.push({ case: `files/write-yaml/combo-str-${i}`, input: [E(`${a}|${b}`)], run: (api, [val]) => api.writeYaml(val) });
+  }
+  const structuralVals = [
+    [], {}, [[]], { a: [] }, { a: {} }, { a: [], b: {}, c: [[]] },
+    { id: 'hello', nested: [1, false, null] }, { a: [1, 2], b: { c: 1, d: [true, null] } },
+    [[1, 2], [3]], [{ a: 1, b: 2 }, { c: 3 }], { a: { b: [1, { c: 2 }] } },
+    { '': 1, '~': 2, 'null': 3, 'true': 4, '1': 5, '0x1F': 6 },
+    { '2': 'two', '10': 'ten', '1': 'one', b: 1, '01': 2, '-1': 3, '1.5': 4, '4294967294': 5, '4294967295': 6 },
+    { '中文': '值', 'a: b': 1, '1': 2, 'true': 3 }, { 'k\nk': 'v\nw' }, { '---\ny': 1 },
+    { a: null, b: null }, { null: 'key-via-js-string', True: 'bool-key' }, // JS literal keys coerced to strings 'null','True'
+    { 'a: null': null, 'b': [null, { 'x': null }] },
+    ...yamlWriteKeys,
+    { '<<': 1, 'constructor2': 2, 'toString': 3 },
+    { ['k'.repeat(1023)]: 1 }, { ['k'.repeat(1024)]: 1 }, { ['k'.repeat(1025)]: 'x' },
+    { ['k'.repeat(1025)]: [1, 2] }, { ['k'.repeat(1025)]: { a: 1 } }, { ['😀'.repeat(513)]: 'v' },
+    { 'constructor': 1 },
+    JSON.parse('{"__proto__":1}'), JSON.parse('{"constructor":1}'), JSON.parse('{"prototype":1}'),
+    ...writeJsonValues,
+  ];
+  for (const v of structuralVals) {
+    yCases.push({ case: `files/write-yaml/val-${String(yCases.length).padStart(4, '0')}`, input: [E(v)], run: (api, [val]) => api.writeYaml(val) });
+  }
+  for (const [slug, v] of wireWriteValues) {
+    yCases.push({ case: `files/write-yaml/${slug}`, input: [E(v)], run: (api, [val]) => api.writeYaml(val) });
+  }
+  // explicit hand-verifiable manual expectations for core YAML outputs
+  const bySlug = new Map(yCases.map(c => [c.case, c]));
+  yCases[0].manual = M('standard-files.ts:115, yaml stringifyString empty string matches nullTag.test (^(?:~|[Nn]ull|NULL)?$) -> doubleQuotedString "" + newline.', okVal('""\n'));
+  for (const c of yCases) {
+    if (c.input.length === 1 && c.input[0].t === 'null') c.manual = M('standard-files.ts:115 nullTag nullStr "null" and stringifyDocument trailing newline -> "null\\n".', okVal('null\n'));
+  }
+  for (const c of yCases) {
+    if (c.case === 'files/write-yaml/undef') c.manual = M('standard-files.ts:110 value === undefined returns unknown().', UNKNOWN_INPUT);
+    if (c.case === 'files/write-yaml/arr-with-nan') c.manual = M('standard-files.ts:44,86,119 NaN rejected by snapshot before stringify -> DH_STD_FILE_INVALID.', FAIL_INVALID);
+  }
+  // Explicit hand-pinned YAML outputs for L3 acceptance and key emitter cases (hand-derived from yaml 2.9.1 core stringifier source):
+  const findValCase = (pred) => yCases.find(c => c.case.startsWith('files/write-yaml/val-') && pred(c.input[0]));
+  const findStrCase = (str) => yCases.find(c => c.input[0].t === 'str' && c.input[0].v === str && c.case.startsWith('files/write-yaml/str-'));
+  const pinCases = [
+    [findStrCase('中文'), '中文\n', 'yaml core plainString: 中文 has no indicator/number match -> plain "中文" + doc newline.'],
+    [findValCase(v => v && v.t === 'arr' && v.v.n === 0), '[]\n', 'yaml stringifyCollection empty lines -> flowChars [] + newline.'],
+    [findValCase(v => v && v.t === 'obj' && v.v.length === 0), '{}\n', 'yaml stringifyCollection empty map lines -> flowChars {} + newline.'],
+    [findStrCase('a: b'), '"a: b"\n', 'yaml plainString regex [\\n:][ \\t] matches ": " -> quotedString -> doubleQuotedString.'],
+    [findStrCase('true'), '"true"\n', 'yaml plainString actualString boolTag.test matches "true" -> quotedString (singleQuote null -> double).'],
+    [findStrCase('1'), '"1"\n', 'yaml plainString int.test matches "1" -> quotedString.'],
+    [findStrCase('0x1F'), '"0x1F"\n', 'yaml plainString intHex.test matches "0x1F" -> quotedString.'],
+    [findStrCase('0o17'), '"0o17"\n', 'yaml plainString intOct.test matches "0o17" -> quotedString.'],
+    [findStrCase('1e3'), '"1e3"\n', 'yaml plainString floatExp.test matches "1e3" -> quotedString.'],
+    [findStrCase('.inf'), '".inf"\n', 'yaml plainString floatNaN.test matches ".inf" -> quotedString.'],
+    [findStrCase('a"b'), 'a"b\n', 'yaml plainString: interior double quote not special in plain scalar -> plain.'],
+  ];
+  for (const [c, expectedStr, note] of pinCases) {
+    if (c) c.manual = M(`standard-files.ts:115 ${note}`, okVal(expectedStr));
+  }
+  addFamily('files-write-yaml', yCases);
+}
+
+// Special non-wire write cases
+{
+  const j = Object.keys(SPECIALS).map(name => ({
+    case: `files/special-write-json/${name}`, input: [E(name)], run: (api, [n]) => api.writeJson(SPECIALS[n]()),
+  }));
+  for (const c of j) {
+    if (c.case === 'files/special-write-json/cyclic-object') c.manual = M('standard-files.ts:46,69 cyclic object: seen.has(value) on revisit -> Error("Not a JsonValue") -> INVALID (not SIZE).', FAIL_INVALID);
+    if (c.case === 'files/special-write-json/getter-throws') c.manual = M('standard-files.ts:60,104 Object.entries triggers getter throwing SECRET_GETTER_MARKER -> caught -> fixed INVALID outcome without leaking message.', FAIL_INVALID);
+    if (c.case === 'files/special-write-json/frozen-object') c.manual = M('standard-files.ts:47-73 Object.freeze({a:1}) is plain object; own entries {a:1} copied -> JSON pretty 2-space + newline.', okVal('{\n  "a": 1\n}\n'));
+  }
+  addFamily('files-special-write-json', j);
+
+  const y = Object.keys(SPECIALS).map(name => ({
+    case: `files/special-write-yaml/${name}`, input: [E(name)], run: (api, [n]) => api.writeYaml(SPECIALS[n]()),
+  }));
+  for (const c of y) {
+    if (c.case === 'files/special-write-yaml/proxy-throws') c.manual = M('standard-files.ts:53,118 Proxy ownKeys throws SECRET_PROXY_MARKER -> caught -> fixed INVALID outcome without leaking message.', FAIL_INVALID);
+  }
+  addFamily('files-special-write-yaml', y);
+}
+
+// Generated cases (deep structures, size limits, budget boundaries, output byte expansion)
+{
+  const grj = [];
+  const gry = [];
+  const gwj = [];
+  const gwy = [];
+  const LIMIT = 1_048_576;
+
+  for (const d of [1, 63, 64, 65, 66, 100, 500]) {
+    grj.push({ case: `files/gen-read-json/depth-arr-${d}`, input: [E({ kind: 'json-deep-array', depth: d })], run: (api, [s]) => api.readJson(materialize(s)) });
+    grj.push({ case: `files/gen-read-json/depth-obj-${d}`, input: [E({ kind: 'json-deep-object', depth: d })], run: (api, [s]) => api.readJson(materialize(s)) });
+    gry.push({ case: `files/gen-read-yaml/depth-flow-${d}`, input: [E({ kind: 'yaml-deep-flow', depth: d })], run: (api, [s]) => api.readYaml(materialize(s)) });
+    gry.push({ case: `files/gen-read-yaml/depth-seq-${d}`, input: [E({ kind: 'yaml-deep-seq', depth: d })], run: (api, [s]) => api.readYaml(materialize(s)) });
+  }
+  for (const d of [20000]) {
+    grj.push({ case: `files/gen-read-json/depth-arr-vdeep-${d}`, input: [E({ kind: 'json-deep-array', depth: d })], run: (api, [s]) => api.readJson(materialize(s)) });
+    gry.push({ case: `files/gen-read-yaml/depth-flow-vdeep-${d}`, input: [E({ kind: 'yaml-deep-flow', depth: d })], run: (api, [s]) => api.readYaml(materialize(s)) });
+    gry.push({ case: `files/gen-read-yaml/depth-seq-vdeep-${d}`, input: [E({ kind: 'yaml-deep-seq', depth: d })], run: (api, [s]) => api.readYaml(materialize(s)) });
+  }
+
+  grj.push({
+    case: 'files/gen-read-json/unclosed-deep-arr-5000', input: [E({ kind: 'repeat-char', ch: '[', n: 5000 })],
+    run: (api, [s]) => api.readJson(materialize(s)),
+  });
+
+  // Snapshot byte budget exact/over via single key with null value: budget.bytes = keyLen + 16 + 21 = keyLen + 37
+  for (const delta of [-1, 0, 1]) {
+    const keyLen = LIMIT - 37 + delta;
+    grj.push({
+      case: `files/gen-read-json/budget-key-${delta > 0 ? 'over' : delta === 0 ? 'exact' : 'under'}`,
+      input: [E({ kind: 'json-single-key-null', keyLen })], run: (api, [s]) => api.readJson(materialize(s)),
+    });
+  }
+  // write_json / write_yaml output byte expansion (snapshot passes budget, serialized output crosses LIMIT)
+  for (const [tag, ch, sizes] of [
+    ['lone-surrogate', '\ud800', [174762, 174763]],
+    ['nul', '\u0000', [174762, 174763]],
+  ]) {
+    for (const n of sizes) {
+      gwj.push({
+        case: `files/gen-write-json/outbytes-${tag}-${n}`, input: [E({ kind: 'repeat-char', ch, n })],
+        run: (api, [s]) => api.writeJson(materialize(s)),
+      });
+    }
+  }
+  for (const n of [524286, 524287]) {
+    gwy.push({
+      case: `files/gen-write-yaml/outbytes-nul-${n}`, input: [E({ kind: 'repeat-char', ch: '\u0000', n })],
+      run: (api, [s]) => api.writeYaml(materialize(s)),
+    });
+  }
+  for (const d of [63, 64, 65, 66]) {
+    gwj.push({ case: `files/gen-write-json/depth-arr-${d}`, input: [E({ kind: 'write-deep-arr', depth: d })], run: (api, [s]) => api.writeJson(materialize(s)) });
+    gwj.push({ case: `files/gen-write-json/depth-obj-${d}`, input: [E({ kind: 'write-deep-obj', depth: d })], run: (api, [s]) => api.writeJson(materialize(s)) });
+    gwy.push({ case: `files/gen-write-yaml/depth-arr-${d}`, input: [E({ kind: 'write-deep-arr', depth: d })], run: (api, [s]) => api.writeYaml(materialize(s)) });
+    gwy.push({ case: `files/gen-write-yaml/depth-obj-${d}`, input: [E({ kind: 'write-deep-obj', depth: d })], run: (api, [s]) => api.writeYaml(materialize(s)) });
+  }
+  for (const n of [4096, 16384, 32767, 32768, 32769, 40000]) {
+    gwj.push({ case: `files/gen-write-json/array-len-${n}`, input: [E({ kind: 'write-array-len', n, fill: 'null' })], run: (api, [s]) => api.writeJson(materialize(s)) });
+    gwy.push({ case: `files/gen-write-yaml/array-len-${n}`, input: [E({ kind: 'write-array-len', n, fill: 'null' })], run: (api, [s]) => api.writeYaml(materialize(s)) });
+    grj.push({ case: `files/gen-read-json/array-items-${n}`, input: [E({ kind: 'json-array-of-zero', n })], run: (api, [s]) => api.readJson(materialize(s)) });
+  }
+  // read_json / read_yaml source UTF-8 byte limits exact & over via materialize kinds
+  for (const [label, nBytes] of [
+    ['exact-limit', LIMIT], ['over-limit', LIMIT + 1],
+  ]) {
+    grj.push({
+      case: `files/gen-read-json/source-bytes-${label}`, input: [E({ kind: 'json-source-of-bytes', nBytes })],
+      run: (api, [s]) => api.readJson(materialize(s)),
+    });
+    gry.push({
+      case: `files/gen-read-yaml/source-bytes-${label}`, input: [E({ kind: 'yaml-source-of-bytes', nBytes })],
+      run: (api, [s]) => api.readYaml(materialize(s)),
+    });
+  }
+  grj.push({
+    case: 'files/gen-read-json/cjk-source-chars-over-bytes', input: [E({ kind: 'json-cjk-string-chars', chars: 400000 })],
+    run: (api, [s]) => api.readJson(materialize(s)),
+  });
+  gry.push({
+    case: 'files/gen-read-yaml/cjk-comment-chars-over-bytes', input: [E({ kind: 'yaml-cjk-comment-chars', chars: 349525 })],
+    run: (api, [s]) => api.readYaml(materialize(s)),
+  });
+
+  // Pin hand-derived manual expectations on exact/over budget and depth boundaries:
+  for (const c of grj) {
+    if (c.case === 'files/gen-read-json/source-bytes-exact-limit') c.manual = M('standard-files.ts:91 length == LIMIT (not >) passes pre-check; source is spaces + "1" -> JSON.parse -> snapshot small number SUCCEEDED 1.', okVal(1));
+    if (c.case === 'files/gen-read-json/source-bytes-over-limit') c.manual = M('standard-files.ts:91 length == LIMIT + 1 > LIMIT -> invalid(true) DH_STD_FILE_SIZE.', FAIL_SIZE);
+    if (c.case === 'files/gen-read-json/depth-arr-64') c.manual = M('standard-files.ts:22-23,40-41 depth counts from 0: 64 nested arrays put inner value at depth 64 (not > 64) -> SUCCEEDED.', okVal(nestArr(64, 0)));
+    if (c.case === 'files/gen-read-json/depth-arr-65') c.manual = M('standard-files.ts:23,41 inner value at depth 65 > MAX_DEPTH(64) -> LimitExceeded -> DH_STD_FILE_SIZE.', FAIL_SIZE);
+    if (c.case === 'files/gen-read-json/budget-key-exact') c.manual = undefined;
+  }
+  for (const c of gwj) {
+    if (c.case === 'files/gen-write-json/depth-arr-64') c.manual = M('standard-files.ts:40-41,114 64 nested arrays: leaf null at depth 64 allowed -> SUCCEEDED JSON.stringify(...,null,2)+"\\n".', okVal(`${JSON.stringify(nestArr(64, null), null, 2)}\n`));
+    if (c.case === 'files/gen-write-json/depth-arr-65') c.manual = M('standard-files.ts:41 depth 65 > MAX_DEPTH 64 -> LimitExceeded -> DH_STD_FILE_SIZE.', FAIL_SIZE);
+    if (c.case === 'files/gen-write-json/outbytes-lone-surrogate-174763') c.manual = M('standard-files.ts:45 snapshot lone surrogate charges 3 UTF-8 bytes each (<LIMIT); line 116 well-formed JSON.stringify emits \\ud800 (6 ASCII bytes) * 174763 + 3 > LIMIT -> invalid(true) SIZE.', FAIL_SIZE);
+  }
+
+  addFamily('files-generated-read-json', grj);
+  addFamily('files-generated-read-yaml', gry);
+  addFamily('files-generated-write-json', gwj);
+  addFamily('files-generated-write-yaml', gwy);
+}
+
+// Roundtrip family (L3 acceptance: empty list, Chinese, null + broad values)
+{
+  const vals = [
+    null, [], '中文', [null], { 空: [], 中文: '文本', 'null': null }, '', 'a', 'a\nb', 'a\nb\n', 'a"b', "a'b", '1', 'true', '0x1F', ':a', '#x',
+    0, -0.0, 1.5, true, false, [1, false, null, '中文'], { id: 'hello', nested: [1, false, null] },
+  ];
+  const cases = [];
+  for (const fmt of ['json', 'yaml']) {
+    for (let i = 0; i < vals.length; i += 1) {
+      cases.push({
+        case: `files/roundtrip/${fmt}-${String(i).padStart(3, '0')}`,
+        input: [E(fmt), E(vals[i])],
+        run: (api, [f, v]) => {
+          const w = f === 'json' ? api.writeJson(v) : api.writeYaml(v);
+          const r = w.kind === 'SUCCEEDED' ? (f === 'json' ? api.readJson(w.value) : api.readYaml(w.value)) : null;
+          return { write: w, read: r };
+        },
+      });
+    }
+  }
+  // roundtrip of hand-written text (read -> write -> read)
+  const texts = [
+    ['json', '[]'], ['json', '"中文"'], ['json', 'null'], ['json', '{"b":1,"a":[true,null]}'],
+    ['yaml', '[]\n'], ['yaml', '中文\n'], ['yaml', 'null\n'], ['yaml', 'a: 1\nb: [x, y]\n'], ['yaml', ''], ['yaml', '"中文"\n'],
+  ];
+  for (let i = 0; i < texts.length; i += 1) {
+    const [fmt, s] = texts[i];
+    cases.push({
+      case: `files/roundtrip/text-${fmt}-${String(i).padStart(2, '0')}`,
+      input: [E(fmt), E(s)],
+      run: (api, [f, src]) => {
+        const r1 = f === 'json' ? api.readJson(src) : api.readYaml(src);
+        const w = r1.kind === 'SUCCEEDED' ? (f === 'json' ? api.writeJson(r1.value) : api.writeYaml(r1.value)) : null;
+        const r2 = w && w.kind === 'SUCCEEDED' ? (f === 'json' ? api.readJson(w.value) : api.readYaml(w.value)) : null;
+        return { read1: r1, write: w, read2: r2 };
+      },
+    });
+  }
+  addFamily('files-roundtrip', cases);
+}
+
+// Reader class instances (JsonReader, YamlReader)
+{
+  const opsCases = [
+    ['json.read', '{"k":1}'], ['json.read', '{"k":2}'], ['json.read', ''], ['json.read', '[]'], ['json.read', undefined], ['json.read', 123],
+    ['json.write', { a: 1, b: [null, '中文'] }], ['json.write', undefined], ['json.write', NaN], ['json.write', []],
+    ['yaml.read', 'k: 3\n'], ['yaml.read', 'k: 4\n'], ['yaml.read', ''], ['yaml.read', 'null\n'], ['yaml.read', undefined], ['yaml.read', 'a: 1\na: 2\n'],
+    ['yaml.write', { a: 1, b: ['中文', null] }], ['yaml.write', undefined], ['yaml.write', []], ['yaml.write', '中文'],
+  ];
+  const cases = [];
+  for (let i = 0; i < opsCases.length; i += 1) {
+    const [op, arg] = opsCases[i];
+    const safeOp = op.replace('.', '-');
+    cases.push({
+      case: `files/readers/${safeOp}-${String(i).padStart(2, '0')}`,
+      input: [E(op), E(arg)],
+      run: (api, [o, a]) => {
+        const r = o.startsWith('json') ? new api.JsonReader() : new api.YamlReader();
+        if (o.endsWith('.read')) return r.read(a);
+        return r.write(a);
+      },
+    });
+  }
+  // Reuse same reader instance across multiple resources (TS test lines 5-15, 118-125)
+  cases.push({
+    case: 'files/readers/json-reuse-two-resources', input: [E('{"id":"a","amount":1}'), E('{"id":"b","amount":2}')],
+    run: (api, [s1, s2]) => { const r = new api.JsonReader(); return [r.read(s1), r.read(s2)]; },
+  });
+  cases.push({
+    case: 'files/readers/yaml-reuse-two-resources', input: [E('id: c\namount: 3\n'), E('id: d\namount: 4\n')],
+    run: (api, [s1, s2]) => { const r = new api.YamlReader(); return [r.read(s1), r.read(s2)]; },
+  });
+  cases.push({
+    case: 'files/readers/workflow-composition-readers', input: [E('{"k":1}'), E('{"k":2}'), E('k: 3\n'), E('k: 4\n')],
+    run: (api, [j1, j2, y1, y2]) => {
+      const json = new api.JsonReader(), yaml = new api.YamlReader();
+      return [json.read(j1), json.read(j2), yaml.read(y1), yaml.read(y2)];
+    },
+  });
+  cases[0].manual = M('standard-files.ts:149 JsonReader.read delegates to readJson.', { kind: 'SUCCEEDED', value: { k: 1 } });
+  addFamily('files-readers', cases);
+}
+
+export const scenarios = families;
