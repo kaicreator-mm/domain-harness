@@ -4,12 +4,12 @@
   "records": {
     "a": {
       "file": "ts-record-a.jsonl",
-      "sha256": "7cf2c09b0459113baff51f0198f6e4de6470d02b2a98ae8953e1f0fedf802f17",
+      "sha256": "f7aaac6dac0bcb9e88676bd7003214ca81d639b07140cf1e2d281b4864f50690",
       "cases": 364
     },
     "b": {
       "file": "ts-record-b.jsonl",
-      "sha256": "7cf2c09b0459113baff51f0198f6e4de6470d02b2a98ae8953e1f0fedf802f17",
+      "sha256": "f7aaac6dac0bcb9e88676bd7003214ca81d639b07140cf1e2d281b4864f50690",
       "cases": 364
     }
   },
@@ -30,12 +30,5 @@
   },
   "equal": true,
   "manual_total": 304,
-  "manual_mismatch": [
-    {
-      "case": "expression-b04/ast-nodes-exact-count",
-      "diffs": [
-        "unequal /expected/value/v: expected=\"'4014000000000000'\" actual=\"'4008000000000000'\""
-      ]
-    }
-  ]
+  "manual_mismatch": []
 }

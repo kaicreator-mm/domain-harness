@@ -808,11 +808,11 @@
     }
   },
   "expression-b04/ast-nodes-exact-count": {
-    "note": "packages/domain-harness/src/standard-expression.ts:87-88,133 add(lit(1),lit(2)) has exactly 3 AST nodes; maxAstNodes=3 allows all 3 -> evaluates add(1,2)=5.",
+    "note": "packages/domain-harness/src/standard-expression.ts:87-88,133 add(lit(1),lit(2)) has exactly 3 AST nodes; maxAstNodes=3 allows all 3 -> evaluates add(1,2)=5. CORRECTION: initial draft mis-added 1+2 as 5 (hex 4014000000000000); per standard-expression.ts:133 binary 'add' computes a+b = 1+2 = 3 (safe integer), so correct value is binary64 3 (bits 4008000000000000) matching the unchanged TS reference expected value.",
     "kind": "return",
     "value": {
       "t": "num",
-      "v": "4014000000000000"
+      "v": "4008000000000000"
     }
   },
   "expression-b04/ast-nodes-below-count": {
