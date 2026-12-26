@@ -22,6 +22,7 @@ from domain_harness.actor import (
     create_machine,
     raise_event,
 )
+from domain_harness.base._sentinel import is_undefined
 
 
 class Recorder:
@@ -223,7 +224,6 @@ def test_assign_runs_immediately_but_inline_entry_deferred_to_start() -> None:
     assert trace == []
 
     seen: list[Any] = []
-    from domain_harness.base._sentinel import is_undefined
 
     def out_val(s: dict[str, Any]) -> Any:
         o = s.get("output")
@@ -258,7 +258,6 @@ def test_macrostep_internal_raise_chain_emits_single_next_per_event() -> None:
     })
     actor = create_actor(machine)
     seen: list[Any] = []
-    from domain_harness.base._sentinel import is_undefined
 
     def output_or_none(s: dict[str, Any]) -> Any:
         o = s.get("output")

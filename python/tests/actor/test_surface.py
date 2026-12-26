@@ -4,7 +4,7 @@ from __future__ import annotations
 import inspect
 import re
 from pathlib import Path
-from typing import Any, Literal, Union, get_args, get_origin, get_type_hints
+from typing import Any, Literal, TypeVar, Union, get_args, get_origin, get_type_hints
 
 import pytest
 
@@ -71,7 +71,6 @@ def test_w01_declared_surface_importable_callable_and_members(row: dict[str, str
         assert callable(obj), f"{row['python']} must be callable"
     if row["kind"] == "class":
         assert isinstance(obj, type)
-        assert not isinstance(obj, type(inspect))  # 普通类而非模块
 
     # API.tsv members 逐项核对（成员列 '-' 表示无直接成员）
     declared_members = dh_oracle.inventory.api_members(row)
@@ -194,8 +193,6 @@ def test_standard_workflow_outcome_typed_dict_union_fields() -> None:
     int_outcome = outcome_alias[int]
     assert get_args(int_outcome)[0] == complete_variant[int]
     assert c_hints["value"] is not None
-    from typing import TypeVar
-
     assert isinstance(c_hints["value"], TypeVar)
     assert actor_mod.WorkflowComplete[int].__origin__ is actor_mod.WorkflowComplete
 
